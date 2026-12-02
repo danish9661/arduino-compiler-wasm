@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "question": "Can browser-built (clang.wasm/lld) AVR Uno firmware be byte-identical to local arduino-cli GCC firmware?",
+  "board": "arduino:avr:uno",
+  "core": "arduino:avr@1.8.8",
+  "avrGcc": "7.3.0-atmel3.6.1-arduino7",
+  "wasmClang": "clang version 22.1.4 (espressif/llvm-project), hash-pinned upstream clang-v3 reference",
+  "soe": "SOURCE_DATE_EPOCH=0",
+  "artifacts": {
+    "gccLtoElf1": {
+      "label": "arduino-cli GCC 7.3.0 LTO ELF, clean build 1",
+      "path": "eval/byte-identity/avr/gcc-ref1/sketch.ino.elf",
+      "bytes": 28344,
+      "sha256": "32dd52915abb83a10b601baa0476bbdbd1bc4ac252bab3a64386ac02f0c1fcd5"
+    },
+    "gccLtoElf2": {
+      "label": "arduino-cli GCC 7.3.0 LTO ELF, clean build 2",
+      "path": "eval/byte-identity/avr/gcc-ref2/sketch.ino.elf",
+      "bytes": 28344,
+      "sha256": "32dd52915abb83a10b601baa0476bbdbd1bc4ac252bab3a64386ac02f0c1fcd5"
+    },
+    "gccLtoHex": {
+      "label": "arduino-cli GCC 7.3.0 LTO Intel hex",
+      "path": "eval/byte-identity/avr/gcc-ref1/sketch.ino.hex",
+      "bytes": 6367,
+      "sha256": "e8ed81048630ac488436a13dedbc7c78fd70c04824669efe3231f2040b097af0"
+    },
+    "gccNoLtoElf": {
+      "label": "arduino-cli GCC no-LTO ELF (harvested flags)",
+      "path": "eval/byte-identity/avr/gcc-nolto/sketch.ino.elf",
+      "bytes": 82644,
+      "sha256": "96283d9824f97b8f1a1c59fa6551ff491312412a2481ac2bc26da94ed46e480a"
+    },
+    "gccNoLtoHex": {
+      "label": "arduino-cli GCC no-LTO Intel hex",
+      "path": "eval/byte-identity/avr/gcc-nolto/sketch.ino.hex",
+      "bytes": 7635,
+      "sha256": "66d5395053e569a624d5547c446a6efb7ed965227cd4d4ecd75f921a7060d2f3"
+    },
+    "browserElf": {
+      "label": "REAL browser-built ELF (clang.wasm/lld, from UI)",
+      "path": "eval/adapters-avr/browser-candidate/browser-canary.elf",
+      "bytes": 19796,
+      "sha256": "793059d963f62d30b2302f0b860afc538acca055a268e210f2fa4160608c9dd9"
+    },
+    "browserHex": {
+      "label": "REAL browser-built Intel hex (from browser ELF)",
+      "path": "eval/adapters-avr/browser-candidate/browser-canary.hex",
+      "bytes": 12254,
+      "sha256": "dc74520191e29bc9b8f29b306c00985ec0a4a88a131ec3d4492de0d7a2592d59"
+    },
+    "wsClangBinary": {
+      "label": "hash-pinned reference clang.wasm used by browser",
+      "path": "../wasm-compiler-cache/toolchain/clang-v3/clang.wasm",
+      "bytes": 80735841,
+      "sha256": "7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5"
+    },
+    "sourceIno": {
+      "label": "AVR Uno canary sketch source",
+      "path": "eval/adapters-avr/browser-candidate/sketch.ino",
+      "bytes": 595,
+      "sha256": "e6f1e2cc992d36c1e9aa9ebb7d0f0e00036a3e6b27fa62c51bdd94082959d7e1"
+    },
+    "gccTuObject": {
+      "label": "avr-gcc 7.3.0 object of tu.c (-Os, atmega328p)",
+      "path": "eval/byte-identity/avr/tu-gcc.o",
+      "bytes": 708,
+      "sha256": "bb186b0878689e82994a937ce120212f549fae28164f8e37cf0485e58b5654a3"
+    },
+    "wasmClangTuObject": {
+      "label": "hash-verified clang.wasm 22.1.4 object of tu.c via OUR WASI host",
+      "path": "eval/byte-identity/avr/tu.o",
+      "bytes": 648,
+      "sha256": "38a23b0512746bf01353fc79a82f241051d626247f6f094abf49d01ea192b5da"
+    },
+    "nativeClang21TuObject": {
+      "label": "native clang 21.1.8 object of same canary (M0 context)",
+      "path": "eval/m0/avr/build/sketch/candidate/sketch.ino.cpp.o",
+      "bytes": 5388,
+      "sha256": "146a6852ceb38176b96e117c3646a16ae79f7d4d37473a6032fafbf22634f8a2"
+    },
+    "nativeLld23Hex": {
+      "label": "native clang21/ld.lld23 canary hex (M0 context)",
+      "path": "eval/m0/avr/build/sketch/candidate/lld23.hex",
+      "bytes": 7696,
+      "sha256": "c154e453d3a16367f90b13aff4d33324c8c56c104d69a9dd7bd2049eed2706d0"
+    }
+  },
+  "tuTextBytesIdentical": true,
+  "tuTextBytes": "860f971f07960895",
+  "verdictByteIdenticalToGcc": false,
+  "claims": {
+    "L1": "not-claimed",
+    "L2": "not-claimed",
+    "L3": "not-claimed"
+  },
+  "ready": false,
+  "routes": {
+    "route1_arduinoCliWithClang": {
+      "tested": true,
+      "mechanism": "--build-property recipe.{cpp,c,S}.o.pattern overrides to /usr/bin/clang++ with -target avr -mmcu=atmega328p -nostdinc + harvested AVR -isystem paths; link kept on arduino-cli avr-gcc recipe",
+      "compile": "PASS: clang compiled sketch + all core TUs (0 errors after adding -fno-rtti and AVR sysroot)",
+      "link": "FAIL: undefined reference to serialEvent(); clang emits GLOBAL UND _Z11serialEventv where GCC emits a weak undefined reference; the standard Arduino GCC link recipe cannot consume a clang-compiled core",
+      "byteIdenticalToBrowser": "NO \u2014 native clang 21.1.8 != wasm clang 22.1.4 and avr-gcc link != lld; no wasm executable wrapper exists in this worktree",
+      "byteIdenticalToGcc": "NO by construction \u2014 the compiler is clang, not GCC"
+    },
+    "route2_referenceViaSameWasmToolchain": {
+      "tested": true,
+      "mechanism": "hash-verified clang.wasm 22.1.4 through OUR WASI host (eval/wasi-host/wasi.mjs), same plan.json argv shape, real AVR inputs",
+      "result": "Real TU compiled: tu.c -> 648 B object sha256 38a23b0512746bf01353fc79a82f241051d626247f6f094abf49d01ea192b5da; full Arduino.h include tree through our in-memory host is NOT yet working (path resolution), so a full 26-TU firmware rebuild was not completed",
+      "determinism": "if the reference were rebuilt with the SAME wasm clang/lld through the same host and plan, hashes would match by construction \u2014 but that artifact would be a clang build, i.e. relabeled, NOT the GCC reference",
+      "byteIdenticalToGcc": "NO"
+    },
+    "route3_impossibilityProof": {
+      "tested": true,
+      "measured": true,
+      "summary": "See EVIDENCE.md: real hashes, section layout, size and symbol deltas"
+    }
+  },
+  "preservedEvidence": [
+    "eval/report/avr/uno.json",
+    "eval/adapters/browser-candidate/**",
+    "eval/adapters/captured/**",
+    "eval/m0/avr/**",
+    "dist/packs/**",
+    "packs/**"
+  ]
+}

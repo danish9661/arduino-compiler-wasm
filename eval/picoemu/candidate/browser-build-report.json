@@ -1,0 +1,27 @@
+{
+  "url": "http://127.0.0.1:8791/",
+  "source": "// Browser-built L2 canary: real fixture needle, repeated over Serial.\nvoid setup() {\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  Serial.println(\"PICOSWEEP_TICK\");\n  delay(100);\n}\n",
+  "boards": {
+    "pico": {
+      "fqbn": "rp2040:rp2040:rpipico",
+      "elfPath": "/home/danish1075/Pictures/wasm-worktrees/pico2-wokwi/eval/picoemu/candidate/pico/pico.elf",
+      "elfSha256": "f2489eb1f9d2fa2e4551f101d0d4a82d7848a5a86109f36939a69306436a339c",
+      "elfSize": 2457876,
+      "machine": 40,
+      "firmwarePath": "/home/danish1075/Pictures/wasm-worktrees/pico2-wokwi/eval/picoemu/candidate/pico/pico.uf2",
+      "firmwareSha256": "ed93f20c68dfdfaecc39c872666605565c325ae39c9bed49aeabf627cf371da7",
+      "totalMs": 3581
+    },
+    "pico2": {
+      "fqbn": "rp2040:rp2040:rpipico2",
+      "elfPath": "/home/danish1075/Pictures/wasm-worktrees/pico2-wokwi/eval/picoemu/candidate/pico2/pico2.elf",
+      "elfSha256": "c3c7cf0468ea49dc7e369228d267b1147ef181de7f23b897e3deb522a4e29641",
+      "elfSize": 2374608,
+      "machine": 40,
+      "firmwarePath": "/home/danish1075/Pictures/wasm-worktrees/pico2-wokwi/eval/picoemu/candidate/pico2/pico2.uf2",
+      "firmwareSha256": "bc1492d667fe6b8176d1b33e7b0976a14c18bee91fef7ed3bcb1ab24cbcca87f",
+      "totalMs": 2106
+    }
+  },
+  "errors": []
+}

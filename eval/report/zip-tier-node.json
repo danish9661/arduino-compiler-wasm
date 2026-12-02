@@ -1,0 +1,218 @@
+{
+  "generatedAt": "2026-12-02T13:04:57.692Z",
+  "fixtureHashes": {
+    "valid": {
+      "bytes": 4868612,
+      "sha256": "33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8"
+    },
+    "traversal": {
+      "bytes": 4868769,
+      "sha256": "8daa316479db818368519078d95c49cf6517a3a6672ffd7bfc261416e47dacba"
+    },
+    "absolute": {
+      "bytes": 4868756,
+      "sha256": "0659a8ab293c2a604490a3e228b29b9f533973577f47db7332d4b918de289a15"
+    },
+    "symlink": {
+      "bytes": 4868612,
+      "sha256": "54580c5539f2b28c5bed8ef6c64f794e898f118a8edffbf9ad7edd3935d178ce"
+    }
+  },
+  "checks": [
+    {
+      "name": "deterministic AVR ZIP fixtures",
+      "ok": true,
+      "detail": {
+        "valid": {
+          "bytes": 4868612,
+          "sha256": "33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8"
+        },
+        "traversal": {
+          "bytes": 4868769,
+          "sha256": "8daa316479db818368519078d95c49cf6517a3a6672ffd7bfc261416e47dacba"
+        },
+        "absolute": {
+          "bytes": 4868756,
+          "sha256": "0659a8ab293c2a604490a3e228b29b9f533973577f47db7332d4b918de289a15"
+        },
+        "symlink": {
+          "bytes": 4868612,
+          "sha256": "54580c5539f2b28c5bed8ef6c64f794e898f118a8edffbf9ad7edd3935d178ce"
+        }
+      }
+    },
+    {
+      "name": "WebCrypto sha256(zipBytes)",
+      "ok": true,
+      "detail": {
+        "sha256": "33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8",
+        "bytes": 4868612
+      }
+    },
+    {
+      "name": "manifest tiers",
+      "ok": true,
+      "detail": {
+        "tiers": [
+          "zip",
+          "catalog",
+          "github"
+        ]
+      }
+    },
+    {
+      "name": "valid ZIP resolution with unmodified source",
+      "ok": true,
+      "detail": {
+        "name": "SoftwareSerial",
+        "version": "1.0",
+        "spec": "zip:sha256:33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8",
+        "zipSha256": "33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8",
+        "fileCount": 389,
+        "totalBytes": 28650395,
+        "tu": "src/SoftwareSerial.cpp",
+        "tuBytes": 13476,
+        "tuSha256": "f49b152375ede361c7475ac9a83d9fa23bef7f3c9c58c46ca036b1aa85cd65b0",
+        "mountedFiles": 772
+      }
+    },
+    {
+      "name": "wrong hash named refusal",
+      "ok": true,
+      "detail": {
+        "expected": "0000000000000000000000000000000000000000000000000000000000000000",
+        "actual": "33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8",
+        "code": "E_ZIP_HASH_MISMATCH"
+      }
+    },
+    {
+      "name": "path traversal + absolute path named refusals",
+      "ok": true,
+      "detail": {
+        "traversal": {
+          "code": "E_ZIP_PATH_TRAVERSAL",
+          "zipSha256": "8daa316479db818368519078d95c49cf6517a3a6672ffd7bfc261416e47dacba",
+          "name": "SoftwareSerial/../../escape.cpp"
+        },
+        "absolute": {
+          "code": "E_ZIP_ABSOLUTE_PATH",
+          "zipSha256": "0659a8ab293c2a604490a3e228b29b9f533973577f47db7332d4b918de289a15",
+          "name": "/tmp/absolute-escape.cpp"
+        }
+      }
+    },
+    {
+      "name": "symlink named refusal",
+      "ok": true,
+      "detail": {
+        "code": "E_ZIP_SYMLINK",
+        "zipSha256": "54580c5539f2b28c5bed8ef6c64f794e898f118a8edffbf9ad7edd3935d178ce",
+        "name": "SoftwareSerial/src/SoftwareSerial.h",
+        "mode": "0120000"
+      }
+    },
+    {
+      "name": "arch mismatch named error",
+      "ok": true,
+      "detail": {
+        "code": "E_ZIP_ARCH_MISMATCH",
+        "arch": "stm32"
+      }
+    },
+    {
+      "name": "duplicate library named refusal",
+      "ok": true,
+      "detail": {
+        "code": "E_DUPLICATE_LIBRARY",
+        "first": "SoftwareSerial@1.0",
+        "second": "zip:sha256:33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8"
+      }
+    },
+    {
+      "name": "missing tier handler named error",
+      "ok": true,
+      "detail": {
+        "code": "E_TIER_UNAVAILABLE",
+        "tier": "github"
+      }
+    },
+    {
+      "name": "object cache key + roundtrip",
+      "ok": true,
+      "detail": {
+        "backend": "memory only",
+        "key": "f49b152375ede361c7475ac9a83d9fa23bef7f3c9c58c46ca036b1aa85cd65b0:119382f74461193a33c14a517e2909d2da099d55f58f3e6940f11ea7d439333d",
+        "keySha256": "e9aab6fa83c25583ba4c7f05a236fc8bb86d3f031f2e04dc495381ef3ed2abc3"
+      }
+    },
+    {
+      "name": "corrupt member named error",
+      "ok": true,
+      "detail": {
+        "code": "E_ZIP_CRC_MISMATCH"
+      }
+    },
+    {
+      "name": "invalid UTF-8 ZIP name + source copies",
+      "ok": true,
+      "detail": {
+        "code": "E_ZIP_BAD_ENTRY",
+        "name": "MyLibÿlibrary.properties"
+      }
+    },
+    {
+      "name": "corrupt deflate named error",
+      "ok": true,
+      "detail": {
+        "code": "E_ZIP_CORRUPT"
+      }
+    }
+  ],
+  "valid": {
+    "name": "SoftwareSerial",
+    "version": "1.0",
+    "spec": "zip:sha256:33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8",
+    "zipSha256": "33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8",
+    "fileCount": 389,
+    "totalBytes": 28650395,
+    "tu": "src/SoftwareSerial.cpp",
+    "tuBytes": 13476,
+    "tuSha256": "f49b152375ede361c7475ac9a83d9fa23bef7f3c9c58c46ca036b1aa85cd65b0",
+    "mountedFiles": 772
+  },
+  "wrongHash": {
+    "expected": "0000000000000000000000000000000000000000000000000000000000000000",
+    "actual": "33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8",
+    "code": "E_ZIP_HASH_MISMATCH"
+  },
+  "traversal": {
+    "code": "E_ZIP_PATH_TRAVERSAL",
+    "zipSha256": "8daa316479db818368519078d95c49cf6517a3a6672ffd7bfc261416e47dacba",
+    "name": "SoftwareSerial/../../escape.cpp"
+  },
+  "absolute": {
+    "code": "E_ZIP_ABSOLUTE_PATH",
+    "zipSha256": "0659a8ab293c2a604490a3e228b29b9f533973577f47db7332d4b918de289a15",
+    "name": "/tmp/absolute-escape.cpp"
+  },
+  "symlink": {
+    "code": "E_ZIP_SYMLINK",
+    "zipSha256": "54580c5539f2b28c5bed8ef6c64f794e898f118a8edffbf9ad7edd3935d178ce",
+    "name": "SoftwareSerial/src/SoftwareSerial.h",
+    "mode": "0120000"
+  },
+  "duplicate": {
+    "code": "E_DUPLICATE_LIBRARY",
+    "first": "SoftwareSerial@1.0",
+    "second": "zip:sha256:33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8"
+  },
+  "cache": {
+    "backend": "memory only",
+    "key": "f49b152375ede361c7475ac9a83d9fa23bef7f3c9c58c46ca036b1aa85cd65b0:119382f74461193a33c14a517e2909d2da099d55f58f3e6940f11ea7d439333d",
+    "keySha256": "e9aab6fa83c25583ba4c7f05a236fc8bb86d3f031f2e04dc495381ef3ed2abc3"
+  },
+  "upstreamSourceEdits": 0,
+  "ready": false,
+  "l2Claim": "none — object compilation only, no engine run",
+  "passed": 14
+}

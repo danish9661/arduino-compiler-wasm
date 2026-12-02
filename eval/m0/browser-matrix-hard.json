@@ -1,0 +1,1843 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-29T08:47:47.097Z",
+  "base": "http://127.0.0.1:8795/",
+  "main": "/home/danish1075/Pictures/wasm-compiler",
+  "harnessNote": "Byte-pinned copy of main/web at /tmp/opencode/web-snapshot-hard served on :8795 (web-tree sha256 a82bc31caffea00edc8fcf1073265564ba33e1f1c711200d39a730c5a74a9cbc at copy time, identical to main/web at that moment). The long-lived :8791 server was started before another lane added the ESP32 LEDC overlay assets to main/web/esp32-assets.js, so it returns 404 for /packs/esp32/*-ledc-overlay.tar.br on every ESP32 build. The pinned server reads read-only packs/data from main and is the same unmodified dev-server/manifests/packs; no pack, core or library source was edited.",
+  "boards": [
+    {
+      "label": "uno",
+      "fqbn": "arduino:avr:uno"
+    },
+    {
+      "label": "pico",
+      "fqbn": "rp2040:rp2040:rpipico"
+    },
+    {
+      "label": "pico2",
+      "fqbn": "rp2040:rp2040:rpipico2"
+    },
+    {
+      "label": "f411",
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE"
+    },
+    {
+      "label": "f1",
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8"
+    },
+    {
+      "label": "esp32",
+      "fqbn": "esp32:esp32:esp32"
+    },
+    {
+      "label": "c3",
+      "fqbn": "esp32:esp32:esp32c3"
+    },
+    {
+      "label": "s3",
+      "fqbn": "esp32:esp32:esp32s3"
+    },
+    {
+      "label": "c6",
+      "fqbn": "esp32:esp32:esp32c6"
+    }
+  ],
+  "cases": [
+    "large-const-table",
+    "nested-templates",
+    "multi-tu-3files",
+    "five-libraries",
+    "interrupt-timer"
+  ],
+  "results": [
+    {
+      "board": "uno",
+      "fqbn": "arduino:avr:uno",
+      "sketch": "large-const-table",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 27844,
+      "elfSha256": "4887c690278343ed8eca9ac3d0356909e7d7683a5b2fa54a77c5903051176f7a",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 27844 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 2886,
+      "checkedAt": "2026-11-29T08:47:47.341Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "uno",
+      "fqbn": "arduino:avr:uno",
+      "sketch": "nested-templates",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 19508,
+      "elfSha256": "451de454a6d3b521398408988f4ac68a769f59c6fe05591c03a0d684e5be2d08",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 19508 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 2893,
+      "checkedAt": "2026-11-29T08:47:50.301Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "uno",
+      "fqbn": "arduino:avr:uno",
+      "sketch": "multi-tu-3files",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino",
+        "helper.h",
+        "helper.cpp"
+      ],
+      "ok": true,
+      "elfBytes": 24040,
+      "elfSha256": "48f2853e9a119e954a94d5f7a9c9521a66dbd3384f60f174c8c63b6844460114",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 24040 B",
+      "steps": [
+        "clang:0",
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 3215,
+      "checkedAt": "2026-11-29T08:47:53.263Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "uno",
+      "fqbn": "arduino:avr:uno",
+      "sketch": "five-libraries",
+      "requestedLibs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "libs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 25828,
+      "elfSha256": "a4b63a07f93f3736173a035cd062543f97297615bcd4ba9f40c1fdbea0a4d35f",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 25828 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [
+        "1. EEPROM@2.0",
+        "4. SPI@1.0",
+        "5. Wire@1.0",
+        "38. Time@1.6.1",
+        "90. Streaming@6.3.0"
+      ],
+      "elapsedMs": 3239,
+      "checkedAt": "2026-11-29T08:47:56.587Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "uno",
+      "fqbn": "arduino:avr:uno",
+      "sketch": "interrupt-timer",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 24092,
+      "elfSha256": "0121c4c31e9d31a318f1e2f04c9218b82e365788550f0160d61e59d7e9d89989",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 24092 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 2911,
+      "checkedAt": "2026-11-29T08:47:59.932Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "pico",
+      "fqbn": "rp2040:rp2040:rpipico",
+      "sketch": "large-const-table",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 2458964,
+      "elfSha256": "d1784f00ce29604ce1c1e97b72d7605594b1b1d8bfa1372137687e26f4e472bf",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 2458964 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 4198,
+      "checkedAt": "2026-11-29T08:48:02.935Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "pico",
+      "fqbn": "rp2040:rp2040:rpipico",
+      "sketch": "nested-templates",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 2458304,
+      "elfSha256": "60fe3269c2efd8a8b43a0d7848ae234d7c63aabc4d8666cb5bdbe282ee785d3a",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 2458304 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 3921,
+      "checkedAt": "2026-11-29T08:48:07.223Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "pico",
+      "fqbn": "rp2040:rp2040:rpipico",
+      "sketch": "multi-tu-3files",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino",
+        "helper.h",
+        "helper.cpp"
+      ],
+      "ok": true,
+      "elfBytes": 2459528,
+      "elfSha256": "fde0506c34df0083e9354c4b69d0a239a8b8ef26fc407bfc1a0e13ccf950fddc",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 2459528 B",
+      "steps": [
+        "clang:0",
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 4118,
+      "checkedAt": "2026-11-29T08:48:11.223Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "pico",
+      "fqbn": "rp2040:rp2040:rpipico",
+      "sketch": "five-libraries",
+      "requestedLibs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "libs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 2607056,
+      "elfSha256": "6d27dba3af11a344f63a6331f38f10188a233e938b146803e75a324c3193bab1",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 2607056 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [
+        "1. EEPROM@1.0",
+        "4. SPI@1.0",
+        "5. Wire@1.0",
+        "38. Time@1.6.1",
+        "90. Streaming@6.3.0"
+      ],
+      "elapsedMs": 4324,
+      "checkedAt": "2026-11-29T08:48:15.471Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "pico",
+      "fqbn": "rp2040:rp2040:rpipico",
+      "sketch": "interrupt-timer",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 2527880,
+      "elfSha256": "1a8d9e31b70d525afaa089606b9d07f06db8541848b28908ee443001d225e2c4",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 2527880 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 3890,
+      "checkedAt": "2026-11-29T08:48:19.875Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "pico2",
+      "fqbn": "rp2040:rp2040:rpipico2",
+      "sketch": "large-const-table",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 2449616,
+      "elfSha256": "58dee79639d49dc0b66d2c1262225650f59b3b92e6fc94e0398a63fbb2c73e33",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 2449616 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 5580,
+      "checkedAt": "2026-11-29T08:48:23.839Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "pico2",
+      "fqbn": "rp2040:rp2040:rpipico2",
+      "sketch": "nested-templates",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 2375088,
+      "elfSha256": "4c5d7743ca4ea66b4ed3d4c16cd314ff446620e33ca0c960d3350a9178c51495",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 2375088 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 4913,
+      "checkedAt": "2026-11-29T08:48:29.555Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "pico2",
+      "fqbn": "rp2040:rp2040:rpipico2",
+      "sketch": "multi-tu-3files",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino",
+        "helper.h",
+        "helper.cpp"
+      ],
+      "ok": true,
+      "elfBytes": 2376460,
+      "elfSha256": "0163821316dce796bec197537c462dee898aca1f57e8e4876f077d2b91d62962",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 2376460 B",
+      "steps": [
+        "clang:0",
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 5096,
+      "checkedAt": "2026-11-29T08:48:34.580Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "pico2",
+      "fqbn": "rp2040:rp2040:rpipico2",
+      "sketch": "five-libraries",
+      "requestedLibs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "libs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 2619416,
+      "elfSha256": "1af66054d57befd62152e9c582989bd4112cc26b951169b6f8a06a5a744bdd75",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 2619416 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [
+        "1. EEPROM@1.0",
+        "4. SPI@1.0",
+        "5. Wire@1.0",
+        "38. Time@1.6.1",
+        "90. Streaming@6.3.0"
+      ],
+      "elapsedMs": 4785,
+      "checkedAt": "2026-11-29T08:48:39.760Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "pico2",
+      "fqbn": "rp2040:rp2040:rpipico2",
+      "sketch": "interrupt-timer",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 2446824,
+      "elfSha256": "ea9abdc589cff4ee1df02d17b7857faafde403e0f9eda81e7eed4ad6e79a4bd7",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 2446824 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 4078,
+      "checkedAt": "2026-11-29T08:48:44.637Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "f411",
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "sketch": "large-const-table",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 156748,
+      "elfSha256": "77b7938fe4cfaee0f9ee946b611980a4467e017e73b667b1a459a8d17df00c57",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 156748 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 4164,
+      "checkedAt": "2026-11-29T08:48:48.811Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "f411",
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "sketch": "nested-templates",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 156664,
+      "elfSha256": "f5ac212c6a2b8f756ba664af0396ab0b81a0f05014c3946cdce881c742a4fb1c",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 156664 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 4332,
+      "checkedAt": "2026-11-29T08:48:53.059Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "f411",
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "sketch": "multi-tu-3files",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino",
+        "helper.h",
+        "helper.cpp"
+      ],
+      "ok": false,
+      "elfBytes": null,
+      "elfSha256": null,
+      "mergedBytes": null,
+      "firstStderrLine": "ld.lld: error: undefined symbol: gCounter",
+      "firstErrorLine": "ld.lld: error: undefined symbol: gCounter",
+      "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n",
+      "consoleErrors": [],
+      "error": {
+        "message": "ld.lld exited 1",
+        "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n"
+      },
+      "status": "FAILED · ld.lld exited 1",
+      "steps": [
+        "clang:0",
+        "ld.lld:1"
+      ],
+      "targetNote": "Real immutable CI core pack; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 3813,
+      "checkedAt": "2026-11-29T08:48:57.494Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "f411",
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "sketch": "five-libraries",
+      "requestedLibs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "libs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": false,
+      "elfBytes": null,
+      "elfSha256": null,
+      "mergedBytes": null,
+      "firstStderrLine": "ld.lld: error: undefined symbol: setTime(int, int, int, int, int, int)",
+      "firstErrorLine": "ld.lld: error: undefined symbol: setTime(int, int, int, int, int, int)",
+      "stderr": "ld.lld: error: undefined symbol: setTime(int, int, int, int, int, int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: hour()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: minute()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: second()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n",
+      "consoleErrors": [],
+      "error": {
+        "message": "ld.lld exited 1",
+        "stderr": "ld.lld: error: undefined symbol: setTime(int, int, int, int, int, int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: hour()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: minute()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: second()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n"
+      },
+      "status": "FAILED · ld.lld exited 1",
+      "steps": [
+        "clang:0",
+        "ld.lld:1"
+      ],
+      "targetNote": "Real immutable CI core pack; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [
+        "1. EEPROM@2.0.1",
+        "4. SPI@1.1.0",
+        "5. Wire@1.0.0",
+        "38. Time@1.6.1",
+        "90. Streaming@6.3.0"
+      ],
+      "elapsedMs": 4154,
+      "checkedAt": "2026-11-29T08:49:01.404Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "f411",
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "sketch": "interrupt-timer",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 159888,
+      "elfSha256": "30ec9b8d49e941550561bb41ebad3f16cbfafc901d647bf9302efbc7f771011a",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 159888 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 3920,
+      "checkedAt": "2026-11-29T08:49:05.669Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "f1",
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+      "sketch": "large-const-table",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 156280,
+      "elfSha256": "c1740d21dfb10eed25ca74961543db25614b5f6326998cde4e47bba74c1262b6",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 156280 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 3439,
+      "checkedAt": "2026-11-29T08:49:09.667Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "f1",
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+      "sketch": "nested-templates",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 156196,
+      "elfSha256": "640623f77d8e77210ce2b8735df2acfce2dbd98e66c31a0f6a37eb06268567bc",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 156196 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 3730,
+      "checkedAt": "2026-11-29T08:49:13.245Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "f1",
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+      "sketch": "multi-tu-3files",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino",
+        "helper.h",
+        "helper.cpp"
+      ],
+      "ok": false,
+      "elfBytes": null,
+      "elfSha256": null,
+      "mergedBytes": null,
+      "firstStderrLine": "ld.lld: error: undefined symbol: gCounter",
+      "firstErrorLine": "ld.lld: error: undefined symbol: gCounter",
+      "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n",
+      "consoleErrors": [],
+      "error": {
+        "message": "ld.lld exited 1",
+        "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n"
+      },
+      "status": "FAILED · ld.lld exited 1",
+      "steps": [
+        "clang:0",
+        "ld.lld:1"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 3794,
+      "checkedAt": "2026-11-29T08:49:17.062Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "f1",
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+      "sketch": "five-libraries",
+      "requestedLibs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "libs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": false,
+      "elfBytes": null,
+      "elfSha256": null,
+      "mergedBytes": null,
+      "firstStderrLine": "ld.lld: error: undefined symbol: setTime(int, int, int, int, int, int)",
+      "firstErrorLine": "ld.lld: error: undefined symbol: setTime(int, int, int, int, int, int)",
+      "stderr": "ld.lld: error: undefined symbol: setTime(int, int, int, int, int, int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: hour()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: minute()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: second()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n",
+      "consoleErrors": [],
+      "error": {
+        "message": "ld.lld exited 1",
+        "stderr": "ld.lld: error: undefined symbol: setTime(int, int, int, int, int, int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: hour()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: minute()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: second()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n"
+      },
+      "status": "FAILED · ld.lld exited 1",
+      "steps": [
+        "clang:0",
+        "ld.lld:1"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [
+        "1. EEPROM@2.0.1",
+        "4. SPI@1.1.0",
+        "5. Wire@1.0.0",
+        "38. Time@1.6.1",
+        "90. Streaming@6.3.0"
+      ],
+      "elapsedMs": 3690,
+      "checkedAt": "2026-11-29T08:49:20.948Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "f1",
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+      "sketch": "interrupt-timer",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 159428,
+      "elfSha256": "c4f8d5e6f1bbe3f0ab300944268968b5f5e1e506c4925b88eac74ea9ba1dca87",
+      "mergedBytes": null,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 159428 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 3837,
+      "checkedAt": "2026-11-29T08:49:24.700Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "esp32",
+      "fqbn": "esp32:esp32:esp32",
+      "sketch": "large-const-table",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 12640588,
+      "elfSha256": "1a693fbf9e8f22792c3e8b6efbb7e1e130b077a72109b6076edb6e31902e68cc",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 12640588 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 6278,
+      "checkedAt": "2026-11-29T08:49:28.618Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "esp32",
+      "fqbn": "esp32:esp32:esp32",
+      "sketch": "nested-templates",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 12631700,
+      "elfSha256": "1e3b4a6a015cb77e1f95fad61de2dc6dee303042dcddc7b7d43efbf8bf75a909",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 12631700 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 5538,
+      "checkedAt": "2026-11-29T08:49:34.991Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "esp32",
+      "fqbn": "esp32:esp32:esp32",
+      "sketch": "multi-tu-3files",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino",
+        "helper.h",
+        "helper.cpp"
+      ],
+      "ok": false,
+      "elfBytes": null,
+      "elfSha256": null,
+      "mergedBytes": null,
+      "firstStderrLine": "ld.lld: error: undefined symbol: gCounter",
+      "firstErrorLine": "ld.lld: error: undefined symbol: gCounter",
+      "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x14)\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x18)\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x20)\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x28)\n\nld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n",
+      "consoleErrors": [],
+      "error": {
+        "message": "ld.lld exited 1",
+        "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x14)\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x18)\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x20)\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x28)\n\nld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n"
+      },
+      "status": "FAILED · ld.lld exited 1",
+      "steps": [
+        "clang:0",
+        "ld.lld:1"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 5947,
+      "checkedAt": "2026-11-29T08:49:40.606Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "esp32",
+      "fqbn": "esp32:esp32:esp32",
+      "sketch": "five-libraries",
+      "requestedLibs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "libs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 12980324,
+      "elfSha256": "879f5a807342803a035a5af41eb16c4d838826f2971ef66c8d0df27aa4fabaa0",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 12980324 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [
+        "1. EEPROM@3.3.10",
+        "4. SPI@3.3.10",
+        "5. Wire@3.3.10",
+        "38. Time@1.6.1",
+        "90. Streaming@6.3.0"
+      ],
+      "elapsedMs": 7392,
+      "checkedAt": "2026-11-29T08:49:46.650Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "esp32",
+      "fqbn": "esp32:esp32:esp32",
+      "sketch": "interrupt-timer",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 12671664,
+      "elfSha256": "cb619d507106307eaba642983c03add011d4f9e99830914db39bea1f60d787cb",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 12671664 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 6735,
+      "checkedAt": "2026-11-29T08:49:54.160Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "c3",
+      "fqbn": "esp32:esp32:esp32c3",
+      "sketch": "large-const-table",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 10353276,
+      "elfSha256": "2076c85160674de9c50e0873fc937d34b89a73e993b967682c0f2c7755ae73e0",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 10353276 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 5832,
+      "checkedAt": "2026-11-29T08:50:00.987Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "c3",
+      "fqbn": "esp32:esp32:esp32c3",
+      "sketch": "nested-templates",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 10343052,
+      "elfSha256": "489281d9f4d87e13236bebebcefd6f8221dc9186200d369fa89861a983146ee4",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 10343052 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 6301,
+      "checkedAt": "2026-11-29T08:50:06.967Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "c3",
+      "fqbn": "esp32:esp32:esp32c3",
+      "sketch": "multi-tu-3files",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino",
+        "helper.h",
+        "helper.cpp"
+      ],
+      "ok": false,
+      "elfBytes": null,
+      "elfSha256": null,
+      "mergedBytes": null,
+      "firstStderrLine": "ld.lld: error: undefined symbol: gCounter",
+      "firstErrorLine": "ld.lld: error: undefined symbol: gCounter",
+      "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.ino:3\n>>>               /build/sketch.o:(setup())\n>>> referenced by sketch.ino:3\n>>>               /build/sketch.o:(setup())\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n",
+      "consoleErrors": [],
+      "error": {
+        "message": "ld.lld exited 1",
+        "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.ino:3\n>>>               /build/sketch.o:(setup())\n>>> referenced by sketch.ino:3\n>>>               /build/sketch.o:(setup())\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n"
+      },
+      "status": "FAILED · ld.lld exited 1",
+      "steps": [
+        "clang:0",
+        "ld.lld:1"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 6561,
+      "checkedAt": "2026-11-29T08:50:13.364Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "c3",
+      "fqbn": "esp32:esp32:esp32c3",
+      "sketch": "five-libraries",
+      "requestedLibs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "libs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 11430892,
+      "elfSha256": "0d83c7d7011f023114805ae3ca68a59ca3232e7f69023b18f687322720f2e627",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 11430892 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [
+        "1. EEPROM@3.3.10",
+        "4. SPI@3.3.10",
+        "5. Wire@3.3.10",
+        "38. Time@1.6.1",
+        "90. Streaming@6.3.0"
+      ],
+      "elapsedMs": 5502,
+      "checkedAt": "2026-11-29T08:50:20.079Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "c3",
+      "fqbn": "esp32:esp32:esp32c3",
+      "sketch": "interrupt-timer",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 10743164,
+      "elfSha256": "c7a211b42a310e46ecbc1aacd0e5c3f0bdbf5a53ebf2afdb5bea7c0c2e0aca6e",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 10743164 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "selectedLibs": [],
+      "elapsedMs": 5886,
+      "checkedAt": "2026-11-29T08:50:25.662Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "s3",
+      "fqbn": "esp32:esp32:esp32s3",
+      "sketch": "large-const-table",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 8067336,
+      "elfSha256": "4164b3451ee5c42b6e04974e8003d8f8a181b18d6e0c68d5d58c8704ec08f94b",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 8067336 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "selectedLibs": [],
+      "elapsedMs": 5376,
+      "checkedAt": "2026-11-29T08:50:31.659Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "s3",
+      "fqbn": "esp32:esp32:esp32s3",
+      "sketch": "nested-templates",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 8058448,
+      "elfSha256": "913a5b5c9246699a0e938815d5b3d17ede86897dc4e017c6d088bbb2bc5a94e8",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 8058448 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "selectedLibs": [],
+      "elapsedMs": 6426,
+      "checkedAt": "2026-11-29T08:50:37.179Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "s3",
+      "fqbn": "esp32:esp32:esp32s3",
+      "sketch": "multi-tu-3files",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino",
+        "helper.h",
+        "helper.cpp"
+      ],
+      "ok": false,
+      "elfBytes": null,
+      "elfSha256": null,
+      "mergedBytes": null,
+      "firstStderrLine": "ld.lld: error: undefined symbol: gCounter",
+      "firstErrorLine": "ld.lld: error: undefined symbol: gCounter",
+      "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x14)\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x18)\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x20)\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x28)\n\nld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n",
+      "consoleErrors": [],
+      "error": {
+        "message": "ld.lld exited 1",
+        "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x14)\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x18)\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x20)\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x28)\n\nld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n"
+      },
+      "status": "FAILED · ld.lld exited 1",
+      "steps": [
+        "clang:0",
+        "ld.lld:1"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "selectedLibs": [],
+      "elapsedMs": 5526,
+      "checkedAt": "2026-11-29T08:50:43.759Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "s3",
+      "fqbn": "esp32:esp32:esp32s3",
+      "sketch": "five-libraries",
+      "requestedLibs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "libs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 8856864,
+      "elfSha256": "1d0911a9af1ea891fb939488adc44ab9d1c8a19d45bf2adba124b276f4b4eb7d",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 8856864 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "selectedLibs": [
+        "1. EEPROM@3.3.10",
+        "4. SPI@3.3.10",
+        "5. Wire@3.3.10",
+        "38. Time@1.6.1",
+        "90. Streaming@6.3.0"
+      ],
+      "elapsedMs": 5574,
+      "checkedAt": "2026-11-29T08:50:49.367Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "s3",
+      "fqbn": "esp32:esp32:esp32s3",
+      "sketch": "interrupt-timer",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 8428460,
+      "elfSha256": "285f9cbd84ccd4ca32835d1015e9e4fe7969f9000164bd9ee403a1b7c8a05cab",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 8428460 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "selectedLibs": [],
+      "elapsedMs": 6614,
+      "checkedAt": "2026-11-29T08:50:55.019Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "c6",
+      "fqbn": "esp32:esp32:esp32c6",
+      "sketch": "large-const-table",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 10575948,
+      "elfSha256": "215339fa9ae0c673075317aea2908c4ae1269083030dc323b1dfcf5d94f95023",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 10575948 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "selectedLibs": [],
+      "elapsedMs": 5402,
+      "checkedAt": "2026-11-29T08:51:01.714Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "c6",
+      "fqbn": "esp32:esp32:esp32c6",
+      "sketch": "nested-templates",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 10565692,
+      "elfSha256": "eb3de32aeeba1c4518c6ae64b480736d044bd72488d5183adc6c9d84e5d3943e",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 10565692 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "selectedLibs": [],
+      "elapsedMs": 5440,
+      "checkedAt": "2026-11-29T08:51:07.197Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "c6",
+      "fqbn": "esp32:esp32:esp32c6",
+      "sketch": "multi-tu-3files",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino",
+        "helper.h",
+        "helper.cpp"
+      ],
+      "ok": false,
+      "elfBytes": null,
+      "elfSha256": null,
+      "mergedBytes": null,
+      "firstStderrLine": "ld.lld: error: undefined symbol: gCounter",
+      "firstErrorLine": "ld.lld: error: undefined symbol: gCounter",
+      "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.ino:3\n>>>               /build/sketch.o:(setup())\n>>> referenced by sketch.ino:3\n>>>               /build/sketch.o:(setup())\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n",
+      "consoleErrors": [],
+      "error": {
+        "message": "ld.lld exited 1",
+        "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.ino:3\n>>>               /build/sketch.o:(setup())\n>>> referenced by sketch.ino:3\n>>>               /build/sketch.o:(setup())\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n"
+      },
+      "status": "FAILED · ld.lld exited 1",
+      "steps": [
+        "clang:0",
+        "ld.lld:1"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "selectedLibs": [],
+      "elapsedMs": 5620,
+      "checkedAt": "2026-11-29T08:51:12.729Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "c6",
+      "fqbn": "esp32:esp32:esp32c6",
+      "sketch": "five-libraries",
+      "requestedLibs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "libs": [
+        "EEPROM",
+        "SPI",
+        "Wire",
+        "Time",
+        "Streaming"
+      ],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 11599080,
+      "elfSha256": "f4eafeb943e887b69ecbaa94f74e00d3a6c4d7e3ffffc22787a8ea0ee6288367",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 11599080 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "selectedLibs": [
+        "1. EEPROM@3.3.10",
+        "4. SPI@3.3.10",
+        "5. Wire@3.3.10",
+        "38. Time@1.6.1",
+        "90. Streaming@6.3.0"
+      ],
+      "elapsedMs": 5988,
+      "checkedAt": "2026-11-29T08:51:18.454Z",
+      "attempts": 1,
+      "priorAttempts": []
+    },
+    {
+      "board": "c6",
+      "fqbn": "esp32:esp32:esp32c6",
+      "sketch": "interrupt-timer",
+      "requestedLibs": [],
+      "libs": [],
+      "tabs": [
+        "sketch.ino"
+      ],
+      "ok": true,
+      "elfBytes": 10961388,
+      "elfSha256": "7d65d5961682f79acc7b867273de5835927cbfeb8b54b2a9cd45f83068d0c7a1",
+      "mergedBytes": 4194304,
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "consoleErrors": [],
+      "error": null,
+      "status": "ok · 10961388 B",
+      "steps": [
+        "clang:0",
+        "ld.lld:0",
+        "js:0"
+      ],
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "selectedLibs": [],
+      "elapsedMs": 6348,
+      "checkedAt": "2026-11-29T08:51:24.542Z",
+      "attempts": 1,
+      "priorAttempts": []
+    }
+  ],
+  "summary": {
+    "total": 45,
+    "ok": 37,
+    "failed": 8,
+    "harnessRetries": 0,
+    "perBoard": {
+      "uno": {
+        "total": 5,
+        "ok": 5,
+        "sketches": [
+          "large-const-table:ok",
+          "nested-templates:ok",
+          "multi-tu-3files:ok",
+          "five-libraries:ok",
+          "interrupt-timer:ok"
+        ]
+      },
+      "pico": {
+        "total": 5,
+        "ok": 5,
+        "sketches": [
+          "large-const-table:ok",
+          "nested-templates:ok",
+          "multi-tu-3files:ok",
+          "five-libraries:ok",
+          "interrupt-timer:ok"
+        ]
+      },
+      "pico2": {
+        "total": 5,
+        "ok": 5,
+        "sketches": [
+          "large-const-table:ok",
+          "nested-templates:ok",
+          "multi-tu-3files:ok",
+          "five-libraries:ok",
+          "interrupt-timer:ok"
+        ]
+      },
+      "f411": {
+        "total": 5,
+        "ok": 3,
+        "sketches": [
+          "large-const-table:ok",
+          "nested-templates:ok",
+          "multi-tu-3files:FAIL",
+          "five-libraries:FAIL",
+          "interrupt-timer:ok"
+        ]
+      },
+      "f1": {
+        "total": 5,
+        "ok": 3,
+        "sketches": [
+          "large-const-table:ok",
+          "nested-templates:ok",
+          "multi-tu-3files:FAIL",
+          "five-libraries:FAIL",
+          "interrupt-timer:ok"
+        ]
+      },
+      "esp32": {
+        "total": 5,
+        "ok": 4,
+        "sketches": [
+          "large-const-table:ok",
+          "nested-templates:ok",
+          "multi-tu-3files:FAIL",
+          "five-libraries:ok",
+          "interrupt-timer:ok"
+        ]
+      },
+      "c3": {
+        "total": 5,
+        "ok": 4,
+        "sketches": [
+          "large-const-table:ok",
+          "nested-templates:ok",
+          "multi-tu-3files:FAIL",
+          "five-libraries:ok",
+          "interrupt-timer:ok"
+        ]
+      },
+      "s3": {
+        "total": 5,
+        "ok": 4,
+        "sketches": [
+          "large-const-table:ok",
+          "nested-templates:ok",
+          "multi-tu-3files:FAIL",
+          "five-libraries:ok",
+          "interrupt-timer:ok"
+        ]
+      },
+      "c6": {
+        "total": 5,
+        "ok": 4,
+        "sketches": [
+          "large-const-table:ok",
+          "nested-templates:ok",
+          "multi-tu-3files:FAIL",
+          "five-libraries:ok",
+          "interrupt-timer:ok"
+        ]
+      }
+    },
+    "perSketch": {
+      "large-const-table": {
+        "total": 9,
+        "ok": 9
+      },
+      "nested-templates": {
+        "total": 9,
+        "ok": 9
+      },
+      "multi-tu-3files": {
+        "total": 9,
+        "ok": 3
+      },
+      "five-libraries": {
+        "total": 9,
+        "ok": 7
+      },
+      "interrupt-timer": {
+        "total": 9,
+        "ok": 9
+      }
+    },
+    "failures": [
+      {
+        "board": "f411",
+        "sketch": "multi-tu-3files",
+        "message": "ld.lld exited 1",
+        "firstStderrLine": "ld.lld: error: undefined symbol: gCounter",
+        "firstErrorLine": "ld.lld: error: undefined symbol: gCounter",
+        "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n"
+      },
+      {
+        "board": "f411",
+        "sketch": "five-libraries",
+        "message": "ld.lld exited 1",
+        "firstStderrLine": "ld.lld: error: undefined symbol: setTime(int, int, int, int, int, int)",
+        "firstErrorLine": "ld.lld: error: undefined symbol: setTime(int, int, int, int, int, int)",
+        "stderr": "ld.lld: error: undefined symbol: setTime(int, int, int, int, int, int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: hour()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: minute()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: second()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n"
+      },
+      {
+        "board": "f1",
+        "sketch": "multi-tu-3files",
+        "message": "ld.lld exited 1",
+        "firstStderrLine": "ld.lld: error: undefined symbol: gCounter",
+        "firstErrorLine": "ld.lld: error: undefined symbol: gCounter",
+        "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n"
+      },
+      {
+        "board": "f1",
+        "sketch": "five-libraries",
+        "message": "ld.lld exited 1",
+        "firstStderrLine": "ld.lld: error: undefined symbol: setTime(int, int, int, int, int, int)",
+        "firstErrorLine": "ld.lld: error: undefined symbol: setTime(int, int, int, int, int, int)",
+        "stderr": "ld.lld: error: undefined symbol: setTime(int, int, int, int, int, int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: hour()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: minute()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n\nld.lld: error: undefined symbol: second()\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n"
+      },
+      {
+        "board": "esp32",
+        "sketch": "multi-tu-3files",
+        "message": "ld.lld exited 1",
+        "firstStderrLine": "ld.lld: error: undefined symbol: gCounter",
+        "firstErrorLine": "ld.lld: error: undefined symbol: gCounter",
+        "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x14)\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x18)\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x20)\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x28)\n\nld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n"
+      },
+      {
+        "board": "c3",
+        "sketch": "multi-tu-3files",
+        "message": "ld.lld exited 1",
+        "firstStderrLine": "ld.lld: error: undefined symbol: gCounter",
+        "firstErrorLine": "ld.lld: error: undefined symbol: gCounter",
+        "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.ino:3\n>>>               /build/sketch.o:(setup())\n>>> referenced by sketch.ino:3\n>>>               /build/sketch.o:(setup())\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n"
+      },
+      {
+        "board": "s3",
+        "sketch": "multi-tu-3files",
+        "message": "ld.lld exited 1",
+        "firstStderrLine": "ld.lld: error: undefined symbol: gCounter",
+        "firstErrorLine": "ld.lld: error: undefined symbol: gCounter",
+        "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x14)\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x18)\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x20)\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(.literal._Z5setupv+0x28)\n\nld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n"
+      },
+      {
+        "board": "c6",
+        "sketch": "multi-tu-3files",
+        "message": "ld.lld exited 1",
+        "firstStderrLine": "ld.lld: error: undefined symbol: gCounter",
+        "firstErrorLine": "ld.lld: error: undefined symbol: gCounter",
+        "stderr": "ld.lld: error: undefined symbol: gCounter\n>>> referenced by sketch.ino:3\n>>>               /build/sketch.o:(setup())\n>>> referenced by sketch.ino:3\n>>>               /build/sketch.o:(setup())\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: compute(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: bump(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: error: undefined symbol: accumulate(int)\n>>> referenced by sketch.ino:4\n>>>               /build/sketch.o:(setup())\n\nld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n"
+      }
+    ]
+  }
+}

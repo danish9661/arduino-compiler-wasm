@@ -1,0 +1,4 @@
+/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32c6-2/core/firmware_msc_fat.c.o: \
+ /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/firmware_msc_fat.c \
+ /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/firmware_msc_fat.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/newlib/platform_include/stdio.h

@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "board": "pico",
+  "fqbn": "rp2040:rp2040:rpipico",
+  "generatedAt": "2026-11-29T02:34:51.281Z",
+  "provenance": "local deterministic replay of web/wasi.js + hash-pinned clang.wasm + main dist packs + main web/preprocess.js; NOT a compile service",
+  "inputs": {
+    "sketch": {
+      "path": "eval/picoemu/candidate/sketch.ino",
+      "sha256": "d35cfe8170a82b9867eef650ace0910e73698f7b51fd079e546a7f43aba405fb"
+    },
+    "preprocessed": {
+      "sha256": "14bd55ef1e69d2c99ec843b341f4a9cd34ffd74e1ca0a39ea97187a8016f1943",
+      "bytes": 247
+    },
+    "toolchain": {
+      "clang.wasm": {
+        "sha256": "7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5",
+        "verified": true
+      },
+      "bundle.json": {
+        "sha256": "1e44a685e60a73119c9ee33b4b547f7216877470485ac8cc47e93be1ef905bbd",
+        "verified": true
+      },
+      "include.tgz": {
+        "sha256": "0298d7c982208f1d78fb7b3cb39980fa993218858a4c7b7ec6ba19695fb31c1d",
+        "verified": true
+      }
+    },
+    "packs": {
+      "full": {
+        "sha256": "f7348fdfe73e788bf781e5b0803111441bfba4b6de85e9b566d0ccc4f61482db",
+        "verified": true
+      },
+      "pruned": {
+        "sha256": "bed96fbfd2e84715e1b1a2c65dc8a1741e36f143b9ae818f3ec960986776e587",
+        "verified": true
+      }
+    },
+    "plan": {
+      "sha256": "e40daf3153ccc8a4db645128b3008f377dc17c8fce0ae581b33dcdbc3a2fde32",
+      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
+      "steps": [
+        "sketch:clang",
+        "link:ld.lld",
+        "objcopy:llvm-objcopy"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "name": "clang (plan.json) -> sketch.o",
+      "exit": 0,
+      "argc": 222,
+      "objectBytes": 14528,
+      "objectSha256": "55bacc3e869091ff47af118cbce04bbd92e59973c3dcbf95335226340e35dc75",
+      "stderrTail": "specification '__attribute__((nothrow))' [-Wmissing-exception-spec]\n   66 | extern void *_calloc_r (struct _reent *, size_t, size_t);\n      |              ^                                          \n      |                                                          __attribute__((nothrow))\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/stdlib.h:297:8: note: previous declaration is here\n  297 | void *  _calloc_r (struct _reent *, size_t, size_t) _NOTHROW;\n      |         ^\n33 warnings generated.\n"
+    },
+    {
+      "name": "ld.lld (plan.json) -> app.elf",
+      "exit": 0,
+      "argc": 283,
+      "elfBytes": 2457876,
+      "elfSha256": "f2489eb1f9d2fa2e4551f101d0d4a82d7848a5a86109f36939a69306436a339c",
+      "stderrTail": ""
+    }
+  ],
+  "artifact": {
+    "elfBytes": 2457876,
+    "elfSha256": "f2489eb1f9d2fa2e4551f101d0d4a82d7848a5a86109f36939a69306436a339c",
+    "uf2Bytes": 141824,
+    "uf2Sha256": "ed93f20c68dfdfaecc39c872666605565c325ae39c9bed49aeabf627cf371da7",
+    "uf2FamilyId": "e48bff56"
+  },
+  "recordedBrowser": {
+    "elfSha256": "f2489eb1f9d2fa2e4551f101d0d4a82d7848a5a86109f36939a69306436a339c",
+    "uf2Sha256": "ed93f20c68dfdfaecc39c872666605565c325ae39c9bed49aeabf627cf371da7"
+  },
+  "match": {
+    "elf": true,
+    "uf2": true
+  }
+}

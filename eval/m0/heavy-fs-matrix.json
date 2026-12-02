@@ -1,0 +1,936 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-29T13:00:27.664Z",
+  "provenance": {
+    "honesty": "Compile artifacts only. No engine run, no L2, no board/family-ready claim. No fabrication.",
+    "uiBase": "http://127.0.0.1:8792/",
+    "uiSource": "externally started server",
+    "pinTreeSha256": "24ab1d5d3328687555c0586862ca992f50b7479635de7bcbbedcbee826abb1b8",
+    "pinManifest": "<worktree>/eval/m0/web-pin-manifest.json",
+    "mainWebTreeShaAtStart": "57326b1b53dec6f590bbcccb52861d97a5b8186b7cdf8959c3d38841a5c53338",
+    "mainWebTreeShaAtEnd": "57326b1b53dec6f590bbcccb52861d97a5b8186b7cdf8959c3d38841a5c53338",
+    "mainWebUnchangedDuringRun": true,
+    "note8791": "Requested port 8791 was occupied by another lane's pinned server at test start; this run used an isolated byte-pinned server instead. Pin is byte-identical to current main/web.",
+    "manifestSha256": [
+      {
+        "fqbn": "arduino:avr:uno",
+        "file": "data/fqbns/arduino-avr-uno/libraries.json",
+        "sha256": "46169e29cd03c3411edad11d8520894ca52ee24173de6cd80c1799151924dae5"
+      },
+      {
+        "fqbn": "arduino:avr:nano:cpu=atmega328old",
+        "file": "data/fqbns/arduino-avr-nano-cpu-atmega328old/libraries.json",
+        "sha256": "06600333fe593cb964c6317c2dd676b46788fef0de6b42f07320743ec651d187"
+      },
+      {
+        "fqbn": "arduino:avr:mega:cpu=atmega2560",
+        "file": "data/fqbns/arduino-avr-mega-cpu-atmega2560/libraries.json",
+        "sha256": "d53977ad5004a92ec6d1c4371cf58f6ecbe88566baba40719c6c386f6d1d41d7"
+      },
+      {
+        "fqbn": "arduino:avr:leonardo",
+        "file": "data/fqbns/arduino-avr-leonardo/libraries.json",
+        "sha256": "5fd5e6256bc628f37496b7ce2d1d0610158b673c5cc42c87b5b458a12f396f15"
+      },
+      {
+        "fqbn": "rp2040:rp2040:rpipico",
+        "file": "data/fqbns/rp2040-rp2040-rpipico/libraries.json",
+        "sha256": "15dc42664a32300bb15dd419dbddc7c088ac5002a118010bea70e7d2932f56a2"
+      },
+      {
+        "fqbn": "rp2040:rp2040:rpipicow",
+        "file": "data/fqbns/rp2040-rp2040-rpipicow/libraries.json",
+        "sha256": "62474b3d12219681f1c377dce326c40109ac85f3b32d00451cdbf013bc9ac24e"
+      },
+      {
+        "fqbn": "rp2040:rp2040:rpipico2",
+        "file": "data/fqbns/rp2040-rp2040-rpipico2/libraries.json",
+        "sha256": "9876b78ce8ca505ba7cef4e3c008c89409349e8e853bc1f5a5ff3924920cf269"
+      },
+      {
+        "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+        "file": "data/fqbns/rp2040-rp2040-rpipico2-arch-riscv/libraries.json",
+        "sha256": "4bb1a741d77638c2eb3223be64d476644164a9f60ce422f40b9457931aae4145"
+      },
+      {
+        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+        "file": "data/fqbns/stm32-genf1-bluepill-f103c8/libraries.json",
+        "sha256": "747c8247befa3bb898ea6cd7ab1a077a63fc0b404511ed28e13e2dd586575534"
+      },
+      {
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "file": "data/fqbns/stm32-nucleo64-nucleo-f411re/libraries.json",
+        "sha256": "fa4185fa18caa0915d97639a823e8e6832cbc457d34cccaea6b6c9020ff67e5c"
+      },
+      {
+        "fqbn": "esp32:esp32:esp32",
+        "file": "data/fqbns/esp32-esp32-esp32/libraries.json",
+        "sha256": "fcbacd6d1c932d26dea44204bb3b4327e74f3ef66590cf98018afa2a20e3f53f"
+      },
+      {
+        "fqbn": "esp32:esp32:esp32s3",
+        "file": "data/fqbns/esp32-esp32-esp32s3/libraries.json",
+        "sha256": "ca640bec1101524884659f5a384ea1e9617c4f2551ebb186c1811298ff0faeda"
+      },
+      {
+        "fqbn": "esp32:esp32:esp32c3",
+        "file": "data/fqbns/esp32-esp32-esp32c3/libraries.json",
+        "sha256": "0f4479ab7d626db7e1eede680a2d86deb9ea4e033bdb4db9b8dd2c8da4830337"
+      },
+      {
+        "fqbn": "esp32:esp32:esp32c6",
+        "file": "data/fqbns/esp32-esp32-esp32c6/libraries.json",
+        "sha256": "a6173f949c61c11be4c963496202f91430ace805537bb3aff202810bc89a9a5e"
+      }
+    ],
+    "esp32FsCatalogSha256": "722fd842e0fc9fdf33d895758b070ac8adc121a8b6e9d214c1e63fa54ae76107",
+    "boardOptionsSha256": "50d24a72d01d16d278894e4612b2529d7eea49358a2b44a12376f70d0529445d"
+  },
+  "staticFindings": {
+    "nimbleRowsAcrossAllManifests": [],
+    "partitionSchemes": {
+      "esp32:esp32:esp32": {
+        "total": 20,
+        "harvested": [
+          "default"
+        ],
+        "nonDefaultHarvested": [],
+        "sampleNonDefault": [
+          {
+            "value": "defaultffat",
+            "harvested": false,
+            "reason": "no harvested partition blob for default_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+          },
+          {
+            "value": "default_8MB",
+            "harvested": false,
+            "reason": "no harvested partition blob for default_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+          },
+          {
+            "value": "minimal",
+            "harvested": false,
+            "reason": "no harvested partition blob for minimal in any ESP32 pack; only default is harvested; no blob was fabricated"
+          }
+        ]
+      },
+      "esp32:esp32:esp32c3": {
+        "total": 19,
+        "harvested": [
+          "default"
+        ],
+        "nonDefaultHarvested": [],
+        "sampleNonDefault": [
+          {
+            "value": "defaultffat",
+            "harvested": false,
+            "reason": "no harvested partition blob for default_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+          },
+          {
+            "value": "default_8MB",
+            "harvested": false,
+            "reason": "no harvested partition blob for default_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+          },
+          {
+            "value": "minimal",
+            "harvested": false,
+            "reason": "no harvested partition blob for minimal in any ESP32 pack; only default is harvested; no blob was fabricated"
+          }
+        ]
+      },
+      "esp32:esp32:esp32c6": {
+        "total": 23,
+        "harvested": [
+          "default"
+        ],
+        "nonDefaultHarvested": [],
+        "sampleNonDefault": [
+          {
+            "value": "defaultffat",
+            "harvested": false,
+            "reason": "no harvested partition blob for default_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+          },
+          {
+            "value": "default_8MB",
+            "harvested": false,
+            "reason": "no harvested partition blob for default_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+          },
+          {
+            "value": "minimal",
+            "harvested": false,
+            "reason": "no harvested partition blob for minimal in any ESP32 pack; only default is harvested; no blob was fabricated"
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "nimble-heavy-table",
+      "board": "esp32:esp32:esp32c3",
+      "case": "nimble-heavy",
+      "ok": true,
+      "status": "honest-absence-no-packed-row",
+      "expectation": "no NimBLE row exists in the 100-row table; no status row is selectable; no fabrication",
+      "verdict": "honest-absence-confirmed",
+      "firstStderr": "no NimBLE row in 100-row table (100 rows); DOM filter 'NimBLE' -> 0 row(s)",
+      "firstErrorLine": null,
+      "artifact": null,
+      "merged": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "staticMatches": [],
+      "manifest": "data/fqbns/esp32-esp32-esp32c3/libraries.json",
+      "manifestSha256": "0f4479ab7d626db7e1eede680a2d86deb9ea4e033bdb4db9b8dd2c8da4830337",
+      "domFilter": {
+        "rows": [],
+        "checkboxes": 0,
+        "count": "100 canonical rows · packed 75 · installable-not-packed 8 · not-applicable-to-family 17 · showing 0"
+      },
+      "buildAttempted": false,
+      "note": "no fabricated pack or status row; no build claim"
+    },
+    {
+      "id": "nimble-heavy-table",
+      "board": "esp32:esp32:esp32c6",
+      "case": "nimble-heavy",
+      "ok": true,
+      "status": "honest-absence-no-packed-row",
+      "expectation": "no NimBLE row exists in the 100-row table; no status row is selectable; no fabrication",
+      "verdict": "honest-absence-confirmed",
+      "firstStderr": "no NimBLE row in 100-row table (100 rows); DOM filter 'NimBLE' -> 0 row(s)",
+      "firstErrorLine": null,
+      "artifact": null,
+      "merged": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "staticMatches": [],
+      "manifest": "data/fqbns/esp32-esp32-esp32c6/libraries.json",
+      "manifestSha256": "a6173f949c61c11be4c963496202f91430ace805537bb3aff202810bc89a9a5e",
+      "domFilter": {
+        "rows": [],
+        "checkboxes": 0,
+        "count": "100 canonical rows · packed 72 · installable-not-packed 11 · not-applicable-to-family 17 · showing 0"
+      },
+      "buildAttempted": false,
+      "note": "no fabricated pack or status row; no build claim"
+    },
+    {
+      "id": "nimble-heavy-core-headers",
+      "board": "esp32:esp32:esp32c3",
+      "case": "nimble-heavy",
+      "ok": false,
+      "status": "clang-failed",
+      "expectation": "document the real outcome of a sketch using ESP32 core NimBLE-backed BLE headers",
+      "verdict": "real-limitation-confirmed-no-core-BLE-headers",
+      "firstStderr": "clang (ESP32 plan) → sketch.o: main.ino:2:10: fatal error: 'BLEDevice.h' file not found\n    2 | #include <BLEDevice.h>\n      |          ^~~~~~~~~~~~~\n1 error generated.\n",
+      "firstErrorLine": "clang (ESP32 plan) → sketch.o: main.ino:2:10: fatal error: 'BLEDevice.h' file not found",
+      "artifact": null,
+      "merged": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "sketch": "BLEDevice/BLEServer/BLECharacteristic/BLEAdvertising (core NimBLE-backed API)",
+      "libraryRowSelected": null,
+      "ui": {
+        "named": {
+          "code": null,
+          "text": "",
+          "hidden": true
+        },
+        "artifactShown": false,
+        "buttons": {
+          "all": {
+            "disabled": true,
+            "hidden": false
+          },
+          "elf": {
+            "disabled": true,
+            "hidden": false
+          },
+          "merged": {
+            "disabled": true,
+            "hidden": false
+          },
+          "fs": {
+            "disabled": true,
+            "hidden": true
+          }
+        }
+      }
+    },
+    {
+      "id": "nimble-heavy-core-headers",
+      "board": "esp32:esp32:esp32c6",
+      "case": "nimble-heavy",
+      "ok": false,
+      "status": "clang-failed",
+      "expectation": "document the real outcome of a sketch using ESP32 core NimBLE-backed BLE headers",
+      "verdict": "real-limitation-confirmed-no-core-BLE-headers",
+      "firstStderr": "clang (ESP32 plan) → sketch.o: main.ino:2:10: fatal error: 'BLEDevice.h' file not found\n    2 | #include <BLEDevice.h>\n      |          ^~~~~~~~~~~~~\n1 error generated.\n",
+      "firstErrorLine": "clang (ESP32 plan) → sketch.o: main.ino:2:10: fatal error: 'BLEDevice.h' file not found",
+      "artifact": null,
+      "merged": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "sketch": "BLEDevice/BLEServer/BLECharacteristic/BLEAdvertising (core NimBLE-backed API)",
+      "libraryRowSelected": null,
+      "ui": {
+        "named": {
+          "code": null,
+          "text": "",
+          "hidden": true
+        },
+        "artifactShown": false,
+        "buttons": {
+          "all": {
+            "disabled": true,
+            "hidden": false
+          },
+          "elf": {
+            "disabled": true,
+            "hidden": false
+          },
+          "merged": {
+            "disabled": true,
+            "hidden": false
+          },
+          "fs": {
+            "disabled": true,
+            "hidden": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ble-heavy-arduinoble",
+      "board": "esp32:esp32:esp32c3",
+      "case": "nimble-heavy (real packed BLE alternative)",
+      "ok": true,
+      "status": "built",
+      "expectation": "a real packed BLE library row (ArduinoBLE) builds a heavy BLE sketch",
+      "verdict": "built-from-real-pack",
+      "firstStderr": "ld.lld (ESP32 plan) → app.elf: ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n",
+      "firstErrorLine": null,
+      "artifact": {
+        "name": "c3.elf",
+        "bytes": 11384796,
+        "sha256": "30381bf9975ef7a3d342fb478b4bf131a24402dc4a7fe4ab3281e8f6e5f004aa"
+      },
+      "merged": {
+        "name": "c3-merged.bin",
+        "bytes": 4194304,
+        "sha256": "4ec514dfd0ab95991413e8d294651c1a9612af60acc953b5a564e01df3e537fb",
+        "fs": null,
+        "placed": [
+          "0x0 19520 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 524048 B"
+        ]
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "packedRow": {
+        "name": "ArduinoBLE",
+        "rank": 53,
+        "status": "packed",
+        "version": "2.1.1",
+        "sha256": "ec8d1abd93ce316fbeafade0e38dabe9e4a64e9c741cd415c17de44bc61f1990",
+        "bytes": 240969,
+        "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+        "path": "dist/packs/libs/esp32/esp32-esp32-esp32c3/ArduinoBLE/2.1.1/cb661e7bf54c/pack.tar.br"
+      },
+      "selectedLibs": [
+        "ArduinoBLE@2.1.1"
+      ],
+      "ui": {
+        "named": {
+          "code": null,
+          "text": "",
+          "hidden": true
+        },
+        "artifactShown": true,
+        "buttons": {
+          "all": {
+            "disabled": false,
+            "hidden": false
+          },
+          "elf": {
+            "disabled": false,
+            "hidden": false
+          },
+          "merged": {
+            "disabled": false,
+            "hidden": false
+          },
+          "fs": {
+            "disabled": true,
+            "hidden": true
+          }
+        }
+      },
+      "note": "ArduinoBLE is a different library than NimBLE; no NimBLE row exists"
+    },
+    {
+      "id": "ble-heavy-arduinoble",
+      "board": "esp32:esp32:esp32c6",
+      "case": "nimble-heavy (real packed BLE alternative)",
+      "ok": true,
+      "status": "built",
+      "expectation": "a real packed BLE library row (ArduinoBLE) builds a heavy BLE sketch",
+      "verdict": "built-from-real-pack",
+      "firstStderr": "ld.lld (ESP32 plan) → app.elf: ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n",
+      "firstErrorLine": null,
+      "artifact": {
+        "name": "c6.elf",
+        "bytes": 11990464,
+        "sha256": "7d9cc892d999bea7f97e1e3958a6569f0288bf37fd7cf442f856763c2f1bc0b8"
+      },
+      "merged": {
+        "name": "c6-merged.bin",
+        "bytes": 4194304,
+        "sha256": "890d51db80303f4a3f4c8db321864831f04d23975be23aff7d4118961ba8425a",
+        "fs": null,
+        "placed": [
+          "0x0 20976 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 636176 B"
+        ]
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "packedRow": {
+        "name": "ArduinoBLE",
+        "rank": 53,
+        "status": "packed",
+        "version": "2.1.1",
+        "sha256": "50eda1221da01541a3f85338b0317a5e49756d5e80c73e57c9905ad3e5d6692b",
+        "bytes": 241592,
+        "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+        "path": "dist/packs/libs/esp32/esp32-esp32-esp32c6/ArduinoBLE/2.1.1/cb661e7bf54c/pack.tar.br"
+      },
+      "selectedLibs": [
+        "ArduinoBLE@2.1.1"
+      ],
+      "ui": {
+        "named": {
+          "code": null,
+          "text": "",
+          "hidden": true
+        },
+        "artifactShown": true,
+        "buttons": {
+          "all": {
+            "disabled": false,
+            "hidden": false
+          },
+          "elf": {
+            "disabled": false,
+            "hidden": false
+          },
+          "merged": {
+            "disabled": false,
+            "hidden": false
+          },
+          "fs": {
+            "disabled": true,
+            "hidden": true
+          }
+        }
+      },
+      "note": "ArduinoBLE is a different library than NimBLE; no NimBLE row exists"
+    },
+    {
+      "id": "big-json",
+      "board": "arduino:avr:uno",
+      "case": "big-json",
+      "ok": false,
+      "status": "build-failed",
+      "expectation": "packed ArduinoJson row + 4096-byte StaticJsonDocument builds",
+      "verdict": "real-pack-failure",
+      "firstStderr": "clang (plan.json) → sketch.o: In file included from main.ino:2:\nIn file included from /include/ArduinoJson/ArduinoJson.h:9:\n/include/ArduinoJson/ArduinoJson.hpp:11:10: fatal error: 'ArduinoJson/Configuration.hpp' file not found\n   11 | #include \"ArduinoJson/Configuration.hpp\"\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+      "firstErrorLine": "/include/ArduinoJson/ArduinoJson.hpp:11:10: fatal error: 'ArduinoJson/Configuration.hpp' file not found",
+      "artifact": null,
+      "merged": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "packedRow": {
+        "name": "ArduinoJson",
+        "rank": 17,
+        "status": "packed",
+        "version": "7.4.3",
+        "sha256": "c5bfc817110b9d04e230c5a29b35d98f9df67bd741f32b326187683749458443",
+        "bytes": 61726,
+        "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+        "path": "eval/pack100/packs/arduino-avr-uno/ArduinoJson@7.4.3@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br"
+      },
+      "selectedLibs": [
+        "EEPROM@2.0",
+        "SPI@1.0",
+        "Wire@1.0",
+        "Servo@1.3.0",
+        "LiquidCrystal@1.0.7",
+        "Stepper@1.1.3",
+        "Adafruit BusIO@1.17.4",
+        "RTClib@2.1.4",
+        "ArduinoJson@7.4.3"
+      ],
+      "sketch": {
+        "staticDocBytes": 4096,
+        "payloadItems": 48,
+        "payloadBytes": 1854
+      },
+      "ui": {
+        "named": {
+          "code": null,
+          "text": "",
+          "hidden": true
+        },
+        "artifactShown": false,
+        "buttons": {
+          "all": {
+            "disabled": true,
+            "hidden": false
+          },
+          "elf": {
+            "disabled": true,
+            "hidden": false
+          },
+          "merged": {
+            "disabled": true,
+            "hidden": false
+          },
+          "fs": {
+            "disabled": true,
+            "hidden": true
+          }
+        }
+      }
+    },
+    {
+      "id": "big-json",
+      "board": "rp2040:rp2040:rpipico",
+      "case": "big-json",
+      "ok": true,
+      "status": "built",
+      "expectation": "packed ArduinoJson row + 4096-byte StaticJsonDocument builds",
+      "verdict": "built-from-real-pack",
+      "firstStderr": "clang (plan.json) → sketch.o: In file included from <built-in>:482:\n<command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-redefined]\n    1 | #define __INT32_TYPE__ long int\n      |         ^\n<built-in>:280:9: note: previous definition is here\n  280 | #define __INT32_TYPE__ int\n      |         ^\nIn file included from <built-in>:482:\n<command line>:2:9: warning: '__UINT32_TYPE__' macro redefined [-Wmacro-redefined]\n    2 | #define __UINT32_TYPE__ long unsigned int\n      |         ^\n<built-in>:308:9: note: previous definition is here\n  308 | #define __UINT32_TYPE__ unsigned int\n      |         ^\nIn file included from <built-in>:482:\n<command line>:124:9: warning: 'F_CPU' macro redefined [-Wmacro-redefined]\n  124 | #define F_CPU 16000000L\n      |         ^\n<command line>:123:9: note: previous definition is here\n  123 | #define F_CPU 200000000L\n      |         ^\nIn file included from /build/sketch.cpp:1:\nIn file included from /include/cores/rp2040/Arduino.h:28:\nIn file included from /include/cores/rp2040/api/ArduinoAPI.h:2:\nIn file included from /include/cores/rp2040/api/../../../ArduinoCore-API/api/ArduinoAPI.h:29:\nIn file included from /include/cores/rp2040/api/../../../ArduinoCore-API/api/Interrupts.h:27:\n/include/cores/rp2040/api/../../../ArduinoCore-API/api/Common.h:111:5: warning: 'main' should not be 'extern \"C\"' [-Wmain]\n  111 | int main() __attribute__((weak));\n      |     ^\nIn file included from /build/sketch.cpp:1:\nIn file included from /include/cores/rp2040/Arduino.h:28:\nIn file included from /include/cores/rp2040/api/ArduinoAPI.h:2:\nIn file included from /include/cores/rp2040/api/../../../ArduinoCore-API/api/ArduinoAPI.h:30:\nIn file included from /include/cores/rp2040/api/../../../ArduinoCore-API/api/IPAddress.h:26:\nIn file included from /include/pico-sdk/lib/lwip/src/include/lwip/init.h:40:\nIn file included from /include/pico-sdk/lib/lwip/src/include/lwip/opt.h:52:\nIn file included from /include/pico-sdk/lib/lwip/src/include/lwip/debug.h:40:\nIn file included from /include/pico-sdk/lib/lwip/src/include/lwip/arch.h:48:\nIn file included from /include/pico-sdk/src/rp2_common/pico_lwip/include/arch/cc.h:35:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/sys/time.h:45:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/sys/types.h:49:\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/machine/endian.h:17:9: warning: 'LITTLE_ENDIAN' macro redefined [-Wmacro-redefined]\n   17 | #define LITTLE_ENDIAN   _LITTLE_ENDIAN\n      |         ^\n/include/pico-sdk/lib/lwip/src/include/lwip/arch.h:41:9: note: previous definition is here\n   41 | #define LITTLE_ENDIAN 1234\n      |         ^\nIn file included from /build/sketch.cpp:1:\nIn file included from /include/cores/rp2040/Arduino.h:28:\nIn file included from /include/cores/rp2040/api/ArduinoAPI.h:2:\nIn file included from /include/cores/rp2040/api/../../../ArduinoCore-API/api/ArduinoAPI.h:30:\nIn file included from /include/cores/rp2040/api/../../../ArduinoCore-API/api/IPAddress.h:26:\nIn file included from /include/pico-sdk/lib/lwip/src/include/lwip/init.h:40:\nIn file included from /include/pico-sdk/lib/lwip/src/include/lwip/opt.h:52:\nIn file included from /include/pico-sdk/lib/lwip/src/include/lwip/debug.h:40:\nIn file included from /include/pico-sdk/lib/lwip/src/include/lwip/arch.h:48:\nIn file included from /include/pico-sdk/src/rp2_common/pico_lwip/include/arch/cc.h:35:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/sys/time.h:45:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/sys/types.h:49:\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/machine/endian.h:18:9: warning: 'BIG_ENDIAN' macro redefined [-Wmacro-redefined]\n   18 | #define BIG_ENDIAN      _BIG_ENDIAN\n      |         ^\n/include/pico-sdk/lib/lwip/src/include/lwip/arch.h:45:9: note: previous definition is here\n   45 | #define BIG_ENDIAN 4321\n      |         ^\nIn file included from /build/sketch.cpp:1:\nIn file included from /include/cores/rp2040/Arduino.h:28:\nIn file included from /include/cores/rp2040/api/ArduinoAPI.h:2:\nIn file included from /include/cores/rp2040/api/../../../ArduinoCore-API/api/ArduinoAPI.h:47:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/math.h:36:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/cmath:49:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/bits/cpp_type_traits.h:42:\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/type_traits:1936:12: warning: keyword '__make_unsigned' will be made available as an identifier for the remainder of the translation unit [-Wkeyword-compat]\n 1936 |     struct __make_unsigned\n      |            ^\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/type_traits:2107:12: warning: keyword '__make_signed' will be made available as an identifier for the remainder of the translation unit [-Wkeyword-compat]\n 2107 |     struct __make_signed\n      |            ^\nIn file included from /build/sketch.cpp:1:\nIn file included from /include/cores/rp2040/Arduino.h:28:\nIn file included from /include/cores/rp2040/api/ArduinoAPI.h:2:\nIn file included from /include/cores/rp2040/api/../../../ArduinoCore-API/api/ArduinoAPI.h:47:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/math.h:36:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/cmath:49:\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/bits/cpp_type_traits.h:374:12: warning: keyword '__is_arithmetic' will be made available as an identifier for the remainder of the translation unit [-Wkeyword-compat]\n  374 |     struct __is_arithmetic\n      |            ^\nIn file included from /build/sketch.cpp:1:\nIn file included from /include/cores/rp2040/Arduino.h:28:\nIn file included from /include/cores/rp2040/api/ArduinoAPI.h:2:\nIn file included from /include/cores/rp2040/api/../../../ArduinoCore-API/api/ArduinoAPI.h:47:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/math.h:36:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/cmath:3913:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/bits/specfun.h:44:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/bits/stl_algobase.h:62:\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/ext/numeric_traits.h:72:25: warning: keyword '__is_signed' will be made available as an identifier for the remainder of the translation unit [-Wkeyword-compat]\n   72 |       static const bool __is_signed = (_Value)(-1) < 0;\n      |                         ^\nIn file included from /build/sketch.cpp:1:\nIn file included from /include/cores/rp2040/Arduino.h:28:\nIn file included from /include/cores/rp2040/api/ArduinoAPI.h:2:\nIn file included from /include/cores/rp2040/api/../../../ArduinoCore-API/api/ArduinoAPI.h:47:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/math.h:36:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/cmath:3913:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/bits/specfun.h:44:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/bits/stl_algobase.h:66:\nIn file included from /include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/bits/stl_iterator.h:75:\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:101:18: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  101 |   __attribute__((__externally_visible__, __malloc__));\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:104:18: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  104 |   __attribute__((__externally_visible__, __malloc__));\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:106:18: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  106 |   __attribute__((__externally_visible__));\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:108:18: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  108 |   __attribute__((__externally_visible__));\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:112:18: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  112 |   __attribute__((__externally_visible__));\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:115:18: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  115 |   __attribute__((__externally_visible__));\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:119:18: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  119 |   __attribute__((__externally_visible__, __alloc_size__ (1), __malloc__));\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:122:18: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  122 |   __attribute__((__externally_visible__, __alloc_size__ (1), __malloc__));\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:125:18: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  125 |   __attribute__((__externally_visible__));\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:128:18: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  128 |   __attribute__((__externally_visible__));\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:132:18: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  132 |   __attribute__((__externally_visible__, __alloc_size__ (1), __alloc_align__ (2),  __malloc__));\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:135:18: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  135 |   __attribute__((__externally_visible__, __alloc_size__ (1), __alloc_align__ (2), __malloc__));\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:137:40: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  137 |   _GLIBCXX_USE_NOEXCEPT __attribute__((__externally_visible__));\n      |                                        ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:140:40: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  140 |   _GLIBCXX_USE_NOEXCEPT __attribute__((__externally_visible__));\n      |                                        ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:143:18: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  143 |   __attribute__((__externally_visible__, __alloc_size__ (1), __alloc_align__ (2), __malloc__));\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:146:18: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  146 |   __attribute__((__externally_visible__, __alloc_size__ (1), __alloc_align__ (2), __malloc__));\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:148:40: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  148 |   _GLIBCXX_USE_NOEXCEPT __attribute__((__externally_visible__));\n      |                                        ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:151:40: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  151 |   _GLIBCXX_USE_NOEXCEPT __attribute__((__externally_visible__));\n      |                                        ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:154:40: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  154 |   _GLIBCXX_USE_NOEXCEPT __attribute__((__externally_visible__));\n      |                                        ^~~~~~~~~~~~~~~~~~~~~~\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/new:156:40: warning: unknown attribute '__externally_visible__' ignored [-Wunknown-attributes]\n  156 |   _GLIBCXX_USE_NOEXCEPT __attribute__((__externally_visible__));\n      |                                        ^~~~~~~~~~~~~~~~~~~~~~\nIn file included from /build/sketch.cpp:1:\nIn file included from /include/cores/rp2040/Arduino.h:140:\nIn file included from /include/cores/rp2040/RP2040Support.h:44:\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/malloc.h:42:14: warning: '_malloc_r' is missing exception specification '__attribute__((nothrow))' [-Wmissing-exception-spec]\n   42 | extern void *_malloc_r (struct _reent *, size_t);\n      |              ^                                  \n      |                                                  __attribute__((nothrow))\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/stdlib.h:296:8: note: previous declaration is here\n  296 | void *  _malloc_r (struct _reent *, size_t) _NOTHROW;\n      |         ^\nIn file included from /build/sketch.cpp:1:\nIn file included from /include/cores/rp2040/Arduino.h:140:\nIn file included from /include/cores/rp2040/RP2040Support.h:44:\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/malloc.h:50:13: warning: '_free_r' is missing exception specification '__attribute__((nothrow))' [-Wmissing-exception-spec]\n   50 | extern void _free_r (struct _reent *, void *);\n      |             ^                                \n      |                                               __attribute__((nothrow))\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/stdlib.h:298:6: note: previous declaration is here\n  298 | void    _free_r (struct _reent *, void *) _NOTHROW;\n      |         ^\nIn file included from /build/sketch.cpp:1:\nIn file included from /include/cores/rp2040/Arduino.h:140:\nIn file included from /include/cores/rp2040/RP2040Support.h:44:\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/malloc.h:58:14: warning: '_realloc_r' is missing exception specification '__attribute__((nothrow))' [-Wmissing-exception-spec]\n   58 | extern void *_realloc_r (struct _reent *, void *, size_t);\n      |              ^                                           \n      |                                                           __attribute__((nothrow))\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/stdlib.h:299:8: note: previous declaration is here\n  299 | void *  _realloc_r (struct _reent *, void *, size_t) _NOTHROW;\n      |         ^\nIn file included from /build/sketch.cpp:1:\nIn file included from /include/cores/rp2040/Arduino.h:140:\nIn file included from /include/cores/rp2040/RP2040Support.h:44:\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/malloc.h:66:14: warning: '_calloc_r' is missing exception specification '__attribute__((nothrow))' [-Wmissing-exception-spec]\n   66 | extern void *_calloc_r (struct _reent *, size_t, size_t);\n      |              ^                                          \n      |                                                          __attribute__((nothrow))\n/include/gcc/5.0.0-9576866/arm-none-eabi/include/stdlib.h:297:8: note: previous declaration is here\n  297 | void *  _calloc_r (struct _reent *, size_t, size_t) _NOTHROW;\n      |         ^\nmain.ino:5:10: warning: 'StaticJsonDocument<4096>' is deprecated [-Wdeprecated-declarations]\n    5 |   static StaticJsonDocument<4096> doc;\n      |          ^\n/include/ArduinoJson/src/ArduinoJson/compatibility.hpp:63:7: note: 'StaticJsonDocument<4096>' has been explicitly marked deprecated here\n   63 | class ARDUINOJSON_DEPRECATED(\"use JsonDocument instead\") StaticJsonDocument\n      |       ^\n/include/ArduinoJson/src/ArduinoJson/Polyfills/attributes.hpp:23:58: note: expanded from macro 'ARDUINOJSON_DEPRECATED'\n   23 | #      define ARDUINOJSON_DEPRECATED(msg) __attribute__((deprecated))\n      |                                                          ^\n35 warnings generated.\n",
+      "firstErrorLine": null,
+      "artifact": {
+        "name": "pico.elf",
+        "bytes": 2640168,
+        "sha256": "01e8c2bf09c5c73714011326116c37379dc4f2d3f2a67abe2ff4d07cc612673e"
+      },
+      "merged": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "packedRow": {
+        "name": "ArduinoJson",
+        "rank": 17,
+        "status": "packed",
+        "version": "7.4.3",
+        "sha256": "2e6fe60e2aa12525762937fc7e78070a06db993599921cd0cc1dcc77a0f357dc",
+        "bytes": 73194,
+        "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035"
+      },
+      "selectedLibs": [
+        "ArduinoJson@7.4.3"
+      ],
+      "sketch": {
+        "staticDocBytes": 4096,
+        "payloadItems": 48,
+        "payloadBytes": 1854
+      },
+      "ui": {
+        "named": {
+          "code": null,
+          "text": "",
+          "hidden": true
+        },
+        "artifactShown": true,
+        "buttons": {
+          "all": {
+            "disabled": false,
+            "hidden": false
+          },
+          "elf": {
+            "disabled": false,
+            "hidden": false
+          },
+          "merged": {
+            "disabled": true,
+            "hidden": false
+          },
+          "fs": {
+            "disabled": true,
+            "hidden": true
+          }
+        }
+      }
+    },
+    {
+      "id": "big-json",
+      "board": "esp32:esp32:esp32",
+      "case": "big-json",
+      "ok": true,
+      "status": "built",
+      "expectation": "packed ArduinoJson row + 4096-byte StaticJsonDocument builds",
+      "verdict": "built-from-real-pack",
+      "firstStderr": "ld.lld (ESP32 plan) → app.elf: ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n",
+      "firstErrorLine": null,
+      "artifact": {
+        "name": "classic.elf",
+        "bytes": 12771504,
+        "sha256": "61a056060b7e1447c1c29585ab4bce04306a63b936cca024c21982155a79ea8c"
+      },
+      "merged": {
+        "name": "classic-merged.bin",
+        "bytes": 4194304,
+        "sha256": "d492d7dc9705b36f0cd1c6befd05026e0215729db86c9bc13b2f5e68121cf767",
+        "fs": null,
+        "placed": [
+          "0x1000 25024 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 274160 B"
+        ]
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "packedRow": {
+        "name": "ArduinoJson",
+        "rank": 17,
+        "status": "packed",
+        "version": "7.4.3",
+        "sha256": "829729573f7163332d5c87e30392a8e49caa66b0a6d30895a0161c0cd57ee65e",
+        "bytes": 64936,
+        "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+        "path": "dist/packs/libs/esp32/esp32-esp32-esp32/ArduinoJson/7.4.3/cb661e7bf54c/pack.tar.br"
+      },
+      "selectedLibs": [
+        "ArduinoJson@7.4.3"
+      ],
+      "sketch": {
+        "staticDocBytes": 4096,
+        "payloadItems": 48,
+        "payloadBytes": 1854
+      },
+      "ui": {
+        "named": {
+          "code": null,
+          "text": "",
+          "hidden": true
+        },
+        "artifactShown": true,
+        "buttons": {
+          "all": {
+            "disabled": false,
+            "hidden": false
+          },
+          "elf": {
+            "disabled": false,
+            "hidden": false
+          },
+          "merged": {
+            "disabled": false,
+            "hidden": false
+          },
+          "fs": {
+            "disabled": true,
+            "hidden": true
+          }
+        }
+      }
+    },
+    {
+      "id": "fs-demo-set",
+      "board": "esp32:esp32:esp32",
+      "case": "fs-demo-set",
+      "ok": true,
+      "status": "built-and-verified",
+      "expectation": "demo FS image has harvested sha, merged offset 0x291000, downloadable bytes match",
+      "verdict": "all-hashes-and-offsets-verified",
+      "firstStderr": "ld.lld (ESP32 plan) → app.elf: ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n",
+      "firstErrorLine": null,
+      "artifact": {
+        "name": "classic.elf",
+        "bytes": 12607820,
+        "sha256": "af22a3dca7e74ad3970751668e6a76d958938ac57c62cba89dd9928ec323457f"
+      },
+      "merged": {
+        "name": "classic-merged.bin",
+        "bytes": 4194304,
+        "sha256": "bcc00f66ec62b873bf82d84e4c4fe85b4448ead5ea5a6812b171c66f03c6e1cd",
+        "fs": {
+          "name": "classic-fs.bin",
+          "bytes": 1503232,
+          "sha256": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd",
+          "offset": 2691072
+        },
+        "placed": [
+          "0x1000 25024 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 260160 B",
+          "0x291000 1503232 B"
+        ]
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "catalog": {
+        "fileSetSha256": "1263eb4475e17185015f82ddcdbc5981969417c227688bc5819f045a87579ea6",
+        "imageBytes": 1503232,
+        "imageSha256": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd",
+        "offset": 2691072,
+        "size": 1503232
+      },
+      "fsDownload": {
+        "name": "classic-fs.bin",
+        "bytes": 1503232,
+        "sha256": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd"
+      },
+      "mergedDownload": {
+        "name": "classic-merged.bin",
+        "bytes": 4194304,
+        "sha256": "bcc00f66ec62b873bf82d84e4c4fe85b4448ead5ea5a6812b171c66f03c6e1cd"
+      },
+      "mergedSliceAtOffset": [
+        1,
+        0,
+        0,
+        0,
+        240,
+        15,
+        255,
+        247,
+        108,
+        105,
+        116,
+        116,
+        108,
+        101,
+        102,
+        115
+      ],
+      "cliFilesystemLine": "Filesystem: classic-fs.bin · 1503232 bytes · sha256 7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd · offset 0x291000 · scheme default",
+      "ui": {
+        "named": {
+          "code": null,
+          "text": "",
+          "hidden": true
+        },
+        "artifactShown": true,
+        "buttons": {
+          "all": {
+            "disabled": false,
+            "hidden": false
+          },
+          "elf": {
+            "disabled": false,
+            "hidden": false
+          },
+          "merged": {
+            "disabled": false,
+            "hidden": false
+          },
+          "fs": {
+            "disabled": false,
+            "hidden": false
+          }
+        }
+      }
+    },
+    {
+      "id": "fs-missing-partition",
+      "board": "esp32:esp32:esp32c3",
+      "case": "fs-missing-partition",
+      "ok": true,
+      "status": "named-refusal-before-build",
+      "expectation": "named refusal for a non-default partition scheme with no FS files; named error clears on next success",
+      "verdict": "named-refusal-confirmed",
+      "firstStderr": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=no_fs (No FS 4MB (2MB APP x2)) has no harvested plan inputs; no build was attempted",
+      "firstErrorLine": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=no_fs (No FS 4MB (2MB APP x2)) has no harvested plan inputs; no build was attempted",
+      "artifact": null,
+      "merged": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requested": "non-default PartitionScheme flagged harvested with no FS files",
+      "reality": "no non-default PartitionScheme carries harvested:true in current main (data fix applied)",
+      "partitionInfo": {
+        "total": 19,
+        "harvested": [
+          "default"
+        ],
+        "nonDefaultHarvested": [],
+        "sampleNonDefault": [
+          {
+            "value": "defaultffat",
+            "harvested": false,
+            "reason": "no harvested partition blob for default_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+          },
+          {
+            "value": "default_8MB",
+            "harvested": false,
+            "reason": "no harvested partition blob for default_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+          },
+          {
+            "value": "minimal",
+            "harvested": false,
+            "reason": "no harvested partition blob for minimal in any ESP32 pack; only default is harvested; no blob was fabricated"
+          }
+        ]
+      },
+      "selectedScheme": {
+        "value": "no_fs"
+      },
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=no_fs (No FS 4MB (2MB APP x2)) has no harvested plan inputs; no build was attempted",
+        "hidden": false
+      },
+      "ui": {
+        "named": {
+          "code": "E_NO_HARVESTED_PLAN",
+          "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=no_fs (No FS 4MB (2MB APP x2)) has no harvested plan inputs; no build was attempted",
+          "hidden": false
+        },
+        "artifactShown": false,
+        "buttons": {
+          "all": {
+            "disabled": true,
+            "hidden": false
+          },
+          "elf": {
+            "disabled": true,
+            "hidden": false
+          },
+          "merged": {
+            "disabled": true,
+            "hidden": false
+          },
+          "fs": {
+            "disabled": true,
+            "hidden": true
+          }
+        }
+      },
+      "namedClearsOnSuccess": true,
+      "uiAfter": {
+        "named": {
+          "code": null,
+          "text": "",
+          "hidden": true
+        },
+        "artifactShown": true,
+        "buttons": {
+          "all": {
+            "disabled": false,
+            "hidden": false
+          },
+          "elf": {
+            "disabled": false,
+            "hidden": false
+          },
+          "merged": {
+            "disabled": false,
+            "hidden": false
+          },
+          "fs": {
+            "disabled": true,
+            "hidden": true
+          }
+        }
+      }
+    },
+    {
+      "id": "fs-too-large",
+      "board": "esp32:esp32:esp32",
+      "case": "fs-too-large",
+      "ok": true,
+      "status": "named-refusal-no-artifact",
+      "expectation": "data set larger than 4M flash gives E_NO_FS_WRITER with no artifact",
+      "verdict": "named-refusal-confirmed",
+      "firstStderr": "E_NO_FS_WRITER: data file set sha256 76d3cc61990e7a6a919b8c4095fc21ae72fac3951bc0c633dd6203102346595c has no honest harvested LittleFS image; requires a CI-built FS image for these files",
+      "firstErrorLine": "E_NO_FS_WRITER: data file set sha256 76d3cc61990e7a6a919b8c4095fc21ae72fac3951bc0c633dd6203102346595c has no honest harvested LittleFS image; requires a CI-built FS image for these files",
+      "artifact": null,
+      "merged": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "dataFile": {
+        "name": "oversized.bin",
+        "bytes": 5242880,
+        "sha256": "2e7cab6314e9614b6f2da12630661c3038e5592025f6534ba5823c3b340a1cb6"
+      },
+      "selectedFlashSize": "4M",
+      "named": {
+        "code": "E_NO_FS_WRITER",
+        "text": "E_NO_FS_WRITER: data file set sha256 76d3cc61990e7a6a919b8c4095fc21ae72fac3951bc0c633dd6203102346595c has no honest harvested LittleFS image; requires a CI-built FS image for these files",
+        "hidden": false
+      },
+      "ui": {
+        "named": {
+          "code": "E_NO_FS_WRITER",
+          "text": "E_NO_FS_WRITER: data file set sha256 76d3cc61990e7a6a919b8c4095fc21ae72fac3951bc0c633dd6203102346595c has no honest harvested LittleFS image; requires a CI-built FS image for these files",
+          "hidden": false
+        },
+        "artifactShown": false,
+        "buttons": {
+          "all": {
+            "disabled": true,
+            "hidden": false
+          },
+          "elf": {
+            "disabled": true,
+            "hidden": false
+          },
+          "merged": {
+            "disabled": true,
+            "hidden": false
+          },
+          "fs": {
+            "disabled": true,
+            "hidden": true
+          }
+        }
+      },
+      "note": "refusal is hash-based (no honest harvested image for the file set), not an explicit size-vs-flash check"
+    }
+  ],
+  "realBugs": [
+    {
+      "id": "HEAVY-1",
+      "title": "No NimBLE library row exists in any 100-row table; ESP32 core pack ships no BLE API headers",
+      "boards": [
+        "esp32:esp32:esp32c3",
+        "esp32:esp32:esp32c6"
+      ],
+      "exactError": "clang (ESP32 plan) → sketch.o: main.ino:2:10: fatal error: 'BLEDevice.h' file not found\n    2 | #include <BLEDevice.h>\n      |          ^~~~~~~~~~~~~\n1 error generated.\n",
+      "evidence": "0 NimBLE rows across all 14 manifests (not packed / not status); core pack has NimBLE IDF headers but no BLEDevice.h/BLEServer.h/BLECharacteristic.h; no fabricated pack. ArduinoBLE packed row (rank 53) builds successfully on both boards.",
+      "severity": "capability-gap"
+    },
+    {
+      "id": "HEAVY-2",
+      "title": "AVR ArduinoJson packed row cannot compile: pack include root is one level too deep",
+      "boards": [
+        "arduino:avr:uno"
+      ],
+      "exactError": "clang (plan.json) → sketch.o: In file included from main.ino:2:\nIn file included from /include/ArduinoJson/ArduinoJson.h:9:\n/include/ArduinoJson/ArduinoJson.hpp:11:10: fatal error: 'ArduinoJson/Configuration.hpp' file not found\n   11 | #include \"ArduinoJson/Configuration.hpp\"\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+      "evidence": "Pack plan.json declares includeDirs [\"include/ArduinoJson\"], but its headers include each other as \"ArduinoJson/Configuration.hpp\", which needs -I/include. Worker adds only -I/include/ArduinoJson. RP2040 and ESP32 ArduinoJson rows build fine.",
+      "severity": "packed-row-broken"
+    }
+  ],
+  "observedNotBugs": [
+    "fs-missing-partition: no non-default PartitionScheme has harvested:true in current main; the data fix replaced all of them with an E_NO_HARVESTED_PLAN refusal before build (confirmed on esp32c3 with no_fs), and the named error clears on the next successful build.",
+    "fs-too-large: 5 MiB file set with 4M flash is refused E_NO_FS_WRITER because no honest harvested image matches the file-set sha; the UI does not perform an explicit size-vs-flash comparison (recorded honestly).",
+    "RP2040 big-json build emits macro-redefinition warnings (__INT32_TYPE__, __UINT32_TYPE__, F_CPU, LITTLE_ENDIAN) but exits 0 with a real ELF artifact.",
+    "ESP32 big-json, ArduinoBLE and FS builds emit benign ld.lld .symtab/.shstrtab/.strtab warnings but exit 0.",
+    "c3/c6 bootloader offsets are 0x0 (chip-correct) while classic is 0x1000; FS merged offset is 0x291000 on classic."
+  ],
+  "summary": {
+    "total": 12,
+    "pass": 9,
+    "fail": 3,
+    "casesWithConsoleErrors": 0
+  }
+}

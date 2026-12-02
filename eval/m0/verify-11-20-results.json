@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-02T12:57:33.827Z",
+  "pass": 10,
+  "total": 10,
+  "results": [
+    {
+      "name": "avr-evidence-check",
+      "command": "node packs/test-avr-evidence-check.mjs",
+      "exit": 0,
+      "tail": "PASS invalid telemetry named, no verdict\nPASS empty-needle fixture has no needle assertions\n\n10/10 cases passed; wrote eval/m0/avr/evidence-check.json"
+    },
+    {
+      "name": "avr-release-gate",
+      "command": "node packs/test-avr-release-gate.mjs",
+      "exit": 0,
+      "tail": "PASS forged audit still reports ready:false\nPASS second forged-ready run still refused\n\n9/9 cases passed; wrote eval/m0/avr/release-gate-test.json"
+    },
+    {
+      "name": "avr-library-store",
+      "command": "node packs/test-library-store.mjs",
+      "exit": 0,
+      "tail": "PASS CLI verify exits 0\nPASS CLI get prints a pack path\n\n14/14 cases passed; wrote eval/m0/avr/library-store-test.json"
+    },
+    {
+      "name": "avr-top50-store",
+      "command": "node packs/test-top50-store.mjs",
+      "exit": 0,
+      "tail": "PASS CLI verify exits 0\nPASS CLI list prints the top50 ledger\n\n18/18 cases passed; statuses {\"packed\":41,\"installable-not-packed\":8,\"not-applicable-to-family\":1}"
+    },
+    {
+      "name": "stm32-library-store",
+      "command": "node --test packs/test-stm32-library-store.mjs",
+      "exit": 0,
+      "tail": "# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 333.237254"
+    },
+    {
+      "name": "avr-aggregate",
+      "command": "node packs/test-avr-all.mjs",
+      "exit": 0,
+      "tail": "PASS release-gate-cli   exit=0 1/1 marker\n\n10/10 suites passed; 77/77 checks; 330 packs verified\nwrote eval/m0/avr/all-tests.json"
+    },
+    {
+      "name": "rp2040-prune",
+      "command": "node packs/test-prune-pack.mjs",
+      "exit": 0,
+      "tail": "PASS  omitted object produces a named error\nPASS  pruned pack verifies offline with the shared verifier\n\n7 tests passed"
+    },
+    {
+      "name": "rp2040-supplement",
+      "command": "node packs/test-supplement.mjs",
+      "exit": 0,
+      "tail": "      include/build-core/Updater_Signing.h\nPASS  a file omitted from both base and delta throws a named error\n\n7 tests passed (collected files only; no core/toolchain harvest)"
+    },
+    {
+      "name": "rp2040-supplement-merge",
+      "command": "node packs/test-supplement-merge.mjs",
+      "exit": 0,
+      "tail": "      ELF=2607564 B undefined=0\nPASS  the merged argv actually links the second sketch with 0 undefined globals\n\n6 tests passed (real base pack + 116 KB delta; no harvest)"
+    },
+    {
+      "name": "rp2040-family-all",
+      "command": "node packs/test-family-all.mjs",
+      "exit": 0,
+      "tail": "      gate=true text=-0.1856% ram=-0.0413% (no L2)\nPASS  pico2: L1 gate status is recorded (never upgraded to a verdict)\n\n15 checks passed; no L2 verdict emitted"
+    }
+  ]
+}

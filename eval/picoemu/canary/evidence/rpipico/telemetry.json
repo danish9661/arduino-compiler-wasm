@@ -1,0 +1,38 @@
+{
+  "level": "L2",
+  "kind": "simulator execution (native picoemu, not hardware)",
+  "board": "rpipico",
+  "detail": "RP2040 / Raspberry Pi Pico, Cortex-M0+",
+  "runner": {
+    "path": "/home/danish1075/Documents/rp2350/Pico-emu/picoemu",
+    "sha256": "905fcd159228456789ee108930fa6f357693857e7bbed7186ee35a4784bd70f6"
+  },
+  "firmware": {
+    "path": "/home/danish1075/Pictures/wasm-compiler/eval/picoemu/canary/build-rpipico/sketch.ino.elf",
+    "sha256Before": "46b5122ad9599f241d36ba50f94a3f2f9ce2e52e4d8e2ac2c78adbc8ab7d7963",
+    "sha256After": "46b5122ad9599f241d36ba50f94a3f2f9ce2e52e4d8e2ac2c78adbc8ab7d7963",
+    "unchanged": true
+  },
+  "invocation": [
+    "/home/danish1075/Documents/rp2350/Pico-emu/picoemu",
+    "/home/danish1075/Pictures/wasm-compiler/eval/picoemu/canary/build-rpipico/sketch.ino.elf",
+    "-clock",
+    "125",
+    "-max-steps",
+    "10000000"
+  ],
+  "clockMHz": 125,
+  "maxSteps": 10000000,
+  "exitCode": 0,
+  "spawnError": null,
+  "serial": {
+    "path": "/home/danish1075/Pictures/wasm-compiler/eval/picoemu/canary/evidence/rpipico/serial.txt",
+    "bytes": 6354,
+    "sha256": "63bd3cd3f80dd7d330735dcacad6707013f5504b6e4ea898e1d9bb5de6a09008"
+  },
+  "needleCounts": {
+    "PICOSWEEP_TICK": 397
+  },
+  "stderrLog": "/home/danish1075/Pictures/wasm-compiler/eval/picoemu/canary/evidence/rpipico/runner.stderr.log",
+  "note": "serial.txt is raw stdout of the real emulator process; needles.json is derived from it."
+}

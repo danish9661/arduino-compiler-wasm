@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-27T15:07:38.627Z",
+  "milestone": "M0",
+  "family": "rp2040",
+  "board": "rpipico",
+  "fqbn": "rp2040:rp2040:rpipico",
+  "sketch": "sketch/sketch.ino (Blink + Serial, all functions declared before use)",
+  "target": "thumbv6m-none-eabi",
+  "floatAbi": "soft",
+  "level": "L1",
+  "l2Claimed": false,
+  "l2Reason": "No frontend repo, engine or runner is present in this worktree; no serial/telemetry trace was produced.",
+  "reference": {
+    "compiler": "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-g++",
+    "linker": "arm-none-eabi-g++ (GCC driver -> GNU ld)",
+    "elf": {
+      "path": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/reference/sketch.ino.elf",
+      "sha256": "50b6298f1d6f5afb1acc8fd5322df088909d44fdac789e581c02dd7d66d79407",
+      "bytes": 1320512,
+      "strippedBytes": 126788,
+      "strippedSha256": "91d536364b43916804e296b3ec7a6d7c56494a8fa1668aa28da4b8eacb6de64f"
+    },
+    "bin": {
+      "path": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/reference/sketch.ino.bin",
+      "sha256": "6668fafef142f2183299e4117ea82401403141c790134665df82d409d5235e1c",
+      "bytes": 71456
+    },
+    "uf2": {
+      "path": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/reference/sketch.ino.uf2",
+      "sha256": "e533d5ba8ed51dcc6d29282e15f571f6aec4c9c0926ee0363821705ebd254e19",
+      "bytes": 143360
+    },
+    "elfValid": {
+      "magic": true,
+      "class32": true,
+      "littleEndian": true,
+      "machine": "ARM",
+      "type": "EXEC",
+      "entry": "0x100030d5",
+      "flags": "0x5000200",
+      "softFloat": true
+    },
+    "sections": [
+      {
+        "name": ".text",
+        "bytes": 52048
+      },
+      {
+        "name": ".data",
+        "bytes": 4592
+      },
+      {
+        "name": ".bss",
+        "bytes": 4132
+      },
+      {
+        "name": ".rodata",
+        "bytes": 2528
+      },
+      {
+        "name": ".boot2",
+        "bytes": 256
+      },
+      {
+        "name": ".ram_vector_table",
+        "bytes": 192
+      }
+    ],
+    "flashBytes": 54832,
+    "ramBytes": 8916,
+    "unresolved": {
+      "strongGlobal": 5,
+      "weak": 0,
+      "names": [
+        "__pre_init_runtime_init_per_core_h3_irq_registers",
+        "__pre_init_runtime_init_bootrom_reset",
+        "__pre_init_runtime_init_boot_locks_reset",
+        "__pre_init_runtime_init_bootrom_locking_enable",
+        "__pre_init_runtime_init_per_core_bootrom_reset"
+      ]
+    },
+    "globalCtorSymbols": [
+      "_GLOBAL__sub_I_USB",
+      "_GLOBAL__sub_I__ZN9SerialUSBC2Ev",
+      "_GLOBAL__sub_I_rp2040"
+    ]
+  },
+  "candidate": {
+    "compiler": "/usr/bin/clang++",
+    "linker": "/home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld",
+    "elf": {
+      "path": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/candidate/app.elf",
+      "sha256": "c9f6bed49819215521c3bf65de3248245bb59ff1c55c0c6049f32a79b17ba60d",
+      "bytes": 2527280,
+      "strippedBytes": 313444,
+      "strippedSha256": "4d5572ec62c1cf5c142cd9dd43b5ababe261a761dd8c28db9ad67d5d4e45fb68"
+    },
+    "bin": {
+      "path": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/candidate/app.bin",
+      "sha256": "c1f8aec775d7879b8e21899253e42318d4f69027bb9c7e2683a1bbfb1915ab5d",
+      "bytes": 71168
+    },
+    "uf2": {
+      "path": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/candidate/app.uf2",
+      "sha256": "e57cd0323199571119f5c1d9fbaa4d78628d4d6d012a7eab183a521d888f8485",
+      "bytes": 142336
+    },
+    "elfValid": {
+      "magic": true,
+      "class32": true,
+      "littleEndian": true,
+      "machine": "ARM",
+      "type": "EXEC",
+      "entry": "0x100030d5",
+      "flags": "0x5000200",
+      "softFloat": true
+    },
+    "sections": [
+      {
+        "name": ".text",
+        "bytes": 51868
+      },
+      {
+        "name": ".data",
+        "bytes": 4464
+      },
+      {
+        "name": ".bss",
+        "bytes": 4104
+      },
+      {
+        "name": ".rodata",
+        "bytes": 2520
+      },
+      {
+        "name": ".boot2",
+        "bytes": 256
+      },
+      {
+        "name": ".ram_vector_table",
+        "bytes": 192
+      }
+    ],
+    "flashBytes": 54660,
+    "ramBytes": 8760,
+    "unresolved": {
+      "strongGlobal": 0,
+      "weak": 10,
+      "names": []
+    },
+    "globalCtorSymbols": [
+      "_GLOBAL__sub_D_rp2040",
+      "_GLOBAL__sub_I_USB",
+      "_GLOBAL__sub_I__ZN9SerialUSBC2Ev",
+      "_GLOBAL__sub_I_rp2040"
+    ]
+  },
+  "deltas": {
+    "sections": [
+      {
+        "name": ".text",
+        "reference": 52048,
+        "candidate": 51868,
+        "deltaPct": -0.3458
+      },
+      {
+        "name": ".data",
+        "reference": 4592,
+        "candidate": 4464,
+        "deltaPct": -2.7875
+      },
+      {
+        "name": ".bss",
+        "reference": 4132,
+        "candidate": 4104,
+        "deltaPct": -0.6776
+      },
+      {
+        "name": ".rodata",
+        "reference": 2528,
+        "candidate": 2520,
+        "deltaPct": -0.3165
+      },
+      {
+        "name": ".boot2",
+        "reference": 256,
+        "candidate": 256,
+        "deltaPct": 0
+      },
+      {
+        "name": ".ram_vector_table",
+        "reference": 192,
+        "candidate": 192,
+        "deltaPct": 0
+      }
+    ],
+    "flashPct": -0.3137,
+    "ramPct": -1.7497,
+    "elfBytesPct": 91.3864,
+    "elfStrippedBytesPct": 147.219,
+    "binBytesPct": -0.403,
+    "uf2BytesPct": -0.7143,
+    "unresolvedDelta": -5,
+    "ctorSymbolsCommon": [
+      "_GLOBAL__sub_I_USB",
+      "_GLOBAL__sub_I__ZN9SerialUSBC2Ev",
+      "_GLOBAL__sub_I_rp2040"
+    ],
+    "ctorSymbolsOnlyInCandidate": [
+      "_GLOBAL__sub_D_rp2040"
+    ],
+    "ctorSymbolsOnlyInReference": []
+  },
+  "flags": {
+    "droppedGccOnly": [
+      "-Wno-psabi",
+      "-MMD",
+      "-pipe",
+      "-Wno-volatile"
+    ],
+    "droppedLinkDiagnostics": [
+      "--cref",
+      "--check-sections",
+      "--warn-common",
+      "--no-warn-rwx-segments"
+    ],
+    "addedForDirectInvocation": [
+      "--target=thumbv6m-none-eabi",
+      "-mfloat-abi=soft",
+      "-isystem",
+      "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0",
+      "-isystem",
+      "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/arm-none-eabi/thumb",
+      "-isystem",
+      "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/backward",
+      "-isystem",
+      "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/lib/gcc/arm-none-eabi/16.1.0/include",
+      "-isystem",
+      "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/lib/gcc/arm-none-eabi/16.1.0/include-fixed",
+      "-isystem",
+      "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/arm-none-eabi/include"
+    ],
+    "notes": [
+      "All -D/-I/-U defines and include order preserved verbatim from compile_commands.json.",
+      "@platform_def.txt / @platform_inc.txt / @core_inc.txt response files kept and expanded by clang.",
+      "-u _printf_float and -u _scanf_float are REQUIRED at link (compiler.c.elf.flags); omitting them drops ~23 KB of float printf/scanf code and fails L1 size parity.",
+      "libm/libc/libstdc++/libgcc harvested from the pinned GCC thumb soft-float sysroot (plan §5.2); no implicit GCC driver."
+    ]
+  },
+  "seamObservations": [
+    "No standalone .init_array output section in either ELF (linker script folds it into .text); both carry _GLOBAL__sub_I_rp2040/_USB/_SerialUSB. Candidate alone adds _GLOBAL__sub_D_rp2040.",
+    "Harvested memmap_default.ld with EXCLUDE_FILE(*libgcc.a: ...) was accepted by ld.lld 19 unchanged (plan §7 seam check #2 did not fire).",
+    "lld emitted __Thumbv6MABSLongThunk_* far-call thunks not present in the GNU ld image.",
+    "lld writes NOBITS .stack_dummy at file offset 0x41000 vs GNU ld 0x14000: ~184 KB sparse file hole and 12 program headers vs 6. Summed stripped section bytes are equal; only packaging size grows.",
+    "UF2 built with pinned native picotool; in-page UF2 packaging is out of M0 scope."
+  ],
+  "evidence": {
+    "referenceCompileLog": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/reference-compile.log",
+    "candidateBuildLog": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/candidate/build.log",
+    "clangArgv": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/candidate/clang.argv.json",
+    "lldArgv": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/candidate/lld.argv.json",
+    "candidateMap": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/candidate/app.map",
+    "referenceMap": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/reference/sketch.ino.map",
+    "harvest": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/harvest.json"
+  },
+  "l1Gate": {
+    "unresolvedCandidate": true,
+    "textPct": -0.3458,
+    "textWithinMinus10Plus25": true,
+    "ramWithinPlusMinus10": true,
+    "elfValid": true
+  },
+  "verdict": "pass",
+  "verdictScope": "L1 build seam only (real GCC core.a + clang sketch + ld.lld). NOT an L2/runtime claim."
+}

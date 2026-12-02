@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-28T08:26:50.290Z",
+  "banner": "NATIVE L1 SEAM PROOF — no L2, no ready",
+  "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+  "pack": {
+    "repoPath": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2-arch-riscv/4eb5501e/pack.tar.br",
+    "bytes": 48806932,
+    "sha256": "d87ec4ed4d9d28f0ce651249c5f58c3c5686c2c51c13de734c1f9335f2802709",
+    "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
+    "verified": true,
+    "verifyErrors": [],
+    "deterministicReserialize": true,
+    "files": 6796
+  },
+  "compiler": {
+    "driver": "clang++",
+    "version": "clang version 21.1.8 (Fedora 21.1.8-6.fc43)"
+  },
+  "compile": {
+    "exit": 0,
+    "argvCount": 216,
+    "stderrLines": 22
+  },
+  "reference": {
+    "flashText": 60720,
+    "data": 18588,
+    "bss": 3728,
+    "ram": 22316,
+    "elfSha256": "8eb070320ebd9a6fae32ee7d5401ae90afd8c6e10958eb6cbb5e16c913cbc5a6",
+    "elfBytes": 1744084
+  },
+  "criteriaSource": "plan.md section 9.3 — 0 unresolved; text [-10%, +25%]; RAM +/-10%; valid ELF",
+  "before": {
+    "tag": "lld19-before-upstream",
+    "lld": "LLD 19.0.1 (compatible with GNU linkers)",
+    "exit": 1,
+    "archiveSha256": "94af405c02bcdd0042e4ab01784e147ef14884c4c44c34abd69d6d40a024df20",
+    "source": "read-only installed GCC libpico.a (unmodified)",
+    "errors": [
+      "ld.lld: error: /tmp/opencode/pico2rv-l1-FebudR/upstream-libpico.a(exception_table_riscv.S.o):(.time_critical.hardware_exception+0x34): relocation R_RISCV_BRANCH out of range: 536871028 is not in [-4096, 4095]",
+      "ld.lld: error: /tmp/opencode/pico2rv-l1-FebudR/upstream-libpico.a(exception_table_riscv.S.o):(.time_critical.hardware_exception+0x5e): relocation R_RISCV_BRANCH out of range: 536870976 is not in [-4096, 4095]",
+      "ld.lld: error: /tmp/opencode/pico2rv-l1-FebudR/upstream-libpico.a(exception_table_riscv.S.o):(.time_critical.hardware_exception+0x62): has non-ABS relocation R_RISCV_RELAX against symbol ''"
+    ],
+    "unresolved": [],
+    "log": "eval/pico2-rv32/lld19-before-upstream.log"
+  },
+  "transform": {
+    "archive": "/link/libpico.a",
+    "member": "exception_table_riscv.S.o",
+    "section": ".time_critical.hardware_exception",
+    "tool": "llvm-objcopy --set-section-flags .time_critical.hardware_exception=alloc,load,readonly,code",
+    "reason": "GNU ld honours *(.time_critical*) > RAM from the linker script; LLD needs SHF_ALLOC to place it in RAM instead of address 0 (R_RISCV_BRANCH out of range). Upstream files are never edited.",
+    "upstreamObjectSha256": "a080da8aca85589c7f52be9d2e7cdef1239c8158e071ff1dbf509e68de68dd3b",
+    "transformedObjectSha256": "036955ad35c84938bb5f2834e12d45c73104fdabad064f6d6e7ad5ae341bc270",
+    "upstreamArchiveSha256": "94af405c02bcdd0042e4ab01784e147ef14884c4c44c34abd69d6d40a024df20",
+    "transformedArchiveSha256": "d32fa4ed7c5dc24703c1a2a413eaefc2882565aeb1a58249a1d68970746f1009",
+    "flagsBefore": "[ 4] .time_critical.hardware_exception PROGBITS 00000000 000034 0000aa 00 0 0 4",
+    "flagsAfter": "[ 4] .time_critical.hardware_exception PROGBITS 00000000 000034 0000aa 00 AX 0 0 4",
+    "relocationsBefore": [
+      {
+        "info": "00000b01",
+        "offset": "00000000",
+        "rest": "0000009e   isr_riscv_machine_instr_align_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00000c01",
+        "offset": "00000004",
+        "rest": "0000009e   isr_riscv_machine_instr_fault_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00000d01",
+        "offset": "00000008",
+        "rest": "0000009e   isr_riscv_machine_instr_illegal_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00000e01",
+        "offset": "0000000c",
+        "rest": "0000009e   isr_riscv_machine_ebreak_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00000f01",
+        "offset": "00000010",
+        "rest": "0000009e   isr_riscv_machine_load_align_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00001001",
+        "offset": "00000014",
+        "rest": "0000009e   isr_riscv_machine_load_fault_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00001101",
+        "offset": "00000018",
+        "rest": "0000009e   isr_riscv_machine_store_align_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00001201",
+        "offset": "0000001c",
+        "rest": "0000009e   isr_riscv_machine_store_fault_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00001301",
+        "offset": "00000020",
+        "rest": "0000009e   isr_riscv_machine_ecall_umode_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00001401",
+        "offset": "00000024",
+        "rest": "0000009e   isr_riscv_machine_ecall_smode_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00001501",
+        "offset": "00000028",
+        "rest": "0000009e   __unhandled_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00001601",
+        "offset": "0000002c",
+        "rest": "0000009e   isr_riscv_machine_ecall_mmode_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00000510",
+        "offset": "00000034",
+        "rest": "000000a8   __nested_exception + 0",
+        "type": "R_RISCV_BRANCH"
+      },
+      {
+        "info": "00001510",
+        "offset": "0000005e",
+        "rest": "0000009e   __unhandled_exception + 0",
+        "type": "R_RISCV_BRANCH"
+      },
+      {
+        "info": "00000a17",
+        "offset": "00000062",
+        "rest": "00000000   __riscv_exception_table + 0",
+        "type": "R_RISCV_PCREL_HI20"
+      },
+      {
+        "info": "00000033",
+        "offset": "00000062",
+        "rest": "0",
+        "type": "R_RISCV_RELAX"
+      },
+      {
+        "info": "00000618",
+        "offset": "00000066",
+        "rest": "00000062   .L0  + 0",
+        "type": "R_RISCV_PCREL_LO12_I"
+      },
+      {
+        "info": "00000033",
+        "offset": "00000066",
+        "rest": "0",
+        "type": "R_RISCV_RELAX"
+      },
+      {
+        "info": "0000072d",
+        "offset": "000000a6",
+        "rest": "000000a6   .L1\u00021 + 0",
+        "type": "R_RISCV_RVC_JUMP"
+      },
+      {
+        "info": "0000082d",
+        "offset": "000000a8",
+        "rest": "000000a8   .L1\u00022 + 0",
+        "type": "R_RISCV_RVC_JUMP"
+      }
+    ],
+    "relocationsAfter": [
+      {
+        "info": "00000b01",
+        "offset": "00000000",
+        "rest": "0000009e   isr_riscv_machine_instr_align_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00000c01",
+        "offset": "00000004",
+        "rest": "0000009e   isr_riscv_machine_instr_fault_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00000d01",
+        "offset": "00000008",
+        "rest": "0000009e   isr_riscv_machine_instr_illegal_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00000e01",
+        "offset": "0000000c",
+        "rest": "0000009e   isr_riscv_machine_ebreak_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00000f01",
+        "offset": "00000010",
+        "rest": "0000009e   isr_riscv_machine_load_align_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00001001",
+        "offset": "00000014",
+        "rest": "0000009e   isr_riscv_machine_load_fault_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00001101",
+        "offset": "00000018",
+        "rest": "0000009e   isr_riscv_machine_store_align_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00001201",
+        "offset": "0000001c",
+        "rest": "0000009e   isr_riscv_machine_store_fault_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00001301",
+        "offset": "00000020",
+        "rest": "0000009e   isr_riscv_machine_ecall_umode_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00001401",
+        "offset": "00000024",
+        "rest": "0000009e   isr_riscv_machine_ecall_smode_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00001501",
+        "offset": "00000028",
+        "rest": "0000009e   __unhandled_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00001601",
+        "offset": "0000002c",
+        "rest": "0000009e   isr_riscv_machine_ecall_mmode_exception + 0",
+        "type": "R_RISCV_32"
+      },
+      {
+        "info": "00000510",
+        "offset": "00000034",
+        "rest": "000000a8   __nested_exception + 0",
+        "type": "R_RISCV_BRANCH"
+      },
+      {
+        "info": "00001510",
+        "offset": "0000005e",
+        "rest": "0000009e   __unhandled_exception + 0",
+        "type": "R_RISCV_BRANCH"
+      },
+      {
+        "info": "00000a17",
+        "offset": "00000062",
+        "rest": "00000000   __riscv_exception_table + 0",
+        "type": "R_RISCV_PCREL_HI20"
+      },
+      {
+        "info": "00000033",
+        "offset": "00000062",
+        "rest": "0",
+        "type": "R_RISCV_RELAX"
+      },
+      {
+        "info": "00000618",
+        "offset": "00000066",
+        "rest": "00000062   .L0  + 0",
+        "type": "R_RISCV_PCREL_LO12_I"
+      },
+      {
+        "info": "00000033",
+        "offset": "00000066",
+        "rest": "0",
+        "type": "R_RISCV_RELAX"
+      },
+      {
+        "info": "0000072d",
+        "offset": "000000a6",
+        "rest": "000000a6   .L1\u00021 + 0",
+        "type": "R_RISCV_RVC_JUMP"
+      },
+      {
+        "info": "0000082d",
+        "offset": "000000a8",
+        "rest": "000000a8   .L1\u00022 + 0",
+        "type": "R_RISCV_RVC_JUMP"
+      }
+    ],
+    "relocationCount": 20,
+    "relocationsUnchanged": true,
+    "packCopies": [
+      "link/objcopy/exception_table_riscv.S.o.upstream",
+      "link/objcopy/exception_table_riscv.S.o"
+    ]
+  },
+  "attempts": [
+    {
+      "tag": "lld19-after-transformed",
+      "lld": "LLD 19.0.1 (compatible with GNU linkers)",
+      "exit": 0,
+      "elf": {
+        "bytes": 541538912,
+        "class": "ELF32",
+        "machine": "RISC-V",
+        "text": 57752,
+        "rodata": 3144,
+        "data": 18596,
+        "bss": 3692,
+        "flashText": 60896,
+        "ram": 22288
+      },
+      "unresolved": [],
+      "errors": [],
+      "criteria": {
+        "l1": true,
+        "valid": true,
+        "textPct": 0.29,
+        "ramPct": -0.13,
+        "band": {
+          "text": true,
+          "ram": true
+        },
+        "unresolved": 0,
+        "errors": 0
+      }
+    },
+    {
+      "tag": "lld23-after-transformed",
+      "lld": "LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145) (compatible with GNU linkers)",
+      "exit": 0,
+      "elf": {
+        "bytes": 541538908,
+        "class": "ELF32",
+        "machine": "RISC-V",
+        "text": 57700,
+        "rodata": 3144,
+        "data": 18596,
+        "bss": 3692,
+        "flashText": 60844,
+        "ram": 22288
+      },
+      "unresolved": [],
+      "errors": [],
+      "criteria": {
+        "l1": true,
+        "valid": true,
+        "textPct": 0.2,
+        "ramPct": -0.13,
+        "band": {
+          "text": true,
+          "ram": true
+        },
+        "unresolved": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "verdict": {
+    "L1": true,
+    "reason": "Permanent pack-local SHF_ALLOC transform on libpico.a(exception_table_riscv.S.o) lets lld link with 0 unresolved, a valid RISC-V ELF and both section-size bands in range.",
+    "L2": "NOT CLAIMED (Wokwi has no Hazard3 RISC-V simulator)",
+    "ready": false
+  },
+  "notes": [
+    "clang uses only plan.json harvested ABI flags/defines/includes; no ARM flag (-mcpu/-mthumb/-mfloat-abi) is present.",
+    "Includes and objects are read from the extracted pack; the BEFORE link is the only step that touches the live installation, read-only, to measure the upstream error.",
+    "The SHF_ALLOC fix is permanent and pack-local: both the upstream and transformed object copies ship in the pack, upstream bytes/installation are untouched, and the 18 relocation entries are identical before and after."
+  ]
+}

@@ -1,0 +1,401 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-27",
+  "lane": "family #5 esp32 (Xtensa LX6)",
+  "fqbn": "esp32:esp32:esp32",
+  "core": "esp32:esp32@3.3.10",
+  "branch": "m0/esp32",
+  "verdict": "blocked",
+  "levels": {
+    "L1": {
+      "status": "not_achieved",
+      "reason": "no Xtensa backend in clang 21; no Xtensa lld locally"
+    },
+    "L2": {
+      "status": "not_attempted",
+      "reason": "no engine in this worktree; no candidate ELF/RISC-V-bin produced for LX6"
+    }
+  },
+  "honestStatement": "A GCC reference firmware was built and harvested. A clang-built Xtensa sketch object was NOT produced and no candidate ELF or merged .bin exists. No L1/L2 claim is made.",
+  "reference": {
+    "cli": "/home/danish1075/bin/arduino-cli",
+    "cliVersion": "1.5.1",
+    "commands": [
+      "/home/danish1075/bin/arduino-cli compile -b esp32:esp32:esp32 sketch --build-path build/reference --only-compilation-database",
+      "/home/danish1075/bin/arduino-cli compile -b esp32:esp32:esp32 sketch --build-path build/reference --verbose"
+    ],
+    "flagsFiles": [
+      "build/reference/flags/c_flags",
+      "build/reference/flags/cpp_flags",
+      "build/reference/flags/S_flags",
+      "build/reference/flags/defines",
+      "build/reference/flags/includes",
+      "build/reference/flags/ld_flags",
+      "build/reference/flags/ld_scripts",
+      "build/reference/flags/ld_libs"
+    ],
+    "linkerScripts": "build/reference/ld/ (16 .ld scripts, copied from esp32-libs/3.3.10/ld)",
+    "compileDb": {
+      "path": "build/reference/compile_commands.json",
+      "entries": 60,
+      "sketchArgc": 686,
+      "sha256": "22b9ce759fe13edfaa2f5fe37afd5e8149d517ff432335daeebea19e4f381569"
+    },
+    "compiler": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/bin/xtensa-esp-elf-g++ (GCC 14.2.0)",
+    "sysroot": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/xtensa-esp-elf",
+    "libgcc": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/lib/gcc/xtensa-esp-elf/14.2.0/esp32/libgcc.a",
+    "libc": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/xtensa-esp-elf/lib/esp32/libc.a",
+    "libm": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/xtensa-esp-elf/lib/esp32/libm.a",
+    "libstdcxx": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/xtensa-esp-elf/lib/esp32/libstdc++.a",
+    "idfArchives": {
+      "dir": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib",
+      "count": 141,
+      "totalBytes": 113000000,
+      "linkedLibTokens": 588,
+      "uniqueLibTokens": 143
+    },
+    "bootArtifacts": {
+      "bootloader": {
+        "path": "build/reference/sketch.ino.bootloader.bin",
+        "bytes": 25024,
+        "sha256": "f508dfe30f34c2490ec08caaa96f20dc2853f66a0a92f6fb759b205e82924f29"
+      },
+      "partitions": {
+        "path": "build/reference/sketch.ino.partitions.bin",
+        "bytes": 3072,
+        "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+      },
+      "bootApp0": {
+        "path": "build/reference/boot_app0.bin",
+        "bytes": 8192,
+        "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+      }
+    },
+    "artifacts": {
+      "elf": {
+        "path": "build/reference/sketch.ino.elf",
+        "bytes": 5699284,
+        "sha256": "f991c441f989d6382150b3bbf8d8332e2432ad25e23687c512d2f5f5756a0169"
+      },
+      "appBin": {
+        "path": "build/reference/sketch.ino.bin",
+        "bytes": 285232,
+        "sha256": "6c9e199e9b56fb3b8bf7e5c88a4fbfa55b5062fee4fe142f4efeea08968acce8"
+      },
+      "mergedBin": {
+        "path": "build/reference/sketch.ino.merged.bin",
+        "bytes": 4194304,
+        "sha256": "f41c475e1a011913eedcd5bdc423a768f341a86755757a256c3c3c1cb04f1e95"
+      },
+      "coreA": {
+        "path": "build/reference/core/core.a",
+        "bytes": 2756438,
+        "sha256": "29ee9a784eaf98b24c6f1dc8f6595889c75b8b6a3b61d91581ee304f46c45db1"
+      },
+      "map": {
+        "path": "build/reference/sketch.ino.map",
+        "bytes": 11341804,
+        "sha256": "cb41afee71fc4845e9204e33e0617a01db7db60bb499f62f2bace432fbd08b04"
+      }
+    },
+    "coreAObjects": 59,
+    "mapArchivesWithMembers": 58,
+    "sizes": {
+      "text": 196727,
+      "data": 88393,
+      "bss": 5292,
+      "dec": 290412,
+      "flashText": 133504,
+      "iramText": 61939,
+      "iramVectors": 1028,
+      "flashRodata": 71528,
+      "dramData": 16833,
+      "dramBss": 5248
+    },
+    "flagsHash": "05fc37d818fdfbedcd4ddd581dcfa240e7550fa55e7c91c566da772be554356a",
+    "abiFlags": [
+      "-Os",
+      "-fdata-sections",
+      "-fexceptions",
+      "-ffunction-sections",
+      "-fno-builtin-bzero",
+      "-fno-builtin-memcpy",
+      "-fno-builtin-memset",
+      "-fno-jump-tables",
+      "-fno-rtti",
+      "-fstack-protector",
+      "-fstrict-volatile-bitfields",
+      "-fuse-cxa-atexit",
+      "-mdisable-hardware-atomics",
+      "-mfix-esp32-psram-cache-issue",
+      "-mfix-esp32-psram-cache-strategy=memw",
+      "-mlongcalls",
+      "-std=gnu++2a"
+    ],
+    "abiDefineCount": 38,
+    "exactLinkCommand": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/bin/xtensa-esp32-elf-g++ -Wl,--Map=/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/sketch.ino.map -L/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib -L/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/ld -L/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/qio_qspi -Wl,--wrap=esp_panic_handler -Wl,--wrap=esp_bt_mem_release -Wl,--wrap=esp_bt_controller_mem_release @/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/flags/ld_flags @/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/flags/ld_scripts -Wl,--start-group /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/sketch/sketch.ino.cpp.o /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/core/core.a @/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/flags/ld_libs -Wl,--end-group -Wl,-EL -o /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/sketch.ino.elf",
+    "exactAppImageCommand": "/home/danish1075/.arduino15/packages/esp32/tools/esptool_py/5.3.0/esptool --chip esp32 elf2image --flash-mode dio --flash-freq 80m --flash-size 4MB --elf-sha256-offset 0xb0 -o /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/sketch.ino.bin /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/sketch.ino.elf",
+    "exactMergeCommand": "/home/danish1075/.arduino15/packages/esp32/tools/esptool_py/5.3.0/esptool --chip esp32 merge-bin -o /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/sketch.ino.merged.bin --pad-to-size 4MB --flash-mode keep --flash-freq keep --flash-size keep 0x1000 /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/sketch.ino.bootloader.bin 0x8000 /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/sketch.ino.partitions.bin 0xe000 /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/tools/partitions/boot_app0.bin 0x10000 /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/sketch.ino.bin"
+  },
+  "toolchainProbe": {
+    "clang": {
+      "path": "/usr/bin/clang++",
+      "version": "21.1.8",
+      "xtensaInPrintTargets": false,
+      "xtensaMinimalCError": "error: unable to create target: 'No available targets are compatible with triple \"xtensa-esp32-unknown-elf\"'",
+      "xtensaSketchError": [
+        "error: unable to create target: 'No available targets are compatible with triple \"xtensa-esp32-unknown-elf\"'"
+      ],
+      "log": "toolchain-probes/clang-xtensa-full-includes.log"
+    },
+    "lld": {
+      "path": "/home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld",
+      "version": "LLD 19.0.1",
+      "xtensaEmulation": [
+        "[exit 1]",
+        "ld.lld: error: unknown emulation: xtensa-esp-elf"
+      ],
+      "xtensaObjectError": "ld.lld: error: unsupported e_machine value: 94",
+      "rv32Accepted": true
+    },
+    "llvmObjcopy": {
+      "path": "/usr/bin/llvm-objcopy",
+      "version": "21.1.8",
+      "xtensaElfReadable": true,
+      "naiveObjcopyBytes": 281018880,
+      "note": "llvm-objcopy -O binary on the ESP32 ELF produces a 281 MB sparse image because LOAD LMAs span 0x3f4…0x500…; an ESP app-image segment writer is required (plan §6.6)."
+    },
+    "espressifForkPresentLocally": false,
+    "requiredToolchain": "espressif/llvm-project tag esp-22.1.4_20260825, LLVM 22.1.4, -DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=Xtensa + clang/lld, with patches/llvm-wasi-portability.patch and patches/llvm-wasi-close-errno.patch (plan §5.1)"
+  },
+  "candidate": {
+    "xtensa": {
+      "sketchedObject": null,
+      "elf": null,
+      "mergedBin": null,
+      "compileExit": 1,
+      "linkExit": null
+    },
+    "riscvC3": {
+      "note": "Control experiment only: not the mission FQBN and not an L1/L2 result for esp32:esp32:esp32.",
+      "fqbn": "esp32:esp32:esp32c3",
+      "compileDbEntries": 60,
+      "sketchedArgc": 706,
+      "object": {
+        "path": "toolchain-probes/sketch-c3.o",
+        "bytes": 22224,
+        "sha256": "f665b51c7317f3191693ffd00ae200341b26057b0255ed2e19082573b1da39a5"
+      },
+      "compileExit": 0,
+      "compileCommand": "node tools/clang-probe.mjs toolchain-probes/sketch-c3.argv.json riscv32-unknown-elf toolchain-probes/sketch-c3.o toolchain-probes/clang-c3-sysroot.log -fstrict-volatile-bitfields,-fno-tree-switch-conversion (with EXTRA=--sysroot=<esp-rv32 sysroot> -isystem …/include/c++/14.2.0 -isystem …/include/c++/14.2.0/riscv32-esp-elf)",
+      "lldAcceptsMachine": true,
+      "lldFullLinkExit": 1,
+      "lldErrors": [
+        "ld.lld: error: /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/ld/memory.ld:84: memory region not defined: rtc_data_seg"
+      ],
+      "lldNote": "With sysroot -L paths added, the only remaining blocker is memory.ld:84 ORIGIN(rtc_data_seg): lld does not honour a REGION_ALIAS declared after its first use (GNU ld does).",
+      "lldLogs": [
+        "toolchain-probes/lld-c3-link.log",
+        "toolchain-probes/lld-c3-link-sysroot.log"
+      ]
+    }
+  },
+  "gccOnlyFlagsDropped": {
+    "xtensa": [
+      "-mlongcalls",
+      "-mdisable-hardware-atomics",
+      "-mfix-esp32-psram-cache-issue",
+      "-mfix-esp32-psram-cache-strategy=memw",
+      "-fstrict-volatile-bitfields",
+      "-fno-tree-switch-conversion"
+    ],
+    "c3": [
+      "-fstrict-volatile-bitfields",
+      "-fno-tree-switch-conversion"
+    ],
+    "evidence": "toolchain-probes/clang-xtensa.log (6 unknown-argument errors) and clang-c3-sysroot.log (exit 0 after 2 drops)",
+    "planNote": "5 of the 6 Xtensa drops are not in plan §7; they must be added there with reasons before any M5 seam work. -fexceptions/-fuse-cxa-atexit are KEPT: this core uses exceptions, contrary to the blanket -fno-exceptions wording in §3.4."
+  },
+  "packagingStepsFromPlan66": {
+    "source": "measured from logs/reference-compile-full.stdout, lines with merge-bin / elf2image",
+    "steps": [
+      "ld (GCC driver today) -> sketch.ino.elf, entry 0x40081a74",
+      "esptool elf2image --chip esp32 --flash-mode dio --flash-freq 80m --flash-size 4MB --elf-sha256-offset 0xb0 -> app.bin (285232 B)",
+      "app image: magic 0xE9, segment_count=6, flash_mode=0x02(dio), size/freq=0x2f, entry<uint32>; per-segment <addr:u32,len:u32> + data; ESP_CHECKSUM_MAGIC 0xEF folded over segment bytes; pad to 16; SHA256 patched at file offset 0xb0",
+      "gen_esp32part.py partitions.csv -> partitions.bin (3072 B)",
+      "merge-bin --pad-to-size 4MB: 0x1000 bootloader.bin, 0x8000 partitions.bin, 0xe000 boot_app0.bin, 0x10000 app.bin"
+    ],
+    "correctionToPlan66": "plan §6.6 says bootloader @0x0; the real esp32:esp32:esp32 build uses @0x1000. esp32c3 uses @0x0. Offsets must come from each board's flash_args, not a family-wide constant.",
+    "appHeaderBytes": "e9 06 02 2f 74 1a 08 40"
+  },
+  "fallback": {
+    "result": "VERIFIED LOCALLY — §11 reference contract, no UI claim",
+    "command": "node packs/test-esp32-fallback.mjs",
+    "detail": "ready=false + failed build -> prebuilt ELF + exact message; buildOk stays false; ready=true + failure throws READY_BUILD_FAILED; missing prebuilt throws NO_PREBUILT; no L1/L2"
+  },
+  "thunkProbes": {
+    "result": "R1 CONFIRMED with correct fork — no thunk in 20 combinations",
+    "command": "node packs/esp32-thunk-probes.mjs",
+    "detail": "clang/lld 22.1.4; accepted compiler options -mtext-section-literals/+call8/+density/-mlongcalls(unused), rejected -mcmodel=medium|large; linker -T/--pic-veneer/--emit-relocs/--section-start all fail R_XTENSA_SLOT0_OP out of range; no flag fix in this release"
+  },
+  "s3c6Packs": {
+    "result": "VERIFIED LOCALLY — S3/C6 packs harvested, serialized and verified; no L1/L2",
+    "packs": [
+      {
+        "fqbn": "esp32:esp32:esp32c3",
+        "bytes": 27451665,
+        "sha256": "093767356ff96c63a13e82397238f2d766b7c95becb5ca7d91c487322e775470",
+        "archives": 47,
+        "scripts": 25
+      }
+    ],
+    "detail": "S3: 20 scripts/49 archives; C6: 21 scripts/47 archives; plan has four targets; canonical hash kept cb661e7b… by hashing the originally accepted classic+C3 set"
+  },
+  "c6Seam": {
+    "result": "UNVERIFIED L1 — compile OK, lld link blocked",
+    "command": "node packs/esp32-c6-seam.mjs",
+    "detail": "system clang compiles C6 canary (exit 0); NDK lld 19 fails with multi_heap_aligned_free_impl + 7 layout ASSERTs + 2 overlaps; 0 unresolved ELF symbols; no ELF"
+  },
+  "xtensaRelease": {
+    "result": "REAL TOOLCHAIN PROBED — partial pass, still blocked",
+    "asset": "clang-esp-22.1.4_20260825-x86_64-linux-gnu.tar.xz 430,529,640 B, published sha256 4700ed4e…b0a1 (download verified exact)",
+    "gates": "clang xtensa target PASS, lld e_machine-94 PASS, CALL8 thunk FAIL (R_XTENSA_SLOT0_OP out of range)",
+    "seam": "native classic compile exit 0; lld link fails on GNU-ld-only script layout (.rtc.dummy/IRAM0), 0 unresolved, no ELF/image parity",
+    "detail": "docs/esp32-toolchain.md §7; eval/m0/esp32/native-seam/*; no L1/L2 claim"
+  },
+  "allTests": {
+    "result": "12/12 suites PASS",
+    "command": "node packs/test-esp32-all.mjs",
+    "detail": "plan -> image -> linker scripts -> family hook -> prune -> Xtensa self-test; prune needs a long timeout (~160 s measured); no suite claims L1/L2"
+  },
+  "prune": {
+    "result": "VERIFIED LOCALLY (C3 diagnostic), NOT shippable as a link proof",
+    "command": "node packs/test-prune-esp32.mjs",
+    "detail": "C3 27,450,162 -> 6,247,573 B (77.24%); 483 files; 0 unresolved globals and 0 lld errors with diagnostic scripts; omission guards name missing files; classic Xtensa pruning not proven"
+  },
+  "packTestFix": {
+    "result": "VERIFIED LOCALLY — self-contained hook test passes from both lane cwds",
+    "detail": "test-esp32-family-hook.mjs builds packs into eval/m0/esp32/hook-test/packs; pack-report paths are relative to --out, no hardcoded rebuild dir"
+  },
+  "corePacks": {
+    "result": "VERIFIED LOCALLY — deterministic serialize + canonical verify (2/2 packs OK)",
+    "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+    "packs": [
+      {
+        "fqbn": "esp32:esp32:esp32c3",
+        "bytes": 27451665,
+        "sha256": "093767356ff96c63a13e82397238f2d766b7c95becb5ca7d91c487322e775470",
+        "files": 3869,
+        "contributingArchives": 47,
+        "linkerScripts": 25,
+        "verify": true
+      }
+    ],
+    "familyHook": "packs/test-esp32-family-hook.mjs ALL PASS (copied registry, byte-exact images, verified packs)",
+    "detail": "docs/esp32-pack.md — cold-download arithmetic 16.35/17.22 s at 20 Mbit/s vs plan §10 ≤12 s; no browser timing"
+  },
+  "planGenerator": {
+    "result": "VERIFIED LOCALLY — plan.json + tests ALL PASS",
+    "command": "node packs/esp32-plan.mjs --out eval/m0/esp32/plan.json && node packs/test-esp32-plan.mjs",
+    "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+    "detail": "ABI defines from pinned GCC -dM -E; canonical flagsHash; hand-added flags refused; 5 placeholders; emitted argv reproduces C3 symbol match"
+  },
+  "layoutParity": {
+    "result": "UNVERIFIED semantic — diagnostic only, NOT shippable",
+    "command": "node packs/esp32-layout-parity.mjs",
+    "link": "exit 0 / 0 errors with 6 ASSERTs deferred, 6 in place, 2 DRAM-fit diagnostically disabled",
+    "deltas": {
+      ".flash.appdesc": {
+        "reference": 1006829600,
+        "candidate": 1006895136,
+        "delta": 65536
+      },
+      ".flash.rodata": {
+        "reference": 1006829856,
+        "candidate": 1006895392,
+        "delta": 65536
+      },
+      ".eh_frame": {
+        "reference": 1006885788,
+        "candidate": 1006957604,
+        "delta": 71816
+      },
+      "_heap_start": {
+        "reference": 1070143408,
+        "candidate": 1070134176,
+        "delta": -9232
+      }
+    },
+    "detail": "docs/esp32-link-recipe.md §4; offset deltas survive script edits because object sizes differ"
+  },
+  "abiFinding": {
+    "result": "VERIFIED-LOCAL experiment, not a gate pass",
+    "gccMacros": {
+      "__INT32_TYPE__": "long int",
+      "__UINT32_TYPE__": "long unsigned int"
+    },
+    "source": "pinned riscv32-esp-elf-gcc -dM -E (not invented)",
+    "effect": "clang sketch symbol _ZN14HardwareSerial5beginEmjaabmh -> Emmaabmh, matching GCC core; unresolved HardwareSerial::begin disappears (8 -> 7 errors)",
+    "detail": "docs/esp32-abi.md; override must be harvested into plan.json and re-hashed, or provided by the Espressif fork target"
+  },
+  "layoutClassification": {
+    "result": "UNVERIFIED semantic; syntax/link diagnostic only",
+    "diagnostic": "14 ASSERTs stripped pack-locally into link-lld/c3-proposed; lld 19 then links with exit 0 / 0 errors using the INT32-corrected object",
+    "caveat": "proposed ELF section layout differs from the GNU ld reference (flash.appdesc +0x10000, rodata +0x1888 bytes, eh_frame +0x330c, DRAM heap -0x2410); stripped ASSERTs are NOT shippable",
+    "detail": "docs/esp32-link-recipe.md §4"
+  },
+  "c3LinkRecipe": {
+    "result": "BLOCKED — measured recipe, no ELF, no L1/L2",
+    "command": "node packs/esp32-link-recipe.mjs",
+    "argv": "eval/m0/esp32/link-lld/c3-reference-order.argv.json (763 tokens, 625 -l, 132 unique libs, 15 -T)",
+    "log": "eval/m0/esp32/link-lld/c3-reference-order.log",
+    "unresolvedSymbols": [
+      "HardwareSerial::begin(unsigned long, unsigned int, signed char, signed char, bool, unsigned long, unsigned char)"
+    ],
+    "abiRootCause": "clang __INT32_TYPE__=int vs Espressif GCC __INT32_TYPE__=long int; mangled j vs m for uint32_t",
+    "semanticErrors": 7,
+    "detail": "docs/esp32-link-recipe.md — upstream scripts gave 1 alias syntax error; transformed scripts remove it and reveal 1 ABI symbol + 7 layout/ASSERT errors"
+  },
+  "linkerScriptsLld": {
+    "result": "PASS at syntax level only — no full link claimed",
+    "upstream": "eval/m0/esp32/link-lld/upstream/{esp32,c3}/ (16 + 25 .ld files, sha256 recorded in upstream-sha.json)",
+    "transformed": "eval/m0/esp32/link-lld/{esp32,c3}/",
+    "trueRejection": "C3 memory.ld:84 ORIGIN(rtc_data_seg) used before REGION_ALIAS(\"rtc_data_seg\", rtc_iram_seg) at 89-91; GNU ld resolves retroactively, lld does not",
+    "transform": "pack-local: move the 3 RTC aliases above first use; upstream untouched",
+    "acceptedConstructs": "KEEP(SORT(...)), KEEP(SORT_BY_INIT_PRIORITY(...)), EXCLUDE_FILE, ASSERT, ABSOLUTE(.), ALIGNOF(.), ADDR(.), SIZEOF(.), >region, AT>SUBALIGN/FILL/ALIGN — parsed by lld 19.0.1 without script-syntax errors",
+    "remaining": "semantic/layout errors only (undefined symbols from the clang/GCC object mix, ASSERT gaps, DRAM fit) — see link-lld/c3-probe.log",
+    "test": "node packs/test-esp32-linker-scripts.mjs"
+  },
+  "imageWriter": {
+    "result": "PASS — byte-identical to the esptool reference artifacts",
+    "appBinSha256": "6c9e199e9b56fb3b8bf7e5c88a4fbfa55b5062fee4fe142f4efeea08968acce8",
+    "writerAppSha256": "6c9e199e9b56fb3b8bf7e5c88a4fbfa55b5062fee4fe142f4efeea08968acce8",
+    "mergedBinSha256": "f41c475e1a011913eedcd5bdc423a768f341a86755757a256c3c3c1cb04f1e95",
+    "writerMergedSha256": "f41c475e1a011913eedcd5bdc423a768f341a86755757a256c3c3c1cb04f1e95",
+    "scripts": [
+      "packs/esp-image.mjs",
+      "packs/esp-merge.mjs",
+      "packs/test-esp-image.mjs"
+    ],
+    "detail": "ELF -> 0xE9 app image and merged flash image both byte-for-byte match arduino-cli/esptool. Both writers now require --meta/--flags-hash provenance; swapped hash and missing hash are refused with no output bytes changed. See REPORT.md § ESP image writer."
+  },
+  "whatWouldBeNeededNext": [
+    "Build espressif/llvm-project esp-22.1.4_20260825 with Xtensa + the two WASI patches, compile it to wasm (plan §5.1), and verify clang -print-targets lists xtensa and ld.lld accepts e_machine 94.",
+    "Pack the harvested core.a (59 objects), 141 IDF archives (113 MB uncompressed; only 57 archives actually contributed members, ~82.9 MB), 16 linker scripts, boot artifacts, and the 686-token include/define set with the flagsHash above (skeleton: packs/esp32-harvest.mjs).",
+    "Add the 5 non-§7 GCC-only Xtensa flag drops to the translation matrix with reasons (confirmed complete by tools/scan-gcc-flags.mjs: 78 unique flags scanned).",
+    "DONE: esptool elf2image/merge-bin are replaced byte-exactly by packs/esp-image.mjs + packs/esp-merge.mjs; llvm-objcopy -O binary alone yields 281 MB.",
+    "DONE at syntax level: pack-local transformed scripts fix C3 REGION_ALIAS-before-use; KEEP/ASSERT/ALIGN shapes parse in lld 19. Full link still blocked by semantic layout and missing Xtensa/RV32 lld.",
+    "Then run M1/M5 L1 and, with an engine, L2. No L1/L2 can be claimed from this worktree."
+  ],
+  "filesWritten": [
+    "eval/m0/esp32/sketch/sketch.ino",
+    "eval/m0/esp32/build/reference/**",
+    "eval/m0/esp32/build/c3/**",
+    "eval/m0/esp32/logs/**",
+    "eval/m0/esp32/toolchain-probes/**",
+    "eval/m0/esp32/tools/**",
+    "eval/m0/esp32/report.json",
+    "eval/m0/esp32/REPORT.md",
+    "eval/m0/esp32/run.sh"
+  ]
+}

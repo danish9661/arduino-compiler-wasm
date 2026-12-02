@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "family-plan",
+  "family": "stm32",
+  "board": "NUCLEO_F401RE",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE",
+  "arduinoCli": "1.5.1",
+  "coreVersion": "2.12.0",
+  "target": "cortex-m4",
+  "floatAbi": "hard",
+  "abiFlags": [
+    "-mcpu=cortex-m4",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32F4xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_NUCLEO_F401RE",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"NUCLEO_F401RE\"",
+    "-DVARIANT_H=\"variant_NUCLEO_F401RE.h\"",
+    "-DSTM32F401xE",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "compiler": "arm-none-eabi-g++",
+  "includeDirs": [],
+  "artifacts": {
+    "elf": "/build/app.elf",
+    "bin": "/build/app.bin"
+  },
+  "placeholders": [
+    "{{IN}}",
+    "{{OUT}}",
+    "{{INCLUDES}}",
+    "{{OBJS}}",
+    "{{LIBS}}"
+  ],
+  "harvestedNotes": [
+    "f401: -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard read from boards.txt (sha 30e182ddb97f); F411 flags not reused",
+    "all flags/defines/includes harvested verbatim from compile_commands.json"
+  ],
+  "flagsHash": "76f1d1c5f585ad77e2aea4761119711e13a84ca37e296db1ef20725097b919c2"
+}

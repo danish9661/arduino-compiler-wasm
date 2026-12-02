@@ -1,0 +1,1607 @@
+     VMA      LMA     Size Align Out     In      Symbol
+       0        0        0     1 
+       0        0        0     1 
+       0        0        0     1 
+       0        0        0     1 _estack = ORIGIN ( RAM ) + LENGTH ( RAM )
+       0        0        0     1 _Min_Heap_Size = 0x200
+       0        0        0     1 _Min_Stack_Size = 0x400
+ 8000000  8000000      198     1 .isr_vector
+ 8000000  8000000        0     1         . = ALIGN ( 4 )
+ 8000000  8000000      198     1         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o):(.isr_vector)
+ 8000000  8000000      198     1                 g_pfnVectors
+ 8000198  8000198        0     1         . = ALIGN ( 4 )
+ 8000198  8000198     3c1c     4 .text
+ 8000198  8000198        0     1         . = ALIGN ( 4 )
+ 8000198  8000198       10     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-strlen.o):(.text)
+ 8000198  8000198        0     1                 $t
+ 8000199  8000199       10     1                 strlen
+ 80001a8  80001a8       30     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o):(.text)
+ 80001a8  80001a8        0     1                 $t
+ 80001a9  80001a9        0     1                 __aeabi_uldivmod
+ 80001d8  80001d8        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o):(.text)
+ 80001d8  80001d8        0     1                 $t
+ 80001d9  80001d9        2     1                 __aeabi_idiv0
+ 80001d9  80001d9        2     1                 __aeabi_ldiv0
+ 80001dc  80001dc       24     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o:(.text.__do_global_dtors_aux)
+ 80001dc  80001dc        0     1                 $t
+ 80001dd  80001dd        0     1                 __do_global_dtors_aux
+ 80001f4  80001f4        0     1                 $d
+ 8000200  8000200       1c     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o:(.text.frame_dummy)
+ 8000200  8000200        0     1                 $t
+ 8000201  8000201        0     1                 frame_dummy
+ 8000210  8000210        0     1                 $d
+ 800021c  800021c        2     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.text.HAL_MspInit)
+ 800021c  800021c        0     1                 $t
+ 800021d  800021d        2     1                 HAL_MspInit
+ 8000220  8000220       48     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.text.HAL_InitTick)
+ 8000220  8000220        0     1                 $t
+ 8000221  8000221       48     1                 HAL_InitTick
+ 800025c  800025c        0     1                 $d
+ 8000268  8000268       34     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.text.HAL_Init)
+ 8000268  8000268        0     1                 $t
+ 8000269  8000269       34     1                 HAL_Init
+ 8000298  8000298        0     1                 $d
+ 800029c  800029c       18     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.text.HAL_IncTick)
+ 800029c  800029c        0     1                 $t
+ 800029d  800029d       18     1                 HAL_IncTick
+ 80002ac  80002ac        0     1                 $d
+ 80002b4  80002b4        c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.text.HAL_GetTick)
+ 80002b4  80002b4        0     1                 $t
+ 80002b5  80002b5        c     1                 HAL_GetTick
+ 80002bc  80002bc        0     1                 $d
+ 80002c0  80002c0       24     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_NVIC_SetPriorityGrouping)
+ 80002c0  80002c0        0     1                 $t
+ 80002c1  80002c1       24     1                 HAL_NVIC_SetPriorityGrouping
+ 80002e0  80002e0        0     1                 $d
+ 80002e4  80002e4       64     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_NVIC_SetPriority)
+ 80002e4  80002e4        0     1                 $t
+ 80002e5  80002e5       64     1                 HAL_NVIC_SetPriority
+ 8000340  8000340        0     1                 $d
+ 8000348  8000348       1c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_NVIC_EnableIRQ)
+ 8000348  8000348        0     1                 $t
+ 8000349  8000349       1c     1                 HAL_NVIC_EnableIRQ
+ 8000360  8000360        0     1                 $d
+ 8000364  8000364       24     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_NVIC_DisableIRQ)
+ 8000364  8000364        0     1                 $t
+ 8000365  8000365       24     1                 HAL_NVIC_DisableIRQ
+ 8000384  8000384        0     1                 $d
+ 8000388  8000388       28     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_SYSTICK_Config)
+ 8000388  8000388        0     1                 $t
+ 8000389  8000389       28     1                 HAL_SYSTICK_Config
+ 80003ac  80003ac        0     1                 $d
+ 80003b0  80003b0       1c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_NVIC_ClearPendingIRQ)
+ 80003b0  80003b0        0     1                 $t
+ 80003b1  80003b1       1c     1                 HAL_NVIC_ClearPendingIRQ
+ 80003c8  80003c8        0     1                 $d
+ 80003cc  80003cc        2     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_SYSTICK_Callback)
+ 80003cc  80003cc        0     1                 $t
+ 80003cd  80003cd        2     1                 HAL_SYSTICK_Callback
+ 80003ce  80003ce        8     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_SYSTICK_IRQHandler)
+ 80003ce  80003ce        0     1                 $t
+ 80003cf  80003cf        8     1                 HAL_SYSTICK_IRQHandler
+ 80003d6  80003d6        2     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_crc.c.o:(.text.HAL_CRC_MspInit)
+ 80003d6  80003d6        0     1                 $t
+ 80003d7  80003d7        2     1                 HAL_CRC_MspInit
+ 80003d8  80003d8       20     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_crc.c.o:(.text.HAL_CRC_Init)
+ 80003d8  80003d8        0     1                 $t
+ 80003d9  80003d9       20     1                 HAL_CRC_Init
+ 80003f8  80003f8       7c     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_dma.c.o:(.text.HAL_DMA_Abort)
+ 80003f8  80003f8        0     1                 $t
+ 80003f9  80003f9       7c     1                 HAL_DMA_Abort
+ 8000474  8000474       24     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_dma.c.o:(.text.HAL_DMA_Abort_IT)
+ 8000474  8000474        0     1                 $t
+ 8000475  8000475       24     1                 HAL_DMA_Abort_IT
+ 8000498  8000498       18     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_gpio.c.o:(.text.HAL_GPIO_EXTI_IRQHandler)
+ 8000498  8000498        0     1                 $t
+ 8000499  8000499       18     1                 HAL_GPIO_EXTI_IRQHandler
+ 80004ac  80004ac        0     1                 $d
+ 80004b0  80004b0      35c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o:(.text.HAL_RCC_OscConfig)
+ 80004b0  80004b0        0     1                 $t
+ 80004b1  80004b1      35c     1                 HAL_RCC_OscConfig
+ 8000718  8000718        0     1                 $d
+ 8000724  8000724        0     1                 $t
+ 8000804  8000804        0     1                 $d
+ 800080c  800080c       5c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o:(.text.HAL_RCC_GetSysClockFreq)
+ 800080c  800080c        0     1                 $t
+ 800080d  800080d       5c     1                 HAL_RCC_GetSysClockFreq
+ 800085c  800085c        0     1                 $d
+ 8000868  8000868      134     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o:(.text.HAL_RCC_ClockConfig)
+ 8000868  8000868        0     1                 $t
+ 8000869  8000869      134     1                 HAL_RCC_ClockConfig
+ 8000988  8000988        0     1                 $d
+ 800099c  800099c       20     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o:(.text.HAL_RCC_GetPCLK1Freq)
+ 800099c  800099c        0     1                 $t
+ 800099d  800099d       20     1                 HAL_RCC_GetPCLK1Freq
+ 80009b0  80009b0        0     1                 $d
+ 80009bc  80009bc       20     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o:(.text.HAL_RCC_GetPCLK2Freq)
+ 80009bc  80009bc        0     1                 $t
+ 80009bd  80009bd       20     1                 HAL_RCC_GetPCLK2Freq
+ 80009d0  80009d0        0     1                 $d
+ 80009dc  80009dc        2     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o:(.text.HAL_TIM_PWM_PulseFinishedCallback)
+ 80009dc  80009dc        0     1                 $t
+ 80009dd  80009dd        2     1                 HAL_TIM_PWM_PulseFinishedCallback
+ 80009de  80009de        2     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o:(.text.HAL_TIM_TriggerCallback)
+ 80009de  80009de        0     1                 $t
+ 80009df  80009df        2     1                 HAL_TIM_TriggerCallback
+ 80009e0  80009e0      128     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o:(.text.HAL_TIM_IRQHandler)
+ 80009e0  80009e0        0     1                 $t
+ 80009e1  80009e1      128     1                 HAL_TIM_IRQHandler
+ 8000b08  8000b08       80     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o:(.text.TIM_Base_SetConfig)
+ 8000b08  8000b08        0     1                 $t
+ 8000b09  8000b09       80     1                 TIM_Base_SetConfig
+ 8000b80  8000b80        0     1                 $d
+ 8000b88  8000b88       58     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o:(.text.HAL_TIM_Base_Init)
+ 8000b88  8000b88        0     1                 $t
+ 8000b89  8000b89       58     1                 HAL_TIM_Base_Init
+ 8000be0  8000be0        2     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o:(.text.HAL_TIMEx_CommutCallback)
+ 8000be0  8000be0        0     1                 $t
+ 8000be1  8000be1        2     1                 HAL_TIMEx_CommutCallback
+ 8000be2  8000be2        2     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o:(.text.HAL_TIMEx_BreakCallback)
+ 8000be2  8000be2        0     1                 $t
+ 8000be3  8000be3        2     1                 HAL_TIMEx_BreakCallback
+ 8000be4  8000be4       5c     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.UART_EndRxTransfer)
+ 8000be4  8000be4        0     1                 $t
+ 8000be5  8000be5       5c     1                 UART_EndRxTransfer
+ 8000c40  8000c40       bc     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.UART_SetConfig)
+ 8000c40  8000c40        0     1                 $t
+ 8000c41  8000c41       bc     1                 UART_SetConfig
+ 8000cf8  8000cf8        0     1                 $d
+ 8000cfc  8000cfc        2     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_UART_MspInit)
+ 8000cfc  8000cfc        0     1                 $t
+ 8000cfd  8000cfd        2     1                 HAL_UART_MspInit
+ 8000cfe  8000cfe       5e     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_UART_Init)
+ 8000cfe  8000cfe        0     1                 $t
+ 8000cff  8000cff       5e     1                 HAL_UART_Init
+ 8000d5c  8000d5c       66     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_HalfDuplex_Init)
+ 8000d5c  8000d5c        0     1                 $t
+ 8000d5d  8000d5d       66     1                 HAL_HalfDuplex_Init
+ 8000dc2  8000dc2       32     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_UART_Transmit_IT)
+ 8000dc2  8000dc2        0     1                 $t
+ 8000dc3  8000dc3       32     1                 HAL_UART_Transmit_IT
+ 8000df4  8000df4        e     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.UART_DMAAbortOnError)
+ 8000df4  8000df4        0     1                 $t
+ 8000df5  8000df5        e     1                 UART_DMAAbortOnError
+ 8000e02  8000e02        2     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_UARTEx_RxEventCallback)
+ 8000e02  8000e02        0     1                 $t
+ 8000e03  8000e03        2     1                 HAL_UARTEx_RxEventCallback
+ 8000e04  8000e04       b6     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.UART_Receive_IT.isra.0)
+ 8000e04  8000e04        0     1                 $t
+ 8000e05  8000e05       b6     1                 UART_Receive_IT.isra.0
+ 8000ebc  8000ebc      2a0     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_UART_IRQHandler)
+ 8000ebc  8000ebc        0     1                 $t
+ 8000ebd  8000ebd      2a0     1                 HAL_UART_IRQHandler
+ 8001158  8001158        0     1                 $d
+ 800115c  800115c       30     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_HalfDuplex_EnableTransmitter)
+ 800115c  800115c        0     1                 $t
+ 800115d  800115d       30     1                 HAL_HalfDuplex_EnableTransmitter
+ 800118c  800118c       30     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_HalfDuplex_EnableReceiver)
+ 800118c  800118c        0     1                 $t
+ 800118d  800118d       30     1                 HAL_HalfDuplex_EnableReceiver
+ 80011bc  80011bc        c     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_UART_GetState)
+ 80011bc  80011bc        0     1                 $t
+ 80011bd  80011bd        c     1                 HAL_UART_GetState
+ 80011c8  80011c8       32     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.UART_Start_Receive_IT)
+ 80011c8  80011c8        0     1                 $t
+ 80011c9  80011c9       32     1                 UART_Start_Receive_IT
+ 80011fa  80011fa       22     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_UART_Receive_IT)
+ 80011fa  80011fa        0     1                 $t
+ 80011fb  80011fb       22     1                 HAL_UART_Receive_IT
+ 800121c  800121c       16     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZNSt8functionIFvvEEaSEDn.isra.0)
+ 800121c  800121c        0     1                 $t
+ 800121d  800121d       16     1                 std::function<void ()>::operator=(std::nullptr_t) (.isra.0)
+ 8001232  8001232       12     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZNSt14_Function_baseD2Ev)
+ 8001232  8001232        0     1                 $t
+ 8001233  8001233       12     1                 std::_Function_base::~_Function_base()
+ 8001233  8001233       12     1                 std::_Function_base::~_Function_base()
+ 8001244  8001244       74     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._Z15get_timer_indexP11TIM_TypeDef)
+ 8001244  8001244        0     1                 $t
+ 8001245  8001245       74     1                 get_timer_index(TIM_TypeDef*)
+ 80012b4  80012b4        0     1                 $d
+ 80012b8  80012b8       40     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZN13HardwareTimerD2Ev)
+ 80012b8  80012b8        0     1                 $t
+ 80012b9  80012b9       40     1                 HardwareTimer::~HardwareTimer()
+ 80012b9  80012b9       40     1                 HardwareTimer::~HardwareTimer()
+ 80012f4  80012f4        0     1                 $d
+ 80012f8  80012f8       84     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZN13HardwareTimer5setupEP11TIM_TypeDef)
+ 80012f8  80012f8        0     1                 $t
+ 80012f9  80012f9       84     1                 HardwareTimer::setup(TIM_TypeDef*)
+ 8001378  8001378        0     1                 $d
+ 800137c  800137c       24     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.TIM1_UP_TIM10_IRQHandler)
+ 800137c  800137c        0     1                 $t
+ 800137d  800137d       24     1                 TIM1_UP_TIM10_IRQHandler
+ 800139c  800139c        0     1                 $d
+ 80013a0  80013a0       14     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.TIM1_CC_IRQHandler)
+ 80013a0  80013a0        0     1                 $t
+ 80013a1  80013a1       14     1                 TIM1_CC_IRQHandler
+ 80013b0  80013b0        0     1                 $d
+ 80013b4  80013b4       14     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.TIM2_IRQHandler)
+ 80013b4  80013b4        0     1                 $t
+ 80013b5  80013b5       14     1                 TIM2_IRQHandler
+ 80013c4  80013c4        0     1                 $d
+ 80013c8  80013c8       14     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.TIM3_IRQHandler)
+ 80013c8  80013c8        0     1                 $t
+ 80013c9  80013c9       14     1                 TIM3_IRQHandler
+ 80013d8  80013d8        0     1                 $d
+ 80013dc  80013dc       14     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.TIM4_IRQHandler)
+ 80013dc  80013dc        0     1                 $t
+ 80013dd  80013dd       14     1                 TIM4_IRQHandler
+ 80013ec  80013ec        0     1                 $d
+ 80013f0  80013f0       14     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.TIM5_IRQHandler)
+ 80013f0  80013f0        0     1                 $t
+ 80013f1  80013f1       14     1                 TIM5_IRQHandler
+ 8001400  8001400        0     1                 $d
+ 8001404  8001404       14     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.TIM1_BRK_TIM9_IRQHandler)
+ 8001404  8001404        0     1                 $t
+ 8001405  8001405       14     1                 TIM1_BRK_TIM9_IRQHandler
+ 8001414  8001414        0     1                 $d
+ 8001418  8001418       14     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.TIM1_TRG_COM_TIM11_IRQHandler)
+ 8001418  8001418        0     1                 $t
+ 8001419  8001419       14     1                 TIM1_TRG_COM_TIM11_IRQHandler
+ 8001428  8001428        0     1                 $d
+ 800142c  800142c        c     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZNSt8functionIFvvEEC2Ev)
+ 800142c  800142c        0     1                 $t
+ 800142d  800142d        c     1                 std::function<void ()>::function()
+ 800142d  800142d        c     1                 std::function<void ()>::function()
+ 8001438  8001438       2a     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZN13HardwareTimerC2EP11TIM_TypeDef)
+ 8001438  8001438        0     1                 $t
+ 8001439  8001439       2a     1                 HardwareTimer::HardwareTimer(TIM_TypeDef*)
+ 8001439  8001439       2a     1                 HardwareTimer::HardwareTimer(TIM_TypeDef*)
+ 8001462  8001462       12     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZNKSt8functionIFvvEEclEv)
+ 8001462  8001462        0     1                 $t
+ 8001463  8001463       12     1                 std::function<void ()>::operator()() const
+ 8001474  8001474       18     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZN13HardwareTimer14updateCallbackEP17TIM_HandleTypeDef)
+ 8001474  8001474        0     1                 $t
+ 8001475  8001475       18     1                 HardwareTimer::updateCallback(TIM_HandleTypeDef*)
+ 800148c  800148c        4     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.HAL_TIM_PeriodElapsedCallback)
+ 800148c  800148c        0     1                 $t
+ 800148d  800148d        4     1                 HAL_TIM_PeriodElapsedCallback
+ 8001490  8001490       3e     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZN13HardwareTimer22captureCompareCallbackEP17TIM_HandleTypeDef)
+ 8001490  8001490        0     1                 $t
+ 8001491  8001491       3e     1                 HardwareTimer::captureCompareCallback(TIM_HandleTypeDef*)
+ 80014a2  80014a2        0     1                 $d
+ 80014aa  80014aa        0     1                 $t
+ 80014ce  80014ce        4     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.HAL_TIM_OC_DelayElapsedCallback)
+ 80014ce  80014ce        0     1                 $t
+ 80014cf  80014cf        4     1                 HAL_TIM_OC_DelayElapsedCallback
+ 80014d2  80014d2        4     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.HAL_TIM_IC_CaptureCallback)
+ 80014d2  80014d2        0     1                 $t
+ 80014d3  80014d3        4     1                 HAL_TIM_IC_CaptureCallback
+ 80014d6  80014d6        4     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/new.cpp.o:(.text._Znwj)
+ 80014d6  80014d6        0     1                 $t
+ 80014d7  80014d7        4     1                 operator new(unsigned int)
+ 80014da  80014da        4     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/new.cpp.o:(.text._ZdlPvj)
+ 80014da  80014da        0     1                 $t
+ 80014db  80014db        4     1                 operator delete(void*, unsigned int)
+ 80014e0  80014e0       d0     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/PortNames.c.o:(.text.set_GPIO_Port_Clock)
+ 80014e0  80014e0        0     1                 $t
+ 80014e1  80014e1       d0     1                 set_GPIO_Port_Clock
+ 80014ec  80014ec        0     1                 $d
+ 80014f2  80014f2        0     1                 $t
+ 8001594  8001594        0     1                 $d
+ 80015b0  80015b0       58     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o:(.text.pwm_stop)
+ 80015b0  80015b0        0     1                 $t
+ 80015b1  80015b1       58     1                 pwm_stop
+ 8001600  8001600        0     1                 $d
+ 8001608  8001608        4     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o:(.text.getCurrentMillis)
+ 8001608  8001608        0     1                 $t
+ 8001609  8001609        4     1                 getCurrentMillis
+ 800160c  800160c        2     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o:(.text.noOsSystickHandler)
+ 800160c  800160c        0     1                 $t
+ 800160d  800160d        2     1                 noOsSystickHandler
+ 800160d  800160d        2     1                 osSystickHandler
+ 800160e  800160e       10     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o:(.text.SysTick_Handler)
+ 800160e  800160e        0     1                 $t
+ 800160f  800160f       10     1                 SysTick_Handler
+ 800161e  800161e        2     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o:(.text.configHSECapacitorTuning)
+ 800161e  800161e        0     1                 $t
+ 800161f  800161f        2     1                 configHSECapacitorTuning
+ 8001620  8001620       4c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o:(.text.configIPClock)
+ 8001620  8001620        0     1                 $t
+ 8001621  8001621       4c     1                 configIPClock
+ 8001668  8001668        0     1                 $d
+ 800166c  800166c       3c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/dwt.c.o:(.text.dwt_init)
+ 800166c  800166c        0     1                 $t
+ 800166d  800166d       3c     1                 dwt_init
+ 80016a0  80016a0        0     1                 $d
+ 80016a8  80016a8       24     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o:(.text.hw_config_init)
+ 80016a8  80016a8        0     1                 $t
+ 80016a9  80016a9       24     1                 hw_config_init
+ 80016c8  80016c8        0     1                 $d
+ 80016cc  80016cc        c     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.startup._ZNSt8functionIFvvEEC2EDn.constprop.0.isra.0)
+ 80016cc  80016cc        0     1                 $t
+ 80016cd  80016cd        c     1                 std::function<void ()>::function(std::nullptr_t) (.constprop.0.isra.0)
+ 80016d8  80016d8       2c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.HAL_GPIO_EXTI_Callback)
+ 80016d8  80016d8        0     1                 $t
+ 80016d9  80016d9       2c     1                 HAL_GPIO_EXTI_Callback
+ 8001700  8001700        0     1                 $d
+ 8001704  8001704        6     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.EXTI0_IRQHandler)
+ 8001704  8001704        0     1                 $t
+ 8001705  8001705        6     1                 EXTI0_IRQHandler
+ 800170a  800170a        6     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.EXTI1_IRQHandler)
+ 800170a  800170a        0     1                 $t
+ 800170b  800170b        6     1                 EXTI1_IRQHandler
+ 8001710  8001710        6     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.EXTI2_IRQHandler)
+ 8001710  8001710        0     1                 $t
+ 8001711  8001711        6     1                 EXTI2_IRQHandler
+ 8001716  8001716        6     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.EXTI3_IRQHandler)
+ 8001716  8001716        0     1                 $t
+ 8001717  8001717        6     1                 EXTI3_IRQHandler
+ 800171c  800171c        6     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.EXTI4_IRQHandler)
+ 800171c  800171c        0     1                 $t
+ 800171d  800171d        6     1                 EXTI4_IRQHandler
+ 8001722  8001722       28     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.EXTI9_5_IRQHandler)
+ 8001722  8001722        0     1                 $t
+ 8001723  8001723       28     1                 EXTI9_5_IRQHandler
+ 800174a  800174a       18     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.EXTI15_10_IRQHandler)
+ 800174a  800174a        0     1                 $t
+ 800174b  800174b       18     1                 EXTI15_10_IRQHandler
+ 8001764  8001764       d8     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.startup._GLOBAL__sub_I__Z22stm32_interrupt_enable7PinNameSt8functionIFvvEEm)
+ 8001764  8001764        0     1                 $t
+ 8001765  8001765       d8     1                 _GLOBAL__sub_I__Z22stm32_interrupt_enable7PinNameSt8functionIFvvEEm
+ 8001838  8001838        0     1                 $d
+ 800183c  800183c       1c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.exit._GLOBAL__sub_D__Z22stm32_interrupt_enable7PinNameSt8functionIFvvEEm)
+ 800183c  800183c        0     1                 $t
+ 800183d  800183d       1c     1                 _GLOBAL__sub_D__Z22stm32_interrupt_enable7PinNameSt8functionIFvvEEm
+ 8001854  8001854        0     1                 $d
+ 8001858  8001858       2a     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.LL_GPIO_SetPinPull)
+ 8001858  8001858        0     1                 $t
+ 8001859  8001859       2a     1                 LL_GPIO_SetPinPull
+ 8001882  8001882       1e     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pin_in_pinmap)
+ 8001882  8001882        0     1                 $t
+ 8001883  8001883       1e     1                 pin_in_pinmap
+ 80018a0  80018a0      11c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pin_function)
+ 80018a0  80018a0        0     1                 $t
+ 80018a1  80018a1      11c     1                 pin_function
+ 80018f2  80018f2        0     1                 $d
+ 80018f6  80018f6        0     1                 $t
+ 80019b8  80019b8        0     1                 $d
+ 80019bc  80019bc       1a     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pinmap_pinout)
+ 80019bc  80019bc        0     1                 $t
+ 80019bd  80019bd       1a     1                 pinmap_pinout
+ 80019d6  80019d6       16     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pinmap_find_peripheral)
+ 80019d6  80019d6        0     1                 $t
+ 80019d7  80019d7       16     1                 pinmap_find_peripheral
+ 80019ec  80019ec        c     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pinmap_peripheral)
+ 80019ec  80019ec        0     1                 $t
+ 80019ed  80019ed        c     1                 pinmap_peripheral
+ 80019f8  80019f8       16     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pinmap_find_pin)
+ 80019f8  80019f8        0     1                 $t
+ 80019f9  80019f9       16     1                 pinmap_find_pin
+ 8001a0e  8001a0e        c     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pinmap_pin)
+ 8001a0e  8001a0e        0     1                 $t
+ 8001a0f  8001a0f        c     1                 pinmap_pin
+ 8001a1a  8001a1a       14     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pinmap_merge_peripheral)
+ 8001a1a  8001a1a        0     1                 $t
+ 8001a1b  8001a1b       14     1                 pinmap_merge_peripheral
+ 8001a30  8001a30       50     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o:(.text.SystemInit)
+ 8001a30  8001a30        0     1                 $t
+ 8001a31  8001a31       50     1                 SystemInit
+ 8001a74  8001a74        0     1                 $d
+ 8001a80  8001a80        4     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o:(.text.get_timer_obj)
+ 8001a80  8001a80        0     1                 $t
+ 8001a81  8001a81        4     1                 get_timer_obj
+ 8001a84  8001a84      120     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o:(.text.enableTimerClock)
+ 8001a84  8001a84        0     1                 $t
+ 8001a85  8001a85      120     1                 enableTimerClock
+ 8001b84  8001b84        0     1                 $d
+ 8001ba4  8001ba4       b0     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o:(.text.disableTimerClock)
+ 8001ba4  8001ba4        0     1                 $t
+ 8001ba5  8001ba5       b0     1                 disableTimerClock
+ 8001c34  8001c34        0     1                 $d
+ 8001c54  8001c54       74     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o:(.text.getTimerUpIrq)
+ 8001c54  8001c54        0     1                 $t
+ 8001c55  8001c55       74     1                 getTimerUpIrq
+ 8001cbc  8001cbc        0     1                 $d
+ 8001cc8  8001cc8       78     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o:(.text.getTimerCCIrq)
+ 8001cc8  8001cc8        0     1                 $t
+ 8001cc9  8001cc9       78     1                 getTimerCCIrq
+ 8001d34  8001d34        0     1                 $d
+ 8001d40  8001d40       4e     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o:(.text.HAL_TIM_Base_MspInit)
+ 8001d40  8001d40        0     1                 $t
+ 8001d41  8001d41       4e     1                 HAL_TIM_Base_MspInit
+ 8001d90  8001d90      1d8     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.uart_init)
+ 8001d90  8001d90        0     1                 $t
+ 8001d91  8001d91      1d8     1                 uart_init
+ 8001f48  8001f48        0     1                 $d
+ 8001f68  8001f68       24     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.serial_rx_active)
+ 8001f68  8001f68        0     1                 $t
+ 8001f69  8001f69       24     1                 serial_rx_active
+ 8001f88  8001f88        0     1                 $d
+ 8001f8c  8001f8c       24     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.serial_tx_active)
+ 8001f8c  8001f8c        0     1                 $t
+ 8001f8d  8001f8d       24     1                 serial_tx_active
+ 8001fac  8001fac        0     1                 $d
+ 8001fb0  8001fb0       38     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.uart_getc)
+ 8001fb0  8001fb0        0     1                 $t
+ 8001fb1  8001fb1       38     1                 uart_getc
+ 8001fe4  8001fe4        0     1                 $d
+ 8001fe8  8001fe8       40     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.uart_attach_rx_callback)
+ 8001fe8  8001fe8        0     1                 $t
+ 8001fe9  8001fe9       40     1                 uart_attach_rx_callback
+ 8002024  8002024        0     1                 $d
+ 8002028  8002028       40     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.uart_attach_tx_callback)
+ 8002028  8002028        0     1                 $t
+ 8002029  8002029       40     1                 uart_attach_tx_callback
+ 8002064  8002064        0     1                 $d
+ 8002068  8002068       1c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.uart_enable_tx)
+ 8002068  8002068        0     1                 $t
+ 8002069  8002069       1c     1                 uart_enable_tx
+ 8002080  8002080        0     1                 $d
+ 8002084  8002084       1c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.uart_enable_rx)
+ 8002084  8002084        0     1                 $t
+ 8002085  8002085       1c     1                 uart_enable_rx
+ 800209c  800209c        0     1                 $d
+ 80020a0  80020a0        6     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.HAL_UART_RxCpltCallback)
+ 80020a0  80020a0        0     1                 $t
+ 80020a1  80020a1        6     1                 HAL_UART_RxCpltCallback
+ 80020a6  80020a6        6     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.HAL_UART_TxCpltCallback)
+ 80020a6  80020a6        0     1                 $t
+ 80020a7  80020a7        6     1                 HAL_UART_TxCpltCallback
+ 80020ac  80020ac       7c     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.HAL_UART_ErrorCallback)
+ 80020ac  80020ac        0     1                 $t
+ 80020ad  80020ad       7c     1                 HAL_UART_ErrorCallback
+ 8002128  8002128       18     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.USART1_IRQHandler)
+ 8002128  8002128        0     1                 $t
+ 8002129  8002129       18     1                 USART1_IRQHandler
+ 800213c  800213c        0     1                 $d
+ 8002140  8002140       1c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.USART2_IRQHandler)
+ 8002140  8002140        0     1                 $t
+ 8002141  8002141       1c     1                 USART2_IRQHandler
+ 8002158  8002158        0     1                 $d
+ 800215c  800215c       18     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.USART6_IRQHandler)
+ 800215c  800215c        0     1                 $t
+ 800215d  800215d       18     1                 USART6_IRQHandler
+ 8002170  8002170        0     1                 $d
+ 8002174  8002174       3c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/syscalls.c.o:(.text._sbrk)
+ 8002174  8002174        0     1                 $t
+ 8002175  8002175       3c     1                 _sbrk
+ 80021a0  80021a0        0     1                 $d
+ 80021b0  80021b0        2     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/syscalls.c.o:(.text._exit)
+ 80021b0  80021b0        0     1                 $t
+ 80021b1  80021b1        2     1                 _exit
+ 80021b4  80021b4       10     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/syscalls.c.o:(.text._kill)
+ 80021b4  80021b4        0     1                 $t
+ 80021b5  80021b5       10     1                 _kill
+ 80021c0  80021c0        0     1                 $d
+ 80021c4  80021c4        4     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/syscalls.c.o:(.text._getpid)
+ 80021c4  80021c4        0     1                 $t
+ 80021c5  80021c5        4     1                 _getpid
+ 80021c8  80021c8       98     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/variant_NUCLEO_F411RE.cpp.o:(.text.SystemClock_Config)
+ 80021c8  80021c8        0     1                 $t
+ 80021c9  80021c9       98     1                 SystemClock_Config
+ 8002258  8002258        0     1                 $d
+ 8002260  8002260       30     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o:(.text.setup)
+ 8002260  8002260        0     1                 $t
+ 8002261  8002261       30     1                 setup
+ 8002290  8002290      a7c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o:(.text.loop)
+ 8002290  8002290        0     1                 $t
+ 8002291  8002291      a7c     1                 loop
+ 8002d0c  8002d0c       10     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial9availableEv)
+ 8002d0c  8002d0c        0     1                 $t
+ 8002d0d  8002d0d       10     1                 HardwareSerial::available()
+ 8002d1c  8002d1c       1a     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial4peekEv)
+ 8002d1c  8002d1c        0     1                 $t
+ 8002d1d  8002d1d       1a     1                 HardwareSerial::peek()
+ 8002d36  8002d36       1c     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial17availableForWriteEv)
+ 8002d36  8002d36        0     1                 $t
+ 8002d37  8002d37       1c     1                 HardwareSerial::availableForWrite()
+ 8002d52  8002d52       18     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial5writeEh)
+ 8002d52  8002d52        0     1                 $t
+ 8002d53  8002d53       18     1                 HardwareSerial::write(unsigned char)
+ 8002d6a  8002d6a       36     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial16_rx_complete_irqEP8serial_s)
+ 8002d6a  8002d6a        0     1                 $t
+ 8002d6b  8002d6b       36     1                 HardwareSerial::_rx_complete_irq(serial_s*)
+ 8002da0  8002da0       60     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial16_tx_complete_irqEP8serial_s)
+ 8002da0  8002da0        0     1                 $t
+ 8002da1  8002da1       60     1                 HardwareSerial::_tx_complete_irq(serial_s*)
+ 8002dfc  8002dfc        0     1                 $d
+ 8002e00  8002e00       e4     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial5writeEPKhj)
+ 8002e00  8002e00        0     1                 $t
+ 8002e01  8002e01       e4     1                 HardwareSerial::write(unsigned char const*, unsigned int)
+ 8002ee0  8002ee0        0     1                 $d
+ 8002ee4  8002ee4       32     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial4initE7PinNameS0_S0_S0_)
+ 8002ee4  8002ee4        0     1                 $t
+ 8002ee5  8002ee5       32     1                 HardwareSerial::init(PinName, PinName, PinName, PinName)
+ 8002f16  8002f16       36     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial5flushEm)
+ 8002f16  8002f16        0     1                 $t
+ 8002f17  8002f17       36     1                 HardwareSerial::flush(unsigned long)
+ 8002f4c  8002f4c        6     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial5flushEv)
+ 8002f4c  8002f4c        0     1                 $t
+ 8002f4d  8002f4d        6     1                 HardwareSerial::flush()
+ 8002f54  8002f54       48     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial5setRxEm)
+ 8002f54  8002f54        0     1                 $t
+ 8002f55  8002f55       48     1                 HardwareSerial::setRx(unsigned long)
+ 8002f94  8002f94        0     1                 $d
+ 8002f9c  8002f9c       48     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial5setTxEm)
+ 8002f9c  8002f9c        0     1                 $t
+ 8002f9d  8002f9d       48     1                 HardwareSerial::setTx(unsigned long)
+ 8002fdc  8002fdc        0     1                 $d
+ 8002fe4  8002fe4       9c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerialC2EPv16HalfDuplexMode_t)
+ 8002fe4  8002fe4        0     1                 $t
+ 8002fe5  8002fe5       9c     1                 HardwareSerial::HardwareSerial(void*, HalfDuplexMode_t)
+ 8002fe5  8002fe5       9c     1                 HardwareSerial::HardwareSerial(void*, HalfDuplexMode_t)
+ 8003068  8003068        0     1                 $d
+ 8003080  8003080       2c     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial18enableHalfDuplexRxEv)
+ 8003080  8003080        0     1                 $t
+ 8003081  8003081       2c     1                 HardwareSerial::enableHalfDuplexRx()
+ 80030ac  80030ac       a0     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial5beginEmh)
+ 80030ac  80030ac        0     1                 $t
+ 80030ad  80030ad       a0     1                 HardwareSerial::begin(unsigned long, unsigned char)
+ 8003144  8003144        0     1                 $d
+ 800314c  800314c       2e     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial4readEv)
+ 800314c  800314c        0     1                 $t
+ 800314d  800314d       2e     1                 HardwareSerial::read()
+ 800317c  800317c       14     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.text.startup._GLOBAL__sub_I_Serial2)
+ 800317c  800317c        0     1                 $t
+ 800317d  800317d       14     1                 _GLOBAL__sub_I_Serial2
+ 8003188  8003188        0     1                 $d
+ 8003190  8003190       20     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print5writeEPKc)
+ 8003190  8003190        0     1                 $t
+ 8003191  8003191       20     1                 Print::write(char const*)
+ 80031b0  80031b0        8     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print5printEPK19__FlashStringHelper)
+ 80031b0  80031b0        0     1                 $t
+ 80031b1  80031b1        8     1                 Print::print(__FlashStringHelper const*)
+ 80031b8  80031b8        a     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print5printERK6String)
+ 80031b8  80031b8        0     1                 $t
+ 80031b9  80031b9        a     1                 Print::print(String const&)
+ 80031c2  80031c2        6     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print5printEc)
+ 80031c2  80031c2        0     1                 $t
+ 80031c3  80031c3        6     1                 Print::print(char)
+ 80031c8  80031c8       10     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print7printlnEv)
+ 80031c8  80031c8        0     1                 $t
+ 80031c9  80031c9       10     1                 Print::println()
+ 80031d4  80031d4        0     1                 $d
+ 80031d8  80031d8       14     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print7printlnEPK19__FlashStringHelper)
+ 80031d8  80031d8        0     1                 $t
+ 80031d9  80031d9       14     1                 Print::println(__FlashStringHelper const*)
+ 80031ec  80031ec       3c     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print11printNumberEmh)
+ 80031ec  80031ec        0     1                 $t
+ 80031ed  80031ed       3c     1                 Print::printNumber(unsigned long, unsigned char)
+ 8003228  8003228      104     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print10printFloatIfEEjT_h)
+ 8003228  8003228        0     1                 $t
+ 8003229  8003229      104     1                 unsigned int Print::printFloat<float>(float, unsigned char)
+ 8003314  8003314        0     1                 $d
+ 800332c  800332c       16     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print7printlnEfi)
+ 800332c  800332c        0     1                 $t
+ 800332d  800332d       16     1                 Print::println(float, int)
+ 8003342  8003342       2a     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Stream.cpp.o):(.text._ZN6Stream9timedReadEv)
+ 8003342  8003342        0     1                 $t
+ 8003343  8003343       2a     1                 Stream::timedRead()
+ 800336c  800336c       22     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Stream.cpp.o):(.text._ZN6Stream9readBytesEPcj)
+ 800336c  800336c        0     1                 $t
+ 800336d  800336d       22     1                 Stream::readBytes(char*, unsigned int)
+ 800338e  800338e       30     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Stream.cpp.o):(.text._ZN6Stream14readBytesUntilEcPcj)
+ 800338e  800338e        0     1                 $t
+ 800338f  800338f       30     1                 Stream::readBytesUntil(char, char*, unsigned int)
+ 80033be  80033be        e     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o):(.text._ZN6StringD2Ev)
+ 80033be  80033be        0     1                 $t
+ 80033bf  80033bf        e     1                 String::~String()
+ 80033bf  80033bf        e     1                 String::~String()
+ 80033cc  80033cc       16     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o):(.text._ZN6String10invalidateEv)
+ 80033cc  80033cc        0     1                 $t
+ 80033cd  80033cd       16     1                 String::invalidate()
+ 80033e2  80033e2       18     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o):(.text._ZN6String12changeBufferEj)
+ 80033e2  80033e2        0     1                 $t
+ 80033e3  80033e3       18     1                 String::changeBuffer(unsigned int)
+ 80033fa  80033fa       22     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o):(.text._ZN6String7reserveEj)
+ 80033fa  80033fa        0     1                 $t
+ 80033fb  80033fb       22     1                 String::reserve(unsigned int)
+ 800341c  800341c       26     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o):(.text._ZN6String4copyEPKcj)
+ 800341c  800341c        0     1                 $t
+ 800341d  800341d       26     1                 String::copy(char const*, unsigned int)
+ 8003442  8003442       22     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o):(.text._ZN6StringaSEPKc)
+ 8003442  8003442        0     1                 $t
+ 8003443  8003443       22     1                 String::operator=(char const*)
+ 8003464  8003464       24     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o):(.text._ZN6StringC2Ejh)
+ 8003464  8003464        0     1                 $t
+ 8003465  8003465       24     1                 String::String(unsigned int, unsigned char)
+ 8003465  8003465       24     1                 String::String(unsigned int, unsigned char)
+ 8003488  8003488       5c     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(itoa.c.o):(.text.ultoa)
+ 8003488  8003488        0     1                 $t
+ 8003489  8003489       5c     1                 ultoa
+ 80034e4  80034e4        4     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(itoa.c.o):(.text.utoa)
+ 80034e4  80034e4        0     1                 $t
+ 80034e5  80034e5        4     1                 utoa
+ 80034e8  80034e8       10     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(main.cpp.o):(.text.startup._Z7premainv)
+ 80034e8  80034e8        0     1                 $t
+ 80034e9  80034e9       10     1                 premain()
+ 80034f8  80034f8       14     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(main.cpp.o):(.text.startup.main)
+ 80034f8  80034f8        0     1                 $t
+ 80034f9  80034f9       14     1                 main
+ 800350c  800350c        4     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(board.c.o):(.text.init)
+ 800350c  800350c        0     1                 $t
+ 800350d  800350d        4     1                 init
+ 8003510  8003510       1c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WSerial.cpp.o):(.text._Z14serialEventRunv)
+ 8003510  8003510        0     1                 $t
+ 8003511  8003511       1c     1                 serialEventRun()
+ 8003524  8003524        0     1                 $d
+ 800352c  800352c       bc     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_digital.c.o):(.text.pinMode)
+ 800352c  800352c        0     1                 $t
+ 800352d  800352d       bc     1                 pinMode
+ 8003588  8003588        0     1                 $d
+ 800358e  800358e        0     1                 $t
+ 80035d8  80035d8        0     1                 $d
+ 80035e8  80035e8       70     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_digital.c.o):(.text.digitalWrite)
+ 80035e8  80035e8        0     1                 $t
+ 80035e9  80035e9       70     1                 digitalWrite
+ 8003648  8003648        0     1                 $d
+ 8003658  8003658        4     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_time.c.o):(.text.millis)
+ 8003658  8003658        0     1                 $t
+ 8003659  8003659        4     1                 millis
+ 800365c  800365c       1c     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_time.c.o):(.text.delay)
+ 800365c  800365c        0     1                 $t
+ 800365d  800365d       1c     1                 delay
+ 8003678  8003678        2     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(hooks.c.o):(.text.__empty)
+ 8003678  8003678        0     1                 $t
+ 8003679  8003679        2     1                 __empty
+ 8003679  8003679        2     1                 yield
+ 800367a  800367a        6     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libstdc++_nano.a(functional.o):(.text.unlikely._ZSt25__throw_bad_function_callv)
+ 800367a  800367a        0     1                 $t
+ 800367b  800367b        6     1                 std::__throw_bad_function_call()
+ 8003680  8003680        e     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-abort.o):(.text.abort)
+ 8003680  8003680        0     1                 $t
+ 8003681  8003681        e     1                 abort
+ 8003690  8003690       10     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-malloc.o):(.text.malloc)
+ 8003690  8003690        0     1                 $t
+ 8003691  8003691       10     1                 malloc
+ 800369c  800369c        0     1                 $d
+ 80036a0  80036a0       10     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-malloc.o):(.text.free)
+ 80036a0  80036a0        0     1                 $t
+ 80036a1  80036a1       10     1                 free
+ 80036ac  80036ac        0     1                 $d
+ 80036b0  80036b0       94     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-freer.o):(.text._free_r)
+ 80036b0  80036b0        0     1                 $t
+ 80036b1  80036b1       94     1                 _free_r
+ 8003740  8003740        0     1                 $d
+ 8003744  8003744       44     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mallocr.o):(.text.sbrk_aligned)
+ 8003744  8003744        0     1                 $t
+ 8003745  8003745       44     1                 sbrk_aligned
+ 8003784  8003784        0     1                 $d
+ 8003788  8003788      100     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mallocr.o):(.text._malloc_r)
+ 8003788  8003788        0     1                 $t
+ 8003789  8003789      100     1                 _malloc_r
+ 8003884  8003884        0     1                 $d
+ 8003888  8003888        c     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mlock.o):(.text.__malloc_lock)
+ 8003888  8003888        0     1                 $t
+ 8003889  8003889        c     1                 __malloc_lock
+ 8003890  8003890        0     1                 $d
+ 8003894  8003894        c     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mlock.o):(.text.__malloc_unlock)
+ 8003894  8003894        0     1                 $t
+ 8003895  8003895        c     1                 __malloc_unlock
+ 800389c  800389c        0     1                 $d
+ 80038a0  80038a0       10     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-realloc.o):(.text.realloc)
+ 80038a0  80038a0        0     1                 $t
+ 80038a1  80038a1       10     1                 realloc
+ 80038ac  80038ac        0     1                 $d
+ 80038b0  80038b0       5c     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-reallocr.o):(.text._realloc_r)
+ 80038b0  80038b0        0     1                 $t
+ 80038b1  80038b1       5c     1                 _realloc_r
+ 800390c  800390c       10     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-msizer.o):(.text._malloc_usable_size_r)
+ 800390c  800390c        0     1                 $t
+ 800390d  800390d       10     1                 _malloc_usable_size_r
+ 800391c  800391c       10     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o):(.text.memset)
+ 800391c  800391c        0     1                 $t
+ 800391d  800391d       10     1                 memset
+ 800392c  800392c       50     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signal.o):(.text._raise_r)
+ 800392c  800392c        0     1                 $t
+ 800392d  800392d       50     1                 _raise_r
+ 800397c  800397c       10     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signal.o):(.text.raise)
+ 800397c  800397c        0     1                 $t
+ 800397d  800397d       10     1                 raise
+ 8003988  8003988        0     1                 $d
+ 800398c  800398c       24     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signalr.o):(.text._kill_r)
+ 800398c  800398c        0     1                 $t
+ 800398d  800398d       24     1                 _kill_r
+ 80039ac  80039ac        0     1                 $d
+ 80039b0  80039b0        4     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signalr.o):(.text._getpid_r)
+ 80039b0  80039b0        0     1                 $t
+ 80039b1  80039b1        4     1                 _getpid_r
+ 80039b4  80039b4       20     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-sbrkr.o):(.text._sbrk_r)
+ 80039b4  80039b4        0     1                 $t
+ 80039b5  80039b5       20     1                 _sbrk_r
+ 80039d0  80039d0        0     1                 $d
+ 80039d4  80039d4       48     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-init.o):(.text.__libc_init_array)
+ 80039d4  80039d4        0     1                 $t
+ 80039d5  80039d5       48     1                 __libc_init_array
+ 8003a0c  8003a0c        0     1                 $d
+ 8003a1c  8003a1c        2     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-lock.o):(.text.__retarget_lock_acquire_recursive)
+ 8003a1c  8003a1c        0     1                 $t
+ 8003a1d  8003a1d        2     1                 __retarget_lock_acquire_recursive
+ 8003a1e  8003a1e        2     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-lock.o):(.text.__retarget_lock_release_recursive)
+ 8003a1e  8003a1e        0     1                 $t
+ 8003a1f  8003a1f        2     1                 __retarget_lock_release_recursive
+ 8003a20  8003a20       10     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-strcpy.o):(.text.strcpy)
+ 8003a20  8003a20        0     1                 $t
+ 8003a21  8003a21       10     1                 strcpy
+ 8003a30  8003a30       1c     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy-stub.o):(.text.memcpy)
+ 8003a30  8003a30        0     1                 $t
+ 8003a31  8003a31       1c     1                 memcpy
+ 8003a4c  8003a4c      2f8     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o):(.text.__udivmoddi4)
+ 8003a4c  8003a4c        0     1                 $t
+ 8003a4d  8003a4d      2f8     1                 __udivmoddi4
+ 8003d44  8003d44       50     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o):(.text.Reset_Handler)
+ 8003d44  8003d44        0     1                 $t
+ 8003d45  8003d45       38     1                 Reset_Handler
+ 8003d56  8003d56        0     1                 CopyDataInit
+ 8003d5c  8003d5c        0     1                 LoopCopyDataInit
+ 8003d6a  8003d6a        0     1                 FillZerobss
+ 8003d6e  8003d6e        0     1                 LoopFillZerobss
+ 8003d7c  8003d7c        0     1                 $d
+ 8003d94  8003d94        2     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o):(.text.Default_Handler)
+ 8003d94  8003d94        0     1                 Infinite_Loop
+ 8003d94  8003d94        0     1                 $t
+ 8003d94  8003d94        2     1                 Default_Handler
+ 8003d95  8003d95        2     1                 NMI_Handler
+ 8003d95  8003d95        2     1                 HardFault_Handler
+ 8003d95  8003d95        2     1                 MemManage_Handler
+ 8003d95  8003d95        2     1                 BusFault_Handler
+ 8003d95  8003d95        2     1                 UsageFault_Handler
+ 8003d95  8003d95        2     1                 SVC_Handler
+ 8003d95  8003d95        2     1                 DebugMon_Handler
+ 8003d95  8003d95        2     1                 PendSV_Handler
+ 8003d95  8003d95        2     1                 WWDG_IRQHandler
+ 8003d95  8003d95        2     1                 PVD_IRQHandler
+ 8003d95  8003d95        2     1                 TAMP_STAMP_IRQHandler
+ 8003d95  8003d95        2     1                 RTC_WKUP_IRQHandler
+ 8003d95  8003d95        2     1                 FLASH_IRQHandler
+ 8003d95  8003d95        2     1                 RCC_IRQHandler
+ 8003d95  8003d95        2     1                 DMA1_Stream0_IRQHandler
+ 8003d95  8003d95        2     1                 DMA1_Stream1_IRQHandler
+ 8003d95  8003d95        2     1                 DMA1_Stream2_IRQHandler
+ 8003d95  8003d95        2     1                 DMA1_Stream3_IRQHandler
+ 8003d95  8003d95        2     1                 DMA1_Stream4_IRQHandler
+ 8003d95  8003d95        2     1                 DMA1_Stream5_IRQHandler
+ 8003d95  8003d95        2     1                 DMA1_Stream6_IRQHandler
+ 8003d95  8003d95        2     1                 ADC_IRQHandler
+ 8003d95  8003d95        2     1                 I2C1_EV_IRQHandler
+ 8003d95  8003d95        2     1                 I2C1_ER_IRQHandler
+ 8003d95  8003d95        2     1                 I2C2_EV_IRQHandler
+ 8003d95  8003d95        2     1                 I2C2_ER_IRQHandler
+ 8003d95  8003d95        2     1                 SPI1_IRQHandler
+ 8003d95  8003d95        2     1                 SPI2_IRQHandler
+ 8003d95  8003d95        2     1                 RTC_Alarm_IRQHandler
+ 8003d95  8003d95        2     1                 OTG_FS_WKUP_IRQHandler
+ 8003d95  8003d95        2     1                 DMA1_Stream7_IRQHandler
+ 8003d95  8003d95        2     1                 SDIO_IRQHandler
+ 8003d95  8003d95        2     1                 SPI3_IRQHandler
+ 8003d95  8003d95        2     1                 DMA2_Stream0_IRQHandler
+ 8003d95  8003d95        2     1                 DMA2_Stream1_IRQHandler
+ 8003d95  8003d95        2     1                 DMA2_Stream2_IRQHandler
+ 8003d95  8003d95        2     1                 DMA2_Stream3_IRQHandler
+ 8003d95  8003d95        2     1                 DMA2_Stream4_IRQHandler
+ 8003d95  8003d95        2     1                 OTG_FS_IRQHandler
+ 8003d95  8003d95        2     1                 DMA2_Stream5_IRQHandler
+ 8003d95  8003d95        2     1                 DMA2_Stream6_IRQHandler
+ 8003d95  8003d95        2     1                 DMA2_Stream7_IRQHandler
+ 8003d95  8003d95        2     1                 I2C3_EV_IRQHandler
+ 8003d95  8003d95        2     1                 I2C3_ER_IRQHandler
+ 8003d95  8003d95        2     1                 FPU_IRQHandler
+ 8003d95  8003d95        2     1                 SPI4_IRQHandler
+ 8003d95  8003d95        2     1                 SPI5_IRQHandler
+ 8003d9c  8003d9c        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crti.o:(.init)
+ 8003d9c  8003d9c        0     1                 $t
+ 8003d9d  8003d9d        0     1                 _init
+ 8003da0  8003da0        8     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtn.o:(.init)
+ 8003da0  8003da0        0     1                 $t
+ 8003da8  8003da8        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crti.o:(.fini)
+ 8003da8  8003da8        0     1                 $t
+ 8003da9  8003da9        0     1                 _fini
+ 8003dac  8003dac        8     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtn.o:(.fini)
+ 8003dac  8003dac        0     1                 $t
+ 8003db4  8003db4        0     1         . = ALIGN ( 4 )
+ 8003db4  8003db4        0     1         _etext = .
+ 8003db4  8003db4      9ac     4 .rodata
+ 8003db4  8003db4        0     1         . = ALIGN ( 4 )
+ 8003db4  8003db4       40     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.rodata.pin_map_ll)
+ 8003db4  8003db4        0     1                 $d
+ 8003db4  8003db4       40     1                 pin_map_ll
+ 8003df4  8003df4        8     1         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o:(.rodata.APBPrescTable)
+ 8003df4  8003df4        8     1                 APBPrescTable
+ 8003dfc  8003dfc       10     1         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o:(.rodata.AHBPrescTable)
+ 8003dfc  8003dfc       10     1                 AHBPrescTable
+ 8003e0c  8003e0c       24     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/PeripheralPins.c.o:(.rodata.PinMap_UART_CTS)
+ 8003e0c  8003e0c        0     1                 $d
+ 8003e0c  8003e0c       24     1                 PinMap_UART_CTS
+ 8003e30  8003e30       24     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/PeripheralPins.c.o:(.rodata.PinMap_UART_RTS)
+ 8003e30  8003e30        0     1                 $d
+ 8003e30  8003e30       24     1                 PinMap_UART_RTS
+ 8003e54  8003e54       54     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/PeripheralPins.c.o:(.rodata.PinMap_UART_RX)
+ 8003e54  8003e54        0     1                 $d
+ 8003e54  8003e54       54     1                 PinMap_UART_RX
+ 8003ea8  8003ea8       54     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/PeripheralPins.c.o:(.rodata.PinMap_UART_TX)
+ 8003ea8  8003ea8        0     1                 $d
+ 8003ea8  8003ea8       54     1                 PinMap_UART_TX
+ 8003efc  8003efc      1ec     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/PeripheralPins.c.o:(.rodata.PinMap_TIM)
+ 8003efc  8003efc        0     1                 $d
+ 8003efc  8003efc      1ec     1                 PinMap_TIM
+ 80040e8  80040e8       40     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/variant_NUCLEO_F411RE.cpp.o:(.rodata.analogInputPin)
+ 80040e8  80040e8        0     1                 $d
+ 80040e8  80040e8       40     1                 analogInputPin
+ 8004128  8004128       d0     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/variant_NUCLEO_F411RE.cpp.o:(.rodata.digitalPin)
+ 8004128  8004128        0     1                 $d
+ 8004128  8004128       d0     1                 digitalPin
+ 80041f8  80041f8      400     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o:(.rodata._ZL9BIG_TABLE)
+ 80041f8  80041f8      400     1                 BIG_TABLE
+ 80045f8  80045f8       33     1         <internal>:(.rodata.str1.1)
+ 800462c  800462c      100     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o:(.rodata._ZL7F_TABLE)
+ 800462c  800462c      100     1                 F_TABLE
+ 800472c  800472c        5     1         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.rodata.CSWTCH.73)
+ 800472c  800472c        5     1                 CSWTCH.73
+ 8004734  8004734       2c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.rodata._ZTV14HardwareSerial)
+ 8004734  8004734        0     1                 $d
+ 8004734  8004734       2c     1                 vtable for HardwareSerial
+ 8004760  8004760        0     1         . = ALIGN ( 4 )
+ 8004760  8004760        0     1 .ARM.extab
+ 8004760  8004760        0     1         . = ALIGN ( 4 )
+ 8004760  8004760        0     1         . = ALIGN ( 4 )
+ 8004760  8004760       10     4 .ARM
+ 8004760  8004760        0     1         . = ALIGN ( 4 )
+ 8004760  8004760        0     1         __exidx_start = .
+ 8004760  8004760       10     4         <internal>:(.ARM.exidx)
+ 8004770  8004770        0     1         __exidx_end = .
+ 8004770  8004770        0     1         . = ALIGN ( 4 )
+ 8004770  8004770        0     1 .preinit_array
+ 8004770  8004770        0     1         . = ALIGN ( 4 )
+ 8004770  8004770        0     1         PROVIDE_HIDDEN ( __preinit_array_start = . )
+ 8004770  8004770        0     1         PROVIDE_HIDDEN ( __preinit_array_end = . )
+ 8004770  8004770        0     1         . = ALIGN ( 4 )
+ 8004770  8004770       10     4 .init_array
+ 8004770  8004770        0     1         . = ALIGN ( 4 )
+ 8004770  8004770        0     1         PROVIDE_HIDDEN ( __init_array_start = . )
+ 8004770  8004770        4     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(main.cpp.o):(.init_array.00101)
+ 8004770  8004770        0     1                 $d
+ 8004774  8004774        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o:(.init_array)
+ 8004774  8004774        0     1                 $d
+ 8004774  8004774        0     1                 __frame_dummy_init_array_entry
+ 8004778  8004778        4     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.init_array)
+ 8004778  8004778        0     1                 $d
+ 800477c  800477c        4     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.init_array)
+ 800477c  800477c        0     1                 $d
+ 8004780  8004780        0     1         PROVIDE_HIDDEN ( __init_array_end = . )
+ 8004780  8004780        0     1         . = ALIGN ( 4 )
+ 8004780  8004780        8     4 .fini_array
+ 8004780  8004780        0     1         . = ALIGN ( 4 )
+ 8004780  8004780        0     1         PROVIDE_HIDDEN ( __fini_array_start = . )
+ 8004780  8004780        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o:(.fini_array)
+ 8004780  8004780        0     1                 $d
+ 8004780  8004780        0     1                 __do_global_dtors_aux_fini_array_entry
+ 8004784  8004784        4     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.fini_array)
+ 8004784  8004784        0     1                 $d
+ 8004788  8004788        0     1         PROVIDE_HIDDEN ( __fini_array_end = . )
+ 8004788  8004788        0     1         . = ALIGN ( 4 )
+ 8004788  8004788        0     1 _sidata = LOADADDR ( .data )
+20000000  8004788       80     4 .data
+20000000  8004788        0     1         . = ALIGN ( 4 )
+20000000  8004788        0     1         _sdata = .
+20000000  8004788        1     1         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.data.uwTickFreq)
+20000000  8004788        1     1                 uwTickFreq
+20000004  800478c        4     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.data.uwTickPrio)
+20000004  800478c        0     1                 $d
+20000004  800478c        4     1                 uwTickPrio
+20000008  8004790       18     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/PortNames.c.o:(.data.GPIOPort_list)
+20000008  8004790        0     1                 $d
+20000008  8004790       18     1                 GPIOPort_list
+20000020  80047a8        8     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o:(.data.hcrc)
+20000020  80047a8        0     1                 $d
+20000020  80047a8        8     1                 hcrc
+20000028  80047b0        4     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o:(.data.SystemCoreClock)
+20000028  80047b0        0     1                 $d
+20000028  80047b0        4     1                 SystemCoreClock
+2000002c  80047b4        4     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/syscalls.c.o:(.data.heap_end.0)
+2000002c  80047b4        4     1                 heap_end.0
+2000002c  80047b4        0     1                 $d
+20000030  80047b8        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o):(.data._impure_ptr)
+20000030  80047b8        0     1                 $d
+20000030  80047b8        4     1                 _impure_ptr
+20000034  80047bc       4c     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o):(.data._impure_data)
+20000034  80047bc        0     1                 $d
+20000034  80047bc       4c     1                 _impure_data
+20000080  8004808        0     1         . = ALIGN ( 4 )
+20000080  8004808        0     1         _edata = .
+20000080  8004808        0     1 . = ALIGN ( 4 )
+20000080 20000080      40c     4 .bss
+20000080 20000080        0     1         _sbss = .
+20000080 20000080        0     1         __bss_start__ = _sbss
+20000080 20000080        1     1         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o:(.bss.completed.1)
+20000080 20000080        0     1                 completed.1
+20000080 20000080        0     1                 $d
+20000084 20000084       18     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o:(.bss.object.0)
+20000084 20000084        0     1                 object.0
+20000084 20000084        0     1                 $d
+2000009c 2000009c        4     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.bss.uwTick)
+2000009c 2000009c        0     1                 $d
+2000009c 2000009c        4     1                 uwTick
+200000a0 200000a0       20     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.bss.HardwareTimer_Handle)
+200000a0 200000a0        0     1                 $d
+200000a0 200000a0       20     1                 HardwareTimer_Handle
+200000c0 200000c0      140     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.bss._ZL13gpio_irq_conf)
+200000c0 200000c0      140     1                 gpio_irq_conf
+200000c0 200000c0        0     1                 $d
+20000200 20000200        c     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.bss.uart_handlers)
+20000200 20000200        c     1                 uart_handlers
+20000200 20000200        0     1                 $d
+2000020c 2000020c        4     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o:(.bss._ZL7g_accum)
+2000020c 2000020c        4     1                 g_accum
+20000210 20000210        2     2         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o:(.bss._ZL7g_round)
+20000210 20000210        2     1                 g_round
+20000214 20000214      118     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o):(.bss.Serial2)
+20000214 20000214        0     1                 $d
+20000214 20000214      118     1                 Serial2
+2000032c 2000032c       18     4         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_analog.c.o):(.bss.g_anOutputPinConfigured)
+2000032c 2000032c        0     1                 $d
+2000032c 2000032c       18     1                 g_anOutputPinConfigured
+20000344 20000344        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mallocr.o):(.bss.__malloc_sbrk_start)
+20000344 20000344        0     1                 $d
+20000344 20000344        4     1                 __malloc_sbrk_start
+20000348 20000348        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mallocr.o):(.bss.__malloc_free_list)
+20000348 20000348        0     1                 $d
+20000348 20000348        4     1                 __malloc_free_list
+2000034c 2000034c      138     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-findfp.o):(.bss.__sf)
+2000034c 2000034c        0     1                 $d
+2000034c 2000034c      138     1                 __sf
+20000484 20000484        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-reent.o):(.bss.errno)
+20000484 20000484        0     1                 $d
+20000484 20000484        4     1                 errno
+20000488 20000488        1     1         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-lock.o):(.bss.__lock___malloc_recursive_mutex)
+20000488 20000488        0     1                 $d
+20000488 20000488        1     1                 __lock___malloc_recursive_mutex
+20000489 20000489        3     1         . = ALIGN ( 4 )
+2000048c 2000048c        0     1         _ebss = .
+2000048c 2000048c        0     1         __bss_end__ = _ebss
+2000048c 2000048c        0     1 .noinit
+2000048c 2000048c        0     1         . = ALIGN ( 4 )
+2000048c 2000048c        0     1         _snoinit = .
+2000048c 2000048c        0     1         . = ALIGN ( 4 )
+2000048c 2000048c        0     1         _enoinit = .
+2000048c 2000048c      604     1 ._user_heap_stack
+2000048c 2000048c        4     1         . = ALIGN ( 8 )
+20000490 20000490        0     1         PROVIDE ( _end = . )
+20000490 20000490      200     1         . = . + _Min_Heap_Size
+20000690 20000690      400     1         . = . + _Min_Stack_Size
+20000a90 20000a90        0     1         . = ALIGN ( 8 )
+       0        0       20     1 .ARM.attributes
+       0        0       20     1         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/crt0.o:(.ARM.attributes)
+       0        0       79     1 .comment
+       0        0       79     1         <internal>:(.comment)
+       0        0     36f0     4 .symtab
+       0        0     36f0     4         <internal>:(.symtab)
+       0        0       aa     1 .shstrtab
+       0        0       aa     1         <internal>:(.shstrtab)
+       0        0     2cbf     1 .strtab
+       0        0     2cbf     1         <internal>:(.strtab)
+
+Cross Reference Table
+
+Symbol                                            File
+memset                                            /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/crt0.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/variant_NUCLEO_F411RE.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Stream.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(dtostrf.c.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-callocr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-findfp.o)
+__libc_init_array                                 /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-init.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/crt0.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+main                                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(main.cpp.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/crt0.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+__bss_start__                                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/combined.ld:147
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/crt0.o
+__bss_end__                                       /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/combined.ld:154
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/crt0.o
+_init                                             /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crti.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-init.o)
+_fini                                             /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crti.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-fini.o)
+HAL_MspInit                                       /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+HAL_InitTick                                      /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc_ex.c.o
+HAL_SYSTICK_Config                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+HAL_NVIC_SetPriority                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+uwTickFreq                                        /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+SystemCoreClock                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_adc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_adc_ex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_dma.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_i2c.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc_ex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rtc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rtc_ex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_spi.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/LL/stm32yyxx_ll_utils.c.o
+uwTickPrio                                        /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc_ex.c.o
+HAL_Init                                          /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+HAL_NVIC_SetPriorityGrouping                      /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(main.cpp.o)
+HAL_IncTick                                       /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+uwTick                                            /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+HAL_GetTick                                       /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_adc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_adc_ex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_dma.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_flash.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_i2c.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_i2s.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_i2s_ex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_pwr_ex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc_ex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rtc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rtc_ex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_spi.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+HAL_DMA_Abort                                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_dma.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_adc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_adc_ex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_i2s.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_spi.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_NVIC_EnableIRQ                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_NVIC_DisableIRQ                               /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_NVIC_ClearPendingIRQ                          /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_SYSTICK_Callback                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+HAL_SYSTICK_IRQHandler                            /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+HAL_CRC_MspInit                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_crc.c.o
+HAL_CRC_Init                                      /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_crc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+HAL_DMA_Abort_IT                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_dma.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_i2c.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_spi.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_GPIO_EXTI_Callback                            /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_gpio.c.o
+HAL_GPIO_EXTI_IRQHandler                          /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_gpio.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+HAL_RCC_GetPCLK1Freq                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_i2c.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HAL_RCC_OscConfig                                 /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/variant_NUCLEO_F411RE.cpp.o
+HAL_RCC_GetSysClockFreq                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+HAL_RCC_ClockConfig                               /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/variant_NUCLEO_F411RE.cpp.o
+AHBPrescTable                                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/LL/stm32yyxx_ll_rcc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/LL/stm32yyxx_ll_utils.c.o
+APBPrescTable                                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/LL/stm32yyxx_ll_rcc.c.o
+HAL_RCC_GetPCLK2Freq                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HAL_TIM_Base_MspInit                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+HAL_TIM_PeriodElapsedCallback                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+HAL_TIM_OC_DelayElapsedCallback                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+HAL_TIM_IC_CaptureCallback                        /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+HAL_TIM_PWM_PulseFinishedCallback                 /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o
+HAL_TIM_TriggerCallback                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+HAL_TIM_IRQHandler                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HAL_TIMEx_BreakCallback                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+HAL_TIMEx_CommutCallback                          /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+TIM_Base_SetConfig                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o
+HAL_TIM_Base_Init                                 /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HAL_UART_MspInit                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_UART_Init                                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_HalfDuplex_Init                               /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_UART_Transmit_IT                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_UART_TxCpltCallback                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_UART_RxCpltCallback                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_UART_ErrorCallback                            /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_UARTEx_RxEventCallback                        /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_UART_IRQHandler                               /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_HalfDuplex_EnableTransmitter                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_HalfDuplex_EnableReceiver                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_UART_GetState                                 /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+UART_Start_Receive_IT                             /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_UART_Receive_IT                               /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+getCurrentMillis                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/PeripheralPins.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Stream.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(main.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_digital.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_analog.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_time.c.o)
+std::_Function_base::~_Function_base()            /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+std::_Function_base::~_Function_base()            /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+pinmap_pinout                                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+PinMap_TIM                                        /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/PeripheralPins.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_digital.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_analog.c.o)
+digitalPin                                        /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/variant_NUCLEO_F411RE.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_digital.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_analog.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(pins_arduino.c.o)
+analogInputPin                                    /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/variant_NUCLEO_F411RE.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_digital.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_analog.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(pins_arduino.c.o)
+getTimerUpIrq                                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+getTimerCCIrq                                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+get_timer_index(TIM_TypeDef*)                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+HardwareTimer::~HardwareTimer()                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+disableTimerClock                                 /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HardwareTimer_Handle                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+HardwareTimer::~HardwareTimer()                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+HardwareTimer::setup(TIM_TypeDef*)                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+enableTimerClock                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+TIM1_UP_TIM10_IRQHandler                          /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+TIM1_CC_IRQHandler                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+TIM2_IRQHandler                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+TIM3_IRQHandler                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+TIM4_IRQHandler                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+TIM5_IRQHandler                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+TIM1_BRK_TIM9_IRQHandler                          /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+TIM1_TRG_COM_TIM11_IRQHandler                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+std::function<void ()>::function()                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+std::function<void ()>::function()                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HardwareTimer::HardwareTimer(TIM_TypeDef*)        /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HardwareTimer::HardwareTimer(TIM_TypeDef*)        /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+std::function<void ()>::operator()() const        /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+std::__throw_bad_function_call()                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libstdc++_nano.a(functional.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HardwareTimer::updateCallback(TIM_HandleTypeDef*) /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+get_timer_obj                                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HardwareTimer::captureCompareCallback(TIM_HandleTypeDef*) /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+operator new(unsigned int)                        /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/new.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+malloc                                            /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-malloc.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/new.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(dtostrf.c.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-__atexit.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mprec.o)
+free                                              /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-malloc.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/new.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(dtostrf.c.o)
+operator delete(void*, unsigned int)              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/new.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libstdc++_nano.a(eh_exception.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libstdc++_nano.a(class_type_info.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libstdc++_nano.a(tinfo.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libstdc++_nano.a(si_class_type_info.o)
+set_GPIO_Port_Clock                               /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/PortNames.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+GPIOPort_list                                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/PortNames.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_digital.c.o)
+pinmap_peripheral                                 /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+pwm_stop                                          /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_digital.c.o)
+noOsSystickHandler                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+osSystickHandler                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+SysTick_Handler                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+configHSECapacitorTuning                          /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+configIPClock                                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+dwt_init                                          /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/dwt.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+hw_config_init                                    /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(board.c.o)
+SystemClock_Config                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/variant_NUCLEO_F411RE.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+hcrc                                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+pin_map_ll                                        /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_digital.c.o)
+EXTI0_IRQHandler                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+EXTI1_IRQHandler                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+EXTI2_IRQHandler                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+EXTI3_IRQHandler                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+EXTI4_IRQHandler                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+EXTI9_5_IRQHandler                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+EXTI15_10_IRQHandler                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+pin_in_pinmap                                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_digital.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_analog.c.o)
+pin_function                                      /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_digital.c.o)
+pinmap_find_peripheral                            /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+pinmap_find_pin                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+pinmap_pin                                        /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+pinmap_merge_peripheral                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+SystemInit                                        /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+uart_init                                         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+PinMap_UART_TX                                    /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/PeripheralPins.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+PinMap_UART_RX                                    /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/PeripheralPins.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+PinMap_UART_RTS                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/PeripheralPins.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+PinMap_UART_CTS                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/PeripheralPins.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+serial_rx_active                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+serial_tx_active                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+uart_getc                                         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+uart_attach_rx_callback                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+uart_attach_tx_callback                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+uart_enable_tx                                    /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+uart_enable_rx                                    /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+USART1_IRQHandler                                 /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+USART2_IRQHandler                                 /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+USART6_IRQHandler                                 /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+_sbrk                                             /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/syscalls.c.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-sbrkr.o)
+errno                                             /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-reent.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/syscalls.c.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-closer.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-fstatr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-isattyr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-lseekr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-readr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signalr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-sbrkr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-writer.o)
+_estack                                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/combined.ld:38
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/syscalls.c.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+_Min_Stack_Size                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/combined.ld:41
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/syscalls.c.o
+_exit                                             /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/syscalls.c.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-abort.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-exit.o)
+_kill                                             /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/syscalls.c.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signalr.o)
+_getpid                                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/syscalls.c.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signalr.o)
+_end                                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/combined.ld:162
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/libraries/SrcWrapper/syscalls.c.o
+setup                                             /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(main.cpp.o)
+Serial2                                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WSerial.cpp.o)
+HardwareSerial::begin(unsigned long, unsigned char) /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o
+pinMode                                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_digital.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_analog.c.o)
+Print::println(__FlashStringHelper const*)        /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o
+loop                                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(main.cpp.o)
+String::String(unsigned int, unsigned char)       /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o
+Print::print(__FlashStringHelper const*)          /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o
+Print::print(String const&)                       /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o
+Print::println(float, int)                        /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o
+digitalWrite                                      /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_digital.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_analog.c.o)
+delay                                             /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_time.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o
+String::~String()                                 /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/sketch.o
+HardwareSerial::available()                       /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WSerial.cpp.o)
+HardwareSerial::peek()                            /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::availableForWrite()               /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::write(unsigned char)              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::_rx_complete_irq(serial_s*)       /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::_tx_complete_irq(serial_s*)       /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::write(unsigned char const*, unsigned int) /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+memcpy                                            /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy-stub.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-reallocr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-strtod.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mprec.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-gdtoa-gethex.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-fvwrite.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+HardwareSerial::init(PinName, PinName, PinName, PinName) /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+vtable for HardwareSerial                         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::flush(unsigned long)              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::flush()                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::setRx(unsigned long)              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::setTx(unsigned long)              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::HardwareSerial(void*, HalfDuplexMode_t) /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::HardwareSerial(void*, HalfDuplexMode_t) /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::enableHalfDuplexRx()              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::read()                            /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+Stream::readBytes(char*, unsigned int)            /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Stream.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+Stream::readBytesUntil(char, char*, unsigned int) /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Stream.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(HardwareSerial.cpp.o)
+Print::write(char const*)                         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o)
+strlen                                            /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-strlen.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Stream.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(dtostrf.c.o)
+Print::print(char)                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o)
+Print::println()                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o)
+Print::printNumber(unsigned long, unsigned char)  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o)
+unsigned int Print::printFloat<float>(float, unsigned char) /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Print.cpp.o)
+Stream::timedRead()                               /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Stream.cpp.o)
+millis                                            /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_time.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(Stream.cpp.o)
+String::~String()                                 /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+String::invalidate()                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+String::changeBuffer(unsigned int)                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+realloc                                           /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-realloc.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+String::reserve(unsigned int)                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+String::copy(char const*, unsigned int)           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+strcpy                                            /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-strcpy.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(dtostrf.c.o)
+String::operator=(char const*)                    /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+utoa                                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(itoa.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+String::String(unsigned int, unsigned char)       /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+ultoa                                             /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(itoa.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WString.cpp.o)
+premain()                                         /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(main.cpp.o)
+init                                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(board.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(main.cpp.o)
+serialEventRun()                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(WSerial.cpp.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(main.cpp.o)
+g_anOutputPinConfigured                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_analog.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_digital.c.o)
+yield                                             /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(hooks.c.o)
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(wiring_time.c.o)
+abort                                             /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-abort.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libstdc++_nano.a(functional.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-assert.o)
+raise                                             /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signal.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-abort.o)
+__retarget_lock_acquire_recursive                 /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-lock.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-__atexit.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-__call_atexit.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mlock.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-findfp.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-fflush.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-nano-vfprintf.o)
+__retarget_lock_release_recursive                 /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-lock.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-__atexit.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-__call_atexit.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mlock.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-findfp.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-fflush.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-nano-vfprintf.o)
+_malloc_r                                         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mallocr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-malloc.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-reallocr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-callocr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-findfp.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-fvwrite.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-makebuf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signal.o)
+_impure_ptr                                       /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-malloc.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-realloc.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-strtod.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-assert.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-strtol.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-fflush.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-fprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-nano-vfprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-sprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-vdprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-wbuf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-wsetup.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-vasnprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signal.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-locale.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-reent.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+_free_r                                           /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-freer.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-malloc.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-reallocr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-fflush.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-fvwrite.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-vdprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-wsetup.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-reent.o)
+__malloc_lock                                     /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mlock.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-freer.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mallocr.o)
+__malloc_unlock                                   /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mlock.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-freer.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mallocr.o)
+__malloc_free_list                                /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mallocr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-freer.o)
+_sbrk_r                                           /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-sbrkr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mallocr.o)
+__malloc_sbrk_start                               /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mallocr.o)
+__lock___malloc_recursive_mutex                   /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-lock.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-mlock.o)
+_realloc_r                                        /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-reallocr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-realloc.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-fvwrite.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+_malloc_usable_size_r                             /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-msizer.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-reallocr.o)
+__sf                                              /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-findfp.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+_impure_data                                      /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-findfp.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-fflush.o)
+_raise_r                                          /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signal.o)
+_getpid_r                                         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signalr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signal.o)
+_kill_r                                           /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signalr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-signal.o)
+g_pfnVectors                                      /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+Default_Handler                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+_sidata                                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/combined.ld:124
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+_sdata                                            /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/combined.ld:130
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+_edata                                            /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/combined.ld:137
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+_sbss                                             /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/combined.ld:146
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+_ebss                                             /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/combined.ld:153
+                                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+Reset_Handler                                     /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+NMI_Handler                                       /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+HardFault_Handler                                 /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+MemManage_Handler                                 /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+BusFault_Handler                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+UsageFault_Handler                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+SVC_Handler                                       /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DebugMon_Handler                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+PendSV_Handler                                    /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+WWDG_IRQHandler                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+PVD_IRQHandler                                    /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+TAMP_STAMP_IRQHandler                             /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+RTC_WKUP_IRQHandler                               /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+FLASH_IRQHandler                                  /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+RCC_IRQHandler                                    /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA1_Stream0_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA1_Stream1_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA1_Stream2_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA1_Stream3_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA1_Stream4_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA1_Stream5_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA1_Stream6_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+ADC_IRQHandler                                    /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+I2C1_EV_IRQHandler                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+I2C1_ER_IRQHandler                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+I2C2_EV_IRQHandler                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+I2C2_ER_IRQHandler                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+SPI1_IRQHandler                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+SPI2_IRQHandler                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+RTC_Alarm_IRQHandler                              /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+OTG_FS_WKUP_IRQHandler                            /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA1_Stream7_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+SDIO_IRQHandler                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+SPI3_IRQHandler                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA2_Stream0_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA2_Stream1_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA2_Stream2_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA2_Stream3_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA2_Stream4_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+OTG_FS_IRQHandler                                 /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA2_Stream5_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA2_Stream6_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA2_Stream7_IRQHandler                           /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+I2C3_EV_IRQHandler                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+I2C3_ER_IRQHandler                                /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+FPU_IRQHandler                                    /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+SPI4_IRQHandler                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)
+SPI5_IRQHandler                                   /tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/core/core.a(startup_stm32yyxx.S.o)

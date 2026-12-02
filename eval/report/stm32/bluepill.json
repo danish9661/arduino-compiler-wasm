@@ -1,0 +1,51 @@
+{
+  "board": "bluepill",
+  "sketch": "adc",
+  "toolchain": "browser clang.wasm/lld + stm32f1-emu",
+  "reference": {
+    "sha256": "f7a19cb474f98984d15f94cdaf4272cb37803630683653ef6f7d4b64a9f2891f",
+    "text": 12792,
+    "ram": 1088,
+    "serial": "F1ADC_VAL:452\r\nF1ADC_VAL:504\r\nF1ADC_VAL:510\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\n"
+  },
+  "candidate": {
+    "sha256": "6a4d46a4e28c983b6a1292458091fcd7c642fb67dc2540982479249e7f243a81",
+    "text": 12800,
+    "ram": 1088,
+    "serial": "F1ADC_VAL:452\r\nF1ADC_VAL:504\r\nF1ADC_VAL:510\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\nF1ADC_VAL:511\r\n"
+  },
+  "deltas": {
+    "textPct": 0.0625,
+    "ramPct": 0,
+    "serialMatch": true,
+    "needles": {
+      "F1ADC_VAL:": true
+    }
+  },
+  "verdict": "pass",
+  "level": "L2",
+  "modes": [
+    "browser"
+  ],
+  "blocked": false,
+  "notes": [
+    "L2 pass from captured serial/telemetry/needles"
+  ],
+  "byMode": {
+    "browser": {
+      "verdict": "pass",
+      "blocked": false,
+      "deltas": {
+        "textPct": 0.0625,
+        "ramPct": 0,
+        "serialMatch": true,
+        "needles": {
+          "F1ADC_VAL:": true
+        }
+      },
+      "notes": [
+        "L2 pass from captured serial/telemetry/needles"
+      ]
+    }
+  }
+}

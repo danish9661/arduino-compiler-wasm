@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-28T00:04:06.834Z",
+  "banner": "NATIVE L1 PROOF — no L2, no ready flag",
+  "toolchain": {
+    "clangWasm": "/tmp/opencode/reference-toolchain/clang.wasm",
+    "sha256": "7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5",
+    "expectedSha256": "7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5",
+    "verified": true
+  },
+  "band": {
+    "textPct": [
+      -10,
+      25
+    ],
+    "ramPct": [
+      -10,
+      10
+    ],
+    "source": "plan.md §9.3"
+  },
+  "boards": [
+    {
+      "board": "esp32:esp32:esp32",
+      "toolchain": "fork clang/lld 22.1.4 (esp-22.1.4_20260825), archived",
+      "elf": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/app.elf",
+        "bytes": 12670672,
+        "sha256": "259e8f1b64299b0f83063b96616b6a7554561f7bc03761816cab448cc8a8594e",
+        "class": "ELF32",
+        "machine": "Tensilica Xtensa Processor",
+        "type": "EXEC (Executable file)",
+        "text": 231214,
+        "data": 15316,
+        "bss": 5256,
+        "ram": 20572
+      },
+      "reference": {
+        "text": 196471,
+        "ram": 22081
+      },
+      "unresolved": [],
+      "errors": [],
+      "textPct": 17.68,
+      "ramPct": -6.83,
+      "band": {
+        "text": true,
+        "ram": true
+      },
+      "l1": true
+    },
+    {
+      "board": "esp32:esp32:esp32c3",
+      "attempts": [
+        {
+          "lldVersion": "LLD 19.0.1 (compatible with GNU linkers)",
+          "elf": {
+            "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/link-lld/proof-lld19.elf",
+            "bytes": 11208372,
+            "sha256": "2f7e7cc8a8b910f60a3d3377b8aab74e39444a18a458c6206ac2e388224cb236",
+            "class": "ELF32",
+            "machine": "RISC-V",
+            "type": "EXEC (Executable file)",
+            "text": 260318,
+            "data": 7816,
+            "bss": 7944,
+            "ram": 15760
+          },
+          "log": {
+            "errors": [],
+            "unresolved": [],
+            "missingLog": false
+          },
+          "recipeStdout": "argv tokens=763 -l tokens=625 unique libs=132 -T scripts=15\nexit=0 unique errors=0",
+          "reference": {
+            "text": 224024,
+            "ram": 14254
+          },
+          "textPct": 16.2,
+          "ramPct": 10.57,
+          "band": {
+            "text": true,
+            "ram": false
+          },
+          "l1": false,
+          "blocker": "RAM 15760 B vs ceiling 15679 B (+10.57 %)"
+        },
+        {
+          "lldVersion": "LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145) (compatible with GNU linkers)",
+          "elf": {
+            "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/link-lld/proof-lld23.elf",
+            "bytes": 11206576,
+            "sha256": "023d80d325b4e2d34ac115e64a3fed662b4554be8dba9c607a5d7f7985b25433",
+            "class": "ELF32",
+            "machine": "RISC-V",
+            "type": "EXEC (Executable file)",
+            "text": 260598,
+            "data": 7816,
+            "bss": 7944,
+            "ram": 15760
+          },
+          "log": {
+            "errors": [],
+            "unresolved": [],
+            "missingLog": false
+          },
+          "recipeStdout": "argv tokens=763 -l tokens=625 unique libs=132 -T scripts=15\nexit=0 unique errors=0",
+          "reference": {
+            "text": 224024,
+            "ram": 14254
+          },
+          "textPct": 16.33,
+          "ramPct": 10.57,
+          "band": {
+            "text": true,
+            "ram": false
+          },
+          "l1": false,
+          "blocker": "RAM 15760 B vs ceiling 15679 B (+10.57 %)"
+        }
+      ],
+      "l1": false
+    }
+  ],
+  "claims": {
+    "esp32:esp32:esp32": "L1 VERIFIED-LOCAL (archive-backed)",
+    "esp32:esp32:esp32c3": "L1 FAIL",
+    "L2": "NOT CLAIMED (no engine in this worktree)",
+    "ready": false
+  },
+  "notes": [
+    "Classic ELF was produced in the earlier campaign by the verified Espressif fork; the fork binary is gone, so this script verifies the artifact, not a fresh link.",
+    "C3 ELFs are re-linked here from scratch with pack-local transformed scripts only; no upstream source or main-lane file was edited.",
+    "RAM is measured as .dram0.data + .dram0.bss; text as .flash.text + .iram0.text, matching the harvested reference maps.",
+    "C3 fails the ±10 % RAM band by ~81 B with 0 unresolved symbols; deleting the contributing live .bss sections would be a fake pass."
+  ]
+}

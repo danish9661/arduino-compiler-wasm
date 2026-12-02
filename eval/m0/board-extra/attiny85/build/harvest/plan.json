@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "harvested-plan",
+  "family": "avr",
+  "fqbn": "ATTinyCore:avr:attinyx5:chip=85,clock=8internal,LTO=disable",
+  "board": "ATTINYX5_CHIP85",
+  "mcu": "attiny85",
+  "abiFlags": [
+    "-Os",
+    "-std=gnu++11",
+    "-fno-exceptions",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics"
+  ],
+  "defines": [
+    "-DF_CPU=8000000L",
+    "-DCLOCK_SOURCE=0",
+    "-DARDUINO=10607",
+    "-DARDUINO_AVR_ATTINYX5",
+    "-DARDUINO_ARCH_AVR",
+    "-DNEOPIXELPORT=PORTB"
+  ],
+  "flagsHash": "ab6c9c6512620106feeb681ebcba1a90c7a5f648f0e7e4346e1ae562360550fe",
+  "note": "Compiler/system include paths are host-only; the immutable pack carries pack-relative include/<index> entries."
+}

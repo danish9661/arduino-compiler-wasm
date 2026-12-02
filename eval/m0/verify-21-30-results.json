@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-02T13:02:11.268Z",
+  "pass": 10,
+  "total": 10,
+  "results": [
+    {
+      "name": "rp2040-library-store",
+      "command": "node packs/test-rp2040-library-store.mjs",
+      "exit": 0,
+      "tail": "PASS  tampered stored pack is refused, not silently used\nPASS  prewarm refuses a non-library / corrupt pack\n\n7 tests passed (offline store; no runtime server)"
+    },
+    {
+      "name": "rp2040-top50-store",
+      "command": "node packs/test-top50-store-rp2040.mjs",
+      "exit": 0,
+      "tail": "PASS  offline store verify passes and prewarmed entries match packed rows\nPASS  committed report matches a fresh derivation\n\n6 tests passed; top50=/home/danish1075/Pictures/wasm-compiler/data/top-50-libraries.rp2040.json; counts={\"packed\":4,\"installable-not-packed\":34,\"not-applicable-to-family\":12} (no L2, no fabricated packs)"
+    },
+    {
+      "name": "rp2040-deterministic",
+      "command": "node packs/test-rp2040-deterministic.mjs",
+      "exit": 0,
+      "tail": "      sketch.ino.uf2     5a12acef99184168a77c3f595c6f2d1b6adee2b268967b501903940bdf170b5f  (660480 B)\nPASS  pico-w: DWARF no longer contains the absolute build path\n\n8 tests passed, 0 failed (native arduino-cli; no WASM/engine/L2)"
+    },
+    {
+      "name": "esp32-deterministic",
+      "command": "node packs/test-esp32-deterministic.mjs",
+      "exit": 0,
+      "tail": "PASS no fake level claim in report\nPASS ready stays false by omission (no ready:true anywhere)\n\n27/27 checks PASS"
+    },
+    {
+      "name": "esp32-golden-deterministic",
+      "command": "node packs/test-esp32-golden-deterministic.mjs",
+      "exit": 0,
+      "tail": "PASS no fake level claim\nPASS ready stays false\n\n54/54 checks PASS"
+    },
+    {
+      "name": "esp32-cli-hashes",
+      "command": "node eval/verify-esp32-cli.mjs",
+      "exit": 0,
+      "tail": "  sketch.ino.bin: ad2c12d2511f7c01f9fd870a0a45b4d601a1fe2940393a70761c12ab4b1a90a2 == ad2c12d2511f7c01f9fd870a0a45b4d601a1fe2940393a70761c12ab4b1a90a2\n  sketch.ino.merged.bin: aecd0e1e5694087a202427fc44304ae013eb4f3b264d7f3637ddc2fe7c6fccb8 == aecd0e1e5694087a202427fc44304ae013eb4f3b264d7f3637ddc2fe7c6fccb8\n\n4/4 boards deterministic; golden regenerated; wrote eval/verify-esp32-cli.json"
+    },
+    {
+      "name": "github-library-tier",
+      "command": "node packs/test-library-github.mjs",
+      "exit": 0,
+      "tail": "PASS tree listing via API\nPASS published per-file sha256 matches fixture bytes\n\n39/39 passed; wrote packs/github-tier-node-report.json"
+    },
+    {
+      "name": "gcc-library-fallback",
+      "command": "node --test packs/test-gcc-fallback.mjs",
+      "exit": 0,
+      "tail": "# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 5854.909986"
+    },
+    {
+      "name": "pico2-rv32",
+      "command": "node packs/test-pico2-rv32.mjs",
+      "exit": 0,
+      "tail": "PASS L2 is not claimed and ready stays false\nPASS only one core pack directory exists (no stale hash)\n\n43/43 cases passed; verdict=pass"
+    },
+    {
+      "name": "board-extra",
+      "command": "node packs/test-board-extra.mjs",
+      "exit": 0,
+      "tail": "PASS all three FQBNs were checked exactly once\nPASS no L2 or ready=true evidence file in the board-extra eval tree — attiny85-seam.json, f401-seam.json, f429-seam.json\n\n55/55 cases passed; {\"measuredL1\":3,\"verifiedPacks\":3,\"namedBlockers\":0,\"manifestRows\":300,\"fqbnCount\":3}"
+    }
+  ]
+}

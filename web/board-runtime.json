@@ -1,0 +1,619 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-28T06:03:30.902Z",
+  "provenance": "Generated from main dist/packs, dist/library-store, data/top-50-libraries*.json, eval/m0 reference logs and the installed real cores. No invented FQBN, pack, version or hash.",
+  "honesty": "Compile artifacts only. No engine run, no L2 verification, no family-ready claim.",
+  "boards": [
+    {
+      "fqbn": "arduino:avr:uno",
+      "label": "Arduino Uno",
+      "board": "uno",
+      "family": "avr",
+      "mode": "big",
+      "demo": "avr-big",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "avr-uno",
+          "kind": "core",
+          "fqbn": "arduino:avr:uno",
+          "family": "avr",
+          "path": "dist/packs/cores/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+          "bytes": 950205,
+          "sha256": "c4c2bd78accec627fb0082d5b1fc318448e7c33d0d5888e29b05492fa73ad224",
+          "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+          "target": "avr",
+          "mcu": "atmega328p",
+          "url": "/packs/core/avr-uno/pack.tar.br",
+          "coreVersion": "1.8.8"
+        }
+      ],
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "libraryFlagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "limits": {
+        "flash": 32256,
+        "ram": 2048,
+        "source": "eval/m0/avr/build/sketch/reference.compile.log"
+      },
+      "evidence": [
+        "dist/packs/cores/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+    },
+    {
+      "fqbn": "arduino:avr:nano:cpu=atmega328old",
+      "label": "Arduino Nano (ATmega328 old bootloader)",
+      "board": "nano",
+      "family": "avr",
+      "mode": "generic-avr",
+      "demo": "avr-canary",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "avr-nano",
+          "kind": "core",
+          "fqbn": "arduino:avr:nano:cpu=atmega328old",
+          "family": "avr",
+          "path": "dist/packs/cores/avr/1.8.8/arduino-avr-nano-cpu-atmega328old/7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8/pack.tar.br",
+          "bytes": 951384,
+          "sha256": "384ec62a3c9eb36e14a51bb917b312049a7a29aaa3436c4e9294463a5649be72",
+          "flagsHash": "7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8",
+          "target": "avr",
+          "mcu": "atmega328p",
+          "url": "/packs/core/avr-nano/pack.tar.br",
+          "coreVersion": "1.8.8"
+        }
+      ],
+      "flagsHash": "7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8",
+      "libraryFlagsHash": "7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8",
+      "limits": {
+        "flash": 30720,
+        "ram": 2048,
+        "source": "../../.arduino15/packages/arduino/hardware/avr/1.8.8/boards.txt"
+      },
+      "evidence": [
+        "dist/packs/cores/avr/1.8.8/arduino-avr-nano-cpu-atmega328old/7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+    },
+    {
+      "fqbn": "arduino:avr:mega:cpu=atmega2560",
+      "label": "Arduino Mega 2560",
+      "board": "mega",
+      "family": "avr",
+      "mode": "generic-avr",
+      "demo": "avr-canary",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "avr-mega",
+          "kind": "core",
+          "fqbn": "arduino:avr:mega:cpu=atmega2560",
+          "family": "avr",
+          "path": "dist/packs/cores/avr/1.8.8/arduino-avr-mega-cpu-atmega2560/1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+          "bytes": 960675,
+          "sha256": "f09e455fc01c5535c51e12d0ec0f56c4f8fddf013e2fc99f7c85f676b074eceb",
+          "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
+          "target": "avr",
+          "mcu": "atmega2560",
+          "url": "/packs/core/avr-mega/pack.tar.br",
+          "coreVersion": "1.8.8"
+        }
+      ],
+      "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
+      "libraryFlagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
+      "limits": {
+        "flash": 253952,
+        "ram": 8192,
+        "source": "../../.arduino15/packages/arduino/hardware/avr/1.8.8/boards.txt"
+      },
+      "evidence": [
+        "dist/packs/cores/avr/1.8.8/arduino-avr-mega-cpu-atmega2560/1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+    },
+    {
+      "fqbn": "arduino:avr:leonardo",
+      "label": "Arduino Leonardo",
+      "board": "leonardo",
+      "family": "avr",
+      "mode": "generic-avr",
+      "demo": "avr-canary",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "avr-leonardo",
+          "kind": "core",
+          "fqbn": "arduino:avr:leonardo",
+          "family": "avr",
+          "path": "dist/packs/cores/avr/1.8.8/arduino-avr-leonardo/5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284/pack.tar.br",
+          "bytes": 968415,
+          "sha256": "68c53f0bceac9007db3c49ae3e41b78a1b441163bf764f1097e2774b36617eb3",
+          "flagsHash": "5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284",
+          "target": "avr",
+          "mcu": "atmega32u4",
+          "url": "/packs/core/avr-leonardo/pack.tar.br",
+          "coreVersion": "1.8.8"
+        }
+      ],
+      "flagsHash": "5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284",
+      "libraryFlagsHash": "5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284",
+      "limits": {
+        "flash": 28672,
+        "ram": 2560,
+        "source": "../../.arduino15/packages/arduino/hardware/avr/1.8.8/boards.txt"
+      },
+      "evidence": [
+        "dist/packs/cores/avr/1.8.8/arduino-avr-leonardo/5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico",
+      "label": "Raspberry Pi Pico",
+      "board": "pico",
+      "family": "rp2040",
+      "mode": "rp2040",
+      "demo": "rp2040-blink",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "rp2040-rpipico",
+          "kind": "core",
+          "fqbn": "rp2040:rp2040:rpipico",
+          "family": "rp2040",
+          "path": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br",
+          "bytes": 15760329,
+          "sha256": "f7348fdfe73e788bf781e5b0803111441bfba4b6de85e9b566d0ccc4f61482db",
+          "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
+          "target": "thumbv6m-none-eabi",
+          "mcu": null,
+          "url": "/packs/core/rp2040-rpipico/pack.tar.br",
+          "coreVersion": "6.0.0"
+        },
+        {
+          "key": "rp2040-rpipico-pruned",
+          "kind": "pruned",
+          "fqbn": "rp2040:rp2040:rpipico",
+          "family": "rp2040",
+          "path": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br",
+          "bytes": 2842325,
+          "sha256": "bed96fbfd2e84715e1b1a2c65dc8a1741e36f143b9ae818f3ec960986776e587",
+          "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
+          "target": "thumbv6m-none-eabi",
+          "mcu": null,
+          "url": "/packs/core/rp2040-rpipico-pruned/pack.tar.br",
+          "coreVersion": "6.0.0"
+        }
+      ],
+      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
+      "libraryFlagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
+      "limits": {
+        "flash": 2093056,
+        "ram": 262144,
+        "source": "dist/packs/.work/rp2040-rp2040-rpipico/arduino-cli.log"
+      },
+      "evidence": [
+        "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br",
+        "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipicow",
+      "label": "Raspberry Pi Pico W",
+      "board": "picow",
+      "family": "rp2040",
+      "mode": "generic-rp2040",
+      "demo": "rp2040-blink",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "rp2040-rpipicow",
+          "kind": "core",
+          "fqbn": "rp2040:rp2040:rpipicow",
+          "family": "rp2040",
+          "path": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br",
+          "bytes": 15896094,
+          "sha256": "ebdb26e3f2210e67502b03aff3343491d074e2b5d2873bc0a501d2b4264018b3",
+          "flagsHash": "eda4c5910afee1ddd1bd2058b213206f681b70f4b0f556cd8531c0ef140bfba7",
+          "target": "thumbv6m-none-eabi",
+          "mcu": null,
+          "url": "/packs/core/rp2040-rpipicow/pack.tar.br",
+          "coreVersion": "6.0.0"
+        },
+        {
+          "key": "rp2040-rpipicow-pruned",
+          "kind": "pruned",
+          "fqbn": "rp2040:rp2040:rpipicow",
+          "family": "rp2040",
+          "path": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br",
+          "bytes": 3002336,
+          "sha256": "ce67141f33adee6b45cb5bcfd62b1710792fda68c7593539d83f6e44b5e3faa0",
+          "flagsHash": "eda4c5910afee1ddd1bd2058b213206f681b70f4b0f556cd8531c0ef140bfba7",
+          "target": "thumbv6m-none-eabi",
+          "mcu": null,
+          "url": "/packs/core/rp2040-rpipicow-pruned/pack.tar.br",
+          "coreVersion": "6.0.0"
+        }
+      ],
+      "flagsHash": "eda4c5910afee1ddd1bd2058b213206f681b70f4b0f556cd8531c0ef140bfba7",
+      "libraryFlagsHash": "eda4c5910afee1ddd1bd2058b213206f681b70f4b0f556cd8531c0ef140bfba7",
+      "limits": {
+        "flash": 2093056,
+        "ram": 262144,
+        "source": "dist/packs/.work/rp2040-rp2040-rpipicow/arduino-cli.log"
+      },
+      "evidence": [
+        "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br",
+        "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico2",
+      "label": "Raspberry Pi Pico 2 (Arm)",
+      "board": "pico2",
+      "family": "rp2040",
+      "mode": "generic-rp2040",
+      "demo": "rp2040-blink",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "rp2040-rpipico2",
+          "kind": "core",
+          "fqbn": "rp2040:rp2040:rpipico2",
+          "family": "rp2040",
+          "path": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br",
+          "bytes": 15981844,
+          "sha256": "5e437dd70098c628c4c9637435a6e20c4217040129772b99a998475de8fe0a66",
+          "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
+          "target": "thumbv8m-none-eabi",
+          "mcu": null,
+          "url": "/packs/core/rp2040-rpipico2/pack.tar.br",
+          "coreVersion": "6.0.0"
+        },
+        {
+          "key": "rp2040-rpipico2-pruned",
+          "kind": "pruned",
+          "fqbn": "rp2040:rp2040:rpipico2",
+          "family": "rp2040",
+          "path": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br",
+          "bytes": 2962688,
+          "sha256": "9d6d01cea431377b63c7ea21c688d2d2e77506dccf4c6b7a9b349972b972375c",
+          "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
+          "target": "thumbv8m-none-eabi",
+          "mcu": null,
+          "url": "/packs/core/rp2040-rpipico2-pruned/pack.tar.br",
+          "coreVersion": "6.0.0"
+        }
+      ],
+      "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
+      "libraryFlagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
+      "limits": {
+        "flash": 4186112,
+        "ram": 524288,
+        "source": "dist/packs/.work/rp2040-rp2040-rpipico2/arduino-cli.log"
+      },
+      "evidence": [
+        "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br",
+        "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+      "label": "Raspberry Pi Pico 2 (RISC-V)",
+      "board": "pico2-riscv",
+      "family": "rp2040",
+      "mode": "generic-rp2040",
+      "demo": "rp2040-blink",
+      "status": "pack",
+      "packs": [],
+      "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
+      "libraryFlagsHash": null,
+      "limits": {
+        "flash": 4186112,
+        "ram": null,
+        "source": "../../.arduino15/packages/rp2040/hardware/rp2040/6.0.0/boards.txt"
+      },
+      "evidence": [],
+      "note": "Real RISC-V core pack; Wokwi simulator runs ARM only, so L2 is not claimed."
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+      "label": "STM32F1 Blue Pill",
+      "board": "f1",
+      "family": "stm32",
+      "mode": "stm32",
+      "demo": "stm32-f1",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "stm32-f1",
+          "kind": "core",
+          "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+          "family": "stm32",
+          "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br",
+          "bytes": 3373789,
+          "sha256": "189bf4252a98e491e3a29f55c0020de6c34b4c9a963efd1ae84f4f0727bf9741",
+          "flagsHash": "5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377",
+          "target": "cortex-m3",
+          "mcu": null,
+          "url": "/packs/core/stm32-f1/pack.tar.br",
+          "coreVersion": "2.12.0"
+        }
+      ],
+      "flagsHash": "5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377",
+      "libraryFlagsHash": "5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377",
+      "limits": {
+        "flash": 65536,
+        "ram": 20480,
+        "source": "eval/m0/stm32/f1/build/harvest/reference-compile.log"
+      },
+      "evidence": [
+        "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "label": "STM32F411 Nucleo-64",
+      "board": "f411",
+      "family": "stm32",
+      "mode": "stm32",
+      "demo": "stm32-canary",
+      "status": "pack",
+      "packs": [],
+      "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+      "libraryFlagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+      "limits": {
+        "flash": 524288,
+        "ram": 131072,
+        "source": "eval/m0/stm32/bigfirmware/build/harvest/reference-compile.log"
+      },
+      "evidence": [],
+      "note": "Real immutable CI core pack; compile artifact only \u2014 no engine run, no L2, no ready claim."
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "label": "ESP32 (Xtensa classic)",
+      "board": "classic",
+      "family": "esp32",
+      "mode": "esp32",
+      "demo": "esp32-canary",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "esp32-esp32",
+          "kind": "core",
+          "fqbn": "esp32:esp32:esp32",
+          "family": "esp32",
+          "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br",
+          "bytes": 25273382,
+          "sha256": "66188874b1b39cd223777f0c3ab286509fb96efdc33152ac8d02c45603e322e5",
+          "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+          "target": null,
+          "mcu": null,
+          "url": "/packs/core/esp32-esp32/pack.tar.br",
+          "coreVersion": "3.3.10"
+        }
+      ],
+      "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+      "libraryFlagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+      "limits": {
+        "flash": 1310720,
+        "ram": 327680,
+        "source": "eval/m0/esp32/logs/reference-compile-full.stdout"
+      },
+      "evidence": [
+        "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim.",
+      "auxPacks": [
+        {
+          "key": "x32-sysroot",
+          "url": "/packs/esp32/x32-sysroot.tar.br",
+          "bytes": 1404110,
+          "sha256": "2568fa7adff2fb507b6b34aed933c9587bb71966cba253d6ebb0f28ccd766161",
+          "unpackedSha256": "22389ef7cebfaece6fb1fe5e4ac0ba48890b1aba065abb0d425031968ef573d2",
+          "files": 1157
+        },
+        {
+          "key": "classic-overlay",
+          "url": "/packs/esp32/classic-overlay.tar.br",
+          "bytes": 345165,
+          "sha256": "e1b4d35359e187a8e2b0ae0a97a97bd399d778e6bb7261f9a76bb4e73d1ea529",
+          "unpackedSha256": "c21c9845843f25d412698f6993e4610790911e5fe604c3e19374ac2b37608549",
+          "files": 2
+        },
+        {
+          "key": "ledc-overlay",
+          "url": "/packs/esp32/esp32-ledc-overlay.tar.br",
+          "bytes": 61445,
+          "sha256": "c40f9ae55bdbe85108a16e453e7ae0a5d66e41f7a4216eac5d2acabb4d211cde",
+          "unpackedSha256": "5f1c51928f868abaa58e70a1d8910afead33d98c0e0a625eefc2e2edc8c51ae8",
+          "files": 1
+        }
+      ]
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "label": "ESP32-C3 (RISC-V)",
+      "board": "c3",
+      "family": "esp32",
+      "mode": "esp32c3",
+      "demo": "esp32-canary",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "esp32-esp32c3",
+          "kind": "core",
+          "fqbn": "esp32:esp32:esp32c3",
+          "family": "esp32",
+          "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c3/cb661e7bf54c/pack.tar.br",
+          "bytes": 27451665,
+          "sha256": "093767356ff96c63a13e82397238f2d766b7c95becb5ca7d91c487322e775470",
+          "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+          "target": null,
+          "mcu": null,
+          "url": "/packs/core/esp32-esp32c3/pack.tar.br",
+          "coreVersion": "3.3.10"
+        }
+      ],
+      "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+      "libraryFlagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+      "limits": {
+        "flash": 1310720,
+        "ram": 327680,
+        "source": "eval/m0/esp32/logs/c3-compile-full.stdout"
+      },
+      "evidence": [
+        "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c3/cb661e7bf54c/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim.",
+      "auxPacks": [
+        {
+          "key": "rv32-sysroot",
+          "url": "/packs/esp32/rv32-sysroot.tar.br",
+          "bytes": 1407166,
+          "sha256": "746d0ca227068aa735d6f1f70dd6d428f7e8efd2141c5db0dbb667be6637831d",
+          "unpackedSha256": "21d93b76cd12afe7757529408cc063ca0825c6f3de0f2a95f8ddd1c88abdeb3d",
+          "files": 1231
+        },
+        {
+          "key": "c3-overlay",
+          "url": "/packs/esp32/c3-overlay.tar.br",
+          "bytes": 11414,
+          "sha256": "13f1400e5ddc136d61443814a04ba8e42ad644ee05dac5d414e8c61c8031a2fb",
+          "unpackedSha256": "1c52afe7aa18d7bc0bd5fdcfa707546a8f20d03094732dfa777015adce5a1f38",
+          "files": 2
+        },
+        {
+          "key": "ledc-overlay",
+          "url": "/packs/esp32/esp32c3-ledc-overlay.tar.br",
+          "bytes": 89799,
+          "sha256": "965177225ba6bf50374edce9758aeca3ab18ae86313cc4df7de9bfd3ee4c4d7c",
+          "unpackedSha256": "5c5a0b5ae1fbe911ffe39af76b59d98e9de459a80ded5baca39bdd880bd82d85",
+          "files": 1
+        }
+      ]
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "label": "ESP32-S3 (Xtensa)",
+      "board": "s3",
+      "family": "esp32",
+      "mode": "esp32-s3",
+      "demo": "esp32-canary",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "esp32-esp32s3",
+          "kind": "core",
+          "fqbn": "esp32:esp32:esp32s3",
+          "family": "esp32",
+          "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32s3/cb661e7bf54c/pack.tar.br",
+          "bytes": 22215358,
+          "sha256": "05f7b3cb392575baa196d79e060d6add3f1dba8ce1eae2c76c90412ab1e7a30f",
+          "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+          "target": null,
+          "mcu": null,
+          "url": "/packs/core/esp32-esp32s3/pack.tar.br",
+          "coreVersion": "3.3.10"
+        }
+      ],
+      "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+      "libraryFlagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+      "limits": {
+        "flash": 1310720,
+        "ram": 327680,
+        "source": "eval/m0/esp32/logs/s3-compile-full.stdout"
+      },
+      "evidence": [
+        "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32s3/cb661e7bf54c/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "auxPacks": [
+        {
+          "key": "x32-sysroot",
+          "url": "/packs/esp32/x32-sysroot.tar.br",
+          "bytes": 1404110,
+          "sha256": "2568fa7adff2fb507b6b34aed933c9587bb71966cba253d6ebb0f28ccd766161",
+          "unpackedSha256": "22389ef7cebfaece6fb1fe5e4ac0ba48890b1aba065abb0d425031968ef573d2",
+          "files": 1157
+        },
+        {
+          "key": "s3-overlay",
+          "url": "/packs/esp32/s3-overlay.tar.br",
+          "bytes": 11722,
+          "sha256": "f84bd1aa39168249d67b47100bb5389d9fab3156dc6dd199abbecad72901bbc2",
+          "unpackedSha256": "57e394d0b8ee480d6958a99e2333882cdfa8c522d13ecd02a685b6c71b0b13bc",
+          "files": 1
+        },
+        {
+          "key": "ledc-overlay",
+          "url": "/packs/esp32/esp32s3-ledc-overlay.tar.br",
+          "bytes": 72275,
+          "sha256": "b3bd642a5e933194ff77533ada05677034b50041c6a81eeb820f541f063bc95e",
+          "unpackedSha256": "248c31d82eeffbc2ba8fa2551549f468f6f5374db1ca8eb5000c283d18e1961f",
+          "files": 1
+        }
+      ]
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "label": "ESP32-C6 (RISC-V)",
+      "board": "c6",
+      "family": "esp32",
+      "mode": "esp32-c6",
+      "demo": "esp32-canary",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "esp32-esp32c6",
+          "kind": "core",
+          "fqbn": "esp32:esp32:esp32c6",
+          "family": "esp32",
+          "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br",
+          "bytes": 28616979,
+          "sha256": "04b766bda56b4488524fad09c7828df3ac4e798ba9d1574d98d122b91970bac1",
+          "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+          "target": null,
+          "mcu": null,
+          "url": "/packs/core/esp32-esp32c6/pack.tar.br",
+          "coreVersion": "3.3.10"
+        }
+      ],
+      "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+      "libraryFlagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+      "limits": {
+        "flash": 1310720,
+        "ram": 327680,
+        "source": "eval/m0/esp32/logs/c6-compile-full.stdout"
+      },
+      "evidence": [
+        "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "auxPacks": [
+        {
+          "key": "rv32-sysroot",
+          "url": "/packs/esp32/rv32-sysroot.tar.br",
+          "bytes": 1407166,
+          "sha256": "746d0ca227068aa735d6f1f70dd6d428f7e8efd2141c5db0dbb667be6637831d",
+          "unpackedSha256": "21d93b76cd12afe7757529408cc063ca0825c6f3de0f2a95f8ddd1c88abdeb3d",
+          "files": 1231
+        },
+        {
+          "key": "ledc-overlay",
+          "url": "/packs/esp32/esp32c6-ledc-overlay.tar.br",
+          "bytes": 102696,
+          "sha256": "09845c1431f939c4964227ad5e020c615c7550920f4022ab1da5aee1f87b12e4",
+          "unpackedSha256": "f62c320dbf25bde1128d880348af6e5f634f731e6fd01aacc0ec963343f3a446",
+          "files": 1
+        }
+      ]
+    }
+  ]
+}

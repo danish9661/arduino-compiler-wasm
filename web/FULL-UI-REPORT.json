@@ -1,0 +1,107 @@
+# Full firmware UI — Playwright acceptance
+
+Generated 2026-12-02T13:13:21.113Z · `node web/test-full-ui.mjs` · Chrome `/usr/bin/google-chrome`.
+
+Registry: read-only main `data/fqbns.json` (14 FQBNs, 1400 rows, 64 packed). Each board's library table is its own 100-row `data/fqbns/<slug>/libraries.json`.
+
+Provenance: reference clang.wasm, NOT our build. Compile artifacts only: **no engine run, no L2, no family-ready claim**.
+
+## Per-FQBN rows
+
+| FQBN | rows | packed | installable-not-packed | not-applicable-to-family | demo |
+|---|---:|---:|---:|---:|---|
+| `arduino:avr:uno` | 100 | 80 | 11 | 9 | avr-big |
+| `arduino:avr:nano:cpu=atmega328old` | 100 | 80 | 11 | 9 | avr-canary |
+| `arduino:avr:mega:cpu=atmega2560` | 100 | 82 | 9 | 9 | avr-canary |
+| `arduino:avr:leonardo` | 100 | 81 | 10 | 9 | avr-canary |
+| `rp2040:rp2040:rpipico` | 100 | 77 | 0 | 23 | rp2040-blink |
+| `rp2040:rp2040:rpipicow` | 100 | 77 | 0 | 23 | rp2040-blink |
+| `rp2040:rp2040:rpipico2` | 100 | 77 | 0 | 23 | rp2040-blink |
+| `rp2040:rp2040:rpipico2:arch=riscv` | 100 | 0 | 77 | 23 | rp2040-blink |
+| `STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8` | 100 | 66 | 16 | 18 | stm32-f1 |
+| `STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE` | 100 | 66 | 16 | 18 | stm32-canary |
+| `esp32:esp32:esp32` | 100 | 75 | 8 | 17 | esp32-canary |
+| `esp32:esp32:esp32s3` | 100 | 75 | 8 | 17 | esp32-canary |
+| `esp32:esp32:esp32c3` | 100 | 75 | 8 | 17 | esp32-canary |
+| `esp32:esp32:esp32c6` | 100 | 72 | 11 | 17 | esp32-canary |
+
+## Checks
+
+| Result | Check | Detail |
+|---|---|---|
+| PASS | dev server healthy with reference toolchain | clang-v3 sha=7546c54c07c3… |
+| PASS | registry served from read-only main | 14 FQBNs · 1400 library rows · 983 packed |
+| PASS | FQBN dropdown has all 14 verified FQBNs | 14 options, no invented FQBN |
+| PASS | honesty banner present (no L2 / no ready) | reference clang.wasm; no engine / L2 / ready |
+| PASS | core-library policy loaded from data (auto mode, not always) | auto · EEPROM, SPI, Wire, SoftwareSerial |
+| PASS | ZIP catalog tier uses the generated per-FQBN catalog (not stale family data) | 80/80 rows · Servo 1.3.0 · FastLED 3.9.0 |
+| PASS | arduino:avr:uno: 100 rows, canonical order & status counts | 100 rows · packed 80 · not-packed 11 · not-applicable 9 |
+| PASS | arduino:avr:uno: demo sketch loaded + core pack detail | example=avr-big · core sha=c4c2bd78ac… |
+| PASS | arduino:avr:uno: all 100 rows visible, built-ins locked, other disabled rows cannot be selected | 100 rows · 4 built-in locked · 20 other disabled · packed 80 |
+| PASS | arduino:avr:nano:cpu=atmega328old: 100 rows, canonical order & status counts | 100 rows · packed 80 · not-packed 11 · not-applicable 9 |
+| PASS | arduino:avr:nano:cpu=atmega328old: demo sketch loaded + core pack detail | example=avr-canary · core sha=384ec62a3c… |
+| PASS | arduino:avr:mega:cpu=atmega2560: 100 rows, canonical order & status counts | 100 rows · packed 82 · not-packed 9 · not-applicable 9 |
+| PASS | arduino:avr:mega:cpu=atmega2560: demo sketch loaded + core pack detail | example=avr-canary · core sha=f09e455fc0… |
+| PASS | arduino:avr:leonardo: 100 rows, canonical order & status counts | 100 rows · packed 81 · not-packed 10 · not-applicable 9 |
+| PASS | arduino:avr:leonardo: demo sketch loaded + core pack detail | example=avr-canary · core sha=68c53f0bce… |
+| PASS | rp2040:rp2040:rpipico: 100 rows, canonical order & status counts | 100 rows · packed 77 · not-packed 0 · not-applicable 23 |
+| PASS | rp2040:rp2040:rpipico: demo sketch loaded + core pack detail | example=rp2040-blink · core sha=f7348fdfe7… |
+| PASS | rp2040:rp2040:rpipico: all 100 rows visible, built-ins locked, other disabled rows cannot be selected | 100 rows · 3 built-in locked · 23 other disabled · packed 77 |
+| PASS | rp2040:rp2040:rpipicow: 100 rows, canonical order & status counts | 100 rows · packed 77 · not-packed 0 · not-applicable 23 |
+| PASS | rp2040:rp2040:rpipicow: demo sketch loaded + core pack detail | example=rp2040-blink · core sha=ebdb26e3f2… |
+| PASS | rp2040:rp2040:rpipico2: 100 rows, canonical order & status counts | 100 rows · packed 77 · not-packed 0 · not-applicable 23 |
+| PASS | rp2040:rp2040:rpipico2: demo sketch loaded + core pack detail | example=rp2040-blink · core sha=5e437dd700… |
+| PASS | rp2040:rp2040:rpipico2:arch=riscv: 100 rows, canonical order & status counts | 100 rows · packed 0 · not-packed 77 · not-applicable 23 |
+| PASS | rp2040:rp2040:rpipico2:arch=riscv: demo sketch loaded + core pack detail | example=rp2040-blink · core sha=d87ec4ed4d… |
+| PASS | STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8: 100 rows, canonical order & status counts | 100 rows · packed 66 · not-packed 16 · not-applicable 18 |
+| PASS | STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8: demo sketch loaded + core pack detail | example=stm32-f1 · core sha=8ed7121555… |
+| PASS | STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE: 100 rows, canonical order & status counts | 100 rows · packed 66 · not-packed 16 · not-applicable 18 |
+| PASS | STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE: demo sketch loaded + core pack detail | example=stm32-canary · core sha=d0df3218f4… |
+| PASS | STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE: all 100 rows visible, built-ins locked, other disabled rows cannot be selected | 100 rows · 4 built-in locked · 34 other disabled · packed 66 |
+| PASS | esp32:esp32:esp32: 100 rows, canonical order & status counts | 100 rows · packed 75 · not-packed 8 · not-applicable 17 |
+| PASS | esp32:esp32:esp32: demo sketch loaded + core pack detail | example=esp32-canary · core sha=66188874b1… |
+| PASS | esp32:esp32:esp32: all 100 rows visible, built-ins locked, other disabled rows cannot be selected | 100 rows · 3 built-in locked · 25 other disabled · packed 75 |
+| PASS | esp32:esp32:esp32s3: 100 rows, canonical order & status counts | 100 rows · packed 75 · not-packed 8 · not-applicable 17 |
+| PASS | esp32:esp32:esp32s3: demo sketch loaded + core pack detail | example=esp32-canary · core sha=05f7b3cb39… |
+| PASS | esp32:esp32:esp32c3: 100 rows, canonical order & status counts | 100 rows · packed 75 · not-packed 8 · not-applicable 17 |
+| PASS | esp32:esp32:esp32c3: demo sketch loaded + core pack detail | example=esp32-canary · core sha=093767356f… |
+| PASS | esp32:esp32:esp32c6: 100 rows, canonical order & status counts | 100 rows · packed 72 · not-packed 11 · not-applicable 17 |
+| PASS | esp32:esp32:esp32c6: demo sketch loaded + core pack detail | example=esp32-canary · core sha=04b766bda5… |
+| PASS | packed library checkbox can be selected for the build | selected=Servo@1.3.0, LiquidCrystal@1.0.7 |
+| PASS | Show applicable only filters to packed rows (100 by default restored on uncheck) | 80 packed rows |
+| PASS | all 100 rows restored after unchecking the toggle | 100 rows |
+| PASS | matrix status counts match docs: arduino:avr:uno | {"packed":80,"installable-not-packed":11,"not-applicable-to-family":9} |
+| PASS | matrix status counts match docs: arduino:avr:nano:cpu=atmega328old | {"packed":80,"installable-not-packed":11,"not-applicable-to-family":9} |
+| PASS | matrix status counts match docs: arduino:avr:mega:cpu=atmega2560 | {"packed":82,"installable-not-packed":9,"not-applicable-to-family":9} |
+| PASS | matrix status counts match docs: arduino:avr:leonardo | {"packed":81,"installable-not-packed":10,"not-applicable-to-family":9} |
+| PASS | matrix status counts match docs: rp2040:rp2040:rpipico | {"packed":77,"installable-not-packed":0,"not-applicable-to-family":23} |
+| PASS | matrix status counts match docs: rp2040:rp2040:rpipicow | {"packed":77,"installable-not-packed":0,"not-applicable-to-family":23} |
+| PASS | matrix status counts match docs: rp2040:rp2040:rpipico2 | {"packed":77,"installable-not-packed":0,"not-applicable-to-family":23} |
+| PASS | matrix status counts match docs: rp2040:rp2040:rpipico2:arch=riscv | {"packed":0,"installable-not-packed":77,"not-applicable-to-family":23} |
+| PASS | matrix status counts match docs: STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 | {"packed":66,"installable-not-packed":16,"not-applicable-to-family":18} |
+| PASS | matrix status counts match docs: STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE | {"packed":66,"installable-not-packed":16,"not-applicable-to-family":18} |
+| PASS | matrix status counts match docs: esp32:esp32:esp32 | {"packed":75,"installable-not-packed":8,"not-applicable-to-family":17} |
+| PASS | matrix status counts match docs: esp32:esp32:esp32s3 | {"packed":75,"installable-not-packed":8,"not-applicable-to-family":17} |
+| PASS | matrix status counts match docs: esp32:esp32:esp32c3 | {"packed":75,"installable-not-packed":8,"not-applicable-to-family":17} |
+| PASS | matrix status counts match docs: esp32:esp32:esp32c6 | {"packed":72,"installable-not-packed":11,"not-applicable-to-family":17} |
+| PASS | switching FQBN actually replaces the library table | Uno 41 → F411 18 → ESP32 0 packed rows |
+| PASS | Custom draft survives FQBN switch (no silent overwrite) | textarea kept verbatim |
+| PASS | selecting a demo explicitly loads it | AVR big demo |
+| PASS | FQBN build produces a real artifact | uno.elf · 26464 B · 7efc8ed03528… |
+| PASS | arduino-cli size report lines printed | Board: arduino:avr:uno · options: (defaults) \| Sketch uses 26,464 bytes (82%) of program storage space. Maximum is 32,256 bytes. |
+| PASS | each build step has a name and millisecond timing | 3 steps |
+| PASS | no engine / L2 / ready claim in report lines | honest footer line |
+| PASS | unchanged source + argv = 0 compiles (IndexedDB result hit) | {"source":"unchanged","clang":"cache-miss","compileSteps":0,"reused":true,"moduleDownloadMs":743,"moduleCompileMs":319,"vfsFiles":286,"vfsMs |
+| PASS | edit changes the cache key and recompiles | 26464 B · new sha b38f6a358560… |
+| PASS | download-all ZIP has the expected entries | main.ino, manifest.txt, plan.json, build.log, report.json, uno.elf, uno.hex |
+| PASS | downloaded report.json is honest | fqbn=arduino:avr:uno · artifact=uno.elf |
+| PASS | ZIP hash verified and added to visible list | sha 33d60e20b55c… · IndexedDB uploads 1 |
+| PASS | uploaded ZIP survives page reload (IndexedDB, not memory) | restored from openhw-firmware-ui/uploads |
+| PASS | uploaded ZIP is used at compile | zips=1 · clang (plan.json) → sketch.o \| clang (zip src/SoftwareSerial.cpp) → zip0.o \| ld.lld (plan.json) → app.elf \| js · err=none  |
+| PASS | screenshot saved | /tmp/opencode/full-ui.png |
+| PASS | no browser console or page errors | console=[] page=[] |
+
+Total: **71/71 passed, 0 failed**.
+Screenshot: `/tmp/opencode/full-ui.png`.
+Download ZIP: 22493 B · main.ino, manifest.txt, plan.json, build.log, report.json, uno.elf, uno.hex.
+Cold build 2846 ms; warm 0 compiles.

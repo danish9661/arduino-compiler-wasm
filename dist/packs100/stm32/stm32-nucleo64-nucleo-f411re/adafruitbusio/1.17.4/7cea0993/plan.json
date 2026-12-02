@@ -1,0 +1,134 @@
+{
+  "abiFlags": [
+    "-mcpu=cortex-m4",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "artifacts": {
+    "headers": "include/Adafruit BusIO",
+    "objects": [
+      "obj/Adafruit BusIO/Adafruit_BusIO_Register.cpp.o",
+      "obj/Adafruit BusIO/Adafruit_I2CDevice.cpp.o",
+      "obj/Adafruit BusIO/Adafruit_SPIDevice.cpp.o",
+      "obj/Adafruit BusIO/Adafruit_GenericDevice.cpp.o"
+    ],
+    "canary": "canary.json",
+    "reference": {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+      "sketchSha256": "efbf610d89f8db955d20f9a108aa9663d05128e9494fed5cf1666dc92baa9a0c",
+      "linkMapSha256": "9663f9cfa245ca0628da84ca4f2af353aea1ab3c3cbe6f65fdd5ba6d421028c5",
+      "objects": [
+        {
+          "source": "Adafruit_BusIO_Register.cpp",
+          "object": "Adafruit_BusIO_Register.cpp.o",
+          "sha256": "78db23ae64dd3aee88c2c75871bdfa7de08b18742bd3edab39cd3dcf4ee14d31"
+        },
+        {
+          "source": "Adafruit_I2CDevice.cpp",
+          "object": "Adafruit_I2CDevice.cpp.o",
+          "sha256": "aac617d685d73af6cce5706e2f0938d8de3ce8f35209b0818871f35a25d800d3"
+        },
+        {
+          "source": "Adafruit_SPIDevice.cpp",
+          "object": "Adafruit_SPIDevice.cpp.o",
+          "sha256": "3a7dac7194718cee1b9d202bdc9b2b3e9fdcfba8b681b35f779b371226c6237a"
+        },
+        {
+          "source": "Adafruit_GenericDevice.cpp",
+          "object": "Adafruit_GenericDevice.cpp.o",
+          "sha256": "a7a5b215c7fba402e1f1cd9ecf0c83ad68a0a8181c76142de6b2a9a24f6fd03b"
+        }
+      ]
+    }
+  },
+  "coreVersion": "2.12.0",
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32F4xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_NUCLEO_F411RE",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"NUCLEO_F411RE\"",
+    "-DVARIANT_H=\"variant_NUCLEO_F411RE.h\"",
+    "-DSTM32F411xE",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "family": "stm32",
+  "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+  "includes": [
+    "-I/tmp/opencode/wasm-m0/stm32/eval/m0/stm32/multilib/sketch",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/avr",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/stm32",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/SrcWrapper/inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/SrcWrapper/inc/LL",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/STM32F4xx_HAL_Driver/Inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/STM32F4xx_HAL_Driver/Src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/STM32F4xx",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/USBDevice/inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/ST/STM32_USB_Device_Library/Core/Inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/ST/STM32_USB_Device_Library/Core/Src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/VirtIO/inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP/open-amp/lib/include",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP/libmetal/lib/include",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP/virtual_driver",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/tools/CMSIS/6.2.0/CMSIS/Core/Include/",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/CMSIS/Device/ST/STM32F4xx/Include/",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/CMSIS/Device/ST/STM32F4xx/Source/Templates/gcc/",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/tools/CMSIS_DSP/1.16.2/Include",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/tools/CMSIS_DSP/1.16.2/PrivateInclude",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/variants/STM32F4xx/F411R(C-E)T",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/Wire/src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/SPI/src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/EEPROM/src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/SrcWrapper/src"
+  ],
+  "kind": "lib",
+  "name": "Adafruit BusIO",
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for NUCLEO_F411RE; headers copied verbatim from the installed library.",
+    "ABI flags and defines harvested from compile_commands.json, never hand-added."
+  ],
+  "objects": [
+    "obj/Adafruit BusIO/Adafruit_BusIO_Register.cpp.o",
+    "obj/Adafruit BusIO/Adafruit_I2CDevice.cpp.o",
+    "obj/Adafruit BusIO/Adafruit_SPIDevice.cpp.o",
+    "obj/Adafruit BusIO/Adafruit_GenericDevice.cpp.o"
+  ],
+  "schema": 1,
+  "source": [
+    "Adafruit_BusIO_Register.cpp",
+    "Adafruit_GenericDevice.cpp",
+    "Adafruit_I2CDevice.cpp",
+    "Adafruit_SPIDevice.cpp"
+  ],
+  "steps": [
+    {
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ],
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++"
+    }
+  ],
+  "version": "1.17.4"
+}

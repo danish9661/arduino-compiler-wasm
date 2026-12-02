@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "slug": "esp32-esp32-esp32c6",
+  "fqbn": "esp32:esp32:esp32c6",
+  "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+  "note": "C6 .fini_array/lp_reserved_seg. /DISCARD/ is a PROPOSED web-side change, not harvested from pinned IDF. --no-check-sections is DIAGNOSTIC only (vanilla lld vs Espressif fork NOLOAD overlap). No L1/L2/ready claim.",
+  "tools": {
+    "lld22": {
+      "path": "/home/danish1075/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld",
+      "version": "LLD 22.1.2",
+      "sha256": "ea88b7aee7d7e11517e87384635785872b0c7d4edab15ba2e9be2c71eb359fdb"
+    },
+    "clangxx": {
+      "path": "/usr/bin/clang++",
+      "version": "clang 21.1.8",
+      "sha256": "2426dcca7983817b07e9f5fe93074d19a16b8240fabd33bfe6014edd8758e80e"
+    }
+  },
+  "packs": {
+    "core": {
+      "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br",
+      "sha256": "04b766bda56b4488524fad09c7828df3ac4e798ba9d1574d98d122b91970bac1"
+    },
+    "libs": [
+      {
+        "name": "Wire",
+        "version": "3.3.10",
+        "sha256": "ba73cac7a90b962e40b0e52be3a666794b5f846fbd8f39a04193ff79c1262e0b"
+      },
+      {
+        "name": "SPI",
+        "version": "3.3.10",
+        "sha256": "f1f3217ae0b444372ef8994ac4ddece2c883a9e1b0fbd8645bca6b0e579fb933"
+      },
+      {
+        "name": "Adafruit_BusIO",
+        "version": "1.17.4",
+        "sha256": "f3321f882a10b95bfe410483d5183876dc2ffaf318e727b73923d3f01b69b77b"
+      },
+      {
+        "name": "Adafruit_GFX_Library",
+        "version": "2.0.0",
+        "sha256": "70984dab1e1620bceeb7242b468524436b982cdd564a23aca5d874bac2c2c61e"
+      },
+      {
+        "name": "Adafruit_SSD1306",
+        "version": "2.5.18",
+        "sha256": "8b430c4dd402d892ef7a39b7a4e19d2dd1867fddf20898954a076471831492ee"
+      }
+    ]
+  },
+  "linkerScriptSha256": "e29137ff119989557e62a3d3608a633d853fe5ba982783c3bed4138e81f45339",
+  "sketch": {
+    "obj": "/home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/deps/vfs-c6-fini/sketch.o",
+    "sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a",
+    "objSha256": "d7549c7d6d7ea2557008a44cefd41497359ab4f93517b4e32bc3c90163c3da0b"
+  },
+  "reproduction": {
+    "exit": 1,
+    "overflowBytes": "16",
+    "stderrSha256": "fc6f87a457c9a0b4a8c8e4cc3a0257abd3a990d3ef75af0ee11cf0739a05f2e1",
+    "argvCount": 464,
+    "libObjects": 11,
+    "libs": 294,
+    "stderrTail": [
+      "rust-lld: warning: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/deps/vfs-c6-fini/lnk/libstdc++.a(eh_alloc.o):(.fini_array) is being placed in '.fini_array'",
+      "rust-lld: warning: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/deps/vfs-c6-fini/lnk/libstdc++.a(eh_globals.o):(.fini_array) is being placed in '.fini_array'",
+      "rust-lld: warning: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/deps/vfs-c6-fini/lnk/libstdc++.a(eh_terminate.o):(.fini_array) is being placed in '.fini_array'",
+      "rust-lld: warning: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/deps/vfs-c6-fini/lnk/libstdc++.a(new_handler.o):(.fini_array) is being placed in '.fini_array'",
+      "rust-lld: error: section '.fini_array' will not fit in region 'lp_reserved_seg': overflowed by 16 bytes"
+    ]
+  },
+  "gnuMap": {
+    "mapSha256": "7ba74a075cb4f3cae03ef73909de43bc973d43329f82c4554c2295ed1f7912a1",
+    "finiLines": [
+      " .fini_array    0x00000000        0x4 /home/danish1075/.arduino15/packages/esp32/tools/esp-rv32/2601/bin/../lib/gcc/riscv32-esp-elf/14.2.0/../../../../riscv32-esp-elf/lib/rv32imac_zicsr_zifencei/ilp32/no-rtti/libstdc++.a(eh_alloc.o)",
+      " .fini_array    0x00000000        0x4 /home/danish1075/.arduino15/packages/esp32/tools/esp-rv32/2601/bin/../lib/gcc/riscv32-esp-elf/14.2.0/../../../../riscv32-esp-elf/lib/rv32imac_zicsr_zifencei/ilp32/no-rtti/libstdc++.a(eh_globals.o)"
+    ],
+    "finiLinesSha256": "400b8e031ade33b819a11f91ee6d5b4771cb922dd3c9b474c5e7b40c02eb026a",
+    "reservedLines": [
+      "lp_reserved_seg  0x50003fd8         0x00000028         rw",
+      "                0x00000028                        _rtc_reserved_length = (_rtc_reserved_end - _rtc_reserved_start)"
+    ]
+  },
+  "fix": {
+    "exit": 0,
+    "overflowBytes": null,
+    "undef": [],
+    "discardFragmentSha256": "a53c9ec535d41081403a913bfe648b6336995fad7cc1f0ac7b78adfa62ae7cdc",
+    "elf": {
+      "bytes": 11764096,
+      "sha256": "21ff737e31ade2f86ec5044729cda0ceb9745198003ba7c02690dc82ebbe266b",
+      "machine": "RISC-V",
+      "type": "EXEC (Executable file)",
+      "elfMagic": true
+    },
+    "stderrTail": []
+  },
+  "linkerScriptMemorySha256": "5355b909753287878acd863516125e7482d2d39bd43abfb621d2c59d4fd49ffb",
+  "libstdcxxSha256": "bc656b94d007ebf7462b0ee391ac4b21c7bde703f1a85c842fd07480299acde8"
+}

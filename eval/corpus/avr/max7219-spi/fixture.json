@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "family": "avr",
+  "fqbn": "arduino:avr:uno",
+  "sketch": "max7219-spi",
+  "path": "eval/corpus/avr/max7219-spi/sketch.ino",
+  "needles": [],
+  "status": "pending",
+  "level": "L2",
+  "verdict": null,
+  "evidence": { "serial": null, "telemetry": null, "engineRun": false },
+  "reason": "plan §9.2 asserts host MAX7219 digits, not a named serial needle; the canonical vocabulary (eval/fixtures/needles.json) has no needle for max7219-spi and its pending section records 'host MAX7219 digits, not a named needle'. No needle name is invented. No MAX7219 library is bundled with arduino:avr@1.8.8, so this fixture exercises the SPI transfer path only.",
+  "expectedTelemetry": { "max7219Digits": "plan §9.2 host-model digits, to be defined by the engine lane" }
+}

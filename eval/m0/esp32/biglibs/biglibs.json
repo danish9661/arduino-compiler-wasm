@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "at": "2026-11-28T01:57:02.342Z",
+  "board": "esp32",
+  "fqbn": "esp32:esp32:esp32",
+  "banner": "NATIVE-ONLY: no L1 in browser, no L2, ready=false",
+  "libraries": [
+    "WiFi",
+    "HTTPClient",
+    "WebServer",
+    "SPI",
+    "Wire",
+    "SD",
+    "FS",
+    "Preferences"
+  ],
+  "libraryCount": 8,
+  "build": {
+    "tool": "arduino-cli 1.5.1",
+    "core": "esp32:esp32@3.3.10",
+    "sourceDateEpoch": "0",
+    "flags": "same -g0 compiler.*.flags build properties as packs/esp32-deterministic.mjs",
+    "strippedDebugFlags": {
+      "c_flags": [
+        "-gdwarf-4",
+        "-ggdb"
+      ],
+      "cpp_flags": [
+        "-gdwarf-4",
+        "-ggdb"
+      ],
+      "S_flags": [
+        "-gdwarf-4",
+        "-ggdb"
+      ]
+    }
+  },
+  "compileExit": 0,
+  "linkExit": 0,
+  "artifacts": {
+    "sketch.ino.elf": {
+      "build1": {
+        "bytes": 11361404,
+        "sha256": "cfbbc4d1828e1038205b54b602a333ab23a50de492e3e2cf2a67f009b4cc9388"
+      },
+      "build2": {
+        "bytes": 11361404,
+        "sha256": "cfbbc4d1828e1038205b54b602a333ab23a50de492e3e2cf2a67f009b4cc9388"
+      },
+      "match": true
+    },
+    "sketch.ino.bin": {
+      "build1": {
+        "bytes": 1125552,
+        "sha256": "c3786218be87cad71345e70afa9dd2dd6aee17397dc8339558927d4d734b0620"
+      },
+      "build2": {
+        "bytes": 1125552,
+        "sha256": "c3786218be87cad71345e70afa9dd2dd6aee17397dc8339558927d4d734b0620"
+      },
+      "match": true
+    },
+    "sketch.ino.merged.bin": {
+      "build1": {
+        "bytes": 4194304,
+        "sha256": "fe21784fe74bf9c9675f36e7ce3ecee9c1665abd65c34aee703e377e2c6bd96e"
+      },
+      "build2": {
+        "bytes": 4194304,
+        "sha256": "fe21784fe74bf9c9675f36e7ce3ecee9c1665abd65c34aee703e377e2c6bd96e"
+      },
+      "match": true
+    }
+  },
+  "deterministic": true,
+  "sections": {
+    "text": 912711,
+    "data": 25397,
+    "bss": 25160,
+    "ram": 50557
+  },
+  "reference": {
+    "text": 912711,
+    "data": 25397,
+    "bss": 25160,
+    "ram": 50557
+  },
+  "unresolvedCount": 0,
+  "unresolved": [],
+  "clangProbe": {
+    "attempted": true,
+    "exit": 1,
+    "errors": [
+      "/home/danish1075/Pictures/wasm-worktrees/esp32/eval/m0/esp32/biglibs/build/1/sketch/sketch.ino.cpp:1:10: fatal error: 'Arduino.h' file not found",
+      "1 error generated."
+    ],
+    "xtensaListedByPrintTargets": false,
+    "note": "system clang 21 has no Xtensa backend; the Espressif fork clang is not resident after restart"
+  },
+  "lldProbe": {
+    "attempted": true,
+    "exit": 1,
+    "errors": [
+      "ld.lld: error: unsupported e_machine value: 94"
+    ],
+    "note": "NDK lld 19 rejects e_machine 94; fork lld 22.1.4 is the only Xtensa-capable linker and is absent"
+  },
+  "levels": {
+    "L1": "NOT CLAIMED in browser (native reference only)",
+    "L2": "NOT CLAIMED",
+    "ready": false
+  },
+  "notes": [
+    "The reference ELF/app/merged are real arduino-cli artifacts from an unmodified core and eight unmodified libraries.",
+    "No clang-compiled/lld-linked biglibs ELF exists: classic Xtensa needs the absent Espressif fork toolchain.",
+    "No L2 execution or serial trace; no browser compile claim."
+  ]
+}

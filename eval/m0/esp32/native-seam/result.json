@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "fqbn": "esp32:esp32:esp32",
+  "toolchain": {
+    "clang": "/tmp/opencode/xtensa-toolchain/esp-clang/bin/clang",
+    "lld": "/tmp/opencode/xtensa-toolchain/esp-clang/bin/ld.lld"
+  },
+  "version": "Espressif clang version 22.1.4 (https://github.com/espressif/llvm-project.git esp-22.1.4_20260825)",
+  "compileExit": 0,
+  "linkExit": 1,
+  "errors": [
+    "ld.lld: error: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/native-seam/lnk/sections.ld:61: unable to move location counter (0x3ff80000) backward to 0x0 for section '.rtc.dummy'",
+    "ld.lld: error: RTC_FAST segment data does not fit.",
+    "ld.lld: error: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/native-seam/lnk/sections.ld:205: unable to move location counter (0x40080000) backward to 0x0 for section '.iram0.vectors'",
+    "ld.lld: error: IRAM0 segment data does not fit.",
+    "ld.lld: error: section '.dtors' will not fit in region 'rtc_slow_reserved_seg': overflowed by 8 bytes",
+    "ld.lld: error: unable to place section .rtc.dummy at file offset [0x1000, 0xFFFFFFFFC0080FFF]; check your linker script for overflows",
+    "ld.lld: error: unable to place section .rtc.force_fast at file offset [0xFFFFFFFFC0081000, 0xFFFFFFFFC0080FFF]; check your linker script for overflows",
+    "ld.lld: error: unable to place section .rtc.data at file offset [0xFFFFFFFFC0081000, 0xFFFFFFFFC0080FFF]; check your linker script for overflows",
+    "ld.lld: error: unable to place section .rtc.force_slow at file offset [0xFFFFFFFFC0081200, 0xFFFFFFFFC008121F]; check your linker script for overflows",
+    "ld.lld: error: unable to place section .dtors at file offset [0xFFFFFFFFC0083000, 0xFFFFFFFFC0083007]; check your linker script for overflows",
+    "ld.lld: error: unable to place section .iram0.vectors at file offset [0xFFFFFFFFC0084000, 0xFFFFFFFF80004423]; check your linker script for overflows",
+    "ld.lld: error: section .rtc.dummy at 0x3ff80000 of size 0xffffffffc0080000 exceeds available address space",
+    "ld.lld: error: section .iram0.vectors at 0x40080000 of size 0xffffffffbff80424 exceeds available address space",
+    "ld.lld: error: section .rtc.dummy file range overlaps with .iram0.text"
+  ],
+  "unresolved": [],
+  "normalizedArchives": 58,
+  "libTokens": 588,
+  "resolvedArchives": 297,
+  "levels": {
+    "L1": "NOT CLAIMED",
+    "L2": "NOT CLAIMED"
+  },
+  "note": "Native seam attempt with the real Espressif release; image parity was not attempted unless link succeeded."
+}

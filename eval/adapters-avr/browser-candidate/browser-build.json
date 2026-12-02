@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source": "real browser UI at http://127.0.0.1:8791/",
+  "fqbn": "arduino:avr:uno",
+  "buildButton": "#build-firmware -> Download .elf",
+  "sourcePath": "eval/adapters/browser-candidate/sketch.ino",
+  "sourceSha256": "e6f1e2cc992d36c1e9aa9ebb7d0f0e00036a3e6b27fa62c51bdd94082959d7e1",
+  "sketchSource": "// Browser-built AVR L2 canary (unique marker forces a fresh browser compile).\n// BROWSER-CANDIDATE-L2-AVR\n// Every function is declared before use (prototype pass is M1 work).\n\nconst int LED_PIN = 13;\nunsigned long counter = 0;\n\nvoid setup();\nvoid loop();\nvoid blink_once();\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(9600);\n  Serial.println(F(\"AVR-M0-CANARY\"));\n}\n\nvoid loop() {\n  blink_once();\n  counter++;\n  Serial.print(F(\"TICK \"));\n  Serial.println(counter);\n  delay(200);\n}\n\nvoid blink_once() {\n  digitalWrite(LED_PIN, HIGH);\n  delay(200);\n  digitalWrite(LED_PIN, LOW);\n}\n",
+  "artifactPath": "eval/adapters/browser-candidate/browser-canary.elf",
+  "artifactNameFromUI": "uno.elf",
+  "artifactSha256": "793059d963f62d30b2302f0b860afc538acca055a268e210f2fa4160608c9dd9",
+  "artifactSha256ReportedByUI": "793059d963f62d30b2302f0b860afc538acca055a268e210f2fa4160608c9dd9",
+  "artifactSize": 19796,
+  "artifactMagic": "7f454c46",
+  "steps": [
+    {
+      "name": "clang (plan.json) → sketch.o",
+      "exit": 0,
+      "ms": 298
+    },
+    {
+      "name": "ld.lld (plan.json) → app.elf",
+      "exit": 0,
+      "ms": 63
+    },
+    {
+      "name": "js packager → uno.hex",
+      "exit": 0,
+      "ms": 4
+    }
+  ],
+  "cache": {
+    "source": "changed",
+    "clang": "cache-miss",
+    "compileSteps": 1,
+    "reused": false,
+    "moduleDownloadMs": 385,
+    "moduleCompileMs": 238,
+    "vfsFiles": 311,
+    "vfsMs": 232,
+    "packs": "9 verified packs · 508 files · 30688593 B unpacked"
+  },
+  "totalMs": 1513,
+  "pageErrors": [],
+  "note": "Real browser-produced ELF; no reference artifact, no L2 verdict, no L3."
+}

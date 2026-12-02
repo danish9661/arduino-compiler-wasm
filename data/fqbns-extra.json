@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "generatedAt": "1970-01-01T00:00:00.000Z",
+  "source": "Real arduino-cli harvests + native clang/ld.lld L1 seams + canonical deterministic core packs in this worktree; read-only main for canonical library order/status.",
+  "note": "Evaluation registry only. No browser wiring, no L2, no ready claim. A 100-row manifest is not 100 downloaded packs.",
+  "canonicalLibraryManifest": "data/top-100-libraries.json",
+  "canonicalLibraryCount": 100,
+  "fqbnCount": 3,
+  "totalLibraryRows": 300,
+  "totalPackedRows": 0,
+  "fqbns": [
+    {
+      "fqbn": "ATTinyCore:avr:attinyx5:chip=85,clock=8internal,LTO=disable",
+      "slug": "ATTinyCore-avr-attinyx5-chip=85,clock=8internal,LTO=disable",
+      "family": "avr",
+      "board": "ATtiny85 (ATTinyCore, LTO disabled)",
+      "core": "ATTinyCore:avr@1.5.2",
+      "coreVersion": "1.5.2",
+      "corePack": {
+        "repoPath": "dist/packs/cores/avr/1.5.2/ATTinyCore-avr-attinyx5-chip=85,clock=8internal,LTO=disable/ab6c9c651262/pack.tar.br",
+        "bytes": 186257,
+        "sha256": "7e01510963d702aa0862ab3abeddbfca6ec171943623086893c2077146787549",
+        "flagsHash": "ab6c9c6512620106feeb681ebcba1a90c7a5f648f0e7e4346e1ae562360550fe",
+        "family": "avr",
+        "fqbn": "ATTinyCore:avr:attinyx5:chip=85,clock=8internal,LTO=disable",
+        "verify": {
+          "files": 40,
+          "bytes": 186257,
+          "flagsHash": "ab6c9c6512620106feeb681ebcba1a90c7a5f648f0e7e4346e1ae562360550fe"
+        }
+      },
+      "noCorePackReason": null,
+      "l1": {
+        "evidence": "eval/m0/board-extra/attiny85-seam.json",
+        "verdict": "L1-build pass",
+        "level": "L1",
+        "l1": true,
+        "l2Claim": false,
+        "ready": false,
+        "mcu": "attiny85",
+        "deltas": {
+          "textPct": 0.9501,
+          "dataPct": null,
+          "bssPct": 0,
+          "ramPct": 0,
+          "ramBytes": {
+            "reference": 13,
+            "candidate": 13
+          },
+          "flashPct": 0.9501
+        },
+        "unresolved": 0,
+        "flagsHash": "ab6c9c6512620106feeb681ebcba1a90c7a5f648f0e7e4346e1ae562360550fe",
+        "lldVersion": "22.1.2"
+      },
+      "libraryManifest": "data/fqbns/ATTinyCore-avr-attinyx5-chip=85,clock=8internal,LTO=disable/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 0,
+        "installable-not-packed": 91,
+        "not-applicable-to-family": 9
+      },
+      "libraryFlagsHash": "ab6c9c6512620106feeb681ebcba1a90c7a5f648f0e7e4346e1ae562360550fe"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE",
+      "slug": "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F401RE",
+      "family": "stm32",
+      "board": "Nucleo F401RE",
+      "core": "STMicroelectronics:stm32@2.12.0",
+      "coreVersion": "2.12.0",
+      "corePack": {
+        "repoPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F401RE/76f1d1c5f585/pack.tar.br",
+        "bytes": 5183569,
+        "sha256": "56243250994f55ab2ad48566cda26f0ac0dea5e42d3344abd09e6c7183dcc72e",
+        "flagsHash": "76f1d1c5f585ad77e2aea4761119711e13a84ca37e296db1ef20725097b919c2",
+        "family": "stm32",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE",
+        "verify": {
+          "files": 1613,
+          "bytes": 5183569,
+          "flagsHash": "76f1d1c5f585ad77e2aea4761119711e13a84ca37e296db1ef20725097b919c2"
+        }
+      },
+      "noCorePackReason": null,
+      "l1": {
+        "evidence": "eval/m0/board-extra/f401-seam.json",
+        "verdict": "L1-build pass",
+        "level": "L1",
+        "l1": true,
+        "l2Claim": false,
+        "ready": false,
+        "target": "cortex-m4",
+        "floatAbi": "hard",
+        "mcu": "NUCLEO_F401RE",
+        "deltas": {
+          "textPct": 0.2254,
+          "dataPct": 0,
+          "bssPct": 0,
+          "rodataPct": -0.3436,
+          "ramPct": 0,
+          "ramBytes": {
+            "reference": 1172,
+            "candidate": 1172
+          },
+          "flashPct": 0.175,
+          "flashBytes": {
+            "reference": 13716,
+            "candidate": 13740
+          }
+        },
+        "unresolved": 0,
+        "flagsHash": "76f1d1c5f585ad77e2aea4761119711e13a84ca37e296db1ef20725097b919c2",
+        "lldVersion": "19.0.1"
+      },
+      "libraryManifest": "data/fqbns/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F401RE/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 0,
+        "installable-not-packed": 82,
+        "not-applicable-to-family": 18
+      },
+      "libraryFlagsHash": "76f1d1c5f585ad77e2aea4761119711e13a84ca37e296db1ef20725097b919c2"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI",
+      "slug": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI",
+      "family": "stm32",
+      "board": "Nucleo F429ZI",
+      "core": "STMicroelectronics:stm32@2.12.0",
+      "coreVersion": "2.12.0",
+      "corePack": {
+        "repoPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI/815cf0e8cd58/pack.tar.br",
+        "bytes": 5203310,
+        "sha256": "9d3ad3e5f6a5dd542fec0635bdbec3212dca61c39dde16eb7371b621a3f65491",
+        "flagsHash": "815cf0e8cd58c71e9e8cf040aae8606b11de0ddc2d66128e45908f5aed94a88f",
+        "family": "stm32",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI",
+        "verify": {
+          "files": 1613,
+          "bytes": 5203310,
+          "flagsHash": "815cf0e8cd58c71e9e8cf040aae8606b11de0ddc2d66128e45908f5aed94a88f"
+        }
+      },
+      "noCorePackReason": null,
+      "l1": {
+        "evidence": "eval/m0/board-extra/f429-seam.json",
+        "verdict": "L1-build pass",
+        "level": "L1",
+        "l1": true,
+        "l2Claim": false,
+        "ready": false,
+        "target": "cortex-m4",
+        "floatAbi": "hard",
+        "mcu": "NUCLEO_F429ZI",
+        "deltas": {
+          "textPct": 0.2005,
+          "dataPct": 0,
+          "bssPct": 0,
+          "rodataPct": -0.1789,
+          "ramPct": 0,
+          "ramBytes": {
+            "reference": 1256,
+            "candidate": 1256
+          },
+          "flashPct": 0.1468,
+          "flashBytes": {
+            "reference": 16348,
+            "candidate": 16372
+          }
+        },
+        "unresolved": 0,
+        "flagsHash": "815cf0e8cd58c71e9e8cf040aae8606b11de0ddc2d66128e45908f5aed94a88f",
+        "lldVersion": "19.0.1"
+      },
+      "libraryManifest": "data/fqbns/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 0,
+        "installable-not-packed": 82,
+        "not-applicable-to-family": 18
+      },
+      "libraryFlagsHash": "815cf0e8cd58c71e9e8cf040aae8606b11de0ddc2d66128e45908f5aed94a88f"
+    }
+  ]
+}

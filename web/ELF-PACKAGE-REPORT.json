@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "pass": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "AVR build produces real Intel HEX bytes + sha256",
+      "ok": true,
+      "detail": "uno.hex · 22944 B · 915d5a6adc3d…"
+    },
+    {
+      "name": "HEX has linear address records and EOF",
+      "ok": true,
+      "detail": "22944 chars / 524 lines / first=:020000040000FA\n:100"
+    },
+    {
+      "name": "AVR RAM-addressed .data is emitted at its flash LMA",
+      "ok": true,
+      "detail": "ram sections=1 missing=0 first vma=0x800100"
+    },
+    {
+      "name": "no wasm llvm-objcopy step in packaged build",
+      "ok": true,
+      "detail": "clang (plan.json) → sketch.o | ld.lld (plan.json) → app.elf | js packager → uno.hex"
+    },
+    {
+      "name": "RP2040 build produces UF2 with family id 0xe48bff56",
+      "ok": true,
+      "detail": "pico.uf2 · 142336 B · 278 blocks"
+    },
+    {
+      "name": "UF2 magic + family + per-block end magic + monotonic addresses",
+      "ok": true,
+      "detail": "block0 family=0xe48bff56 blocks=278 endings=true monotonic=true"
+    },
+    {
+      "name": "STM32 build produces section-scoped binary",
+      "ok": true,
+      "detail": "f1.bin · 12920 B @ 0x8000000"
+    },
+    {
+      "name": "packaged step advertises its own sha256 and ms",
+      "ok": true,
+      "detail": "0ms"
+    },
+    {
+      "name": "failed build drops firmware AND packaged artifacts",
+      "ok": true,
+      "detail": "E_MISSING_ARDUINO_ENTRYPOINTS: this board firmware needs void setup() and void loop() in the sketch. Use an example, or add both functions (a freestanding C function is only valid in the minimal compiler-bench mode)."
+    },
+    {
+      "name": "no console/page errors",
+      "ok": true,
+      "detail": "console=[] page=[]"
+    }
+  ],
+  "honesty": "Compile artifacts only. No engine run, no L2, no ready claim."
+}

@@ -1,0 +1,110 @@
+# arduino-compiler-wasm — browser-side Arduino firmware compiler
+
+`arduino-compiler-wasm` is the **evidence and compiler-pipeline work for compiling real Arduino
+sketches to firmware in a browser**. It contains the immutable core/library packs, the
+harvested build plans, the browser worker/toolchain contracts, the website used to run
+builds, and the gates and reports that record what was actually measured.
+
+It is **not** a claim that every board is production-ready. Read the boundary below first.
+
+## Honest claim boundary
+
+The evidence in this repo supports exactly two kinds of statements:
+
+- **Build evidence (L1):** a sketch is compiled with `clang.wasm` and linked with `lld`
+  against real, hash-pinned GCC-built core/library packs; a real ELF/image is produced with
+  a recomputed SHA-256. The full gate currently reports **58/58 suites passed**. The
+  cross-board browser matrix reports **39/40 builds ok** (8 boards × 5 sketch types); the
+  one failure is the ESP32 classic `ssd1306` case, a known 4-byte `.init_array` overflow in
+  `rtc_slow_reserved_seg`, recorded with its exact linker stderr.
+- **L2 simulator evidence:** a canary sketch is executed in an offline simulator or Wokwi,
+  with a captured serial/telemetry trace and a matching needle. The L2 matrix currently
+  passes for **5 boards** (uno, pico, pico2, c3, c6).
+
+What is **not** claimed:
+
+- **No L3.** No run on physical hardware. Wokwi is a simulator, and so are `picoemu` and
+  `esp-emu`; a serial trace from any of them is L2 evidence, not hardware evidence.
+- **No `ready`.** L1 alone never flips a board to `ready`. The build gate runs no engine and
+  implies no L1→L2 upgrade. L2 is not claimed for STM32 F1/F411, ESP32 classic/S3,
+  Pico 2 RISC-V, or any board without a captured serial trace. No fabricated pass, artifact,
+  hash, or `ready:true` is written anywhere.
+- Every browser-matrix cell is labelled: *"compile artifact only — no engine run, no L2,
+  no ready claim."*
+
+## Run the website
+
+The dev server is plain Node (no build step). From the repository root:
+
+```bash
+node web/dev-server.mjs
+# open http://127.0.0.1:8791/
+```
+
+It listens on `127.0.0.1:8791` by default (`PORT` overrides it). Pick an FQBN, edit the
+sketch tabs, optionally select packed libraries, then **Build firmware** and download the
+ELF or (for ESP32) the merged flash image.
+
+## Run the gates
+
+Full main-lane gate (58 suites, build/evidence verification only — no engine run):
+
+```bash
+node eval/m0/verify-all.mjs
+# currently 58/58; writes eval/m0/VERIFY.md and eval/m0/verify-results.json
+```
+
+Cross-board **browser firmware matrix** — real UI, real packs, real `clang.wasm`/`lld`,
+8 boards × 5 sketch types:
+
+```bash
+node web/dev-server.mjs          # terminal 1: server must be running
+node eval/m0/browser-matrix.mjs  # terminal 2
+# currently 39/40 builds ok (ESP32 classic ssd1306: known 4-byte linker overflow)
+# writes eval/m0/browser-matrix.json
+```
+
+`browser-matrix.json` records per-cell ELF bytes and SHA-256, the exact first stderr line,
+console errors, and the honesty note above. A failed build keeps its exact stderr.
+
+**L2 matrix** — compiles each canary both with `arduino-cli` (reference) and the real
+browser UI (candidate), downloads the app's artifact, and runs `eval/run.mjs` on both:
+
+```bash
+node web/dev-server.mjs          # terminal 1
+python3 eval/m0/l2-matrix.py     # terminal 2; needs Playwright + Google Chrome
+# currently 5 boards pass: uno, pico, pico2, c3, c6
+# writes eval/m0/l2-matrix.json and eval/report/<family>/<board>.json
+```
+
+## Where evidence lives
+
+| Path | What it holds |
+|---|---|
+| `data/fqbns.json` | 14-FQBN evaluation registry: core-pack paths, bytes, SHA-256, flagsHash, per-FQBN library manifests. No L2/ready claim. |
+| `data/top-100-libraries*.json` | Canonical 100-row library lists (one per family) — names, not downloads. |
+| `data/fqbns/<slug>/libraries.json` | Per-FQBN 100-row manifests: packed / installable-not-packed / not-applicable. 1,400 rows total, 983 packed. |
+| `dist/packs/` | Immutable, deterministic `pack.tar.br` core and library packs with `meta.json` + `plan.json`. |
+| `eval/m0/verify-results.json`, `eval/m0/VERIFY.md` | 58/58 gate result with every suite, exit code and command. |
+| `eval/m0/browser-matrix.json` | 39/40 cross-board browser build matrix; the ESP32 classic `ssd1306` cell keeps its exact linker stderr. |
+| `eval/m0/l2-matrix.json`, `eval/report/**` | 5-board L2 verdicts and the underlying serial/telemetry/needle reports. |
+| `eval/wokwi/L2-REPORT.md`, `eval/l2-esp-emu/` | Simulator execution evidence (L2 only), with explicit no-L3 notes. |
+| `eval/m0/stm32/qemu/blocker.json` | Exact-FQBN STM32 firmware vs installed QEMU: blocker evidence, no L2/L3/ready. |
+| `docs/` | Design and measurement notes; start at [docs/INDEX.md](docs/INDEX.md). |
+
+## Documentation map
+
+- [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) — end-to-end pipeline and honesty rules.
+- [docs/engine-api.md](docs/engine-api.md) — `createEngine()`, catalog/resolution API and the compile-host boundary.
+- [docs/DEVICE-MATRIX.md](docs/DEVICE-MATRIX.md) — FQBNs, build/L2 coverage tables, blockers.
+- [docs/INDEX.md](docs/INDEX.md) — index of all existing design/evidence documents.
+
+All evidence was read from real files; no number in these docs was invented or rounded up.
+
+## License
+
+Original glue code, engine modules, tests, tooling and documentation are **MIT** — see
+[LICENSE](LICENSE). Third-party toolchain artifacts, Arduino cores, libraries and prebuilt
+packs keep their upstream licenses and are not relicensed by this project; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and
+[toolchain/ATTRIBUTION-clang-wasm.md](toolchain/ATTRIBUTION-clang-wasm.md).

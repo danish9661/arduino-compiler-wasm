@@ -1,0 +1,51 @@
+{
+  "board": "c3",
+  "sketch": "blink",
+  "toolchain": "browser clang.wasm/lld",
+  "reference": {
+    "sha256": "21dcd1dfbfed4042ea5e5b657c949d231397f3906e836fdbc11671cab78902e2",
+    "text": null,
+    "ram": null,
+    "serial": "ESP-ROM:esp32c3-api1-20210207\r\nBuild:Feb  7 2021\r\nrst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)\r\nSPIWP:0xee\r\nmode:DIO, clock div:1\r\nload:0x3fcd5820,len:0x110c\r\nload:0x403cbf10,len:0xb54\r\nload:0x403ce710,len:0x2f8c\r\nentry 0x403cbf10\r\nM0_ESP32_CANARY\r\n"
+  },
+  "candidate": {
+    "sha256": "ebd63cf3dcbadf22942c5a4fa53a5cabccbbe142742eb88c9010119218c752dd",
+    "text": null,
+    "ram": null,
+    "serial": "ESP-ROM:esp32c3-api1-20210207\r\nBuild:Feb  7 2021\r\nrst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)\r\nSPIWP:0xee\r\nmode:DIO, clock div:1\r\nload:0x3fcd5820,len:0x110c\r\nload:0x403cbf10,len:0xb54\r\nload:0x403ce710,len:0x2f8c\r\nentry 0x403cbf10\r\nM0_ESP32_CANARY\r\n"
+  },
+  "deltas": {
+    "textPct": null,
+    "ramPct": null,
+    "serialMatch": true,
+    "needles": {
+      "M0_ESP32_CANARY": true
+    }
+  },
+  "verdict": "pass",
+  "level": "L2",
+  "modes": [
+    "browser"
+  ],
+  "blocked": false,
+  "notes": [
+    "L2 pass from captured serial/telemetry/needles"
+  ],
+  "byMode": {
+    "browser": {
+      "verdict": "pass",
+      "blocked": false,
+      "deltas": {
+        "textPct": null,
+        "ramPct": null,
+        "serialMatch": true,
+        "needles": {
+          "M0_ESP32_CANARY": true
+        }
+      },
+      "notes": [
+        "L2 pass from captured serial/telemetry/needles"
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32c3-1/core/esp32-hal-periman.c.o: \
+ /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/esp32-hal-periman.c \
+ /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/esp32-hal-log.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/qio_qspi/include/sdkconfig.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/esp_timer/include/esp_timer.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/newlib/platform_include/stdio.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/esp_common/include/esp_err.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/esp_common/include/esp_compiler.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/esp_hw_support/include/esp_etm.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/esp_rom/esp32c3/include/esp32c3/rom/ets_sys.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/log/include/esp_log.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/esp_rom/include/esp_rom_sys.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/soc/esp32c3/include/soc/reset_reasons.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/soc/esp32c3/include/soc/soc_caps.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/log/include/esp_log_config.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/log/include/esp_log_level.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/esp_common/include/esp_assert.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/log/include/esp_log_color.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/log/include/esp_log_buffer.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/log/include/esp_log_timestamp.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/log/include/esp_log_write.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/log/include/esp_log_format.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/log/include/esp_log_args.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/esp_common/include/esp_macros.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/esp_common/include/esp_assert.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/log/include/esp_log_attr.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/esp_common/include/esp_attr.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/log/include/esp_private/log_attr.h \
+ /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/esp32-hal-periman.h \
+ /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/esp32-hal-ldo.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/include/esp_common/include/esp_bit_defs.h

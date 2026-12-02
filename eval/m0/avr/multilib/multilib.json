@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "family": "avr",
+  "fqbn": "arduino:avr:uno",
+  "coreFlagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+  "toolchain": {
+    "clang": "/usr/bin/clang++",
+    "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld",
+    "objcopy": "/usr/bin/llvm-objcopy",
+    "cli": "/home/danish1075/bin/arduino-cli"
+  },
+  "sketch": "eval/m0/avr/multilib/multilib.ino",
+  "libraries": [
+    "Wire",
+    "SPI",
+    "EEPROM",
+    "SoftwareSerial"
+  ],
+  "note": "L1 build evidence only. No engine/serial telemetry: L2 NOT claimed; no ready flag.",
+  "reference": {
+    "command": "compile -b arduino:avr:uno /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/multilib.ino --build-path /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/gcc --build-property compiler.c.flags=-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD --build-property compiler.cpp.flags=-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD --build-property compiler.S.flags=-c -g -x assembler-with-cpp -MMD --build-property compiler.c.elf.flags=-w -Os -g -Wl,--gc-sections",
+    "exit": 0,
+    "stderr": [],
+    "elf": "eval/m0/avr/multilib/build/gcc/multilib.ino.elf",
+    "sizes": {
+      "data": {
+        "size": 54,
+        "addr": 8388864
+      },
+      "text": {
+        "size": 5732,
+        "addr": 0
+      },
+      "bss": {
+        "size": 468,
+        "addr": 8388918
+      },
+      "ram": 522
+    }
+  },
+  "packs": {
+    "Wire": {
+      "path": "dist/packs/libs/wire/1.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "bytes": 16651,
+      "sha256": "8d89a590cd057051d457c3b7df08aca34e78d61e94f12e9c5c97b9b1ebefc76c",
+      "version": "1.0",
+      "objects": [
+        "obj/Wire/Wire.cpp.o",
+        "obj/Wire/utility/twi.c.o"
+      ],
+      "verified": true
+    },
+    "SPI": {
+      "path": "dist/packs/libs/spi/1.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "bytes": 7174,
+      "sha256": "1418069cd9fd948ff25d17653b053ae15f07829ea865b71afaeeb6bb3868743c",
+      "version": "1.0",
+      "objects": [
+        "obj/SPI/SPI.cpp.o"
+      ],
+      "verified": true
+    },
+    "EEPROM": {
+      "path": "dist/packs/libs/eeprom/2.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "bytes": 3374,
+      "sha256": "8b1d03cf47ef7b7b53004f9a8c3377aadd812610e30c5dc27b32c3a5eb075205",
+      "version": "2.0",
+      "objects": [],
+      "verified": true
+    },
+    "SoftwareSerial": {
+      "path": "dist/packs/libs/softwareserial/1.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "bytes": 9614,
+      "sha256": "042f4e3e8fda6a81bf1816673a4532f119f5f971e56de2ed849d97de63b276a1",
+      "version": "1.0",
+      "objects": [
+        "obj/SoftwareSerial/SoftwareSerial.cpp.o"
+      ],
+      "verified": true
+    }
+  },
+  "compile": {
+    "command": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/gcc/sketch/multilib.ino.cpp -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/core-pack/include/core -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/core-pack/include/variant -isystem /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/core-pack/include/system -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/Wire/lib-pack/include/Wire -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/SPI/lib-pack/include/SPI -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/EEPROM/lib-pack/include/EEPROM -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/SoftwareSerial/lib-pack/include/SoftwareSerial",
+    "exit": 0,
+    "stderr": []
+  },
+  "link": {
+    "command": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/core-pack/link/avr5.xn --gc-sections -Tdata 0x800100 /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/core-pack/link/crtatmega328p.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/sketch.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/Wire/lib-pack/obj/Wire/Wire.cpp.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/Wire/lib-pack/obj/Wire/utility/twi.c.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/SPI/lib-pack/obj/SPI/SPI.cpp.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/SoftwareSerial/lib-pack/obj/SoftwareSerial/SoftwareSerial.cpp.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/core-pack/obj/core.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/core-pack/link/libm.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/core-pack/link/libc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/core-pack/link/libgcc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/core-pack/link/libatmega328p.a -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/multilib/build/sketch.elf",
+    "exit": 0,
+    "stderr": [
+      "rust-lld: warning: cannot find entry symbol _start; not setting start address"
+    ],
+    "unresolved": {
+      "total": 1,
+      "strong": [],
+      "weak": [
+        "         w _Z11serialEventv"
+      ]
+    },
+    "objcopyExit": 0,
+    "candidateHex": "eval/m0/avr/multilib/build/sketch.hex",
+    "candidateHexSha256": "0be30ade5d92e2def2ed041e55acd990bed8d268c3e49a1bdafb7c91f0a65039"
+  },
+  "candidate": {
+    "sizes": {
+      "text": {
+        "size": 5778,
+        "addr": 0
+      },
+      "data": {
+        "size": 54,
+        "addr": 8388864
+      },
+      "bss": {
+        "size": 468,
+        "addr": 8388918
+      },
+      "ram": 522
+    }
+  },
+  "deltas": {
+    "textBytes": 46,
+    "textPct": 0.8,
+    "dataBytes": 0,
+    "bssBytes": 0,
+    "ramBytes": 0,
+    "ramPct": 0
+  },
+  "verdict": "L1 pass: 4-library sketch compiled and linked; no L2 claim",
+  "l1Seam": true
+}

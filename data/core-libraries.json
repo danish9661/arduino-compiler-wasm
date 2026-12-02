@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "provenance": "Core-library policy for the engine. A name is built-in only on a board whose real 100-row manifest marks it packed. The engine materialises the board's own verified pack; no library is invented or substituted.",
+  "builtin": [
+    "EEPROM",
+    "SPI",
+    "Wire",
+    "SoftwareSerial"
+  ],
+  "autoAdd": {
+    "onInclude": true,
+    "whenAnyLibrarySelected": [
+      "Wire",
+      "SPI"
+    ]
+  },
+  "defaultMode": "auto",
+  "modes": {
+    "auto": "Built-ins are available without manual selection; a pack is mounted only when a sketch includes <Name.h>, or when a selected non-core library needs Wire/SPI indirectly.",
+    "always": "Every built-in that the board's manifest marks packed is mounted and linked on every build. This changes firmware size and hashes, so it is not the default."
+  },
+  "shadowing": "explicit-wins"
+}

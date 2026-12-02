@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "core",
+  "name": "avr-attinyx5_chip85-core",
+  "version": "1.5.2",
+  "family": "avr",
+  "fqbn": "ATTinyCore:avr:attinyx5:chip=85,clock=8internal,LTO=disable",
+  "board": "ATTINYX5_CHIP85",
+  "core": "ATTinyCore:avr@1.5.2",
+  "coreVersion": "1.5.2",
+  "arduinoCliVersion": "1.5.1",
+  "target": "avr",
+  "mcu": "attiny85",
+  "floatAbi": "soft",
+  "gccMultilib": "lib/gcc/avr/7.3.0/avr25",
+  "flagsHash": "ab6c9c6512620106feeb681ebcba1a90c7a5f648f0e7e4346e1ae562360550fe",
+  "builtAt": "1970-01-01T00:00:00.000Z",
+  "sourceDateEpoch": "0",
+  "cliArgs": [
+    "compile -b ATTinyCore:avr:attinyx5:chip=85,clock=8internal,LTO=disable --verbose --build-path <build> sketch"
+  ],
+  "counts": {
+    "headers": 30,
+    "coreArchives": 1,
+    "directObjects": 0,
+    "syslibs": 5,
+    "linkerScripts": 2,
+    "steps": 3
+  },
+  "coreArchive": {
+    "deterministicContainer": true,
+    "members": 17,
+    "method": "seam-built stripped archive via avr-ar rcsD",
+    "note": "Only archive metadata (timestamps/uid/gid) is normalized; no object member is edited."
+  },
+  "linkerScriptTransforms": {
+    "upstreamSha256": "25744ddb9bbf0b7a09a368065312103598057a21b3c710173debec26b807b207",
+    "lldCopySha256": "17553eaa2cacf1f503391d33009fffddb135a6a8cb10b00ceb18341c03620135",
+    "changes": [
+      "CTOR_SORT_TO_PLAIN_KEEP",
+      "DTOR_SORT_TO_PLAIN_KEEP"
+    ]
+  },
+  "excludedIncludeDirs": [],
+  "omitted": {
+    "headers": [],
+    "objects": [],
+    "archiveMembers": []
+  },
+  "files": {
+    "include/0/Arduino.h": "d9808b3749d79f5a365f6ea6ccd64e169c9f4c4b5c6a49bbad27ab03c98b4453",
+    "include/0/HardwareSerial.cpp": "30c465233891cd2527110a5dfeff089eff85a7f147612f428904f2f0611c0cce",
+    "include/0/HardwareSerial.h": "ac56e692ad4ef2020517aada0333d9d1f97401b5e7736c6f60c658a94937885b",
+    "include/0/Print.cpp": "9e27b0a9dfbe2c00d76ddab869f521e28bdf20aea3cfb61c98ca751324685419",
+    "include/0/Print.h": "7611033bf3b8ed8e97f6f67db851004ad57e36494612df9529e512bbd19a0879",
+    "include/0/Printable.h": "1fcbcb9c5aef935b10207e14288d85d105dfe07ab3bfdabd04a65c1a4b7b8443",
+    "include/0/Stream.cpp": "bbdc803e6189c9bbdb17754407c268cadf9fd8416c2015239b7b98cece034ff9",
+    "include/0/Stream.h": "fb247d1016ceecf1f3c7175c7e905bad90317f559661b5e2032529fe453f736c",
+    "include/0/TinySoftwareSerial.cpp": "1e2c71f2d2f66f5266853cd9fc0facfcbe2b48c80a823b9a356783f75e4c48af",
+    "include/0/TinySoftwareSerial.h": "32166a2251a78d8e9761215e81db5948c8b94f795783668c5c3a57d7a86e3419",
+    "include/0/Tone.cpp": "b11f406d0d778a0b1c365a7edd333e141526267f083cfbb667f9d3f50b8b1fff",
+    "include/0/WCharacter.h": "95b858785979e8bc0b4362c44afa8434ed4a363cc41d403820f573d4a754b7e4",
+    "include/0/WInterrupts.c": "839bda13b91f4ba3b896445eda3ced26636835d0e2455e4d1b3a56d864323cc8",
+    "include/0/WMath.cpp": "eefb5ddd26fa44398307f1ac447b37f3b6644398e8435362c215c9b48c0e6121",
+    "include/0/WProgram.h": "b06ee0b834a2c27dfcfc61e89486b3c6fd950685efedf4746ab7ddd60d92a026",
+    "include/0/WString.cpp": "168da8fe1c5b757cfc4f0581bae4f9c8b02a96067308609f8d8de8f0bb465fce",
+    "include/0/WString.h": "981eb52f4fed6e14fbebc374e0da29ec6ee4b41e41d891eb7afcbb3011e514ae",
+    "include/0/abi.cpp": "165aeae3d6387fc3eec6c3b0388f44345690b53a5313feea399ca36bc6e43c74",
+    "include/0/binary.h": "9b75658b7718a577b5944fc5941cdc19731c0bb199e29e84dbfa62ac3674cac7",
+    "include/0/main.cpp": "2fbbc614ebbde7e6e5d018ada33066a3f9bd66427da5710770fe7a0536fc096f",
+    "include/0/new.cpp": "f60ad15996dc2c69e47fc5e2b78250d0e3208d94fe02bb699ace398287eadd4a",
+    "include/0/new.h": "d0fcdf3221fea684c41a81e4429b11473cfb9796f38070c63b8ab219051d9303",
+    "include/0/wiring.c": "c39e7406a193229496bb16937b5d679befa468162fd9f78065853f9a04097815",
+    "include/0/wiring_analog.c": "e7aadc8657e399583d518f5516c453a1eee1162a400e5326f0a1136b0453356d",
+    "include/0/wiring_digital.c": "f8f2b1996d85c18eec99e02ad45c1a85ebd608c2aa17475616c6e4504d0afa39",
+    "include/0/wiring_private.h": "6d970f5dff270ff06a329eb623bd0684717a806b68cd0c172c4c74e66e7f1e35",
+    "include/0/wiring_pulse.S": "f6250f0a54cb54e4df69d40b9cfde5cfd830ad3dc201bb2e844a122c9f99011c",
+    "include/0/wiring_pulse.c": "ecc7a8a0265a9d476bea5dac0ce75dcc20fa2e67ce8ec365d16bcc51f45c96e2",
+    "include/0/wiring_shift.c": "1901e35d01540cbb90455e598e1b3f255d6e2db167e72b7328d328d55e0f0d51",
+    "include/1/pins_arduino.h": "9d8cddbaa5a10ffe88044544ffc5a5f0c6fac1dbb4f2f0dc01aa5c57bf5bbec7",
+    "lnk/avr25-lld.xn": "17553eaa2cacf1f503391d33009fffddb135a6a8cb10b00ceb18341c03620135",
+    "lnk/avr25-upstream.xn": "25744ddb9bbf0b7a09a368065312103598057a21b3c710173debec26b807b207",
+    "lnk/crtattiny85.o": "5614ed2ef19926b193d9b0d4fe9853c4aba9c56be2bcd79f42cd3d1a4e9c1ef0",
+    "lnk/libattiny85.a": "81e0998fceee97f42fef1b08c4d8a3a37cf2d323fb0df15c5be16c2cb758e864",
+    "lnk/libc.a": "f18b286697d1eefc180f5e6824e858ea6583105c453f69bcc5fa12c4dc2b9465",
+    "lnk/libgcc.a": "d48fe66ec993d7a89226ba8db68568aa68286c45900cc0e629f878841a5b75c1",
+    "lnk/libm.a": "3b1b734bc0dee70b3b527249c15ae33e631594437201dd5f9aef8f0fb8a0559e",
+    "obj/core.a": "8cf763ad7a8d01ce038a772a711a6593d63b312bbbd0057bc90e2661511c1063",
+    "plan.json": "09ca521d74d01def41fbe245230a13ded83b3d7f1e2c2f43ebb2076404038c2a"
+  }
+}

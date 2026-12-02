@@ -1,0 +1,31 @@
+/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c6/core/idf_openthread_mpool_wrapper.c.o: \
+ /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/idf_openthread_mpool_wrapper.c \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/soc/esp32c6/include/soc/soc_caps.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/qio_qspi/include/sdkconfig.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/newlib/platform_include/assert.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/heap/include/esp_heap_caps.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/heap/include/multi_heap.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/esp_common/include/esp_err.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/newlib/platform_include/stdio.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/esp_common/include/esp_compiler.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/esp_common/include/esp_attr.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/log/include/esp_log.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/esp_rom/include/esp_rom_sys.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/soc/esp32c6/include/soc/reset_reasons.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/log/include/esp_log_config.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/log/include/esp_log_level.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/esp_common/include/esp_assert.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/log/include/esp_log_color.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/log/include/esp_log_buffer.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/log/include/esp_log_timestamp.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/log/include/esp_log_write.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/log/include/esp_log_format.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/log/include/esp_log_args.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/esp_common/include/esp_macros.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/esp_common/include/esp_assert.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/log/include/esp_log_attr.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/log/include/esp_private/log_attr.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/openthread/openthread/include/openthread/instance.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/openthread/openthread/include/openthread/error.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/openthread/openthread/include/openthread/platform/toolchain.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/openthread/openthread/include/openthread/platform/messagepool.h

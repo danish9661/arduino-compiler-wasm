@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "board": "pico",
+  "family": "rp2040",
+  "level": "L1",
+  "l2Claimed": false,
+  "preprocessor": "packs/preprocess-rp2040.mjs (tab merge + #line + prototypes)",
+  "symbolValidation": {
+    "method": "function-name sets from generated sketch TU; not byte equality",
+    "reference": [
+      "loop",
+      "setup",
+      "tabA",
+      "tabB"
+    ],
+    "candidate": [
+      "loop",
+      "setup",
+      "tabA",
+      "tabB"
+    ],
+    "match": true,
+    "byteEqual": false
+  },
+  "reference": {
+    "elf": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/multifile/build/reference/multifile.ino.elf",
+    "sha256": "424ca3db9d1e92a42c031a29078272bbd197ab8ec9b41a0e09f3365a800f0af1",
+    "bytes": 1321424,
+    "text": 52496,
+    "data": 4592,
+    "bss": 4132,
+    "flash": 55256,
+    "ram": 8916,
+    "uf2": {
+      "bytes": 143872,
+      "sha256": "ae0b4ea856684b57148230366ae76f29dda94d11ae7d91a6283117d04f5a2d82"
+    }
+  },
+  "candidate": {
+    "elf": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/multifile/candidate/app.elf",
+    "sha256": "92ebfdc5a9099d1774215d75774b9f7b57073407254e7432ea12c3f8d415a19b",
+    "bytes": 2514172,
+    "text": 52320,
+    "data": 4464,
+    "bss": 4104,
+    "flash": 55088,
+    "ram": 8760,
+    "uf2": {
+      "bytes": 143360,
+      "sha256": "85f8e6b022e1b2a81f1bb4d57098c3086432701639dbc118a9c39d6952e540d7"
+    },
+    "arm": true,
+    "softFloat": true
+  },
+  "unresolved": {
+    "strongGlobal": 0,
+    "names": []
+  },
+  "deltasPct": {
+    "text": -0.3353,
+    "data": -2.7875,
+    "bss": -0.6776,
+    "flash": -0.304,
+    "ram": -1.7497
+  },
+  "l1VerifiedLocally": true
+}

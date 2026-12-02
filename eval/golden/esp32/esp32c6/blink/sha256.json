@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "golden-identity",
+  "family": "esp32",
+  "board": "esp32c6",
+  "fqbn": "esp32:esp32:esp32c6",
+  "sketch": "blink",
+  "regeneratedAt": "2026-12-02T13:01:52.493Z",
+  "tool": {
+    "arduinoCli": "arduino-cli  Version: 1.5.1 Commit: 01f3d4f2b Date: 2026-06-05T10:22:17Z"
+  },
+  "note": "-g0 deterministic path; old debug golden superseded",
+  "buildMethod": "SOURCE_DATE_EPOCH=0 + compiler.{c,cpp,S}.flags with only -gdwarf-4/-ggdb removed (build properties)",
+  "artifacts": {
+    "elf": {
+      "path": "../../../../m0/esp32/determinism/build/esp32c6-1/sketch.ino.elf",
+      "bytes": 5897504,
+      "sha256": "93ce89b2f5f949619f0a7543960040f3d0bd0503926728e621c4edab15754b40"
+    },
+    "appBin": {
+      "path": "../../../../m0/esp32/determinism/build/esp32c6-1/sketch.ino.bin",
+      "bytes": 276272,
+      "sha256": "ad2c12d2511f7c01f9fd870a0a45b4d601a1fe2940393a70761c12ab4b1a90a2"
+    },
+    "mergedBin": {
+      "path": "../../../../m0/esp32/determinism/build/esp32c6-1/sketch.ino.merged.bin",
+      "bytes": 4194304,
+      "sha256": "aecd0e1e5694087a202427fc44304ae013eb4f3b264d7f3637ddc2fe7c6fccb8"
+    },
+    "bootloader": {
+      "path": "../../../../m0/esp32/determinism/build/esp32c6-1/sketch.ino.bootloader.bin",
+      "bytes": 20976,
+      "sha256": "c493007432054c421b946a05c4e4124eae969c357010ead9bc2f3249396f8123"
+    },
+    "partitions": {
+      "path": "../../../../m0/esp32/determinism/build/esp32c6-1/sketch.ino.partitions.bin",
+      "bytes": 3072,
+      "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+    }
+  }
+}

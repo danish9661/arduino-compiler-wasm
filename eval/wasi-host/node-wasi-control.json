@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-28T07:59:14.111Z",
+  "provenance": "CONTROL: Node built-in node:wasi host + upstream reference clang-v3. NOT our TypeScript host and NOT our clang.wasm build.",
+  "host": "node:wasi (preview1, full implementation)",
+  "version": {
+    "tool": "clang",
+    "args": [
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "clang version 22.1.4 (https://github.com/espressif/llvm-project 3f19539fb25df04eb74664ddf9dc81574953192c)\nTarget: riscv32-unknown-unknown-elf\nThread model: posix\nInstalledDir: \n",
+    "stderr": "",
+    "trace": [
+      "environ_sizes_get(8387276,8387272) -> 0",
+      "fd_seek(2,0n,1,8388456) -> 76",
+      "fd_filestat_get(2,8388256) -> 0",
+      "args_sizes_get(8388600,8388604) -> 0",
+      "args_get(26592224,26615360) -> 0",
+      "fd_filestat_get(0,8376400) -> 0",
+      "fd_filestat_get(1,8376400) -> 0",
+      "fd_filestat_get(2,8376400) -> 0",
+      "fd_fdstat_get(2,8366488) -> 0",
+      "fd_prestat_get(3,8373240) -> 0",
+      "fd_prestat_dir_name(3,26633408,1) -> 0",
+      "fd_prestat_get(4,8373240) -> 0",
+      "fd_prestat_dir_name(4,26633408,4) -> 0",
+      "fd_prestat_get(5,8373240) -> 0",
+      "fd_prestat_dir_name(5,26633408,8) -> 0",
+      "fd_prestat_get(6,8373240) -> 0",
+      "fd_prestat_dir_name(6,26633408,6) -> 0",
+      "fd_prestat_get(7,8373240) -> 8",
+      "path_filestat_get(4,1,26633536,31,8373200) -> 44",
+      "path_filestat_get(3,1,26633536,34,8373200) -> 44",
+      "path_filestat_get(4,1,26633536,31,8373904) -> 44",
+      "path_filestat_get(4,1,26633536,19,8373904) -> 44",
+      "path_filestat_get(4,1,26633536,13,8372464) -> 44",
+      "path_filestat_get(3,1,26633536,33,8372720) -> 44",
+      "fd_seek(1,0n,1,8375176) -> 76",
+      "fd_filestat_get(1,8374976) -> 0",
+      "fd_filestat_get(1,8375056) -> 0",
+      "fd_write(1,8375256,1,8375252) -> 0",
+      "fd_write(1,8375240,1,8375236) -> 0",
+      "fd_write(1,8375256,1,8375252) -> 0",
+      "fd_write(1,8375256,1,8375252) -> 0",
+      "fd_write(1,8375240,1,8375236) -> 0",
+      "fd_write(1,8375256,1,8375252) -> 0",
+      "fd_write(1,8375256,1,8375252) -> 0",
+      "fd_write(1,8375240,1,8375236) -> 0",
+      "fd_write(1,8375256,1,8375252) -> 0",
+      "fd_write(1,8375240,1,8375236) -> 0"
+    ]
+  },
+  "compile": {
+    "attempted": true,
+    "results": {
+      "avr": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "objectBytes": 672,
+        "objectSha256": "be14cb79ea42201d2ca84196074e5ca2a7a9cd65220a442ab80e2feec6a761d9",
+        "link": {
+          "exit": 0,
+          "stderr": "ld.lld: warning: cannot find entry symbol _start; not setting start address\n",
+          "bytes": 768,
+          "sha256": "6b6af171344f1b2aff7b8775ba4d422eaa4bcf1f66be2dbfe65f72cec1a29216",
+          "elfMagic": "7f454c46"
+        },
+        "objcopy": {
+          "exit": 0,
+          "stderr": "llvm-objcopy: error: '/build/avr.bin': Function not implemented\n",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "thumbv6m": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "objectBytes": 780,
+        "objectSha256": "b364e29161127d0fa5e4bfa4210df61c27ebfff05dd3e12735e1bed5a3919966",
+        "link": {
+          "exit": 0,
+          "stderr": "ld.lld: warning: cannot find entry symbol _start; not setting start address\n",
+          "bytes": 760,
+          "sha256": "2430e208a43606c31e7b1df797afcf532a53b86e4c6c441a6706b2715ef1c7a6",
+          "elfMagic": "7f454c46"
+        },
+        "objcopy": {
+          "exit": 0,
+          "stderr": "llvm-objcopy: error: '/build/thumbv6m.bin': Function not implemented\n",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "riscv32": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "objectBytes": 668,
+        "objectSha256": "47016c0f6425e7662976f2e10370bb5498d9e32bbe5b2844b08a963f9e26cfb9",
+        "link": {
+          "exit": 0,
+          "stderr": "ld.lld: warning: cannot find entry symbol _start; not setting start address\n",
+          "bytes": 808,
+          "sha256": "073735727fcd621f583260866cbcb75aaab3379b8bacbb84eb5b3d3cf818a6a9",
+          "elfMagic": "7f454c46"
+        },
+        "objcopy": {
+          "exit": 0,
+          "stderr": "llvm-objcopy: error: '/build/riscv32.bin': Function not implemented\n",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "xtensa": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "objectBytes": 512,
+        "objectSha256": "7ba3cbb1c2264ce92070da94f75f06942dbb8374bc30ec9237a1591ac36e2217",
+        "link": {
+          "exit": 0,
+          "stderr": "ld.lld: warning: cannot find entry symbol _start; not setting start address\n",
+          "bytes": 636,
+          "sha256": "7f05c67656155bb6683b840735464d0a840eb74d9dd16d34629c4c6f9aea59ae",
+          "elfMagic": "7f454c46"
+        },
+        "objcopy": {
+          "exit": 0,
+          "stderr": "llvm-objcopy: error: '/build/xtensa.bin': Function not implemented\n",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "reason": "compiled via node:wasi control host only; NOT through our TypeScript WASI host",
+    "note": "llvm-objcopy -O binary emitted 0-byte .bin files because these objects were linked without a target linker script (no PT_LOAD). This is a packaging-input issue, not a WASI host failure."
+  },
+  "verdict": "driver-works-under-node-wasi"
+}

@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "family": "avr",
+  "ranAt": "2026-12-02T12:56:14.165Z",
+  "overall": "pass",
+  "suites": 10,
+  "suitesPassed": 10,
+  "totals": {
+    "checks": 77,
+    "checksPossible": 77,
+    "packsVerified": 330
+  },
+  "l2": "not_claimed (fixtures only, no engine in this lane)",
+  "results": [
+    {
+      "name": "progmemo",
+      "command": "node packs/test-avr-progmemo.mjs",
+      "exitCode": 0,
+      "passed": 12,
+      "total": 12,
+      "kind": "checks",
+      "ok": true,
+      "evidence": [
+        "PASS report verdict reflects verified fix — L1 pass + progmem fix verified",
+        "PASS upstream still unchanged after recompile",
+        "temp artifacts: /tmp/opencode/avr-progmemo-test-gei8Ne",
+        "12/12 checks passed"
+      ]
+    },
+    {
+      "name": "linker-script",
+      "command": "node packs/test-avr-linker-script.mjs",
+      "exitCode": 0,
+      "passed": 15,
+      "total": 15,
+      "kind": "checks",
+      "ok": true,
+      "evidence": [
+        "PASS report marks B2 fixed in pack-local script copy",
+        "PASS report keeps L2 pending",
+        "temp artifacts: /tmp/opencode/avr-ldscript-test-Z2Fjuo",
+        "15/15 checks passed"
+      ]
+    },
+    {
+      "name": "family-hook",
+      "command": "node packs/test-avr-family-hook.mjs",
+      "exitCode": 0,
+      "passed": 17,
+      "total": 17,
+      "kind": "checks",
+      "ok": true,
+      "evidence": [
+        "PASS upstream pgmspace.h unchanged",
+        "PASS upstream avr5.xn unchanged",
+        "pack: ../../../../tmp/opencode/avr-family-hook-test-sDuYAy/cores/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br (950205 B, sha c4c2bd78accec627…)",
+        "17/17 checks passed"
+      ]
+    },
+    {
+      "name": "pack-determinism",
+      "command": "node packs/test-avr-pack-determinism.mjs",
+      "exitCode": 0,
+      "passed": 14,
+      "total": 14,
+      "kind": "checks",
+      "ok": true,
+      "evidence": [
+        "PASS upstream pgmspace.h unchanged",
+        "PASS upstream avr5.xn unchanged",
+        "canonical pack sha256: c4c2bd78accec627fb0082d5b1fc318448e7c33d0d5888e29b05492fa73ad224 (950205 B)",
+        "14/14 checks passed"
+      ]
+    },
+    {
+      "name": "pack-verify",
+      "command": "node packs/verify.mjs dist/packs",
+      "exitCode": 0,
+      "passed": 330,
+      "total": 330,
+      "kind": "packs",
+      "ok": true,
+      "evidence": [
+        "PASS dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/supplement/rp2040/608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035/7ce963048446/full/pack.tar.br  files=1113 bytes=2907069 flagsHash=608479fd51c4…",
+        "PASS dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br  files=1114 bytes=2962688 flagsHash=b29d72771a85…",
+        "PASS dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br  files=1112 bytes=3002336 flagsHash=eda4c5910afe…",
+        "verify: 330/330 packs OK"
+      ]
+    },
+    {
+      "name": "run.sh",
+      "command": "bash eval/m0/avr/run.sh",
+      "exitCode": 0,
+      "passed": 1,
+      "total": 1,
+      "kind": "marker",
+      "ok": true,
+      "evidence": [
+        "lld19 raw exit=1",
+        "lld23 raw exit=1",
+        "Wrote /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/report.json and /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/REPORT.md",
+        "M0 AVR seam proof finished. See /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/REPORT.md and /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/report.json"
+      ]
+    },
+    {
+      "name": "seam-other-boards",
+      "command": "node eval/m0/avr/seam-other-boards.mjs",
+      "exitCode": 0,
+      "passed": 1,
+      "total": 1,
+      "kind": "marker",
+      "ok": true,
+      "evidence": [
+        "arduino-avr-mega-cpu-atmega2560        gcc=0 clang=0 lld=0 strong=0 text=-2.28% ram=0% L1=true",
+        "arduino-avr-leonardo                   gcc=0 clang=0 lld=0 strong=0 text=0.6% ram=0% L1=true",
+        "all three L1 seams pass",
+        "wrote eval/m0/avr/seam-other-boards.json"
+      ]
+    },
+    {
+      "name": "evidence-check",
+      "command": "node packs/test-avr-evidence-check.mjs",
+      "exitCode": 0,
+      "passed": 10,
+      "total": 10,
+      "kind": "checks",
+      "ok": true,
+      "evidence": [
+        "PASS normalization finds timestamped token — [\"F1ADC_VAL:42\"]",
+        "PASS invalid telemetry named, no verdict",
+        "PASS empty-needle fixture has no needle assertions",
+        "10/10 cases passed; wrote eval/m0/avr/evidence-check.json"
+      ]
+    },
+    {
+      "name": "release-gate",
+      "command": "node packs/test-avr-release-gate.mjs",
+      "exitCode": 0,
+      "passed": 9,
+      "total": 9,
+      "kind": "checks",
+      "ok": true,
+      "evidence": [
+        "PASS forged ready refused with named reason — REFUSE: ready=true found without L1+L2 serial/needle reports: ../../../../tmp/opencode/avr-ready-forgery-hONlcN/ready.json",
+        "PASS forged audit still reports ready:false",
+        "PASS second forged-ready run still refused",
+        "9/9 cases passed; wrote eval/m0/avr/release-gate-test.json"
+      ]
+    },
+    {
+      "name": "release-gate-cli",
+      "command": "node packs/avr-release-gate.mjs",
+      "exitCode": 0,
+      "passed": 1,
+      "total": 1,
+      "kind": "marker",
+      "ok": true,
+      "evidence": [
+        "release gate: BLOCKED — ready=false (0 valid L2 reports)"
+      ]
+    }
+  ]
+}

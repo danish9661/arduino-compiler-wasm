@@ -1,0 +1,722 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-29T02:58:15.677Z",
+  "purpose": "Honest test: can browser-built clang.wasm/lld STM32 F1/F411 firmware be byte-identical to arduino-cli GCC?",
+  "toolchain": {
+    "path": "/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3",
+    "clangWasmBytes": 80735841,
+    "clangWasmSha256": "7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5",
+    "shaMatchesPinnedReference": true,
+    "clangVersion": "22.1.4 (espressif/llvm-project 3f19539fb25df04eb74664ddf9dc81574953192c)",
+    "host": "node:wasi preview1 (full)",
+    "note": "Single multiplexed wasm binary: argv[0] selects clang / ld.lld / llvm-objcopy."
+  },
+  "boards": {
+    "f1": {
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+      "board": "BLUEPILL_F103C8",
+      "reference": {
+        "elf": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/sketch.ino.elf",
+        "sha256": "f525d38613e4bc86619a8e77dc7ac4362ad52ec7c6895369f157e6d744569713",
+        "bytes": 39216,
+        "sections": {
+          "NULL": 0,
+          ".isr_vector": 268,
+          ".text": 11336,
+          ".rodata": 1132,
+          ".ARM.extab": 0,
+          ".ARM": 8,
+          ".preinit_array": 0,
+          ".init_array": 16,
+          ".fini_array": 8,
+          ".data": 124,
+          ".bss": 1024,
+          ".noinit": 0,
+          "._user_heap_stack": 1540,
+          ".ARM.attributes": 41,
+          ".comment": 57,
+          ".symtab": 11168,
+          ".strtab": 6454,
+          ".shstrtab": 170
+        }
+      },
+      "nativeClangCandidate": {
+        "elf": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/app.elf",
+        "sha256": "3e9bf7a0f717b1179d236722e9246d5df5f7c69d7a7258a846cf8b76df01836c",
+        "bytes": 158940,
+        "sections": {
+          "NULL": 0,
+          ".isr_vector": 268,
+          ".text": 11360,
+          ".rodata": 1128,
+          ".ARM.extab": 0,
+          ".ARM": 16,
+          ".preinit_array": 0,
+          ".init_array": 16,
+          ".fini_array": 8,
+          ".data": 124,
+          ".bss": 1024,
+          ".noinit": 0,
+          "._user_heap_stack": 1540,
+          ".ARM.attributes": 27,
+          ".comment": 121,
+          ".symtab": 13248,
+          ".shstrtab": 170,
+          ".strtab": 10894
+        }
+      },
+      "referenceShaMatchesDocumented": true,
+      "candidateShaMatchesDocumented": true,
+      "flagsHash": "5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377",
+      "hashComparison": {
+        "referenceVsNativeClang": false,
+        "referenceVsWasmClang": false
+      },
+      "codegenProof": {
+        "source": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/sketch/sketch.ino.cpp",
+        "flagsAreIdentical": "Both use the harvested ABI flags from compile_commands.json (see clang-argv.json); clang adds only host shims.",
+        "gccObject": {
+          "path": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/sketch/sketch.ino.cpp.o",
+          "bytes": 2680,
+          "sha256": "5f45a29b2923693172351a9dbd701042cb160d82cb2877ffc84153ef932a4d24"
+        },
+        "clangObject": {
+          "path": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o",
+          "bytes": 2756,
+          "sha256": "4ee9f62d1907282a19cfd696bd402d6ccb45d63ce4b53ae29be0cc1c6ec0c85f"
+        },
+        "objectsByteIdentical": false,
+        "gccDisassemblySha256": "5018bddb4926d94c7e8f98f66132682d398ceaa21fbbb9cf3cceb2a8a78c763c",
+        "clangDisassemblySha256": "8be2167751e5bfdf33512f6205ed90b17db2c41635ff06566df4812e31762e9e",
+        "disassemblyIdentical": false,
+        "gccDisassemblyLines": 88,
+        "clangDisassemblyLines": 100
+      },
+      "route1": {
+        "description": "arduino-cli compile with clang/lld substituted via --build-property (pinned native clang 21 + ld.lld 19; native because clang.wasm cannot be spawned by arduino-cli)",
+        "command": [
+          "/home/danish1075/bin/arduino-cli",
+          "compile",
+          "--fqbn",
+          "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+          "--verbose",
+          "--build-path",
+          "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f1-cli-clang",
+          "--build-property",
+          "compiler.path=",
+          "--build-property",
+          "compiler.c.cmd=/usr/bin/clang",
+          "--build-property",
+          "compiler.cpp.cmd=/usr/bin/clang++",
+          "--build-property",
+          "compiler.S.cmd=/usr/bin/clang",
+          "--build-property",
+          "compiler.c.elf.cmd=/usr/bin/clang++",
+          "--build-property",
+          "compiler.ar.cmd=/usr/bin/llvm-ar",
+          "--build-property",
+          "compiler.objcopy.cmd=/usr/bin/llvm-objcopy",
+          "--build-property",
+          "compiler.elf2hex.cmd=/usr/bin/llvm-objcopy",
+          "--build-property",
+          "compiler.size.cmd=/usr/bin/llvm-size",
+          "--build-property",
+          "build.flags.ldspecs=",
+          "--build-property",
+          "compiler.c.extra_flags=--gcc-toolchain=/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1 -fgnuc-version=14.2.1 --target=arm-none-eabi -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1 -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7-m/nofp -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include",
+          "--build-property",
+          "compiler.cpp.extra_flags=--gcc-toolchain=/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1 -fgnuc-version=14.2.1 --target=arm-none-eabi -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1 -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7-m/nofp -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include",
+          "--build-property",
+          "compiler.S.extra_flags=--gcc-toolchain=/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1 -fgnuc-version=14.2.1 --target=arm-none-eabi -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1 -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7-m/nofp -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include",
+          "--build-property",
+          "compiler.c.elf.extra_flags=--gcc-toolchain=/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1 -fgnuc-version=14.2.1 --target=arm-none-eabi -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1 -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7-m/nofp -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include -fuse-ld=lld -B/home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin",
+          "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/sketch"
+        ],
+        "exit": 1,
+        "error": null,
+        "stderrTail": "clang: warning: no multilib structure encoded for Arm, Aarch64 and PPC targets [-Wmultilib-not-found]\nclang: warning: no multilib structure encoded for Arm, Aarch64 and PPC targets [-Wmultilib-not-found]\nclang++: warning: no multilib structure encoded for Arm, Aarch64 and PPC targets [-Wmultilib-not-found]\nld.lld: error: unknown argument '--default-script=/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/variants/STM32F1xx/F103C8T_F103CB(T-U)/ldscript.ld'\nld.lld: error: unknown argument '--no-warn-rwx-segments'\nld.lld: error: cannot open /usr/bin/../lib/clang/21/lib/arm-unknown-none-eabi/clang_rt.crtbegin.o: No such file or directory\nld.lld: error: unable to find library -lc++\nld.lld: error: unable to find library -lc++\nld.lld: error: cannot open /usr/bin/../lib/clang/21/lib/arm-unknown-none-eabi/libclang_rt.builtins.a: No such file or directory\nld.lld: error: unable to find library -lgcc_s\nld.lld: error: unable to find library -lgloss\nld.lld: error: cannot open /usr/bin/../lib/clang/21/lib/arm-unknown-none-eabi/clang_rt.crtend.o: No such file or directory\nclang++: error: linker command failed with exit code 1 (use -v to see invocation)\nError during build: exit status 1\n",
+        "stdoutTail": "d/f1-cli-clang/libraries/SrcWrapper/syscalls.c.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f1-cli-clang/core/PeripheralPins.c.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f1-cli-clang/core/PeripheralPins_MALYANM200_F103CB.c.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f1-cli-clang/core/generic_clock.c.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f1-cli-clang/core/startup_M200_f103xb.S.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f1-cli-clang/core/variant_AFROFLIGHT_F103CB.cpp.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f1-cli-clang/core/variant_DATABOARD.cpp.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f1-cli-clang/core/variant_MALYANM200_F103CB.cpp.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f1-cli-clang/core/variant_MAPLEMINI_F103CB.cpp.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f1-cli-clang/core/variant_PILL_F103Cx.cpp.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f1-cli-clang/core/variant_generic.cpp.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f1-cli-clang/core/core.a -lc -Wl,--end-group -lm -lgcc -lstdc++\nUsing library SrcWrapper at version 1.0.1 in folder: /home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/SrcWrapper \n\n\u001b[92mUsed library\u001b[0m \u001b[92mVersion\u001b[0m \u001b[90mPath\u001b[0m\n\u001b[93mSrcWrapper\u001b[0m   1.0.1   \u001b[90m/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/SrcWrapper\u001b[0m\n\n\u001b[92mUsed platform\u001b[0m            \u001b[92mVersion\u001b[0m \u001b[90mPath\u001b[0m\n\u001b[93mSTMicroelectronics:stm32\u001b[0m 2.12.0  \u001b[90m/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0\u001b[0m\n",
+        "producedElf": false,
+        "elfSha256": null,
+        "byteIdenticalToReference": false
+      },
+      "route2a": {
+        "description": "EXACT plan.json sketch argv (pack-relative includes, no host shims) under clang.wasm + node:wasi",
+        "argv": [
+          "--target=arm-none-eabi",
+          "-fgnuc-version=14.2.1",
+          "-c",
+          "-mcpu=cortex-m3",
+          "-mthumb",
+          "-Os",
+          "-std=gnu++17",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fno-threadsafe-statics",
+          "-fno-rtti",
+          "-fno-exceptions",
+          "-DVECT_TAB_OFFSET=0x0",
+          "-DUSE_HAL_DRIVER",
+          "-DUSE_FULL_LL_DRIVER",
+          "-DNDEBUG",
+          "-DSTM32F1xx",
+          "-DARDUINO=10607",
+          "-DARDUINO_BLUEPILL_F103C8",
+          "-DARDUINO_ARCH_STM32",
+          "-DBOARD_NAME=\"BLUEPILL_F103C8\"",
+          "-DVARIANT_H=\"variant_PILL_F103Cx.h\"",
+          "-DSTM32F103xB",
+          "-DHAL_UART_MODULE_ENABLED",
+          "-I/include/1",
+          "-I/include/2",
+          "-I/include/3",
+          "-I/include/4",
+          "-I/include/5",
+          "-I/include/6",
+          "-I/include/7",
+          "-I/include/8",
+          "-I/include/9",
+          "-I/include/10",
+          "-I/include/11",
+          "-I/include/12",
+          "-I/include/13",
+          "-I/include/14",
+          "-I/include/15",
+          "-I/include/16",
+          "-I/include/17",
+          "-I/include/18",
+          "-I/include/19",
+          "-I/include/20",
+          "-I/include/21",
+          "-I/include/22",
+          "-I/include/23",
+          "/build/sketch.cpp",
+          "-o",
+          "/build/sketch.o"
+        ],
+        "exit": 0,
+        "error": null,
+        "stderrTail": "In file included from /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/sketch/sketch.ino:5:\nIn file included from /include/21/Arduino.h:36:\n/include/21/wiring.h:24:10: fatal error: 'stdlib.h' file not found\n   24 | #include <stdlib.h>\n      |          ^~~~~~~~~~\n1 error generated.\n",
+        "producedObject": false,
+        "objectSha256": null
+      },
+      "route2b": {
+        "description": "harvested clang-argv.json under clang.wasm/WASI + one explicit -isystem for GCC C headers (WASI sysroot gap)",
+        "addedFlag": "-isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include",
+        "exit": 0,
+        "error": null,
+        "stderrTail": "",
+        "producedObject": true,
+        "objectSha256": "a927434387964310aaa0ab0db84671946fe5a54f6c54ba277206ee99131c026d",
+        "nativeClangObjectSha256": "4ee9f62d1907282a19cfd696bd402d6ccb45d63ce4b53ae29be0cc1c6ec0c85f",
+        "gccObjectSha256": "5f45a29b2923693172351a9dbd701042cb160d82cb2877ffc84153ef932a4d24",
+        "objectEqualsNativeClang": false,
+        "objectEqualsGcc": false,
+        "link": {
+          "exit": 0,
+          "error": null,
+          "stderrTail": "",
+          "producedElf": true,
+          "elfSha256": "a93e0f3e7500191109265f34196a80a44d007b13d22ad08df4385c625cd665d9",
+          "elfBytes": 159088,
+          "byteIdenticalToReference": false,
+          "byteIdenticalToNativeClang": false
+        },
+        "objcopy": {
+          "skipped": true,
+          "reason": "plain -O binary spans FLASH->RAM gap (402 MB temp stream, node:wasi crash); ELF hash is authoritative"
+        }
+      },
+      "linkerOnlyProof": {
+        "description": "ld.lld links the EXACT GCC-built object set (including the GCC sketch object); only linker + merged script differ",
+        "exit": 0,
+        "stderrTail": "",
+        "elfSha256": "c170e43fe82134554a44f483c93fd1cc47312218ecf9091482149e8481cba5e5",
+        "byteIdenticalToReference": false
+      },
+      "causeProof": {
+        "referenceVsClangElfFirstDiffByte": 24,
+        "referenceVsWasmElfFirstDiffByte": 24,
+        "wasmElfSections": {
+          "NULL": 0,
+          ".isr_vector": 268,
+          ".text": 11360,
+          ".rodata": 1128,
+          ".ARM.extab": 0,
+          ".ARM": 16,
+          ".preinit_array": 0,
+          ".init_array": 16,
+          ".fini_array": 8,
+          ".data": 124,
+          ".bss": 1024,
+          ".noinit": 0,
+          "._user_heap_stack": 1540,
+          ".ARM.attributes": 27,
+          ".comment": 268,
+          ".symtab": 13248,
+          ".shstrtab": 170,
+          ".strtab": 10894
+        },
+        "disassemblyDiffSample": [
+          {
+            "line": 2,
+            "gcc": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/sketch/sketch.ino.cpp.o:     file format elf32-littlearm",
+            "clang": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o:     file format elf32-littlearm"
+          },
+          {
+            "line": 8,
+            "gcc": "   0:\tb538      \tpush\t{r3, r4, r5, lr}",
+            "clang": "   0:\tb510      \tpush\t{r4, lr}"
+          },
+          {
+            "line": 11,
+            "gcc": "   8:\tf44f 737a \tmov.w\tr3, #1000\t@ 0x3e8",
+            "clang": "   8:\tf644 51d3 \tmovw\tr1, #19923\t@ 0x4dd3"
+          },
+          {
+            "line": 12,
+            "gcc": "   c:\t2500      \tmovs\tr5, #0",
+            "clang": "   c:\tf2c1 0162 \tmovt\tr1, #4194\t@ 0x1062"
+          },
+          {
+            "line": 13,
+            "gcc": "   e:\tfbb0 f0f3 \tudiv\tr0, r0, r3",
+            "clang": "  10:\tfba0 0101 \tumull\tr0, r1, r0, r1"
+          },
+          {
+            "line": 14,
+            "gcc": "  12:\te9c4 0500 \tstrd\tr0, r5, [r4]",
+            "clang": "  14:\t0988      \tlsrs\tr0, r1, #6"
+          },
+          {
+            "line": 15,
+            "gcc": "  16:\tf7ff fffe \tbl\t0 <getCurrentMicros>",
+            "clang": "  16:\t2100      \tmovs\tr1, #0"
+          },
+          {
+            "line": 16,
+            "gcc": "  1a:\t6823      \tldr\tr3, [r4, #0]",
+            "clang": "  18:\te9c4 0100 \tstrd\tr0, r1, [r4]"
+          },
+          {
+            "line": 17,
+            "gcc": "  1c:\t4a02      \tldr\tr2, [pc, #8]\t@ (28 <_gettimeofday+0x28>)",
+            "clang": "  1c:\tf7ff fffe \tbl\t0 <getCurrentMicros>"
+          },
+          {
+            "line": 18,
+            "gcc": "  1e:\tfb02 0003 \tmla\tr0, r2, r3, r0",
+            "clang": "  20:\t6821      \tldr\tr1, [r4, #0]"
+          },
+          {
+            "line": 19,
+            "gcc": "  22:\t60a0      \tstr\tr0, [r4, #8]",
+            "clang": "  22:\tf64b 52c0 \tmovw\tr2, #48576\t@ 0xbdc0"
+          },
+          {
+            "line": 20,
+            "gcc": "  24:\t4628      \tmov\tr0, r5",
+            "clang": "  26:\tf6cf 72f0 \tmovt\tr2, #65520\t@ 0xfff0"
+          }
+        ],
+        "sectionDeltas": {
+          "NULL": 0,
+          ".isr_vector": 0,
+          ".text": 24,
+          ".rodata": -4,
+          ".ARM.extab": 0,
+          ".ARM": 8,
+          ".preinit_array": 0,
+          ".init_array": 0,
+          ".fini_array": 0,
+          ".data": 0,
+          ".bss": 0,
+          ".noinit": 0,
+          "._user_heap_stack": 0,
+          ".ARM.attributes": -14,
+          ".comment": 64,
+          ".symtab": 2080,
+          ".strtab": 4440,
+          ".shstrtab": 0
+        },
+        "linker": {
+          "reference": "GNU ld 2.44 (arm-none-eabi-gcc 14.2.1 driver) with --default-script=<variant> + --script=<system>, --specs=nano.specs, -Wl,--start-group",
+          "candidate": "ld.lld 19.0.1 (native) / ld.lld 22.1.4 (clang.wasm), called directly with merged lnk/combined.ld and explicit archive paths",
+          "scriptTransforms": [
+            "Moved MEMORY block above _estack (ld.lld rejects forward ORIGIN(RAM)).",
+            "Stripped (READONLY) output-section attributes (ld.lld: \"symbol not found: READONLY\").",
+            "Merged variant --default-script + system --script (ld.lld has no --default-script); kept INSERT AFTER .bss."
+          ],
+          "droppedLinkFlags": [
+            "--specs=nano.specs -> explicit libc_nano.a/libm_nano.a/libstdc++_nano.a",
+            "--default-script=<variant> (ld.lld has no such option; scripts merged)",
+            "--no-warn-rwx-segments (not supported by ld.lld; not required)",
+            "-Wl,--start-group/--end-group (explicit ordered object/archive list used)",
+            "-L<build> (all libraries named by absolute path)",
+            "-l{c,m,gcc,stdc++} (expanded to pinned-toolchain archive paths)"
+          ]
+        },
+        "abiDefines": "F1: no GCC __INT32_TYPE__ override needed (clang default int matches GCC for this core) (see flags.abiDefines in f411-pack.json)",
+        "note": "Even with every non-sketch object byte-identical (GCC-built), the clang-built sketch changes .text/.rodata and ld.lld changes section placement, symbol tables, .comment and .ARM.attributes. Therefore ELF sha256 cannot match."
+      }
+    },
+    "f411": {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "board": "NUCLEO_F411RE",
+      "reference": {
+        "elf": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f411/build/reference/sketch.ino.elf",
+        "sha256": "6561d9c7427c949c6999ebb3944769c8ae6bacf90adca0916aca34467f3f4c21",
+        "bytes": 39956,
+        "sections": {
+          "NULL": 0,
+          ".isr_vector": 408,
+          ".text": 12408,
+          ".rodata": 1192,
+          ".ARM.extab": 0,
+          ".ARM": 8,
+          ".preinit_array": 0,
+          ".init_array": 16,
+          ".fini_array": 8,
+          ".data": 128,
+          ".bss": 1044,
+          ".noinit": 0,
+          "._user_heap_stack": 1540,
+          ".ARM.attributes": 48,
+          ".comment": 57,
+          ".symtab": 11552,
+          ".strtab": 6796,
+          ".shstrtab": 170
+        }
+      },
+      "nativeClangCandidate": {
+        "elf": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f411/build/candidate/app.elf",
+        "sha256": "b97f6294e3f57acf80a22ab03349d6c8c1064ba1a5c798cab27d17e30303c0ba",
+        "bytes": 159552,
+        "sections": {
+          "NULL": 0,
+          ".isr_vector": 408,
+          ".text": 12444,
+          ".rodata": 1188,
+          ".ARM.extab": 0,
+          ".ARM": 16,
+          ".preinit_array": 0,
+          ".init_array": 16,
+          ".fini_array": 8,
+          ".data": 128,
+          ".bss": 1044,
+          ".noinit": 0,
+          "._user_heap_stack": 1540,
+          ".ARM.attributes": 32,
+          ".comment": 121,
+          ".symtab": 13568,
+          ".shstrtab": 170,
+          ".strtab": 11152
+        }
+      },
+      "referenceShaMatchesDocumented": true,
+      "candidateShaMatchesDocumented": true,
+      "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+      "hashComparison": {
+        "referenceVsNativeClang": false,
+        "referenceVsWasmClang": false
+      },
+      "codegenProof": {
+        "source": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f411/build/reference/sketch/sketch.ino.cpp",
+        "flagsAreIdentical": "Both use the harvested ABI flags from compile_commands.json (see clang-argv.json); clang adds only host shims.",
+        "gccObject": {
+          "path": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f411/build/reference/sketch/sketch.ino.cpp.o",
+          "bytes": 2704,
+          "sha256": "8ea0a6643c989ad9d7a57f7fd741282682f3b2f82fbba8d1011c9c5e7dc888f2"
+        },
+        "clangObject": {
+          "path": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f411/build/candidate/sketch.o",
+          "bytes": 2788,
+          "sha256": "2d99554f477fe021b1549f9eff3f7d6a73841cb516ba6d2dde50428f71b58164"
+        },
+        "objectsByteIdentical": false,
+        "gccDisassemblySha256": "65ecc0ebbdafc69d1275bb9df9c533f63aa757c402744cf5095d68d392610d2c",
+        "clangDisassemblySha256": "e7068605fbd8567053c7ed6275cc104d00871c5ba560129afa53ccfbd9005268",
+        "disassemblyIdentical": false,
+        "gccDisassemblyLines": 91,
+        "clangDisassemblyLines": 106
+      },
+      "route1": {
+        "description": "arduino-cli compile with clang/lld substituted via --build-property (pinned native clang 21 + ld.lld 19; native because clang.wasm cannot be spawned by arduino-cli)",
+        "command": [
+          "/home/danish1075/bin/arduino-cli",
+          "compile",
+          "--fqbn",
+          "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+          "--verbose",
+          "--build-path",
+          "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f411-cli-clang",
+          "--build-property",
+          "compiler.path=",
+          "--build-property",
+          "compiler.c.cmd=/usr/bin/clang",
+          "--build-property",
+          "compiler.cpp.cmd=/usr/bin/clang++",
+          "--build-property",
+          "compiler.S.cmd=/usr/bin/clang",
+          "--build-property",
+          "compiler.c.elf.cmd=/usr/bin/clang++",
+          "--build-property",
+          "compiler.ar.cmd=/usr/bin/llvm-ar",
+          "--build-property",
+          "compiler.objcopy.cmd=/usr/bin/llvm-objcopy",
+          "--build-property",
+          "compiler.elf2hex.cmd=/usr/bin/llvm-objcopy",
+          "--build-property",
+          "compiler.size.cmd=/usr/bin/llvm-size",
+          "--build-property",
+          "build.flags.ldspecs=",
+          "--build-property",
+          "compiler.c.extra_flags=--gcc-toolchain=/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1 -fgnuc-version=14.2.1 --target=arm-none-eabi -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1 -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+fp/hard -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include",
+          "--build-property",
+          "compiler.cpp.extra_flags=--gcc-toolchain=/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1 -fgnuc-version=14.2.1 --target=arm-none-eabi -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1 -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+fp/hard -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include",
+          "--build-property",
+          "compiler.S.extra_flags=--gcc-toolchain=/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1 -fgnuc-version=14.2.1 --target=arm-none-eabi -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1 -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+fp/hard -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include",
+          "--build-property",
+          "compiler.c.elf.extra_flags=--gcc-toolchain=/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1 -fgnuc-version=14.2.1 --target=arm-none-eabi -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1 -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+fp/hard -isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include -fuse-ld=lld -B/home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin",
+          "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f411/sketch"
+        ],
+        "exit": 1,
+        "error": null,
+        "stderrTail": "clang: warning: no multilib structure encoded for Arm, Aarch64 and PPC targets [-Wmultilib-not-found]\nclang++: warning: no multilib structure encoded for Arm, Aarch64 and PPC targets [-Wmultilib-not-found]\nld.lld: error: unknown argument '--default-script=/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/variants/STM32F4xx/F411R(C-E)T/ldscript.ld'\nld.lld: error: unknown argument '--no-warn-rwx-segments'\nld.lld: error: cannot open /usr/bin/../lib/clang/21/lib/arm-unknown-none-eabi/clang_rt.crtbegin.o: No such file or directory\nld.lld: error: unable to find library -lc++\nld.lld: error: unable to find library -lc++\nld.lld: error: cannot open /usr/bin/../lib/clang/21/lib/arm-unknown-none-eabi/libclang_rt.builtins.a: No such file or directory\nld.lld: error: unable to find library -lgcc_s\nld.lld: error: unable to find library -lgloss\nld.lld: error: cannot open /usr/bin/../lib/clang/21/lib/arm-unknown-none-eabi/clang_rt.crtend.o: No such file or directory\nclang++: error: linker command failed with exit code 1 (use -v to see invocation)\nError during build: exit status 1\n",
+        "stdoutTail": "ef.c.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f411-cli-clang/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f411-cli-clang/libraries/SrcWrapper/stm32/timer.c.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f411-cli-clang/libraries/SrcWrapper/stm32/uart.c.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f411-cli-clang/libraries/SrcWrapper/syscalls.c.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f411-cli-clang/core/PeripheralPins.c.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f411-cli-clang/core/PeripheralPins_PYBSTICK26_STD.c.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f411-cli-clang/core/generic_clock.c.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f411-cli-clang/core/variant_NUCLEO_F411RE.cpp.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f411-cli-clang/core/variant_PYBSTICK26_STD.cpp.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f411-cli-clang/core/variant_generic.cpp.o /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/byte-identical/build/f411-cli-clang/core/core.a -lc -Wl,--end-group -lm -lgcc -lstdc++\nUsing library SrcWrapper at version 1.0.1 in folder: /home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/SrcWrapper \n\n\u001b[92mUsed library\u001b[0m \u001b[92mVersion\u001b[0m \u001b[90mPath\u001b[0m\n\u001b[93mSrcWrapper\u001b[0m   1.0.1   \u001b[90m/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/SrcWrapper\u001b[0m\n\n\u001b[92mUsed platform\u001b[0m            \u001b[92mVersion\u001b[0m \u001b[90mPath\u001b[0m\n\u001b[93mSTMicroelectronics:stm32\u001b[0m 2.12.0  \u001b[90m/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0\u001b[0m\n",
+        "producedElf": false,
+        "elfSha256": null,
+        "byteIdenticalToReference": false
+      },
+      "route2a": {
+        "description": "EXACT plan.json sketch argv (pack-relative includes, no host shims) under clang.wasm + node:wasi",
+        "argv": [
+          "--target=arm-none-eabi",
+          "-fgnuc-version=14.2.1",
+          "-c",
+          "-D__INT32_TYPE__=long int",
+          "-D__UINT32_TYPE__=long unsigned int",
+          "-mcpu=cortex-m4",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard",
+          "-mthumb",
+          "-Os",
+          "-std=gnu++17",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fno-threadsafe-statics",
+          "-fno-rtti",
+          "-fno-exceptions",
+          "-DVECT_TAB_OFFSET=0x0",
+          "-DUSE_HAL_DRIVER",
+          "-DUSE_FULL_LL_DRIVER",
+          "-DNDEBUG",
+          "-DSTM32F4xx",
+          "-DARDUINO=10607",
+          "-DARDUINO_NUCLEO_F411RE",
+          "-DARDUINO_ARCH_STM32",
+          "-DBOARD_NAME=\"NUCLEO_F411RE\"",
+          "-DVARIANT_H=\"variant_NUCLEO_F411RE.h\"",
+          "-DSTM32F411xE",
+          "-DHAL_UART_MODULE_ENABLED",
+          "-I/include/1",
+          "-I/include/2",
+          "-I/include/3",
+          "-I/include/4",
+          "-I/include/5",
+          "-I/include/6",
+          "-I/include/7",
+          "-I/include/8",
+          "-I/include/9",
+          "-I/include/10",
+          "-I/include/11",
+          "-I/include/12",
+          "-I/include/13",
+          "-I/include/14",
+          "-I/include/15",
+          "-I/include/16",
+          "-I/include/17",
+          "-I/include/18",
+          "-I/include/19",
+          "-I/include/20",
+          "-I/include/21",
+          "-I/include/22",
+          "-I/include/23",
+          "/build/sketch.cpp",
+          "-o",
+          "/build/sketch.o"
+        ],
+        "exit": 0,
+        "error": null,
+        "stderrTail": "In file included from <built-in>:479:\n<command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-redefined]\n    1 | #define __INT32_TYPE__ long int\n      |         ^\n<built-in>:261:9: note: previous definition is here\n  261 | #define __INT32_TYPE__ int\n      |         ^\nIn file included from <built-in>:479:\n<command line>:2:9: warning: '__UINT32_TYPE__' macro redefined [-Wmacro-redefined]\n    2 | #define __UINT32_TYPE__ long unsigned int\n      |         ^\n<built-in>:289:9: note: previous definition is here\n  289 | #define __UINT32_TYPE__ unsigned int\n      |         ^\nIn file included from /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f411/sketch/sketch.ino:4:\nIn file included from /include/21/Arduino.h:36:\n/include/21/wiring.h:24:10: fatal error: 'stdlib.h' file not found\n   24 | #include <stdlib.h>\n      |          ^~~~~~~~~~\n2 warnings and 1 error generated.\n",
+        "producedObject": false,
+        "objectSha256": null
+      },
+      "route2b": {
+        "description": "harvested clang-argv.json under clang.wasm/WASI + one explicit -isystem for GCC C headers (WASI sysroot gap)",
+        "addedFlag": "-isystem/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/include",
+        "exit": 0,
+        "error": null,
+        "stderrTail": "clang: warning: no multilib structure encoded for Arm, Aarch64 and PPC targets [-Wmultilib-not-found]\nIn file included from <built-in>:479:\n<command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-redefined]\n    1 | #define __INT32_TYPE__ long int\n      |         ^\n<built-in>:261:9: note: previous definition is here\n  261 | #define __INT32_TYPE__ int\n      |         ^\nIn file included from <built-in>:479:\n<command line>:2:9: warning: '__UINT32_TYPE__' macro redefined [-Wmacro-redefined]\n    2 | #define __UINT32_TYPE__ long unsigned int\n      |         ^\n<built-in>:289:9: note: previous definition is here\n  289 | #define __UINT32_TYPE__ unsigned int\n      |         ^\n2 warnings generated.\n",
+        "producedObject": true,
+        "objectSha256": "116d8c99ce48af35762dd662f45ac457a7c67a9d83832b011a874b16b4d897ae",
+        "nativeClangObjectSha256": "2d99554f477fe021b1549f9eff3f7d6a73841cb516ba6d2dde50428f71b58164",
+        "gccObjectSha256": "8ea0a6643c989ad9d7a57f7fd741282682f3b2f82fbba8d1011c9c5e7dc888f2",
+        "objectEqualsNativeClang": false,
+        "objectEqualsGcc": false,
+        "link": {
+          "exit": 0,
+          "error": null,
+          "stderrTail": "",
+          "producedElf": true,
+          "elfSha256": "4ff0929637733770c719572dd75e114b612cef75d0fdacc91ffc79900d63b1ef",
+          "elfBytes": 159696,
+          "byteIdenticalToReference": false,
+          "byteIdenticalToNativeClang": false
+        },
+        "objcopy": {
+          "skipped": true,
+          "reason": "plain -O binary spans FLASH->RAM gap (402 MB temp stream, node:wasi crash); ELF hash is authoritative"
+        }
+      },
+      "linkerOnlyProof": {
+        "description": "ld.lld links the EXACT GCC-built object set (including the GCC sketch object); only linker + merged script differ",
+        "exit": 0,
+        "stderrTail": "",
+        "elfSha256": "adda6d7b96ac7e59a394620f547c59a0478ebe8930e39646aa0ce54608c43cca",
+        "byteIdenticalToReference": false
+      },
+      "causeProof": {
+        "referenceVsClangElfFirstDiffByte": 24,
+        "referenceVsWasmElfFirstDiffByte": 24,
+        "wasmElfSections": {
+          "NULL": 0,
+          ".isr_vector": 408,
+          ".text": 12444,
+          ".rodata": 1188,
+          ".ARM.extab": 0,
+          ".ARM": 16,
+          ".preinit_array": 0,
+          ".init_array": 16,
+          ".fini_array": 8,
+          ".data": 128,
+          ".bss": 1044,
+          ".noinit": 0,
+          "._user_heap_stack": 1540,
+          ".ARM.attributes": 32,
+          ".comment": 268,
+          ".symtab": 13568,
+          ".shstrtab": 170,
+          ".strtab": 11152
+        },
+        "disassemblyDiffSample": [
+          {
+            "line": 2,
+            "gcc": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f411/build/reference/sketch/sketch.ino.cpp.o:     file format elf32-littlearm",
+            "clang": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f411/build/candidate/sketch.o:     file format elf32-littlearm"
+          },
+          {
+            "line": 8,
+            "gcc": "   0:\tb538      \tpush\t{r3, r4, r5, lr}",
+            "clang": "   0:\tb510      \tpush\t{r4, lr}"
+          },
+          {
+            "line": 11,
+            "gcc": "   8:\t2500      \tmovs\tr5, #0",
+            "clang": "   8:\tf644 51d3 \tmovw\tr1, #19923\t@ 0x4dd3"
+          },
+          {
+            "line": 12,
+            "gcc": "   a:\tf44f 737a \tmov.w\tr3, #1000\t@ 0x3e8",
+            "clang": "   c:\tf2c1 0162 \tmovt\tr1, #4194\t@ 0x1062"
+          },
+          {
+            "line": 13,
+            "gcc": "   e:\tfbb0 f0f3 \tudiv\tr0, r0, r3",
+            "clang": "  10:\tfba0 0101 \tumull\tr0, r1, r0, r1"
+          },
+          {
+            "line": 14,
+            "gcc": "  12:\te9c4 0500 \tstrd\tr0, r5, [r4]",
+            "clang": "  14:\t0988      \tlsrs\tr0, r1, #6"
+          },
+          {
+            "line": 15,
+            "gcc": "  16:\tf7ff fffe \tbl\t0 <getCurrentMicros>",
+            "clang": "  16:\t2100      \tmovs\tr1, #0"
+          },
+          {
+            "line": 16,
+            "gcc": "  1a:\t6823      \tldr\tr3, [r4, #0]",
+            "clang": "  18:\te9c4 0100 \tstrd\tr0, r1, [r4]"
+          },
+          {
+            "line": 17,
+            "gcc": "  1c:\t4a02      \tldr\tr2, [pc, #8]\t@ (28 <_gettimeofday+0x28>)",
+            "clang": "  1c:\tf7ff fffe \tbl\t0 <getCurrentMicros>"
+          },
+          {
+            "line": 18,
+            "gcc": "  1e:\tfb02 0003 \tmla\tr0, r2, r3, r0",
+            "clang": "  20:\t6821      \tldr\tr1, [r4, #0]"
+          },
+          {
+            "line": 19,
+            "gcc": "  22:\t60a0      \tstr\tr0, [r4, #8]",
+            "clang": "  22:\tf64b 52c0 \tmovw\tr2, #48576\t@ 0xbdc0"
+          },
+          {
+            "line": 20,
+            "gcc": "  24:\t4628      \tmov\tr0, r5",
+            "clang": "  26:\tf6cf 72f0 \tmovt\tr2, #65520\t@ 0xfff0"
+          }
+        ],
+        "sectionDeltas": {
+          "NULL": 0,
+          ".isr_vector": 0,
+          ".text": 36,
+          ".rodata": -4,
+          ".ARM.extab": 0,
+          ".ARM": 8,
+          ".preinit_array": 0,
+          ".init_array": 0,
+          ".fini_array": 0,
+          ".data": 0,
+          ".bss": 0,
+          ".noinit": 0,
+          "._user_heap_stack": 0,
+          ".ARM.attributes": -16,
+          ".comment": 64,
+          ".symtab": 2016,
+          ".strtab": 4356,
+          ".shstrtab": 0
+        },
+        "linker": {
+          "reference": "GNU ld 2.44 (arm-none-eabi-gcc 14.2.1 driver) with --default-script=<variant> + --script=<system>, --specs=nano.specs, -Wl,--start-group",
+          "candidate": "ld.lld 19.0.1 (native) / ld.lld 22.1.4 (clang.wasm), called directly with merged lnk/combined.ld and explicit archive paths",
+          "scriptTransforms": [
+            "Moved MEMORY block above _estack (ld.lld rejects forward ORIGIN(RAM)).",
+            "Stripped (READONLY) output-section attributes (ld.lld: \"symbol not found: READONLY\").",
+            "Merged variant --default-script + system --script (ld.lld has no --default-script); kept INSERT AFTER .bss."
+          ],
+          "droppedLinkFlags": null
+        },
+        "abiDefines": "F411: harvest had to add -D__INT32_TYPE__=long int / -D__UINT32_TYPE__=long unsigned int for library mangling parity (see flags.abiDefines in f411-pack.json)",
+        "note": "Even with every non-sketch object byte-identical (GCC-built), the clang-built sketch changes .text/.rodata and ld.lld changes section placement, symbol tables, .comment and .ARM.attributes. Therefore ELF sha256 cannot match."
+      }
+    }
+  },
+  "verdict": {
+    "byteIdentical": false,
+    "statement": "Neither route produced byte-identical firmware on either board.",
+    "l2Claim": false,
+    "ready": false,
+    "qemuNote": "QEMU cannot run the exact-FQBN firmware (RCC ready bits); no L2 execution claim."
+  },
+  "blockers": [
+    "Route 1 (f1): arduino-cli clang/lld override did not produce an ELF (exit 1).",
+    "Route 2a (f1): exact plan.json argv did not produce an object under clang.wasm/WASI (exit 0).",
+    "Route 1 (f411): arduino-cli clang/lld override did not produce an ELF (exit 1).",
+    "Route 2a (f411): exact plan.json argv did not produce an object under clang.wasm/WASI (exit 0)."
+  ]
+}

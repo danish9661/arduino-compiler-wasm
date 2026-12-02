@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-29T08:35:09.467Z",
+  "cases": 24,
+  "passed": 24,
+  "failed": 0,
+  "verdict": "pass",
+  "totals": {
+    "packs": 2,
+    "objectsLinked": 6,
+    "elfBytes": {
+      "f1": 38460,
+      "f411": 39504
+    },
+    "unresolved": {
+      "f1": [],
+      "f411": []
+    },
+    "negativeControl": {
+      "f1": {
+        "exit": 1,
+        "reproduced": true,
+        "symbols": [
+          "eeprom_write_byte",
+          "eeprom_read_byte"
+        ],
+        "stderr": "eeprom-spi.ino.cpp:(.text.setup+0x12): undefined reference to `eeprom_write_byte'\n/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: eeprom-spi.ino.cpp:(.text.setup+0x18): undefined reference to `eeprom_read_byte'"
+      },
+      "f411": {
+        "exit": 1,
+        "reproduced": true,
+        "symbols": [
+          "eeprom_write_byte",
+          "eeprom_read_byte"
+        ],
+        "stderr": "eeprom-spi.ino.cpp:(.text.setup+0x12): undefined reference to `eeprom_write_byte'\n/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: eeprom-spi.ino.cpp:(.text.setup+0x18): undefined reference to `eeprom_read_byte'"
+      }
+    }
+  },
+  "results": [
+    {
+      "name": "f1: evidence is the pinned FQBN/flagsHash",
+      "ok": true,
+      "detail": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 flags=5509950b606e…"
+    },
+    {
+      "name": "f1: worktree manifest changes only the EEPROM row",
+      "ok": true,
+      "detail": "100 rows"
+    },
+    {
+      "name": "f1: 193 harvested link inputs are unchanged",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "f1: pinned GCC toolchain hash matches harvest",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "f1: rebuilt EEPROM pack verifies offline at the documented flagsHash",
+      "ok": true,
+      "detail": "files=7 bytes=5825"
+    },
+    {
+      "name": "f1: plan lists exactly the present object (browser consumes plan.artifacts.objects)",
+      "ok": true,
+      "detail": "objects=[\"obj/EEPROM/src/utility/stm32_eeprom.c.o\"]"
+    },
+    {
+      "name": "f1: pack object is byte-identical to the real arduino-cli object",
+      "ok": true,
+      "detail": "sha=ff9a5fd1c381… bytes=2452"
+    },
+    {
+      "name": "f1: object defines eeprom_write_byte and eeprom_read_byte",
+      "ok": true,
+      "detail": "eeprom_write_byte, eeprom_read_byte"
+    },
+    {
+      "name": "f1: re-link with plan-declared objects exits 0",
+      "ok": true,
+      "detail": "exit=0 \n"
+    },
+    {
+      "name": "f1: output is a valid 32-bit ARM executable ELF",
+      "ok": true,
+      "detail": "{\"class\":1,\"machine\":40,\"type\":2,\"bytes\":38460}"
+    },
+    {
+      "name": "f1: 0 unresolved eeprom/SPI/core-library symbols",
+      "ok": true,
+      "detail": "0 other weak/core undefined"
+    },
+    {
+      "name": "f1: omitting the plan object reproduces both reported undefined symbols",
+      "ok": true,
+      "detail": "exit=1 reproduced=true"
+    },
+    {
+      "name": "f411: evidence is the pinned FQBN/flagsHash",
+      "ok": true,
+      "detail": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE flags=7cea09935768…"
+    },
+    {
+      "name": "f411: worktree manifest changes only the EEPROM row",
+      "ok": true,
+      "detail": "100 rows"
+    },
+    {
+      "name": "f411: 189 harvested link inputs are unchanged",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "f411: pinned GCC toolchain hash matches harvest",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "f411: rebuilt EEPROM pack verifies offline at the documented flagsHash",
+      "ok": true,
+      "detail": "files=7 bytes=5819"
+    },
+    {
+      "name": "f411: plan lists exactly the present object (browser consumes plan.artifacts.objects)",
+      "ok": true,
+      "detail": "objects=[\"obj/EEPROM/utility/stm32_eeprom.c.o\"]"
+    },
+    {
+      "name": "f411: pack object is byte-identical to the real arduino-cli object",
+      "ok": true,
+      "detail": "sha=893b6549f637… bytes=2460"
+    },
+    {
+      "name": "f411: object defines eeprom_write_byte and eeprom_read_byte",
+      "ok": true,
+      "detail": "eeprom_write_byte, eeprom_read_byte"
+    },
+    {
+      "name": "f411: re-link with plan-declared objects exits 0",
+      "ok": true,
+      "detail": "exit=0 \n"
+    },
+    {
+      "name": "f411: output is a valid 32-bit ARM executable ELF",
+      "ok": true,
+      "detail": "{\"class\":1,\"machine\":40,\"type\":2,\"bytes\":39504}"
+    },
+    {
+      "name": "f411: 0 unresolved eeprom/SPI/core-library symbols",
+      "ok": true,
+      "detail": "0 other weak/core undefined"
+    },
+    {
+      "name": "f411: omitting the plan object reproduces both reported undefined symbols",
+      "ok": true,
+      "detail": "exit=1 reproduced=true"
+    }
+  ],
+  "note": "Deterministic offline link regression: real reference objects, verbatim link argv, plan-declared objects, valid ARM ELF, 0 unresolved. No browser/L2/ready claim."
+}

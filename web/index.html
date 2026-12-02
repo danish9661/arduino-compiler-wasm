@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenHW · in-browser compile bench</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #0a0e14; --panel: #111823; --panel2: #0d141d; --line: #223046;
+    --text: #dce6f2; --muted: #8a9bb2; --accent: #59e2a6; --warn: #f0b860;
+    --err: #ff7b7b; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 var(--mono); }
+  header { padding: 18px 24px 14px; border-bottom: 1px solid var(--line); background: var(--panel2); }
+  h1 { margin: 0 0 6px; font-size: 18px; letter-spacing: .02em; }
+  h1 small { color: var(--muted); font-weight: normal; font-size: 12px; }
+  .banner { padding: 8px 12px; border: 1px solid #5c4a22; border-left: 3px solid var(--warn);
+            background: #231d10; color: #f3d59a; font-size: 12px; border-radius: 4px; }
+  .banner b { color: #ffd98d; }
+  main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); gap: 16px; padding: 16px 24px 32px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px; margin-bottom: 14px; }
+  .card h2 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 260px; resize: vertical; background: var(--panel2); color: var(--text);
+             border: 1px solid var(--line); border-radius: 4px; padding: 12px; font: 13px/1.55 var(--mono); tab-size: 2; }
+  textarea:focus { outline: 1px solid var(--accent); }
+  .controls { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-top: 12px; }
+  .controls > div { min-width: 180px; }
+  select { width: 100%; background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+           border-radius: 4px; padding: 9px 10px; font: 13px var(--mono); }
+  button { background: var(--accent); color: #06140d; border: 0; border-radius: 4px; font: 600 13px var(--mono);
+           padding: 10px 22px; cursor: pointer; }
+  button:hover:not(:disabled) { filter: brightness(1.08); }
+  button:disabled { opacity: .45; cursor: wait; }
+  .progress-wrap { margin-top: 14px; }
+  .progress-track { height: 7px; background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2d9f76, var(--accent)); transition: width .15s ease; }
+  .progress-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 12px; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; overflow-wrap: anywhere; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; border: 1px solid var(--line); color: var(--muted); }
+  .pill.ok { color: var(--accent); border-color: #2d6b53; } .pill.fail { color: var(--err); border-color: #7b3939; }
+  .pill.warn { color: var(--warn); border-color: #6b542d; }
+  #build-log { margin: 0; font-size: 12px; max-height: 340px; overflow: auto; }
+  .log-row { display: grid; grid-template-columns: 14px 1fr auto; gap: 8px; padding: 3px 0; border-bottom: 1px solid #1a2433; }
+  .log-row:last-child { border-bottom: 0; }
+  .log-row .ms { color: var(--muted); }
+  .log-row.fail .nm { color: var(--err); } .log-row.warn .nm { color: var(--warn); }
+  .log-raw { white-space: pre-wrap; background: var(--panel2); border-left: 2px solid var(--err);
+             padding: 8px 10px; margin: 8px 0; color: #ffc9c9; font-size: 12px; overflow-x: auto; }
+  .log-raw.warn { border-color: var(--warn); color: #f3d59a; }
+  .artifact { display: none; }
+  .artifact.show { display: block; }
+  .artifact .sha { font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+  .empty { color: var(--muted); font-size: 12px; }
+  .foot { padding: 0 24px 24px; color: var(--muted); font-size: 11px; }
+  /* Full firmware UI */
+  .subtle { color: var(--muted); font-size: 11px; }
+  .kv-compact { display: grid; grid-template-columns: 88px 1fr; gap: 2px 10px; font-size: 11px; }
+  .kv-compact dt { color: var(--muted); } .kv-compact dd { margin: 0; overflow-wrap: anywhere; }
+  .lib-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .lib-tools input[type=text] { flex: 1; min-width: 120px; background: var(--panel2); color: var(--text);
+    border: 1px solid var(--line); border-radius: 4px; padding: 7px 9px; font: 12px var(--mono); }
+  .lib-list { max-height: 270px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; }
+  .lib-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px;
+    padding: 5px 8px; border-bottom: 1px solid #1a2433; font-size: 11px; align-items: center; }
+  .lib-row:last-child { border-bottom: 0; }
+  .lib-row .nm { overflow-wrap: anywhere; min-width: 0; }
+  .lib-row .meta { color: var(--muted); display: flex; align-items: center; gap: 8px;
+    min-width: 0; overflow: hidden; }
+  .lib-row .reason { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; }
+  .lib-row .st { flex: 0 0 auto; white-space: nowrap; display: inline-flex; }
+  .cli-line { white-space: pre-wrap; font-size: 12px; padding: 3px 0; border-bottom: 1px solid #1a2433; }
+  .cli-line:last-child { border-bottom: 0; }
+  .btn2 { background: transparent; color: var(--text); border: 1px solid var(--line);
+    padding: 7px 12px; font-size: 12px; }
+  .note { font-size: 11px; color: var(--warn); margin: 6px 0 0; }
+  .tab-btn { padding: 5px 10px; font-size: 11px; background: transparent; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+  .tab-btn.active { color: var(--accent); border-color: #2d6b53; background: #10271f; }
+  .board-options { margin: 10px 0; display: grid; gap: 8px; }
+  .opt-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 8px; align-items: center; font-size: 11px; }
+  .opt-row select { padding: 5px 7px; font-size: 11px; }
+  .opt-row .why { color: var(--warn); }
+  #named-error[hidden] { display: none; }
+  #named-error { margin: 8px 0; padding: 8px; border-left: 3px solid var(--err); background: #2a1515;
+    color: #ffc9c9; font-size: 12px; white-space: pre-wrap; }
+  #docs-open { float: right; }
+  #docs-panel[hidden] { display: none; }
+  #docs-panel { position: fixed; inset: 4% 6%; z-index: 50; background: var(--card);
+    border: 1px solid var(--line); border-radius: 8px; display: grid;
+    grid-template-columns: 180px 1fr; overflow: hidden; box-shadow: 0 20px 60px #000a; }
+  #docs-nav { border-right: 1px solid var(--line); padding: 12px; overflow: auto; }
+  #docs-nav button { display: block; width: 100%; text-align: left; margin-bottom: 6px; }
+  #docs-body { padding: 18px 22px; overflow: auto; font-size: 13px; line-height: 1.55; }
+  #docs-body h3 { margin-top: 0; }
+  #docs-body table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  #docs-body th, #docs-body td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; }
+  #docs-body a { color: var(--accent); }
+  #docs-close { float: right; }
+  /* Touch targets: the desktop-density board-option selects (16x26) and
+     library checkboxes (11x13) are too small on a phone. Keep the compact
+     desktop layout; give mobile controls a 44px hit area. */
+  @media (max-width: 860px) {
+    .board-options .opt-row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 6px 0; }
+    .opt-row select { min-height: 44px; font-size: 14px; padding: 10px 12px; }
+    .lib-row { grid-template-columns: 44px minmax(0, 1fr); gap: 6px 8px;
+               min-height: 48px; padding: 8px; font-size: 12px; }
+    .lib-row input[type=checkbox] { width: 28px; height: 28px; margin: 0;
+                                    accent-color: var(--accent); cursor: pointer; }
+    .lib-row .meta { grid-column: 2; white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>arduino-compiler-wasm <small>· in-browser compile bench · static origin, no compile server</small></h1>
+  <button type="button" class="tab-btn" id="docs-open">Docs</button>
+  <div class="banner" id="banner">
+    <b>Reference artifact:</b> clang.wasm sha 7546c54c07c3… served from our hash-pinned clang-v3 mirror —
+    <b>NOT our build</b>; LLVM/Clang under Apache-2.0 WITH LLVM-exception, see
+    <a href="toolchain/clang-v3/LICENSE-LLVM.txt">license</a>.
+    Real core/library packs come from main <code>dist/packs</code> (also not our build).
+    An ELF here is a compile artifact only: <b>no L2 verification, no engine run, no family-ready claim</b>.
+  </div>
+</header>
+<main>
+  <section>
+    <div class="card" id="board-card">
+      <h2>Firmware target · FQBN</h2>
+      <label>Sketch tabs (main.ino first, .h is included, .cpp/.c compiled as separate TUs)</label>
+      <div class="lib-tools" id="tab-bar" data-testid="tab-bar"></div>
+      <label for="source">Sketch source (example or custom)</label>
+      <textarea id="source" spellcheck="false">// The setup function runs once when you press reset or power the board
+void setup() {
+  // Initialize the built-in LED pin as an output
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+// The loop function runs over and over again forever
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);  // Turn the LED on
+  delay(1000);                      // Wait for 1000 milliseconds (1 second)
+  digitalWrite(LED_BUILTIN, LOW);   // Turn the LED off
+  delay(1000);                      // Wait for 1 second
+}
+</textarea>
+      <label for="fqbn" style="margin-top:10px">Board (derived from real packs + eval/m0 evidence)</label>
+      <select id="fqbn"></select>
+      <div class="controls">
+        <div style="flex:1"><label for="example">Example sketch</label>
+          <select id="example"></select>
+        </div>
+        <button type="button" class="btn2" id="build-firmware">Build board firmware</button>
+        <span class="pill" id="status">idle</span>
+        <span class="pill" id="fqbn-status">loading</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-meta"><span id="progress-detail">ready</span><span id="progress-percent">0%</span></div>
+      </div>
+      <div id="board-options" class="board-options"></div>
+      <dl class="kv-compact" id="fqbn-details">
+        <dt>family</dt><dd id="d-family">—</dd>
+        <dt>mode</dt><dd id="d-mode">—</dd>
+        <dt>core pack</dt><dd id="d-core">—</dd>
+        <dt>pack bytes</dt><dd id="d-bytes">—</dd>
+        <dt>sha256</dt><dd id="d-sha">—</dd>
+        <dt>flagsHash</dt><dd id="d-flags">—</dd>
+        <dt>limits</dt><dd id="d-limits">—</dd>
+        <dt>evidence</dt><dd id="d-evidence">—</dd>
+      </dl>
+      <p class="note" id="fqbn-note">—</p>
+      <p class="subtle" id="draft-note"></p>
+    </div>
+
+    <div class="card" id="libraries-card">
+      <h2>Library manager · selected FQBN</h2>
+      <div class="lib-tools">
+        <input id="lib-filter" type="text" placeholder="filter libraries by name">
+        <label class="subtle" style="display:flex;gap:5px;align-items:center;margin:0">
+          <input type="checkbox" id="lib-applicable-only"> Show applicable only
+        </label>
+        <span class="subtle" id="lib-count">—</span>
+      </div>
+      <div class="lib-list" id="lib-list"><p class="empty">Loading library manifest…</p></div>
+      <p class="subtle">Checked packed libraries are mounted from their immutable verified packs at build time.
+        “not-packed” means the catalog/top-50 lists the library but no verified pack exists here;
+        “not-applicable” means that version is not packed for this board family/flagsHash.</p>
+      <h2 style="margin-top:14px">Upload a library ZIP</h2>
+      <div class="lib-tools">
+        <input type="file" id="zip-file" accept=".zip">
+        <textarea id="manifest" rows="2" placeholder="zip:sha256:<64 hex chars>" spellcheck="false" style="min-height:52px;flex:1"></textarea>
+        <button type="button" class="btn2" id="resolve" disabled>Verify &amp; add ZIP</button>
+        <button type="button" class="btn2" id="zip-run" disabled>Build ZIP library TU</button>
+      </div>
+      <div id="named-error" hidden></div>
+      <dl class="kv-compact">
+        <dt>zip sha</dt><dd id="zip-hash">—</dd>
+        <dt>resolved</dt><dd id="resolved-name">—</dd>
+        <dt>contents</dt><dd id="resolved-files">—</dd>
+        <dt>cache key</dt><dd id="cache-key">—</dd>
+        <dt>object TU</dt><dd id="obj-tu">—</dd>
+        <dt>object bytes</dt><dd id="obj-size">—</dd>
+        <dt>object sha</dt><dd id="obj-sha">—</dd>
+        <dt>object cache</dt><dd id="obj-cache">—</dd>
+      </dl>
+      <p class="subtle">ZIPs are verified with WebCrypto SHA-256 before decompression, stored in IndexedDB
+        (not just memory), and survive a reload. A selected ZIP contributes its headers and unmodified
+        source TUs to the build with the board's own plan argv.</p>
+    </div>
+  </section>
+  <section>
+    <div class="card">
+      <h2>Cache status</h2>
+      <dl class="kv" id="cache-status">
+        <dt>clang.wasm</dt><dd id="cache-clang">not loaded</dd>
+        <dt>source</dt><dd id="cache-source">—</dd>
+        <dt>compile steps</dt><dd id="cache-steps">—</dd>
+        <dt>module</dt><dd id="cache-module">—</dd>
+        <dt>VFS</dt><dd id="cache-vfs">—</dd>
+        <dt>packs</dt><dd id="cache-packs">—</dd>
+        <dt>sysroot</dt><dd id="cache-sysroot">—</dd>
+        <dt>WASI</dt><dd id="cache-wasi">—</dd>
+      </dl>
+    </div>
+    <div class="card artifact" id="artifact">
+      <h2>Artifact · <span id="artifact-name">sketch.elf</span> <span class="pill ok" id="artifact-badge">ELF</span></h2>
+      <dl class="kv">
+        <dt>size</dt><dd id="artifact-size">—</dd>
+        <dt>sha256</dt><dd id="artifact-sha" class="sha">—</dd>
+        <dt>magic</dt><dd id="artifact-magic">—</dd>
+      </dl>
+    </div>
+    <div class="card artifact" id="merged-artifact">
+      <h2>Merged image · <span id="merged-name">merged.bin</span> <span class="pill ok">BIN</span></h2>
+      <dl class="kv">
+        <dt>size</dt><dd id="merged-size">—</dd>
+        <dt>sha256</dt><dd id="merged-sha" class="sha">—</dd>
+        <dt>magic</dt><dd id="merged-magic">—</dd>
+        <dt>app.bin</dt><dd id="merged-app">—</dd>
+      </dl>
+    </div>
+    <div class="card" id="fs-card">
+      <h2>ESP32 data / filesystem files</h2>
+      <div class="lib-tools">
+        <input type="file" id="fs-file" multiple>
+        <button type="button" class="btn2" id="fs-demo">Load demo file set</button>
+      </div>
+      <div id="fs-list" class="lib-list"></div>
+      <p class="subtle" id="fs-status">No data files. ESP32 filesystem images are selected by byte-identical file-set hash from harvested real mklittlefs evidence; unknown file sets are a named error.</p>
+    </div>
+    <div class="card">
+      <h2>Build log · step timings</h2>
+      <p class="empty" id="log-empty">No build yet.</p>
+      <div id="build-log"></div>
+    </div>
+    <div class="card">
+      <h2>arduino-cli style report</h2>
+      <div id="cli-output"><p class="empty">Run a build to see size report lines.</p></div>
+      <div class="controls">
+        <button type="button" class="btn2" id="download-all" disabled>Download all files (.zip)</button>
+        <button type="button" class="btn2" id="download-firmware" disabled>Download firmware</button>
+        <button type="button" class="btn2" id="download-elf" disabled>Download .elf</button>
+        <button type="button" class="btn2" id="download-merged" disabled>Download merged.bin</button>
+        <button type="button" class="btn2" id="download-fs" disabled hidden>Download filesystem</button>
+        <span class="pill" id="download-status">no artifact</span>
+      </div>
+      <p class="subtle">Report lines use the board limits measured in real arduino-cli reference logs
+        (or the installed real core's boards.txt). They are size accounting, not an L2 verdict.</p>
+    </div>
+  </section>
+</main>
+<div class="foot">All compile work runs in a fresh WebAssembly instance per step inside a module worker.
+  Failed builds print the exact tool stderr and discard any previous artifact.</div>
+<div id="docs-panel" hidden>
+  <div id="docs-nav"><button type="button" class="tab-btn" id="docs-close">Close docs</button></div>
+  <div id="docs-body"></div>
+</div>
+<script type="module" src="./app.js"></script>
+<script type="module" src="./docs-ui.js"></script>
+</body>
+</html>

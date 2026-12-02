@@ -1,0 +1,24 @@
+{
+  "schema": 2,
+  "purpose": "Hash-pinned REFERENCE toolchain for validating our WASI host only. This is NOT our clang-v1 build. The two files are vendored under toolchain/clang-v3/ solely as a bootstrap source for the fresh repository after the original Pages mirror was deleted; they remain unmodified third-party artifacts under their upstream licenses. Only clang.wasm and include.tgz are used; bundle.json is deliberately absent because its 286 headers duplicate include.tgz and its remaining /firmware payload had no license grant.",
+  "location": "/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3",
+  "symlink": "/tmp/opencode/reference-toolchain",
+  "bootstrapDir": "toolchain/clang-v3",
+  "bootstrapNote": "The Pages workflow copies these local bytes, verifies the pinned size/sha256, and publishes them to urlBase. The runtime still reads the Pages mirror; the vendored copy is not a second source of truth. The directory is excluded from the npm package.",
+  "urlBase": "https://danish9661.github.io/arduino-compiler-wasm/toolchain/clang-v3/",
+  "origin": "Original publication of the unmodified clang.wasm and include.tgz; mirrored here and never fetched at runtime or by deploy",
+  "mirrorNote": "GitHub Pages is our own storage. The Pages workflow both reads urlBase and publishes to it, so the first deploy after this change bootstraps from the already-live Pages copy; keep the local cache at `location` to rebuild without the network.",
+  "attribution": "ATTRIBUTION-clang-wasm.md, LICENSE-LLVM.txt, LICENSE-MIT-clang-headers.txt, LICENSE-wasi-libc.txt",
+  "files": [
+    {
+      "name": "clang.wasm",
+      "bytes": 80735841,
+      "sha256": "7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5"
+    },
+    {
+      "name": "include.tgz",
+      "bytes": 1111224,
+      "sha256": "0298d7c982208f1d78fb7b3cb39980fa993218858a4c7b7ec6ba19695fb31c1d"
+    }
+  ]
+}

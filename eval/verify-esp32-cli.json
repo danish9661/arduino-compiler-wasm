@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T13:01:52.512Z",
+  "banner": "NATIVE arduino-cli golden regeneration — no WASM/engine/L1/L2",
+  "note": "-g0 deterministic path; old debug golden superseded",
+  "method": "two deterministic -g0 builds per board; golden written from measured bytes",
+  "results": [
+    {
+      "board": "esp32",
+      "fqbn": "esp32:esp32:esp32",
+      "deterministic": true,
+      "buildDirs": [
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32-1",
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32-2"
+      ],
+      "goldenFile": "/home/danish1075/Pictures/wasm-compiler/eval/golden/esp32/esp32/blink/sha256.json",
+      "note": "-g0 deterministic path; old debug golden superseded",
+      "files": {
+        "sketch.ino.elf": {
+          "build1": "a023442733aca3eb5405c00043ba1a7986918a41174fba98d2e828f5a2bdbf93",
+          "build2": "a023442733aca3eb5405c00043ba1a7986918a41174fba98d2e828f5a2bdbf93",
+          "match": true,
+          "bytes": 5185416,
+          "bytesMatch": true
+        },
+        "sketch.ino.bin": {
+          "build1": "2be6bd1e3dadcc1ff4bf10d00445c11f7250f0d4f69d7dbc2d170f633df89daf",
+          "build2": "2be6bd1e3dadcc1ff4bf10d00445c11f7250f0d4f69d7dbc2d170f633df89daf",
+          "match": true,
+          "bytes": 285264,
+          "bytesMatch": true
+        },
+        "sketch.ino.merged.bin": {
+          "build1": "71d07c66d697bb367cc74e571e023e696e723283d4dff33a9bdc5bca96abe629",
+          "build2": "71d07c66d697bb367cc74e571e023e696e723283d4dff33a9bdc5bca96abe629",
+          "match": true,
+          "bytes": 4194304,
+          "bytesMatch": true
+        },
+        "sketch.ino.bootloader.bin": {
+          "build1": "f508dfe30f34c2490ec08caaa96f20dc2853f66a0a92f6fb759b205e82924f29",
+          "build2": "f508dfe30f34c2490ec08caaa96f20dc2853f66a0a92f6fb759b205e82924f29",
+          "match": true,
+          "bytes": 25024,
+          "bytesMatch": true
+        },
+        "sketch.ino.partitions.bin": {
+          "build1": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+          "build2": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+          "match": true,
+          "bytes": 3072,
+          "bytesMatch": true
+        },
+        "boot_app0.bin": {
+          "build1": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+          "build2": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+          "match": true,
+          "bytes": 8192,
+          "bytesMatch": true
+        }
+      },
+      "golden": {
+        "elf": "a023442733aca3eb5405c00043ba1a7986918a41174fba98d2e828f5a2bdbf93",
+        "appBin": "2be6bd1e3dadcc1ff4bf10d00445c11f7250f0d4f69d7dbc2d170f633df89daf",
+        "mergedBin": "71d07c66d697bb367cc74e571e023e696e723283d4dff33a9bdc5bca96abe629",
+        "bootloader": "f508dfe30f34c2490ec08caaa96f20dc2853f66a0a92f6fb759b205e82924f29",
+        "partitions": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+      }
+    },
+    {
+      "board": "esp32c3",
+      "fqbn": "esp32:esp32:esp32c3",
+      "deterministic": true,
+      "buildDirs": [
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32c3-1",
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32c3-2"
+      ],
+      "goldenFile": "/home/danish1075/Pictures/wasm-compiler/eval/golden/esp32/esp32c3/blink/sha256.json",
+      "note": "-g0 deterministic path; old debug golden superseded",
+      "files": {
+        "sketch.ino.elf": {
+          "build1": "206d4b966b52dad2dcfee8a74d0d603676184ca2fba26533ef8e8f4c540a4f19",
+          "build2": "206d4b966b52dad2dcfee8a74d0d603676184ca2fba26533ef8e8f4c540a4f19",
+          "match": true,
+          "bytes": 5902556,
+          "bytesMatch": true
+        },
+        "sketch.ino.bin": {
+          "build1": "67cb33600be04752438cd095ca47c0dc4db32eb471e7a93a24346b82d8939856",
+          "build2": "67cb33600be04752438cd095ca47c0dc4db32eb471e7a93a24346b82d8939856",
+          "match": true,
+          "bytes": 298880,
+          "bytesMatch": true
+        },
+        "sketch.ino.merged.bin": {
+          "build1": "b5fdec45c78eb1fa1a636401b05eb948d83986a85e190ce99df6f1b07aee8a42",
+          "build2": "b5fdec45c78eb1fa1a636401b05eb948d83986a85e190ce99df6f1b07aee8a42",
+          "match": true,
+          "bytes": 4194304,
+          "bytesMatch": true
+        },
+        "sketch.ino.bootloader.bin": {
+          "build1": "47f8c05bd1a66e6dc4b196c618b4fd37a4de652f3096c27a1bb86adb5c6d969b",
+          "build2": "47f8c05bd1a66e6dc4b196c618b4fd37a4de652f3096c27a1bb86adb5c6d969b",
+          "match": true,
+          "bytes": 19520,
+          "bytesMatch": true
+        },
+        "sketch.ino.partitions.bin": {
+          "build1": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+          "build2": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+          "match": true,
+          "bytes": 3072,
+          "bytesMatch": true
+        },
+        "boot_app0.bin": {
+          "build1": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+          "build2": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+          "match": true,
+          "bytes": 8192,
+          "bytesMatch": true
+        }
+      },
+      "golden": {
+        "elf": "206d4b966b52dad2dcfee8a74d0d603676184ca2fba26533ef8e8f4c540a4f19",
+        "appBin": "67cb33600be04752438cd095ca47c0dc4db32eb471e7a93a24346b82d8939856",
+        "mergedBin": "b5fdec45c78eb1fa1a636401b05eb948d83986a85e190ce99df6f1b07aee8a42",
+        "bootloader": "47f8c05bd1a66e6dc4b196c618b4fd37a4de652f3096c27a1bb86adb5c6d969b",
+        "partitions": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+      }
+    },
+    {
+      "board": "esp32s3",
+      "fqbn": "esp32:esp32:esp32s3",
+      "deterministic": true,
+      "buildDirs": [
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32s3-1",
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32s3-2"
+      ],
+      "goldenFile": "/home/danish1075/Pictures/wasm-compiler/eval/golden/esp32/esp32s3/blink/sha256.json",
+      "note": "-g0 deterministic path; old debug golden superseded",
+      "files": {
+        "sketch.ino.elf": {
+          "build1": "9429add0b174cd8ef201564c4f2afbb696e1178c84bc81282e5a4bbdce0dafc6",
+          "build2": "9429add0b174cd8ef201564c4f2afbb696e1178c84bc81282e5a4bbdce0dafc6",
+          "match": true,
+          "bytes": 6187572,
+          "bytesMatch": true
+        },
+        "sketch.ino.bin": {
+          "build1": "d55168b425f2ae0371010413f1a16e66d842c7a2cf6f813bf5038e4cbaa94f28",
+          "build2": "d55168b425f2ae0371010413f1a16e66d842c7a2cf6f813bf5038e4cbaa94f28",
+          "match": true,
+          "bytes": 313872,
+          "bytesMatch": true
+        },
+        "sketch.ino.merged.bin": {
+          "build1": "a559cc715655f92d0a22da97cdca7c86b5907f687d4e3db7c1cc2888417dba4f",
+          "build2": "a559cc715655f92d0a22da97cdca7c86b5907f687d4e3db7c1cc2888417dba4f",
+          "match": true,
+          "bytes": 4194304,
+          "bytesMatch": true
+        },
+        "sketch.ino.bootloader.bin": {
+          "build1": "cc521020f118145ddb9841692442976c0feda6c5969147d51fb64dca8e1e497d",
+          "build2": "cc521020f118145ddb9841692442976c0feda6c5969147d51fb64dca8e1e497d",
+          "match": true,
+          "bytes": 19984,
+          "bytesMatch": true
+        },
+        "sketch.ino.partitions.bin": {
+          "build1": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+          "build2": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+          "match": true,
+          "bytes": 3072,
+          "bytesMatch": true
+        },
+        "boot_app0.bin": {
+          "build1": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+          "build2": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+          "match": true,
+          "bytes": 8192,
+          "bytesMatch": true
+        }
+      },
+      "golden": {
+        "elf": "9429add0b174cd8ef201564c4f2afbb696e1178c84bc81282e5a4bbdce0dafc6",
+        "appBin": "d55168b425f2ae0371010413f1a16e66d842c7a2cf6f813bf5038e4cbaa94f28",
+        "mergedBin": "a559cc715655f92d0a22da97cdca7c86b5907f687d4e3db7c1cc2888417dba4f",
+        "bootloader": "cc521020f118145ddb9841692442976c0feda6c5969147d51fb64dca8e1e497d",
+        "partitions": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+      }
+    },
+    {
+      "board": "esp32c6",
+      "fqbn": "esp32:esp32:esp32c6",
+      "deterministic": true,
+      "buildDirs": [
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32c6-1",
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32c6-2"
+      ],
+      "goldenFile": "/home/danish1075/Pictures/wasm-compiler/eval/golden/esp32/esp32c6/blink/sha256.json",
+      "note": "-g0 deterministic path; old debug golden superseded",
+      "files": {
+        "sketch.ino.elf": {
+          "build1": "93ce89b2f5f949619f0a7543960040f3d0bd0503926728e621c4edab15754b40",
+          "build2": "93ce89b2f5f949619f0a7543960040f3d0bd0503926728e621c4edab15754b40",
+          "match": true,
+          "bytes": 5897504,
+          "bytesMatch": true
+        },
+        "sketch.ino.bin": {
+          "build1": "ad2c12d2511f7c01f9fd870a0a45b4d601a1fe2940393a70761c12ab4b1a90a2",
+          "build2": "ad2c12d2511f7c01f9fd870a0a45b4d601a1fe2940393a70761c12ab4b1a90a2",
+          "match": true,
+          "bytes": 276272,
+          "bytesMatch": true
+        },
+        "sketch.ino.merged.bin": {
+          "build1": "aecd0e1e5694087a202427fc44304ae013eb4f3b264d7f3637ddc2fe7c6fccb8",
+          "build2": "aecd0e1e5694087a202427fc44304ae013eb4f3b264d7f3637ddc2fe7c6fccb8",
+          "match": true,
+          "bytes": 4194304,
+          "bytesMatch": true
+        },
+        "sketch.ino.bootloader.bin": {
+          "build1": "c493007432054c421b946a05c4e4124eae969c357010ead9bc2f3249396f8123",
+          "build2": "c493007432054c421b946a05c4e4124eae969c357010ead9bc2f3249396f8123",
+          "match": true,
+          "bytes": 20976,
+          "bytesMatch": true
+        },
+        "sketch.ino.partitions.bin": {
+          "build1": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+          "build2": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+          "match": true,
+          "bytes": 3072,
+          "bytesMatch": true
+        },
+        "boot_app0.bin": {
+          "build1": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+          "build2": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+          "match": true,
+          "bytes": 8192,
+          "bytesMatch": true
+        }
+      },
+      "golden": {
+        "elf": "93ce89b2f5f949619f0a7543960040f3d0bd0503926728e621c4edab15754b40",
+        "appBin": "ad2c12d2511f7c01f9fd870a0a45b4d601a1fe2940393a70761c12ab4b1a90a2",
+        "mergedBin": "aecd0e1e5694087a202427fc44304ae013eb4f3b264d7f3637ddc2fe7c6fccb8",
+        "bootloader": "c493007432054c421b946a05c4e4124eae969c357010ead9bc2f3249396f8123",
+        "partitions": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+      }
+    }
+  ],
+  "reproducible": 4,
+  "total": 4,
+  "claims": {
+    "L1": "NOT CLAIMED",
+    "L2": "NOT CLAIMED",
+    "ready": false
+  }
+}

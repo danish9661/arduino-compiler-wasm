@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "source": "plan.md \u00a79.2 / \u00a79.5 and matrix.md needle vocabulary. Only tokens quoted verbatim in plan.md are used; no new needle names are invented. AVR-M0-CANARY and M0_ESP32_CANARY are real tokens captured from browser-built firmware in eval/adapters-avr/captured/browser-candidate and eval/l2-esp-emu/candidate.",
+  "quotedTokens": [
+    "PICOSWEEP_TICK",
+    "F4SWEEP_TICK",
+    "F1ADC_VAL:",
+    "DHT_READ",
+    "PICO_PIO_TICK",
+    "PICO_OLED_READY",
+    "AVR-M0-CANARY",
+    "M0_ESP32_CANARY"
+  ],
+  "sketches": {
+    "blink": [
+      "PICOSWEEP_TICK",
+      "F4SWEEP_TICK"
+    ],
+    "serial-echo": [],
+    "i2c-ssd1306": [
+      "PICO_OLED_READY"
+    ],
+    "max7219-spi": [],
+    "adc": [
+      "F1ADC_VAL:"
+    ],
+    "pwm-led": [
+      "PICO_PIO_TICK"
+    ],
+    "dht22": [
+      "DHT_READ"
+    ],
+    "ws2812": [],
+    "floating-point": [],
+    "string-heap": [],
+    "assembly": [],
+    "wifi-connect": []
+  },
+  "familyOverrides": {
+    "rp2040": {
+      "blink": [
+        "PICOSWEEP_TICK"
+      ],
+      "i2c-ssd1306": [
+        "PICO_OLED_READY"
+      ],
+      "pwm-led": [
+        "PICO_PIO_TICK"
+      ]
+    },
+    "stm32": {
+      "blink": [
+        "F4SWEEP_TICK"
+      ],
+      "adc": [
+        "F1ADC_VAL:"
+      ]
+    },
+    "avr": {
+      "blink": [
+        "AVR-M0-CANARY"
+      ]
+    },
+    "esp32": {
+      "blink": [
+        "M0_ESP32_CANARY"
+      ]
+    }
+  },
+  "status": {
+    "blink": "seeded",
+    "serial-echo": "pending",
+    "i2c-ssd1306": "seeded",
+    "max7219-spi": "pending",
+    "adc": "seeded",
+    "pwm-led": "seeded",
+    "dht22": "seeded",
+    "ws2812": "pending",
+    "floating-point": "pending",
+    "string-heap": "pending",
+    "assembly": "pending",
+    "wifi-connect": "pending"
+  },
+  "pending": {
+    "serial-echo": "plan \u00a79.2 specifies a byte-for-byte transcript but quotes no needle name; no matrix.md in this worktree",
+    "max7219-spi": "plan \u00a79.2 asserts host MAX7219 digits, not a named needle",
+    "ws2812": "plan \u00a79.2 asserts host NeoPixel (R,G,B) telemetry, not a named needle",
+    "floating-point": "plan \u00a79.2 asserts printed values equal the reference, not a named needle",
+    "string-heap": "plan \u00a79.2 asserts transcript + no crash, not a named needle",
+    "assembly": "plan \u00a79.2 asserts a transcript for the .S tab, not a named needle",
+    "wifi-connect": "plan \u00a79.2 names gateway DORA / 192.168.4.2 as host state, not an asserted needle"
+  },
+  "unseeded": [
+    "serial-echo",
+    "max7219-spi",
+    "ws2812",
+    "floating-point",
+    "string-heap",
+    "assembly",
+    "wifi-connect"
+  ],
+  "notes": [
+    "F1SWEEP_TICK was removed: it is not present in plan.md and would be an invented evidence token.",
+    "An empty needles array with status:pending is NOT a pass. eval/run.mjs refuses an L2 verdict for pending sketches even when serial.txt, telemetry.json and needles.json are present.",
+    "Needle values must be reused from matrix.md, never invented (plan \u00a79.2). Seed them here only when matrix.md evidence is available."
+  ]
+}

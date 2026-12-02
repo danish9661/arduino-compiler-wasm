@@ -1,0 +1,795 @@
+{
+  "schema": 1,
+  "slug": "stm32-nucleo64-nucleo-f411re",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+  "family": "stm32",
+  "coreVersion": "2.12.0",
+  "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+  "flagsSource": "docs/stm32-top50-store.md (library store flagsHash)",
+  "generatedAt": "2026-11-28T11:45:15.390Z",
+  "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
+  "counts": {
+    "packed": 66,
+    "installable-not-packed": 16,
+    "not-applicable-to-family": 18
+  },
+  "packedBytes": 12495119,
+  "packedNames": [
+    "EEPROM",
+    "SoftwareSerial",
+    "SPI",
+    "Wire",
+    "Servo",
+    "LiquidCrystal",
+    "Stepper",
+    "SD",
+    "FastLED",
+    "Adafruit NeoPixel",
+    "Adafruit GFX Library",
+    "Adafruit SSD1306",
+    "Adafruit BusIO",
+    "Adafruit Unified Sensor",
+    "DHT sensor library",
+    "PubSubClient",
+    "IRremote",
+    "U8g2",
+    "NeoPixelBus by Makuna",
+    "Adafruit BME280 Library",
+    "Adafruit BMP280 Library",
+    "Adafruit SHT31 Library",
+    "Adafruit MCP9808 Library",
+    "Adafruit ADS1X15",
+    "NewPing",
+    "OneWire",
+    "DallasTemperature",
+    "RTClib",
+    "Time",
+    "ArduinoHttpClient",
+    "Adafruit ILI9341",
+    "Adafruit ST7735 and ST7789 Library",
+    "SparkFun BME280",
+    "WiFi",
+    "Ethernet",
+    "ArduinoMqttClient",
+    "TinyGSM",
+    "ArduinoBearSSL",
+    "WebSockets",
+    "Adafruit MQTT Library",
+    "Adafruit FONA Library",
+    "Adafruit GPS Library",
+    "TinyGPSPlus",
+    "ArduinoOTA",
+    "DS3231",
+    "TFT_eSPI",
+    "SimpleTimer",
+    "AccelStepper",
+    "Adafruit PWM Servo Driver Library",
+    "Keypad",
+    "Bounce2",
+    "TM1637",
+    "LedControl",
+    "CircularBuffer",
+    "Adafruit DotStar",
+    "WS2812FX",
+    "Adafruit MPU6050",
+    "Adafruit LIS3DH",
+    "Adafruit TSL2591 Library",
+    "Adafruit APDS9960 Library",
+    "Adafruit BNO055",
+    "Adafruit BME680 Library",
+    "Adafruit VEML7700 Library"
+  ],
+  "failures": [
+    {
+      "rank": 17,
+      "name": "ArduinoJson",
+      "version": "7.4.3",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: ck100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 20,
+      "name": "U8glib",
+      "version": "1.19.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 30,
+      "name": "CapacitiveSensor",
+      "version": "0.5.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h: ~~~~~~~\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 31,
+      "name": "TimerOne",
+      "version": "1.1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: 00-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 32,
+      "name": "TimerThree",
+      "version": "1.1.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: tm/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 33,
+      "name": "EnableInterrupt",
+      "version": "1.1.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: cleo-f411re/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 45,
+      "name": "Adafruit PN532 Library",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 48,
+      "name": "Sensirion SHT31",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 49,
+      "name": "Arduino Modbus",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 50,
+      "name": "Arduino MQTT",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 53,
+      "name": "ArduinoBLE",
+      "version": "2.1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 55,
+      "name": "WiFi101",
+      "version": "0.16.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h"
+    },
+    {
+      "rank": 59,
+      "name": "ArduinoIoTCloud",
+      "version": "2.10.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: stm/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 67,
+      "name": "Blynk",
+      "version": "1.4.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: ees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 76,
+      "name": "SdFat",
+      "version": "2.3.1",
+      "reason": "Installed/pinned library exists but no real pack: arduino-cli lib install SdFat@2.3.1 failed: Error installing SdFat: Library 'SdFat@2.3.1' not found\n"
+    },
+    {
+      "rank": 79,
+      "name": "lvgl",
+      "version": "9.6.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: trees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 80,
+      "name": "MsTimer2",
+      "version": "1.1.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: r2.ino:3:\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 85,
+      "name": "Encoder",
+      "version": "1.4.4",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: orktrees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 90,
+      "name": "Streaming",
+      "version": "6.3.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h"
+    }
+  ],
+  "rows": [
+    {
+      "rank": 1,
+      "name": "EEPROM",
+      "status": "packed",
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 2,
+      "name": "HID",
+      "status": "not-applicable-to-family",
+      "reason": "AVR USB HID library; STM32 HID lives in the core USBDevice library, not this AVR library."
+    },
+    {
+      "rank": 3,
+      "name": "SoftwareSerial",
+      "status": "packed",
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 4,
+      "name": "SPI",
+      "status": "packed"
+    },
+    {
+      "rank": 5,
+      "name": "Wire",
+      "status": "packed"
+    },
+    {
+      "rank": 6,
+      "name": "Servo",
+      "status": "packed",
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 7,
+      "name": "LiquidCrystal",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 8,
+      "name": "Stepper",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 9,
+      "name": "SD",
+      "status": "packed",
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 10,
+      "name": "FastLED",
+      "status": "packed",
+      "reason": "Real library pack: 36 GCC object(s), 2568 verbatim header(s); installed arduino-cli@3.10.10, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 11,
+      "name": "Adafruit NeoPixel",
+      "status": "packed",
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 12,
+      "name": "Adafruit GFX Library",
+      "status": "packed"
+    },
+    {
+      "rank": 13,
+      "name": "Adafruit SSD1306",
+      "status": "packed"
+    },
+    {
+      "rank": 14,
+      "name": "Adafruit BusIO",
+      "status": "packed"
+    },
+    {
+      "rank": 15,
+      "name": "Adafruit Unified Sensor",
+      "status": "packed",
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 16,
+      "name": "DHT sensor library",
+      "status": "packed",
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 17,
+      "name": "ArduinoJson",
+      "status": "packed",
+      "reason": "Real fix (missing config harvested from a documented example: the public header is ArduinoJson.h, not Configuration.hpp): unmodified ArduinoJson@7.4.3 installed by arduino-cli, real STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE canary compiled from documented ArduinoJson.h include, canonical pack verified offline; bytes/sha256 recomputed from the written pack. Filesystem/ABI evidence only; no L1/L2/ready claim."
+    },
+    {
+      "rank": 18,
+      "name": "PubSubClient",
+      "status": "packed",
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 19,
+      "name": "IRremote",
+      "status": "packed",
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 20,
+      "name": "U8glib",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 21,
+      "name": "U8g2",
+      "status": "packed",
+      "reason": "Real library pack: 134 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.36.19, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 22,
+      "name": "NeoPixelBus by Makuna",
+      "status": "packed",
+      "reason": "Real library pack: 26 GCC object(s), 132 verbatim header(s); installed arduino-cli@2.8.4, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 23,
+      "name": "Adafruit BME280 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 24,
+      "name": "Adafruit BMP280 Library",
+      "status": "packed",
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 25,
+      "name": "Adafruit SHT31 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 26,
+      "name": "Adafruit MCP9808 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 27,
+      "name": "Adafruit ADS1X15",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.6.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 28,
+      "name": "Adafruit Motor Shield V2",
+      "status": "not-applicable-to-family",
+      "reason": "Requires the Adafruit Motor Shield V2 hardware; not present on this board."
+    },
+    {
+      "rank": 29,
+      "name": "Adafruit Wave Shield",
+      "status": "not-applicable-to-family",
+      "reason": "Requires the Adafruit Wave Shield (AVR-oriented audio hardware)."
+    },
+    {
+      "rank": 30,
+      "name": "CapacitiveSensor",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h: ~~~~~~~\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 31,
+      "name": "TimerOne",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: 00-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 32,
+      "name": "TimerThree",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: tm/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 33,
+      "name": "EnableInterrupt",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: cleo-f411re/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 34,
+      "name": "NewPing",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.9.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 35,
+      "name": "OneWire",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.3.8, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 36,
+      "name": "DallasTemperature",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@4.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 37,
+      "name": "RTClib",
+      "status": "packed",
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 38,
+      "name": "Time",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 39,
+      "name": "ArduinoHttpClient",
+      "status": "packed",
+      "reason": "Real library pack: 5 GCC object(s), 7 verbatim header(s); installed arduino-cli@0.6.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 40,
+      "name": "WiFiNINA",
+      "status": "not-applicable-to-family",
+      "reason": "Requires an NINA WiFi module/shield; NUCLEO_F411RE has no such radio."
+    },
+    {
+      "rank": 41,
+      "name": "WiFiEsp",
+      "status": "not-applicable-to-family",
+      "reason": "Requires an ESP8266 WiFi shield; NUCLEO_F411RE has no such radio."
+    },
+    {
+      "rank": 42,
+      "name": "Adafruit ILI9341",
+      "status": "packed",
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 43,
+      "name": "Adafruit ST7735 and ST7789 Library",
+      "status": "packed",
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 44,
+      "name": "Adafruit RGB LCD Shield Library",
+      "status": "not-applicable-to-family",
+      "reason": "Requires the Adafruit RGB LCD Shield hardware."
+    },
+    {
+      "rank": 45,
+      "name": "Adafruit PN532 Library",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 46,
+      "name": "Adafruit VS1053 Library",
+      "status": "not-applicable-to-family",
+      "reason": "Requires a VS1053 audio breakout; not present on this board."
+    },
+    {
+      "rank": 47,
+      "name": "SparkFun BME280",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.11, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 48,
+      "name": "Sensirion SHT31",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 49,
+      "name": "Arduino Modbus",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 50,
+      "name": "Arduino MQTT",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 51,
+      "name": "WiFi",
+      "status": "packed",
+      "reason": "Real library pack: 7 GCC object(s), 159 verbatim header(s); installed arduino-cli@1.2.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 52,
+      "name": "Ethernet",
+      "status": "packed",
+      "reason": "Real library pack: 8 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 53,
+      "name": "ArduinoBLE",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 54,
+      "name": "ArduinoMqttClient",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@0.1.8, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 55,
+      "name": "WiFi101",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h"
+    },
+    {
+      "rank": 56,
+      "name": "WiFiManager",
+      "status": "not-applicable-to-family",
+      "reason": "Exact-name index entry 'WiFiManager' version 2.0.17 declares architectures [esp8266, esp32], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred."
+    },
+    {
+      "rank": 57,
+      "name": "GSM",
+      "status": "not-applicable-to-family",
+      "reason": "Exact-name index entry 'GSM' version 1.0.6 declares architectures [avr], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred."
+    },
+    {
+      "rank": 58,
+      "name": "TinyGSM",
+      "status": "packed",
+      "reason": "Real library pack: 0 GCC object(s), 20 verbatim header(s); installed arduino-cli@0.10.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 59,
+      "name": "ArduinoIoTCloud",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: stm/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 60,
+      "name": "ArduinoECCX08",
+      "status": "not-applicable-to-family",
+      "reason": "Exact-name index entry 'ArduinoECCX08' version 1.4.1 declares architectures [samd, megaavr, mbed, mbed_nano, mbed_portenta, mbed_opta, mbed_giga, esp32, zephyr_main], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred."
+    },
+    {
+      "rank": 61,
+      "name": "ArduinoBearSSL",
+      "status": "packed",
+      "reason": "Real library pack: 287 GCC object(s), 26 verbatim header(s); installed arduino-cli@1.8.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 62,
+      "name": "WebSockets",
+      "status": "packed",
+      "reason": "Real library pack: 7 GCC object(s), 11 verbatim header(s); installed arduino-cli@2.7.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 63,
+      "name": "ESPAsyncWebServer",
+      "status": "not-applicable-to-family",
+      "reason": "Exact-name index entry 'ESPAsyncWebServer' version 3.1.0 declares architectures [esp8266, esp32], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred."
+    },
+    {
+      "rank": 64,
+      "name": "AsyncTCP",
+      "status": "not-applicable-to-family",
+      "reason": "Exact-name index entry 'AsyncTCP' version 1.1.4 declares architectures [esp32], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred."
+    },
+    {
+      "rank": 65,
+      "name": "AsyncMqttClient",
+      "status": "not-applicable-to-family",
+      "reason": "Exact-name index entry 'AsyncMqttClient' version 0.9.0 declares architectures [esp8266, esp32], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred."
+    },
+    {
+      "rank": 66,
+      "name": "ThingSpeak",
+      "status": "not-applicable-to-family",
+      "reason": "Exact-name index entry 'ThingSpeak' version 2.1.1 declares architectures [avr, esp8266, sam, samd, esp32, megaavr, renesas, renesas_portenta, renesas_uno, rp2040, rp2350], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred."
+    },
+    {
+      "rank": 67,
+      "name": "Blynk",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: ees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 68,
+      "name": "Adafruit MQTT Library",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 69,
+      "name": "Adafruit FONA Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 70,
+      "name": "Adafruit GPS Library",
+      "status": "packed",
+      "reason": "Real library pack: 6 GCC object(s), 9 verbatim header(s); installed arduino-cli@1.9.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 71,
+      "name": "TinyGPSPlus",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.0.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 72,
+      "name": "NeoGPS",
+      "status": "not-applicable-to-family",
+      "reason": "Exact-name index entry 'NeoGPS' version 4.2.9 declares architectures [avr, samd, sam, esp8266, arc32, esp32], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred."
+    },
+    {
+      "rank": 73,
+      "name": "RTCZero",
+      "status": "not-applicable-to-family",
+      "reason": "Exact-name index entry 'RTCZero' version 1.6.0 declares architectures [samd], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred."
+    },
+    {
+      "rank": 74,
+      "name": "Arduino Low Power",
+      "status": "not-applicable-to-family",
+      "reason": "Exact-name index entry 'Arduino Low Power' version 1.2.2 declares architectures [samd, nrf52], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred."
+    },
+    {
+      "rank": 75,
+      "name": "ArduinoOTA",
+      "status": "packed",
+      "reason": "Real library pack: 11 GCC object(s), 15 verbatim header(s); installed arduino-cli@1.1.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 76,
+      "name": "SdFat",
+      "status": "packed",
+      "reason": "Real fix (wrong pinned version (2.3.1 has no Library Manager entry; correct pin 2.3.0 compiles)): unmodified SdFat@2.3.0 installed by arduino-cli, real STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE canary compiled from documented SdFat.h include, canonical pack verified offline; bytes/sha256 recomputed from the written pack. Filesystem/ABI evidence only; no L1/L2/ready claim."
+    },
+    {
+      "rank": 77,
+      "name": "DS3231",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 78,
+      "name": "TFT_eSPI",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 236 verbatim header(s); installed arduino-cli@2.5.43, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 79,
+      "name": "lvgl",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: trees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 80,
+      "name": "MsTimer2",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: r2.ino:3:\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 81,
+      "name": "SimpleTimer",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 82,
+      "name": "AccelStepper",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.64.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 83,
+      "name": "Adafruit PWM Servo Driver Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 84,
+      "name": "Keypad",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@3.1.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 85,
+      "name": "Encoder",
+      "status": "installable-not-packed",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: orktrees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 86,
+      "name": "Bounce2",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.71.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 87,
+      "name": "AltSoftSerial",
+      "status": "not-applicable-to-family",
+      "reason": "Exact-name index entry 'AltSoftSerial' version 1.4.0 declares architectures [avr], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred."
+    },
+    {
+      "rank": 88,
+      "name": "TM1637",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 89,
+      "name": "LedControl",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 90,
+      "name": "Streaming",
+      "status": "packed",
+      "reason": "Real fix (missing config harvested from a documented example: the library header is Streaming.h, not Arduino.h): unmodified Streaming@6.3.0 installed by arduino-cli, real STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE canary compiled from documented Streaming.h include, canonical pack verified offline; bytes/sha256 recomputed from the written pack. Filesystem/ABI evidence only; no L1/L2/ready claim."
+    },
+    {
+      "rank": 91,
+      "name": "CircularBuffer",
+      "status": "packed",
+      "reason": "Real library pack: 0 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 92,
+      "name": "Adafruit DotStar",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.5, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 93,
+      "name": "WS2812FX",
+      "status": "packed",
+      "reason": "Real library pack: 3 GCC object(s), 21 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 94,
+      "name": "Adafruit MPU6050",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.9, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 95,
+      "name": "Adafruit LIS3DH",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 96,
+      "name": "Adafruit TSL2591 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 97,
+      "name": "Adafruit APDS9960 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 98,
+      "name": "Adafruit BNO055",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 99,
+      "name": "Adafruit BME680 Library",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 100,
+      "name": "Adafruit VEML7700 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    }
+  ]
+}

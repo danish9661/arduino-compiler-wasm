@@ -1,0 +1,2 @@
+/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/multilib/build/reference/core/_freertos.cpp.o: \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/_freertos.cpp

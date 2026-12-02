@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "family": "avr",
+  "fqbn": "arduino:avr:uno",
+  "cliVersion": "arduino-cli  Version: 1.5.1 Commit: 01f3d4f2b Date: 2026-06-05T10:22:17Z",
+  "toolchain": {
+    "clang": "/usr/bin/clang++",
+    "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld",
+    "objcopy": "/usr/bin/llvm-objcopy",
+    "avrSize": "/home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-size"
+  },
+  "honesty": "L1 build evidence only. No engine, no serial/telemetry: L2 NOT claimed; ready=false.",
+  "librariesUsed": 9,
+  "libraries": [
+    {
+      "library": "Wire",
+      "version": "1.0",
+      "role": "used",
+      "storeKey": "Wire@1.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "packPath": "dist/library-store/Wire@1.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "8d89a590cd057051d457c3b7df08aca34e78d61e94f12e9c5c97b9b1ebefc76c",
+      "packBytes": 16651,
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerDir": "include/Wire",
+      "objects": [
+        "obj/Wire/Wire.cpp.o",
+        "obj/Wire/utility/twi.c.o"
+      ]
+    },
+    {
+      "library": "SPI",
+      "version": "1.0",
+      "role": "used",
+      "storeKey": "SPI@1.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "packPath": "dist/library-store/SPI@1.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "1418069cd9fd948ff25d17653b053ae15f07829ea865b71afaeeb6bb3868743c",
+      "packBytes": 7174,
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerDir": "include/SPI",
+      "objects": [
+        "obj/SPI/SPI.cpp.o"
+      ]
+    },
+    {
+      "library": "EEPROM",
+      "version": "2.0",
+      "role": "used",
+      "storeKey": "EEPROM@2.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "packPath": "dist/library-store/EEPROM@2.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "8b1d03cf47ef7b7b53004f9a8c3377aadd812610e30c5dc27b32c3a5eb075205",
+      "packBytes": 3374,
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerDir": "include/EEPROM",
+      "objects": []
+    },
+    {
+      "library": "SoftwareSerial",
+      "version": "1.0",
+      "role": "used",
+      "storeKey": "SoftwareSerial@1.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "packPath": "dist/library-store/SoftwareSerial@1.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "042f4e3e8fda6a81bf1816673a4532f119f5f971e56de2ed849d97de63b276a1",
+      "packBytes": 9614,
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerDir": "include/SoftwareSerial",
+      "objects": [
+        "obj/SoftwareSerial/SoftwareSerial.cpp.o"
+      ]
+    },
+    {
+      "library": "Servo",
+      "version": "1.3.0",
+      "role": "used",
+      "storeKey": "Servo@1.3.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "packPath": "dist/library-store/Servo@1.3.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "e0683c885eef327085b3a354106db3c28acf96ed604a81bc4d3b78f47fa6c488",
+      "packBytes": 7139,
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerDir": "include/Servo",
+      "objects": [
+        "obj/Servo/avr/Servo.cpp.o"
+      ]
+    },
+    {
+      "library": "Stepper",
+      "version": "1.1.3",
+      "role": "used",
+      "storeKey": "Stepper@1.1.3@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "packPath": "dist/library-store/Stepper@1.1.3@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "da3a5e496b8edb0c4aac1ae437ed500c1cb87e5c47851f616e48cb1a9ce9f372",
+      "packBytes": 6044,
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerDir": "include/Stepper",
+      "objects": [
+        "obj/Stepper/Stepper.cpp.o"
+      ]
+    },
+    {
+      "library": "LiquidCrystal",
+      "version": "1.0.7",
+      "role": "used",
+      "storeKey": "LiquidCrystal@1.0.7@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "packPath": "dist/library-store/LiquidCrystal@1.0.7@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "83827d13cc4896c7aa981c22da52fcd5be57c86394aa524d9d2ba9ba185f4188",
+      "packBytes": 7651,
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerDir": "include/LiquidCrystal",
+      "objects": [
+        "obj/LiquidCrystal/LiquidCrystal.cpp.o"
+      ]
+    },
+    {
+      "library": "Adafruit NeoPixel",
+      "version": "1.15.5",
+      "role": "used",
+      "storeKey": "Adafruit NeoPixel@1.15.5@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "packPath": "dist/library-store/Adafruit NeoPixel@1.15.5@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "58b2af97ee36b42b88117094a19aaaf3be38d56f353e55615b44ef709841956e",
+      "packBytes": 42140,
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerDir": "include/Adafruit NeoPixel",
+      "objects": [
+        "obj/Adafruit NeoPixel/Adafruit_NeoPixel.cpp.o"
+      ]
+    },
+    {
+      "library": "Adafruit SSD1306",
+      "version": "2.5.17",
+      "role": "used",
+      "storeKey": "Adafruit SSD1306@2.5.17@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "packPath": "dist/library-store/Adafruit SSD1306@2.5.17@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "29edcbd16e859f13e85c1e2c2a11350f0822ab17f138ecff5cd167a673df8741",
+      "packBytes": 22375,
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerDir": "include/Adafruit SSD1306",
+      "objects": [
+        "obj/Adafruit SSD1306/Adafruit_SSD1306.cpp.o"
+      ]
+    },
+    {
+      "library": "Adafruit GFX Library",
+      "version": "1.12.6",
+      "role": "dependency",
+      "storeKey": "Adafruit GFX Library@1.12.6@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "packPath": "dist/library-store/Adafruit GFX Library@1.12.6@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "14c62f933fc5e307ed04b3a534babf9eba2238cb6b53adf20fcdfdab3978194c",
+      "packBytes": 325168,
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerDir": "include/Adafruit GFX Library",
+      "objects": [
+        "obj/Adafruit GFX Library/Adafruit_GFX.cpp.o",
+        "obj/Adafruit GFX Library/Adafruit_GrayOLED.cpp.o",
+        "obj/Adafruit GFX Library/Adafruit_SPITFT.cpp.o"
+      ]
+    },
+    {
+      "library": "Adafruit BusIO",
+      "version": "1.17.4",
+      "role": "dependency",
+      "storeKey": "Adafruit BusIO@1.17.4@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "packPath": "dist/library-store/Adafruit BusIO@1.17.4@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "36a91e1d025a6824bb76f8d34bfe7d7944e12321383bb8577918923fc41fa886",
+      "packBytes": 19395,
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerDir": "include/Adafruit BusIO",
+      "objects": [
+        "obj/Adafruit BusIO/Adafruit_BusIO_Register.cpp.o",
+        "obj/Adafruit BusIO/Adafruit_GenericDevice.cpp.o",
+        "obj/Adafruit BusIO/Adafruit_I2CDevice.cpp.o",
+        "obj/Adafruit BusIO/Adafruit_SPIDevice.cpp.o"
+      ]
+    }
+  ],
+  "l2": "not_claimed (no engine)",
+  "ready": false,
+  "core": {
+    "packPath": "dist/packs/cores/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+    "packSha256": "c4c2bd78accec627fb0082d5b1fc318448e7c33d0d5888e29b05492fa73ad224",
+    "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+    "verified": true
+  },
+  "commands": {
+    "gccReference": "arduino-cli -b arduino:avr:uno /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/biglibs --build-path /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/reference",
+    "gccNoLto": "arduino-cli -b arduino:avr:uno /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/biglibs --build-path /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/nolto --build-property compiler.c.flags=-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD --build-property compiler.cpp.flags=-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD --build-property compiler.S.flags=-c -g -x assembler-with-cpp -MMD --build-property compiler.c.elf.flags=-w -Os -g -Wl,--gc-sections",
+    "clang": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/nolto/sketch/biglibs.ino.cpp -o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/candidate/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -I /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/core-pack/include/core -I /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/core-pack/include/variant -isystem /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/core-pack/include/system -I /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/include-shim -I /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Wire_1.0/lib-pack/include/Wire -I /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/SPI_1.0/lib-pack/include/SPI -I /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/EEPROM_2.0/lib-pack/include/EEPROM -I /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/SoftwareSerial_1.0/lib-pack/include/SoftwareSerial -I /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Servo_1.3.0/lib-pack/include/Servo -I /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Stepper_1.1.3/lib-pack/include/Stepper -I /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/LiquidCrystal_1.0.7/lib-pack/include/LiquidCrystal -I /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Adafruit_NeoPixel_1.15.5/lib-pack/include/Adafruit NeoPixel -I /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Adafruit_SSD1306_2.5.17/lib-pack/include/Adafruit SSD1306 -I /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Adafruit_GFX_Library_1.12.6/lib-pack/include/Adafruit GFX Library -I /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Adafruit_BusIO_1.17.4/lib-pack/include/Adafruit BusIO",
+    "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/core-pack/link/avr5.xn --gc-sections -Tdata 0x800100 /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/core-pack/link/crtatmega328p.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/candidate/sketch.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Wire_1.0/lib-pack/obj/Wire/Wire.cpp.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Wire_1.0/lib-pack/obj/Wire/utility/twi.c.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/SPI_1.0/lib-pack/obj/SPI/SPI.cpp.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/SoftwareSerial_1.0/lib-pack/obj/SoftwareSerial/SoftwareSerial.cpp.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Servo_1.3.0/lib-pack/obj/Servo/avr/Servo.cpp.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Stepper_1.1.3/lib-pack/obj/Stepper/Stepper.cpp.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/LiquidCrystal_1.0.7/lib-pack/obj/LiquidCrystal/LiquidCrystal.cpp.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Adafruit_NeoPixel_1.15.5/lib-pack/obj/Adafruit NeoPixel/Adafruit_NeoPixel.cpp.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Adafruit_SSD1306_2.5.17/lib-pack/obj/Adafruit SSD1306/Adafruit_SSD1306.cpp.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Adafruit_GFX_Library_1.12.6/lib-pack/obj/Adafruit GFX Library/Adafruit_GFX.cpp.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Adafruit_GFX_Library_1.12.6/lib-pack/obj/Adafruit GFX Library/Adafruit_GrayOLED.cpp.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Adafruit_GFX_Library_1.12.6/lib-pack/obj/Adafruit GFX Library/Adafruit_SPITFT.cpp.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Adafruit_BusIO_1.17.4/lib-pack/obj/Adafruit BusIO/Adafruit_BusIO_Register.cpp.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Adafruit_BusIO_1.17.4/lib-pack/obj/Adafruit BusIO/Adafruit_GenericDevice.cpp.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Adafruit_BusIO_1.17.4/lib-pack/obj/Adafruit BusIO/Adafruit_I2CDevice.cpp.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/Adafruit_BusIO_1.17.4/lib-pack/obj/Adafruit BusIO/Adafruit_SPIDevice.cpp.o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/core-pack/obj/core.a /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/core-pack/link/libm.a /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/core-pack/link/libc.a /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/core-pack/link/libgcc.a /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/core-pack/link/libatmega328p.a -o /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/candidate/biglibs.elf",
+    "objcopy": "/usr/bin/llvm-objcopy -O ihex /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/candidate/biglibs.elf /home/danish1075/Pictures/wasm-worktrees/avr/eval/m0/avr/build/biglibs/candidate/biglibs.hex"
+  },
+  "compile": {
+    "gccReferenceExit": 0,
+    "gccNoLtoExit": 0,
+    "clangExit": 0
+  },
+  "link": {
+    "exit": 0,
+    "objcopyExit": 0,
+    "unresolved": {
+      "total": 1,
+      "strong": [],
+      "weak": [
+        "         w _Z14serialEventRunv"
+      ]
+    },
+    "stderr": [
+      "rust-lld: warning: cannot find entry symbol _start; not setting start address"
+    ]
+  },
+  "sizes": {
+    "gcc_reference": {
+      "data": {
+        "size": 162,
+        "addr": 8388864
+      },
+      "text": {
+        "size": 20224,
+        "addr": 0
+      },
+      "bss": {
+        "size": 503,
+        "addr": 8389026
+      },
+      "ram": 665
+    },
+    "clang_candidate": {
+      "text": {
+        "size": 19674,
+        "addr": 0
+      },
+      "data": {
+        "size": 154,
+        "addr": 8388864
+      },
+      "bss": {
+        "size": 497,
+        "addr": 8389018
+      },
+      "ram": 651
+    }
+  },
+  "deltas": {
+    "textBytes": -550,
+    "textPct": -2.72,
+    "dataBytes": -8,
+    "dataPct": -4.94,
+    "bssBytes": -6,
+    "bssPct": -1.19,
+    "ramBytes": -14,
+    "ramPct": -2.11,
+    "hexBytes": {
+      "gcc": 57360,
+      "clang": 55789
+    }
+  },
+  "hex": {
+    "path": "eval/m0/avr/build/biglibs/candidate/biglibs.hex",
+    "sha256": "88a1fde1c346966ec7741dc4057aa730c287253e9ae2fbd725f24497fe3dc833",
+    "bytes": 55789,
+    "gccSha256": "175eabbb0722d88de2b92569717eada23f279fdeb648c68b5c3dc283aed920ff"
+  },
+  "unoFlash": {
+    "used": 19828,
+    "limit": 32256,
+    "within": true
+  },
+  "l1": {
+    "verdict": "pass",
+    "band": "strong unresolved = 0; .text +25%/-10%; RAM +/-10%; flash <= 32256 bytes",
+    "inBand": true,
+    "withinFlash": true
+  }
+}

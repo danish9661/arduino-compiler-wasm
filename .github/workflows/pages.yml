@@ -1,0 +1,282 @@
+name: Deploy arduino-compiler-wasm to GitHub Pages
+
+on:
+  push:
+    branches: [main, md]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Assemble static site (same routes as web/dev-server.mjs)
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '::group::copy web UI'
+          mkdir -p site
+          cp -R web/. site/
+          # Pure engine modules are imported by the browser at /src/engine/*.
+          # They are the same files the npm package exposes, not a copy.
+          mkdir -p site/src
+          cp -R src/engine site/src/
+          # Test dependencies are not part of the published site.
+          rm -rf site/node_modules
+          echo '::endgroup::'
+
+          echo '::group::copy docs and evidence'
+          mkdir -p site/docs site/eval/m0 site/eval/report
+          cp -R docs/. site/docs/
+          cp README.md LICENSE THIRD_PARTY_NOTICES.md site/
+          cp eval/m0/*.json eval/m0/*.md site/eval/m0/ 2>/dev/null || true
+          cp -R eval/report/. site/eval/report/
+          echo '::endgroup::'
+
+          echo '::group::copy registry and packs'
+          cp data/fqbns.json site/fqbns.json
+          mkdir -p site/data site/libraries site/packs/main site/packs/esp32 site/toolchain/clang-v3
+          cp -R data/fqbns site/data/
+          # Engine data: core-library policy (fetched by the UI) and the
+          # generated catalog (read by the engine/API). The catalog is verified
+          # against the real pack files before the site is assembled.
+          cp data/core-libraries.json site/data/
+          node packs/build-library-index.mjs --check
+          cp libraries/index.json site/libraries/
+          cp -R dist site/packs/main/
+          # dist/ is also a build/test workspace. Only files that no browser
+          # route fetches are dropped; every pack reached by a manifest or the
+          # FQBN registry is published (including dist/pack100: 231 RP2040
+          # rows carry pack.path instead of pack.repoPath). Library-store
+          # duplicates are published once under site/packs/lib. Keep
+          # dist/packs100/stm32 and dist/stm32-libs/dist/named-fixes: FQBN
+          # manifests point at them. Pruned packs are published separately at
+          # site/packs/core, so drop the duplicate dist/packs/pruned tree.
+          #
+          # Honest size trims (all verified unreferenced by data/fqbns.json,
+          # web/board-runtime.json and every browser fetch):
+          #   .avr-pack-work/.golden-ref - compiler scratch dirs
+          #   packs/.work                - 52 MB of .o/.elf/.map/arduino-cli logs
+          #   cores/esp32/{esp32,esp32c3}/5f781b8360a3 - 50 MB alternate core
+          #     packs; the registry selects the cb661e7bf54c variants instead
+          #   cores/stm32/*/Nucleo_F429ZI + Nucleo_F401RE - not in the 14-board
+          #     registry or runtime (only in unpublished fqbns-extra.json)
+          #   gcc-fallback - published once below at /gcc-fallback/, not here
+          rm -rf site/packs/main/dist/.avr-pack-work \
+                 site/packs/main/dist/.golden-ref \
+                 site/packs/main/dist/packs/pruned \
+                 site/packs/main/dist/packs/.work \
+                 site/packs/main/dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32/5f781b8360a3 \
+                 site/packs/main/dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c3/5f781b8360a3 \
+                 site/packs/main/dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI/815cf0e8cd58 \
+                 site/packs/main/dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F401RE/76f1d1c5f585 \
+                 site/packs/main/dist/gcc-fallback
+          find site/packs/main/dist/library-store -name '*.tar.br' -delete 2>/dev/null || true
+          # 311 manifest rows reference the real GCC library packs under
+          # eval/pack100; they were never published, causing 404s on Pages.
+          mkdir -p site/packs/main/eval
+          cp -R eval/pack100 site/packs/main/eval/
+          cp -R web/assets/esp32/. site/packs/esp32/
+          echo '::endgroup::'
+
+          echo '::group::publish GCC fallback and ESP32 filesystem evidence routes'
+          # The browser asks for /gcc-fallback/catalog.json and
+          # /gcc-fallback/pack/<key>/pack.tar.gz, plus the harvested FS image
+          # and partition table. These were dev-server-only routes: derive
+          # them from the same pinned catalogs/JSON, never from invented bytes.
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const copy = (src, dest) => {
+            fs.mkdirSync(path.dirname(dest), { recursive: true });
+            fs.copyFileSync(src, dest);
+          };
+          const catalog = JSON.parse(fs.readFileSync('dist/gcc-fallback/catalog.json', 'utf8'));
+          copy('dist/gcc-fallback/catalog.json', 'site/gcc-fallback/catalog.json');
+          for (const [key, entry] of Object.entries(catalog.entries ?? {})) {
+            // The global transcode below turns this pinned .tar.br into the
+            // .tar.gz route the worker fetches; no hash or size is changed.
+            copy(entry.packPath, `site/gcc-fallback/pack/${key}/pack.tar.br`);
+          }
+          const fsSpec = JSON.parse(fs.readFileSync('web/esp32-fs.json', 'utf8'));
+          for (const entry of fsSpec.entries ?? []) {
+            const scheme = entry.scheme;
+            copy(path.join('web', entry.image.file), `site/esp32-fs/image/${scheme}.bin`);
+            copy(path.join('web', entry.partitionTable.file), `site/esp32-fs/partition-table/${scheme}.bin`);
+          }
+          NODE
+          echo '::endgroup::'
+
+          echo '::group::copy pruned core and library-store packs'
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const runtime = JSON.parse(fs.readFileSync('web/board-runtime.json', 'utf8'));
+          for (const b of runtime.boards ?? []) {
+            for (const p of b.packs ?? []) {
+              if (p.kind === 'pruned' && p.path) {
+                const dest = path.join('site/packs/core', p.key, 'pack.tar.br');
+                fs.mkdirSync(path.dirname(dest), { recursive: true });
+                fs.copyFileSync(p.path, dest);
+              }
+            }
+          }
+          const store = 'dist/library-store';
+          if (fs.existsSync(store)) {
+            for (const key of fs.readdirSync(store)) {
+              const src = path.join(store, key, 'pack.tar.br');
+              if (!fs.existsSync(src)) continue;
+              const dest = path.join('site/packs/lib', key, 'pack.tar.br');
+              fs.mkdirSync(path.dirname(dest), { recursive: true });
+              fs.copyFileSync(src, dest);
+            }
+          }
+          NODE
+          echo '::endgroup::'
+
+      - name: Serve packs as gzip (static hosts send no Content-Encoding)
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import zlib from 'node:zlib';
+          let n = 0;
+          const walk = (dir) => {
+            if (!fs.existsSync(dir)) return;
+            for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+              const p = path.join(dir, e.name);
+              if (e.isDirectory()) walk(p);
+              else if (p.endsWith('.tar.br')) {
+                const raw = fs.readFileSync(p);
+                const tar = zlib.brotliDecompressSync(raw);
+                if (new TextDecoder('latin1').decode(tar.subarray(257, 262)) !== 'ustar') {
+                  throw new Error(`${p}: not a USTAR after brotli decode`);
+                }
+                // Every browser decodes gzip natively; brotli does not work in
+                // DecompressionStream('br') in Chrome. Keep the source USTAR
+                // bytes intact - only the transport encoding changes.
+                fs.writeFileSync(p.replace(/\.tar\.br$/, '.tar.gz'), zlib.gzipSync(tar, { level: 6 }));
+                fs.unlinkSync(p);
+                n++;
+              }
+            }
+          };
+          walk('site');
+          console.log(`transcoded ${n} pack assets to raw gzip`);
+          NODE
+
+      - name: Fetch and verify pinned reference toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL_BASE=$(node -p "JSON.parse(require('fs').readFileSync('toolchain/reference-cache.json','utf8')).urlBase")
+          # The file list comes from the spec, never a hardcoded bundle entry.
+          mapfile -t FILES < <(node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const spec = JSON.parse(fs.readFileSync('toolchain/reference-cache.json', 'utf8'));
+          for (const f of spec.files) console.log(f.name);
+          NODE
+          )
+          if printf '%s\n' "${FILES[@]}" | grep -qx 'bundle.json'; then
+            echo "ERROR: bundle.json is not part of the published toolchain" >&2
+            exit 1
+          fi
+          BOOTSTRAP_DIR=$(node -p "JSON.parse(require('fs').readFileSync('toolchain/reference-cache.json','utf8')).bootstrapDir || ''")
+          for f in "${FILES[@]}"; do
+            if [ -n "$BOOTSTRAP_DIR" ] && [ -f "$BOOTSTRAP_DIR/$f" ]; then
+              echo "bootstrap $f from $BOOTSTRAP_DIR"
+              cp "$BOOTSTRAP_DIR/$f" "site/toolchain/clang-v3/$f"
+            else
+              echo "fetching $f"
+              curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors \
+                -A 'arduino-compiler-wasm CI' \
+                -o "site/toolchain/clang-v3/$f" "$URL_BASE/$f"
+            fi
+          done
+          # The license/attribution set travels with the published bytes.
+          cp toolchain/LICENSE-LLVM.txt \
+             toolchain/LICENSE-MIT-clang-headers.txt \
+             toolchain/LICENSE-wasi-libc.txt \
+             toolchain/ATTRIBUTION-clang-wasm.md \
+             site/toolchain/clang-v3/
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          const spec = JSON.parse(fs.readFileSync('toolchain/reference-cache.json', 'utf8'));
+          const dir = 'site/toolchain/clang-v3';
+          for (const f of spec.files) {
+            const p = `${dir}/${f.name}`;
+            const buf = fs.readFileSync(p);
+            const sha = crypto.createHash('sha256').update(buf).digest('hex');
+            if (sha !== f.sha256 || buf.length !== f.bytes) {
+              throw new Error(`${f.name}: hash/size mismatch (${sha}, ${buf.length})`);
+            }
+            console.log(`verified ${f.name} ${buf.length} B ${sha.slice(0, 12)}`);
+          }
+          if (fs.existsSync(`${dir}/bundle.json`)) {
+            throw new Error('bundle.json must not be published');
+          }
+          const allowed = new Set([
+            ...spec.files.map((f) => f.name),
+            'LICENSE-LLVM.txt',
+            'LICENSE-MIT-clang-headers.txt',
+            'LICENSE-wasi-libc.txt',
+            'ATTRIBUTION-clang-wasm.md',
+          ]);
+          for (const name of fs.readdirSync(dir)) {
+            if (!allowed.has(name)) throw new Error(`unexpected published toolchain file: ${name}`);
+          }
+          console.log(`toolchain: ${spec.files.length} pinned files, no bundle.json, licenses attached`);
+          NODE
+
+      - name: Refuse oversized site
+        shell: bash
+        run: |
+          # This is the exact tree uploaded by upload-pages-artifact. A full
+          # local reproduction of this assembly measured 997,730,571 bytes of
+          # file data (2,286 files) = 957 MB by du -sm; analytic re-computation
+          # of every brotli->gzip transcode agreed within 0.5%.
+          # That includes all 231 RP2040 pack100 rows, the GCC fallback pack
+          # and the ESP32 FS evidence bins, while dropping the unreferenced
+          # scratch/alternate-core trees above. A 1000 MiB ceiling keeps it
+          # inside GitHub Pages' 1 GB published-site limit with headroom and
+          # still refuses a runaway tree.
+          DU=$(du -sm site | cut -f1)
+          echo "site size: ${DU} MB"
+          if [ "$DU" -gt 1000 ]; then
+            echo "ERROR: site exceeds 1000 MB; trim assets before deploying" >&2
+            exit 1
+          fi
+
+      - uses: actions/configure-pages@v5
+        with:
+          # A fresh repository has no Pages site yet; let the workflow enable it.
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

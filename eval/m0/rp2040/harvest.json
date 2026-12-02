@@ -1,0 +1,107 @@
+{
+  "arduinoCli": "1.5.1",
+  "core": "rp2040:rp2040@6.0.0",
+  "fqbn": "rp2040:rp2040:rpipico",
+  "gcc": "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-g++",
+  "gccVersion": "arm-none-eabi-g++ (GCC) 16.1.0",
+  "targetDefines": [
+    "-DUSBD_PID=0x000a",
+    "-DUSBD_VID=0x2e8a",
+    "-DUSBD_MAX_POWER_MA=250",
+    "-DUSB_MANUFACTURER=\"Raspberry Pi\"",
+    "-DUSB_PRODUCT=\"Pico\"",
+    "-DLWIP_IPV6=0",
+    "-DLWIP_IPV4=1",
+    "-DLWIP_IGMP=1",
+    "-DLWIP_CHECKSUM_CTRL_PER_NETIF=1",
+    "-DFILE_COPY_CONSTRUCTOR_SELECT=FILE_COPY_CONSTRUCTOR_PUBLIC",
+    "-DUSE_UTF8_LONG_NAMES=1",
+    "-DDISABLE_FS_H_WARNING=1",
+    "-DARDUINO_VARIANT=\"rpipico\"",
+    "-DPICO_FLASH_SIZE_BYTES=2097152",
+    "-DFS_START=270528512",
+    "-DFS_END=270528512",
+    "-DF_CPU=200000000L",
+    "-DARDUINO=10607",
+    "-DARDUINO_RASPBERRY_PI_PICO",
+    "-DBOARD_NAME=\"RASPBERRY_PI_PICO\"",
+    "-DARDUINO_ARCH_RP2040",
+    "-DWIFICC=CYW43_COUNTRY_WORLDWIDE"
+  ],
+  "targetFlags": [
+    "-march=armv6-m",
+    "-mcpu=cortex-m0plus",
+    "-mthumb"
+  ],
+  "abiFlags": [
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-exceptions",
+    "-fno-rtti"
+  ],
+  "stdAndOpt": [
+    "-std=gnu++23",
+    "-Os"
+  ],
+  "responseFiles": [
+    "@/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/lib/platform_def.txt",
+    "@/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/lib/rp2040/platform_def.txt",
+    "@/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/lib/rp2040/platform_inc.txt",
+    "@/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/lib/core_inc.txt"
+  ],
+  "includeDirs": [
+    "-I",
+    "-iprefix/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/",
+    "-I/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/include",
+    "-I/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040",
+    "-I/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/variants/rpipico"
+  ],
+  "sysrootIncludeDirs": [
+    "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0",
+    "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/arm-none-eabi/thumb",
+    "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/backward",
+    "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/lib/gcc/arm-none-eabi/16.1.0/include",
+    "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/lib/gcc/arm-none-eabi/16.1.0/include-fixed",
+    "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/arm-none-eabi/include"
+  ],
+  "linkerScript": {
+    "generated": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/reference/memmap_default.ld",
+    "template": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/lib/rp2040/memmap_default.ld",
+    "sha256": "ed7c6f960186e518f796f5ee238d30041e45351d15742308f17756faa6c84024"
+  },
+  "boot2": {
+    "object": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/reference/boot2.o",
+    "bin": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/reference/boot2.bin",
+    "sha256": "a1408dd2691089af701a1cad19530c539064608566633b9619d15b40d0357b1e",
+    "bytes": 256
+  },
+  "coreArchive": {
+    "path": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/reference/core/core.a",
+    "bytes": 3813300,
+    "sha256": "470191134a6a20ca4ff54f9d3e593e57f9108c8dc6ed74644a9461820f0ffb3b"
+  },
+  "pinnedGccLibs": {
+    "libm": "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/arm-none-eabi/lib/thumb/libm.a",
+    "libc": "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/arm-none-eabi/lib/thumb/libc.a",
+    "libstdcxx": "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/arm-none-eabi/lib/thumb/libstdc++.a",
+    "libgcc": "/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/lib/gcc/arm-none-eabi/16.1.0/thumb/libgcc.a"
+  },
+  "buildOptions": {
+    "additionalFiles": "",
+    "compiler.optimization_flags": "",
+    "customBuildProperties": "",
+    "fqbn": "rp2040:rp2040:rpipico",
+    "hardwareFolders": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0,/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0",
+    "otherLibrariesFolders": "/home/danish1075/Arduino/libraries",
+    "sketchLocation": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/sketch"
+  },
+  "artifacts": {
+    "compileCommands": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/reference/compile_commands.json",
+    "compileCommandsTuCount": 189,
+    "generatedSketchCpp": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/reference/sketch/sketch.ino.cpp",
+    "referenceElf": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/reference/sketch.ino.elf",
+    "referenceBin": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/reference/sketch.ino.bin",
+    "referenceUf2": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/reference/sketch.ino.uf2",
+    "referenceMap": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/build/reference/sketch.ino.map"
+  }
+}

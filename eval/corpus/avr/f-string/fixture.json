@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "family": "avr",
+  "fqbn": "arduino:avr:uno",
+  "sketch": "f-string",
+  "path": "eval/corpus/avr/f-string/sketch.ino",
+  "needles": [],
+  "expectedSerial": [
+    "AVR-M0-CANARY",
+    "FSTRING_OK:<seconds>",
+    "SPRINTF_P=<seconds>",
+    "TABLE=AVR-WIDE",
+    "STR:<seconds>"
+  ],
+  "status": "pending",
+  "level": "L2",
+  "verdict": null,
+  "evidence": {
+    "serial": null,
+    "telemetry": null,
+    "engineRun": false
+  },
+  "note": "Fixture only. No engine in this lane: no serial/telemetry trace and no verdict. expectedSerial is a future comparison target, NOT a needle vocabulary.",
+  "reason": "This is a custom AVR canary, not one of the plan §9.2 sketch names. The canonical vocabulary (eval/fixtures/needles.json) contains only quoted matrix tokens and has no entry for it; familyOverrides.avr is empty. To avoid inventing needle names, needles is empty and status is pending."
+}

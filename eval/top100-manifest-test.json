@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "cases": 40,
+  "passed": 40,
+  "failed": 0,
+  "verdict": "pass",
+  "totals": {
+    "names": 100,
+    "uniqueNames": 100,
+    "first50Match": true,
+    "packedByFamily": {
+      "avr": 41,
+      "rp2040": 5,
+      "stm32": 18,
+      "esp32": 0
+    },
+    "verifiedPacks": 64,
+    "verifiedBytes": 13495143
+  },
+  "note": "Evaluation/manifest validation only: local store files, no browser, no L2, no ready claim.",
+  "results": [
+    {
+      "name": "top-100 manifest has schema 1 and count=100",
+      "ok": true
+    },
+    {
+      "name": "documented rankedBy and source are non-empty strings",
+      "ok": true
+    },
+    {
+      "name": "exactly 100 names, no duplicates",
+      "ok": true
+    },
+    {
+      "name": "first 50 names match the existing top-50 verbatim and in order",
+      "ok": true
+    },
+    {
+      "name": "ranks are 1..100",
+      "ok": true
+    },
+    {
+      "name": "every rank 51-100 has a documented selection reason",
+      "ok": true
+    },
+    {
+      "name": "avr: schema/count/rows consistent",
+      "ok": true
+    },
+    {
+      "name": "avr: row names and order match top-100",
+      "ok": true
+    },
+    {
+      "name": "avr: ranks are 1..100",
+      "ok": true
+    },
+    {
+      "name": "avr: statuses restricted to the three honest values",
+      "ok": true
+    },
+    {
+      "name": "avr: counts match rows",
+      "ok": true
+    },
+    {
+      "name": "avr: every non-packed row has a named reason",
+      "ok": true
+    },
+    {
+      "name": "avr: non-packed rows never claim a pack/hash/bytes",
+      "ok": true
+    },
+    {
+      "name": "avr: every packed row matches a real verified file (sha256 + bytes)",
+      "ok": true
+    },
+    {
+      "name": "rp2040: schema/count/rows consistent",
+      "ok": true
+    },
+    {
+      "name": "rp2040: row names and order match top-100",
+      "ok": true
+    },
+    {
+      "name": "rp2040: ranks are 1..100",
+      "ok": true
+    },
+    {
+      "name": "rp2040: statuses restricted to the three honest values",
+      "ok": true
+    },
+    {
+      "name": "rp2040: counts match rows",
+      "ok": true
+    },
+    {
+      "name": "rp2040: every non-packed row has a named reason",
+      "ok": true
+    },
+    {
+      "name": "rp2040: non-packed rows never claim a pack/hash/bytes",
+      "ok": true
+    },
+    {
+      "name": "rp2040: every packed row matches a real verified file (sha256 + bytes)",
+      "ok": true
+    },
+    {
+      "name": "stm32: schema/count/rows consistent",
+      "ok": true
+    },
+    {
+      "name": "stm32: row names and order match top-100",
+      "ok": true
+    },
+    {
+      "name": "stm32: ranks are 1..100",
+      "ok": true
+    },
+    {
+      "name": "stm32: statuses restricted to the three honest values",
+      "ok": true
+    },
+    {
+      "name": "stm32: counts match rows",
+      "ok": true
+    },
+    {
+      "name": "stm32: every non-packed row has a named reason",
+      "ok": true
+    },
+    {
+      "name": "stm32: non-packed rows never claim a pack/hash/bytes",
+      "ok": true
+    },
+    {
+      "name": "stm32: every packed row matches a real verified file (sha256 + bytes)",
+      "ok": true
+    },
+    {
+      "name": "esp32: schema/count/rows consistent",
+      "ok": true
+    },
+    {
+      "name": "esp32: row names and order match top-100",
+      "ok": true
+    },
+    {
+      "name": "esp32: ranks are 1..100",
+      "ok": true
+    },
+    {
+      "name": "esp32: statuses restricted to the three honest values",
+      "ok": true
+    },
+    {
+      "name": "esp32: counts match rows",
+      "ok": true
+    },
+    {
+      "name": "esp32: every non-packed row has a named reason",
+      "ok": true
+    },
+    {
+      "name": "esp32: non-packed rows never claim a pack/hash/bytes",
+      "ok": true
+    },
+    {
+      "name": "esp32: every packed row matches a real verified file (sha256 + bytes)",
+      "ok": true
+    },
+    {
+      "name": "all packed rows across families verified (sha256, bytes, pack format)",
+      "ok": true
+    },
+    {
+      "name": "packed rows are never fabricated: ESP32 has zero library packs",
+      "ok": true
+    }
+  ]
+}

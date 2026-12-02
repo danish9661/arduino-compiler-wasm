@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-27T20:31:04.839Z",
+  "oracle": {
+    "source": "/tmp/opencode/wasm-m0/stm32/eval/m0/stm32/multifile/build/reference/sketch/sketch.ino.cpp",
+    "object": "/tmp/opencode/wasm-m0/stm32/eval/m0/stm32/multifile/build/reference/sketch/sketch.ino.cpp.o",
+    "sha256": "5cec2683baed042f4039aab6d02774f5d46adced80acc00fe6f251cc99c4525a",
+    "symbols": {
+      "defined": [
+        "_Z12computeValuei",
+        "_Z14helperFunctionv",
+        "_gettimeofday",
+        "loop",
+        "offsetValue",
+        "setup"
+      ],
+      "undefined": [
+        "Serial2",
+        "_Z14helperCppValuei",
+        "_ZN14HardwareSerial5beginEmh",
+        "_ZN5Print7printlnEii",
+        "delay",
+        "digitalWrite",
+        "getCurrentMicros",
+        "getCurrentMillis",
+        "pinMode"
+      ]
+    }
+  },
+  "candidate": {
+    "source": "/tmp/opencode/wasm-m0/stm32/eval/m0/stm32/multifile/build/candidate/sketch.ino.cpp",
+    "object": "/tmp/opencode/wasm-m0/stm32/eval/m0/stm32/multifile/build/candidate/sketch.o",
+    "sha256": "3494cec620af7933fbb6b2a762c535baf0c7e7407c19209fe4afc1998725db10",
+    "symbols": {
+      "defined": [
+        "_Z12computeValuei",
+        "_Z14helperFunctionv",
+        "_gettimeofday",
+        "loop",
+        "offsetValue",
+        "setup"
+      ],
+      "undefined": [
+        "Serial2",
+        "_Z14helperCppValuei",
+        "_ZN14HardwareSerial5beginEmh",
+        "_ZN5Print7printlnEii",
+        "delay",
+        "digitalWrite",
+        "getCurrentMicros",
+        "getCurrentMillis",
+        "pinMode"
+      ]
+    }
+  },
+  "helper": {
+    "source": "/tmp/opencode/wasm-m0/stm32/eval/m0/stm32/multifile/build/reference/sketch/helper.cpp",
+    "referenceSymbols": {
+      "defined": [
+        "_Z14helperCppValuei"
+      ],
+      "undefined": []
+    },
+    "candidateSymbols": {
+      "defined": [
+        "_Z14helperCppValuei"
+      ],
+      "undefined": []
+    },
+    "symbolsMatch": true
+  },
+  "byteIdentical": false,
+  "symbolComparison": {
+    "missingDefined": [],
+    "extraDefined": [],
+    "missingUndefined": [],
+    "extraUndefined": [],
+    "pass": true
+  },
+  "notes": [
+    "Oracle #line uses absolute tab paths; ours uses basenames. Diagnostics locations differ but symbols do not.",
+    "Oracle inserts prototypes after the first tab leading content; ours inserts immediately after #include <Arduino.h>."
+  ]
+}

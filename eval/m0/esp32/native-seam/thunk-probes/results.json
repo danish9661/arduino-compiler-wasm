@@ -1,0 +1,266 @@
+{
+  "clang": "Espressif clang version 22.1.4 (https://github.com/espressif/llvm-project.git esp-22.1.4_20260825)",
+  "lld": "Espressif LLD 22.1.4 (compatible with GNU linkers)",
+  "results": [
+    {
+      "compile": "baseline",
+      "link": "script",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/baseline-caller.o:(function caller: .text.caller+0x0): relocation R_XTENSA_SLOT0_OP out of range: 262143 is not in [-131072, 131071]; references 'far_target'"
+      ]
+    },
+    {
+      "compile": "baseline",
+      "link": "script-pic-veneer",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/baseline-caller.o:(function caller: .text.caller+0x0): relocation R_XTENSA_SLOT0_OP out of range: 262143 is not in [-131072, 131071]; references 'far_target'"
+      ]
+    },
+    {
+      "compile": "baseline",
+      "link": "script-emit-relocs",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/baseline-caller.o:(function caller: .text.caller+0x0): relocation R_XTENSA_SLOT0_OP out of range: 262143 is not in [-131072, 131071]; references 'far_target'"
+      ]
+    },
+    {
+      "compile": "baseline",
+      "link": "section-start",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/baseline-caller.o:(function caller: .text.caller+0x0): improper alignment for relocation R_XTENSA_SLOT0_OP: 0x2 is not aligned to 4 bytes"
+      ]
+    },
+    {
+      "compile": "text-section-literals",
+      "link": "script",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/text-section-literals-caller.o:(function caller: .text.caller+0x0): relocation R_XTENSA_SLOT0_OP out of range: 262143 is not in [-131072, 131071]; references 'far_target'"
+      ]
+    },
+    {
+      "compile": "text-section-literals",
+      "link": "script-pic-veneer",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/text-section-literals-caller.o:(function caller: .text.caller+0x0): relocation R_XTENSA_SLOT0_OP out of range: 262143 is not in [-131072, 131071]; references 'far_target'"
+      ]
+    },
+    {
+      "compile": "text-section-literals",
+      "link": "script-emit-relocs",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/text-section-literals-caller.o:(function caller: .text.caller+0x0): relocation R_XTENSA_SLOT0_OP out of range: 262143 is not in [-131072, 131071]; references 'far_target'"
+      ]
+    },
+    {
+      "compile": "text-section-literals",
+      "link": "section-start",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/text-section-literals-caller.o:(function caller: .text.caller+0x0): improper alignment for relocation R_XTENSA_SLOT0_OP: 0x2 is not aligned to 4 bytes"
+      ]
+    },
+    {
+      "compile": "call8-feature",
+      "link": "script",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/call8-feature-caller.o:(function caller: .text.caller+0x0): relocation R_XTENSA_SLOT0_OP out of range: 262143 is not in [-131072, 131071]; references 'far_target'"
+      ]
+    },
+    {
+      "compile": "call8-feature",
+      "link": "script-pic-veneer",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/call8-feature-caller.o:(function caller: .text.caller+0x0): relocation R_XTENSA_SLOT0_OP out of range: 262143 is not in [-131072, 131071]; references 'far_target'"
+      ]
+    },
+    {
+      "compile": "call8-feature",
+      "link": "script-emit-relocs",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/call8-feature-caller.o:(function caller: .text.caller+0x0): relocation R_XTENSA_SLOT0_OP out of range: 262143 is not in [-131072, 131071]; references 'far_target'"
+      ]
+    },
+    {
+      "compile": "call8-feature",
+      "link": "section-start",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/call8-feature-caller.o:(function caller: .text.caller+0x0): improper alignment for relocation R_XTENSA_SLOT0_OP: 0x2 is not aligned to 4 bytes"
+      ]
+    },
+    {
+      "compile": "density-feature",
+      "link": "script",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/density-feature-caller.o:(function caller: .text.caller+0x0): relocation R_XTENSA_SLOT0_OP out of range: 262143 is not in [-131072, 131071]; references 'far_target'"
+      ]
+    },
+    {
+      "compile": "density-feature",
+      "link": "script-pic-veneer",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/density-feature-caller.o:(function caller: .text.caller+0x0): relocation R_XTENSA_SLOT0_OP out of range: 262143 is not in [-131072, 131071]; references 'far_target'"
+      ]
+    },
+    {
+      "compile": "density-feature",
+      "link": "script-emit-relocs",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/density-feature-caller.o:(function caller: .text.caller+0x0): relocation R_XTENSA_SLOT0_OP out of range: 262143 is not in [-131072, 131071]; references 'far_target'"
+      ]
+    },
+    {
+      "compile": "density-feature",
+      "link": "section-start",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/density-feature-caller.o:(function caller: .text.caller+0x0): improper alignment for relocation R_XTENSA_SLOT0_OP: 0x2 is not aligned to 4 bytes"
+      ]
+    },
+    {
+      "compile": "longcalls",
+      "link": "script",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/longcalls-caller.o:(function caller: .text.caller+0x0): relocation R_XTENSA_SLOT0_OP out of range: 262143 is not in [-131072, 131071]; references 'far_target'"
+      ]
+    },
+    {
+      "compile": "longcalls",
+      "link": "script-pic-veneer",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/longcalls-caller.o:(function caller: .text.caller+0x0): relocation R_XTENSA_SLOT0_OP out of range: 262143 is not in [-131072, 131071]; references 'far_target'"
+      ]
+    },
+    {
+      "compile": "longcalls",
+      "link": "script-emit-relocs",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/longcalls-caller.o:(function caller: .text.caller+0x0): relocation R_XTENSA_SLOT0_OP out of range: 262143 is not in [-131072, 131071]; references 'far_target'"
+      ]
+    },
+    {
+      "compile": "longcalls",
+      "link": "section-start",
+      "compileExit": 0,
+      "farCompileExit": 0,
+      "linkExit": 1,
+      "thunk": false,
+      "thunkSymbols": [],
+      "errors": [
+        "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+        "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/native-seam/thunk-probes/longcalls-caller.o:(function caller: .text.caller+0x0): improper alignment for relocation R_XTENSA_SLOT0_OP: 0x2 is not aligned to 4 bytes"
+      ]
+    }
+  ]
+}

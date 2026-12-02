@@ -1,0 +1,4667 @@
+{
+  "schema": 1,
+  "startedAt": "2026-11-29T11:34:02.500Z",
+  "mode": "static+live",
+  "hashes": {
+    "boardOptionsJson": "50d24a72d01d16d278894e4612b2529d7eea49358a2b44a12376f70d0529445d",
+    "buildBoardOptionsMjs": "ea5a60e9873022a7eb11aa1edd3ec92ef70721844a4adade8ac48c266dcec312",
+    "esp32BoardsTxt": "cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72",
+    "esp32PlatformTxt": "f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+  },
+  "totals": {
+    "pass": 483,
+    "fail": 0,
+    "total": 483,
+    "harvestedOptionsInData": 90
+  },
+  "cases": [
+    {
+      "id": "data:boards-txt-sha",
+      "category": "provenance",
+      "ok": true,
+      "detail": "boards.txt sha256=cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72"
+    },
+    {
+      "id": "data:platform-txt-rules",
+      "category": "provenance",
+      "ok": true,
+      "detail": "platform.txt sha256=f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:exists",
+      "category": "data",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:FlashSize=4M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:FlashSize=8M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:FlashSize=2M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:FlashSize=16M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:FlashMode=qio:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:FlashMode=dio:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:FlashFreq=80:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:FlashFreq=40:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=default:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=defaultffat:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=defaultffat:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for default_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=default_8MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=default_8MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for default_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=minimal:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=minimal:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for minimal in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=no_fs:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=no_fs:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for no_fs in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=no_ota:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=no_ota:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for no_ota in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=noota_3g:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=noota_3g:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for noota_3g in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=noota_ffat:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=noota_ffat:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for noota_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=noota_3gffat:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=noota_3gffat:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for noota_3gffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=huge_app:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=huge_app:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for huge_app in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=min_spiffs:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=min_spiffs:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for min_spiffs in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=fatflash:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=fatflash:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=app3M_fat9M_16MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=app3M_fat9M_16MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for app3M_fat9M_16MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=rainmaker:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=rainmaker:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for rainmaker in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=rainmaker_4MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=rainmaker_4MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for rainmaker_4MB_no_ota in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=rainmaker_8MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=rainmaker_8MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for rainmaker_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=storage_4MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=storage_4MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for storage_4MB_noota in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=zigbee_zczr:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=zigbee_zczr:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for zigbee_zczr in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=zigbee_zczr_8MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=zigbee_zczr_8MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for zigbee_zczr_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=custom:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PartitionScheme=custom:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for custom in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:CPUFreq=240:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:CPUFreq=160:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:CPUFreq=80:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:CPUFreq=40:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:CPUFreq=40:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "boards.txt esp32.menu.CPUFreq.40.build.f_cpu=40000000L -> -DF_CPU=40000000L"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:CPUFreq=26:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:CPUFreq=20:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:CPUFreq=13:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:CPUFreq=10:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PSRAM=disabled:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:PSRAM=enabled:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:DebugLevel=none:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:DebugLevel=none:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=0 (want -DCORE_DEBUG_LEVEL=0)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:DebugLevel=error:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:DebugLevel=error:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=1 (want -DCORE_DEBUG_LEVEL=1)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:DebugLevel=warn:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:DebugLevel=warn:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=2 (want -DCORE_DEBUG_LEVEL=2)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:DebugLevel=info:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:DebugLevel=info:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=3 (want -DCORE_DEBUG_LEVEL=3)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:DebugLevel=debug:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:DebugLevel=debug:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=4 (want -DCORE_DEBUG_LEVEL=4)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:DebugLevel=verbose:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:DebugLevel=verbose:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=5 (want -DCORE_DEBUG_LEVEL=5)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:UploadSpeed=921600:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:UploadSpeed=115200:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:UploadSpeed=256000:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:UploadSpeed=230400:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:UploadSpeed=460800:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32:UploadSpeed=512000:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:exists",
+      "category": "data",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:FlashSize=4M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:FlashSize=8M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:FlashSize=2M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:FlashSize=16M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:FlashMode=qio:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:FlashMode=dio:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:FlashFreq=80:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:FlashFreq=40:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=default:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=defaultffat:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=defaultffat:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for default_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=default_8MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=default_8MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for default_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=minimal:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=minimal:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for minimal in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=no_fs:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=no_fs:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for no_fs in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=no_ota:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=no_ota:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for no_ota in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=noota_3g:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=noota_3g:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for noota_3g in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=noota_ffat:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=noota_ffat:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for noota_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=noota_3gffat:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=noota_3gffat:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for noota_3gffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=huge_app:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=huge_app:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for huge_app in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=min_spiffs:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=min_spiffs:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for min_spiffs in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=fatflash:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=fatflash:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=app3M_fat9M_16MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=app3M_fat9M_16MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for app3M_fat9M_16MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=rainmaker:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=rainmaker:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for rainmaker in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=rainmaker_4MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=rainmaker_4MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for rainmaker_4MB_no_ota in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=rainmaker_8MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=rainmaker_8MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for rainmaker_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=zigbee_zczr:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=zigbee_zczr:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for zigbee_zczr in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=zigbee_zczr_8MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=zigbee_zczr_8MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for zigbee_zczr_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=custom:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:PartitionScheme=custom:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for custom in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:CPUFreq=160:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:CPUFreq=80:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:CPUFreq=40:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:CPUFreq=40:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "boards.txt esp32c3.menu.CPUFreq.40.build.f_cpu=40000000L -> -DF_CPU=40000000L"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:CPUFreq=20:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:CPUFreq=10:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:DebugLevel=none:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:DebugLevel=none:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=0 (want -DCORE_DEBUG_LEVEL=0)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:DebugLevel=error:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:DebugLevel=error:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=1 (want -DCORE_DEBUG_LEVEL=1)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:DebugLevel=warn:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:DebugLevel=warn:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=2 (want -DCORE_DEBUG_LEVEL=2)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:DebugLevel=info:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:DebugLevel=info:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=3 (want -DCORE_DEBUG_LEVEL=3)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:DebugLevel=debug:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:DebugLevel=debug:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=4 (want -DCORE_DEBUG_LEVEL=4)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:DebugLevel=verbose:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:DebugLevel=verbose:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=5 (want -DCORE_DEBUG_LEVEL=5)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:UploadSpeed=921600:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:UploadSpeed=115200:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:UploadSpeed=256000:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:UploadSpeed=230400:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:UploadSpeed=460800:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c3:UploadSpeed=512000:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:exists",
+      "category": "data",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:FlashSize=4M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:FlashSize=8M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:FlashSize=16M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:FlashSize=32M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:FlashMode=qio:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:FlashMode=qio120:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:FlashMode=dio:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:FlashMode=opi:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=default:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=defaultffat:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=defaultffat:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for default_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=default_8MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=default_8MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for default_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=minimal:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=minimal:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for minimal in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=no_fs:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=no_fs:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for no_fs in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=no_ota:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=no_ota:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for no_ota in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=noota_3g:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=noota_3g:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for noota_3g in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=noota_ffat:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=noota_ffat:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for noota_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=noota_3gffat:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=noota_3gffat:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for noota_3gffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=huge_app:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=huge_app:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for huge_app in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=min_spiffs:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=min_spiffs:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for min_spiffs in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=fatflash:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=fatflash:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=app3M_fat9M_16MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=app3M_fat9M_16MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for app3M_fat9M_16MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=rainmaker:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=rainmaker:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for rainmaker in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=rainmaker_4MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=rainmaker_4MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for rainmaker_4MB_no_ota in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=rainmaker_8MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=rainmaker_8MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for rainmaker_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=app5M_fat24M_32MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=app5M_fat24M_32MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for large_fat_32MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=app5M_little24M_32MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=app5M_little24M_32MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for large_littlefs_32MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=app13M_data7M_32MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=app13M_data7M_32MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for default_32MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=esp_sr_16:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=esp_sr_16:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for esp_sr_16 in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=zigbee_zczr:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=zigbee_zczr:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for zigbee_zczr in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=zigbee_zczr_8MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=zigbee_zczr_8MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for zigbee_zczr_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=custom:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PartitionScheme=custom:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for custom in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:CPUFreq=240:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:CPUFreq=160:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:CPUFreq=80:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:CPUFreq=40:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:CPUFreq=40:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "boards.txt esp32s3.menu.CPUFreq.40.build.f_cpu=40000000L -> -DF_CPU=40000000L"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:CPUFreq=20:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:CPUFreq=10:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PSRAM=disabled:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PSRAM=enabled:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:PSRAM=opi:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:DebugLevel=none:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:DebugLevel=none:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=0 (want -DCORE_DEBUG_LEVEL=0)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:DebugLevel=error:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:DebugLevel=error:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=1 (want -DCORE_DEBUG_LEVEL=1)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:DebugLevel=warn:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:DebugLevel=warn:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=2 (want -DCORE_DEBUG_LEVEL=2)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:DebugLevel=info:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:DebugLevel=info:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=3 (want -DCORE_DEBUG_LEVEL=3)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:DebugLevel=debug:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:DebugLevel=debug:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=4 (want -DCORE_DEBUG_LEVEL=4)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:DebugLevel=verbose:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:DebugLevel=verbose:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=5 (want -DCORE_DEBUG_LEVEL=5)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:UploadSpeed=921600:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:UploadSpeed=115200:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:UploadSpeed=256000:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:UploadSpeed=230400:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:UploadSpeed=460800:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32s3:UploadSpeed=512000:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:exists",
+      "category": "data",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:FlashSize=4M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:FlashSize=8M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:FlashSize=2M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:FlashSize=16M:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:FlashMode=qio:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:FlashMode=dio:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:FlashFreq=80:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:FlashFreq=40:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=default:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=defaultffat:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=defaultffat:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for default_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=default_8MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=default_8MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for default_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=minimal:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=minimal:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for minimal in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=no_fs:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=no_fs:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for no_fs in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=no_ota:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=no_ota:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for no_ota in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=noota_3g:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=noota_3g:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for noota_3g in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=noota_ffat:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=noota_ffat:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for noota_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=noota_3gffat:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=noota_3gffat:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for noota_3gffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=huge_app:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=huge_app:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for huge_app in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=min_spiffs:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=min_spiffs:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for min_spiffs in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=fatflash:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=fatflash:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=app3M_fat9M_16MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=app3M_fat9M_16MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for app3M_fat9M_16MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=rainmaker:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=rainmaker:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for rainmaker in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=rainmaker_4MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=rainmaker_4MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for rainmaker_4MB_no_ota in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=rainmaker_8MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=rainmaker_8MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for rainmaker_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=zigbee_2MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=zigbee_2MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for zigbee_2MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=zigbee:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=zigbee:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for zigbee in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=zigbee_8MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=zigbee_8MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for zigbee_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=zigbee_zczr_2MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=zigbee_zczr_2MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for zigbee_zczr_2MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=zigbee_zczr:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=zigbee_zczr:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for zigbee_zczr in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=zigbee_zczr_8MB:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=zigbee_zczr_8MB:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for zigbee_zczr_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=custom:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:PartitionScheme=custom:refusal",
+      "category": "partition",
+      "ok": true,
+      "detail": "no harvested partition blob for custom in any ESP32 pack; only default is harvested; no blob was fabricated"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:CPUFreq=160:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:CPUFreq=120:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:CPUFreq=80:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:CPUFreq=40:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:CPUFreq=40:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "boards.txt esp32c6.menu.CPUFreq.40.build.f_cpu=40000000L -> -DF_CPU=40000000L"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:CPUFreq=20:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:CPUFreq=10:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:DebugLevel=none:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:DebugLevel=none:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=0 (want -DCORE_DEBUG_LEVEL=0)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:DebugLevel=error:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:DebugLevel=error:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=1 (want -DCORE_DEBUG_LEVEL=1)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:DebugLevel=warn:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:DebugLevel=warn:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=2 (want -DCORE_DEBUG_LEVEL=2)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:DebugLevel=info:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:DebugLevel=info:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=3 (want -DCORE_DEBUG_LEVEL=3)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:DebugLevel=debug:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:DebugLevel=debug:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=4 (want -DCORE_DEBUG_LEVEL=4)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:DebugLevel=verbose:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:DebugLevel=verbose:token",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "-DCORE_DEBUG_LEVEL=5 (want -DCORE_DEBUG_LEVEL=5)"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:UploadSpeed=921600:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:UploadSpeed=115200:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:UploadSpeed=256000:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:UploadSpeed=230400:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:UploadSpeed=460800:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:esp32:esp32:esp32c6:UploadSpeed=512000:no-avr",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "data:no-avr-tokens-total",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "0 AVR tokens across ESP32 data"
+    },
+    {
+      "id": "data:partition-refusals",
+      "category": "partition",
+      "ok": true,
+      "detail": "81 named refusals (want 81)"
+    },
+    {
+      "id": "data:cpu40-all-boards",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "4/4 boards use -DF_CPU=40000000L"
+    },
+    {
+      "id": "data:debug-tokens",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "24/24 DebugLevel values have boards.txt tokens"
+    },
+    {
+      "id": "data:builder-reproduces",
+      "category": "provenance",
+      "ok": true,
+      "detail": "all 4 ESP32 board objects identical"
+    },
+    {
+      "id": "live:server",
+      "category": "setup",
+      "ok": true,
+      "detail": "http://127.0.0.1:33407/"
+    },
+    {
+      "id": "live:ui-ready",
+      "category": "setup",
+      "ok": true,
+      "detail": "full UI globals present"
+    },
+    {
+      "id": "live:esp32:esp32:esp32:FlashSize=8M",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "FlashSize",
+      "value": "8M",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:FlashSize=2M",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "FlashSize",
+      "value": "2M",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:FlashSize=16M",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "FlashSize",
+      "value": "16M",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:FlashMode=dio",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "FlashMode",
+      "value": "dio",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:FlashFreq=40",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "FlashFreq",
+      "value": "40",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=defaultffat",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=defaultffat (Default 4MB wi",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "defaultffat",
+      "reason": "no harvested partition blob for default_ffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=defaultffat (Default 4MB with ffat (1.2MB APP/1.5MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=default_8MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=default_8MB (8M with spiffs",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "default_8MB",
+      "reason": "no harvested partition blob for default_8MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=default_8MB (8M with spiffs (3MB APP/1.5MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=minimal",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=minimal (Minimal (1.3MB APP",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "minimal",
+      "reason": "no harvested partition blob for minimal in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=minimal (Minimal (1.3MB APP/700KB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=no_fs",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=no_fs (No FS 4MB (2MB APP x",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "no_fs",
+      "reason": "no harvested partition blob for no_fs in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=no_fs (No FS 4MB (2MB APP x2)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=no_ota",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=no_ota (No OTA (2MB APP/2MB",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "no_ota",
+      "reason": "no harvested partition blob for no_ota in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=no_ota (No OTA (2MB APP/2MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=noota_3g",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=noota_3g (No OTA (1MB APP/3",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "noota_3g",
+      "reason": "no harvested partition blob for noota_3g in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=noota_3g (No OTA (1MB APP/3MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=noota_ffat",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=noota_ffat (No OTA (2MB APP",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "noota_ffat",
+      "reason": "no harvested partition blob for noota_ffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=noota_ffat (No OTA (2MB APP/2MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=noota_3gffat",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=noota_3gffat (No OTA (1MB A",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "noota_3gffat",
+      "reason": "no harvested partition blob for noota_3gffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=noota_3gffat (No OTA (1MB APP/3MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=huge_app",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=huge_app (Huge APP (3MB No ",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "huge_app",
+      "reason": "no harvested partition blob for huge_app in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=huge_app (Huge APP (3MB No OTA/1MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=min_spiffs",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=min_spiffs (Minimal SPIFFS ",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "min_spiffs",
+      "reason": "no harvested partition blob for min_spiffs in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=min_spiffs (Minimal SPIFFS (1.9MB APP with OTA/128KB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=fatflash",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=fatflash (16M Flash (2MB AP",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "fatflash",
+      "reason": "no harvested partition blob for ffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=fatflash (16M Flash (2MB APP/12.5MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=app3M_fat9M_16MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=app3M_fat9M_16MB (16M Flash",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "app3M_fat9M_16MB",
+      "reason": "no harvested partition blob for app3M_fat9M_16MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=app3M_fat9M_16MB (16M Flash (3MB APP/9.9MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=rainmaker",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=rainmaker (RainMaker 4MB) h",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "rainmaker",
+      "reason": "no harvested partition blob for rainmaker in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=rainmaker (RainMaker 4MB) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=rainmaker_4MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=rainmaker_4MB (RainMaker 4M",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_4MB",
+      "reason": "no harvested partition blob for rainmaker_4MB_no_ota in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=rainmaker_4MB (RainMaker 4MB No OTA) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=rainmaker_8MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=rainmaker_8MB (RainMaker 8M",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_8MB",
+      "reason": "no harvested partition blob for rainmaker_8MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=rainmaker_8MB (RainMaker 8MB) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=storage_4MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=storage_4MB (Storage APP (2",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "storage_4MB",
+      "reason": "no harvested partition blob for storage_4MB_noota in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=storage_4MB (Storage APP (2MB APP/1MB NVS/1MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=zigbee_zczr",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=zigbee_zczr (Zigbee ZCZR 4M",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr",
+      "reason": "no harvested partition blob for zigbee_zczr in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=zigbee_zczr (Zigbee ZCZR 4MB with spiffs) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=zigbee_zczr_8MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=zigbee_zczr_8MB (Zigbee ZCZ",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr_8MB",
+      "reason": "no harvested partition blob for zigbee_zczr_8MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=zigbee_zczr_8MB (Zigbee ZCZR 8MB with spiffs) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PartitionScheme=custom",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=custom (Custom) has no harv",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "custom",
+      "reason": "no harvested partition blob for custom in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=custom (Custom) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32:CPUFreq=160",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "CPUFreq",
+      "value": "160",
+      "tokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L",
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:CPUFreq=80",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "CPUFreq",
+      "value": "80",
+      "tokens": [
+        "-DF_CPU=80000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L",
+        "-DF_CPU=80000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:CPUFreq=40",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "CPUFreq",
+      "value": "40",
+      "tokens": [
+        "-DF_CPU=40000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L",
+        "-DF_CPU=40000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:CPUFreq=40:boards-txt",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "effective F_CPU=-DF_CPU=40000000L after 2 defines"
+    },
+    {
+      "id": "live:esp32:esp32:esp32:CPUFreq=26",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "CPUFreq",
+      "value": "26",
+      "tokens": [
+        "-DF_CPU=26000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L",
+        "-DF_CPU=26000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:CPUFreq=20",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "CPUFreq",
+      "value": "20",
+      "tokens": [
+        "-DF_CPU=20000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L",
+        "-DF_CPU=20000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:CPUFreq=13",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "CPUFreq",
+      "value": "13",
+      "tokens": [
+        "-DF_CPU=13000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L",
+        "-DF_CPU=13000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:CPUFreq=10",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "CPUFreq",
+      "value": "10",
+      "tokens": [
+        "-DF_CPU=10000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L",
+        "-DF_CPU=10000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:PSRAM=enabled",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PSRAM",
+      "value": "enabled",
+      "tokens": [
+        "-DBOARD_HAS_PSRAM",
+        "-mfix-esp32-psram-cache-issue",
+        "-mfix-esp32-psram-cache-strategy=memw"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:DebugLevel=error",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "DebugLevel",
+      "value": "error",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=1"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:DebugLevel=warn",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "DebugLevel",
+      "value": "warn",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=2"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:DebugLevel=warn:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    },
+    {
+      "id": "live:esp32:esp32:esp32:DebugLevel=info",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "DebugLevel",
+      "value": "info",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=3"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:DebugLevel=info:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    },
+    {
+      "id": "live:esp32:esp32:esp32:DebugLevel=debug",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "DebugLevel",
+      "value": "debug",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=4"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:DebugLevel=debug:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    },
+    {
+      "id": "live:esp32:esp32:esp32:DebugLevel=verbose",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 01fb3886da8e; 3 steps",
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "DebugLevel",
+      "value": "verbose",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=5"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32:DebugLevel=verbose:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:FlashSize=8M",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 03fdf5854692; 3 steps",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "FlashSize",
+      "value": "8M",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:FlashSize=2M",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 03fdf5854692; 3 steps",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "FlashSize",
+      "value": "2M",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:FlashSize=16M",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 03fdf5854692; 3 steps",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "FlashSize",
+      "value": "16M",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:FlashMode=dio",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 03fdf5854692; 3 steps",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "FlashMode",
+      "value": "dio",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:FlashFreq=40",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 03fdf5854692; 3 steps",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "FlashFreq",
+      "value": "40",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=defaultffat",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=defaultffat (Default 4MB ",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "defaultffat",
+      "reason": "no harvested partition blob for default_ffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=defaultffat (Default 4MB with ffat (1.2MB APP/1.5MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=default_8MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=default_8MB (8M with spif",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "default_8MB",
+      "reason": "no harvested partition blob for default_8MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=default_8MB (8M with spiffs (3MB APP/1.5MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=minimal",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=minimal (Minimal (1.3MB A",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "minimal",
+      "reason": "no harvested partition blob for minimal in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=minimal (Minimal (1.3MB APP/700KB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=no_fs",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=no_fs (No FS 4MB (2MB APP",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "no_fs",
+      "reason": "no harvested partition blob for no_fs in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=no_fs (No FS 4MB (2MB APP x2)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=no_ota",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=no_ota (No OTA (2MB APP/2",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "no_ota",
+      "reason": "no harvested partition blob for no_ota in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=no_ota (No OTA (2MB APP/2MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=noota_3g",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=noota_3g (No OTA (1MB APP",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "noota_3g",
+      "reason": "no harvested partition blob for noota_3g in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=noota_3g (No OTA (1MB APP/3MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=noota_ffat",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=noota_ffat (No OTA (2MB A",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "noota_ffat",
+      "reason": "no harvested partition blob for noota_ffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=noota_ffat (No OTA (2MB APP/2MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=noota_3gffat",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=noota_3gffat (No OTA (1MB",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "noota_3gffat",
+      "reason": "no harvested partition blob for noota_3gffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=noota_3gffat (No OTA (1MB APP/3MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=huge_app",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=huge_app (Huge APP (3MB N",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "huge_app",
+      "reason": "no harvested partition blob for huge_app in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=huge_app (Huge APP (3MB No OTA/1MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=min_spiffs",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=min_spiffs (Minimal SPIFF",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "min_spiffs",
+      "reason": "no harvested partition blob for min_spiffs in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=min_spiffs (Minimal SPIFFS (1.9MB APP with OTA/128KB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=fatflash",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=fatflash (16M Flash (2MB ",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "fatflash",
+      "reason": "no harvested partition blob for ffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=fatflash (16M Flash (2MB APP/12.5MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=app3M_fat9M_16MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=app3M_fat9M_16MB (16M Fla",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "app3M_fat9M_16MB",
+      "reason": "no harvested partition blob for app3M_fat9M_16MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=app3M_fat9M_16MB (16M Flash (3MB APP/9.9MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=rainmaker",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=rainmaker (RainMaker 4MB)",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "rainmaker",
+      "reason": "no harvested partition blob for rainmaker in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=rainmaker (RainMaker 4MB) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=rainmaker_4MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=rainmaker_4MB (RainMaker ",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_4MB",
+      "reason": "no harvested partition blob for rainmaker_4MB_no_ota in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=rainmaker_4MB (RainMaker 4MB No OTA) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=rainmaker_8MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=rainmaker_8MB (RainMaker ",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_8MB",
+      "reason": "no harvested partition blob for rainmaker_8MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=rainmaker_8MB (RainMaker 8MB) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=zigbee_zczr",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=zigbee_zczr (Zigbee ZCZR ",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr",
+      "reason": "no harvested partition blob for zigbee_zczr in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=zigbee_zczr (Zigbee ZCZR 4MB with spiffs) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=zigbee_zczr_8MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=zigbee_zczr_8MB (Zigbee Z",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr_8MB",
+      "reason": "no harvested partition blob for zigbee_zczr_8MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=zigbee_zczr_8MB (Zigbee ZCZR 8MB with spiffs) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:PartitionScheme=custom",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=custom (Custom) has no ha",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "custom",
+      "reason": "no harvested partition blob for custom in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c3: option PartitionScheme=custom (Custom) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:CPUFreq=80",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 03fdf5854692; 3 steps",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "CPUFreq",
+      "value": "80",
+      "tokens": [
+        "-DF_CPU=80000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=80000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:CPUFreq=40",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 03fdf5854692; 3 steps",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "CPUFreq",
+      "value": "40",
+      "tokens": [
+        "-DF_CPU=40000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=40000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:CPUFreq=40:boards-txt",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "effective F_CPU=-DF_CPU=40000000L after 2 defines"
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:CPUFreq=20",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 03fdf5854692; 3 steps",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "CPUFreq",
+      "value": "20",
+      "tokens": [
+        "-DF_CPU=20000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=20000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:CPUFreq=10",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 03fdf5854692; 3 steps",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "CPUFreq",
+      "value": "10",
+      "tokens": [
+        "-DF_CPU=10000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=10000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:DebugLevel=error",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 03fdf5854692; 3 steps",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "DebugLevel",
+      "value": "error",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=1"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:DebugLevel=warn",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 03fdf5854692; 3 steps",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "DebugLevel",
+      "value": "warn",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=2"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:DebugLevel=warn:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:DebugLevel=info",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 03fdf5854692; 3 steps",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "DebugLevel",
+      "value": "info",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=3"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:DebugLevel=info:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:DebugLevel=debug",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 03fdf5854692; 3 steps",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "DebugLevel",
+      "value": "debug",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=4"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:DebugLevel=debug:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:DebugLevel=verbose",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 03fdf5854692; 3 steps",
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "DebugLevel",
+      "value": "verbose",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=5"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c3:DebugLevel=verbose:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:FlashSize=8M",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "FlashSize",
+      "value": "8M",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:FlashSize=16M",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "FlashSize",
+      "value": "16M",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:FlashSize=32M",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "FlashSize",
+      "value": "32M",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:FlashMode=qio120",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "FlashMode",
+      "value": "qio120",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:FlashMode=dio",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "FlashMode",
+      "value": "dio",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:FlashMode=opi",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "FlashMode",
+      "value": "opi",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=defaultffat",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=defaultffat (Default 4MB ",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "defaultffat",
+      "reason": "no harvested partition blob for default_ffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=defaultffat (Default 4MB with ffat (1.2MB APP/1.5MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=default_8MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=default_8MB (8M with spif",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "default_8MB",
+      "reason": "no harvested partition blob for default_8MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=default_8MB (8M with spiffs (3MB APP/1.5MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=minimal",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=minimal (Minimal (1.3MB A",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "minimal",
+      "reason": "no harvested partition blob for minimal in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=minimal (Minimal (1.3MB APP/700KB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=no_fs",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=no_fs (No FS 4MB (2MB APP",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "no_fs",
+      "reason": "no harvested partition blob for no_fs in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=no_fs (No FS 4MB (2MB APP x2)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=no_ota",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=no_ota (No OTA (2MB APP/2",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "no_ota",
+      "reason": "no harvested partition blob for no_ota in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=no_ota (No OTA (2MB APP/2MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=noota_3g",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=noota_3g (No OTA (1MB APP",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "noota_3g",
+      "reason": "no harvested partition blob for noota_3g in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=noota_3g (No OTA (1MB APP/3MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=noota_ffat",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=noota_ffat (No OTA (2MB A",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "noota_ffat",
+      "reason": "no harvested partition blob for noota_ffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=noota_ffat (No OTA (2MB APP/2MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=noota_3gffat",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=noota_3gffat (No OTA (1MB",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "noota_3gffat",
+      "reason": "no harvested partition blob for noota_3gffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=noota_3gffat (No OTA (1MB APP/3MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=huge_app",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=huge_app (Huge APP (3MB N",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "huge_app",
+      "reason": "no harvested partition blob for huge_app in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=huge_app (Huge APP (3MB No OTA/1MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=min_spiffs",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=min_spiffs (Minimal SPIFF",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "min_spiffs",
+      "reason": "no harvested partition blob for min_spiffs in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=min_spiffs (Minimal SPIFFS (1.9MB APP with OTA/128KB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=fatflash",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=fatflash (16M Flash (2MB ",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "fatflash",
+      "reason": "no harvested partition blob for ffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=fatflash (16M Flash (2MB APP/12.5MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=app3M_fat9M_16MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=app3M_fat9M_16MB (16M Fla",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "app3M_fat9M_16MB",
+      "reason": "no harvested partition blob for app3M_fat9M_16MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=app3M_fat9M_16MB (16M Flash (3MB APP/9.9MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=rainmaker",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=rainmaker (RainMaker 4MB)",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "rainmaker",
+      "reason": "no harvested partition blob for rainmaker in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=rainmaker (RainMaker 4MB) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=rainmaker_4MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=rainmaker_4MB (RainMaker ",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_4MB",
+      "reason": "no harvested partition blob for rainmaker_4MB_no_ota in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=rainmaker_4MB (RainMaker 4MB No OTA) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=rainmaker_8MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=rainmaker_8MB (RainMaker ",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_8MB",
+      "reason": "no harvested partition blob for rainmaker_8MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=rainmaker_8MB (RainMaker 8MB) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=app5M_fat24M_32MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=app5M_fat24M_32MB (32M Fl",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "app5M_fat24M_32MB",
+      "reason": "no harvested partition blob for large_fat_32MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=app5M_fat24M_32MB (32M Flash (4.8MB APP/22MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=app5M_little24M_32MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=app5M_little24M_32MB (32M",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "app5M_little24M_32MB",
+      "reason": "no harvested partition blob for large_littlefs_32MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=app5M_little24M_32MB (32M Flash (4.8MB APP/22MB LittleFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=app13M_data7M_32MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=app13M_data7M_32MB (32M F",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "app13M_data7M_32MB",
+      "reason": "no harvested partition blob for default_32MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=app13M_data7M_32MB (32M Flash (13MB APP/6.75MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=esp_sr_16",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=esp_sr_16 (ESP SR 16M (3M",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "esp_sr_16",
+      "reason": "no harvested partition blob for esp_sr_16 in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=esp_sr_16 (ESP SR 16M (3MB APP/6MB SPIFFS/3.9MB MODEL)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=zigbee_zczr",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=zigbee_zczr (Zigbee ZCZR ",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr",
+      "reason": "no harvested partition blob for zigbee_zczr in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=zigbee_zczr (Zigbee ZCZR 4MB with spiffs) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=zigbee_zczr_8MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=zigbee_zczr_8MB (Zigbee Z",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr_8MB",
+      "reason": "no harvested partition blob for zigbee_zczr_8MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=zigbee_zczr_8MB (Zigbee ZCZR 8MB with spiffs) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PartitionScheme=custom",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=custom (Custom) has no ha",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "custom",
+      "reason": "no harvested partition blob for custom in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32s3: option PartitionScheme=custom (Custom) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:CPUFreq=160",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "CPUFreq",
+      "value": "160",
+      "tokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L",
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:CPUFreq=80",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "CPUFreq",
+      "value": "80",
+      "tokens": [
+        "-DF_CPU=80000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L",
+        "-DF_CPU=80000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:CPUFreq=40",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "CPUFreq",
+      "value": "40",
+      "tokens": [
+        "-DF_CPU=40000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L",
+        "-DF_CPU=40000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:CPUFreq=40:boards-txt",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "effective F_CPU=-DF_CPU=40000000L after 2 defines"
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:CPUFreq=20",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "CPUFreq",
+      "value": "20",
+      "tokens": [
+        "-DF_CPU=20000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L",
+        "-DF_CPU=20000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:CPUFreq=10",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "CPUFreq",
+      "value": "10",
+      "tokens": [
+        "-DF_CPU=10000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L",
+        "-DF_CPU=10000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PSRAM=enabled",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PSRAM",
+      "value": "enabled",
+      "tokens": [
+        "-DBOARD_HAS_PSRAM"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:PSRAM=opi",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PSRAM",
+      "value": "opi",
+      "tokens": [
+        "-DBOARD_HAS_PSRAM"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:DebugLevel=error",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "DebugLevel",
+      "value": "error",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=1"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:DebugLevel=warn",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "DebugLevel",
+      "value": "warn",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=2"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:DebugLevel=warn:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:DebugLevel=info",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "DebugLevel",
+      "value": "info",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=3"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:DebugLevel=info:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:DebugLevel=debug",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "DebugLevel",
+      "value": "debug",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=4"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:DebugLevel=debug:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:DebugLevel=verbose",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 887516506400; 3 steps",
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "DebugLevel",
+      "value": "verbose",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=5"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=240000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32s3:DebugLevel=verbose:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:FlashSize=8M",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 75e83728dbb9; 3 steps",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "FlashSize",
+      "value": "8M",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:FlashSize=2M",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 75e83728dbb9; 3 steps",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "FlashSize",
+      "value": "2M",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:FlashSize=16M",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 75e83728dbb9; 3 steps",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "FlashSize",
+      "value": "16M",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:FlashMode=dio",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 75e83728dbb9; 3 steps",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "FlashMode",
+      "value": "dio",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:FlashFreq=40",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 75e83728dbb9; 3 steps",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "FlashFreq",
+      "value": "40",
+      "tokens": [],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=defaultffat",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=defaultffat (Default 4MB ",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "defaultffat",
+      "reason": "no harvested partition blob for default_ffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=defaultffat (Default 4MB with ffat (1.2MB APP/1.5MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=default_8MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=default_8MB (8M with spif",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "default_8MB",
+      "reason": "no harvested partition blob for default_8MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=default_8MB (8M with spiffs (3MB APP/1.5MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=minimal",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=minimal (Minimal (1.3MB A",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "minimal",
+      "reason": "no harvested partition blob for minimal in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=minimal (Minimal (1.3MB APP/700KB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=no_fs",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=no_fs (No FS 4MB (2MB APP",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "no_fs",
+      "reason": "no harvested partition blob for no_fs in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=no_fs (No FS 4MB (2MB APP x2)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=no_ota",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=no_ota (No OTA (2MB APP/2",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "no_ota",
+      "reason": "no harvested partition blob for no_ota in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=no_ota (No OTA (2MB APP/2MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=noota_3g",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=noota_3g (No OTA (1MB APP",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "noota_3g",
+      "reason": "no harvested partition blob for noota_3g in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=noota_3g (No OTA (1MB APP/3MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=noota_ffat",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=noota_ffat (No OTA (2MB A",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "noota_ffat",
+      "reason": "no harvested partition blob for noota_ffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=noota_ffat (No OTA (2MB APP/2MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=noota_3gffat",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=noota_3gffat (No OTA (1MB",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "noota_3gffat",
+      "reason": "no harvested partition blob for noota_3gffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=noota_3gffat (No OTA (1MB APP/3MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=huge_app",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=huge_app (Huge APP (3MB N",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "huge_app",
+      "reason": "no harvested partition blob for huge_app in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=huge_app (Huge APP (3MB No OTA/1MB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=min_spiffs",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=min_spiffs (Minimal SPIFF",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "min_spiffs",
+      "reason": "no harvested partition blob for min_spiffs in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=min_spiffs (Minimal SPIFFS (1.9MB APP with OTA/128KB SPIFFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=fatflash",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=fatflash (16M Flash (2MB ",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "fatflash",
+      "reason": "no harvested partition blob for ffat in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=fatflash (16M Flash (2MB APP/12.5MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=app3M_fat9M_16MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=app3M_fat9M_16MB (16M Fla",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "app3M_fat9M_16MB",
+      "reason": "no harvested partition blob for app3M_fat9M_16MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=app3M_fat9M_16MB (16M Flash (3MB APP/9.9MB FATFS)) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=rainmaker",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=rainmaker (RainMaker 4MB)",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "rainmaker",
+      "reason": "no harvested partition blob for rainmaker in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=rainmaker (RainMaker 4MB) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=rainmaker_4MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=rainmaker_4MB (RainMaker ",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_4MB",
+      "reason": "no harvested partition blob for rainmaker_4MB_no_ota in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=rainmaker_4MB (RainMaker 4MB No OTA) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=rainmaker_8MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=rainmaker_8MB (RainMaker ",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_8MB",
+      "reason": "no harvested partition blob for rainmaker_8MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=rainmaker_8MB (RainMaker 8MB) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=zigbee_2MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=zigbee_2MB (Zigbee 2MB wi",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "zigbee_2MB",
+      "reason": "no harvested partition blob for zigbee_2MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=zigbee_2MB (Zigbee 2MB with spiffs) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=zigbee",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=zigbee (Zigbee 4MB with s",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "zigbee",
+      "reason": "no harvested partition blob for zigbee in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=zigbee (Zigbee 4MB with spiffs) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=zigbee_8MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=zigbee_8MB (Zigbee 8MB wi",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "zigbee_8MB",
+      "reason": "no harvested partition blob for zigbee_8MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=zigbee_8MB (Zigbee 8MB with spiffs) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=zigbee_zczr_2MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=zigbee_zczr_2MB (Zigbee Z",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr_2MB",
+      "reason": "no harvested partition blob for zigbee_zczr_2MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=zigbee_zczr_2MB (Zigbee ZCZR 2MB with spiffs) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=zigbee_zczr",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=zigbee_zczr (Zigbee ZCZR ",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr",
+      "reason": "no harvested partition blob for zigbee_zczr in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=zigbee_zczr (Zigbee ZCZR 4MB with spiffs) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=zigbee_zczr_8MB",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=zigbee_zczr_8MB (Zigbee Z",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr_8MB",
+      "reason": "no harvested partition blob for zigbee_zczr_8MB in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=zigbee_zczr_8MB (Zigbee ZCZR 8MB with spiffs) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:PartitionScheme=custom",
+      "category": "named-refusal",
+      "ok": true,
+      "detail": "refused: E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=custom (Custom) has no ha",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "custom",
+      "reason": "no harvested partition blob for custom in any ESP32 pack; only default is harvested; no blob was fabricated",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "hidden": false,
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32c6: option PartitionScheme=custom (Custom) has no harvested plan inputs; no build was attempted"
+      }
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:CPUFreq=120",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 75e83728dbb9; 3 steps",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "CPUFreq",
+      "value": "120",
+      "tokens": [
+        "-DF_CPU=120000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=120000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:CPUFreq=80",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 75e83728dbb9; 3 steps",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "CPUFreq",
+      "value": "80",
+      "tokens": [
+        "-DF_CPU=80000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=80000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:CPUFreq=40",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 75e83728dbb9; 3 steps",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "CPUFreq",
+      "value": "40",
+      "tokens": [
+        "-DF_CPU=40000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=40000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:CPUFreq=40:boards-txt",
+      "category": "flag-integrity",
+      "ok": true,
+      "detail": "effective F_CPU=-DF_CPU=40000000L after 2 defines"
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:CPUFreq=20",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 75e83728dbb9; 3 steps",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "CPUFreq",
+      "value": "20",
+      "tokens": [
+        "-DF_CPU=20000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=20000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:CPUFreq=10",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 75e83728dbb9; 3 steps",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "CPUFreq",
+      "value": "10",
+      "tokens": [
+        "-DF_CPU=10000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=10000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:DebugLevel=error",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 75e83728dbb9; 3 steps",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "DebugLevel",
+      "value": "error",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=1"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:DebugLevel=warn",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 75e83728dbb9; 3 steps",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "DebugLevel",
+      "value": "warn",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=2"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:DebugLevel=warn:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:DebugLevel=info",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 75e83728dbb9; 3 steps",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "DebugLevel",
+      "value": "info",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=3"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:DebugLevel=info:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:DebugLevel=debug",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 75e83728dbb9; 3 steps",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "DebugLevel",
+      "value": "debug",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=4"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:DebugLevel=debug:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:DebugLevel=verbose",
+      "category": "harvested-build",
+      "ok": true,
+      "detail": "built; 75e83728dbb9; 3 steps",
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "DebugLevel",
+      "value": "verbose",
+      "tokens": [
+        "-DCORE_DEBUG_LEVEL=5"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "avrTokens": [],
+      "named": {
+        "code": null,
+        "hidden": true,
+        "text": ""
+      },
+      "error": null
+    },
+    {
+      "id": "live:esp32:esp32:esp32c6:DebugLevel=verbose:link",
+      "category": "debuglevel-link",
+      "ok": true,
+      "detail": "ld.lld exit 0"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "cases": 18,
+  "passed": 18,
+  "failed": 0,
+  "verdict": "pass",
+  "statuses": {
+    "packed": 41,
+    "installable-not-packed": 8,
+    "not-applicable-to-family": 1
+  },
+  "note": "Local developer/CI store only; no runtime server, no browser, no L2, ready=false.",
+  "results": [
+    {
+      "name": "exactly 50 unique names in verbatim order",
+      "ok": true
+    },
+    {
+      "name": "top50 report exists with 50 rows",
+      "ok": true
+    },
+    {
+      "name": "report row order matches the source list",
+      "ok": true
+    },
+    {
+      "name": "all statuses are one of the three honest values",
+      "ok": true
+    },
+    {
+      "name": "counts match rows",
+      "ok": true
+    },
+    {
+      "name": "packed rows exist (five bundled at minimum)",
+      "ok": true
+    },
+    {
+      "name": "every packed row has a real verified pack + recomputed sha256",
+      "ok": true
+    },
+    {
+      "name": "every non-packed row has a named non-empty reason",
+      "ok": true
+    },
+    {
+      "name": "installable-not-packed rows name install/version/source",
+      "ok": true
+    },
+    {
+      "name": "not-applicable-to-family rows name architectures or family",
+      "ok": true
+    },
+    {
+      "name": "non-packed rows do not claim a sha256/bytes/flagsHash",
+      "ok": true
+    },
+    {
+      "name": "classification file covers every non-packed row",
+      "ok": true
+    },
+    {
+      "name": "every store pack belongs to a packed top50 row",
+      "ok": true
+    },
+    {
+      "name": "verifyStore passes",
+      "ok": true
+    },
+    {
+      "name": "verifyTop50 passes",
+      "ok": true
+    },
+    {
+      "name": "recordTop50 is idempotent",
+      "ok": true
+    },
+    {
+      "name": "CLI verify exits 0",
+      "ok": true
+    },
+    {
+      "name": "CLI list prints the top50 ledger",
+      "ok": true
+    }
+  ]
+}

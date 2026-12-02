@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "prototype": "packs/library-resolve.mjs",
+  "catalogPath": "dist/packs/catalog.json",
+  "coreFlagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+  "cases": 14,
+  "passed": 14,
+  "failed": 0,
+  "verdict": "pass",
+  "note": "Prototype only; src/compile is owned by another lane. No verified:true and no ready flag.",
+  "results": [
+    {
+      "name": "resolve EEPROM@2.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "resolve all five bundled libraries",
+      "ok": true,
+      "detail": "EEPROM,HID,SoftwareSerial,SPI,Wire"
+    },
+    {
+      "name": "duplicate identical pin deduplicated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two versions for one name rejected",
+      "ok": true,
+      "detail": "two versions requested for EEPROM: 2.0 and 1.0"
+    },
+    {
+      "name": "unknown library is a named error",
+      "ok": true,
+      "detail": "library not found in catalog or local store: NoSuchLib@1.0"
+    },
+    {
+      "name": "wrong version is a named error",
+      "ok": true,
+      "detail": "version mismatch for EEPROM: requested 1.0, catalog pins 2.0"
+    },
+    {
+      "name": "architecture mismatch named, no silent skip",
+      "ok": true,
+      "detail": "architecture mismatch for EEPROM@2.0: avr does not include stm32"
+    },
+    {
+      "name": "dependency cycle detected",
+      "ok": true,
+      "detail": "dependency cycle: A -> B -> A"
+    },
+    {
+      "name": "wrong sha256 rejected",
+      "ok": true,
+      "detail": "pack sha256 mismatch for Wire@1.0: 8d89a590cd057051d457c3b7df08aca34e78d61e94f12e9c5c97b9b1ebefc76c != 000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "wrong byte count rejected",
+      "ok": true,
+      "detail": "pack byte-size mismatch for Wire@1.0: 16651 != 16652"
+    },
+    {
+      "name": "flagsHash mismatch rejected",
+      "ok": true,
+      "detail": "pack verification failed for Wire@1.0: flagsHash collision with caller: c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03 != ffffffffffffffffffff"
+    },
+    {
+      "name": "missing pack is a named error",
+      "ok": true,
+      "detail": "pack missing for Wire@1.0: /tmp/opencode/avr-resolve-8VNpjx/does-not-exist.br"
+    },
+    {
+      "name": "github tier not silently skipped",
+      "ok": true,
+      "detail": "library tier not implemented: github:owner/repo@deadbeef (GitHub-SHA tier is a named stub)"
+    },
+    {
+      "name": "zip tier not silently skipped",
+      "ok": true,
+      "detail": "library tier not implemented: zip:sha256:abc (zip-upload tier is a named stub)"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-02T13:02:53.068Z",
+  "pass": 5,
+  "total": 5,
+  "results": [
+    {
+      "name": "pack100-avr",
+      "command": "node packs/test-pack100-avr.mjs",
+      "exit": 0,
+      "tail": "  }\n}\n\nALL CHECKS PASSED — no fabricated hashes, no upstream source edits."
+    },
+    {
+      "name": "pack100-esp",
+      "command": "node packs/test-pack100-esp.mjs --main",
+      "exit": 0,
+      "tail": "PASS pack100-esp [main manifests, resolved from /home/danish1075/Pictures/wasm-compiler]: 4 boards, 400 rows, 297 packed (297 files re-verified), 35 named failures, 68 not-applicable, 194662011 bytes"
+    },
+    {
+      "name": "pack100-stm",
+      "command": "node packs/test-pack100-stm.mjs",
+      "exit": 0,
+      "tail": "PASS summary report exists and matches the computed totals — rows=200 packed=132 bytes=24915132\nPASS STM32 tests never edit main: canonical manifest unchanged (hashes still resolve)\n\n33/33 cases passed; {\"rows\":200,\"packed\":132,\"installable-not-packed\":32,\"not-applicable-to-family\":36,\"bytes\":24915132}"
+    },
+    {
+      "name": "pack100-rp",
+      "command": "node packs/test-pack100-rp.mjs",
+      "exit": 0,
+      "tail": "rp2040-rp2040-rpipico2: rows=100 packed=77 installable=0 n/a=23 bytes=39263287\nrp2040-rp2040-rpipico2-arch-riscv: rows=100 packed=0 installable=77 n/a=23 bytes=0\nTOTAL fqbns=4 rows=400 packed=231 installable=77 n/a=92 bytes=117883248 verifiedPacks=231 errors=0\nPASS pack100-rp integrity"
+    },
+    {
+      "name": "fqbn-library-matrix",
+      "command": "node packs/test-fqbn-libraries.mjs",
+      "exit": 0,
+      "tail": "PASS 16134/16134 checks; 14 FQBNs x 100 rows = 1400; packed=983\naccepted documented name aliases: 3"
+    }
+  ]
+}

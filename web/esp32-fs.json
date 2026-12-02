@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-28T08:18:59.449Z",
+  "provenance": "Real installed ESP32 core partition table + real mklittlefs 4.0.2-db0513a. No runtime server; no fabricated bytes. No L2 / ready claim.",
+  "honesty": "An uploaded/edited data file set is served ONLY when its canonical sha256 matches a harvested entry; otherwise the UI raises E_NO_FS_WRITER.",
+  "entries": [
+    {
+      "scheme": "default",
+      "fqbn": "esp32:esp32:esp32",
+      "partitionTable": {
+        "file": "assets/esp32/esp32-default-partitions.bin",
+        "bytes": 3072,
+        "sha256": "53b91dac6e7a4dc14ab69656f0cc13902a1526f5a19d171ba9a526c005200899"
+      },
+      "spiffs": {
+        "offset": 2691072,
+        "size": 1503232,
+        "subtype": 130
+      },
+      "fileSet": {
+        "hello.txt": "5c1e625dc7e34b260d5c5130b775a939f89c008302a630bcf38d79e4269b325e"
+      },
+      "fileSetSha256": "1263eb4475e17185015f82ddcdbc5981969417c227688bc5819f045a87579ea6",
+      "image": {
+        "file": "assets/esp32/esp32-default-littlefs.bin",
+        "bytes": 1503232,
+        "sha256": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd"
+      },
+      "tool": {
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/mklittlefs/4.0.2-db0513a/mklittlefs",
+        "blockSize": 4096,
+        "pageSize": 256
+      }
+    }
+  ]
+}

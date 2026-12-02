@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "fqbn": "esp32:esp32:esp32c3",
+  "compileExit": 0,
+  "scripts": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/link-lld/c3-parity",
+  "libTokens": 625,
+  "resolvedArchives": 280,
+  "reference": {
+    "text": 224024,
+    "ram": 14254
+  },
+  "attempts": [
+    {
+      "lld": "LLD 19.0.1 (compatible with GNU linkers)",
+      "exit": 0,
+      "errors": [],
+      "unresolved": [],
+      "elf": {
+        "text": 251618,
+        "ram": 15776
+      },
+      "deltas": {
+        "textPct": 12.32,
+        "ramPct": 10.68
+      },
+      "L1": "FAILED"
+    },
+    {
+      "lld": "LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145) (compatible with GNU linkers)",
+      "exit": 0,
+      "errors": [],
+      "unresolved": [],
+      "elf": {
+        "text": 251898,
+        "ram": 15776
+      },
+      "deltas": {
+        "textPct": 12.44,
+        "ramPct": 10.68
+      },
+      "L1": "FAILED"
+    }
+  ],
+  "L2": "NOT VERIFIED (no engine)",
+  "ready": false
+}

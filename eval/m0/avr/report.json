@@ -1,0 +1,2947 @@
+{
+  "schema": 1,
+  "family": "avr",
+  "fqbn": "arduino:avr:uno",
+  "core": "arduino:avr@1.8.8",
+  "verdict": "L1 pass + progmem fix verified",
+  "levels": {
+    "L1_build": "pass (clang object + GCC core.a + lld>=22 + ihex; transformed pack-local pgmspace.h; LLD-compatible script copy; stripped pack objects)",
+    "L2_execution": "not_claimed (no engine in this worktree; no serial/telemetry trace)",
+    "L3_hardware": "not_attempted"
+  },
+  "blockers": [
+    {
+      "id": "B1",
+      "severity": "resolved in this slice",
+      "status": "fixed by pack-local transformed header copy",
+      "title": "clang ignores AVR __attribute__((progmem)) — RESOLVED",
+      "detail": "Arduino F() depends on PROGMEM -> __attribute__((progmem)). clang 21 warns \"unknown attribute 'progmem' ignored\"; the literals land in .rodata/.data (RAM) instead of .progmem.data (flash): .data 42 vs 22 and _ZZ5setupE3__c at 0x00800100 in the unfixed F() candidate vs 0x0000006e in the GCC build.",
+      "resolution": "eval/m0/avr/progmem-fix/: transformed COPY of avr/pgmspace.h maps __ATTR_PROGMEM__ to __attribute__((address_space(1))) (clang's __flash mechanism) and PSTR returns a generic pointer via an explicit integer round-trip so the unmodified F() reinterpret_cast compiles. No -D flags, no upstream header edits. After fix: .data 22, RAM 192, literals at 0x0068/0x0076 (flash)."
+    },
+    {
+      "id": "B2",
+      "severity": "resolved in this slice",
+      "status": "fixed in pack-local script copy",
+      "title": "ld.lld (19, 22 and 23) rejects GNU KEEP(SORT(*)(...)) in avr5.xn — RESOLVED",
+      "detail": "Exact: ld.lld: error: avr5.xn:118: ) expected, but got ( >>> KEEP(SORT(*)(.ctors)) ; same at line 119 for .dtors.",
+      "resolution": "packs/avr-linker-script.mjs produces a NEW pack-local copy build/pack-script/avr5.xn (sha e01cb19c461f5969caee3dcf3cf69417731e92c09eacdaa0ed29f2311e7cd422) by translating the two KEEP(SORT(*)(...)) lines. Upstream avr5.xn sha 064840f4b889a33edc9f525681f83f078d07e514dd5a6089dcac9e9fd71ad954 unchanged. Both lld 22.1.2 and 23.1.1 link the wide canary with identical .text."
+    },
+    {
+      "id": "B3",
+      "severity": "blocks stock lld 19; debug stripping needed for all lld",
+      "title": "LLD 19 has a broken AVR R_AVR_7_PCREL range check; all lld reject debug relocations",
+      "detail": "With adapted script, lld 19 reports \"relocation R_AVR_7_PCREL out of range: 66 is not in [-64, 63]\" (Print.cpp.o) and 86 (wiring.c.o, __vector_16). The 7-bit branch range is in instruction words: [-128, 126]; fixed upstream by llvm commit 5ae8567 (PR #92695). Unstripped GCC objects additionally hit \"unknown relocation (31)/(32)\" = R_AVR_DIFF16/R_AVR_DIFF32 in .debug_* even with lld 23.",
+      "needed": "lld >= 22 with the upstream AVR range-check fix (22.1.2, 22.1.8 and 23.1.1 all tested PASS) plus -g0 / --strip-debug on packed objects. See toolchain-notes.md."
+    }
+  ],
+  "harvest": {
+    "reference_core_a": {
+      "bytes": 347852,
+      "sha256": "9b20337db6af36428d99d1680feb8f15a7ee231bf1c277981f4ce96f19548a2b"
+    },
+    "nolto_core_a": {
+      "bytes": 485448,
+      "sha256": "12019b4cc97d35d3452ea4252e0ae6e54dbec4c5ec10aae4932adc5d1c52206e"
+    },
+    "D4_proof": "reference core.a abi.cpp.o has .gnu.lto_* sections and empty .text; no-LTO core.a has real .text sections (25 objects each).",
+    "include_dirs": [
+      "-I/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino",
+      "-I/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/variants/standard",
+      "/home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/lib/gcc/avr/7.3.0/include",
+      "/home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/lib/gcc/avr/7.3.0/include-fixed",
+      "/home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/avr/include"
+    ],
+    "linker_script": {
+      "harvested": "build/link/avr5.xn",
+      "sha256": "064840f4b889a33edc9f525681f83f078d07e514dd5a6089dcac9e9fd71ad954",
+      "lld_copy": "build/pack-script/avr5.xn",
+      "lldCopySha256": "e01cb19c461f5969caee3dcf3cf69417731e92c09eacdaa0ed29f2311e7cd422",
+      "note": "New pack-local file produced by packs/avr-linker-script.mjs, 2 KEEP(SORT(...)) rewrites; upstream file unmodified."
+    },
+    "libs": {
+      "libgcc.a": {
+        "bytes": 5976098,
+        "sha256": "ae9fe520d9fc64dd40b8f952b0ad951eb1720ad4dc8c7962be6e5962954ed783"
+      },
+      "libc.a": {
+        "bytes": 291914,
+        "sha256": "f4e9bdaa567959659f6974d75aeef8acb7ea17fbfac4bc3f85b8f8640af4f1e8"
+      },
+      "libm.a": {
+        "bytes": 65952,
+        "sha256": "fea6b4ee36c2829bc7f777284a7520e3b44bf6ed96e13cde25a769bae152fd50"
+      },
+      "libatmega328p.a": {
+        "bytes": 10832,
+        "sha256": "d047296267e70804dcdd538f88ba75136c995c89f9e57b36150702afac8647d6"
+      },
+      "crtatmega328p.o": {
+        "bytes": 7336,
+        "sha256": "0b539a5729bdaafb268d618235a5ec23fbbab41a3bc80f762cb46fe14035b935"
+      }
+    },
+    "device_link_flags": [
+      "-Tdata",
+      "0x800100",
+      "--gc-sections"
+    ]
+  },
+  "flags": {
+    "harvested_cpp_argv": [
+      "-c",
+      "-g",
+      "-Os",
+      "-w",
+      "-std=gnu++11",
+      "-fpermissive",
+      "-fno-exceptions",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-threadsafe-statics",
+      "-Wno-error=narrowing",
+      "-MMD",
+      "-flto"
+    ],
+    "nolto_build_properties": {
+      "cpp": "-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD",
+      "c": "-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD",
+      "S": "-c -g -x assembler-with-cpp -MMD"
+    },
+    "nolto_elf_flags": "-w -Os -g -Wl,--gc-sections",
+    "clang_translation": {
+      "dropped": [
+        "-fpermissive",
+        "-flto",
+        "-fno-fat-lto-objects",
+        "-fuse-linker-plugin",
+        "-mrelax",
+        "-mcall-prologues",
+        "--param=*"
+      ],
+      "renamed": {
+        "-Wno-error=narrowing": "-Wno-narrowing"
+      },
+      "added": [
+        "-target",
+        "avr",
+        "avr-gcc builtin -isystem include dirs"
+      ],
+      "kept": [
+        "-Os",
+        "-g",
+        "-std=gnu++11",
+        "-fno-exceptions",
+        "-fno-threadsafe-statics",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DF_CPU=16000000L",
+        "-DARDUINO=10607",
+        "-DARDUINO_AVR_UNO",
+        "-DARDUINO_ARCH_AVR"
+      ],
+      "note": "Every drop is per plan.md §7. No flag was added to fix a build failure."
+    }
+  },
+  "environment": {
+    "arduinoCli": "arduino-cli  Version: 1.5.1 Commit: 01f3d4f2b Date: 2026-06-05T10:22:17Z",
+    "clang": "clang version 21.1.8 (Fedora 21.1.8-6.fc43)",
+    "gcc": "avr-gcc (GCC) 7.3.0",
+    "lldAvailable": "LLD 19.0.1 (compatible with GNU linkers)",
+    "lldUsed": "LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145) (compatible with GNU linkers)",
+    "lldUsedPath": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld",
+    "objcopy": "LLVM (http://llvm.org/):"
+  },
+  "diagnostics": {
+    "lld19_raw": [
+      "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/link/avr5.xn:118: ) expected, but got (",
+      ">>>     KEEP(SORT(*)(.ctors))",
+      ">>>                 ^"
+    ],
+    "lld23_raw": [
+      "rust-lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/link/avr5.xn:118: ) expected, but got (",
+      ">>>     KEEP(SORT(*)(.ctors))",
+      ">>>                 ^"
+    ],
+    "lld19_adapted": [
+      "ld.lld: warning: cannot find entry symbol _start; not setting start address",
+      "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/strip/core-stripped.a(Print.cpp.o):(function Print::printNumber(unsigned long, unsigned char): .text._ZN5Print11printNumberEmh+0x50): relocation R_AVR_7_PCREL out of range: 66 is not in [-64, 63]; references section '.text._ZN5Print11printNumberEmh'",
+      "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/strip/core-stripped.a(wiring.c.o):(function __vector_16: .text.__vector_16+0x30): relocation R_AVR_7_PCREL out of range: 86 is not in [-64, 63]; references section '.text.__vector_16'",
+      "lld19 adapted exit=1"
+    ],
+    "progmem_probe": [
+      "/home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/probe/progmem.c:1:31: warning: unknown attribute 'progmem' ignored [-Wunknown-attributes]",
+      "    1 | const char x[] __attribute__((progmem)) = \"abc\";",
+      "      |                               ^~~~~~~",
+      "1 warning generated.",
+      "clang progmem exit=0"
+    ]
+  },
+  "widerRegression": {
+    "sketch": "F() + sprintf_P(PSTR()) + static PROGMEM table + String",
+    "gcc": {
+      "data": {
+        "size": 28,
+        "addr": 8388864
+      },
+      "text": {
+        "size": 5648,
+        "addr": 0
+      },
+      "bss": {
+        "size": 206,
+        "addr": 8388892
+      },
+      "ram": 234
+    },
+    "clangFixed": {
+      "text": {
+        "size": 5664,
+        "addr": 0
+      },
+      "data": {
+        "size": 28,
+        "addr": 8388864
+      },
+      "bss": {
+        "size": 206,
+        "addr": 8388892
+      },
+      "ram": 234
+    },
+    "deltas": {
+      "textBytes": 16,
+      "textPct": 0.28,
+      "dataBytes": 0,
+      "bssBytes": 0,
+      "ramBytes": 0,
+      "ramPct": 0
+    },
+    "ramBandPct": 10,
+    "withinRamBand": true,
+    "flashLiteralAddresses": [
+      "0x00000074",
+      "0x00000068"
+    ],
+    "hexBytes": {
+      "gcc": 15980,
+      "clangFixed": 16025
+    },
+    "lld22Crosscheck": {
+      "version": "LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e) (compatible with GNU linkers)",
+      "sizes": {
+        "text": {
+          "size": 5664,
+          "addr": 0
+        },
+        "data": {
+          "size": 28,
+          "addr": 8388864
+        },
+        "bss": {
+          "size": 206,
+          "addr": 8388892
+        },
+        "ram": 234
+      },
+      "hexBytes": 16025,
+      "hexSha256": "04234961c5f7f8b2df3d377f10de8293a03f49d243acd45bb766f5574e145c40",
+      "textMatchesLld23": true
+    }
+  },
+  "packScript": {
+    "packCopy": "build/pack-script/avr5.xn",
+    "upstreamSha256": "064840f4b889a33edc9f525681f83f078d07e514dd5a6089dcac9e9fd71ad954",
+    "transformedSha256": "e01cb19c461f5969caee3dcf3cf69417731e92c09eacdaa0ed29f2311e7cd422",
+    "changes": [
+      "CTOR_SORT_TO_PLAIN_KEEP",
+      "DTOR_SORT_TO_PLAIN_KEEP"
+    ],
+    "bothLldVersionsLink": true,
+    "lld22": {
+      "version": "LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e) (compatible with GNU linkers)",
+      "sizes": {
+        "text": {
+          "size": 5664,
+          "addr": 0
+        },
+        "data": {
+          "size": 28,
+          "addr": 8388864
+        },
+        "bss": {
+          "size": 206,
+          "addr": 8388892
+        },
+        "ram": 234
+      },
+      "hexBytes": 16025,
+      "hexSha256": "04234961c5f7f8b2df3d377f10de8293a03f49d243acd45bb766f5574e145c40",
+      "textMatchesLld23": true,
+      "binarySha256": "ea88b7aee7d7e11517e87384635785872b0c7d4edab15ba2e9be2c71eb359fdb"
+    },
+    "lld23": {
+      "version": "LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145) (compatible with GNU linkers)",
+      "binarySha256": "ce0c705ade118b0de51c877112f08b312341a0e4127c057b77302748c7ce424d",
+      "sizes": {
+        "text": {
+          "size": 5664,
+          "addr": 0
+        },
+        "data": {
+          "size": 28,
+          "addr": 8388864
+        },
+        "bss": {
+          "size": 206,
+          "addr": 8388892
+        },
+        "ram": 234
+      },
+      "hexBytes": 16025,
+      "hexSha256": "04234961c5f7f8b2df3d377f10de8293a03f49d243acd45bb766f5574e145c40"
+    }
+  },
+  "pack": {
+    "path": "dist/packs/cores/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+    "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+    "bytes": 950205,
+    "sha256": "c4c2bd78accec627fb0082d5b1fc318448e7c33d0d5888e29b05492fa73ad224",
+    "files": 420,
+    "verified": true,
+    "verifyErrors": [],
+    "meta": {
+      "kind": "core",
+      "version": "1.8.8",
+      "coreVersion": "1.8.8"
+    },
+    "rp2040PackBytes": 14679678,
+    "rp2040PackMiB": 14,
+    "avrPackBytes": 950205,
+    "avrPackMiB": 0.906,
+    "sizePercentOfRp2040": 6.47,
+    "downloadAt20Mbit": {
+      "bytesPerSecond": 2500000,
+      "avrSeconds": 0.38,
+      "rp2040Seconds": 5.872,
+      "deltaSeconds": 5.492
+    },
+    "coldBudget": "plan §10: <=12 s first build; AVR latency UNVERIFIED (no browser/engine here)"
+  },
+  "boardPacks": [
+    {
+      "fqbn": "arduino:avr:leonardo",
+      "slug": "arduino-avr-leonardo",
+      "bytes": 968415,
+      "sha256": "68c53f0bceac9007db3c49ae3e41b78a1b441163bf764f1097e2774b36617eb3",
+      "flagsHash": "5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284",
+      "verified": true,
+      "files": 420,
+      "mcu": "atmega32u4",
+      "script": "link/avr5.xn",
+      "crt": "link/crtatmega32u4.o",
+      "boot": [
+        "link/Caterina-Leonardo.hex"
+      ],
+      "path": "dist/packs/cores/avr/1.8.8/arduino-avr-leonardo/5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284/pack.tar.br"
+    },
+    {
+      "fqbn": "arduino:avr:mega:cpu=atmega2560",
+      "slug": "arduino-avr-mega-cpu-atmega2560",
+      "bytes": 960675,
+      "sha256": "f09e455fc01c5535c51e12d0ec0f56c4f8fddf013e2fc99f7c85f676b074eceb",
+      "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
+      "verified": true,
+      "files": 420,
+      "mcu": "atmega2560",
+      "script": "link/avr6.xn",
+      "crt": "link/crtatmega2560.o",
+      "boot": [
+        "link/stk500boot_v2_mega2560.hex"
+      ],
+      "path": "dist/packs/cores/avr/1.8.8/arduino-avr-mega-cpu-atmega2560/1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br"
+    },
+    {
+      "fqbn": "arduino:avr:nano:cpu=atmega328old",
+      "slug": "arduino-avr-nano-cpu-atmega328old",
+      "bytes": 951384,
+      "sha256": "384ec62a3c9eb36e14a51bb917b312049a7a29aaa3436c4e9294463a5649be72",
+      "flagsHash": "7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8",
+      "verified": true,
+      "files": 421,
+      "mcu": "atmega328p",
+      "script": "link/avr5.xn",
+      "crt": "link/crtatmega328p.o",
+      "boot": [
+        "link/ATmegaBOOT_168_atmega328.hex"
+      ],
+      "path": "dist/packs/cores/avr/1.8.8/arduino-avr-nano-cpu-atmega328old/7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8/pack.tar.br"
+    },
+    {
+      "fqbn": "arduino:avr:uno",
+      "slug": "arduino-avr-uno",
+      "bytes": 950205,
+      "sha256": "c4c2bd78accec627fb0082d5b1fc318448e7c33d0d5888e29b05492fa73ad224",
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "verified": true,
+      "files": 420,
+      "mcu": "atmega328p",
+      "script": "link/avr5.xn",
+      "crt": "link/crtatmega328p.o",
+      "boot": [
+        "link/optiboot_atmega328.hex"
+      ],
+      "path": "dist/packs/cores/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br"
+    }
+  ],
+  "libraryPacks": null,
+  "libraryConsumption": {
+    "schema": 1,
+    "family": "avr",
+    "fqbn": "arduino:avr:uno",
+    "coreFlagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+    "toolchain": {
+      "clang": "/usr/bin/clang++",
+      "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld",
+      "objcopy": "/usr/bin/llvm-objcopy"
+    },
+    "note": "L1 build evidence only. No engine, no serial/telemetry: L2 NOT claimed; no ready flag.",
+    "libraries": {
+      "EEPROM": {
+        "library": "EEPROM",
+        "version": "2.0",
+        "packPath": "dist/packs/libs/eeprom/2.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+        "packSha256": "8b1d03cf47ef7b7b53004f9a8c3377aadd812610e30c5dc27b32c3a5eb075205",
+        "packVerified": true,
+        "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+        "headerOnly": true,
+        "objects": [],
+        "commands": {
+          "gcc": "compile -b arduino:avr:uno /tmp/opencode/wasm-m0/avr/eval/m0/avr/probe-libs/EEPROM/EEPROM.ino --build-path /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/gcc --build-property compiler.c.flags=-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD --build-property compiler.cpp.flags=-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD --build-property compiler.S.flags=-c -g -x assembler-with-cpp -MMD --build-property compiler.c.elf.flags=-w -Os -g -Wl,--gc-sections",
+          "clang": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/gcc/sketch/EEPROM.ino.cpp -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/core -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/variant -isystem /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/system -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/lib-pack/include/EEPROM",
+          "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/avr5.xn --gc-sections -Tdata 0x800100 /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/crtatmega328p.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/sketch.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/obj/core.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libm.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libgcc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libatmega328p.a -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/sketch.elf",
+          "objcopy": "/usr/bin/llvm-objcopy -O ihex /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/sketch.elf /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/sketch.hex"
+        },
+        "gccReference": {
+          "data": {
+            "size": 0,
+            "addr": 8388864
+          },
+          "text": {
+            "size": 486,
+            "addr": 0
+          },
+          "bss": {
+            "size": 9,
+            "addr": 8388864
+          },
+          "ram": 9
+        },
+        "clangCandidate": {
+          "text": {
+            "size": 494,
+            "addr": 0
+          },
+          "data": {
+            "size": 0,
+            "addr": 8388864
+          },
+          "bss": {
+            "size": 9,
+            "addr": 8388864
+          },
+          "ram": 9
+        },
+        "deltas": {
+          "textBytes": 8,
+          "textPct": 1.65,
+          "dataBytes": 0,
+          "bssBytes": 0,
+          "ramBytes": 0,
+          "ramPct": 0
+        },
+        "unresolved": {
+          "total": 1,
+          "strong": [],
+          "weak": [
+            "         w _Z14serialEventRunv"
+          ]
+        },
+        "linkExit": 0,
+        "objcopyExit": 0,
+        "linkStderr": [
+          "rust-lld: warning: cannot find entry symbol _start; not setting start address"
+        ],
+        "l1Band": true,
+        "l1Seam": true,
+        "candidateHex": "eval/m0/avr/build/libs-consumption/EEPROM/sketch.hex",
+        "candidateHexSha256": "68f2adacb78307857aae4d8820de1f50796a9ec0a63c9f7e5e841c3afa2d1c12"
+      },
+      "HID": {
+        "library": "HID",
+        "version": "1.0",
+        "packPath": "dist/packs/libs/hid/1.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+        "packSha256": "f6db97834fe4b4a5d9376ddffa08064f54fc9f4db0468402367a262f8c914d1b",
+        "packVerified": true,
+        "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+        "headerOnly": false,
+        "objects": [
+          "obj/HID/HID.cpp.o"
+        ],
+        "commands": {
+          "gcc": "compile -b arduino:avr:uno /tmp/opencode/wasm-m0/avr/eval/m0/avr/probe-libs/HID/HID.ino --build-path /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/gcc --build-property compiler.c.flags=-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD --build-property compiler.cpp.flags=-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD --build-property compiler.S.flags=-c -g -x assembler-with-cpp -MMD --build-property compiler.c.elf.flags=-w -Os -g -Wl,--gc-sections",
+          "clang": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/gcc/sketch/HID.ino.cpp -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/core -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/variant -isystem /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/system -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/lib-pack/include/HID",
+          "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/avr5.xn --gc-sections -Tdata 0x800100 /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/crtatmega328p.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/sketch.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/lib-pack/obj/HID/HID.cpp.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/obj/core.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libm.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libgcc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libatmega328p.a -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/sketch.elf",
+          "objcopy": "/usr/bin/llvm-objcopy -O ihex /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/sketch.elf /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/sketch.hex"
+        },
+        "gccReference": {
+          "data": {
+            "size": 0,
+            "addr": 8388864
+          },
+          "text": {
+            "size": 450,
+            "addr": 0
+          },
+          "bss": {
+            "size": 9,
+            "addr": 8388864
+          },
+          "ram": 9
+        },
+        "clangCandidate": {
+          "text": {
+            "size": 456,
+            "addr": 0
+          },
+          "data": {
+            "size": 0,
+            "addr": 8388864
+          },
+          "bss": {
+            "size": 9,
+            "addr": 8388864
+          },
+          "ram": 9
+        },
+        "deltas": {
+          "textBytes": 6,
+          "textPct": 1.33,
+          "dataBytes": 0,
+          "bssBytes": 0,
+          "ramBytes": 0,
+          "ramPct": 0
+        },
+        "unresolved": {
+          "total": 1,
+          "strong": [],
+          "weak": [
+            "         w _Z14serialEventRunv"
+          ]
+        },
+        "linkExit": 0,
+        "objcopyExit": 0,
+        "linkStderr": [
+          "rust-lld: warning: cannot find entry symbol _start; not setting start address"
+        ],
+        "l1Band": true,
+        "l1Seam": true,
+        "candidateHex": "eval/m0/avr/build/libs-consumption/HID/sketch.hex",
+        "candidateHexSha256": "a25bcffecc05db30cc05c7a639d64e61a987690ad0e55ef9b82d5f507a052041"
+      },
+      "SoftwareSerial": {
+        "library": "SoftwareSerial",
+        "version": "1.0",
+        "packPath": "dist/packs/libs/softwareserial/1.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+        "packSha256": "042f4e3e8fda6a81bf1816673a4532f119f5f971e56de2ed849d97de63b276a1",
+        "packVerified": true,
+        "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+        "headerOnly": false,
+        "objects": [
+          "obj/SoftwareSerial/SoftwareSerial.cpp.o"
+        ],
+        "commands": {
+          "gcc": "compile -b arduino:avr:uno /tmp/opencode/wasm-m0/avr/eval/m0/avr/probe-libs/SoftwareSerial/SoftwareSerial.ino --build-path /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/gcc --build-property compiler.c.flags=-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD --build-property compiler.cpp.flags=-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD --build-property compiler.S.flags=-c -g -x assembler-with-cpp -MMD --build-property compiler.c.elf.flags=-w -Os -g -Wl,--gc-sections",
+          "clang": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/gcc/sketch/SoftwareSerial.ino.cpp -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/core -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/variant -isystem /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/system -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/lib-pack/include/SoftwareSerial",
+          "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/avr5.xn --gc-sections -Tdata 0x800100 /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/crtatmega328p.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/sketch.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/lib-pack/obj/SoftwareSerial/SoftwareSerial.cpp.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/obj/core.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libm.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libgcc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libatmega328p.a -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/sketch.elf",
+          "objcopy": "/usr/bin/llvm-objcopy -O ihex /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/sketch.elf /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/sketch.hex"
+        },
+        "gccReference": {
+          "data": {
+            "size": 18,
+            "addr": 8388864
+          },
+          "text": {
+            "size": 2426,
+            "addr": 0
+          },
+          "bss": {
+            "size": 108,
+            "addr": 8388882
+          },
+          "ram": 126
+        },
+        "clangCandidate": {
+          "text": {
+            "size": 2450,
+            "addr": 0
+          },
+          "data": {
+            "size": 18,
+            "addr": 8388864
+          },
+          "bss": {
+            "size": 108,
+            "addr": 8388882
+          },
+          "ram": 126
+        },
+        "deltas": {
+          "textBytes": 24,
+          "textPct": 0.99,
+          "dataBytes": 0,
+          "bssBytes": 0,
+          "ramBytes": 0,
+          "ramPct": 0
+        },
+        "unresolved": {
+          "total": 1,
+          "strong": [],
+          "weak": [
+            "         w _Z14serialEventRunv"
+          ]
+        },
+        "linkExit": 0,
+        "objcopyExit": 0,
+        "linkStderr": [
+          "rust-lld: warning: cannot find entry symbol _start; not setting start address"
+        ],
+        "l1Band": true,
+        "l1Seam": true,
+        "candidateHex": "eval/m0/avr/build/libs-consumption/SoftwareSerial/sketch.hex",
+        "candidateHexSha256": "48707ae81ab57222cefdb2924dc32a2e940458489a5c8c2b227a21c9efdfb16a"
+      },
+      "SPI": {
+        "library": "SPI",
+        "version": "1.0",
+        "packPath": "dist/packs/libs/spi/1.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+        "packSha256": "1418069cd9fd948ff25d17653b053ae15f07829ea865b71afaeeb6bb3868743c",
+        "packVerified": true,
+        "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+        "headerOnly": false,
+        "objects": [
+          "obj/SPI/SPI.cpp.o"
+        ],
+        "commands": {
+          "gcc": "compile -b arduino:avr:uno /tmp/opencode/wasm-m0/avr/eval/m0/avr/probe-libs/SPI/SPI.ino --build-path /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/gcc --build-property compiler.c.flags=-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD --build-property compiler.cpp.flags=-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD --build-property compiler.S.flags=-c -g -x assembler-with-cpp -MMD --build-property compiler.c.elf.flags=-w -Os -g -Wl,--gc-sections",
+          "clang": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/gcc/sketch/SPI.ino.cpp -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/core -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/variant -isystem /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/system -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/lib-pack/include/SPI",
+          "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/avr5.xn --gc-sections -Tdata 0x800100 /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/crtatmega328p.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/sketch.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/lib-pack/obj/SPI/SPI.cpp.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/obj/core.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libm.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libgcc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libatmega328p.a -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/sketch.elf",
+          "objcopy": "/usr/bin/llvm-objcopy -O ihex /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/sketch.elf /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/sketch.hex"
+        },
+        "gccReference": {
+          "data": {
+            "size": 0,
+            "addr": 8388864
+          },
+          "text": {
+            "size": 934,
+            "addr": 0
+          },
+          "bss": {
+            "size": 10,
+            "addr": 8388864
+          },
+          "ram": 10
+        },
+        "clangCandidate": {
+          "text": {
+            "size": 942,
+            "addr": 0
+          },
+          "data": {
+            "size": 0,
+            "addr": 8388864
+          },
+          "bss": {
+            "size": 10,
+            "addr": 8388864
+          },
+          "ram": 10
+        },
+        "deltas": {
+          "textBytes": 8,
+          "textPct": 0.86,
+          "dataBytes": 0,
+          "bssBytes": 0,
+          "ramBytes": 0,
+          "ramPct": 0
+        },
+        "unresolved": {
+          "total": 1,
+          "strong": [],
+          "weak": [
+            "         w _Z14serialEventRunv"
+          ]
+        },
+        "linkExit": 0,
+        "objcopyExit": 0,
+        "linkStderr": [
+          "rust-lld: warning: cannot find entry symbol _start; not setting start address"
+        ],
+        "l1Band": true,
+        "l1Seam": true,
+        "candidateHex": "eval/m0/avr/build/libs-consumption/SPI/sketch.hex",
+        "candidateHexSha256": "dc7d1c39bdba40959ecce3b58a9dfe88fb3a3374e6b4ae2a1bd01d97f5c94fcd"
+      },
+      "Wire": {
+        "library": "Wire",
+        "version": "1.0",
+        "packPath": "dist/packs/libs/wire/1.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+        "packSha256": "8d89a590cd057051d457c3b7df08aca34e78d61e94f12e9c5c97b9b1ebefc76c",
+        "packVerified": true,
+        "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+        "headerOnly": false,
+        "objects": [
+          "obj/Wire/Wire.cpp.o",
+          "obj/Wire/utility/twi.c.o"
+        ],
+        "commands": {
+          "gcc": "compile -b arduino:avr:uno /tmp/opencode/wasm-m0/avr/eval/m0/avr/probe-libs/Wire/Wire.ino --build-path /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/gcc --build-property compiler.c.flags=-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD --build-property compiler.cpp.flags=-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD --build-property compiler.S.flags=-c -g -x assembler-with-cpp -MMD --build-property compiler.c.elf.flags=-w -Os -g -Wl,--gc-sections",
+          "clang": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/gcc/sketch/Wire.ino.cpp -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/core -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/variant -isystem /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/system -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/lib-pack/include/Wire",
+          "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/avr5.xn --gc-sections -Tdata 0x800100 /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/crtatmega328p.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/sketch.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/lib-pack/obj/Wire/Wire.cpp.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/lib-pack/obj/Wire/utility/twi.c.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/obj/core.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libm.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libgcc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libatmega328p.a -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/sketch.elf",
+          "objcopy": "/usr/bin/llvm-objcopy -O ihex /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/sketch.elf /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/sketch.hex"
+        },
+        "gccReference": {
+          "data": {
+            "size": 18,
+            "addr": 8388864
+          },
+          "text": {
+            "size": 2138,
+            "addr": 0
+          },
+          "bss": {
+            "size": 210,
+            "addr": 8388882
+          },
+          "ram": 228
+        },
+        "clangCandidate": {
+          "text": {
+            "size": 2146,
+            "addr": 0
+          },
+          "data": {
+            "size": 18,
+            "addr": 8388864
+          },
+          "bss": {
+            "size": 210,
+            "addr": 8388882
+          },
+          "ram": 228
+        },
+        "deltas": {
+          "textBytes": 8,
+          "textPct": 0.37,
+          "dataBytes": 0,
+          "bssBytes": 0,
+          "ramBytes": 0,
+          "ramPct": 0
+        },
+        "unresolved": {
+          "total": 1,
+          "strong": [],
+          "weak": [
+            "         w _Z14serialEventRunv"
+          ]
+        },
+        "linkExit": 0,
+        "objcopyExit": 0,
+        "linkStderr": [
+          "rust-lld: warning: cannot find entry symbol _start; not setting start address"
+        ],
+        "l1Band": true,
+        "l1Seam": true,
+        "candidateHex": "eval/m0/avr/build/libs-consumption/Wire/sketch.hex",
+        "candidateHexSha256": "6d5d7487bc7aaccfbe058ea79341805b4f530fd2610017d8a6c35cbbbb77d3ed"
+      }
+    },
+    "verdict": "all five library packs consumed at L1"
+  },
+  "catalog": {
+    "schema": 1,
+    "source": "evaluated from verified AVR library packs; no L2 report exists in this lane",
+    "coreFlagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+    "libraries": [
+      {
+        "name": "EEPROM",
+        "version": "2.0",
+        "arch": [
+          "avr"
+        ],
+        "depends": [],
+        "packs": {
+          "avr": {
+            "path": "dist/packs/libs/eeprom/2.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+            "bytes": 3374,
+            "sha256": "8b1d03cf47ef7b7b53004f9a8c3377aadd812610e30c5dc27b32c3a5eb075205"
+          }
+        },
+        "verified": {
+          "avr": false
+        },
+        "license": "LGPL-2.1"
+      },
+      {
+        "name": "HID",
+        "version": "1.0",
+        "arch": [
+          "avr"
+        ],
+        "depends": [],
+        "packs": {
+          "avr": {
+            "path": "dist/packs/libs/hid/1.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+            "bytes": 4668,
+            "sha256": "f6db97834fe4b4a5d9376ddffa08064f54fc9f4db0468402367a262f8c914d1b"
+          }
+        },
+        "verified": {
+          "avr": false
+        },
+        "license": "LGPL-2.1"
+      },
+      {
+        "name": "SoftwareSerial",
+        "version": "1.0",
+        "arch": [
+          "avr"
+        ],
+        "depends": [],
+        "packs": {
+          "avr": {
+            "path": "dist/packs/libs/softwareserial/1.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+            "bytes": 9614,
+            "sha256": "042f4e3e8fda6a81bf1816673a4532f119f5f971e56de2ed849d97de63b276a1"
+          }
+        },
+        "verified": {
+          "avr": false
+        },
+        "license": "LGPL-2.1"
+      },
+      {
+        "name": "SPI",
+        "version": "1.0",
+        "arch": [
+          "avr"
+        ],
+        "depends": [],
+        "packs": {
+          "avr": {
+            "path": "dist/packs/libs/spi/1.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+            "bytes": 7174,
+            "sha256": "1418069cd9fd948ff25d17653b053ae15f07829ea865b71afaeeb6bb3868743c"
+          }
+        },
+        "verified": {
+          "avr": false
+        },
+        "license": "LGPL-2.1"
+      },
+      {
+        "name": "Wire",
+        "version": "1.0",
+        "arch": [
+          "avr"
+        ],
+        "depends": [],
+        "packs": {
+          "avr": {
+            "path": "dist/packs/libs/wire/1.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+            "bytes": 16651,
+            "sha256": "8d89a590cd057051d457c3b7df08aca34e78d61e94f12e9c5c97b9b1ebefc76c"
+          }
+        },
+        "verified": {
+          "avr": false
+        },
+        "license": "LGPL-2.1"
+      }
+    ]
+  },
+  "resolver": {
+    "schema": 1,
+    "prototype": "packs/library-resolve.mjs",
+    "catalogPath": "dist/packs/catalog.json",
+    "coreFlagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+    "cases": 14,
+    "passed": 14,
+    "failed": 0,
+    "verdict": "pass",
+    "note": "Prototype only; src/compile is owned by another lane. No verified:true and no ready flag.",
+    "results": [
+      {
+        "name": "resolve EEPROM@2.0",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "resolve all five bundled libraries",
+        "ok": true,
+        "detail": "EEPROM,HID,SoftwareSerial,SPI,Wire"
+      },
+      {
+        "name": "duplicate identical pin deduplicated",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "two versions for one name rejected",
+        "ok": true,
+        "detail": "two versions requested for EEPROM: 2.0 and 1.0"
+      },
+      {
+        "name": "unknown library is a named error",
+        "ok": true,
+        "detail": "library not found in catalog or local store: NoSuchLib@1.0"
+      },
+      {
+        "name": "wrong version is a named error",
+        "ok": true,
+        "detail": "version mismatch for EEPROM: requested 1.0, catalog pins 2.0"
+      },
+      {
+        "name": "architecture mismatch named, no silent skip",
+        "ok": true,
+        "detail": "architecture mismatch for EEPROM@2.0: avr does not include stm32"
+      },
+      {
+        "name": "dependency cycle detected",
+        "ok": true,
+        "detail": "dependency cycle: A -> B -> A"
+      },
+      {
+        "name": "wrong sha256 rejected",
+        "ok": true,
+        "detail": "pack sha256 mismatch for Wire@1.0: 8d89a590cd057051d457c3b7df08aca34e78d61e94f12e9c5c97b9b1ebefc76c != 000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "name": "wrong byte count rejected",
+        "ok": true,
+        "detail": "pack byte-size mismatch for Wire@1.0: 16651 != 16652"
+      },
+      {
+        "name": "flagsHash mismatch rejected",
+        "ok": true,
+        "detail": "pack verification failed for Wire@1.0: flagsHash collision with caller: c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03 != ffffffffffffffffffff"
+      },
+      {
+        "name": "missing pack is a named error",
+        "ok": true,
+        "detail": "pack missing for Wire@1.0: /tmp/opencode/avr-resolve-8VNpjx/does-not-exist.br"
+      },
+      {
+        "name": "github tier not silently skipped",
+        "ok": true,
+        "detail": "library tier not implemented: github:owner/repo@deadbeef (GitHub-SHA tier is a named stub)"
+      },
+      {
+        "name": "zip tier not silently skipped",
+        "ok": true,
+        "detail": "library tier not implemented: zip:sha256:abc (zip-upload tier is a named stub)"
+      }
+    ]
+  },
+  "golden": {
+    "vectors": 146,
+    "schema": 1,
+    "passed": 146,
+    "failed": 0,
+    "verdict": "pass",
+    "note": "Golden hashes are L1 reference firmware identity. No serial/telemetry evidence; no L2.",
+    "results": [
+      {
+        "name": "eval/golden contains only hash/size JSON",
+        "ok": true
+      },
+      {
+        "name": "all 9 golden vectors present",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: schema/family",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: L2 not claimed",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: elf path exists",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: elf sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: elf bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: hex path exists",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: hex sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: hex bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: flagsHash recorded",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: core/cli provenance recorded",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: serial absent and pending",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: telemetry absent and pending",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: sizes.json exists",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: sections match readelf",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: RAM/flash recomputed",
+        "ok": true
+      },
+      {
+        "name": "leonardo/blink-serial-f: hex bytes match sha256.json",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: schema/family",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: L2 not claimed",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: elf path exists",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: elf sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: elf bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: hex path exists",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: hex sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: hex bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: flagsHash recorded",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: core/cli provenance recorded",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: serial absent and pending",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: telemetry absent and pending",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: sizes.json exists",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: sections match readelf",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: RAM/flash recomputed",
+        "ok": true
+      },
+      {
+        "name": "mega/blink-serial-f: hex bytes match sha256.json",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: schema/family",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: L2 not claimed",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: elf path exists",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: elf sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: elf bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: hex path exists",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: hex sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: hex bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: flagsHash recorded",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: core/cli provenance recorded",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: serial absent and pending",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: telemetry absent and pending",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: sizes.json exists",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: sections match readelf",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: RAM/flash recomputed",
+        "ok": true
+      },
+      {
+        "name": "nano/blink-serial-f: hex bytes match sha256.json",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: schema/family",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: L2 not claimed",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: elf path exists",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: elf sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: elf bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: hex path exists",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: hex sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: hex bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: flagsHash recorded",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: core/cli provenance recorded",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: serial absent and pending",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: telemetry absent and pending",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: sizes.json exists",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: sections match readelf",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: RAM/flash recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/blink-serial-f: hex bytes match sha256.json",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: schema/family",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: L2 not claimed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: elf path exists",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: elf sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: elf bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: hex path exists",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: hex sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: hex bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: flagsHash recorded",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: core/cli provenance recorded",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: serial absent and pending",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: telemetry absent and pending",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: sizes.json exists",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: sections match readelf",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: RAM/flash recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-eeprom: hex bytes match sha256.json",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: schema/family",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: L2 not claimed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: elf path exists",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: elf sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: elf bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: hex path exists",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: hex sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: hex bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: flagsHash recorded",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: core/cli provenance recorded",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: serial absent and pending",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: telemetry absent and pending",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: sizes.json exists",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: sections match readelf",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: RAM/flash recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-hid: hex bytes match sha256.json",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: schema/family",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: L2 not claimed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: elf path exists",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: elf sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: elf bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: hex path exists",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: hex sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: hex bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: flagsHash recorded",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: core/cli provenance recorded",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: serial absent and pending",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: telemetry absent and pending",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: sizes.json exists",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: sections match readelf",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: RAM/flash recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-softwareserial: hex bytes match sha256.json",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: schema/family",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: L2 not claimed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: elf path exists",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: elf sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: elf bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: hex path exists",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: hex sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: hex bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: flagsHash recorded",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: core/cli provenance recorded",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: serial absent and pending",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: telemetry absent and pending",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: sizes.json exists",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: sections match readelf",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: RAM/flash recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-spi: hex bytes match sha256.json",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: schema/family",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: L2 not claimed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: elf path exists",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: elf sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: elf bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: hex path exists",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: hex sha256 recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: hex bytes recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: flagsHash recorded",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: core/cli provenance recorded",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: serial absent and pending",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: telemetry absent and pending",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: sizes.json exists",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: sections match readelf",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: RAM/flash recomputed",
+        "ok": true
+      },
+      {
+        "name": "uno/lib-wire: hex bytes match sha256.json",
+        "ok": true
+      }
+    ]
+  },
+  "evidenceChecker": {
+    "schema": 1,
+    "kind": "evidence-checker-test",
+    "cases": 10,
+    "passed": 10,
+    "failed": 0,
+    "verdict": "pass",
+    "l2": "not_claimed (checker only, no engine)",
+    "results": [
+      {
+        "name": "good evidence: status checked",
+        "ok": true
+      },
+      {
+        "name": "good evidence: canonical needle found",
+        "ok": true
+      },
+      {
+        "name": "bad transcript: needle not found",
+        "ok": true
+      },
+      {
+        "name": "bad transcript: verdict still null",
+        "ok": true
+      },
+      {
+        "name": "missing serial refuses pass/fail",
+        "ok": true
+      },
+      {
+        "name": "missing telemetry refuses pass/fail",
+        "ok": true
+      },
+      {
+        "name": "invented needle name rejected",
+        "ok": true
+      },
+      {
+        "name": "normalization finds timestamped token",
+        "ok": true
+      },
+      {
+        "name": "invalid telemetry named, no verdict",
+        "ok": true
+      },
+      {
+        "name": "empty-needle fixture has no needle assertions",
+        "ok": true
+      }
+    ]
+  },
+  "releaseGate": {
+    "schema": 1,
+    "cases": 9,
+    "passed": 9,
+    "failed": 0,
+    "verdict": "pass",
+    "note": "Auditor only. No ready flag can be granted here; L2 remains UNVERIFIED.",
+    "results": [
+      {
+        "name": "audit verdict blocked",
+        "ok": true
+      },
+      {
+        "name": "L2 gates unverified",
+        "ok": true
+      },
+      {
+        "name": "L2 pass exists but auditor never sets ready",
+        "ok": true
+      },
+      {
+        "name": "CLI exits 0 with no ready flag",
+        "ok": true
+      },
+      {
+        "name": "gate artifact never sets ready",
+        "ok": true
+      },
+      {
+        "name": "forged ready=true exits non-zero",
+        "ok": true
+      },
+      {
+        "name": "forged ready refused with named reason",
+        "ok": true
+      },
+      {
+        "name": "forged audit still reports ready:false",
+        "ok": true
+      },
+      {
+        "name": "second forged-ready run still refused",
+        "ok": true
+      }
+    ]
+  },
+  "multifile": {
+    "schema": 1,
+    "fqbn": "arduino:avr:uno",
+    "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+    "preprocessor": {
+      "tabs": [
+        "multifile.ino",
+        "helpers.ino"
+      ],
+      "prototypes": [
+        "helpers.ino:2: void reportFromHelper();"
+      ],
+      "skippedAlreadyDeclared": [
+        "setup",
+        "loop"
+      ],
+      "limits": "subset preprocessor: one-line signatures; no defaults/templates/#if guards; unsupported shapes are named errors",
+      "cliGeneratedLines": 20,
+      "ourLines": 20,
+      "sharedNormalizedLines": 20,
+      "honestDiff": {
+        "note": "Normalized line overlap, NOT byte equality; #line directives and prototype placement differ by design.",
+        "shared": 20,
+        "cliOnly": 0,
+        "oursOnly": 0
+      }
+    },
+    "oracle": {
+      "ourCompileExit": 0,
+      "cliCompileExit": 0,
+      "ourSymbols": 3,
+      "cliSymbols": 3,
+      "missingSymbols": [],
+      "extraSymbols": [],
+      "shapeMatch": true,
+      "ourTextBytes": 0,
+      "cliTextBytes": 0
+    },
+    "helper": {
+      "compileExit": 0,
+      "symbols": [
+        "_Z9addValuesmm"
+      ]
+    },
+    "link": {
+      "exit": 0,
+      "strongUnresolved": [],
+      "weak": [
+        "         w _Z11serialEventv"
+      ],
+      "objcopyExit": 0
+    },
+    "gcc_noLTO": {
+      "data": {
+        "size": 22,
+        "addr": 8388864
+      },
+      "text": {
+        "size": 2304,
+        "addr": 0
+      },
+      "bss": {
+        "size": 166,
+        "addr": 8388886
+      },
+      "ram": 188
+    },
+    "clang_candidate": {
+      "text": {
+        "size": 2338,
+        "addr": 0
+      },
+      "data": {
+        "size": 22,
+        "addr": 8388864
+      },
+      "bss": {
+        "size": 166,
+        "addr": 8388886
+      },
+      "ram": 188
+    },
+    "deltas": {
+      "textBytes": 34,
+      "textPct": 1.48,
+      "dataBytes": 0,
+      "bssBytes": 0,
+      "ramBytes": 0,
+      "ramPct": 0,
+      "hexBytes": {
+        "gcc": 6563,
+        "clang": 6670
+      },
+      "hexSha256": {
+        "gcc": "49d7aed2dfbc4624afe67515e9a252e25810d229f0949c0ff1a5adf0490f7497",
+        "clang": "4b1e4f0af5af74ca51ed3748292ca0bb74b195d044baf0fa6aa8e7ed930b1d30"
+      }
+    },
+    "l1": {
+      "verdict": "pass",
+      "band": ".text +25%/-10%, RAM ±10%"
+    },
+    "commands": {
+      "clang": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/multifile/candidate/merged.cpp -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/multifile/candidate/merged.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/multifile -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/multifile/core-pack/include/core -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/multifile/core-pack/include/variant -isystem /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/multifile/core-pack/include/system",
+      "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/multifile/core-pack/link/avr5.xn --gc-sections -Tdata 0x800100 /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/multifile/core-pack/link/crtatmega328p.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/multifile/candidate/merged.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/multifile/candidate/util.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/multifile/core-pack/obj/core.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/multifile/core-pack/link/libm.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/multifile/core-pack/link/libc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/multifile/core-pack/link/libgcc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/multifile/core-pack/link/libatmega328p.a -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/multifile/candidate/app.elf"
+    },
+    "l2": "not_claimed (no engine)"
+  },
+  "bigFirmware": {
+    "schema": 1,
+    "fqbn": "arduino:avr:uno",
+    "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+    "sketch": {
+      "path": "eval/m0/avr/bigfirmware",
+      "lines": 167,
+      "shape": "64 dispatched functions + 128-byte PROGMEM table + sprintf_P + String + float + Serial"
+    },
+    "commands": {
+      "clang": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/nolto/sketch/bigfirmware.ino.cpp -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/candidate/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/include/core -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/include/variant -isystem /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/include/system",
+      "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/link/avr5.xn --gc-sections -Tdata 0x800100 /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/link/crtatmega328p.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/candidate/sketch.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/obj/core.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/link/libm.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/link/libc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/link/libgcc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/link/libatmega328p.a -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/candidate/app.elf"
+    },
+    "compile": {
+      "gccExit": 0,
+      "clangExit": 0
+    },
+    "link": {
+      "exit": 0,
+      "strongUnresolved": [],
+      "weak": [
+        "         w _Z11serialEventv"
+      ],
+      "objcopyExit": 0
+    },
+    "gcc_reference": {
+      "data": {
+        "size": 28,
+        "addr": 8388864
+      },
+      "text": {
+        "size": 9446,
+        "addr": 0
+      },
+      "bss": {
+        "size": 206,
+        "addr": 8388892
+      },
+      "ram": 234
+    },
+    "clang_candidate": {
+      "text": {
+        "size": 10040,
+        "addr": 0
+      },
+      "data": {
+        "size": 28,
+        "addr": 8388864
+      },
+      "bss": {
+        "size": 206,
+        "addr": 8388892
+      },
+      "ram": 234
+    },
+    "deltas": {
+      "textBytes": 594,
+      "textPct": 6.29,
+      "dataBytes": 0,
+      "bssBytes": 0,
+      "ramBytes": 0,
+      "ramPct": 0,
+      "hexBytes": {
+        "gcc": 26670,
+        "clang": 28339
+      },
+      "hexSha256": {
+        "gcc": "37777fab822b82d0a7a37e9deaae4f89ceaa4c966f414e773bd072af13b46337",
+        "clang": "d85349e6ec6e6193b7561084ee262aa91763519b3e54d3e8bfbc4dcb5f4aad92"
+      }
+    },
+    "unoFlash": {
+      "used": 10068,
+      "limit": 32256,
+      "within": true
+    },
+    "l1": {
+      "verdict": "pass",
+      "band": ".text +25%/-10%, RAM ±10%, <= Uno flash"
+    },
+    "l2": "not_claimed (no engine)"
+  },
+  "libraryStore": {
+    "schema": 1,
+    "cases": 14,
+    "passed": 14,
+    "failed": 0,
+    "verdict": "pass",
+    "note": "Local store only; no runtime server. L2 and ready flags unchanged.",
+    "results": [
+      {
+        "name": "prewarm produced five entries",
+        "ok": true
+      },
+      {
+        "name": "second prewarm created no new packs",
+        "ok": true
+      },
+      {
+        "name": "store lists at least five immutable keys with valid format + sha256",
+        "ok": true
+      },
+      {
+        "name": "store verify passes",
+        "ok": true
+      },
+      {
+        "name": "key format name@version@family@flagsHash",
+        "ok": true
+      },
+      {
+        "name": "get/find returns a verified pack",
+        "ok": true
+      },
+      {
+        "name": "wrong flagsHash misses store",
+        "ok": true
+      },
+      {
+        "name": "unverified pack refused by store",
+        "ok": true
+      },
+      {
+        "name": "tampered stored pack detected",
+        "ok": true
+      },
+      {
+        "name": "catalog path still resolves",
+        "ok": true
+      },
+      {
+        "name": "store fallback resolves a library absent from catalog",
+        "ok": true
+      },
+      {
+        "name": "unknown library still a named error",
+        "ok": true
+      },
+      {
+        "name": "CLI verify exits 0",
+        "ok": true
+      },
+      {
+        "name": "CLI get prints a pack path",
+        "ok": true
+      }
+    ]
+  },
+  "fpermissive": {
+    "schema": 1,
+    "family": "avr",
+    "fqbn": "arduino:avr:uno",
+    "libraries": {
+      "EEPROM": {
+        "gccCompileExit": 0,
+        "tuCount": 1,
+        "harvested": {
+          "filesAffected": 1,
+          "filesWithErrors": 0,
+          "totalErrors": 0,
+          "totalWarnings": 6
+        },
+        "withPackTransform": {
+          "filesAffected": 0,
+          "filesWithErrors": 0,
+          "totalErrors": 0,
+          "totalWarnings": 0
+        },
+        "files": [
+          {
+            "file": "/home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/fpermissive/EEPROM/sketch/EEPROM.ino.cpp",
+            "compiler": "clang++",
+            "harvested": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 6,
+              "diagnostics": [
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:164:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:165:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:166:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:168:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:170:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:171:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]"
+              ]
+            },
+            "withPackTransform": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 0,
+              "diagnostics": []
+            }
+          }
+        ]
+      },
+      "HID": {
+        "gccCompileExit": 0,
+        "tuCount": 2,
+        "harvested": {
+          "filesAffected": 2,
+          "filesWithErrors": 0,
+          "totalErrors": 0,
+          "totalWarnings": 12
+        },
+        "withPackTransform": {
+          "filesAffected": 0,
+          "filesWithErrors": 0,
+          "totalErrors": 0,
+          "totalWarnings": 0
+        },
+        "files": [
+          {
+            "file": "/home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/fpermissive/HID/sketch/HID.ino.cpp",
+            "compiler": "clang++",
+            "harvested": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 6,
+              "diagnostics": [
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:164:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:165:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:166:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:168:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:170:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:171:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]"
+              ]
+            },
+            "withPackTransform": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 0,
+              "diagnostics": []
+            }
+          },
+          {
+            "file": "libraries/HID/src/HID.cpp",
+            "compiler": "clang++",
+            "harvested": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 6,
+              "diagnostics": [
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:164:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:165:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:166:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:168:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:170:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:171:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]"
+              ]
+            },
+            "withPackTransform": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 0,
+              "diagnostics": []
+            }
+          }
+        ]
+      },
+      "SoftwareSerial": {
+        "gccCompileExit": 0,
+        "tuCount": 2,
+        "harvested": {
+          "filesAffected": 2,
+          "filesWithErrors": 0,
+          "totalErrors": 0,
+          "totalWarnings": 15
+        },
+        "withPackTransform": {
+          "filesAffected": 1,
+          "filesWithErrors": 0,
+          "totalErrors": 0,
+          "totalWarnings": 3
+        },
+        "files": [
+          {
+            "file": "/home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/fpermissive/SoftwareSerial/sketch/SoftwareSerial.ino.cpp",
+            "compiler": "clang++",
+            "harvested": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 6,
+              "diagnostics": [
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:164:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:165:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:166:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:168:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:170:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:171:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]"
+              ]
+            },
+            "withPackTransform": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 0,
+              "diagnostics": []
+            }
+          },
+          {
+            "file": "libraries/SoftwareSerial/src/SoftwareSerial.cpp",
+            "compiler": "clang++",
+            "harvested": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 9,
+              "diagnostics": [
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:164:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:165:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:166:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:168:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:170:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:171:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/SoftwareSerial/src/SoftwareSerial.cpp:228:1: warning: unknown attribute 'externally_visible' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/SoftwareSerial/src/SoftwareSerial.cpp:235:1: warning: unknown attribute 'externally_visible' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/SoftwareSerial/src/SoftwareSerial.cpp:239:1: warning: unknown attribute 'externally_visible' ignored [-Wunknown-attributes]"
+              ]
+            },
+            "withPackTransform": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 3,
+              "diagnostics": [
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/SoftwareSerial/src/SoftwareSerial.cpp:228:1: warning: unknown attribute 'externally_visible' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/SoftwareSerial/src/SoftwareSerial.cpp:235:1: warning: unknown attribute 'externally_visible' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/SoftwareSerial/src/SoftwareSerial.cpp:239:1: warning: unknown attribute 'externally_visible' ignored [-Wunknown-attributes]"
+              ]
+            }
+          }
+        ]
+      },
+      "SPI": {
+        "gccCompileExit": 0,
+        "tuCount": 2,
+        "harvested": {
+          "filesAffected": 2,
+          "filesWithErrors": 0,
+          "totalErrors": 0,
+          "totalWarnings": 12
+        },
+        "withPackTransform": {
+          "filesAffected": 0,
+          "filesWithErrors": 0,
+          "totalErrors": 0,
+          "totalWarnings": 0
+        },
+        "files": [
+          {
+            "file": "/home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/fpermissive/SPI/sketch/SPI.ino.cpp",
+            "compiler": "clang++",
+            "harvested": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 6,
+              "diagnostics": [
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:164:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:165:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:166:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:168:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:170:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:171:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]"
+              ]
+            },
+            "withPackTransform": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 0,
+              "diagnostics": []
+            }
+          },
+          {
+            "file": "libraries/SPI/src/SPI.cpp",
+            "compiler": "clang++",
+            "harvested": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 6,
+              "diagnostics": [
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:164:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:165:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:166:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:168:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:170:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:171:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]"
+              ]
+            },
+            "withPackTransform": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 0,
+              "diagnostics": []
+            }
+          }
+        ]
+      },
+      "Wire": {
+        "gccCompileExit": 0,
+        "tuCount": 3,
+        "harvested": {
+          "filesAffected": 2,
+          "filesWithErrors": 0,
+          "totalErrors": 0,
+          "totalWarnings": 13
+        },
+        "withPackTransform": {
+          "filesAffected": 1,
+          "filesWithErrors": 0,
+          "totalErrors": 0,
+          "totalWarnings": 1
+        },
+        "files": [
+          {
+            "file": "/home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/fpermissive/Wire/sketch/Wire.ino.cpp",
+            "compiler": "clang++",
+            "harvested": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 6,
+              "diagnostics": [
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:164:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:165:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:166:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:168:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:170:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:171:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]"
+              ]
+            },
+            "withPackTransform": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 0,
+              "diagnostics": []
+            }
+          },
+          {
+            "file": "libraries/Wire/src/Wire.cpp",
+            "compiler": "clang++",
+            "harvested": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 0,
+              "diagnostics": []
+            },
+            "withPackTransform": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 0,
+              "diagnostics": []
+            }
+          },
+          {
+            "file": "libraries/Wire/src/utility/twi.c",
+            "compiler": "clang",
+            "harvested": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 7,
+              "diagnostics": [
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:164:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:165:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:166:23: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:168:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:170:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino/Arduino.h:171:22: warning: unknown attribute '__progmem__' ignored [-Wunknown-attributes]",
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/Wire/src/utility/twi.c:503:1: warning: unknown attribute 'externally_visible' ignored [-Wunknown-attributes]"
+              ]
+            },
+            "withPackTransform": {
+              "exit": 0,
+              "errors": 0,
+              "warnings": 1,
+              "diagnostics": [
+                "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/Wire/src/utility/twi.c:503:1: warning: unknown attribute 'externally_visible' ignored [-Wunknown-attributes]"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "notes": [
+      "-fpermissive is a GCC-only flag: clang rejects it outright, so it is dropped per plan §7 (not silenced with -w).",
+      "-Wno-error=narrowing is translated to -Wno-narrowing per §7. -w is REMOVED so all diagnostics surface.",
+      "Counts are clang diagnostics on each library/sketch TU compiled with the harvested, translated argv."
+    ]
+  },
+  "corpusFixtures": [
+    {
+      "schema": 1,
+      "family": "avr",
+      "fqbn": "arduino:avr:uno",
+      "sketch": "adc",
+      "path": "eval/corpus/avr/adc/sketch.ino",
+      "needles": [],
+      "status": "pending",
+      "level": "L2",
+      "verdict": null,
+      "evidence": {
+        "serial": null,
+        "telemetry": null,
+        "engineRun": false
+      },
+      "reason": "The only ADC needle in the canonical vocabulary is F1ADC_VAL:, which belongs to stm32 F1 (eval/fixtures/needles.json quotedTokens/familyOverrides.stm32); familyOverrides.avr has no ADC needle. plan §9.2 asserts guest value equals host-injected voltage (+/-1 LSB), not a named needle. No needle name is invented."
+    },
+    {
+      "schema": 1,
+      "family": "avr",
+      "fqbn": "arduino:avr:uno",
+      "sketch": "f-string",
+      "path": "eval/corpus/avr/f-string/sketch.ino",
+      "needles": [],
+      "expectedSerial": [
+        "AVR-M0-CANARY",
+        "FSTRING_OK:<seconds>",
+        "SPRINTF_P=<seconds>",
+        "TABLE=AVR-WIDE",
+        "STR:<seconds>"
+      ],
+      "status": "pending",
+      "level": "L2",
+      "verdict": null,
+      "evidence": {
+        "serial": null,
+        "telemetry": null,
+        "engineRun": false
+      },
+      "note": "Fixture only. No engine in this lane: no serial/telemetry trace and no verdict. expectedSerial is a future comparison target, NOT a needle vocabulary.",
+      "reason": "This is a custom AVR canary, not one of the plan §9.2 sketch names. The canonical vocabulary (eval/fixtures/needles.json) contains only quoted matrix tokens and has no entry for it; familyOverrides.avr is empty. To avoid inventing needle names, needles is empty and status is pending."
+    },
+    {
+      "schema": 1,
+      "family": "avr",
+      "fqbn": "arduino:avr:uno",
+      "sketch": "floating-point",
+      "path": "eval/corpus/avr/floating-point/sketch.ino",
+      "needles": [],
+      "status": "pending",
+      "level": "L2",
+      "verdict": null,
+      "evidence": {
+        "serial": null,
+        "telemetry": null,
+        "engineRun": false
+      },
+      "reason": "plan §9.2 asserts printed values equal the reference but quotes no needle; eval/fixtures/needles.json lists floating-point as pending for exactly that reason. No needle name is invented."
+    },
+    {
+      "schema": 1,
+      "family": "avr",
+      "fqbn": "arduino:avr:uno",
+      "sketch": "i2c-ssd1306",
+      "path": "eval/corpus/avr/i2c-ssd1306/sketch.ino",
+      "needles": [],
+      "status": "pending",
+      "level": "L2",
+      "verdict": null,
+      "evidence": {
+        "serial": null,
+        "telemetry": null,
+        "engineRun": false
+      },
+      "reason": "No AVR needle for this sketch in the canonical vocabulary (eval/fixtures/needles.json): quotedTokens contains PICO_OLED_READY, which is the rp2040 token, and familyOverrides.avr lists no needle for i2c-ssd1306. plan §9.2 asserts vramFillPercent, not a serial needle. No needle name is invented. The bundled core has Wire but no SSD1306 library, so this fixture exercises the Wire/I2C portion only; the display half needs a catalog library pack.",
+      "expectedTelemetry": {
+        "vramFillPercent": "plan §9.2 host-model value, to be defined by the engine lane"
+      }
+    },
+    {
+      "schema": 1,
+      "family": "avr",
+      "fqbn": "arduino:avr:uno",
+      "sketch": "max7219-spi",
+      "path": "eval/corpus/avr/max7219-spi/sketch.ino",
+      "needles": [],
+      "status": "pending",
+      "level": "L2",
+      "verdict": null,
+      "evidence": {
+        "serial": null,
+        "telemetry": null,
+        "engineRun": false
+      },
+      "reason": "plan §9.2 asserts host MAX7219 digits, not a named serial needle; the canonical vocabulary (eval/fixtures/needles.json) has no needle for max7219-spi and its pending section records 'host MAX7219 digits, not a named needle'. No needle name is invented. No MAX7219 library is bundled with arduino:avr@1.8.8, so this fixture exercises the SPI transfer path only.",
+      "expectedTelemetry": {
+        "max7219Digits": "plan §9.2 host-model digits, to be defined by the engine lane"
+      }
+    },
+    {
+      "schema": 1,
+      "family": "avr",
+      "fqbn": "arduino:avr:uno",
+      "sketch": "pwm-led",
+      "path": "eval/corpus/avr/pwm-led/sketch.ino",
+      "needles": [],
+      "status": "pending",
+      "level": "L2",
+      "verdict": null,
+      "evidence": {
+        "serial": null,
+        "telemetry": null,
+        "engineRun": false
+      },
+      "reason": "The only PWM needle in the canonical vocabulary is PICO_PIO_TICK, an rp2040 token (eval/fixtures/needles.json quotedTokens/familyOverrides.rp2040); familyOverrides.avr has no PWM needle. plan §9.2 asserts host LED brightness, not a serial needle. No needle name is invented."
+    },
+    {
+      "schema": 1,
+      "family": "avr",
+      "fqbn": "arduino:avr:uno",
+      "sketch": "string-heap",
+      "path": "eval/corpus/avr/string-heap/sketch.ino",
+      "needles": [],
+      "status": "pending",
+      "level": "L2",
+      "verdict": null,
+      "evidence": {
+        "serial": null,
+        "telemetry": null,
+        "engineRun": false
+      },
+      "reason": "plan §9.2 asserts transcript + no crash for String + heap but quotes no needle; eval/fixtures/needles.json lists string-heap as pending for exactly that reason. No needle name is invented."
+    }
+  ],
+  "corpus": {
+    "schema": 1,
+    "family": "avr",
+    "fqbn": "arduino:avr:uno",
+    "sketch": "f-string",
+    "path": "eval/corpus/avr/f-string/sketch.ino",
+    "needles": [],
+    "expectedSerial": [
+      "AVR-M0-CANARY",
+      "FSTRING_OK:<seconds>",
+      "SPRINTF_P=<seconds>",
+      "TABLE=AVR-WIDE",
+      "STR:<seconds>"
+    ],
+    "status": "pending",
+    "level": "L2",
+    "verdict": null,
+    "evidence": {
+      "serial": null,
+      "telemetry": null,
+      "engineRun": false
+    },
+    "note": "Fixture only. No engine in this lane: no serial/telemetry trace and no verdict. expectedSerial is a future comparison target, NOT a needle vocabulary.",
+    "reason": "This is a custom AVR canary, not one of the plan §9.2 sketch names. The canonical vocabulary (eval/fixtures/needles.json) contains only quoted matrix tokens and has no entry for it; familyOverrides.avr is empty. To avoid inventing needle names, needles is empty and status is pending.",
+    "l2Status": "pending (fixture only; no engine in this lane, no serial/telemetry trace, no verdict)"
+  },
+  "sketches": {
+    "blink_serial_F": {
+      "note": "uses Arduino F() / PROGMEM",
+      "sketchSha256": "42d32bb40d600c598c0e9904202ec2098e2ebfcbfbc648e39089487023612e72",
+      "clangObject": {
+        "path": "build/sketch/candidate/sketch.ino.cpp.o",
+        "bytes": 5388,
+        "sha256": "146a6852ceb38176b96e117c3646a16ae79f7d4d37473a6032fafbf22634f8a2",
+        "compileLog": []
+      },
+      "reference_LTO_GCC": {
+        "elf": "build/sketch/reference/sketch.ino.elf",
+        "hex": "build/sketch/reference/sketch.ino.hex",
+        "hexBytes": 6367,
+        "hexSha256": "e8ed81048630ac488436a13dedbc7c78fd70c04824669efe3231f2040b097af0",
+        "sizes": {
+          "data": {
+            "size": 22,
+            "addr": 8388864
+          },
+          "text": {
+            "size": 2232,
+            "addr": 0
+          },
+          "bss": {
+            "size": 170,
+            "addr": 8388886
+          },
+          "ram": 192
+        }
+      },
+      "nolto_GCC": {
+        "elf": "build/sketch/nolto/sketch.ino.elf",
+        "hex": "build/sketch/nolto/sketch.ino.hex",
+        "hexBytes": 7635,
+        "hexSha256": "66d5395053e569a624d5547c446a6efb7ed965227cd4d4ecd75f921a7060d2f3",
+        "sizes": {
+          "data": {
+            "size": 22,
+            "addr": 8388864
+          },
+          "text": {
+            "size": 2684,
+            "addr": 0
+          },
+          "bss": {
+            "size": 170,
+            "addr": 8388886
+          },
+          "ram": 192
+        }
+      },
+      "candidate_clang_lld23": {
+        "elf": "build/sketch/candidate/lld23.elf",
+        "hex": "build/sketch/candidate/lld23.hex",
+        "hexBytes": 7696,
+        "hexSha256": "c154e453d3a16367f90b13aff4d33324c8c56c104d69a9dd7bd2049eed2706d0",
+        "sizes": {
+          "text": {
+            "size": 2688,
+            "addr": 0
+          },
+          "data": {
+            "size": 42,
+            "addr": 8388864
+          },
+          "bss": {
+            "size": 170,
+            "addr": 8388906
+          },
+          "ram": 212
+        },
+        "undefinedSymbols": {
+          "strong": [],
+          "weak": [
+            "w _Z11serialEventv"
+          ]
+        },
+        "linkLog": []
+      },
+      "deltas": {
+        "candidate_vs_nolto": {
+          "textBytes": 4,
+          "textPct": 0.15,
+          "ramBytes": 20,
+          "ramPct": 10.42,
+          "hexByteDiff": {
+            "differingBytes": 2490,
+            "first": [
+              "0x0002:103/93",
+              "0x0006:143/133",
+              "0x000a:143/133",
+              "0x000e:143/133",
+              "0x0012:143/133",
+              "0x0016:143/133",
+              "0x001a:143/133",
+              "0x001e:143/133",
+              "0x0022:143/133",
+              "0x0026:143/133",
+              "0x002a:143/133",
+              "0x002e:143/133"
+            ]
+          }
+        },
+        "candidate_vs_LTO_reference": {
+          "textBytes": 456,
+          "textPct": 20.43,
+          "ramBytes": 20,
+          "ramPct": 10.42,
+          "hexByteDiff": {
+            "differingBytes": 2574,
+            "first": [
+              "0x0002:103/93",
+              "0x0006:143/133",
+              "0x000a:143/133",
+              "0x000e:143/133",
+              "0x0012:143/133",
+              "0x0016:143/133",
+              "0x001a:143/133",
+              "0x001e:143/133",
+              "0x0022:143/133",
+              "0x0026:143/133",
+              "0x002a:143/133",
+              "0x002e:143/133"
+            ]
+          }
+        }
+      },
+      "progmem_fixed": {
+        "note": "clang sketch compiled with the pack-local transformed avr/pgmspace.h copy; upstream header untouched",
+        "object": {
+          "path": "build/sketch/candidate/sketch-fixed.ino.cpp.o",
+          "bytes": 5304,
+          "sha256": "dcd1b6001cd3664b727e18f4cf3e9c058182d5bade8abd6b66b95fb83a70dd3d",
+          "compileLog": []
+        },
+        "elf": "build/sketch/candidate/lld23-fixed.elf",
+        "hex": "build/sketch/candidate/lld23-fixed.hex",
+        "hexBytes": 7709,
+        "hexSha256": "c28db9c957de113a52bc1b76c641a072cc1b37b49ad1f1610ed79ecfb4fb7809",
+        "sizes": {
+          "text": {
+            "size": 2708,
+            "addr": 0
+          },
+          "data": {
+            "size": 22,
+            "addr": 8388864
+          },
+          "bss": {
+            "size": 170,
+            "addr": 8388886
+          },
+          "ram": 192
+        },
+        "undefinedSymbols": {
+          "strong": [],
+          "weak": [
+            "w _Z11serialEventv"
+          ]
+        },
+        "literals": [
+          "00000076 00000006 t _ZZ4loopE3__c",
+          "00000068 0000000e t _ZZ5setupE3__c"
+        ],
+        "ramParityVsNoltoGCC": true,
+        "hexByteDiffVsNoltoGCC": 2391
+      },
+      "crosscheck_GCC_driver_relink": {
+        "hex": "build/sketch/candidate/gcc-relink.hex",
+        "hexBytes": 7696,
+        "hexSha256": "74fd027a610a8a63179ee602e8b3228c08f08fde6fcf4a19f7b29541d5fca1ba",
+        "sizes": {
+          "data": {
+            "size": 42,
+            "addr": 8388864
+          },
+          "text": {
+            "size": 2688,
+            "addr": 0
+          },
+          "bss": {
+            "size": 170,
+            "addr": 8388906
+          },
+          "ram": 212
+        },
+        "hexByteDiffVsLld23": {
+          "differingBytes": 1675,
+          "first": [
+            "0x004a:31/227",
+            "0x004b:2/0",
+            "0x004e:81/21",
+            "0x004f:2/1",
+            "0x00b8:129/69",
+            "0x00b9:2/1",
+            "0x0104:144/175",
+            "0x0105:3/2",
+            "0x0118:171/172",
+            "0x012c:189/76",
+            "0x012d:1/2",
+            "0x0136:18/34"
+          ]
+        }
+      }
+    },
+    "blink_serial_plain": {
+      "note": "plain string literals (control)",
+      "sketchSha256": "6854282e91dc837609093d0140f85f542a2d21f5090e62157633dffe4e3faed5",
+      "clangObject": {
+        "path": "build/sketch-noprogmem/candidate/sketch.ino.cpp.o",
+        "bytes": 5260,
+        "sha256": "c06a930fbf73565fbb9aa7b9299c99f879e49b405ce1c41da9b5422c3290f463",
+        "compileLog": []
+      },
+      "reference_LTO_GCC": {
+        "elf": "build/sketch-noprogmem/reference/sketch-noprogmem.ino.elf",
+        "hex": "build/sketch-noprogmem/reference/sketch-noprogmem.ino.hex",
+        "hexBytes": 6236,
+        "hexSha256": "360237e86eb8ceabf6c4b0a8fdf86aa3934bd2098da91798a098f8855a2ae7f1",
+        "sizes": {
+          "data": {
+            "size": 42,
+            "addr": 8388864
+          },
+          "text": {
+            "size": 2166,
+            "addr": 0
+          },
+          "bss": {
+            "size": 170,
+            "addr": 8388906
+          },
+          "ram": 212
+        }
+      },
+      "nolto_GCC": {
+        "elf": "build/sketch-noprogmem/nolto/sketch-noprogmem.ino.elf",
+        "hex": "build/sketch-noprogmem/nolto/sketch-noprogmem.ino.hex",
+        "hexBytes": 7504,
+        "hexSha256": "551f6a37e23d3f2aabed70682cd4aceec63a398a05a90d805c1c14b21aa63b5c",
+        "sizes": {
+          "data": {
+            "size": 42,
+            "addr": 8388864
+          },
+          "text": {
+            "size": 2618,
+            "addr": 0
+          },
+          "bss": {
+            "size": 170,
+            "addr": 8388906
+          },
+          "ram": 212
+        }
+      },
+      "candidate_clang_lld23": {
+        "elf": "build/sketch-noprogmem/candidate/lld23.elf",
+        "hex": "build/sketch-noprogmem/candidate/lld23.hex",
+        "hexBytes": 7578,
+        "hexSha256": "d10010e461e68aa6a453b9cc9e3741f619f6648133167e5487e51de5571a2acb",
+        "sizes": {
+          "text": {
+            "size": 2642,
+            "addr": 0
+          },
+          "data": {
+            "size": 42,
+            "addr": 8388864
+          },
+          "bss": {
+            "size": 170,
+            "addr": 8388906
+          },
+          "ram": 212
+        },
+        "undefinedSymbols": {
+          "strong": [],
+          "weak": [
+            "w _Z11serialEventv"
+          ]
+        },
+        "linkLog": []
+      },
+      "deltas": {
+        "candidate_vs_nolto": {
+          "textBytes": 24,
+          "textPct": 0.92,
+          "ramBytes": 0,
+          "ramPct": 0,
+          "hexByteDiff": {
+            "differingBytes": 2343,
+            "first": [
+              "0x0042:124/136",
+              "0x004a:19/227",
+              "0x004b:2/0",
+              "0x004e:69/21",
+              "0x004f:2/1",
+              "0x00b8:117/69",
+              "0x00b9:2/1",
+              "0x00cc:234/226",
+              "0x00cd:227/229",
+              "0x00fa:21/33",
+              "0x0104:109/175",
+              "0x0105:3/2"
+            ]
+          }
+        },
+        "candidate_vs_LTO_reference": {
+          "textBytes": 476,
+          "textPct": 21.98,
+          "ramBytes": 0,
+          "ramPct": 0,
+          "hexByteDiff": {
+            "differingBytes": 2433,
+            "first": [
+              "0x0042:67/136",
+              "0x0043:2/3",
+              "0x004a:179/227",
+              "0x004b:2/0",
+              "0x004e:141/21",
+              "0x004f:2/1",
+              "0x006b:0/8",
+              "0x006c:36/0",
+              "0x006d:0/2",
+              "0x006e:39/1",
+              "0x0070:42/0",
+              "0x0071:0/3"
+            ]
+          }
+        }
+      },
+      "progmem_fixed": {
+        "note": "clang sketch compiled with the pack-local transformed avr/pgmspace.h copy; upstream header untouched",
+        "object": {
+          "path": "build/sketch-noprogmem/candidate/sketch-fixed.ino.cpp.o",
+          "bytes": 5260,
+          "sha256": "c06a930fbf73565fbb9aa7b9299c99f879e49b405ce1c41da9b5422c3290f463",
+          "compileLog": []
+        },
+        "elf": "build/sketch-noprogmem/candidate/lld23-fixed.elf",
+        "hex": "build/sketch-noprogmem/candidate/lld23-fixed.hex",
+        "hexBytes": 7578,
+        "hexSha256": "d10010e461e68aa6a453b9cc9e3741f619f6648133167e5487e51de5571a2acb",
+        "sizes": {
+          "text": {
+            "size": 2642,
+            "addr": 0
+          },
+          "data": {
+            "size": 42,
+            "addr": 8388864
+          },
+          "bss": {
+            "size": 170,
+            "addr": 8388906
+          },
+          "ram": 212
+        },
+        "undefinedSymbols": {
+          "strong": [],
+          "weak": [
+            "w _Z11serialEventv"
+          ]
+        },
+        "literals": [],
+        "ramParityVsNoltoGCC": true,
+        "hexByteDiffVsNoltoGCC": 2343
+      }
+    },
+    "wide_progmem_string": {
+      "note": "F() + sprintf_P(PSTR()) + static PROGMEM table + String",
+      "sketchSha256": "b6666c57dab5e0cc4efdaba168a8a84659c599e972c718a4ab327786484b9af6",
+      "clangObject": {
+        "path": "build/sketch-wide/candidate/sketch.ino.cpp.o",
+        "bytes": 7648,
+        "sha256": "37ef897ca33c0292be49a5991dd8be12cdafd43f19c8bceb1a9a219b8525ffdf",
+        "compileLog": []
+      },
+      "reference_LTO_GCC": {
+        "elf": "build/sketch-wide/reference/sketch-wide.ino.elf",
+        "hex": "build/sketch-wide/reference/sketch-wide.ino.hex",
+        "hexBytes": 13534,
+        "hexSha256": "6fd14a8e4b1ea600cdcbeaeb878d92ce04d8bc786415754eacc524aaa53dd762",
+        "sizes": {
+          "data": {
+            "size": 28,
+            "addr": 8388864
+          },
+          "text": {
+            "size": 4776,
+            "addr": 0
+          },
+          "bss": {
+            "size": 206,
+            "addr": 8388892
+          },
+          "ram": 234
+        }
+      },
+      "nolto_GCC": {
+        "elf": "build/sketch-wide/nolto/sketch-wide.ino.elf",
+        "hex": "build/sketch-wide/nolto/sketch-wide.ino.hex",
+        "hexBytes": 15980,
+        "hexSha256": "28e0363815a61e1a8408855bb288b50ddfde1ab835bc82ae1b02704b77deea9d",
+        "sizes": {
+          "data": {
+            "size": 28,
+            "addr": 8388864
+          },
+          "text": {
+            "size": 5648,
+            "addr": 0
+          },
+          "bss": {
+            "size": 206,
+            "addr": 8388892
+          },
+          "ram": 234
+        }
+      },
+      "candidate_clang_lld23": {
+        "elf": "build/sketch-wide/candidate/lld23.elf",
+        "hex": "build/sketch-wide/candidate/lld23.hex",
+        "hexBytes": 16021,
+        "hexSha256": "816e2de83236fe3cf1433a06cedced5fd2ae9b07fd5b2aa705a3ba661f78a55d",
+        "sizes": {
+          "text": {
+            "size": 5614,
+            "addr": 0
+          },
+          "data": {
+            "size": 76,
+            "addr": 8388864
+          },
+          "bss": {
+            "size": 206,
+            "addr": 8388940
+          },
+          "ram": 282
+        },
+        "undefinedSymbols": {
+          "strong": [],
+          "weak": [
+            "w _Z11serialEventv"
+          ]
+        },
+        "linkLog": []
+      },
+      "deltas": {
+        "candidate_vs_nolto": {
+          "textBytes": -34,
+          "textPct": -0.6,
+          "ramBytes": 48,
+          "ramPct": 20.51,
+          "hexByteDiff": {
+            "differingBytes": 5417,
+            "first": [
+              "0x0002:108/83",
+              "0x0006:148/123",
+              "0x000a:148/123",
+              "0x000e:148/123",
+              "0x0012:148/123",
+              "0x0016:148/123",
+              "0x001a:148/123",
+              "0x001e:148/123",
+              "0x0022:148/123",
+              "0x0026:148/123",
+              "0x002a:148/123",
+              "0x002e:148/123"
+            ]
+          }
+        },
+        "candidate_vs_LTO_reference": {
+          "textBytes": 838,
+          "textPct": 17.55,
+          "ramBytes": 48,
+          "ramPct": 20.51,
+          "hexByteDiff": {
+            "differingBytes": 5489,
+            "first": [
+              "0x0002:108/83",
+              "0x0006:148/123",
+              "0x000a:148/123",
+              "0x000e:148/123",
+              "0x0012:148/123",
+              "0x0016:148/123",
+              "0x001a:148/123",
+              "0x001e:148/123",
+              "0x0022:148/123",
+              "0x0026:148/123",
+              "0x002a:148/123",
+              "0x002e:148/123"
+            ]
+          }
+        }
+      },
+      "progmem_fixed": {
+        "note": "clang sketch compiled with the pack-local transformed avr/pgmspace.h copy; upstream header untouched",
+        "object": {
+          "path": "build/sketch-wide/candidate/sketch-fixed.ino.cpp.o",
+          "bytes": 7304,
+          "sha256": "f5e47286fee5a71b9254a9cce8a69fad3c265c6f15b0e6010b9c5161720c890a",
+          "compileLog": []
+        },
+        "elf": "build/sketch-wide/candidate/lld23-fixed.elf",
+        "hex": "build/sketch-wide/candidate/lld23-fixed.hex",
+        "hexBytes": 16025,
+        "hexSha256": "04234961c5f7f8b2df3d377f10de8293a03f49d243acd45bb766f5574e145c40",
+        "sizes": {
+          "text": {
+            "size": 5664,
+            "addr": 0
+          },
+          "data": {
+            "size": 28,
+            "addr": 8388864
+          },
+          "bss": {
+            "size": 206,
+            "addr": 8388892
+          },
+          "ram": 234
+        },
+        "undefinedSymbols": {
+          "strong": [],
+          "weak": [
+            "w _Z11serialEventv"
+          ]
+        },
+        "literals": [
+          "00000074 00000006 t _ZZ11report_widevE3__c",
+          "00000068 0000000c t _ZZ5setupE3__c"
+        ],
+        "ramParityVsNoltoGCC": true,
+        "hexByteDiffVsNoltoGCC": 5303
+      }
+    }
+  },
+  "notes": [
+    "No engine in this worktree: no serial/telemetry trace, no L2 claim.",
+    "No upstream core/library/toolchain header was edited (avr/pgmspace.h sha256 5e8af74a13ecaf167738a51d5c1179d523d35057fc13d4ac0114e07f41c50f45 before and after). Only a transformed COPY inside eval/m0/avr/progmem-fix/ is used for the clang sketch compile.",
+    "Reference is the real LTO GCC firmware; the no-LTO GCC build is the apples-to-apples baseline for the -fno-lto core.",
+    "B1 (progmem header) and B2 (LLD linker script) are fixed as pack-local copies; B3 (lld >= 22 with AVR fixes, stripped pack objects) remains a release requirement; see toolchain-notes.md.",
+    "AVR pack provenance is deterministic: no wall-clock time and no absolute local paths; cliArgs uses the logical sketch path. Four rebuilds via CLI and family hook produced byte-identical sha256 c4c2bd78accec627fb0082d5b1fc318448e7c33d0d5888e29b05492fa73ad224.",
+    "Browser pack consumption and all L2 corpus gates are UNVERIFIED (no wasm toolchain, browser or engine here); no ready flag is claimed."
+  ]
+}

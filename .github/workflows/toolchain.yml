@@ -1,0 +1,145 @@
+# plan.md §5.1 / §5.2 — clang.wasm toolchain build (CI only).
+#
+# Runner requirements (enforced by the preflight step, fail loudly):
+#   self-hosted linux/x64 with label `wasm-toolchain`
+#   >= 80 GiB free disk on $RUNNER_TEMP, >= 16 GiB RAM
+#   git, cmake >= 3.20, ninja, curl, tar, python3, sha256sum, clang++,
+#   node >= 20, brotli  (checked with `command -v`)
+#   job timeout: 360 minutes (a full LLVM/WASI build is multi-hour)
+#
+# Pinned inputs live in the build script and in env below. The local workspace
+# does NOT have enough disk for this build; see toolchain/README.md.
+name: toolchain
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'toolchain/**'
+      - 'patches/**'
+      - '.github/workflows/toolchain.yml'
+
+permissions:
+  contents: read
+
+env:
+  LLVM_REF: esp-22.1.4_20260825
+  # wasi-sdk-34.0-x86_64-linux.tar.gz, 192383077 B — digest from the release API:
+  # https://api.github.com/repos/WebAssembly/wasi-sdk/releases/tags/wasi-sdk-34
+  WASI_SDK_SHA256: b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4
+  MIN_DISK_GB: '80'
+  MIN_RAM_GB: '16'
+  TOOLCHAIN_VERSION: clang-v1
+
+jobs:
+  build:
+    name: clang-v1 / wasm32-wasip1
+    runs-on: [self-hosted, linux, x64, wasm-toolchain]
+    timeout-minutes: 360
+    env:
+      OUT: ${{ github.workspace }}/dist/toolchain/clang-v1
+      WORK: ${{ github.workspace }}/.build/clang-v1
+
+    steps:
+      - name: Preflight runner (disk / RAM / tools)
+        shell: bash
+        run: |
+          set -euo pipefail
+          avail_gb=$(df -BG --output=avail "$RUNNER_TEMP" | tail -n 1 | tr -dc '0-9')
+          ram_gb=$(free -g | awk '/^Mem:/{print $2}')
+          echo "disk available: ${avail_gb} GiB (need >= ${MIN_DISK_GB})"
+          echo "RAM total:      ${ram_gb} GiB (need >= ${MIN_RAM_GB})"
+          if (( avail_gb < MIN_DISK_GB )); then
+            echo "::error::insufficient disk: ${avail_gb} GiB < ${MIN_DISK_GB} GiB; do not start a multi-hour LLVM build here"
+            exit 1
+          fi
+          if (( ram_gb < MIN_RAM_GB )); then
+            echo "::error::insufficient RAM: ${ram_gb} GiB < ${MIN_RAM_GB} GiB"
+            exit 1
+          fi
+          for t in git cmake ninja curl tar python3 sha256sum clang++ node brotli; do
+            command -v "$t" >/dev/null 2>&1 || { echo "::error::required tool '$t' not on PATH"; exit 1; }
+          done
+          cmake --version | head -1
+          node --version
+          brotli --version 2>/dev/null | head -1 || true
+
+      - name: Checkout compiler lane (this repo)
+        uses: actions/checkout@v4
+        with:
+          path: compiler
+          fetch-depth: 1
+
+      - name: Checkout pinned Espressif LLVM (Xtensa lld fork)
+        uses: actions/checkout@v4
+        with:
+          repository: espressif/llvm-project
+          ref: esp-22.1.4_20260825
+          path: .build/clang-v1/llvm-project
+          fetch-depth: 1
+
+      - name: Verify pinned patch hashes (both, in order)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd compiler
+          printf '%s  %s\n' \
+            '7e8382ae0804331bf9aea848df0da6282c407498a6461feb1f005422f0d0c0bb' \
+            patches/llvm-wasi-portability.patch | sha256sum -c -
+          printf '%s  %s\n' \
+            'a32be01312ca94ca48c52cbb97e68dabf116e1c94586c89c24eca9568062b256' \
+            patches/llvm-wasi-close-errno.patch | sha256sum -c -
+
+      - name: Build (wasi-sdk -> clang, ld.lld, llvm-objcopy for wasm32-wasip1)
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "LLVM ref:    $LLVM_REF"
+          echo "wasi-sdk sha: $WASI_SDK_SHA256"
+          echo "backends:    RISCV;AVR;ARM + experimental Xtensa"
+          bash compiler/toolchain/build-wasm-clang.sh --jobs 8
+
+      - name: Acceptance — plan §5.1 (must pass 9/9)
+        shell: bash
+        run: |
+          set -euo pipefail
+          set -o pipefail
+          bash compiler/toolchain/build-wasm-clang.sh --check | tee acceptance.log
+          grep -F '9/9 acceptance checks passed' acceptance.log
+
+      - name: Prune header bundle (plan §10)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node compiler/toolchain/prune-bundle.mjs \
+            --bundle "$OUT/bundle.json" \
+            --allowlist compiler/toolchain/header-allowlist.txt \
+            --report "$OUT/prune-report.json"
+          test -s "$OUT/prune-report.json"
+          grep -F '"pruned": true' "$OUT/bundle.json"
+
+      - name: Verify published set and emit static-hosting metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          node compiler/toolchain/check.mjs --verify-published "$OUT" > "$OUT/static-hosting.json"
+          test -s "$OUT/static-hosting.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["verified"]["sha256"]=="pass"; assert d["verified"]["brotliRoundTrip"]=="pass"; print("static-hosting metadata OK")' "$OUT/static-hosting.json"
+
+      - name: Verify brotli artifacts and published sha256
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$OUT"
+          for f in clang.wasm.br ld.lld.wasm.br llvm-objcopy.wasm.br; do
+            test -s "$f" || { echo "::error::missing or empty $f"; exit 1; }
+          done
+          sha256sum -c sha256
+
+      - name: Publish toolchain artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: clang-v1
+          path: dist/toolchain/clang-v1/*
+          if-no-files-found: error
+          retention-days: 90

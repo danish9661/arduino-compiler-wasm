@@ -1,0 +1,70 @@
+{
+  "schema": 2,
+  "note": "real filesystem C libraries built to WASI; runtime needs only these pinned wasm bytes",
+  "tools": {
+    "littlefs": {
+      "wasm": {
+        "bytes": 247808,
+        "sha256": "1928df7f1d9e0dc8451137e128aa504afb9e484924880c412fe3d3e334f4fca4"
+      },
+      "sources": {
+        "cli": {
+          "tag": "4.0.2",
+          "commit": "db0513ade5d4ffb757b0529ce277d0be93e4e46a",
+          "url": "https://codeload.github.com/earlephilhower/mklittlefs/tar.gz/refs/tags/4.0.2",
+          "sha256": "a6a6de72f9d3dbd943f0c52e206355f3a8be82244bdf4e9b5e8333fb6bddb3cb"
+        },
+        "library": {
+          "commit": "d01280e64934a09ba16cac60cf9d3a37e228bb66",
+          "version": "0x00020009",
+          "url": "https://codeload.github.com/littlefs-project/littlefs/tar.gz/d01280e64934a09ba16cac60cf9d3a37e228bb66",
+          "sha256": "0bb99817c5dcb838319cc4e4a7e711f933d45cdb51de4983de837c19dcf3b565"
+        },
+        "wrapper": {
+          "path": "packs/fs-writer/mklittlefs_wasi.c",
+          "sha256": "70d601311f4b6fdc27cee31d81e4bcb9947ff38edae534e179011c0891f2d2ef"
+        }
+      }
+    },
+    "spiffs": {
+      "wasm": {
+        "bytes": 244190,
+        "sha256": "8046fdaafb39b2ee384ad61956d00bc505317762e7871d7171c95158c8de6a04"
+      },
+      "sources": {
+        "cli": {
+          "tag": "0.2.3",
+          "commit": "4d409ec48385e17746c9b406d858b16c7511f03b",
+          "url": "https://codeload.github.com/igrr/mkspiffs/tar.gz/refs/tags/0.2.3",
+          "sha256": "6902c5fb1fecc08c044cd0b38a014beca5b010ee90f64a1048ed11e3ec6d2b8a"
+        },
+        "library": {
+          "commit": "f5e26c4e933189593a71c6b82cda381a7b21e41c",
+          "version": "0.3.7-5-gf5e26c4",
+          "url": "https://codeload.github.com/pellepl/spiffs/tar.gz/f5e26c4e933189593a71c6b82cda381a7b21e41c",
+          "sha256": "2088c854bf72b6681f4f01f54c6da318772b95f7aaf7f44e93270bff72aded38",
+          "buildFlags": [
+            "-DSPIFFS_OBJ_META_LEN=4",
+            "-ftrivial-auto-var-init=zero"
+          ]
+        },
+        "wrapper": {
+          "path": "packs/fs-writer/mkspiffs_wasi.c",
+          "sha256": "b8c5346ecfad3f8fda43b3e5d8cfb4184c5678072ecc1f596c6c4104cdbb2e48"
+        }
+      }
+    }
+  },
+  "sdk": {
+    "version": "wasi-sdk-24.0-x86_64-linux",
+    "sha256": "c6c38aab56e5de88adf6c1ebc9c3ae8da72f88ec2b656fb024eda8d4167a0bc5",
+    "clang": "clang version 18.1.2-wasi-sdk (https://github.com/llvm/llvm-project 26a1d6601d727a96f4301d0d8647b5a42760ae0c)"
+  },
+  "wasi": {
+    "abi": "wasi_snapshot_preview1",
+    "preopens": [
+      "/in",
+      "/out"
+    ]
+  }
+}

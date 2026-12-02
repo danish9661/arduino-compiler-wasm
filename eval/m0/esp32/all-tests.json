@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "name": "esp32-all-tests",
+  "startedAt": "2026-11-28T01:45:26.182Z",
+  "completedAt": "2026-11-28T01:49:03.390Z",
+  "totalDurationMs": 217208,
+  "totals": {
+    "suites": 13,
+    "passed": 8,
+    "failed": 5
+  },
+  "levels": {
+    "L1": "NOT CLAIMED",
+    "L2": "NOT CLAIMED"
+  },
+  "note": "The prune suite builds packs and links a canary; allow a long timeout (>=300 s). Pruning does not prove the Xtensa backend works.",
+  "suites": [
+    {
+      "name": "plan",
+      "exitCode": 1,
+      "ok": false,
+      "timedOut": false,
+      "timeoutMs": 600000,
+      "durationMs": 191,
+      "commands": 2,
+      "claimedLevel": "none"
+    },
+    {
+      "name": "image",
+      "exitCode": 1,
+      "ok": false,
+      "timedOut": false,
+      "timeoutMs": 600000,
+      "durationMs": 549,
+      "commands": 1,
+      "claimedLevel": "none"
+    },
+    {
+      "name": "linker-scripts",
+      "exitCode": 0,
+      "ok": true,
+      "timedOut": false,
+      "timeoutMs": 600000,
+      "durationMs": 89,
+      "commands": 1,
+      "claimedLevel": "none"
+    },
+    {
+      "name": "family-hook",
+      "exitCode": 0,
+      "ok": true,
+      "timedOut": false,
+      "timeoutMs": 1800000,
+      "durationMs": 15291,
+      "commands": 1,
+      "claimedLevel": "none"
+    },
+    {
+      "name": "prune",
+      "exitCode": 0,
+      "ok": true,
+      "timedOut": false,
+      "timeoutMs": 1800000,
+      "durationMs": 195227,
+      "commands": 1,
+      "claimedLevel": "none"
+    },
+    {
+      "name": "xtensa-self-test",
+      "exitCode": 0,
+      "ok": true,
+      "timedOut": false,
+      "timeoutMs": 600000,
+      "durationMs": 121,
+      "commands": 1,
+      "claimedLevel": "none"
+    },
+    {
+      "name": "thunk-probes",
+      "exitCode": 1,
+      "ok": false,
+      "timedOut": false,
+      "timeoutMs": 600000,
+      "durationMs": 182,
+      "commands": 1,
+      "claimedLevel": "none"
+    },
+    {
+      "name": "fallback",
+      "exitCode": 0,
+      "ok": true,
+      "timedOut": false,
+      "timeoutMs": 300000,
+      "durationMs": 212,
+      "commands": 1,
+      "claimedLevel": "none"
+    },
+    {
+      "name": "golden",
+      "exitCode": 1,
+      "ok": false,
+      "timedOut": false,
+      "timeoutMs": 300000,
+      "durationMs": 234,
+      "commands": 1,
+      "claimedLevel": "none"
+    },
+    {
+      "name": "family-packs",
+      "exitCode": 0,
+      "ok": true,
+      "timedOut": false,
+      "timeoutMs": 600000,
+      "durationMs": 2893,
+      "commands": 1,
+      "claimedLevel": "none"
+    },
+    {
+      "name": "s3-skip",
+      "exitCode": 0,
+      "ok": true,
+      "timedOut": false,
+      "timeoutMs": 60000,
+      "durationMs": 85,
+      "commands": 1,
+      "claimedLevel": "none"
+    },
+    {
+      "name": "c6-seam",
+      "exitCode": 0,
+      "ok": true,
+      "timedOut": false,
+      "timeoutMs": 900000,
+      "durationMs": 2040,
+      "commands": 1,
+      "claimedLevel": "none"
+    },
+    {
+      "name": "final-decision",
+      "exitCode": 1,
+      "ok": false,
+      "timedOut": false,
+      "timeoutMs": 300000,
+      "durationMs": 87,
+      "commands": 1,
+      "claimedLevel": "none"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "fqbn": "esp32:esp32:esp32",
+  "toolchain": {
+    "clang": "/tmp/opencode/xtensa-toolchain/esp-clang/bin/clang",
+    "lld": "/tmp/opencode/xtensa-toolchain/esp-clang/bin/ld.lld"
+  },
+  "version": "Espressif clang version 22.1.4 (https://github.com/espressif/llvm-project.git esp-22.1.4_20260825)",
+  "compileExit": 0,
+  "linkExit": 1,
+  "errors": [
+    "ld.lld: error: section '.dtors' will not fit in region 'rtc_slow_reserved_seg': overflowed by 8 bytes"
+  ],
+  "unresolved": [],
+  "normalizedArchives": 58,
+  "libTokens": 588,
+  "resolvedArchives": 297,
+  "levels": {
+    "L1": "NOT CLAIMED",
+    "L2": "NOT CLAIMED"
+  },
+  "note": "Native seam attempt with the real Espressif release; image parity was not attempted unless link succeeded."
+}

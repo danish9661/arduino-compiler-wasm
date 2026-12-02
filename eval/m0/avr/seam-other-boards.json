@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "family": "avr",
+  "fqbnSet": [
+    "arduino:avr:nano:cpu=atmega328old",
+    "arduino:avr:mega:cpu=atmega2560",
+    "arduino:avr:leonardo"
+  ],
+  "toolchain": {
+    "clang": "21.1.8",
+    "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld",
+    "objcopy": "/usr/bin/llvm-objcopy"
+  },
+  "note": "L1 build evidence only. No engine, no serial/telemetry: L2 is NOT claimed.",
+  "boards": {
+    "arduino-avr-nano-cpu-atmega328old": {
+      "fqbn": "arduino:avr:nano:cpu=atmega328old",
+      "packPath": "dist/packs/cores/avr/1.8.8/arduino-avr-nano-cpu-atmega328old/7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8/pack.tar.br",
+      "flagsHash": "7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8",
+      "mcu": "atmega328p",
+      "script": "link/avr5.xn",
+      "commands": {
+        "gcc": "compile -b arduino:avr:nano:cpu=atmega328old /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/sketch --build-path /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/nolto --build-property compiler.c.flags=-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD --build-property compiler.cpp.flags=-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD --build-property compiler.S.flags=-c -g -x assembler-with-cpp -MMD --build-property compiler.c.elf.flags=-w -Os -g -Wl,--gc-sections",
+        "clang": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/nolto/sketch/sketch.ino.cpp -o /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_NANO -DARDUINO_ARCH_AVR -I /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/pack/include/core -I /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/pack/include/variant -isystem /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/pack/include/system",
+        "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/pack/link/avr5.xn --gc-sections -Tdata 0x800100 /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/pack/link/crtatmega328p.o /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/sketch.o /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/pack/obj/core.a /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/pack/link/libm.a /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/pack/link/libc.a /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/pack/link/libgcc.a /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/pack/link/libatmega328p.a -o /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/sketch.elf",
+        "objcopy": "/usr/bin/llvm-objcopy -O ihex /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/sketch.elf /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/sketch.hex"
+      },
+      "clangCompileExit": 0,
+      "linkExit": 0,
+      "objcopyExit": 0,
+      "linkStderr": [
+        "rust-lld: warning: cannot find entry symbol _start; not setting start address"
+      ],
+      "unresolved": {
+        "total": 1,
+        "strong": [],
+        "weak": [
+          "         w _Z11serialEventv"
+        ]
+      },
+      "gcc_noLTO": {
+        "data": {
+          "size": 22,
+          "addr": 8388864
+        },
+        "text": {
+          "size": 2684,
+          "addr": 0
+        },
+        "bss": {
+          "size": 170,
+          "addr": 8388886
+        },
+        "ram": 192
+      },
+      "clang_candidate": {
+        "text": {
+          "size": 2714,
+          "addr": 0
+        },
+        "data": {
+          "size": 22,
+          "addr": 8388864
+        },
+        "bss": {
+          "size": 170,
+          "addr": 8388886
+        },
+        "ram": 192
+      },
+      "deltas": {
+        "textBytes": 30,
+        "textPct": 1.12,
+        "dataBytes": 0,
+        "bssBytes": 0,
+        "ramBytes": 0,
+        "ramPct": 0
+      },
+      "l1Band": true,
+      "l1Seam": true,
+      "candidateHex": "eval/m0/avr/build/seam-other-boards/arduino-avr-nano-cpu-atmega328old/sketch.hex",
+      "candidateHexSha256": "6e12295807e4c434a17a9fa477b757d4d1c080cd510cd9247281f731a8cdbfac"
+    },
+    "arduino-avr-mega-cpu-atmega2560": {
+      "fqbn": "arduino:avr:mega:cpu=atmega2560",
+      "packPath": "dist/packs/cores/avr/1.8.8/arduino-avr-mega-cpu-atmega2560/1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+      "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
+      "mcu": "atmega2560",
+      "script": "link/avr6.xn",
+      "commands": {
+        "gcc": "compile -b arduino:avr:mega:cpu=atmega2560 /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/sketch --build-path /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/nolto --build-property compiler.c.flags=-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD --build-property compiler.cpp.flags=-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD --build-property compiler.S.flags=-c -g -x assembler-with-cpp -MMD --build-property compiler.c.elf.flags=-w -Os -g -Wl,--gc-sections",
+        "clang": "/usr/bin/clang++ -target avr -mmcu=atmega2560 -c /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/nolto/sketch/sketch.ino.cpp -o /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_MEGA2560 -DARDUINO_ARCH_AVR -I /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/pack/include/core -I /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/pack/include/variant -isystem /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/pack/include/system",
+        "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/pack/link/avr6.xn --gc-sections -Tdata 0x800200 /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/pack/link/crtatmega2560.o /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/sketch.o /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/pack/obj/core.a /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/pack/link/libm.a /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/pack/link/libc.a /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/pack/link/libgcc.a /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/pack/link/libatmega2560.a -o /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/sketch.elf",
+        "objcopy": "/usr/bin/llvm-objcopy -O ihex /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/sketch.elf /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/sketch.hex"
+      },
+      "clangCompileExit": 0,
+      "linkExit": 0,
+      "objcopyExit": 0,
+      "linkStderr": [
+        "rust-lld: warning: cannot find entry symbol _start; not setting start address"
+      ],
+      "unresolved": {
+        "total": 7,
+        "strong": [],
+        "weak": [
+          "         w _Z11serialEventv",
+          "         w _Z12serialEvent1v",
+          "         w _Z12serialEvent2v",
+          "         w _Z12serialEvent3v",
+          "         w _Z17Serial1_availablev",
+          "         w _Z17Serial2_availablev",
+          "         w _Z17Serial3_availablev"
+        ]
+      },
+      "gcc_noLTO": {
+        "data": {
+          "size": 22,
+          "addr": 8389120
+        },
+        "text": {
+          "size": 3416,
+          "addr": 0
+        },
+        "bss": {
+          "size": 170,
+          "addr": 8389142
+        },
+        "ram": 192
+      },
+      "clang_candidate": {
+        "text": {
+          "size": 3338,
+          "addr": 0
+        },
+        "data": {
+          "size": 22,
+          "addr": 8389120
+        },
+        "bss": {
+          "size": 170,
+          "addr": 8389142
+        },
+        "ram": 192
+      },
+      "deltas": {
+        "textBytes": -78,
+        "textPct": -2.28,
+        "dataBytes": 0,
+        "bssBytes": 0,
+        "ramBytes": 0,
+        "ramPct": 0
+      },
+      "l1Band": true,
+      "l1Seam": true,
+      "candidateHex": "eval/m0/avr/build/seam-other-boards/arduino-avr-mega-cpu-atmega2560/sketch.hex",
+      "candidateHexSha256": "4e188e97dba4aae224745f2393a79ebd893964d036057fcd24ae0e9d7628f761"
+    },
+    "arduino-avr-leonardo": {
+      "fqbn": "arduino:avr:leonardo",
+      "packPath": "dist/packs/cores/avr/1.8.8/arduino-avr-leonardo/5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284/pack.tar.br",
+      "flagsHash": "5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284",
+      "mcu": "atmega32u4",
+      "script": "link/avr5.xn",
+      "commands": {
+        "gcc": "compile -b arduino:avr:leonardo /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/sketch --build-path /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/nolto --build-property compiler.c.flags=-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD --build-property compiler.cpp.flags=-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD --build-property compiler.S.flags=-c -g -x assembler-with-cpp -MMD --build-property compiler.c.elf.flags=-w -Os -g -Wl,--gc-sections",
+        "clang": "/usr/bin/clang++ -target avr -mmcu=atmega32u4 -c /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/nolto/sketch/sketch.ino.cpp -o /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_LEONARDO -DARDUINO_ARCH_AVR -DUSB_VID=0x2341 -DUSB_PID=0x8036 -DUSB_MANUFACTURER=Unknown -DUSB_PRODUCT=Arduino Leonardo -I /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/pack/include/core -I /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/pack/include/variant -isystem /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/pack/include/system",
+        "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/pack/link/avr5.xn --gc-sections -Tdata 0x800100 /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/pack/link/crtatmega32u4.o /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/sketch.o /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/pack/obj/core.a /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/pack/link/libm.a /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/pack/link/libc.a /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/pack/link/libgcc.a /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/pack/link/libatmega32u4.a -o /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/sketch.elf",
+        "objcopy": "/usr/bin/llvm-objcopy -O ihex /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/sketch.elf /home/danish1075/Pictures/wasm-compiler/eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/sketch.hex"
+      },
+      "clangCompileExit": 0,
+      "linkExit": 0,
+      "objcopyExit": 0,
+      "linkStderr": [
+        "rust-lld: warning: cannot find entry symbol _start; not setting start address"
+      ],
+      "unresolved": {
+        "total": 1,
+        "strong": [],
+        "weak": [
+          "         w _Z14serialEventRunv"
+        ]
+      },
+      "gcc_noLTO": {
+        "data": {
+          "size": 40,
+          "addr": 8388864
+        },
+        "text": {
+          "size": 5022,
+          "addr": 0
+        },
+        "bss": {
+          "size": 116,
+          "addr": 8388904
+        },
+        "ram": 156
+      },
+      "clang_candidate": {
+        "text": {
+          "size": 5052,
+          "addr": 0
+        },
+        "data": {
+          "size": 40,
+          "addr": 8388864
+        },
+        "bss": {
+          "size": 116,
+          "addr": 8388904
+        },
+        "ram": 156
+      },
+      "deltas": {
+        "textBytes": 30,
+        "textPct": 0.6,
+        "dataBytes": 0,
+        "bssBytes": 0,
+        "ramBytes": 0,
+        "ramPct": 0
+      },
+      "l1Band": true,
+      "l1Seam": true,
+      "candidateHex": "eval/m0/avr/build/seam-other-boards/arduino-avr-leonardo/sketch.hex",
+      "candidateHexSha256": "152425ab37b71fa5495b0842cfbcbcf871a68f11d1e8369024612613a2e1547f"
+    }
+  },
+  "verdict": "all three L1 seams pass",
+  "l2": "not_claimed (no engine, no serial/telemetry)"
+}

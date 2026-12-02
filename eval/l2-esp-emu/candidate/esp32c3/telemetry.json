@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "level": "L2-simulator",
+  "physicalHardware": false,
+  "claim": "browser-built candidate executed in esp-emu; NOT L3, NOT ready",
+  "runner": "esp-emu 0.39.0",
+  "chip": "esp32c3",
+  "fqbn": "esp32:esp32:esp32c3",
+  "sourceSketch": {
+    "path": "eval/l2-esp-emu/candidate/canary.ino",
+    "sha256": "6a3b3ae32e44f5d1bbd94c39df10bc26831808d8f6742fe4f8c2c8a69871662f",
+    "bytes": 159
+  },
+  "artifact": {
+    "elf": {
+      "name": "c3.elf",
+      "bytes": 10340632,
+      "sha256": "8345ad85d21261bc22b65800196cf954e66238e3a7c53efc38ad70468c714de4",
+      "machine": 243
+    },
+    "merged": {
+      "bytes": 4194304,
+      "sha256": "69c973080420ae40c6d52c581996791c84d4d5fe0fe340ff26625d8ce1d3b538",
+      "appBinSha256": "a794dbd15f9e18d4c56694cc16e211e1770db6797339f281a605dd2916480ee0",
+      "placed": [
+        "0x0 19520 B",
+        "0x8000 3072 B",
+        "0xe000 8192 B",
+        "0x10000 315744 B"
+      ]
+    },
+    "buildSteps": [
+      {
+        "name": "clang (ESP32 plan) → sketch.o",
+        "tool": "clang",
+        "exit": 0,
+        "ms": 2061
+      },
+      {
+        "name": "ld.lld (ESP32 plan) → app.elf",
+        "tool": "ld.lld",
+        "exit": 0,
+        "ms": 732
+      },
+      {
+        "name": "esp-image: 0xE9 app + merged (selected options)",
+        "tool": "js",
+        "exit": 0,
+        "ms": 0
+      }
+    ],
+    "builtBy": "real browser UI at http://127.0.0.1:8791/ via playwright-core + /usr/bin/google-chrome"
+  },
+  "firmwareBytes": 4194304,
+  "sha256Before": "69c973080420ae40c6d52c581996791c84d4d5fe0fe340ff26625d8ce1d3b538",
+  "sha256After": "69c973080420ae40c6d52c581996791c84d4d5fe0fe340ff26625d8ce1d3b538",
+  "exitStatus": 0,
+  "needle": "M0_ESP32_CANARY",
+  "needleCount": 1,
+  "args": [
+    "--chip",
+    "esp32c3",
+    "--firmware",
+    "<browser-built merged.bin>",
+    "--exit-on",
+    "M0_ESP32_CANARY",
+    "--timeout",
+    "10s",
+    "--log-color",
+    "never"
+  ],
+  "capture": {
+    "serial": "serial.txt (UART stdout)",
+    "emulatorLog": "emulator.log (stderr INFO)"
+  },
+  "host": {
+    "gateway": "192.168.4.1",
+    "hostfwdRules": 0,
+    "networkBackend": "user-mode (smoltcp NAT, 192.168.4.1 -> host loopback)",
+    "rom": "embedded esp32c3",
+    "romBytes": 556332,
+    "boot": "real ROM reset vector",
+    "resetPc": "0x40000000",
+    "resetSp": "0x3FCDE710",
+    "exitOnFound": true
+  }
+}

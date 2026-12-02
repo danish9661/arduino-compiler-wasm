@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "fqbn": "esp32:esp32:esp32c6",
+  "toolchain": {
+    "clang": "/usr/bin/clang++",
+    "lld": "/home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld"
+  },
+  "compileExit": 0,
+  "linkExit": 1,
+  "libTokens": 676,
+  "resolvedArchives": 287,
+  "errors": [
+    "ld.lld: error: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/c6-seam/lnk/esp32c6.rom.heap.ld:75: symbol not found: multi_heap_aligned_free_impl",
+    "ld.lld: error: .flash_rodata_dummy section must be placed at the beginning of the rodata segment.",
+    "ld.lld: error: The gap between .flash.appdesc and .flash.rodata must not exist to produce the final bin image.",
+    "ld.lld: error: The gap between .flash.rodata and .eh_frame_hdr must not exist to produce the final bin image.",
+    "ld.lld: error: The gap between .eh_frame_hdr and .eh_frame must not exist to produce the final bin image.",
+    "ld.lld: error: The gap between .eh_frame and .flash.tdata must not exist to produce the final bin image.",
+    "ld.lld: error: The gap between .flash.tdata and .flash.tbss must not exist to produce the final bin image.",
+    "ld.lld: error: section .flash.text virtual address range overlaps with .flash_rodata_dummy",
+    "ld.lld: error: section .flash.text load address range overlaps with .flash_rodata_dummy"
+  ],
+  "unresolved": [],
+  "elfProduced": false,
+  "levels": {
+    "L1": "NOT CLAIMED",
+    "L2": "NOT CLAIMED"
+  }
+}

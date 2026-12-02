@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "pass": 8,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "harvested FS catalog pins a real partition + real image",
+      "ok": true,
+      "detail": "spiffs @0x291000 size 1503232 · image sha 7f1a139c0072…"
+    },
+    {
+      "name": "firmware build without data files still has a merged.bin",
+      "ok": true,
+      "detail": "4194304 B"
+    },
+    {
+      "name": "data files produce a distinct filesystem .bin artifact",
+      "ok": true,
+      "detail": "FS 1503232 B sha 7f1a139c0072… · firmware sha bf92a9f46bbf…"
+    },
+    {
+      "name": "merged.bin places app and FS at real partition offsets",
+      "ok": true,
+      "detail": "0x1000 25024 B · 0x8000 3072 B · 0xe000 8192 B · 0x10000 281520 B · 0x291000 1503232 B"
+    },
+    {
+      "name": "FS bytes are actually present in merged.bin at 0x291000",
+      "ok": true,
+      "detail": "first bytes: 1 0 0 0 240 15 255 247"
+    },
+    {
+      "name": "CLI report names the filesystem artifact and offset",
+      "ok": true,
+      "detail": "Filesystem: classic-fs.bin · 1503232 bytes · sha256 7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd · offset 0x291000 · scheme default"
+    },
+    {
+      "name": "unknown file set gives E_NO_FS_WRITER, no artifact",
+      "ok": true,
+      "detail": "E_NO_FS_WRITER: data file set sha256 066fc02ff4351516c65ef0a4c5a1b34af631a9e396c4efd10c967fb98022106b has no honest harvested LittleFS image"
+    },
+    {
+      "name": "no console/page errors",
+      "ok": true,
+      "detail": "console=[] page=[]"
+    }
+  ],
+  "honesty": "Compile artifacts only. No engine run, no L2, no ready claim."
+}

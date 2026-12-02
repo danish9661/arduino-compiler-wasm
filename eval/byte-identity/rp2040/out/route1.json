@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "route": "arduino-cli driving the SAME hash-pinned clang.wasm/lld",
+  "honesty": "Real attempts. Pinned clang.wasm is a WASI module; arduino-cli needs native fork/exec. A Node node:wasi shim runs the pinned module, but CLI recipes do not supply the harvested target/VFS include roots. No byte-identical GCC artifact was produced.",
+  "pinned_toolchain": {
+    "sha256": "7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5",
+    "shim": "eval/parity/shims/pinned-tool.mjs",
+    "node_wasi_version_stdout": "clang version 22.1.4 (https://github.com/espressif/llvm-project 3f19539fb25df04eb74664ddf9dc81574953192c)"
+  },
+  "attempts": [
+    {
+      "name": "shim_version",
+      "path": "eval/parity/out/cli-wasm-shim-version.txt",
+      "sha256": "93aaffcd58ea1707873f4bef00a994f22931eb47d22d7efc38361f588b47f22e",
+      "firstError": null
+    },
+    {
+      "name": "attempt_no_target",
+      "path": "eval/parity/out/cli-wasm-shim.log",
+      "sha256": "3cc55ec8dd529c655c819819afbe4740e5a4c2136613fe08373f192c6f57aeb3",
+      "firstError": "Error during build: fork/exec /home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin//home/danish1075/Pictures/wasm-worktrees/pico2-wokwi/eval/parity/shims/clang-shim: no such file or directory"
+    },
+    {
+      "name": "attempt_target_only",
+      "path": "eval/parity/out/cli-wasm-shim2.log",
+      "sha256": "543e682eb7ff8d1e35947b314119802ba515ead22c4a5cdf645161f4e721c979",
+      "firstError": "clang: error: invalid arch name 'armv8-m.main+fp+dsp', string may only contain [a-z0-9_]"
+    },
+    {
+      "name": "attempt_harvested_flags",
+      "path": "eval/parity/out/cli-wasm-shim3.log",
+      "sha256": "61a837661578bdb17c5f0653a8d402cb016f6dab4b16e742caec4901f48e565b",
+      "firstError": "/usr/include/gnu/stubs.h:7:11: fatal error: 'gnu/stubs-32.h' file not found"
+    },
+    {
+      "name": "attempt_pinned_sysroot",
+      "path": "eval/parity/out/cli-wasm-shim4.log",
+      "sha256": "9212a45183c07d54c056742ec01f99456469d3f8668458fee44c3c96c4870643",
+      "firstError": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/api/../../../ArduinoCore-API/api/IPAddress.h:26:10: fatal error: 'lwip/init.h' file not found"
+    },
+    {
+      "name": "attempt_argv_log",
+      "path": "eval/parity/out/shim-argv.log",
+      "sha256": "d2e028f1887d1576faad76fee1289780a19c4ba2b9bcdb2f735bb9231a163c1f",
+      "firstError": null
+    }
+  ],
+  "verdict": "blocked: CLI cannot drive pinned wasm clang/lld with a byte-identical GCC result; even a successful clang/lld link is the browser artifact, not the GCC artifact"
+}

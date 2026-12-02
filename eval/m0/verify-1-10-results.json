@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-02T12:54:47.234Z",
+  "pass": 10,
+  "total": 10,
+  "results": [
+    {
+      "name": "pack-format",
+      "command": "node packs/test-pack-format.mjs",
+      "exit": 0,
+      "tail": "PASS  plan object declarations must match real obj members\nPASS  verify.mjs CLI exit codes\n\n12 tests passed"
+    },
+    {
+      "name": "families",
+      "command": "node packs/test-families.mjs",
+      "exit": 0,
+      "tail": "PASS  unsupported pico2 W is named, not silently harvested\nPASS  build-cores.mjs refuses an unimplemented family without writing a pack\n\n7 tests passed"
+    },
+    {
+      "name": "packs-verify",
+      "command": "node packs/verify.mjs dist/packs",
+      "exit": 0,
+      "tail": "PASS dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/supplement/rp2040/608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035/7ce963048446/full/pack.tar.br  files=1113 bytes=2907069 flagsHash=608479fd51c4…\nPASS dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br  files=1114 bytes=2962688 flagsHash=b29d72771a85…\nPASS dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br  files=1112 bytes=3002336 flagsHash=eda4c5910afe…\nverify: 330/330 packs OK"
+    },
+    {
+      "name": "avr-progmemo",
+      "command": "node packs/test-avr-progmemo.mjs",
+      "exit": 0,
+      "tail": "PASS upstream still unchanged after recompile\ntemp artifacts: /tmp/opencode/avr-progmemo-test-Qhvhdf\n\n12/12 checks passed"
+    },
+    {
+      "name": "avr-linker-script",
+      "command": "node packs/test-avr-linker-script.mjs",
+      "exit": 0,
+      "tail": "PASS report keeps L2 pending\ntemp artifacts: /tmp/opencode/avr-ldscript-test-tnwqhX\n\n15/15 checks passed"
+    },
+    {
+      "name": "avr-family-hook",
+      "command": "node packs/test-avr-family-hook.mjs",
+      "exit": 0,
+      "tail": "PASS upstream avr5.xn unchanged\npack: ../../../../tmp/opencode/avr-family-hook-test-MKGIPS/cores/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br (950205 B, sha c4c2bd78accec627…)\n\n17/17 checks passed"
+    },
+    {
+      "name": "avr-pack-determinism",
+      "command": "node packs/test-avr-pack-determinism.mjs",
+      "exit": 0,
+      "tail": "PASS upstream avr5.xn unchanged\ncanonical pack sha256: c4c2bd78accec627fb0082d5b1fc318448e7c33d0d5888e29b05492fa73ad224 (950205 B)\n\n14/14 checks passed"
+    },
+    {
+      "name": "avr-catalog",
+      "command": "node packs/test-catalog.mjs",
+      "exit": 0,
+      "tail": "PASS unknown library is SKIPped with a named reason — SKIP DefinitelyNotAnInstalledLibrary: not installed in arduino:avr@1.8.8 (no src/ tree at ../../.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/DefinitelyNotAnInstalledLibrary/src); no pack written and no flags guessed\nPASS skip path wrote no fake pack\n\n41/41 checks passed"
+    },
+    {
+      "name": "avr-library-resolve",
+      "command": "node packs/test-library-resolve.mjs",
+      "exit": 0,
+      "tail": "PASS github tier not silently skipped — library tier not implemented: github:owner/repo@deadbeef (GitHub-SHA tier is a named stub)\nPASS zip tier not silently skipped — library tier not implemented: zip:sha256:abc (zip-upload tier is a named stub)\n\n14/14 cases passed; wrote eval/m0/avr/library-resolve.json"
+    },
+    {
+      "name": "avr-golden",
+      "command": "node packs/test-golden-avr.mjs",
+      "exit": 0,
+      "tail": "PASS uno/lib-wire: RAM/flash recomputed\nPASS uno/lib-wire: hex bytes match sha256.json\n\n146/146 checks passed; wrote eval/m0/avr/golden-test.json"
+    }
+  ]
+}

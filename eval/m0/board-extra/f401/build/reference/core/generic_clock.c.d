@@ -1,0 +1,2 @@
+/home/danish1075/Pictures/wasm-worktrees/board-extra/eval/m0/board-extra/f401/build/reference/core/generic_clock.c.o: \
+ /home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/variants/STM32F4xx/F401R(B-C-D-E)T/generic_clock.c

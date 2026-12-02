@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "banner": "NATIVE ONLY — not browser",
+  "generatedAt": "2026-11-27T23:04:38.191Z",
+  "host": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpus": 16,
+    "node": "v22.22.2",
+    "board": "NUCLEO_F411RE",
+    "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+    "arduinoCli": "1.5.1",
+    "coreVersion": "2.12.0",
+    "clang": "21.1.8",
+    "lld": "NDK 28.2.13676358"
+  },
+  "method": {
+    "reps": 3,
+    "statistic": "median of 3",
+    "cold": "new empty --build-path per sample",
+    "warm": "same build path reused after a seed build",
+    "clangLink": "harvested clang argv + harvested ld.lld argv from the multilib harness",
+    "packVerify": "store.verify() over all packed rows (offline, no network)"
+  },
+  "measurements": {
+    "coldArduinoCli": {
+      "samplesMs": [
+        8851.06,
+        8086.46,
+        7938.41
+      ],
+      "medianMs": 8086.46,
+      "minMs": 7938.41,
+      "maxMs": 8851.06,
+      "reps": 3
+    },
+    "warmArduinoCliRebuild": {
+      "samplesMs": [
+        1423.82,
+        1196.53,
+        1198.7
+      ],
+      "medianMs": 1198.7,
+      "minMs": 1196.53,
+      "maxMs": 1423.82,
+      "reps": 3
+    },
+    "clangCompile": {
+      "samplesMs": [
+        292.12,
+        302.73,
+        291.45
+      ],
+      "medianMs": 292.12,
+      "minMs": 291.45,
+      "maxMs": 302.73,
+      "reps": 3
+    },
+    "lldLink": {
+      "samplesMs": [
+        43.55,
+        16.1,
+        29.7
+      ],
+      "medianMs": 29.7,
+      "minMs": 16.1,
+      "maxMs": 43.55,
+      "reps": 3
+    },
+    "packVerify": {
+      "samplesMs": [
+        36.92,
+        12.67,
+        12.63
+      ],
+      "medianMs": 12.67,
+      "minMs": 12.63,
+      "maxMs": 36.92,
+      "reps": 3
+    }
+  },
+  "section10Arithmetic": {
+    "banner": "NATIVE ONLY — not browser",
+    "note": "Native host timings are NOT browser first-run numbers (no download, JIT, Cache API or engine). The reference band is arithmetic from plan.md §10; ratios are shown only for scale, not as a release gate.",
+    "reference": {
+      "source": "plan.md §10, external reference measured 2026-10-26 (/fast)",
+      "coldUnthrottledS": [
+        3.6,
+        4.2
+      ],
+      "coldThrottledS": [
+        14.8,
+        16.1
+      ],
+      "warmUnthrottledS": [
+        2.6,
+        3.3
+      ],
+      "editS": 0.9,
+      "bitRateBitsPerS": 20000000,
+      "brotliToolchainOnWireBytes": 15600000
+    },
+    "measuredNative": {
+      "coldArduinoCliMedianS": 8.08646,
+      "warmArduinoCliRebuildMedianS": 1.1987,
+      "clangPlusLldMedianS": 0.32182,
+      "packVerifyMedianS": 0.01267
+    },
+    "wireArithmetic": {
+      "referenceToolchainRawBytes": 80735841,
+      "referenceToolchainBrotliWireBytes": 15600000,
+      "top50PackedBytes": 516543,
+      "packedRowCount": 18,
+      "toolchainBrotliDownloadSAt20Mbit": 6.24,
+      "toolchainRawDownloadSAt20Mbit": 32.294,
+      "top50PacksDownloadSAt20Mbit": 0.207,
+      "toolchainPlusTop50BrotliDownloadSAt20Mbit": 6.447,
+      "comparisonToPlanColdBandS": {
+        "planUnthrottled": [
+          3.6,
+          4.2
+        ],
+        "planThrottled": [
+          14.8,
+          16.1
+        ],
+        "nativeColdMedianS": 8.08646,
+        "ratioNativeToPlanUnthrottledLow": 2.25
+      }
+    },
+    "verdict": "native-measurement-only — no browser §10 compliance claim, no L2"
+  },
+  "claims": {
+    "nativeOnly": true,
+    "browserBenchmark": false,
+    "l1": true,
+    "l2": false,
+    "noReadyFlag": true
+  },
+  "notes": [
+    "This is a native harness, not eval/bench-first-run.mjs; it cannot measure Chromium download/JIT/Cache API.",
+    "cold/warm arduino-cli timings include the full STM32 GCC core build; clang+link reuses real GCC-built objects.",
+    "packVerify covers the 18 real packs in data/top-50-libraries.json; installable-not-packed rows have no pack to verify.",
+    "No browser §10 gate is passed by this report; section10Arithmetic is arithmetic only."
+  ]
+}

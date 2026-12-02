@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "evidence-checker-test",
+  "cases": 10,
+  "passed": 10,
+  "failed": 0,
+  "verdict": "pass",
+  "l2": "not_claimed (checker only, no engine)",
+  "results": [
+    {
+      "name": "good evidence: status checked",
+      "ok": true
+    },
+    {
+      "name": "good evidence: canonical needle found",
+      "ok": true
+    },
+    {
+      "name": "bad transcript: needle not found",
+      "ok": true
+    },
+    {
+      "name": "bad transcript: verdict still null",
+      "ok": true
+    },
+    {
+      "name": "missing serial refuses pass/fail",
+      "ok": true
+    },
+    {
+      "name": "missing telemetry refuses pass/fail",
+      "ok": true
+    },
+    {
+      "name": "invented needle name rejected",
+      "ok": true
+    },
+    {
+      "name": "normalization finds timestamped token",
+      "ok": true
+    },
+    {
+      "name": "invalid telemetry named, no verdict",
+      "ok": true
+    },
+    {
+      "name": "empty-needle fixture has no needle assertions",
+      "ok": true
+    }
+  ]
+}

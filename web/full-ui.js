@@ -1,0 +1,1665 @@
+// Full firmware-compile UI controller.
+//
+// Adds: FQBN selector, per-FQBN real demos + Custom, library manager, ZIP upload
+// with IndexedDB persistence, arduino-cli-like size report, download-all ZIP and
+// result persistence keyed by source + argv. All builds still run through the
+// SAME worker and hash-verified real packs; no engine / L2 / ready claim.
+import * as fflate from './vendor/fflate.js';
+import { assetUrl } from './base-url.js';
+import {
+  configureFflate, resolveLibraries, resolveZipLibrary, ObjectCache,
+  ZipLibraryError, ERROR,
+} from './library-zip.js';
+import { DEMOS, CUSTOM_DEMO } from './demos.js';
+import { BIG_LIBRARIES } from './bigfirmware.js';
+// The published site is served under /arduino-compiler-wasm/ on Pages, where
+// the engine is copied to <site>/src/engine. Import it relative to the site
+// root; `../src` would resolve above the project path and 404.
+import {
+  DEFAULT_CORE_POLICY, normalizeLibraryRow, resolveLibraryRows,
+} from './src/engine/libraries.js';
+import { createEngine } from './src/engine/index.js';
+import { maybeResolveGCCFallback } from './gcc-fallback.js';
+import { resolveFSImage, FSImageError } from './esp32-fs.js';
+import { preprocess, PREPROCESS_GAPS } from './preprocess.js';
+import { postBuild, onResult } from './app.js';
+import * as store from './full-storage.js';
+import {
+  zipObjectKey, saveZipObject, loadZipObject, touchZipObject,
+} from './zip-cache.js';
+
+configureFflate(fflate);
+
+const $ = (id) => document.getElementById(id);
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+let boards = [];
+let engine = null;
+let overlays = new Map();
+let libraryRows = [];
+let libraryCounts = null;
+let corePolicy = DEFAULT_CORE_POLICY;
+let optionBoards = new Map();
+let selectedOptions = {};
+let board = null;
+let tabs = [{ name: 'main.ino', source: '' }];
+let activeTab = 'main.ino';
+let exampleKey = '';
+let lastLoadedSource = '';
+let pristineSource = true;
+let selectedLibs = new Set();
+let uploads = [];
+let dataFiles = [];
+let selectedZips = new Set();
+let zipBytes = null;
+let zipSha = null;
+let currentZip = null;
+let objectCache = new ObjectCache();
+let pendingKeys = new Map();
+let buildCount = 0;
+let lastResult = null;
+// The exact sketch/libraries/options captured when a build was dispatched.
+// Downloads must describe THIS snapshot, never the live editor content.
+let compiledSnapshot = null;
+const pendingSources = new Map();
+const libraryWorker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+let zipPendingId = null;
+
+// Browser compile host for the engine. The engine resolves the request; this
+// adapter owns the worker transport and UI bookkeeping. The worker result is
+// still rendered by the existing onResult hook, then the host promise resolves
+// so engine.compile() can complete.
+const pendingHostCompiles = new Map();
+const compileHost = {
+  compile(request, handlers = {}) {
+    return new Promise((resolve) => {
+      const id = postBuild({ mode: 'fqbn', source: request.source, cfg: request.cfg });
+      if (!id) {
+        resolve({
+          type: 'result', id: null, ok: false, steps: [], artifact: null,
+          error: { step: 'engine', exit: null, message: 'a build is already running', stderr: '' },
+        });
+        return;
+      }
+      if (request.cacheKey) pendingKeys.set(id, request.cacheKey);
+      if (request.snapshot) pendingSources.set(id, request.snapshot);
+      pendingHostCompiles.set(id, { resolve, handlers });
+    });
+  },
+};
+
+window.__fullBoards = null;
+window.__fullLibraryRows = null;
+window.__fullLibraryCounts = null;
+window.__fullOptions = null;
+window.__fullSelectedFqbn = null;
+window.__fullTabs = null;
+window.__fullPreprocessed = null;
+window.__fullBuildCount = 0;
+window.__fullLastResult = null;
+window.__fullReused = false;
+window.__fullUploads = null;
+window.__fullDataFiles = null;
+window.__fullSelectedLibs = null;
+window.__zipLastResult = null;
+window.__zipLastResolution = null;
+window.__zipLastError = null;
+window.__zipResolveCount = 0;
+window.__zipBuildCount = 0;
+window.__zipActive = false;
+
+function setStatus(text, cls = '') {
+  $('status').textContent = text;
+  $('status').className = `pill ${cls}`.trim();
+}
+/** Every refusal invalidates the previous build's artifact and downloads.
+ *  Shared by showNamed(), showOptionError() and the stale-source guard so a
+ *  failed/rejected build can never leave stale firmware downloadable. */
+function invalidateArtifact(detail = 'no artifact') {
+  $('artifact-sha').textContent = '—';
+  $('artifact-size').textContent = '—';
+  $('artifact-magic').textContent = '—';
+  $('merged-size').textContent = '—';
+  $('merged-sha').textContent = '—';
+  $('merged-magic').textContent = '—';
+  for (const id of ['download-all', 'download-firmware', 'download-elf', 'download-merged', 'download-fs']) {
+    const el = $(id); if (el) el.disabled = true;
+  }
+  $('download-status').textContent = detail;
+  $('obj-tu').textContent = '—';
+  $('obj-size').textContent = '—';
+  $('obj-sha').textContent = '—';
+  $('obj-cache').textContent = '—';
+  $('artifact').classList.remove('show');
+  $('merged-artifact')?.classList.remove('show');
+  lastResult = null;
+}
+
+function showNamed(e) {
+  const box = $('named-error');
+  box.hidden = false;
+  box.dataset.code = e?.code ?? 'E_UNKNOWN';
+  // Error messages from the ZIP/FS layers already include their code prefix.
+  const msg = String(e?.message ?? e);
+  const prefix = `${e?.code ?? 'E_UNKNOWN'}: `;
+  box.textContent = msg.startsWith(prefix) ? msg : `${prefix}${msg}`;
+  // A named ZIP/FS refusal is not a firmware build: clear any stale artifact
+  // panel and download affordance from an earlier build so the UI cannot
+  // suggest that the rejected input produced downloadable firmware.
+  invalidateArtifact();
+  // A source mismatch MUST render the catalog's exact clang stderr verbatim.
+  if (e?.detail?.clangStderr) {
+    const log = $('build-log');
+    log.replaceChildren();
+    $('log-empty').style.display = 'none';
+    const pre = document.createElement('pre');
+    pre.className = 'log-raw';
+    pre.dataset.testid = 'stderr';
+    pre.textContent = e.detail.clangStderr;
+    log.append(pre);
+  }
+  setStatus(`FAILED · ${e?.code ?? 'E_UNKNOWN'}`, 'fail');
+  window.__zipLastError = {
+    code: e?.code ?? 'E_UNKNOWN', message: e?.message ?? String(e), detail: e?.detail ?? {},
+  };
+}
+function clearNamed() {
+  const box = $('named-error');
+  box.hidden = true;
+  delete box.dataset.code;
+  box.textContent = '';
+  window.__zipLastError = null;
+}
+
+/** Tab manager: add/remove/rename tabs, active editor, persisted per FQBN. */
+function renderTabs() {
+  const bar = $('tab-bar');
+  bar.replaceChildren();
+  for (const tab of tabs) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `tab-btn${tab.name === activeTab ? ' active' : ''}`;
+    btn.dataset.testid = 'sketch-tab';
+    btn.dataset.name = tab.name;
+    btn.textContent = tab.name;
+    btn.addEventListener('click', () => {
+      const cur = tabs.find((t) => t.name === activeTab);
+      if (cur) cur.source = $('source').value;
+      activeTab = tab.name;
+      $('source').value = tab.source;
+      store.putState(`tabs:${board?.fqbn ?? 'default'}`, { tabs, activeTab });
+    });
+    const rm = document.createElement('button');
+    rm.type = 'button'; rm.className = 'tab-btn'; rm.textContent = '×';
+    rm.dataset.testid = 'tab-remove'; rm.dataset.name = tab.name;
+    rm.addEventListener('click', async () => {
+      if (tabs.length === 1) return;
+      tabs = tabs.filter((t) => t.name !== tab.name);
+      if (activeTab === tab.name) { activeTab = tabs[0].name; $('source').value = tabs[0].source; }
+      await store.putState(`tabs:${board?.fqbn ?? 'default'}`, { tabs, activeTab });
+      renderTabs();
+    });
+    bar.append(btn, rm);
+  }
+  const add = document.createElement('button');
+  add.type = 'button'; add.className = 'tab-btn'; add.textContent = '+ add tab';
+  add.dataset.testid = 'tab-add';
+  add.addEventListener('click', async () => {
+    const cur = tabs.find((t) => t.name === activeTab);
+    if (cur) cur.source = $('source').value;
+    const name = window.prompt('New tab name (.ino/.cpp/.c/.h):', `helper${tabs.length}.cpp`);
+    if (!name) return;
+    if (!/^[A-Za-z0-9_-]+\.(ino|cpp|c|h)$/i.test(name)
+      || tabs.some((t) => t.name.toLowerCase() === name.toLowerCase())) {
+      window.alert('Invalid or duplicate tab name');
+      return;
+    }
+    tabs.push({ name, source: '' });
+    activeTab = name;
+    $('source').value = '';
+    await store.putState(`tabs:${board?.fqbn ?? 'default'}`, { tabs, activeTab });
+    renderTabs();
+  });
+  bar.append(add);
+  window.__fullTabs = tabs;
+}
+function syncActiveTab() {
+  const cur = tabs.find((t) => t.name === activeTab);
+  if (cur) cur.source = $('source').value;
+}
+
+// ---- FQBN selector + demos ---------------------------------------------------
+
+function fillFqbnSelect() {
+  const sel = $('fqbn');
+  sel.replaceChildren();
+  const groups = {};
+  for (const b of boards) (groups[b.family] ??= []).push(b);
+  for (const [family, list] of Object.entries(groups)) {
+    const g = document.createElement('optgroup');
+    g.label = family.toUpperCase();
+    for (const b of list) {
+      const o = document.createElement('option');
+      o.value = b.fqbn;
+      const limited = b.support?.firmwareSupported && !b.corePack;
+      o.textContent = `${b.board} · ${b.fqbn}${limited ? ' [firmware supported, simulator-limited, no core pack]' : ''}`;
+      g.append(o);
+    }
+    sel.append(g);
+  }
+}
+
+function fillExampleSelect() {
+  const sel = $('example');
+  sel.replaceChildren();
+  const demo = DEMOS[board.demo];
+  if (demo) {
+    const o = document.createElement('option');
+    o.value = board.demo;
+    o.textContent = demo.label;
+    sel.append(o);
+  }
+  const custom = document.createElement('option');
+  custom.value = 'custom';
+  custom.textContent = CUSTOM_DEMO.label;
+  sel.append(custom);
+}
+
+function renderBoardDetails() {
+  $('d-family').textContent = board.family;
+  $('d-mode').textContent = board.mode;
+  const core = board.packs.find((p) => p.kind === 'core') ?? board.packs[0];
+  const pruned = board.packs.find((p) => p.kind === 'pruned');
+  $('d-core').textContent = core ? `${core.key} (${core.path})` : 'NONE — simulator-only firmware support';
+  $('d-bytes').textContent = core ? `${core.bytes.toLocaleString()} B${pruned ? ` + ${pruned.bytes.toLocaleString()} B pruned` : ''}` : '—';
+  $('d-sha').textContent = core?.sha256 ?? '—';
+  $('d-flags').textContent = board.flagsHash ?? '—';
+  $('d-limits').textContent = board.limits
+    ? `${board.limits.flash.toLocaleString()} B flash / ${board.limits.ram?.toLocaleString() ?? '?'} B RAM (${board.limits.source})`
+    : '—';
+  $('d-evidence').textContent = board.evidence.join(', ') || 'eval/m0 reference only';
+  $('fqbn-note').textContent = board.note;
+  const pill = $('fqbn-status');
+  pill.textContent = board.status === 'pack' ? 'real pack' : 'firmware only · no pack';
+  pill.className = `pill ${board.status === 'pack' ? 'ok' : 'warn'}`;
+}
+
+async function selectFqbn(fqbn, opts = {}) {
+  const next = boards.find((b) => b.fqbn === fqbn);
+  if (!next) return;
+  const wasCustom = exampleKey === 'custom';
+  const editedSource = $('source').value;
+  const shouldLoadDemo = !wasCustom || pristineSource;
+  // Never silently overwrite a draft: stash the previous FQBN's edited source.
+  if (board && !wasCustom && editedSource !== lastLoadedSource) {
+    await store.putState(`draft:${board.fqbn}`, $('source').value);
+    $('draft-note').textContent = `Draft preserved for ${board.fqbn} (IndexedDB). Select it again to restore.`;
+  } else {
+    $('draft-note').textContent = '';
+  }
+  board = next;
+  // Filesystem images are an ESP32-only partition feature. Never show that card for other boards.
+  $('fs-card').hidden = board.family !== 'esp32';
+  window.__fullSelectedFqbn = board.fqbn;
+  const draft = await store.getState(`draft:${board.fqbn}`);
+  const savedTabsEarly = await store.getState(`tabs:${board.fqbn}`);
+  // On first load (preserveSource) an existing edited draft OR a saved single
+  // tab wins over the built-in default; otherwise user edits vanish on reload.
+  const savedSingle = savedTabsEarly?.tabs?.length === 1 ? savedTabsEarly.tabs[0].source : null;
+  const draftToRestore = opts.preserveSource ? (draft ?? savedSingle) : null;
+  if (draftToRestore) $('source').value = draftToRestore;
+  const restoredSource = draftToRestore ?? editedSource;
+  fillExampleSelect();
+  if (opts.preserveSource) { exampleKey = 'custom'; lastLoadedSource = $('source').value; pristineSource = true; }
+  const wanted = opts.preserveSource || (wasCustom && !opts.example && !shouldLoadDemo) ? 'custom'
+    : (opts.example ?? (draft && !shouldLoadDemo ? 'custom' : board.demo));
+  exampleKey = DEMOS[wanted] ? wanted : 'custom';
+  $('example').value = exampleKey;
+  if (exampleKey === 'custom') {
+    // A Custom draft is never replaced by a demo when the board changes.
+    $('source').value = restoredSource;
+    lastLoadedSource = restoredSource;
+    if (draft && opts.restoreDraft) { $('source').value = draft; lastLoadedSource = draft; }
+  } else {
+    lastLoadedSource = DEMOS[exampleKey].source;
+    $('source').value = lastLoadedSource;
+  }
+  const savedTabs = await store.getState(`tabs:${board.fqbn}`);
+  if (exampleKey === 'custom' && !opts.restoreDraft && !(savedTabs?.tabs?.length > 1)) {
+    // An edited Custom draft is never replaced by another board's saved tabs.
+    tabs = [{ name: 'main.ino', source: $('source').value }];
+    activeTab = 'main.ino';
+  } else if (savedTabs?.tabs?.length) {
+    tabs = savedTabs.tabs;
+    activeTab = savedTabs.activeTab ?? tabs[0].name;
+    if (exampleKey === 'custom') $('source').value = tabs.find((t) => t.name === activeTab)?.source ?? $('source').value;
+  } else {
+    tabs = [{ name: 'main.ino', source: $('source').value }];
+    activeTab = 'main.ino';
+  }
+  await store.putState(`tabs:${board.fqbn}`, { tabs, activeTab });
+  renderTabs();
+  renderBoardDetails();
+  const savedOptions = await store.getState(`options:${board.fqbn}`);
+  const spec = optionBoards.get(board.fqbn);
+  selectedOptions = {};
+  for (const menu of spec?.menus ?? []) {
+    if (!menu.available) continue;
+    selectedOptions[menu.id] = savedOptions?.[menu.id]
+      ?? menu.options.find((o) => o.default)?.value ?? menu.options[0].value;
+  }
+  renderOptions();
+  await loadLibraryManifest(board);
+  const savedLibs = await store.getState(`libs:${board.slug}`);
+  const builtinKeys = new Set(libraryRows.filter((r) => r.builtin).map(libKey));
+  if (savedLibs === undefined || savedLibs === null) {
+    // Only the AVR Uno big-firmware demo defaults to these library packs. Other
+    // boards start with no library selected; applying Uno's list to ESP32/RP2040
+    // was a stale-state bug that produced bogus cross-family link errors.
+    // Built-in core libraries are implicit, so they are not part of the saved
+    // manual selection (and the big demo would otherwise list them twice).
+    selectedLibs = board.slug === 'arduino-avr-uno' ? new Set(libraryRows
+      .filter((r) => !r.builtin && r.status === 'packed'
+        && BIG_LIBRARIES.includes(`${r.name}@${r.version}`))
+      .map(libKey)) : new Set();
+  } else {
+    // Old saved state may contain built-ins; drop them so the effective build
+    // list is the union of implicit built-ins + explicit manual choices.
+    selectedLibs = new Set(savedLibs.filter((k) => !builtinKeys.has(k)));
+  }
+  window.__fullSelectedLibs = selectedLibs;
+  renderLibraries();
+  await store.putState('fqbn', board.fqbn);
+  await store.putState('example', exampleKey);
+}
+
+/** Arduino-IDE style board options. Every value comes from the installed core's
+ *  boards.txt; an absent menu is shown as unavailable with its named reason. */
+function renderOptions() {
+  const box = $('board-options');
+  box.replaceChildren();
+  const spec = optionBoards.get(board.fqbn);
+  window.__fullOptions = selectedOptions;
+  if (!spec) return;
+  for (const menu of spec.menus) {
+    const row = document.createElement('div');
+    row.className = 'opt-row';
+    row.dataset.testid = 'board-option';
+    row.dataset.menu = menu.id;
+    const label = document.createElement('label');
+    label.textContent = menu.label;
+    const select = document.createElement('select');
+    select.dataset.menu = menu.id;
+    if (!menu.available) {
+      const o = document.createElement('option');
+      o.textContent = `Unavailable — ${menu.reason}`;
+      select.append(o);
+      select.disabled = true;
+      row.dataset.available = 'false';
+    } else {
+      row.dataset.available = 'true';
+      for (const opt of menu.options) {
+        const o = document.createElement('option');
+        o.value = opt.value;
+        o.textContent = `${opt.label}${opt.default ? ' (board default)' : ''}`;
+        o.selected = selectedOptions[menu.id] === opt.value;
+        select.append(o);
+      }
+      select.addEventListener('change', async (e) => {
+        selectedOptions[menu.id] = e.target.value;
+        await store.putState(`options:${board.fqbn}`, selectedOptions);
+        window.__fullOptions = selectedOptions;
+      });
+    }
+    const why = document.createElement('span');
+    why.className = 'why';
+    why.textContent = menu.informational ? 'informational: flash-time only'
+      : menu.available ? '' : 'no installed-core menu';
+    row.append(label, select, why);
+    box.append(row);
+  }
+}
+
+// ---- library manager ---------------------------------------------------------
+
+/** Load the board's canonical 100-row manifest from read-only main. No row is
+ *  invented, reordered or padded: the manifest is evaluation data, not a
+ *  download queue. Only `packed` rows are selectable for the build. */
+async function loadLibraryManifest(nextBoard) {
+  const res = await fetch(assetUrl(nextBoard.libraryManifest));
+  if (!res.ok) throw new Error(`library manifest fetch failed: ${nextBoard.libraryManifest}`);
+  const manifest = await res.json();
+  if (manifest.fqbn !== nextBoard.fqbn || manifest.count !== 100 || manifest.rows?.length !== 100) {
+    throw new Error(`invalid 100-row manifest for ${nextBoard.fqbn}`);
+  }
+  // Core-library policy is data (data/core-libraries.json). The pure engine
+  // resolver normalises each row and decides `builtin`; the UI only renders.
+  libraryRows = manifest.rows.map((r) => normalizeLibraryRow(r, corePolicy));
+  libraryCounts = manifest.counts;
+  window.__fullLibraryRows = libraryRows;
+  window.__fullLibraryCounts = libraryCounts;
+  window.__fullLibraryManifestPath = nextBoard.libraryManifest;
+  window.__fullBuiltinLibs = libraryRows.filter((r) => r.builtin).map(libKey);
+}
+
+function libKey(row) { return `${row.name}@${row.version ?? ''}`; }
+
+/** The libraries the next build will really contain: implicit built-ins first,
+ *  then the user's manual selection. `selectedLibs` stays manual-only so the
+ *  persisted state never duplicates a built-in. Rows without a real pack are
+ *  omitted here for the same reason buildConfig refuses them.
+ *
+ *  The policy is in src/engine/libraries.js; the UI does not decide what is
+ *  built-in, when Wire/SPI is needed, or which source wins when a ZIP and a
+ *  catalog row share a name. */
+function resolveLibRows() {
+  const selectedUploads = uploads.filter((u) => selectedZips.has(`zip:${u.sha256}`));
+  // The engine owns the policy; the UI passes raw intent (tabs, selection,
+  // uploads) and renders the result. The fallback only covers code that runs
+  // before initFullUI() has built the engine.
+  if (engine) {
+    return engine.resolve({
+      board, rows: libraryRows, tabs,
+      selected: [...selectedLibs], uploads: selectedUploads,
+    }).libraries;
+  }
+  return resolveLibraryRows({
+    rows: libraryRows,
+    tabs,
+    selected: [...selectedLibs],
+    uploads: selectedUploads,
+    policy: corePolicy,
+  });
+}
+
+function effectiveLibKeys() {
+  return resolveLibRows().map(libKey);
+}
+
+function renderLibraries() {
+  const list = $('lib-list');
+  list.replaceChildren();
+  if (!board) return;
+  const filter = ($('lib-filter').value ?? '').toLowerCase();
+  const applicableOnly = !!$('lib-applicable-only')?.checked;
+  const rows = libraryRows.filter((e) => (!filter || e.name.toLowerCase().includes(filter))
+    && (!applicableOnly || e.status === 'packed'));
+  let shown = 0;
+  for (const e of rows) {
+    const row = document.createElement('label');
+    row.className = 'lib-row';
+    row.dataset.testid = 'lib-row';
+    row.dataset.rank = String(e.rank);
+    row.dataset.status = e.status;
+    row.dataset.builtin = e.builtin ? 'true' : 'false';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    // Built-ins are always part of the build, so their checkbox is checked and
+    // locked: unchecking would claim the compiler left a core library out.
+    box.checked = e.builtin || selectedLibs.has(libKey(e));
+    box.disabled = e.status !== 'packed' || e.builtin;
+    box.dataset.key = libKey(e);
+    if (e.builtin) box.dataset.builtin = 'true';
+    box.addEventListener('change', async () => {
+      if (box.checked) selectedLibs.add(libKey(e)); else selectedLibs.delete(libKey(e));
+      await store.putState(`libs:${board.slug}`, [...selectedLibs]);
+      window.__fullSelectedLibs = selectedLibs;
+    });
+    const nm = document.createElement('span');
+    nm.className = 'nm';
+    nm.textContent = `${e.rank}. ${e.name}${e.version ? `@${e.version}` : ''}`;
+    const meta = document.createElement('span');
+    meta.className = 'meta';
+    const reason = document.createElement('span');
+    reason.className = 'reason';
+    reason.textContent = e.builtin
+      ? `built-in · auto-included when the sketch uses <${e.name}.h> · ${e.sha256?.slice(0, 12) ?? '—'}… · ${e.bytes?.toLocaleString() ?? '—'} B`
+      : e.status === 'packed'
+        ? `${e.flagsHash?.slice(0, 12) ?? '—'}… · ${e.sha256?.slice(0, 12) ?? '—'}… · ${e.bytes?.toLocaleString() ?? '—'} B`
+        : (e.reason ?? '');
+    reason.title = reason.textContent;
+    const st = document.createElement('span');
+    st.className = `st pill ${e.status === 'packed' ? 'ok' : e.status === 'installable-not-packed' ? 'warn' : ''}`;
+    st.textContent = e.status;
+    if (e.builtin) {
+      const bi = document.createElement('span');
+      bi.className = 'builtin pill ok';
+      bi.textContent = 'built-in';
+      meta.append(bi);
+    }
+    meta.append(reason, st);
+    row.append(box, nm, meta);
+    list.append(row);
+    shown++;
+  }
+  for (const up of uploads) {
+    const key = `zip:${up.sha256}`;
+    if (filter && !up.name.toLowerCase().includes(filter)) continue;
+    const row = document.createElement('label');
+    row.className = 'zip-lib-row lib-row';
+    row.dataset.testid = 'zip-row';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = selectedZips.has(key);
+    box.dataset.zipSha = up.sha256;
+    box.addEventListener('change', async () => {
+      if (box.checked) selectedZips.add(key); else selectedZips.delete(key);
+      await store.putState('zips', [...selectedZips]);
+    });
+    const nm = document.createElement('span');
+    nm.className = 'nm';
+    nm.textContent = `${up.name}@${up.version}`;
+    const meta = document.createElement('span');
+    meta.className = 'meta';
+    meta.textContent = up.gccFallback
+      ? `source verified identical · CI GCC pack ${up.gccFallback.sha256.slice(0, 12)}…`
+      : `uploaded · ${up.sha256.slice(0, 12)}… · ${up.bytes ?? up.zipBytes ?? '?'} B · IndexedDB`;
+    const st = document.createElement('span');
+    st.className = 'st pill ok';
+    st.textContent = up.gccFallback ? 'CI GCC pack' : 'packed';
+    meta.append(st);
+    row.append(box, nm, meta);
+    list.append(row);
+    shown++;
+  }
+  const c = libraryCounts ?? {};
+  $('lib-count').textContent = `${libraryRows.length} canonical rows · packed ${c.packed ?? 0} · installable-not-packed ${c['installable-not-packed'] ?? 0} · not-applicable-to-family ${c['not-applicable-to-family'] ?? 0}${shown !== libraryRows.length ? ` · showing ${shown}` : ''}`;
+}
+
+async function buildConfig() {
+  // Only an exactly-matching real pack row is selectable. Everything else
+  // stays an honest status row and is never silently substituted. Manifests
+  // from different lanes use `path`, `repoPath`, or `pack.path` for the same
+  // repo-relative location — resolveLibRows() normalises them and dedupes
+  // implicit built-ins against the user's manual selection.
+  const libSpecs = resolveLibRows().map((e) => {
+    const repoPath = e.repoPath ?? e.pack?.repoPath ?? e.pack?.path;
+    const sha256 = e.sha256 ?? e.pack?.sha256;
+    return {
+      name: e.name, key: `${e.name}@${e.version}@${board.slug}`,
+      url: assetUrl(`/packs/main/${String(repoPath).split('/').map(encodeURIComponent).join('/')}`),
+      bytes: e.bytes ?? e.pack?.bytes, sha256, flagsHash: e.flagsHash ?? e.pack?.flagsHash,
+    };
+  });
+  // Selected Arduino-IDE options: exact harvested tokens / image config / limits.
+  const options = [];
+  const optionTokens = [];
+  const imageConfig = {};
+  const optionLimits = {};
+  const spec = optionBoards.get(board.fqbn);
+  for (const menu of spec?.menus ?? []) {
+    if (!menu.available) continue;
+    const value = selectedOptions[menu.id];
+    const opt = menu.options.find((o) => o.value === value);
+    if (!opt) continue;
+    options.push({
+      id: menu.id, label: menu.label, value: opt.value, optionLabel: opt.label,
+      default: !!opt.default, informational: !!menu.informational,
+      harvested: !!opt.harvested,
+      tokens: (opt.planInputs ?? []).map((p) => p.token),
+      properties: opt.properties ?? {},
+    });
+    optionTokens.push(...(opt.planInputs ?? []).map((p) => p.token));
+    Object.assign(imageConfig, opt.imageConfig ?? {});
+    Object.assign(optionLimits, opt.limits ?? {});
+  }
+  window.__fullCfgOptions = JSON.parse(JSON.stringify(options));
+  let fsImage = null;
+  // Data files are not silently ignored on families without an FS image
+  // writer. Refuse by name before any build is attempted, so the UI cannot
+  // claim success while the uploaded bytes were dropped on the floor.
+  if (dataFiles.length && board.family !== 'esp32') {
+    const e = new FSImageError('E_NO_FS_WRITER',
+      `${board.fqbn}: filesystem images are only supported on ESP32 boards; ${dataFiles.length} data file(s) were ignored — no build was attempted`);
+    showNamed(e);
+    throw e;
+  }
+  if (board.family === 'esp32' && dataFiles.length) {
+    const scheme = selectedOptions.PartitionScheme ?? 'default';
+    try {
+      fsImage = await resolveFSImage(dataFiles, scheme, board.fqbn);
+    } catch (e) {
+      showNamed(e instanceof FSImageError ? e : new FSImageError('E_NO_FS_WRITER', e.message));
+      throw e;
+    }
+  }
+  window.__cfgDebug = { family: board.family, files: dataFiles.length, fsImage: !!fsImage };
+  const zipSpecs = [];
+  const gccFallbacks = [];
+  for (const u of uploads) {
+    if (!selectedZips.has(`zip:${u.sha256}`)) continue;
+    if (u.gccFallback) {
+      const g = u.gccFallback;
+      // The CI GCC pack's objects are linked by the SAME board plan. This is a
+      // real verified pack, never a faked object and never an in-page clang run.
+      libSpecs.push({
+        name: `${g.name} (CI GCC)`, key: g.key, url: g.url,
+        bytes: g.bytes, sha256: g.sha256, flagsHash: g.flagsHash,
+      });
+      gccFallbacks.push({
+        name: g.name, version: g.version, sha256: g.sha256, bytes: g.bytes,
+        sourceSha256: g.sourceSha256, logLine: g.logLine, verified: g.verified,
+      });
+      continue;
+    }
+    const files = (u.files ?? []).map((f) => ({
+      name: f.name,
+      bytes: f.bytes instanceof ArrayBuffer ? f.bytes : new Uint8Array(f.bytes).buffer,
+      sha256: f.sha256,
+    }));
+    zipSpecs.push({ name: u.name, version: u.version, sha256: u.sha256, bytes: u.zipBytes, files });
+  }
+  const pre = preprocess(tabs);
+  return {
+    tabs: JSON.parse(JSON.stringify(tabs)),
+    tus: pre.tus,
+    preprocessed: pre,
+    // Legacy suite modes are mapped to the generic full-UI build path so that
+    // every build here uses the selected FQBN, libraries and ZIPs.
+    mode: ({
+      big: 'generic-avr', rp2040: 'generic-rp2040', stm32: 'stm32',
+      esp32: 'esp32', esp32c3: 'esp32c3',
+    })[board.mode] ?? board.mode,
+    fqbn: board.fqbn, board: board.boardId, family: board.family,
+    packs: board.packs.map((p) => ({ ...p })),
+    auxPacks: (board.auxPacks ?? []).map((p) => ({ ...p, url: assetUrl(p.url) })),
+    triple: board.boardId === 's3' || board.boardId === 'classic' ? 'xtensa-esp-elf' : 'riscv32-esp-elf',
+    arch: board.boardId === 's3' || board.boardId === 'classic' ? 'xtensa-esp-elf' : 'riscv32-esp-elf',
+    libs: libSpecs, zips: zipSpecs, gccFallbacks,
+    options, optionTokens, imageConfig, optionLimits, fsImage,
+    note: board.note, limits: { ...(board.limits ?? {}), ...optionLimits },
+  };
+}
+
+/** ESP32 data files: the UI stores names + bytes in IndexedDB and resolves a
+ *  harvested LittleFS image by exact file-set hash only. */
+function renderDataFiles() {
+  const box = $('fs-list');
+  box.replaceChildren();
+  for (const f of dataFiles) {
+    const row = document.createElement('div');
+    row.className = 'lib-row';
+    row.dataset.testid = 'fs-row';
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = f.name;
+    const meta = document.createElement('span'); meta.className = 'meta';
+    meta.textContent = `${f.bytes?.byteLength ?? f.bytes?.length ?? 0} B · IndexedDB`;
+    const btn = document.createElement('button'); btn.className = 'btn2'; btn.textContent = 'Remove';
+    btn.addEventListener('click', async () => {
+      dataFiles = dataFiles.filter((x) => x.name !== f.name);
+      await store.putState('data-files', dataFiles);
+      window.__fullDataFiles = dataFiles;
+      renderDataFiles();
+    });
+    row.append(nm, meta, btn);
+    box.append(row);
+  }
+  window.__fullDataFiles = dataFiles;
+  $('fs-status').textContent = dataFiles.length
+    ? `${dataFiles.length} data file(s). An exact harvested image is required at build time; unknown sets give E_NO_FS_WRITER.`
+    : 'No data files.';
+}
+
+// ---- compile + persistence ---------------------------------------------------
+
+async function resultKey(source, cfg) {
+  const argv = JSON.stringify({
+    fqbn: cfg.fqbn, packs: cfg.packs.map((p) => p.sha256),
+    aux: (cfg.auxPacks ?? []).map((p) => p.sha256),
+    libs: cfg.libs.map((l) => l.key), zips: cfg.zips.map((z) => z.sha256),
+    options: cfg.options, limits: cfg.limits,
+    tabs: cfg.tabs, tus: cfg.tus,
+    fsImage: cfg.fsImage ? { ...cfg.fsImage } : null,
+    tabs: cfg.tabs, tus: cfg.tus, preprocessed: cfg.preprocessed,
+  });
+  return store.sha256Hex(enc.encode(`${cfg.fqbn}\n${source}\n${argv}`));
+}
+
+/** Deep-copy the inputs that determine what the worker actually compiles. */
+function captureBuildSnapshot() {
+  return {
+    tabs: tabs.map((t) => ({ name: t.name, source: String(t.source ?? '') })),
+    libs: effectiveLibKeys(),
+    zips: [...selectedZips],
+    options: { ...selectedOptions },
+    fqbn: board?.fqbn ?? null,
+  };
+}
+function snapshotKey(snap) {
+  return JSON.stringify(snap);
+}
+
+function showOptionError(message) {
+  const box = $('named-error');
+  box.hidden = false;
+  box.dataset.code = 'E_NO_HARVESTED_PLAN';
+  box.textContent = `E_NO_HARVESTED_PLAN: ${message}`;
+  // Same invalidation as showNamed(): a refused option combination did not
+  // produce an artifact, so no download from an earlier successful build may
+  // remain enabled or readable through __fullLastResult.
+  invalidateArtifact();
+  setStatus('FAILED · E_NO_HARVESTED_PLAN', 'fail');
+  window.__fullLastResult = {
+    type: 'result', ok: false, artifact: null, packaged: null, merged: null, steps: [],
+    error: { step: 'options', exit: null, message, stderr: '' },
+    fqbn: board?.fqbn, options: selectedOptions,
+  };
+  window.__zipLastError = { code: 'E_NO_HARVESTED_PLAN', message, detail: {} };
+  // Keep both counters in step: renderResultCompat() derives the public
+  // counter from the module-local one, so incrementing only the public value
+  // here makes the next real build look like a no-op to callers/tests.
+  buildCount++;
+  window.__fullBuildCount = buildCount;
+}
+
+async function runFullBuild() {
+  syncActiveTab();
+  let pre;
+  try { pre = preprocess(tabs); }
+  catch (e) {
+    // Unsupported tab types (e.g. .S) must surface as a named refusal in the
+    // UI, never as an unhandled promise rejection that leaves status idle.
+    showNamed({ code: 'E_UNSUPPORTED_TAB', message: `unsupported tab in sketch: ${e.message}` });
+    return;
+  }
+  window.__fullPreprocessed = pre;
+  const source = pre.source;
+  let cfg;
+  try { cfg = await buildConfig(); }
+  catch (e) {
+    if (!(e instanceof FSImageError)) showNamed(e);
+    return;
+  }
+  const unharvested = (cfg.options ?? []).find((o) => !o.default && !o.informational && !o.harvested);
+  if (unharvested) {
+    showOptionError(`${board.fqbn}: option ${unharvested.id}=${unharvested.value} (${unharvested.optionLabel}) has no harvested plan inputs; no build was attempted`);
+    return;
+  }
+  const key = await resultKey(source, cfg);
+  const snap = captureBuildSnapshot();
+  const hit = await store.getResult(key);
+  if (hit?.ok && hit?.artifact && hit.fqbn === cfg.fqbn && hit.family === cfg.family) {
+    window.__fullReused = true;
+    hit.cache = { ...(hit.cache ?? {}), source: 'unchanged', compileSteps: 0, reused: true };
+    compiledSnapshot = snap;
+    renderResultCompat(hit);
+    setStatus(`cached · ${hit.artifact?.size ?? 0} B (0 compiles)`, 'ok');
+    return;
+  }
+  window.__fullReused = false;
+  try {
+    // The engine owns resolution and the compile-host boundary; the host above
+    // posts the exact cfg/source snapshot to the existing worker.
+    await engine.compile({
+      board, fqbn: board.fqbn, source, cfg,
+      rows: libraryRows, tabs,
+      selected: [...selectedLibs],
+      uploads: uploads.filter((u) => selectedZips.has(`zip:${u.sha256}`)),
+      cacheKey: key, snapshot: snap,
+    });
+  } catch (e) {
+    // A resolution refusal happens before any worker dispatch; surface it by
+    // name rather than leaving the build button disabled.
+    showNamed({ code: e.code ?? 'E_ENGINE', message: e.message });
+  }
+}
+
+// app.js renders the shared log/artifact; this hook adds CLI lines, persistence
+// and the download button, and exposes the full-UI globals.
+function renderResultCompat(result) {
+  const snapped = pendingSources.get(result.id);
+  if (snapped) { compiledSnapshot = snapped; pendingSources.delete(result.id); }
+  $('cache-steps').textContent = String(result.cache?.compileSteps ?? 0);
+  $('cache-source').textContent = result.cache?.source ?? '—';
+  buildCount++;
+  window.__fullLastResult = result;
+  window.__fullBuildCount = buildCount;
+  lastResult = result;
+  renderCli(result);
+  if (!result.ok && /E_NO_HARVESTED_PLAN/.test(result.error?.message ?? '')) {
+    const box = $('named-error');
+    box.hidden = false;
+    box.dataset.code = 'E_NO_HARVESTED_PLAN';
+    box.textContent = `E_NO_HARVESTED_PLAN: ${result.error.message}`;
+    $('artifact').classList.remove('show');
+  } else {
+    // Every new result supersedes an earlier named refusal. Without this a
+    // successful rebuild keeps the old E_NO_HARVESTED_PLAN box visible while
+    // app.js re-enables the artifact panel and all download buttons.
+    clearNamed();
+  }
+  if (!result.reused && !result.cache?.reused) {
+    const id = result.id;
+    const key = pendingKeys.get(id);
+    if (key) {
+      pendingKeys.delete(id);
+      if (result.ok && result.artifact) store.putResult(key, store.serializableResult(result)).catch(() => {});
+      else store.deleteResult(key).catch(() => {});
+    }
+  }
+  const hasResult = !!result.ok && !!result.artifact;
+  $('download-all').disabled = !hasResult;
+  $('download-firmware').disabled = !hasResult || !(result.packaged?.bytes || result.artifact?.bytes);
+  $('download-elf').disabled = !hasResult || !result.artifact?.bytes;
+  $('download-merged').disabled = !hasResult || !result.merged?.bytes;
+  const fsBytes = result.merged?.fs?.bytesBuffer;
+  $('download-fs').disabled = !hasResult || !fsBytes;
+  $('download-fs').hidden = !fsBytes;
+  $('download-status').textContent = hasResult
+    ? `${result.artifact.name} · ${result.artifact.size} B${result.packaged ? ` + ${result.packaged.name}` : ''}` : 'no artifact';
+}
+
+onResult((result) => {
+  if (!result || result.kind === 'library') return;
+  try {
+    renderResultCompat(result);
+  } finally {
+    const pending = pendingHostCompiles.get(result.id);
+    if (pending) {
+      pendingHostCompiles.delete(result.id);
+      pending.resolve(result);
+    }
+  }
+});
+
+/** Read .data + .bss from a 32/64-bit ELF's section headers. The number is
+ *  ELF-based size accounting, not a claim of arduino-cli execution. */
+function elfRam(bytes) {
+  try {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const shoff = view.getUint32(32, true);
+    const entsize = view.getUint16(46, true);
+    const count = view.getUint16(48, true);
+    if (!shoff || !entsize || !count || shoff + count * entsize > bytes.length) return null;
+    let used = 0;
+    let found = false;
+    for (let i = 0; i < count; i++) {
+      const o = shoff + i * entsize;
+      const type = view.getUint32(o + 4, true);
+      const flags = view.getUint32(o + 8, true);
+      const size = view.getUint32(o + 20, true);
+      if ((flags & 2) && (flags & 1) && (type === 1 || type === 8)) { used += size; found = true; }
+    }
+    return found ? used : null;
+  } catch { return null; }
+}
+
+function renderCli(result) {
+  const out = $('cli-output');
+  out.replaceChildren();
+  if (result.fqbn) {
+    const optText = (result.options ?? []).map((o) => `${o.id}=${o.value}`).join(', ') || '(defaults)';
+    const div = document.createElement('div');
+    div.className = 'cli-line'; div.dataset.testid = 'cli-line';
+    div.textContent = `Board: ${result.fqbn} · options: ${optText}`;
+    out.append(div);
+  }
+  if (!result.ok || !result.artifact) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = result.error?.message ?? 'No artifact — no size report.';
+    out.append(p);
+    return;
+  }
+  const limits = board?.limits ?? result.limits ?? null;
+  const used = result.artifact.size;
+  const ram = elfRam(new Uint8Array(result.artifact.bytes));
+  const lines = [];
+  if (limits?.flash) {
+    lines.push(`Sketch uses ${used.toLocaleString()} bytes (${Math.floor(used * 100 / limits.flash)}%) of program storage space. Maximum is ${limits.flash.toLocaleString()} bytes.`);
+  } else {
+    lines.push(`Sketch uses ${used.toLocaleString()} bytes of program storage space. Board limit not measured.`);
+  }
+  if (limits?.ram && ram !== null) {
+    const pct = Math.floor(ram * 100 / limits.ram);
+    lines.push(`Global variables use ${ram.toLocaleString()} bytes (${pct}%) of dynamic memory, leaving ${(limits.ram - ram).toLocaleString()} bytes for local variables. Maximum is ${limits.ram.toLocaleString()} bytes.`);
+  } else {
+    lines.push(`Global variables use ${ram === null ? 'n/a' : ram.toLocaleString()} bytes of dynamic memory (ELF section accounting; board limit not measured).`);
+  }
+  for (const g of result.gccFallbacks ?? []) lines.push(g.logLine);
+  lines.push(`Artifact: ${result.artifact.name} · ${result.artifact.size} bytes · sha256 ${result.artifact.sha256}`);
+  if (result.packaged) {
+    lines.push(`Packaged: ${result.packaged.name} · ${result.packaged.size} bytes · sha256 ${result.packaged.sha256}`);
+  }
+  if (result.merged?.fs) {
+    const f = result.merged.fs;
+    lines.push(`Filesystem: ${f.name} · ${f.bytes} bytes · sha256 ${f.sha256} · offset 0x${f.offset.toString(16)} · scheme ${f.scheme}`);
+  }
+  if (result.merged) {
+    lines.push(`Image: ${result.merged.name} · ${result.merged.size} bytes · flash ${result.merged.flashSize ?? '4MB'} / ${result.merged.flashMode ?? 'dio'} / ${result.merged.flashFreq ?? '80m'} · partition ${result.merged.partitionScheme ?? 'default'}`);
+    lines.push(`Offsets: ${Object.entries(result.merged.placed ?? {}).map(([k, v]) => `${k}=${String(v)}`).join(' ')}`);
+  }
+  for (const s of result.steps ?? []) {
+    lines.push(`  ${s.name} · ${s.tool} · exit ${s.exit} · ${s.ms} ms${s.bytes !== null ? ` · ${s.bytes} B` : ''}`);
+  }
+  lines.push('Compile artifact only — no engine run, no L2 verification, no family-ready claim.');
+  for (const line of lines) {
+    const div = document.createElement('div');
+    div.className = 'cli-line';
+    div.dataset.testid = 'cli-line';
+    div.textContent = line;
+    out.append(div);
+  }
+}
+
+// ---- ZIP upload (TIER 3) with IndexedDB persistence -------------------------
+
+/** Legacy, display-only argv for the object cache key shown in the UI. The
+ *  actual ZIP TU compile uses the board core pack's harvested plan.json argv
+ *  in the worker; this list is never passed to clang. */
+function zipLegacyArgv(_name, _fileName, path, objectPath) {
+  const dir = path.slice(0, path.lastIndexOf('/'));
+  return window.__zipArgv ?? [
+    '-target', 'avr', '-mmcu=atmega328p', '-std=gnu++11', '-Os',
+    '-fno-exceptions', '-fno-rtti',
+    '-DF_CPU=16000000UL', '-D__AVR_ATmega328P__',
+    '-DARDUINO=10819', '-DARDUINO_AVR_UNO', '-DARDUINO_ARCH_AVR',
+    `-I${dir}`, '-c', path, '-o', objectPath,
+  ];
+}
+
+async function resolveZip() {
+  clearNamed();
+  setStatus('verifying ZIP…', 'warn');
+  try {
+    if (!zipBytes || !zipSha) throw new ZipLibraryError(ERROR.BAD_ZIP, 'select a ZIP first');
+    const manifest = $('manifest').value;
+    const handlers = {
+      catalog: async ({ entry }) => {
+        const hit = (window.__zipCatalog ?? {})[entry.name];
+        if (!hit || hit.version !== entry.version) {
+          throw new ZipLibraryError('E_CATALOG_MISS', `catalog has no ${entry.raw}`, { spec: entry.raw });
+        }
+        return { tier: 'catalog', name: entry.name, version: entry.version, spec: entry.raw };
+      },
+      local: async ({ entry }) => {
+        const hit = (window.__zipLocalStore ?? {})[entry.name];
+        if (!hit) throw new ZipLibraryError('E_LOCAL_STORE_MISS', `local store has no ${entry.name}`);
+        return { tier: 'local', name: entry.name, version: hit.version, spec: entry.raw };
+      },
+      github: async () => {
+        throw new ZipLibraryError('E_GITHUB_RESOLVER_UNAVAILABLE',
+          'no GitHub-SHA resolver wired for this manifest', {});
+      },
+      zip: async ({ zipBytes: bytes, arch }) => resolveZipLibrary({
+        zipBytes: bytes, manifest, arch: arch ?? board?.family ?? 'avr',
+      }),
+    };
+    const resolutions = await resolveLibraries({
+      manifest, handlers, zipBytes, arch: board?.family ?? 'avr',
+    });
+    const zipRes = resolutions.find((r) => r.tier === 'zip');
+    if (!zipRes) throw new ZipLibraryError(ERROR.MANIFEST_NO_ZIP, 'manifest did not resolve a ZIP tier');
+    // GCC-only contract: a verified CI GCC pack may be selected ONLY for an
+    // identical canonical source tree. No in-page clang, no substitution.
+    const gcc = await maybeResolveGCCFallback({
+      zipBytes,
+      name: zipRes.name, version: zipRes.version,
+      family: board?.family ?? 'avr',
+      flagsHash: board?.libraryFlagsHash ?? board?.flagsHash,
+    });
+    if (gcc) {
+      currentZip = null;
+      window.__zipActive = false;
+      window.__fullGccFallback = gcc;
+      const rec = {
+        sha256: zipRes.hash, name: zipRes.name, version: zipRes.version,
+        zipBytes: zipBytes.byteLength, bytes: zipBytes.buffer,
+        addedAt: new Date().toISOString(), arch: board?.family ?? 'avr',
+        // The CI GCC pack supplies the objects: keep the ZIP bytes and identity,
+        // not thousands of duplicated extracted file buffers.
+        files: [],
+        sourceSha256: gcc.sourceSha256, gccFallback: gcc,
+      };
+      window.__gccStage = 'putUpload';
+      await store.putUpload(rec);
+      window.__gccStage = 'listUploads';
+      uploads = await store.listUploads();
+      window.__gccStage = 'render';
+      window.__fullUploads = uploads;
+      await loadZipTiers();
+      selectedZips = new Set((await store.getState('zips')) ?? []);
+      selectedZips.add(`zip:${rec.sha256}`);
+      await store.putState('zips', [...selectedZips]);
+      renderLibraries();
+      $('zip-hash').textContent = `${zipRes.hash} (${zipBytes.byteLength.toLocaleString()} bytes)`;
+      $('resolved-name').textContent = `${zipRes.name}@${zipRes.version} · CI GCC pack`;
+      $('resolved-files').textContent = `source sha ${gcc.sourceSha256} · pack ${gcc.bytes.toLocaleString()} B · sha ${gcc.sha256}`;
+      $('cache-key').textContent = 'GCC source identity (no clang object cache)';
+      renderFallbackLog(gcc.logLine);
+      renderGccArtifact(gcc);
+      setStatus('ok · CI GCC pack (no in-page clang)', 'ok');
+      window.__zipLastResolution = {
+        name: zipRes.name, version: zipRes.version, spec: zipRes.spec, hash: zipRes.hash,
+        fileCount: zipRes.fileCount, totalBytes: zipRes.totalBytes,
+        gccFallback: gcc, logLine: gcc.logLine,
+      };
+      window.__zipResolveCount++;
+      return;
+    }
+    // A ZIP may contain several real translation units. Compile and cache each
+    // one; a header-only ZIP is still valid and is persisted/selected, it just
+    // produces zero objects (the old early return left the UI at "verifying").
+    const sourceFiles = zipRes.files
+      .filter((f) => /\.(c|cc|cpp|cxx)$/i.test(f.name))
+      .sort((a, b) => {
+        const pref = (n) => n === 'src/SoftwareSerial.cpp' ? 0 : 1;
+        return pref(a.name) - pref(b.name) || a.name.localeCompare(b.name);
+      });
+    const corePack = board?.packs?.find((p) => p.kind === 'core') ?? null;
+    const tus = [];
+    for (let i = 0; i < sourceFiles.length; i++) {
+      const f = sourceFiles[i];
+      const path = `/lib/${zipRes.name}/${f.name}`;
+      const objectPath = `/build/zip${i}.o`;
+      const legacyArgv = zipLegacyArgv(zipRes.name, f.name, path, objectPath);
+      tus.push({
+        name: f.name, bytes: f.bytes, sha256: f.sha256, path, objectPath,
+        legacyArgv,
+        // The visible legacy key keeps the historical sha256(source):sha256(argv)
+        // shape. The durable record key is the full compile identity and is
+        // what both the Cache API and IndexedDB are keyed by.
+        cacheKey: await objectCache.key(f.bytes, legacyArgv),
+        recordKey: await zipObjectKey({
+          zipSha256: zipRes.hash, fqbn: board?.fqbn ?? '',
+          flagsHash: board?.flagsHash ?? board?.libraryFlagsHash ?? null,
+          coreSha256: corePack?.sha256 ?? null,
+          tuSha256: f.sha256,
+        }),
+      });
+    }
+    const tu = tus[0] ?? null;
+    currentZip = tu ? { resolution: zipRes, tus, cacheKey: tu.cacheKey } : null;
+    window.__zipResolveResult = { headerOnly: !tu };
+    const rec = {
+      sha256: zipRes.hash, name: zipRes.name, version: zipRes.version,
+      zipBytes: zipBytes.byteLength, bytes: zipBytes.buffer,
+      addedAt: new Date().toISOString(), arch: board?.family ?? 'avr',
+      files: zipRes.files.map((f) => ({
+        name: f.name, sha256: f.sha256,
+        bytes: f.bytes instanceof ArrayBuffer ? f.bytes : new Uint8Array(f.bytes).buffer,
+      })),
+      tu: tu ? { name: tu.name, bytes: tu.bytes.byteLength, sha256: tu.sha256 } : null,
+      tus: tus.map((t) => ({
+        name: t.name, bytes: t.bytes.byteLength, sha256: t.sha256,
+        cacheKey: t.cacheKey, recordKey: t.recordKey,
+      })),
+      cacheKey: tu?.cacheKey ?? null,
+      headerOnly: !tu,
+    };
+    await store.putUpload(rec);
+    uploads = await store.listUploads();
+    window.__fullUploads = uploads;
+    await loadZipTiers();
+    selectedZips = new Set((await store.getState('zips')) ?? []);
+    selectedZips.add(`zip:${rec.sha256}`);
+    await store.putState('zips', [...selectedZips]);
+    window.__zipActive = true;
+    renderLibraries();
+    $('zip-hash').textContent = `${zipRes.hash} (${zipBytes.byteLength.toLocaleString()} bytes)`;
+    $('resolved-name').textContent = `${zipRes.name}@${zipRes.version} · ${zipRes.spec}`;
+    $('resolved-files').textContent = `${zipRes.fileCount} files · ${zipRes.totalBytes.toLocaleString()} bytes · ${tus.length} TU${tus.length === 1 ? '' : 's'}`;
+    $('cache-key').textContent = tu?.cacheKey ?? '—';
+    $('zip-run').disabled = !tu;
+    setStatus(`resolved · ${zipRes.name}@${zipRes.version}${tu ? '' : ' · header-only (0 TUs)'}`, 'ok');
+    window.__zipLastResolution = {
+      name: zipRes.name, version: zipRes.version, spec: zipRes.spec, hash: zipRes.hash,
+      fileCount: zipRes.fileCount, totalBytes: zipRes.totalBytes,
+      cacheKey: tu?.cacheKey ?? null,
+      headerOnly: !tu,
+      files: zipRes.files.map((f) => ({ name: f.name, bytes: f.bytes.length, sha256: f.sha256 })),
+      tu: tu ? { name: tu.name, bytes: tu.bytes.length, sha256: tu.sha256 } : null,
+      tus: tus.map((t) => ({
+        name: t.name, bytes: t.bytes.length, sha256: t.sha256,
+        cacheKey: t.cacheKey, recordKey: t.recordKey,
+      })),
+    };
+    window.__zipResolveCount++;
+  } catch (e) {
+    currentZip = null;
+    window.__zipActive = false;
+    $('resolved-name').textContent = '—';
+    $('resolved-files').textContent = '—';
+    $('cache-key').textContent = '—';
+    showNamed(e);
+  }
+}
+
+async function zipRun() {
+  if (!currentZip?.tus?.length) {
+    showNamed(new ZipLibraryError('E_ZIP_NOT_RESOLVED', 'no ZIP with a translation unit resolved yet'));
+    return;
+  }
+  clearNamed();
+  const tus = currentZip.tus;
+  const corePack = board?.packs?.find((p) => p.kind === 'core') ?? null;
+  const hits = new Map();
+  const hitSources = new Set();
+  const misses = [];
+  for (const tu of tus) {
+    if (window.__zipForceCompile) { misses.push(tu); continue; }
+    // 1) memory, 2) browser Cache API, 3) durable IndexedDB record. Each hit is
+    // re-hashed before it can be rendered or linked.
+    const mem = objectCache.mem.get(tu.recordKey);
+    if (mem?.objectBytes) {
+      const actual = await store.sha256Hex(mem.objectBytes);
+      if (actual === mem.meta?.sha256) {
+        hits.set(tu.recordKey, {
+          bytes: new Uint8Array(mem.objectBytes), sha256: actual,
+          argv: mem.meta?.argv ?? tu.legacyArgv, steps: mem.meta?.steps ?? [],
+          cache: 'memory-hit',
+        });
+        hitSources.add('memory');
+        continue;
+      }
+      objectCache.mem.delete(tu.recordKey);
+    }
+    const api = await objectCache.getByKey(tu.recordKey);
+    if (api.objectBytes) {
+      const actual = await store.sha256Hex(api.objectBytes);
+      if (actual === api.meta?.sha256) {
+        hits.set(tu.recordKey, {
+          bytes: api.objectBytes, sha256: actual,
+          argv: api.meta?.argv ?? tu.legacyArgv, steps: api.meta?.steps ?? [],
+          cache: 'cache-api-hit',
+        });
+        hitSources.add('cache-api');
+        continue;
+      }
+    }
+    const rec = await loadZipObject(tu.recordKey);
+    if (rec && !rec.corrupt) {
+      const bytes = new Uint8Array(rec.object.bytes);
+      objectCache.mem.set(tu.recordKey, {
+        objectBytes: bytes,
+        meta: { sha256: rec.object.sha256, bytes: rec.object.size, argv: rec.argv, steps: rec.steps },
+      });
+      await touchZipObject(rec);
+      hits.set(tu.recordKey, {
+        bytes, sha256: rec.object.sha256, argv: rec.argv, steps: rec.steps,
+        cache: 'indexeddb-hit',
+      });
+      hitSources.add('indexeddb');
+      continue;
+    }
+    misses.push(tu);
+  }
+
+  if (!misses.length) {
+    const objects = tus.map((tu) => {
+      const h = hits.get(tu.recordKey);
+      return {
+        tu: tu.name, path: tu.path, objectPath: tu.objectPath,
+        argv: h.argv, steps: h.steps,
+        object: { size: h.bytes.byteLength, sha256: h.sha256 },
+      };
+    });
+    const primary = objects[0];
+    const source = hitSources.size === 1 ? `${[...hitSources][0]}-hit` : 'cache-hit';
+    const result = {
+      type: 'result', id: ++window.__zipBuildCount, ok: true, kind: 'library',
+      cache: `${source} · 0 compile steps`, object: primary.object, objects,
+      steps: [], error: null, reused: true, totalMs: 0,
+    };
+    window.__zipLastResult = result;
+    renderZipObject(primary.object, result.cache, primary);
+    return;
+  }
+
+  const id = ++zipPendingId;
+  const r = currentZip.resolution;
+  const files = r.files.map((f) => ({ path: `/lib/${r.name}/${f.name}`, bytes: f.bytes }));
+  // Every directory that holds a ZIP header can be an include dir. This is
+  // derived from the real archive layout, not a library-name special case.
+  const zipDirs = [...new Set(r.files
+    .filter((f) => /\.(h|hpp|hh|hxx)$/i.test(f.name))
+    .map((f) => {
+      const at = `/lib/${r.name}/${f.name}`;
+      return at.slice(0, at.lastIndexOf('/'));
+    }))].sort();
+  setStatus(`compiling ${misses.length} ZIP TU${misses.length === 1 ? '' : 's'}…`, 'warn');
+  currentZip.pendingHits = hits;
+  libraryWorker.postMessage({
+    type: 'build-library', id, files, zipDirs,
+    tus: misses.map((tu) => ({
+      name: tu.name, path: tu.path, objectPath: tu.objectPath,
+    })),
+    packs: corePack ? [corePack] : [],
+    family: board?.family, fqbn: board?.fqbn,
+  });
+}
+
+function renderLibraryLog(msg) {
+  const log = $('build-log');
+  log.replaceChildren();
+  $('log-empty').style.display = 'none';
+  for (const s of msg.steps ?? []) {
+    const row = document.createElement('div');
+    row.className = 'log-row';
+    const marker = document.createElement('span'); marker.textContent = s.exit === 0 ? '·' : '!';
+    const name = document.createElement('span'); name.className = 'nm';
+    name.textContent = `${s.name} · exit ${s.exit}`;
+    const ms = document.createElement('span'); ms.className = 'ms';
+    ms.textContent = `${s.ms} ms${s.bytes !== null ? ` · ${s.bytes} B` : ''}`;
+    row.append(marker, name, ms);
+    log.append(row);
+    if (s.stderr) {
+      const pre = document.createElement('pre');
+      pre.className = 'log-raw';
+      pre.dataset.testid = s.fatal ? 'stderr' : 'stderr-warning';
+      pre.textContent = s.stderr; // exact tool stderr, never paraphrased
+      log.append(pre);
+    }
+  }
+}
+
+libraryWorker.onmessage = async (event) => {
+  const msg = event.data;
+  if (msg.type !== 'result' || msg.id !== zipPendingId) return;
+  window.__zipBuildCount++;
+  renderLibraryLog(msg);
+  const corePack = board?.packs?.find((p) => p.kind === 'core') ?? null;
+  const compiled = new Map((msg.objects ?? []).map((o) => [o.tu, o]));
+  const persisted = [];
+  for (const tu of currentZip?.tus ?? []) {
+    const o = compiled.get(tu.name);
+    if (!o?.object) continue;
+    const bytes = new Uint8Array(o.object.bytes);
+    const actual = await store.sha256Hex(bytes);
+    if (actual !== o.object.sha256) {
+      showNamed({ code: 'E_OBJECT_HASH_MISMATCH', message: 'object sha256 mismatch',
+        detail: { expected: o.object.sha256, actual } });
+      return;
+    }
+    // Cache API (fast, cross-reload while the origin storage survives) and
+    // IndexedDB (the durable record with argv + steps) are both keyed by the
+    // same compile identity.
+    await objectCache.putByKey(tu.recordKey, bytes, {
+      sha256: actual, bytes: bytes.length, argv: o.argv, steps: o.steps,
+      zipSha256: currentZip.resolution.hash, fqbn: board?.fqbn,
+    });
+    await saveZipObject({
+      key: tu.recordKey,
+      zipSha256: currentZip.resolution.hash,
+      zipName: currentZip.resolution.name,
+      zipVersion: currentZip.resolution.version,
+      fqbn: board?.fqbn,
+      flagsHash: board?.flagsHash ?? board?.libraryFlagsHash ?? null,
+      coreSha256: corePack?.sha256 ?? null,
+      tu: { name: tu.name, sha256: tu.sha256, bytes: tu.bytes.byteLength },
+      argv: o.argv,
+      steps: o.steps,
+      objectBytes: bytes,
+      objectSha256: actual,
+    });
+    persisted.push({
+      tu: tu.name, path: tu.path, objectPath: tu.objectPath,
+      argv: o.argv, steps: o.steps,
+      object: { size: bytes.length, sha256: actual },
+    });
+  }
+  if (!msg.ok) {
+    window.__zipLastResult = { ...msg, objects: persisted, object: persisted[0]?.object ?? null };
+    showNamed({ code: 'E_LIBRARY_COMPILE_FAILED', message: msg.error?.message ?? 'compile failed',
+      detail: { stderr: msg.error?.stderr ?? '' } });
+    return;
+  }
+  const hits = currentZip?.pendingHits ?? new Map();
+  const objects = (currentZip?.tus ?? []).map((tu) => {
+    const h = hits.get(tu.recordKey);
+    if (h) {
+      return {
+        tu: tu.name, path: tu.path, objectPath: tu.objectPath,
+        argv: h.argv, steps: h.steps,
+        object: { size: h.bytes.byteLength, sha256: h.sha256 },
+      };
+    }
+    return persisted.find((p) => p.tu === tu.name) ?? null;
+  }).filter(Boolean);
+  const primary = objects[0] ?? null;
+  const result = {
+    ...msg, ok: true, object: primary?.object ?? null, objects,
+    cache: `compiled ${persisted.length} · reused ${hits.size}`,
+    reused: persisted.length === 0 && hits.size > 0,
+  };
+  if (currentZip) delete currentZip.pendingHits;
+  window.__zipLastResult = result;
+  if (primary) renderZipObject(primary.object, result.cache, primary);
+};
+
+function renderFallbackLog(logLine) {
+  const log = $('build-log');
+  log.replaceChildren();
+  $('log-empty').style.display = 'none';
+  const row = document.createElement('div');
+  row.className = 'log-row';
+  row.dataset.testid = 'fallback-log';
+  const marker = document.createElement('span'); marker.textContent = '·';
+  const name = document.createElement('span'); name.className = 'nm'; name.textContent = logLine;
+  const ms = document.createElement('span'); ms.className = 'ms'; ms.textContent = 'CI pack · no clang';
+  row.append(marker, name, ms);
+  log.append(row);
+}
+function renderGccArtifact(gcc) {
+  $('artifact').classList.add('show');
+  $('artifact-name').textContent = `${gcc.name}@${gcc.version} (CI GCC pack)`;
+  $('artifact-size').textContent = `${gcc.bytes.toLocaleString()} bytes`;
+  $('artifact-sha').textContent = gcc.sha256;
+  $('artifact-magic').textContent = 'source identity verified · no in-page clang, no L2 claim';
+}
+
+function renderZipObject(obj, cacheState, primary = null) {
+  const tuName = primary?.tu ?? currentZip?.tus?.[0]?.name ?? '—';
+  $('obj-tu').textContent = tuName;
+  $('obj-size').textContent = `${obj.size} bytes`;
+  $('obj-sha').textContent = obj.sha256;
+  $('obj-cache').textContent = cacheState;
+  $('artifact').classList.add('show');
+  $('artifact-name').textContent = `${String(tuName).split('/').pop().replace(/\.(cpp|cc|c|cxx)$/i, '')}.o`;
+  $('artifact-size').textContent = `${obj.size.toLocaleString()} bytes`;
+  $('artifact-sha').textContent = obj.sha256;
+  $('artifact-magic').textContent = 'ELF object (library TU) · cached by compile identity';
+  setStatus(`ok · ${obj.size} B object`, 'ok');
+}
+
+
+// ---- download all files ------------------------------------------------------
+
+function downloadBytes(name, bytes) {
+  if (!bytes) return;
+  const url = URL.createObjectURL(new Blob([bytes instanceof ArrayBuffer ? bytes : new Uint8Array(bytes)],
+    { type: 'application/octet-stream' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+function downloadSingle(kind) {
+  const r = window.__fullLastResult;
+  if (!r?.ok || !r.artifact) return;
+  if (kind === 'firmware') {
+    const source = r.packaged?.bytes ?? r.artifact.bytes;
+    downloadBytes(r.packaged?.name ?? r.artifact.name, source);
+  } else if (kind === 'elf') {
+    downloadBytes(r.artifact.name, r.artifact.bytes);
+  } else if (kind === 'merged') {
+    downloadBytes(r.merged.name, r.merged.bytes);
+  } else if (kind === 'fs') {
+    const fs = r.merged?.fs;
+    downloadBytes(fs?.name ?? `${r.board}-fs.bin`, fs?.bytesBuffer);
+  }
+}
+
+async function downloadAll() {
+  const result = window.__fullLastResult;
+  if (!result?.ok || !result.artifact) return;
+  const src = $('source').value;
+  // Bundle the inputs captured when the worker was dispatched, never the
+  // live editor: editing a sketch after a build must not pair new source with
+  // an old ELF/report. Fall back only for results produced outside runFullBuild.
+  const snapshot = compiledSnapshot ?? {
+    tabs: window.__fullTabs?.length ? window.__fullTabs.map((t) => ({ name: t.name, source: t.source ?? '' }))
+      : [{ name: 'main.ino', source: src }],
+    libs: effectiveLibKeys(), zips: [...selectedZips], options: { ...selectedOptions }, fqbn: result.fqbn,
+  };
+  const manifestLines = [
+    ...snapshot.libs.map((k) => {
+      const e = libraryRows.find((x) => libKey(x) === k);
+      return e ? `${e.name}@${e.version ?? ''}` : k;
+    }),
+    ...snapshot.zips.map((k) => `zip:sha256:${k.slice(4)}`),
+  ];
+  const plan = result.plan ?? {
+    fqbn: result.fqbn, flagsHash: board?.flagsHash,
+    packs: (result.packs ?? []).map((p) => ({ name: p.name, bytes: p.compressedBytes, flagsHash: p.flagsHash })),
+    libraries: result.libraries ?? [], zips: result.zips ?? [],
+    note: 'Plan-derived build; no ABI flag is invented by the UI.',
+  };
+  const compiledTabs = await Promise.all(snapshot.tabs.map(async (t) => ({
+    name: t.name, source: t.source, sha256: await store.sha256Hex(enc.encode(t.source)),
+  })));
+  const report = {
+    schema: 1, generatedAt: new Date().toISOString(),
+    fqbn: result.fqbn, board: result.board, family: result.family,
+    tabs: compiledTabs.map((t) => ({ name: t.name, sha256: t.sha256 })),
+    sourceProvenance: 'exact sketch/libraries/options captured at build dispatch, not the live editor',
+    options: snapshot.options,
+    tus: result.tus ?? [],
+    ok: result.ok, targetNote: result.targetNote,
+    provenance: 'clang.wasm reference artifact, NOT our build; real immutable packs from main dist. No engine run, no L2, no ready claim.',
+    artifact: { name: result.artifact.name, size: result.artifact.size, sha256: result.artifact.sha256 },
+    steps: (result.steps ?? []).map((s) => ({ name: s.name, tool: s.tool, exit: s.exit, ms: s.ms, bytes: s.bytes, sha256: s.sha256 })),
+    error: result.error, cache: result.cache,
+  };
+  const logText = [...document.querySelectorAll('#build-log .log-row, #build-log .log-raw')]
+    .map((el) => el.textContent).join('\n')
+    + '\n' + [...document.querySelectorAll('#cli-output .cli-line')].map((el) => el.textContent).join('\n');
+  const entries = {};
+  for (const tab of (compiledTabs.length ? compiledTabs : [{ name: 'main.ino', source: src }])) {
+    entries[tab.name] = fflate.strToU8(String(tab.source ?? ''));
+  }
+  Object.assign(entries, {
+    'manifest.txt': fflate.strToU8(manifestLines.join('\n') + '\n'),
+    'plan.json': fflate.strToU8(JSON.stringify(plan, null, 2) + '\n'),
+    'build.log': fflate.strToU8(logText + '\n'),
+    'report.json': fflate.strToU8(JSON.stringify(report, null, 2) + '\n'),
+  });
+  entries[result.artifact.name] = new Uint8Array(result.artifact.bytes);
+  if (result.packaged?.bytes) entries[result.packaged.name] = new Uint8Array(result.packaged.bytes);
+  if (result.merged?.bytes) entries[result.merged.name] = new Uint8Array(result.merged.bytes);
+  // The FS image is offered as its own download; the "all files" bundle must
+  // contain the very same named bytes (no re-encoding, no omission).
+  if (result.merged?.fs?.bytesBuffer) {
+    const fs = result.merged.fs;
+    entries[fs.name ?? `${result.board}-fs.bin`] = new Uint8Array(fs.bytesBuffer);
+  }
+  const zipped = fflate.zipSync(entries);
+  const url = URL.createObjectURL(new Blob([zipped], { type: 'application/zip' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'firmware-build.zip';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  window.__fullLastDownload = {
+    bytes: zipped.byteLength,
+    entries: Object.keys(entries),
+    sourceStale: snapshotKey(snapshot) !== snapshotKey(captureBuildSnapshot()),
+  };
+}
+
+// ---- init --------------------------------------------------------------------
+
+/** Merge the authoritative registry with the local UI-only overlay. Every
+ *  FQBN, core pack hash and 100-row manifest path comes from read-only main. */
+/** Wire the catalog/local ZIP tiers from the same data the UI already ships.
+ *  Without this the resolver's handlers saw empty globals and every catalog or
+ *  local manifest line failed with E_CATALOG_MISS / E_LOCAL_STORE_MISS. */
+async function loadZipTiers() {
+  // The generated per-FQBN catalog is the only resolution source for the
+  // catalog tier. It is produced from the same 100-row manifests and every
+  // pack file is re-opened and re-hashed by packs/build-library-index.mjs.
+  // web/libraries.json is a family-level version-pin document for the pack
+  // builders, not a UI resolution source: it lags the per-FQBN manifests
+  // (e.g. 0 of the ESP32 rows), so using it here would claim catalog hits for
+  // versions the board does not actually pack.
+  const rows = board?.fqbn ? (engine?.libraries?.rowsFor(board.fqbn) ?? []) : [];
+  const byName = new Map();
+  for (const e of rows) {
+    if (byName.has(e.name)) {
+      // The resolver links one version per name. Two catalog versions for one
+      // board is a generator bug; surface it instead of picking silently.
+      console.warn(`catalog has two versions of ${e.name} for ${board.fqbn}`);
+      continue;
+    }
+    byName.set(e.name, e);
+  }
+  window.__zipCatalog = Object.fromEntries([...byName].map(([name, e]) => [name, {
+    version: e.version, sha256: e.sha256, bytes: e.bytes,
+    builtin: !!e.builtin, repoPath: e.repoPath,
+  }]));
+  window.__zipCatalogSource = {
+    catalog: engine?.catalog ? 'libraries/index.json' : 'unavailable',
+    fqbn: board?.fqbn ?? null,
+    entries: byName.size,
+  };
+  window.__zipLocalStore = Object.fromEntries((uploads ?? [])
+    .filter((u) => u.name && u.version)
+    .map((u) => [u.name, { version: u.version, sha256: u.sha256 }]));
+}
+
+export async function initFullUI() {
+  const [fqRes, overlayRes, optRes] = await Promise.all([
+    fetch(assetUrl('/fqbns.json')), fetch(assetUrl('/board-runtime.json')), fetch(assetUrl('/board-options.json')),
+  ]);
+  if (!fqRes.ok || !overlayRes.ok || !optRes.ok) throw new Error('FQBN registry / overlay / options fetch failed');
+  const registry = await fqRes.json();
+  const overlay = await overlayRes.json();
+  const optionManifest = await optRes.json();
+  optionBoards = new Map(optionManifest.boards.map((b) => [b.fqbn, b]));
+  if (registry.fqbnCount !== 14 || registry.fqbns?.length !== 14) {
+    throw new Error(`expected 14 FQBNs in main registry, got ${registry.fqbns?.length}`);
+  }
+  // Core-library defaults are data, not code in this file. A missing policy
+  // falls back to the embedded copy so the UI still loads, but the warning
+  // makes the deployment mistake visible instead of silently changing policy.
+  try {
+    const policyRes = await fetch(assetUrl('/data/core-libraries.json'));
+    if (policyRes.ok) corePolicy = await policyRes.json();
+    else console.warn(`core-library policy unavailable (HTTP ${policyRes.status}); using embedded defaults`);
+  } catch (e) {
+    console.warn('core-library policy unavailable; using embedded defaults', e);
+  }
+  window.__fullCorePolicy = corePolicy;
+
+  // The generated catalog is the engine's library index. A missing catalog
+  // leaves catalog-tier ZIP manifests refusing by name (E_CATALOG_MISS); it
+  // never falls back to the stale family-level web/libraries.json.
+  let catalog = null;
+  try {
+    const catalogRes = await fetch(assetUrl('/libraries/index.json'));
+    if (catalogRes.ok) catalog = await catalogRes.json();
+    else console.warn(`library catalog unavailable (HTTP ${catalogRes.status}); catalog-tier ZIP manifests will refuse by name`);
+  } catch (e) {
+    console.warn('library catalog unavailable; catalog-tier ZIP manifests will refuse by name', e);
+  }
+  window.__fullCatalog = catalog;
+
+  // The engine owns FQBN normalisation and library resolution. URL policy
+  // stays here at the edge so the same engine works under any base path.
+  engine = createEngine({
+    registry, overlay, catalog, policy: corePolicy, host: compileHost,
+    urlFor: (pack) => (pack.kind === 'core'
+      ? assetUrl(`/packs/main/${String(pack.repoPath).split('/').map(encodeURIComponent).join('/')}`)
+      : assetUrl(`/packs/core/${pack.key}/pack.tar.br`)),
+  });
+  boards = engine.boards();
+  overlays = new Map(overlay.boards?.map((b) => [b.fqbn, b]) ?? []);
+  window.__fullBoards = boards;
+  window.__fullRegistry = registry;
+  window.__fullEngine = engine;
+  fillFqbnSelect();
+
+  uploads = await store.listUploads();
+  window.__fullUploads = uploads;
+  selectedZips = new Set((await store.getState('zips')) ?? []);
+  const saved = await store.getState('fqbn');
+  const initial = boards.find((b) => b.fqbn === saved) ?? boards[0];
+  // First load keeps the legacy bench's default freestanding source intact;
+  // an explicit FQBN/example change is what loads a demo.
+  await selectFqbn(initial.fqbn, { preserveSource: true });
+  await loadZipTiers();
+
+  $('fqbn').addEventListener('change', (e) => {
+    selectFqbn(e.target.value).then(loadZipTiers).catch(console.error);
+  });
+  $('source').addEventListener('input', () => {
+    if ($('source').value !== lastLoadedSource) pristineSource = false;
+    syncActiveTab();
+    // Persist edited source so a reload restores the SAME sketch and reuses
+    // its cached artifact. Multi-tab state is saved by syncActiveTab(); the
+    // single-tab case needs the draft key explicitly.
+    if (board?.fqbn) store.putState(`draft:${board.fqbn}`, $('source').value).catch(() => {});
+  });
+  $('example').addEventListener('change', async (e) => {
+    exampleKey = e.target.value;
+    pristineSource = false;
+    if (exampleKey === 'custom') {
+      const draft = await store.getState(`draft:${board.fqbn}`);
+      $('source').value = draft ?? $('source').value;
+    } else {
+      lastLoadedSource = DEMOS[exampleKey].source;
+      $('source').value = lastLoadedSource;
+      tabs = [{ name: 'main.ino', source: lastLoadedSource }];
+      activeTab = 'main.ino';
+      renderTabs();
+      await store.putState(`tabs:${board.fqbn}`, { tabs, activeTab });
+    }
+    await store.putState('example', exampleKey);
+  });
+  dataFiles = (await store.getState('data-files')) ?? [];
+  window.__fullSetTabs = async (list, newActive = list[0]?.name) => {
+    tabs = list;
+    activeTab = newActive;
+    $('source').value = tabs.find((t) => t.name === activeTab)?.source ?? '';
+    await store.putState(`tabs:${board?.fqbn ?? 'default'}`, { tabs, activeTab });
+    renderTabs();
+  };
+  window.__fullSetDataFiles = async (files) => {
+    dataFiles = files;
+    await store.putState('data-files', dataFiles);
+    renderDataFiles();
+  };
+  renderDataFiles();
+  $('fs-file').addEventListener('change', async (e) => {
+    for (const file of e.target.files ?? []) {
+      const bytes = await file.arrayBuffer();
+      dataFiles = dataFiles.filter((x) => x.name !== file.name);
+      dataFiles.push({ name: file.name, bytes });
+    }
+    await store.putState('data-files', dataFiles);
+    renderDataFiles();
+  });
+  $('fs-demo').addEventListener('click', async () => {
+    dataFiles = [{ name: 'hello.txt', bytes: new TextEncoder().encode('hello from spiffs\n').buffer }];
+    await store.putState('data-files', dataFiles);
+    renderDataFiles();
+  });
+  $('build-firmware').addEventListener('click', () => runFullBuild());
+  $('lib-filter').addEventListener('input', renderLibraries);
+  $('lib-applicable-only').addEventListener('change', renderLibraries);
+  $('zip-file').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    clearNamed();
+    currentZip = null;
+    window.__zipActive = false;
+    $('zip-run').disabled = true;
+    $('resolved-name').textContent = '—';
+    $('resolved-files').textContent = '—';
+    $('cache-key').textContent = '—';
+    if (!file) {
+      zipBytes = null; zipSha = null;
+      $('zip-hash').textContent = '—';
+      $('resolve').disabled = true;
+      return;
+    }
+    zipBytes = new Uint8Array(await file.arrayBuffer());
+    zipSha = await store.sha256Hex(zipBytes);
+    $('zip-hash').textContent = `${zipSha} (${zipBytes.byteLength.toLocaleString()} bytes)`;
+    if (!$('manifest').value.trim()) $('manifest').value = `zip:sha256:${zipSha}\n`;
+    $('resolve').disabled = false;
+    setStatus('ZIP selected · verify to add', 'warn');
+  });
+  $('resolve').addEventListener('click', resolveZip);
+  $('zip-run').addEventListener('click', zipRun);
+  $('download-all').addEventListener('click', downloadAll);
+  $('download-firmware').addEventListener('click', () => downloadSingle('firmware'));
+  $('download-elf').addEventListener('click', () => downloadSingle('elf'));
+  $('download-merged').addEventListener('click', () => downloadSingle('merged'));
+  $('download-fs').addEventListener('click', () => downloadSingle('fs'));
+}
+
+if (typeof window !== 'undefined' && location.search.includes('mode=check')) {
+  window.__fullCheckMode = true;
+}

@@ -1,0 +1,148 @@
+name: AVR lane (M0/M1 evidence, no L2)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [m0/avr]
+    paths:
+      - 'packs/**'
+      - 'eval/m0/avr/**'
+      - 'eval/corpus/avr/**'
+      - 'eval/golden/avr/**'
+      - 'docs/avr-*.md'
+      - '.github/workflows/avr.yml'
+  pull_request:
+    paths:
+      - 'packs/**'
+      - 'eval/m0/avr/**'
+      - 'eval/corpus/avr/**'
+      - 'eval/golden/avr/**'
+      - '.github/workflows/avr.yml'
+
+env:
+  # Fixed provenance: identical inputs must reproduce identical pack bytes.
+  SOURCE_DATE_EPOCH: "0"
+  ARDUINO_CLI_VERSION: "1.5.1"
+  AVR_CORE_VERSION: "1.8.8"
+  FQBN_UNO: "arduino:avr:uno"
+  FQBN_NANO: "arduino:avr:nano:cpu=atmega328old"
+  FQBN_MEGA: "arduino:avr:mega:cpu=atmega2560"
+  FQBN_LEONARDO: "arduino:avr:leonardo"
+
+jobs:
+  avr-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Preflight — tool pins, disk, PATH shim
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "== disk =="
+          df -h "$GITHUB_WORKSPACE" || true
+          avail_kb=$(df -Pk "$GITHUB_WORKSPACE" | awk 'NR==2 {print $4}')
+          if [ "${avail_kb:-0}" -lt 5000000 ]; then
+            echo "PREFLIGHT FAIL: need >= 5 GB free, got ${avail_kb} KB"; exit 1
+          fi
+          echo "== node =="
+          node --version
+          echo "== install pinned arduino-cli ${ARDUINO_CLI_VERSION} =="
+          mkdir -p "$RUNNER_TEMP/cli"
+          curl -fsSL "https://github.com/arduino/arduino-cli/releases/download/v${ARDUINO_CLI_VERSION}/arduino-cli_${ARDUINO_CLI_VERSION}_Linux_64bit.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP/cli"
+          install -m 0755 "$RUNNER_TEMP/cli/arduino-cli" "$RUNNER_TEMP/arduino-cli"
+          "$RUNNER_TEMP/arduino-cli" version | grep -F "${ARDUINO_CLI_VERSION}"
+          echo "== install pinned core arduino:avr@${AVR_CORE_VERSION} =="
+          "$RUNNER_TEMP/arduino-cli" core update-index
+          "$RUNNER_TEMP/arduino-cli" core install "arduino:avr@${AVR_CORE_VERSION}"
+          "$RUNNER_TEMP/arduino-cli" core list | grep -E "arduino:avr +${AVR_CORE_VERSION}"
+          echo "== LLVM / lld (clang AVR, lld >= 22) =="
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang llvm lld
+          rustup toolchain install 1.96.0 --profile minimal
+          rustup toolchain install stable --profile minimal
+          echo "== CI tool-path shim =="
+          # The M0 scripts use fixed absolute paths from the authoring machine.
+          # Map them to the runner's real tools; no source or pack is edited.
+          sudo mkdir -p /home/danish1075/bin
+          sudo mkdir -p /home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin
+          sudo ln -sf "$RUNNER_TEMP/arduino-cli" /home/danish1075/bin/arduino-cli
+          sudo ln -sfn "$HOME/.arduino15" /home/danish1075/.arduino15
+          sudo ln -sfn "$HOME/.rustup" /home/danish1075/.rustup
+          sudo ln -sf "$(command -v ld.lld)" \
+            /home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld
+          sudo ln -sf "$(command -v clang++)" /usr/bin/clang++
+          sudo ln -sf "$(command -v llvm-objcopy)" /usr/bin/llvm-objcopy
+          sudo ln -sf "$(command -v llvm-readelf)" /usr/bin/llvm-readelf
+          sudo ln -sf "$(command -v llvm-nm)" /usr/bin/llvm-nm
+          command -v python3
+          test -x /home/danish1075/bin/arduino-cli
+
+      - name: Rebuild AVR core packs deterministically (4 boards)
+        shell: bash
+        run: |
+          set -euo pipefail
+          for fqbn in "$FQBN_UNO" "$FQBN_NANO" "$FQBN_MEGA" "$FQBN_LEONARDO"; do
+            echo "build core pack: $fqbn"
+            node packs/build-cores-avr.mjs --fqbn "$fqbn"
+          done
+
+      - name: Rebuild library packs + catalog (from verified packs)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node packs/build-libs-avr.mjs --all
+          node packs/build-catalog-avr.mjs
+          node packs/test-catalog.mjs
+
+      - name: Regenerate and verify golden vectors
+        shell: bash
+        run: |
+          set -euo pipefail
+          node packs/build-golden-avr.mjs
+          node packs/test-golden-avr.mjs
+
+      - name: Packed-library L1 consumption
+        shell: bash
+        run: node eval/m0/avr/libs-consumption.mjs
+
+      - name: Full AVR test suite (9 suites, no fake pass)
+        shell: bash
+        run: node packs/test-avr-all.mjs
+
+      - name: Refuse any ready:true without L2 serial/needle evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -R -n -E '"ready"[[:space:]]*:[[:space:]]*true' \
+              eval/m0/avr eval/corpus dist/packs 2>/dev/null; then
+            echo "CI FAIL: ready:true found without L2 serial/needle reports"; exit 1
+          fi
+          node packs/avr-release-gate.mjs
+          node packs/test-avr-release-gate.mjs
+
+      - name: CI summary — explicitly NO L2 claim
+        shell: bash
+        run: |
+          {
+            echo "### AVR evidence lane"
+            echo "- L1 seam, packs, golden, resolver, evidence checker: measured."
+            echo "- L2 execution: **UNVERIFIED** (no engine, no serial/telemetry, no needle run)."
+            echo "- Browser pack consumption / wasm toolchain: **UNVERIFIED**."
+            echo "- AVR ready flag: **false**."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload packs and reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: avr-evidence
+          path: |
+            dist/packs/**
+            eval/golden/avr/**
+            eval/m0/avr/*.json
+            eval/m0/avr/REPORT.md
+            eval/m0/avr/README.md
+          if-no-files-found: error

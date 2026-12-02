@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "fqbn": "arduino:avr:uno",
+  "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+  "sketch": {
+    "path": "eval/m0/avr/bigfirmware",
+    "lines": 167,
+    "shape": "64 dispatched functions + 128-byte PROGMEM table + sprintf_P + String + float + Serial"
+  },
+  "commands": {
+    "clang": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/nolto/sketch/bigfirmware.ino.cpp -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/candidate/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/include/core -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/include/variant -isystem /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/include/system",
+    "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/link/avr5.xn --gc-sections -Tdata 0x800100 /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/link/crtatmega328p.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/candidate/sketch.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/obj/core.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/link/libm.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/link/libc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/link/libgcc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/core-pack/link/libatmega328p.a -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/bigfirmware/candidate/app.elf"
+  },
+  "compile": {
+    "gccExit": 0,
+    "clangExit": 0
+  },
+  "link": {
+    "exit": 0,
+    "strongUnresolved": [],
+    "weak": [
+      "         w _Z11serialEventv"
+    ],
+    "objcopyExit": 0
+  },
+  "gcc_reference": {
+    "data": {
+      "size": 28,
+      "addr": 8388864
+    },
+    "text": {
+      "size": 9446,
+      "addr": 0
+    },
+    "bss": {
+      "size": 206,
+      "addr": 8388892
+    },
+    "ram": 234
+  },
+  "clang_candidate": {
+    "text": {
+      "size": 10040,
+      "addr": 0
+    },
+    "data": {
+      "size": 28,
+      "addr": 8388864
+    },
+    "bss": {
+      "size": 206,
+      "addr": 8388892
+    },
+    "ram": 234
+  },
+  "deltas": {
+    "textBytes": 594,
+    "textPct": 6.29,
+    "dataBytes": 0,
+    "bssBytes": 0,
+    "ramBytes": 0,
+    "ramPct": 0,
+    "hexBytes": {
+      "gcc": 26670,
+      "clang": 28339
+    },
+    "hexSha256": {
+      "gcc": "37777fab822b82d0a7a37e9deaae4f89ceaa4c966f414e773bd072af13b46337",
+      "clang": "d85349e6ec6e6193b7561084ee262aa91763519b3e54d3e8bfbc4dcb5f4aad92"
+    }
+  },
+  "unoFlash": {
+    "used": 10068,
+    "limit": 32256,
+    "within": true
+  },
+  "l1": {
+    "verdict": "pass",
+    "band": ".text +25%/-10%, RAM ±10%, <= Uno flash"
+  },
+  "l2": "not_claimed (no engine)"
+}

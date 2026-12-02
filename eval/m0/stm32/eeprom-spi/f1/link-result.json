@@ -1,0 +1,25 @@
+{
+  "tag": "f1",
+  "slug": "stm32-genf1-bluepill-f103c8",
+  "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+  "flagsHash": "5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377",
+  "packSha256": "6c0ccd3c82f0aaa810f27ecf0100ea39fdc6564811588a8537afada25f3ee07b",
+  "objectSha256": "ff9a5fd1c381d9e15f66f36460fca5b54451b07414a9d94273809c4581fb53e4",
+  "linkExit": 0,
+  "elfSha256": "0d4ace240b2658b844afc5a7226f71c02b55d400934d764aa7cc748d09e6456d",
+  "elfBytes": 38460,
+  "elfClass": 1,
+  "elfMachine": 40,
+  "elfType": 2,
+  "unresolvedLibrarySymbols": [],
+  "negativeControl": {
+    "exit": 1,
+    "reproduced": true,
+    "symbols": [
+      "eeprom_write_byte",
+      "eeprom_read_byte"
+    ],
+    "stderr": "eeprom-spi.ino.cpp:(.text.setup+0x12): undefined reference to `eeprom_write_byte'\n/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: eeprom-spi.ino.cpp:(.text.setup+0x18): undefined reference to `eeprom_read_byte'"
+  },
+  "note": "Offline native re-link from the verbatim arduino-cli argv with real GCC objects. No browser/L2/ready claim."
+}

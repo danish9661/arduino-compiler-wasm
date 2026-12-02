@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-28T14:22:37.430Z",
+  "banner": "OFFLINE ESP32 CLASSIC lld EVIDENCE — no L1/L2, no ready claim",
+  "toolchain": {
+    "clangWasm": "/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3/clang.wasm",
+    "bytes": 80735841,
+    "sha256": "7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5",
+    "lldVersion": "LLD 22.1.4 (Espressif fork, in clang.wasm)"
+  },
+  "inputs": {
+    "corePack": "/home/danish1075/Pictures/wasm-compiler/dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br",
+    "corePackSha256": "66188874b1b39cd223777f0c3ab286509fb96efdc33152ac8d02c45603e322e5",
+    "planFlagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+    "scriptsOverlay": "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/link-lld/esp32-l1",
+    "sketchObj": "/home/danish1075/Pictures/wasm-compiler/packs/evidence/sketch.o",
+    "sketchObjSha256": "fd57f3ec08a08f22aed14751b93e02663dcb8c6b13ca99fdd2ffd7330ae1f8bd",
+    "fragmentSha256": "49fdf625f290d77d14e7d34e8e0e3d889fcb5378e685a1e2c74d42bf0c7d4cc7",
+    "fragment": "SECTIONS { /DISCARD/ : { *(.init_array .init_array.*) } }"
+  },
+  "before": {
+    "exit": 1,
+    "overflow": "4",
+    "orphanWarn": true,
+    "stderrTail": [
+      "ld.lld: warning: /build/sketch.o:(.init_array) is being placed in '.init_array'",
+      "ld.lld: error: section '.init_array' will not fit in region 'rtc_slow_reserved_seg': overflowed by 4 bytes"
+    ]
+  },
+  "after": {
+    "exit": 0,
+    "overflow": "0",
+    "undef": [],
+    "elfBytes": 12599460,
+    "elfSha256": "586cc82ecf447effedfebb83e24f032d1baa0e289377637daa3bb8b8eaa9887d",
+    "elfMagic": true
+  },
+  "totals": {
+    "checks": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "results": [
+    {
+      "name": "clang.wasm sha256 pinned",
+      "ok": true,
+      "detail": "7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5"
+    },
+    {
+      "name": "harvested link argv",
+      "ok": true,
+      "detail": "argv=116"
+    },
+    {
+      "name": "before: .init_array orphan kept by lld",
+      "ok": true,
+      "detail": "ld.lld: warning: /build/sketch.o:(.init_array) is being placed in '.init_array' | ld.lld: error: section '.init_array' will not fit in region 'rtc_slow_reserved_seg': overflowed by 4 bytes"
+    },
+    {
+      "name": "after: 0 init_array region overflow",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "after: 0 strong undefined symbols",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "after: valid ELF produced",
+      "ok": true,
+      "detail": "bytes=12599460 sha256=586cc82ecf447effedfebb83e24f032d1baa0e289377637daa3bb8b8eaa9887d"
+    },
+    {
+      "name": "after: Xtensa e_machine=94",
+      "ok": true,
+      "detail": "e_machine=94"
+    },
+    {
+      "name": "fragment sha256",
+      "ok": true,
+      "detail": "49fdf625f290d77d14e7d34e8e0e3d889fcb5378e685a1e2c74d42bf0c7d4cc7"
+    }
+  ],
+  "note": "All bytes come from the real pinned core pack / reference toolchain. The /DISCARD/ fragment is a PROPOSED web-side change, not harvested from IDF. No L1/L2/ready claim."
+}

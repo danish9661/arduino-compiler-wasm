@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "pass": 14,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "tab bar shows all four tabs",
+      "ok": true,
+      "detail": "main.ino, helpers.ino, util.h, util.cpp"
+    },
+    {
+      "name": "preprocessor marks #line per tab and includes Arduino.h once",
+      "ok": true,
+      "detail": "checked after build"
+    },
+    {
+      "name": "multi-file build compiles each TU and links all objects",
+      "ok": true,
+      "detail": "clang steps=2 · tus=util.cpp"
+    },
+    {
+      "name": "preprocessed source has one Arduino.h and per-tab #line markers",
+      "ok": true,
+      "detail": "{\"has\":true,\"once\":true,\"main\":true,\"helper\":true,\"order\":[\"main.ino\",\"helpers.ino\",\"util.cpp\",\"util.h\"]}"
+    },
+    {
+      "name": "no strong unresolved symbols in successful link",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "per-TU build log has ms/size for each step",
+      "ok": true,
+      "detail": "  clang (plan.json) → sketch.o · clang · exit 0 · 485 ms · 1348 B |   clang (util.cpp) → tab0.o · clang · exit 0 · 43 ms · 760 B |   ld.lld (plan.json) → app.elf · ld.lld · exit 0 · 56 ms · 18640 B"
+    },
+    {
+      "name": "editing one TU changes the key and recompiles that TU",
+      "ok": true,
+      "detail": "sha 7d7b9d7f1b81…"
+    },
+    {
+      "name": "diagnostics point at the tab name and line",
+      "ok": true,
+      "detail": "\"util.cpp:1:32: error: expected ';' after return statement\\n    1 | int utilValue(int x) { return x @ 2; }\\n      |                                ^\\n      |                                ;\\n1 error generated.\\n\""
+    },
+    {
+      "name": "re-adding the exact tab set restores cached result",
+      "ok": true,
+      "detail": "reused=true"
+    },
+    {
+      "name": "removing a tab invalidates the key",
+      "ok": true,
+      "detail": "fresh build"
+    },
+    {
+      "name": "tabs persist across reload (IndexedDB)",
+      "ok": true,
+      "detail": "main.ino, util.h, util.cpp"
+    },
+    {
+      "name": "build after tab restore is clean",
+      "ok": true,
+      "detail": "artifact 18484 B"
+    },
+    {
+      "name": "download-all ZIP contains each tab",
+      "ok": true,
+      "detail": "main.ino, util.h, manifest.txt, plan.json, build.log, report.json, uno.elf, uno.hex"
+    },
+    {
+      "name": "no console/page errors",
+      "ok": true,
+      "detail": "console=[] page=[]"
+    }
+  ],
+  "honesty": "Compile artifacts only. No engine run, no L2, no ready claim."
+}

@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "note": "Evaluation only. Duplicate core members removed from Wire packs; real archives only; no L1/L2/ready claim.",
+  "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+  "boards": [
+    {
+      "slug": "esp32-esp32-esp32",
+      "fqbn": "esp32:esp32:esp32",
+      "referenceMapSha256": "0cd8e6ffad5e8e1a8d35d9445a6fff28226c76029585db524be2ab9eccf70f70",
+      "coreMembers": [],
+      "archives": [
+        {
+          "source": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_i2c.a",
+          "name": "libesp_driver_i2c.a",
+          "sha256": "9db3e92d20f4c96f78db94986d36258cd808a9d3a112823ab3563136ec87fbd5",
+          "bytes": 392098,
+          "defines": [
+            "i2c_master_bus_add_device"
+          ],
+          "from": "reference GNU ld map / harvested link argv"
+        },
+        {
+          "source": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_pm.a",
+          "name": "libesp_pm.a",
+          "sha256": "66d8998709a9dcb6a109db443daf7665b5fe69bffb9d0d5779d30e4e31c35346",
+          "bytes": 102314,
+          "defines": [
+            "esp_pm_lock_acquire"
+          ],
+          "from": "reference GNU ld map / harvested link argv"
+        }
+      ],
+      "linkerScripts": [],
+      "pack": {
+        "repoPath": "dist/packs/libs/esp32/esp32-esp32-esp32/Wire/3.3.10/cb661e7bf54c/pack.tar.br",
+        "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+        "bytes": 142794,
+        "sha256": "cc1f9916cb0f03d0f45f9c0960868ebe02adcebd92e5e4862b0f1193649c3a12"
+      },
+      "link": {
+        "tool": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/bin/xtensa-esp32-elf-g++",
+        "toolKind": "pinned GCC driver with plan --start-group rescan (no local Xtensa lld)",
+        "exit": 0,
+        "unresolved": [],
+        "duplicates": [],
+        "elf": {
+          "bytes": 5847400,
+          "sha256": "a2ae5f2639d83c36575d01145ebafe8fc0db6f7909e9a4b9ee53016fcdfb8dec",
+          "machine": "Tensilica Xtensa Processor",
+          "type": "EXEC (Executable file)",
+          "elfMagic": true
+        },
+        "scriptsDir": null,
+        "log": "eval/pack100/esp-deps/esp32-esp32-esp32.browser-link.log"
+      },
+      "coreMembersRemoved": [
+        {
+          "object": "obj/Wire/esp32-hal-i2c-ng.c.o",
+          "member": "esp32-hal-i2c-ng.c.o",
+          "sha256": "b41e6ed4ef865d150da38505a3f00733e7191f5ae330a4fd13c835b1cd54ebed",
+          "bytes": 11676
+        },
+        {
+          "object": "obj/Wire/esp32-hal-i2c-slave.c.o",
+          "member": "esp32-hal-i2c-slave.c.o",
+          "sha256": "5b0313a0191318e381c50008facae3b93b8c86047d8ba011d56b0933f480028d",
+          "bytes": 19512
+        }
+      ]
+    },
+    {
+      "slug": "esp32-esp32-esp32s3",
+      "fqbn": "esp32:esp32:esp32s3",
+      "referenceMapSha256": "695226b4cae89fe906eea1a63d38cf77de4fdf86c3e689db9025158ce739c118",
+      "coreMembers": [],
+      "archives": [
+        {
+          "source": "/home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/lib/libesp_driver_i2c.a",
+          "name": "libesp_driver_i2c.a",
+          "sha256": "d2e724ee6258d12fed06704ee0ce46d741e68fb608b7f6ecbadcdc52a36c7525",
+          "bytes": 544592,
+          "defines": [
+            "i2c_master_bus_add_device"
+          ],
+          "from": "reference GNU ld map / harvested link argv"
+        }
+      ],
+      "linkerScripts": [
+        {
+          "name": "sections.ld",
+          "source": "/home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/qio_qspi/sections.ld",
+          "sha256": "82fe0db9fd6b0378a5b137bd7ad2b6dbfb2478edd5bd3e4ef6ffcb57793c27b8",
+          "bytes": 99484
+        }
+      ],
+      "pack": {
+        "repoPath": "dist/packs/libs/esp32/esp32-esp32-esp32s3/Wire/3.3.10/cb661e7bf54c/pack.tar.br",
+        "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+        "bytes": 166298,
+        "sha256": "24e6de490e46cc634ba02bda5009e0fc19d14f9a978c837bbc0a00e9a7d4901e"
+      },
+      "link": {
+        "tool": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/bin/xtensa-esp32-elf-g++",
+        "toolKind": "pinned GCC driver with plan --start-group rescan (no local Xtensa lld)",
+        "exit": 0,
+        "unresolved": [],
+        "duplicates": [],
+        "elf": {
+          "bytes": 6574844,
+          "sha256": "fd6c03cc92f1fd6ef99ea619d2dd957589b1585f099b6307aa2f0ef8d14b20a6",
+          "machine": "Tensilica Xtensa Processor",
+          "type": "EXEC (Executable file)",
+          "elfMagic": true
+        },
+        "scriptsDir": null,
+        "log": "eval/pack100/esp-deps/esp32-esp32-esp32s3.browser-link.log"
+      },
+      "coreMembersRemoved": [
+        {
+          "object": "obj/Wire/esp32-hal-i2c-ng.c.o",
+          "member": "esp32-hal-i2c-ng.c.o",
+          "sha256": "d1bb78e25bc4f814141a25a8a5f20ef1949de9b5e4d4045b20c4354f2ebc94a7",
+          "bytes": 11652
+        },
+        {
+          "object": "obj/Wire/esp32-hal-i2c-slave.c.o",
+          "member": "esp32-hal-i2c-slave.c.o",
+          "sha256": "06206b4cf31d782700d589ece4ae4864e12fd72d041d9a27bc950552051e9234",
+          "bytes": 20864
+        }
+      ]
+    },
+    {
+      "slug": "esp32-esp32-esp32c3",
+      "fqbn": "esp32:esp32:esp32c3",
+      "referenceMapSha256": "a6714f8b1b7835bba46a762e0c39cdcd004315f70f514cc1a7c7ec1bd148b8de",
+      "coreMembers": [],
+      "archives": [
+        {
+          "source": "/home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/lib/libesp_driver_i2c.a",
+          "name": "libesp_driver_i2c.a",
+          "sha256": "029a4379b7bb04808a51e83d18ed371acd3d2f38c116b136ef5a505e605d8ca3",
+          "bytes": 822992,
+          "defines": [
+            "i2c_master_bus_add_device"
+          ],
+          "from": "reference GNU ld map / harvested link argv"
+        }
+      ],
+      "linkerScripts": [],
+      "pack": {
+        "repoPath": "dist/packs/libs/esp32/esp32-esp32-esp32c3/Wire/3.3.10/cb661e7bf54c/pack.tar.br",
+        "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+        "bytes": 190874,
+        "sha256": "45f1774997cd64d7fc8c730b6ce14c52f6f695ee337bab8c5196b03ff96f1a75"
+      },
+      "link": {
+        "tool": "/home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld",
+        "toolKind": "ld.lld (main parity scripts)",
+        "exit": 0,
+        "unresolved": [],
+        "duplicates": [],
+        "elf": {
+          "bytes": 10826696,
+          "sha256": "59fe297b9dae6837ce77317bfef4875be90e477118d3d0e834e4b57f9afa6a8e",
+          "machine": "RISC-V",
+          "type": "EXEC (Executable file)",
+          "elfMagic": true
+        },
+        "scriptsDir": "eval/m0/esp32/link-lld/c3-parity",
+        "log": "eval/pack100/esp-deps/esp32-esp32-esp32c3.browser-link.log"
+      },
+      "coreMembersRemoved": []
+    },
+    {
+      "slug": "esp32-esp32-esp32c6",
+      "fqbn": "esp32:esp32:esp32c6",
+      "referenceMapSha256": "51adf5a764223f1e0479a4a916b7120f53d916156bcc35e1d32659d52815a01c",
+      "coreMembers": [],
+      "archives": [
+        {
+          "source": "/home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/lib/libesp_driver_i2c.a",
+          "name": "libesp_driver_i2c.a",
+          "sha256": "b28b7e92cdce033729e9ec424fe6acb0be3e28943184a0efbda5a4f7cc11a8ca",
+          "bytes": 811224,
+          "defines": [
+            "i2c_master_bus_add_device"
+          ],
+          "from": "reference GNU ld map / harvested link argv"
+        }
+      ],
+      "linkerScripts": [],
+      "pack": {
+        "repoPath": "dist/packs/libs/esp32/esp32-esp32-esp32c6/Wire/3.3.10/cb661e7bf54c/pack.tar.br",
+        "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+        "bytes": 193896,
+        "sha256": "ba73cac7a90b962e40b0e52be3a666794b5f846fbd8f39a04193ff79c1262e0b"
+      },
+      "link": {
+        "tool": "/home/danish1075/.arduino15/packages/esp32/tools/esp-rv32/2601/bin/riscv32-esp-elf-g++",
+        "toolKind": "pinned GCC driver with plan --start-group rescan (no local Xtensa lld)",
+        "exit": 0,
+        "unresolved": [],
+        "duplicates": [],
+        "elf": {
+          "bytes": 6400888,
+          "sha256": "1a78e8394134fb2e7b4819ae209bc489a14beb93a74aa6d138596263fd3c4cc6",
+          "machine": "RISC-V",
+          "type": "EXEC (Executable file)",
+          "elfMagic": true
+        },
+        "scriptsDir": null,
+        "log": "eval/pack100/esp-deps/esp32-esp32-esp32c6.browser-link.log"
+      },
+      "coreMembersRemoved": [
+        {
+          "object": "obj/Wire/esp32-hal-i2c-ng.c.o",
+          "member": "esp32-hal-i2c-ng.c.o",
+          "sha256": "94e4181f960bb039e6dce0e4be44d12da73a83ed2bfede687367e70b50ebb278",
+          "bytes": 20644
+        },
+        {
+          "object": "obj/Wire/esp32-hal-i2c-slave.c.o",
+          "member": "esp32-hal-i2c-slave.c.o",
+          "sha256": "28f2f267464a8eddc24842af90e4ee9d379b8d85bf75bc504d3635ff1df43402",
+          "bytes": 43308
+        }
+      ]
+    }
+  ]
+}

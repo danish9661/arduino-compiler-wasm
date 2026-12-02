@@ -1,0 +1,68 @@
+{
+  "clang": "21.1.8",
+  "totalFlags": 78,
+  "xtensa": [
+    {
+      "flag": "-fno-tree-switch-conversion",
+      "error": "clang++: error: unknown argument: '-fno-tree-switch-conversion'"
+    },
+    {
+      "flag": "-fstrict-volatile-bitfields",
+      "error": "clang++: error: unknown argument: '-fstrict-volatile-bitfields'"
+    },
+    {
+      "flag": "-mdisable-hardware-atomics",
+      "error": "clang++: error: unknown argument: '-mdisable-hardware-atomics'"
+    },
+    {
+      "flag": "-mfix-esp32-psram-cache-issue",
+      "error": "clang++: error: unknown argument: '-mfix-esp32-psram-cache-issue'"
+    },
+    {
+      "flag": "-mfix-esp32-psram-cache-strategy=memw",
+      "error": "clang++: error: unknown argument: '-mfix-esp32-psram-cache-strategy=memw'"
+    },
+    {
+      "flag": "-mlongcalls",
+      "error": "clang++: error: unknown argument '-mlongcalls'; did you mean '-mlong-calls'?"
+    }
+  ],
+  "riscv32": [
+    {
+      "flag": "-fno-tree-switch-conversion",
+      "error": "clang++: error: unknown argument: '-fno-tree-switch-conversion'"
+    },
+    {
+      "flag": "-fstrict-volatile-bitfields",
+      "error": "clang++: error: unknown argument: '-fstrict-volatile-bitfields'"
+    },
+    {
+      "flag": "-mdisable-hardware-atomics",
+      "error": "clang++: error: unknown argument: '-mdisable-hardware-atomics'"
+    },
+    {
+      "flag": "-mfix-esp32-psram-cache-issue",
+      "error": "clang++: error: unknown argument: '-mfix-esp32-psram-cache-issue'"
+    },
+    {
+      "flag": "-mfix-esp32-psram-cache-strategy=memw",
+      "error": "clang++: error: unknown argument: '-mfix-esp32-psram-cache-strategy=memw'"
+    },
+    {
+      "flag": "-mlongcalls",
+      "error": "clang++: error: unknown argument '-mlongcalls'; did you mean '-mlong-calls'?"
+    }
+  ],
+  "softWarnings": [
+    {
+      "target": "xtensa-esp32-elf",
+      "flag": "-freorder-blocks",
+      "unused": "clang++: warning: optimization flag '-freorder-blocks' is not supported [-Wignored-optimization-argument]"
+    },
+    {
+      "target": "riscv32-unknown-elf",
+      "flag": "-freorder-blocks",
+      "unused": "clang++: warning: optimization flag '-freorder-blocks' is not supported [-Wignored-optimization-argument]"
+    }
+  ]
+}

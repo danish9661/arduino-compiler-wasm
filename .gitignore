@@ -1,0 +1,19 @@
+# Dependencies (including the root symlink node_modules -> web/node_modules)
+node_modules
+**/node_modules/
+web/node_modules/
+
+# Local build/scratch output, never source or evidence
+scratch/
+**/scratch/
+.build/
+site/
+.ci-site/
+
+# Logs and editor cruft
+*.log
+*.tmp
+.DS_Store
+
+# Oversized flat firmware image (402 MB) — kept locally, never published
+eval/m0/stm32/bigfirmware/build/candidate/app.bin

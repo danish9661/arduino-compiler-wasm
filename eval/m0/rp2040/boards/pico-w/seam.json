@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "board": "pico-w",
+  "fqbn": "rp2040:rp2040:rpipicow",
+  "family": "rp2040",
+  "level": "L1",
+  "l2Claimed": false,
+  "target": "thumbv6m-none-eabi",
+  "abiFlags": [
+    "-march=armv6-m",
+    "-mcpu=cortex-m0plus",
+    "-mthumb",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-std=gnu++23",
+    "-Os"
+  ],
+  "source": {
+    "corePack": "/tmp/opencode/wasm-m0/rp2040/dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br",
+    "corePackBytes": 15158388,
+    "corePackSha256": "ebdb26e3f2210e67502b03aff3343491d074e2b5d2873bc0a501d2b4264018b3",
+    "flagsHash": "eda4c5910afee1ddd1bd2058b213206f681b70f4b0f556cd8531c0ef140bfba7",
+    "prunedPack": "/tmp/opencode/wasm-m0/rp2040/dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br",
+    "prunedPackBytes": 2086198,
+    "prunedPackSha256": "ce67141f33adee6b45cb5bcfd62b1710792fda68c7593539d83f6e44b5e3faa0",
+    "referenceElf": "/tmp/opencode/wasm-m0/rp2040/dist/packs/.work/rp2040-rp2040-rpipicow/build/canary.ino.elf",
+    "referenceMap": "/tmp/opencode/wasm-m0/rp2040/dist/packs/.work/rp2040-rp2040-rpipicow/build/canary.ino.map",
+    "referenceSketch": "/tmp/opencode/wasm-m0/rp2040/dist/packs/.work/rp2040-rp2040-rpipicow/build/sketch/canary.ino.cpp"
+  },
+  "candidate": {
+    "elf": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/boards/pico-w/candidate/app.elf",
+    "sha256": "538aec27380ae90876a3668714a21496a28e3e086c0cb977402108a33318a63e",
+    "map": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/boards/pico-w/candidate/app.map",
+    "arm": true,
+    "softFloat": true
+  },
+  "sections": {
+    "reference": {
+      "text": 82376,
+      "data": 5032,
+      "bss": 64372,
+      "rodata": 230396,
+      "flash": 313028,
+      "ram": 69596
+    },
+    "candidate": {
+      "text": 82340,
+      "data": 4896,
+      "bss": 64344,
+      "rodata": 230336,
+      "flash": 312948,
+      "ram": 69432
+    },
+    "deltasPct": {
+      "text": -0.0437,
+      "data": -2.7027,
+      "bss": -0.0435,
+      "flash": -0.0256,
+      "ram": -0.2356
+    }
+  },
+  "unresolved": {
+    "strongGlobal": 0,
+    "names": []
+  },
+  "gate": {
+    "unresolvedZero": true,
+    "textWithinMinus10Plus25": true,
+    "ramWithinPlusMinus10": true,
+    "elfValid": true
+  },
+  "notes": [
+    "L1 build seam only; no serial/telemetry was captured, so L2 is UNVERIFIED."
+  ],
+  "l1VerifiedLocally": true
+}

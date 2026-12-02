@@ -1,0 +1,35 @@
+/home/danish1075/Pictures/wasm-worktrees/rp2040/eval/m0/rp2040/biglibs/build/reference/core/lwip/src/core/udp.c.o: \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/lwip/src/core/udp.c \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/lwip/src/core/../../../../../pico-sdk/lib/lwip/src/core/udp.c \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/opt.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/debug.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/arch.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/src/rp2_common/pico_lwip/include/arch/cc.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/udp.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/pbuf.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/err.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/netif.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/ip_addr.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/def.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/ip4_addr.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/ip6_addr.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/def.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/stats.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/mem.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/memp.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/priv/memp_std.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/priv/memp_priv.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/priv/mem_priv.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/ip.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/ip4.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/prot/ip4.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/ip6.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/prot/ip.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/prot/udp.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/inet_chksum.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/icmp.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/prot/icmp.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/icmp6.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/prot/icmp6.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/snmp.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/dhcp.h

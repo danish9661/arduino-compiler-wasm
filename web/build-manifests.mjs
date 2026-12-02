@@ -1,0 +1,427 @@
+#!/usr/bin/env node
+// Generate the browser-facing, evidence-backed manifests for the full UI.
+// EVERY entry is derived from files that exist in main: dist/packs core/pruned
+// packs (meta.json + plan.json inside the brotli tar), dist/library-store,
+// data/top-50-libraries*.json, the installed real cores' boards.txt and the
+// eval/m0 reference logs. Nothing here invents an FQBN or a hash.
+//
+//   node web/build-manifests.mjs
+//
+// Outputs (in this folder): board-runtime.json (UI overlay), pack-files.json,
+// demos.js. The board registry + 100-row library manifests are READ from main
+// data/fqbns.json and data/fqbns/<slug>/libraries.json, never regenerated here.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import zlib from 'node:zlib';
+import { fileURLToPath } from 'node:url';
+
+const WEB = path.dirname(fileURLToPath(import.meta.url));
+// Source of truth is the READ-ONLY main checkout, never this worktree.
+const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const DIST = path.join(MAIN, 'dist');
+const DATA = path.join(MAIN, 'data');
+const EVAL = path.join(MAIN, 'eval');
+
+function fail(msg) { throw new Error(`build-manifests: ${msg}`); }
+function sha256(buf) { return crypto.createHash('sha256').update(buf).digest('hex'); }
+function walk(dir, test) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = path.join(dir, e.name);
+    return e.isDirectory() ? walk(p, test) : (test(p) ? [p] : []);
+  });
+}
+function readPack(file) {
+  const tar = zlib.brotliDecompressSync(fs.readFileSync(file));
+  const files = new Map();
+  let off = 0;
+  while (off + 512 <= tar.length) {
+    const h = tar.subarray(off, off + 512);
+    if (h.every((b) => b === 0)) break;
+    const str = (a, b) => h.subarray(a, b).toString('latin1').replace(/\0.*$/, '');
+    const name = str(0, 100);
+    const prefix = str(345, 500);
+    const size = parseInt(str(124, 136).replace(/\s/g, ''), 8) || 0;
+    if (String.fromCharCode(h[156]) === '0') {
+      files.set(prefix ? `${prefix}/${name}` : name, tar.subarray(off + 512, off + 512 + size));
+    }
+    off += 512 + Math.ceil(size / 512) * 512;
+  }
+  const json = (name) => JSON.parse(new TextDecoder().decode(files.get(name)));
+  return { files, meta: json('meta.json'), plan: json('plan.json') };
+}
+function rel(file) { return path.relative(MAIN, file).split(path.sep).join('/'); }
+
+// ---- real core packs -------------------------------------------------------
+const coreFiles = walk(path.join(DIST, 'packs/cores'), (f) => f.endsWith('pack.tar.br'));
+const prunedFiles = walk(path.join(DIST, 'packs/pruned'), (f) => f.endsWith('pack.tar.br')
+  && !f.includes('/supplement/'));
+const packsByFqbn = new Map();
+const packFiles = {};
+function addPack(file, kind, key, fqbnOverride) {
+  const raw = fs.readFileSync(file);
+  const { meta, plan } = readPack(file);
+  const fqbn = fqbnOverride ?? plan.fqbn ?? meta.fqbn;
+  if (!fqbn) return null; // e.g. the older 5f781b ESP32 plan has no fqbn: skip it
+  const spec = {
+    key, kind, fqbn, family: plan.family ?? meta.family,
+    path: rel(file), bytes: raw.length, sha256: sha256(raw),
+    flagsHash: meta.flagsHash ?? plan.flagsHash,
+    target: plan.target ?? null, mcu: plan.mcu ?? null,
+    url: `/packs/core/${key}/pack.tar.br`,
+    coreVersion: plan.coreVersion ?? meta.coreVersion ?? null,
+  };
+  packFiles[key] = { file: rel(file), bytes: raw.length, sha256: spec.sha256, name: fqbn };
+  if (!packsByFqbn.has(fqbn)) packsByFqbn.set(fqbn, { core: null, pruned: null });
+  packsByFqbn.get(fqbn)[kind] = spec;
+  return spec;
+}
+
+// AVR / RP2040 / STM32 core packs: plan.fqbn is authoritative.
+for (const f of coreFiles) {
+  if (f.includes('/esp32/')) continue;
+  const parts = rel(f).split('/');
+  const dir = parts[parts.length - 3];
+  const key = dir.startsWith('STMicroelectronics') ? 'stm32-f1'
+    : dir.startsWith('arduino-avr-') ? `avr-${dir.slice('arduino-avr-'.length).replace(/-cpu-.*$/, '').replace('leonardo', 'leonardo')}`
+      : dir.replace(/^rp2040-rp2040-/, 'rp2040-');
+  addPack(f, 'core', key);
+}
+// ESP32 core packs: fqbn comes from the directory name (the pack plan carries a
+// targets[] map, not a single fqbn). The cb661e flagsHash is the one the worker
+// already verifies for classic/c3; s3/c6 use the same plan family.
+for (const f of coreFiles.filter((f) => f.includes('/esp32/'))) {
+  const parts = rel(f).split('/');
+  const dir = parts[parts.length - 3];
+  const board = dir.replace(/^esp32-esp32-/, '');
+  const flags = parts[parts.length - 2].slice(0, 12);
+  // Only the cb661e variant has the GCC-only flags removed from its plan
+  // (see web/toolchain.js / ESP32-BROWSER.md); the 5f781b variant is not used.
+  if (flags === 'cb661e7bf54c' && board) {
+    addPack(f, 'core', `esp32-${board}`, `esp32:esp32:${board}`);
+  }
+}
+for (const f of prunedFiles) {
+  const parts = rel(f).split('/');
+  const dir = parts[parts.length - 3];
+  const key = `${dir.replace(/^rp2040-rp2040-/, 'rp2040-')}-pruned`;
+  addPack(f, 'pruned', key);
+}
+
+// ---- real library packs ----------------------------------------------------
+const libraryEntries = new Map();
+function addLibraryPack(file, family, flagsHash, name, version, source) {
+  if (!fs.existsSync(file)) return;
+  const raw = fs.readFileSync(file);
+  const { plan } = readPack(file);
+  const key = `${name}@${version}@${family}@${flagsHash}`;
+  const spec = {
+    name, version, family, flagsHash, key,
+    path: rel(file), bytes: raw.length, sha256: sha256(raw),
+    url: `/packs/lib/${encodeURIComponent(key)}/pack.tar.br`,
+    objects: plan.artifacts?.objects ?? [], includeDirs: plan.includeDirs ?? [],
+    source,
+  };
+  const prev = libraryEntries.get(key);
+  if (!prev || source !== 'store.json') libraryEntries.set(key, spec);
+  packFiles[key] = { file: rel(file), bytes: raw.length, sha256: spec.sha256, name };
+}
+const store = JSON.parse(fs.readFileSync(path.join(DIST, 'library-store/store.json'), 'utf8'));
+for (const [key, e] of Object.entries(store.entries)) {
+  const [name, version, family, flagsHash] = key.split('@');
+  addLibraryPack(path.join(MAIN, e.path), family, flagsHash, name, version, 'store.json');
+}
+// rp2040 store (path-based, not key-based)
+const rpStore = path.join(DIST, 'library-store/rp2040');
+const rpFlags = '608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035';
+for (const f of walk(rpStore, (f) => f.endsWith('pack.tar.br'))) {
+  const p = rel(f).split('/');
+  const name = p[p.length - 4];
+  const version = p[p.length - 3];
+  addLibraryPack(f, 'rp2040', rpFlags, name, version, 'library-store/rp2040');
+}
+// STM32 F411 library pack store (real GCC-built objects, flagsHash 7cea0993).
+const stmFlags = '7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7';
+for (const f of walk(path.join(DIST, 'stm32-libs'), (f) => f.endsWith('pack.tar.br'))) {
+  const p = rel(f).split('/');
+  const name = p[p.length - 4];
+  const version = p[p.length - 3];
+  const { meta } = readPack(f);
+  addLibraryPack(f, 'stm32', meta.flagsHash ?? stmFlags, name, version, 'stm32-libs');
+}
+
+// ---- top-50 catalog names (evidence of "known library", never a fake pack) --
+const catalogNames = new Set();
+const catalog = JSON.parse(fs.readFileSync(path.join(DIST, 'packs/catalog.json'), 'utf8'));
+for (const l of catalog.libraries ?? []) {
+  catalogNames.add(`${l.name}@${l.version}`);
+}
+const topNames = new Set();
+for (const f of [
+  path.join(DATA, 'top-50-libraries.json'),
+  path.join(DATA, 'top-50-libraries.rp2040.json'),
+  path.join(DATA, 'top-50-libraries.stm32.json'),
+]) {
+  if (!fs.existsSync(f)) continue;
+  const data = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const list = Array.isArray(data) ? data : (data.libraries ?? data.top50 ?? []);
+  for (const l of list) {
+    if (typeof l === 'string') topNames.add(l);
+    else if (l && typeof l.name === 'string') topNames.add(`${l.name}@${l.version ?? ''}`);
+  }
+}
+
+// ---- board limits: only from real boards.txt / reference arduino-cli logs ----
+function boardLimits(file, key) {
+  if (!fs.existsSync(file)) return null;
+  const text = fs.readFileSync(file, 'utf8');
+  const get = (k) => {
+    const m = new RegExp(`^${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}=(\\d+)`, 'm').exec(text);
+    return m ? Number(m[1]) : null;
+  };
+  const flash = get(`${key}.menu.flash.4194304_0.upload.maximum_size`)
+    ?? get(`${key}.upload.maximum_size`) ?? null;
+  const ram = get(`${key}.upload.maximum_data_size`) ?? null;
+  return flash ? { flash, ram, source: rel(file) } : null;
+}
+const avrBoards = boardLimits('/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/boards.txt', '');
+const rpBoards = boardLimits('/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/boards.txt', '');
+function logLimits(file, source) {
+  if (!fs.existsSync(file)) return null;
+  const text = fs.readFileSync(file, 'utf8');
+  const flashM = /Sketch uses \d+ bytes \(\d+%\) of program storage space\. Maximum is (\d+) bytes\./.exec(text);
+  const ramM = /Global variables use \d+ bytes \(\d+%\) of dynamic memory, leaving \d+ bytes for local variables\. Maximum is (\d+) bytes\./.exec(text);
+  if (!flashM || !ramM) return null;
+  return { flash: Number(flashM[1]), ram: Number(ramM[1]), source };
+}
+const limitEvidence = {
+  'arduino:avr:uno': logLimits(path.join(MAIN, 'eval/m0/avr/build/sketch/reference.compile.log'), 'eval/m0/avr/build/sketch/reference.compile.log'),
+  'rp2040:rp2040:rpipico': logLimits(path.join(MAIN, 'dist/packs/.work/rp2040-rp2040-rpipico/arduino-cli.log'), 'dist/packs/.work/rp2040-rp2040-rpipico/arduino-cli.log'),
+  'rp2040:rp2040:rpipicow': logLimits(path.join(MAIN, 'dist/packs/.work/rp2040-rp2040-rpipicow/arduino-cli.log'), 'dist/packs/.work/rp2040-rp2040-rpipicow/arduino-cli.log'),
+  'rp2040:rp2040:rpipico2': logLimits(path.join(MAIN, 'dist/packs/.work/rp2040-rp2040-rpipico2/arduino-cli.log'), 'dist/packs/.work/rp2040-rp2040-rpipico2/arduino-cli.log'),
+  'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8': logLimits(path.join(MAIN, 'eval/m0/stm32/f1/build/harvest/reference-compile.log'), 'eval/m0/stm32/f1/build/harvest/reference-compile.log'),
+  'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE': logLimits(path.join(MAIN, 'eval/m0/stm32/bigfirmware/build/harvest/reference-compile.log'), 'eval/m0/stm32/bigfirmware/build/harvest/reference-compile.log'),
+  'esp32:esp32:esp32': logLimits(path.join(MAIN, 'eval/m0/esp32/logs/reference-compile-full.stdout'), 'eval/m0/esp32/logs/reference-compile-full.stdout'),
+  'esp32:esp32:esp32c3': logLimits(path.join(MAIN, 'eval/m0/esp32/logs/c3-compile-full.stdout'), 'eval/m0/esp32/logs/c3-compile-full.stdout'),
+  'esp32:esp32:esp32s3': logLimits(path.join(MAIN, 'eval/m0/esp32/logs/s3-compile-full.stdout'), 'eval/m0/esp32/logs/s3-compile-full.stdout'),
+  'esp32:esp32:esp32c6': logLimits(path.join(MAIN, 'eval/m0/esp32/logs/c6-compile-full.stdout'), 'eval/m0/esp32/logs/c6-compile-full.stdout'),
+};
+
+// ---- the board list: only FQBNs with real pack or real eval/m0 evidence ----
+const AVR = [
+  ['arduino:avr:uno', 'Arduino Uno', 'uno', 'big', 'avr-big'],
+  ['arduino:avr:nano:cpu=atmega328old', 'Arduino Nano (ATmega328 old bootloader)', 'nano', 'generic-avr', 'avr-canary'],
+  ['arduino:avr:mega:cpu=atmega2560', 'Arduino Mega 2560', 'mega', 'generic-avr', 'avr-canary'],
+  ['arduino:avr:leonardo', 'Arduino Leonardo', 'leonardo', 'generic-avr', 'avr-canary'],
+];
+const RP = [
+  ['rp2040:rp2040:rpipico', 'Raspberry Pi Pico', 'pico', 'rp2040', 'rp2040-blink'],
+  ['rp2040:rp2040:rpipicow', 'Raspberry Pi Pico W', 'picow', 'generic-rp2040', 'rp2040-blink'],
+  ['rp2040:rp2040:rpipico2', 'Raspberry Pi Pico 2 (Arm)', 'pico2', 'generic-rp2040', 'rp2040-blink'],
+  ['rp2040:rp2040:rpipico2:arch=riscv', 'Raspberry Pi Pico 2 (RISC-V)', 'pico2-riscv', 'firmware-only', 'rp2040-blink'],
+];
+const STM = [
+  ['STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8', 'STM32F1 Blue Pill', 'f1', 'stm32', 'stm32-f1'],
+  ['STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE', 'STM32F411 Nucleo-64', 'f411', 'firmware-only', 'stm32-canary'],
+];
+const ESP = [
+  ['esp32:esp32:esp32', 'ESP32 (Xtensa classic)', 'classic', 'esp32', 'esp32-canary'],
+  ['esp32:esp32:esp32c3', 'ESP32-C3 (RISC-V)', 'c3', 'esp32c3', 'esp32-canary'],
+  ['esp32:esp32:esp32s3', 'ESP32-S3 (Xtensa)', 's3', 'esp32-s3', 'esp32-canary'],
+  ['esp32:esp32:esp32c6', 'ESP32-C6 (RISC-V)', 'c6', 'esp32-c6', 'esp32-canary'],
+];
+
+const ESP_ASSETS = (() => {
+  const src = fs.readFileSync(path.join(WEB, 'esp32-assets.js'), 'utf8');
+  const m = /export const ESP32_ASSETS = Object\.freeze\((\{[\s\S]*\})\);/.exec(src);
+  if (!m) fail('cannot read esp32-assets.js');
+  return JSON.parse(m[1]);
+})();
+function espAssets(board) {
+  const riscv = board === 'c3' || board === 'c6';
+  const out = [{ key: riscv ? 'rv32-sysroot' : 'x32-sysroot', ...ESP_ASSETS[riscv ? 'rv32-sysroot' : 'x32-sysroot'] }];
+  const overlayKey = board === 'classic' ? 'classic-overlay' : board === 'c3' ? 'c3-overlay' : null;
+  if (overlayKey) out.push({ key: overlayKey, ...ESP_ASSETS[overlayKey] });
+  return out;
+}
+
+const boards = [];
+for (const [fqbn, label, board, mode, demo] of [...AVR, ...RP, ...STM, ...ESP]) {
+  const found = packsByFqbn.get(fqbn) ?? {};
+  const core = found.core ?? null;
+  const pruned = found.pruned ?? null;
+  const family = fqbn.startsWith('STMicroelectronics:stm32:') ? 'stm32'
+    : fqbn.startsWith('arduino:') ? 'avr'
+      : fqbn.startsWith('rp2040:') ? 'rp2040' : 'esp32';
+  const status = core ? 'pack' : 'firmware-only';
+  const evidence = [];
+  if (core) evidence.push(core.path);
+  if (pruned) evidence.push(pruned.path);
+  const b = {
+    fqbn, label, board, family, mode, demo, status,
+    packs: [core, pruned].filter(Boolean),
+    flagsHash: (core ?? pruned)?.flagsHash ?? null,
+    libraryFlagsHash: family === 'stm32'
+      ? (board === 'f1' ? '5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377' : stmFlags)
+      : (core ?? pruned)?.flagsHash ?? null,
+    limits: limitEvidence[fqbn] ?? null,
+    evidence,
+    note: core
+      ? 'Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.'
+      : (fqbn.endsWith('arch=riscv')
+        ? 'Real firmware board (rp2040 core boards.txt menu.arch.riscv), but NO core pack was built for the RISC-V toolchain: simulator-only; compile is refused, no artifact.'
+        : 'Real firmware board with eval/m0 reference evidence, but NO core pack was built: simulator-only; compile is refused, no artifact.'),
+  };
+  if (family === 'esp32') {
+    b.auxPacks = espAssets(board).map((a) => ({
+      key: a.key, url: a.url, bytes: a.bytes, sha256: a.sha256,
+      unpackedSha256: a.unpackedSha256, files: a.files,
+    }));
+    if (board !== 'classic' && board !== 'c3') {
+      b.note += ' No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.';
+    }
+    for (const a of b.auxPacks) {
+      const file = path.join(WEB, 'assets/esp32', `${a.key}.tar.br`);
+      if (fs.existsSync(file)) packFiles[a.key] = { file: rel(file), bytes: a.bytes, sha256: a.sha256, name: a.key };
+    }
+  }
+  boards.push(b);
+}
+// AVR limits from the installed real core's boards.txt (no invented numbers).
+for (const b of boards) {
+  if (b.limits) continue;
+  if (b.fqbn.startsWith('arduino:avr:')) {
+    const key = b.fqbn === 'arduino:avr:uno' ? 'uno'
+      : b.fqbn.includes('nano') ? 'nano.menu.cpu.atmega328old'
+        : b.fqbn.includes('mega') ? 'mega.menu.cpu.atmega2560' : 'leonardo';
+    const file = '/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/boards.txt';
+    if (fs.existsSync(file)) {
+      const text = fs.readFileSync(file, 'utf8');
+      const get = (k) => {
+        const m = new RegExp(`^${k.replace(/\./g, '\\.')}=(\\d+)`, 'm').exec(text);
+        return m ? Number(m[1]) : null;
+      };
+      const flash = get(`${key}.upload.maximum_size`);
+      const ram = get(key.startsWith('mega') ? 'mega.upload.maximum_data_size' : `${key}.upload.maximum_data_size`);
+      if (flash) b.limits = { flash, ram, source: rel(file) };
+    }
+  }
+  if (b.fqbn.startsWith('rp2040:') && b.board === 'pico2-riscv') {
+    const file = '/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/boards.txt';
+    if (fs.existsSync(file)) {
+      const text = fs.readFileSync(file, 'utf8');
+      const m = /^rpipico2\.menu\.flash\.4194304_0\.upload\.maximum_size=(\d+)/m.exec(text);
+      const r = /^rpipico2\.upload\.maximum_ramsize=(\d+)/m.exec(text)
+        ?? /^rpipico2\.menu\.flash\.4194304_0\.upload\.maximum_ramsize=(\d+)/m.exec(text);
+      if (m) b.limits = { flash: Number(m[1]), ram: r ? Number(r[1]) : null, source: rel(file) };
+    }
+  }
+}
+
+// ---- libraries.json: one row per known library per family/flagsHash --------
+const families = [
+  { family: 'avr', hash: 'c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03' },
+  { family: 'rp2040', hash: rpFlags },
+  { family: 'stm32', hash: stmFlags },
+  { family: 'stm32', hash: '5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377' },
+];
+const allNames = new Set([...topNames, ...catalogNames]);
+for (const e of libraryEntries.values()) allNames.add(`${e.name}@${e.version}`);
+const libraries = [];
+for (const { family, hash } of families) {
+  const packed = [...libraryEntries.values()].filter((e) => e.family === family && e.flagsHash === hash);
+  const packedNames = new Set(packed.map((e) => e.name.toLowerCase()));
+  for (const raw of [...allNames].sort()) {
+    const at = raw.lastIndexOf('@');
+    const name = at >= 0 ? raw.slice(0, at) : raw;
+    const version = at >= 0 ? raw.slice(at + 1) : '';
+    const hit = packed.find((e) => e.name.toLowerCase() === name.toLowerCase());
+    libraries.push({
+      key: `${name}@${version}@${family}@${hash}`,
+      name, version: hit?.version ?? version, family, flagsHash: hash,
+      sha256: hit?.sha256 ?? null, bytes: hit?.bytes ?? null,
+      status: hit ? 'packed' : (packedNames.has(name.toLowerCase()) ? 'not-packed' : 'not-applicable'),
+      packKey: hit?.key ?? null,
+      source: hit?.source ?? (topNames.has(raw) || topNames.has(name) ? 'top-50' : 'catalog'),
+    });
+  }
+}
+
+const manifest = {
+  schema: 1,
+  generatedAt: new Date().toISOString(),
+  provenance: 'Generated from main dist/packs, dist/library-store, data/top-50-libraries*.json, eval/m0 reference logs and the installed real cores. No invented FQBN, pack, version or hash.',
+  honesty: 'Compile artifacts only. No engine run, no L2 verification, no family-ready claim.',
+  boards,
+};
+// UI-only overlay (mode/demo/limits/aux packs/pack keys). The authoritative
+// board list, core-pack hashes and 100-row library manifests come from main
+// data/fqbns.json, served by dev-server.mjs at /fqbns.json.
+fs.writeFileSync(path.join(WEB, 'board-runtime.json'), JSON.stringify(manifest, null, 2) + '\n');
+fs.writeFileSync(path.join(WEB, 'libraries.json'), JSON.stringify({
+  schema: 1,
+  provenance: manifest.provenance,
+  entries: libraries,
+}, null, 2) + '\n');
+fs.writeFileSync(path.join(WEB, 'pack-files.json'), JSON.stringify({
+  schema: 1,
+  note: 'Immutable bytes verified by size + sha256 before every fetch. Paths are relative to main.',
+  files: packFiles,
+}, null, 2) + '\n');
+
+// ---- demos.js: sources copied from real eval/m0 sketches / existing demos ---
+function text(file) {
+  if (!fs.existsSync(file)) fail(`missing demo source ${rel(file)}`);
+  return fs.readFileSync(file, 'utf8');
+}
+const bigfirmware = text(path.join(WEB, 'bigfirmware.js'));
+function exportValue(name) {
+  const m = new RegExp(`export const ${name} = \`([\\s\\S]*?)\`;`).exec(bigfirmware);
+  if (!m) fail(`missing ${name} in bigfirmware.js`);
+  return m[1];
+}
+const DEMOS = {
+  'avr-big': {
+    label: 'AVR Uno · big firmware (8 real library packs)',
+    source: exportValue('BIG_SKETCH'),
+    from: 'web/bigfirmware.js (mirrors eval/m0/avr/biglibs.json canary)',
+  },
+  'avr-canary': {
+    label: 'AVR · Blink + Serial canary',
+    // arduino-cli injects Arduino.h into .ino files; the in-page plan-driven
+    // compile does not, so the same canary needs that single core header.
+    source: '#include <Arduino.h>\n' + text(path.join(EVAL, 'm0/avr/sketch/sketch.ino')),
+    from: 'eval/m0/avr/sketch/sketch.ino + core Arduino.h (no upstream edit)',
+  },
+  'rp2040-blink': {
+    label: 'RP2040 · Blink (real core pack)',
+    source: exportValue('RP2040_SKETCH'),
+    from: 'web/bigfirmware.js (RP2040 core-only blink)',
+  },
+  'stm32-f1': {
+    label: 'STM32F1 Blue Pill · Blink + Serial canary',
+    source: exportValue('STM32_SKETCH'),
+    from: 'eval/m0/stm32/f1/sketch/sketch.ino',
+  },
+  'stm32-canary': {
+    label: 'STM32F411 · Blink + Serial canary',
+    source: text(path.join(EVAL, 'm0/stm32/sketch/sketch.ino')),
+    from: 'eval/m0/stm32/sketch/sketch.ino',
+  },
+  'esp32-canary': {
+    label: 'ESP32 · self-contained canary',
+    source: exportValue('ESP32_SKETCH'),
+    from: 'eval/m0/esp32/sketch/sketch.ino',
+  },
+};
+const demoText = `// GENERATED by web/build-manifests.mjs — real canary/biglibs sketches only.\n`
+  + `export const DEMOS = ${JSON.stringify(DEMOS, null, 2)};\n`
+  + `export const CUSTOM_DEMO = {\n`
+  + `  label: 'Custom · editable sketch',\n`
+  + `  source: '// Write your own sketch.\\n#include <Arduino.h>\\n\\nvoid setup() {\\n  pinMode(LED_BUILTIN, OUTPUT);\\n}\\n\\nvoid loop() {\\n  digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN));\\n  delay(500);\\n}\\n',\n`
+  + `  from: 'user input',\n};\n`;
+fs.writeFileSync(path.join(WEB, 'demos.js'), demoText);
+
+console.log(`generated ${boards.length} FQBNs, ${Object.keys(packFiles).length} pack files, ${libraries.length} library rows, ${Object.keys(DEMOS).length} demos`);
+for (const b of boards) console.log(`  ${b.status.padEnd(14)} ${b.fqbn} ${b.packs.map(p => `${p.kind}:${p.bytes}B`).join(' ')}`);

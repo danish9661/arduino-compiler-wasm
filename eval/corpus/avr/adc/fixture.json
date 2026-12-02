@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "family": "avr",
+  "fqbn": "arduino:avr:uno",
+  "sketch": "adc",
+  "path": "eval/corpus/avr/adc/sketch.ino",
+  "needles": [],
+  "status": "pending",
+  "level": "L2",
+  "verdict": null,
+  "evidence": { "serial": null, "telemetry": null, "engineRun": false },
+  "reason": "The only ADC needle in the canonical vocabulary is F1ADC_VAL:, which belongs to stm32 F1 (eval/fixtures/needles.json quotedTokens/familyOverrides.stm32); familyOverrides.avr has no ADC needle. plan §9.2 asserts guest value equals host-injected voltage (+/-1 LSB), not a named needle. No needle name is invented."
+}

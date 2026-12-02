@@ -1,0 +1,116 @@
+{
+  "kind": "pack-local-lld-overlay",
+  "board": "esp32:esp32:esp32s3",
+  "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+  "source": {
+    "installedPath": "/home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/qio_qspi/sections.ld",
+    "installedBytes": 99484,
+    "installedSha256": "82fe0db9fd6b0378a5b137bd7ad2b6dbfb2478edd5bd3e4ef6ffcb57793c27b8",
+    "packPath": "/home/danish1075/Pictures/wasm-compiler/dist/packs/libs/esp32/esp32-esp32-esp32s3/Wire/3.3.10/cb661e7bf54c/pack.tar.br",
+    "packSha256": "24e6de490e46cc634ba02bda5009e0fc19d14f9a978c837bbc0a00e9a7d4901e",
+    "packMember": "lnk/sections.ld",
+    "packMemberBytes": 99484,
+    "packMemberSha256": "82fe0db9fd6b0378a5b137bd7ad2b6dbfb2478edd5bd3e4ef6ffcb57793c27b8"
+  },
+  "transform": {
+    "reason": "pack-local, deterministic; NOT a real IDF file. Four lld semantic differences: GNU-ld-relative vector offsets, clang .init_array orphan, .dtors orphan, intentional extern_ram/drom VMA overlap, plus vector literal reach.",
+    "references": [
+      "main eval/m0/esp32/link-lld/esp32-l1/sections.ld (classic vector offsets, .dtors, .vector_literals)",
+      "main eval/m0/esp32/link-lld/c3-parity/sections.ld (real C3 IDF .init_array construct)",
+      "core pack lnk/memory.ld:94-98 (documented shared extern_ram_seg/drom0_0_seg bus)"
+    ],
+    "changeCount": 16,
+    "changes": [
+      {
+        "why": "section-relative vector offset (LLVM issue 40514)",
+        "from": "    . = 0x0;",
+        "to": "    . = _iram_start;"
+      },
+      {
+        "why": "section-relative vector offset (LLVM issue 40514)",
+        "from": "    . = 0x180;",
+        "to": "    . = _iram_start + 0x180;"
+      },
+      {
+        "why": "section-relative vector offset (LLVM issue 40514)",
+        "from": "    . = 0x1c0;",
+        "to": "    . = _iram_start + 0x1c0;"
+      },
+      {
+        "why": "section-relative vector offset (LLVM issue 40514)",
+        "from": "    . = 0x200;",
+        "to": "    . = _iram_start + 0x200;"
+      },
+      {
+        "why": "section-relative vector offset (LLVM issue 40514)",
+        "from": "    . = 0x240;",
+        "to": "    . = _iram_start + 0x240;"
+      },
+      {
+        "why": "section-relative vector offset (LLVM issue 40514)",
+        "from": "    . = 0x280;",
+        "to": "    . = _iram_start + 0x280;"
+      },
+      {
+        "why": "section-relative vector offset (LLVM issue 40514)",
+        "from": "    . = 0x2c0;",
+        "to": "    . = _iram_start + 0x2c0;"
+      },
+      {
+        "why": "section-relative vector offset (LLVM issue 40514)",
+        "from": "    . = 0x300;",
+        "to": "    . = _iram_start + 0x300;"
+      },
+      {
+        "why": "section-relative vector offset (LLVM issue 40514)",
+        "from": "    . = 0x340;",
+        "to": "    . = _iram_start + 0x340;"
+      },
+      {
+        "why": "section-relative vector offset (LLVM issue 40514)",
+        "from": "    . = 0x3C0;",
+        "to": "    . = _iram_start + 0x3C0;"
+      },
+      {
+        "why": "section-relative vector offset (LLVM issue 40514)",
+        "from": "    . = 0x400;",
+        "to": "    . = _iram_start + 0x400;"
+      },
+      {
+        "why": "keep clang .init_array in __init_array_start (C3 real-script construct)",
+        "from": "    KEEP (*(EXCLUDE_FILE (*crtend.* *crtbegin.*) .ctors SORT(.ctors.*)))",
+        "to": "    KEEP (*(EXCLUDE_FILE (*crtend.* *crtbegin.*) .ctors SORT(.ctors.*)))\n    KEEP (*(EXCLUDE_FILE (*crtend.* *crtbegin.*) .init_array))"
+      },
+      {
+        "why": "discard .dtors (classic overlay precedent)",
+        "from": "  /DISCARD/ :\n  {\n   *(.fini)\n   *(.eh_frame_hdr)\n  }",
+        "to": "  /DISCARD/ :\n  {\n   *(.fini)\n   *(.dtors)\n   *(.eh_frame_hdr)\n  }"
+      },
+      {
+        "why": "remove unused NOLOAD dummy overlapping drom0_0_seg",
+        "from": "  .ext_ram.dummy (NOLOAD):\n  {\n    . = ORIGIN(extern_ram_seg);\n    . = . + (_rodata_reserved_end - _flash_rodata_dummy_start);\n    . = ALIGN (0x10000);\n  } > extern_ram_seg\n",
+        "to": ""
+      },
+      {
+        "why": "vector literal pool before .iram0.vectors + 1 KiB VECBASE padding",
+        "from": "  .iram0.vectors :\n  {",
+        "to": "  .vector_literals :\n  {\n    *(.*Vector.literal)\n    . = ALIGN(0x400);\n  } > iram0_0_seg\n  .iram0.vectors :\n  {"
+      },
+      {
+        "why": "remove in-section literal input moved to .vector_literals",
+        "from": "    KEEP(*(._invalid_pc_placeholder.text));\n    *(.*Vector.literal)\n",
+        "to": "    KEEP(*(._invalid_pc_placeholder.text));\n"
+      }
+    ]
+  },
+  "output": {
+    "packUrl": "/packs/esp32/s3-overlay.tar.br",
+    "brBytes": 11722,
+    "brSha256": "f84bd1aa39168249d67b47100bb5389d9fab3156dc6dd199abbecad72901bbc2",
+    "tarBytes": 101376,
+    "tarSha256": "57e394d0b8ee480d6958a99e2333882cdfa8c522d13ecd02a685b6c71b0b13bc",
+    "member": "lnk/sections.ld",
+    "memberBytes": 99600,
+    "memberSha256": "d76d24db6ed2c9c13661f8d2ffed85e6011f58014b2afbc4ae55678e7b66363e"
+  }
+}

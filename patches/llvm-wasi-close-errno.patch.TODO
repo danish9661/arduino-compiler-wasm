@@ -1,0 +1,44 @@
+PROVENANCE NOTE (the .TODO is resolved; this file is kept as the audit trail)
+============================================================================
+
+patches/llvm-wasi-close-errno.patch
+  sha256: a32be01312ca94ca48c52cbb97e68dabf116e1c94586c89c24eca9568062b256
+  bytes:  491
+  content: one hunk on llvm/lib/Support/Unix/Process.inc, adding
+           `errno = 0;` at the top of the existing `#if defined(__wasi__)`
+           branch of `Process::SafelyCloseFileDescriptor()`.
+
+Derivation (honest): the fix was derived locally from patch #1's own WASI
+branch, which introduces:
+
+    std::error_code Process::SafelyCloseFileDescriptor(int FD) {
+    #if defined(__wasi__)
+      ::close(FD);
+      return errnoAsErrorCode();
+    #else
+
+plus the documented failure mode in plan.md §5.1 ("clean writes fail with
+IO failure on output stream" because WASI close() does not reset errno).
+The source URL for the upstream patch could not be retrieved (GitHub/Codeberg
+YoWASP history and GitHub repo searches were all checked on 2026-11-27), so no upstream URL/author is claimed for this diff.
+
+Verified by dry-run against the exact pinned tag on 2026-11-27:
+  upstream file fetched from
+    https://raw.githubusercontent.com/espressif/llvm-project/esp-22.1.4_20260825/llvm/lib/Support/Unix/Process.inc
+    sha256 e02af6f2a8bd8e638eacdb66c126ea594bd4621cfdd3c9a8778cfae6177684c9
+  1. patch #1 (sha256 7e8382ae…) applied with `patch -p1 --dry-run`:
+       Hunk #3 "succeeded at 250 (offset -7 lines)" for Process.inc.
+  2. patch #2 applied with `patch -p1 --dry-run` **after** patch #1:
+       "Hunk #1 succeeded at 260 with fuzz 2 (offset -5 lines)".
+  3. Both also verified in a clean throwaway git repo with
+     `git apply --check` / `git apply` (exit 0 for both, no fuzz needed).
+  Final source contains:
+    #if defined(__wasi__)
+      errno = 0; // WASI close() may leave errno stale; reset before reading it.
+      ::close(FD);
+      return errnoAsErrorCode();
+    #else
+
+The hunk header uses the line numbers supplied in the handoff; the tools
+tolerated the offsets as expected. No core/library source in this worktree was
+edited — the verification used a scratch copy under .build/ and /tmp/opencode.

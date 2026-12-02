@@ -1,0 +1,63 @@
+{
+  "cli": "Wokwi CLI 0.29.1 (0aa185144b92)",
+  "needle": "M0_ESP32_CANARY",
+  "timeout_ms": 30000,
+  "command": "wokwi-cli <project-dir> --timeout 30000 --serial-log-file <project-dir>/serial.txt",
+  "note": "simulator_exit 42 is the CLI timeout (no --expect-text was used); L2 pass is determined by the needle in serial.txt. Firmware sha256 is identical before and after every run.",
+  "boards": [
+    {
+      "board": "esp32-c3",
+      "part": "board-esp32-c3-devkitm-1",
+      "fqbn": "esp32:esp32:esp32c3",
+      "firmware": "sketch.ino.bin",
+      "bytes": 298880,
+      "sha256_before": "0d7edbce62147b1f14a24f5533971bc4472640ed5e789d96dc0c2518696136d6",
+      "sha256_after": "0d7edbce62147b1f14a24f5533971bc4472640ed5e789d96dc0c2518696136d6",
+      "simulator_exit": 42,
+      "needle_count": 27,
+      "lint": "exit 0; one info: undocumented part type",
+      "result": "pass"
+    },
+    {
+      "board": "esp32-s3",
+      "part": "board-esp32-s3-devkitc-1",
+      "fqbn": "esp32:esp32:esp32s3",
+      "firmware": "sketch.ino.bin",
+      "bytes": 313856,
+      "sha256_before": "f228cd9c6a362ec39b34b6e40abd7a52fa8468305d44a7ec8a59794f050d0688",
+      "sha256_after": "f228cd9c6a362ec39b34b6e40abd7a52fa8468305d44a7ec8a59794f050d0688",
+      "simulator_exit": 42,
+      "needle_count": 28,
+      "lint": "exit 0; one info: undocumented part type",
+      "setup_note": "requires explicit UART connections esp:TX -> $serialMonitor:RX and esp:RX -> $serialMonitor:TX",
+      "result": "pass"
+    },
+    {
+      "board": "esp32-c6",
+      "part": "board-esp32-c6-devkitc-1",
+      "fqbn": "esp32:esp32:esp32c6",
+      "firmware": "sketch.ino.bin",
+      "bytes": 276272,
+      "sha256_before": "894378ccfbee2e763774b196b37b25d30aab66d4fe31aedb06a39f8ac5a5f49b",
+      "sha256_after": "894378ccfbee2e763774b196b37b25d30aab66d4fe31aedb06a39f8ac5a5f49b",
+      "simulator_exit": 42,
+      "needle_count": 27,
+      "lint": "exit 0; one info: undocumented part type",
+      "result": "pass"
+    },
+    {
+      "board": "esp32-p4",
+      "part": "board-esp32-p4-preview",
+      "fqbn": "esp32:esp32:esp32p4",
+      "firmware": "sketch.ino.bin",
+      "bytes": 313984,
+      "sha256_before": "6e297d095d6d2f50b03a01597e009de21a018cd99704d40de922ef1d4281ecab",
+      "sha256_after": "6e297d095d6d2f50b03a01597e009de21a018cd99704d40de922ef1d4281ecab",
+      "simulator_exit": 42,
+      "needle_count": 27,
+      "lint": "exit 0; one info: undocumented part type",
+      "setup_note": "requires chipRevision='1.0' and explicit UART connections esp:TX/esp:RX to the serial monitor; default chipRevision 3.1 boots ROM but never reaches loop()",
+      "result": "pass"
+    }
+  ]
+}

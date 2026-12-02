@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "task": "D5 tier 2 — github:owner/repo@<sha>",
+  "verdict": "pass",
+  "cases": {
+    "node": 39,
+    "browser": 10,
+    "contract": 9
+  },
+  "passed": {
+    "node": 39,
+    "browser": 10,
+    "contract": 9
+  },
+  "workingEndpoint": "https://raw.githubusercontent.com/<owner>/<repo>/<sha>/<path> (ACAO: *)",
+  "blockedEndpoints": [
+    "https://api.github.com/repos/<owner>/<repo>/tarball/<sha> → 302 → codeload.github.com (ACAO: https://render.githubusercontent.com only)",
+    "https://codeload.github.com/<owner>/<repo>/tar.gz/<sha> (same wrong ACAO)"
+  ],
+  "apiEndpointsAuthoringOnly": [
+    "commits/<ref> → immutable SHA",
+    "git/trees/<sha>?recursive=1 (CORS *)"
+  ],
+  "pinnedLibraries": [
+    {
+      "manifestEntry": "github:adafruit/Adafruit_SSD1306@67dee7c809a9b1442362f1ba331cf4105e222526",
+      "resolvedFromRef": "Adafruit_SSD1306:master",
+      "name": "Adafruit SSD1306",
+      "version": "2.5.18",
+      "depends": [
+        "Adafruit GFX Library"
+      ],
+      "arch": [
+        "*"
+      ],
+      "fileCount": 5,
+      "bytes": 70733,
+      "treeSha256": "44bad7790ea6fa2d70f8530f93743294744d61b2167b2aa08a341e19fbdb83ae"
+    },
+    {
+      "manifestEntry": "github:adafruit/Adafruit-GFX-Library@249bc2b105bdeb0022f7e4762e77a38e94aa0d7b",
+      "resolvedFromRef": "Adafruit-GFX-Library:master",
+      "name": "Adafruit GFX Library",
+      "version": "2.0.0",
+      "depends": [
+        "Adafruit BusIO"
+      ],
+      "arch": [
+        "*"
+      ],
+      "fileCount": 81,
+      "bytes": 2202753,
+      "treeSha256": "7f833fd2ca459d5c737db339b01fd55739ee71b97029fcb8770cf42ec81e205d"
+    },
+    {
+      "manifestEntry": "github:adafruit/Adafruit_BusIO@3b8364267c3ee6e16bad91bc2101aefbd5b5915f",
+      "resolvedFromRef": "Adafruit_BusIO:master",
+      "name": "Adafruit BusIO",
+      "version": "1.17.4",
+      "depends": [],
+      "arch": [
+        "*"
+      ],
+      "fileCount": 11,
+      "bytes": 53898,
+      "treeSha256": "d40e734bf6a124b37e926de14fb66c3b4de31203e332a0bf8e15a9827523ef9d"
+    }
+  ],
+  "browserMeasurement": {
+    "origin": "http://127.0.0.1:46359",
+    "executablePath": "/usr/bin/google-chrome",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+    "fetchCount": 97,
+    "resolutionMs": 8757,
+    "order": [
+      "Adafruit SSD1306",
+      "Adafruit GFX Library",
+      "Adafruit BusIO"
+    ],
+    "libraries": [
+      {
+        "sha": "67dee7c809a9b1442362f1ba331cf4105e222526",
+        "fileCount": 5,
+        "bytes": 70733,
+        "treeSha256": "44bad7790ea6fa2d70f8530f93743294744d61b2167b2aa08a341e19fbdb83ae",
+        "treeSha256Recomputed": "44bad7790ea6fa2d70f8530f93743294744d61b2167b2aa08a341e19fbdb83ae",
+        "match": true
+      },
+      {
+        "sha": "249bc2b105bdeb0022f7e4762e77a38e94aa0d7b",
+        "fileCount": 81,
+        "bytes": 2202753,
+        "treeSha256": "7f833fd2ca459d5c737db339b01fd55739ee71b97029fcb8770cf42ec81e205d",
+        "treeSha256Recomputed": "7f833fd2ca459d5c737db339b01fd55739ee71b97029fcb8770cf42ec81e205d",
+        "match": true
+      },
+      {
+        "sha": "3b8364267c3ee6e16bad91bc2101aefbd5b5915f",
+        "fileCount": 11,
+        "bytes": 53898,
+        "treeSha256": "d40e734bf6a124b37e926de14fb66c3b4de31203e332a0bf8e15a9827523ef9d",
+        "treeSha256Recomputed": "d40e734bf6a124b37e926de14fb66c3b4de31203e332a0bf8e15a9827523ef9d",
+        "match": true
+      }
+    ],
+    "corsConsoleEvidence": [
+      "Access to fetch at 'https://codeload.github.com/adafruit/Adafruit_SSD1306/legacy.tar.gz/67dee7c809a9b1442362f1ba331cf4105e222526' (redirected from 'https://api.github.com/repos/adafruit/Adafruit_SSD1306/tarball/67dee7c809a9b1442362f1ba331cf4105e222526') from origin 'http://127.0.0.1:46359' has been blocked by CORS policy: The 'Access-Control-Allow-Origin' header has a value 'https://render.githubusercontent.com' that is not equal to the supplied origin. Have the server send the header with a valid value.",
+      "Access to fetch at 'https://codeload.github.com/adafruit/Adafruit_SSD1306/tar.gz/67dee7c809a9b1442362f1ba331cf4105e222526' from origin 'http://127.0.0.1:46359' has been blocked by CORS policy: The 'Access-Control-Allow-Origin' header has a value 'https://render.githubusercontent.com' that is not equal to the supplied origin. Have the server send the header with a valid value."
+    ],
+    "failureCase": {
+      "name": "LibraryGithubError",
+      "code": "GITHUB_HTTP",
+      "message": "github:adafruit/Adafruit_SSD1306@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: HTTP 404  fetching https://raw.githubusercontent.com/adafruit/Adafruit_SSD1306/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/Adafruit_SSD1306.cpp",
+      "details": {
+        "owner": "adafruit",
+        "repo": "Adafruit_SSD1306",
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit_SSD1306/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/Adafruit_SSD1306.cpp",
+        "status": 404,
+        "statusText": ""
+      }
+    }
+  },
+  "tierOrder": [
+    "catalog",
+    "local-store",
+    "github-sha",
+    "zip (other lane)"
+  ],
+  "combinedOrder": [
+    "EEPROM",
+    "Servo",
+    "Adafruit SSD1306",
+    "Adafruit GFX Library",
+    "Adafruit BusIO"
+  ],
+  "mainReadOnlySha256": {
+    "packs/library-resolve.mjs": "e8f98a4d6de9092b31252f20860ea0a347a73009659098758e42589b977caf43",
+    "packs/library-store.mjs": "e271a3b5889b3cb3cafaf0ec2c264355128dfa37515a8cb0db4fbaa6e36134f5",
+    "docs/avr-library-tiers.md": "2ab17a271c333abf12e58d6e4500da51aaa9f5915a4b9c668a22917e687c25df"
+  },
+  "limitations": [
+    "No in-page compile/L2 evidence; verified=false and ready=false unchanged.",
+    "Archive endpoints are CORS-blocked; only per-file raw source is used.",
+    "Unauthenticated GitHub API rate limit 60/hour applies to authoring only.",
+    "ZIP tier is owned by another lane; unavailable resolver is a named error.",
+    "No runtime server: the Playwright server is a static test-file server only."
+  ],
+  "reports": {
+    "node": "packs/github-tier-node-report.json",
+    "browser": "packs/github-tier-browser-report.json",
+    "contract": "packs/github-tier-contract-report.json",
+    "authoring": "packs/github-authoring-report.json",
+    "doc": "docs/github-tier.md"
+  }
+}

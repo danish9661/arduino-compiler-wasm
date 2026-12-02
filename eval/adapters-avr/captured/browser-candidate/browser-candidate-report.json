@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "verdict": null,
+  "level": "evidence",
+  "provenance": "real browser UI compile (arduino:avr:uno) -> avr8js execution; HEX derived from browser ELF via arduino:avr avr-objcopy",
+  "source": {
+    "path": "eval/adapters/browser-candidate/sketch.ino",
+    "sha256": "e6f1e2cc992d36c1e9aa9ebb7d0f0e00036a3e6b27fa62c51bdd94082959d7e1",
+    "text": "// Browser-built AVR L2 canary (unique marker forces a fresh browser compile).\n// BROWSER-CANDIDATE-L2-AVR\n// Every function is declared before use (prototype pass is M1 work).\n\nconst int LED_PIN = 13;\nunsigned long counter = 0;\n\nvoid setup();\nvoid loop();\nvoid blink_once();\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(9600);\n  Serial.println(F(\"AVR-M0-CANARY\"));\n}\n\nvoid loop() {\n  blink_once();\n  counter++;\n  Serial.print(F(\"TICK \"));\n  Serial.println(counter);\n  delay(200);\n}\n\nvoid blink_once() {\n  digitalWrite(LED_PIN, HIGH);\n  delay(200);\n  digitalWrite(LED_PIN, LOW);\n}\n"
+  },
+  "browserBuild": {
+    "url": "real browser UI at http://127.0.0.1:8791/",
+    "fqbn": "arduino:avr:uno",
+    "artifactName": "uno.elf",
+    "artifactSha256": "793059d963f62d30b2302f0b860afc538acca055a268e210f2fa4160608c9dd9",
+    "artifactSha256ReportedByUI": "793059d963f62d30b2302f0b860afc538acca055a268e210f2fa4160608c9dd9",
+    "artifactSize": 19796
+  },
+  "emulator": {
+    "name": "avr8js",
+    "version": "0.21.0",
+    "path": "/home/danish1075/Documents/simulator/openhw-studio-emulator/node_modules/avr8js"
+  },
+  "execution": {
+    "artifactPath": "eval/adapters/browser-candidate/browser-canary.elf",
+    "artifactSha256Before": "793059d963f62d30b2302f0b860afc538acca055a268e210f2fa4160608c9dd9",
+    "artifactSha256After": "793059d963f62d30b2302f0b860afc538acca055a268e210f2fa4160608c9dd9",
+    "hexPath": "eval/adapters/browser-candidate/browser-canary.hex",
+    "hexSha256": "dc74520191e29bc9b8f29b306c00985ec0a4a88a131ec3d4492de0d7a2592d59",
+    "cycles": 8000002,
+    "simulatedMs": 500,
+    "uartBaud": 9615,
+    "uartBytes": 23,
+    "ledTransitions": 3
+  },
+  "needle": {
+    "token": "AVR-M0-CANARY",
+    "presentInRealSerial": true,
+    "writtenAs": {
+      "AVR-M0-CANARY": true
+    }
+  },
+  "evidence": {
+    "serial": "eval/adapters/captured/browser-candidate/evidence/serial.txt",
+    "telemetry": "eval/adapters/captured/browser-candidate/evidence/telemetry.json",
+    "needles": "eval/adapters/captured/browser-candidate/evidence/needles.json"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-01T04:58:48.090Z",
+  "pass": 5,
+  "total": 5,
+  "results": [
+    {
+      "name": "esp32-cli-hashes",
+      "command": "node eval/verify-esp32-cli.mjs",
+      "exit": 0,
+      "tail": "  sketch.ino.bin: ad2c12d2511f7c01f9fd870a0a45b4d601a1fe2940393a70761c12ab4b1a90a2 == ad2c12d2511f7c01f9fd870a0a45b4d601a1fe2940393a70761c12ab4b1a90a2\n  sketch.ino.merged.bin: aecd0e1e5694087a202427fc44304ae013eb4f3b264d7f3637ddc2fe7c6fccb8 == aecd0e1e5694087a202427fc44304ae013eb4f3b264d7f3637ddc2fe7c6fccb8\n\n4/4 boards deterministic; golden regenerated; wrote eval/verify-esp32-cli.json"
+    },
+    {
+      "name": "github-library-tier",
+      "command": "node packs/test-library-github.mjs",
+      "exit": 0,
+      "tail": "PASS tree listing via API\nPASS published per-file sha256 matches fixture bytes\n\n39/39 passed; wrote packs/github-tier-node-report.json"
+    },
+    {
+      "name": "gcc-library-fallback",
+      "command": "node --test packs/test-gcc-fallback.mjs",
+      "exit": 0,
+      "tail": "# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 3167.922607"
+    },
+    {
+      "name": "pico2-rv32",
+      "command": "node packs/test-pico2-rv32.mjs",
+      "exit": 0,
+      "tail": "PASS L2 is not claimed and ready stays false\nPASS only one core pack directory exists (no stale hash)\n\n43/43 cases passed; verdict=pass"
+    },
+    {
+      "name": "board-extra",
+      "command": "node packs/test-board-extra.mjs",
+      "exit": 0,
+      "tail": "PASS all three FQBNs were checked exactly once\nPASS no L2 or ready=true evidence file in the board-extra eval tree — attiny85-seam.json, f401-seam.json, f429-seam.json\n\n55/55 cases passed; {\"measuredL1\":3,\"verifiedPacks\":3,\"namedBlockers\":0,\"manifestRows\":300,\"fqbnCount\":3}"
+    }
+  ]
+}

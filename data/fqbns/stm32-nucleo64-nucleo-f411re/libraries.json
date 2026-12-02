@@ -1,0 +1,2255 @@
+{
+  "schema": 1,
+  "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+  "family": "stm32",
+  "board": "NUCLEO_F411RE (Nucleo_64)",
+  "count": 100,
+  "generatedAt": "2026-11-28T08:53:54.098Z",
+  "source": "data/top-100-libraries.json canonical order; packed rows are real, offline-verified packs built in the pack100-stm worktree; failures keep named reasons.",
+  "canonicalManifest": "data/top-100-libraries.json",
+  "fqbnRegistry": "data/fqbns.json",
+  "coreVersion": "2.12.0",
+  "coreFlagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+  "statuses": [
+    "packed",
+    "installable-not-packed",
+    "not-applicable-to-family"
+  ],
+  "counts": {
+    "packed": 66,
+    "installable-not-packed": 16,
+    "not-applicable-to-family": 18
+  },
+  "note": "Evaluation manifest only. No L2/ready claim. A packed row is backed by a real pack.tar.br with recomputed sha256/bytes and the FQBN flagsHash; it is not a browser download.",
+  "rows": [
+    {
+      "rank": 1,
+      "name": "EEPROM",
+      "status": "packed",
+      "pack": {
+        "path": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/eeprom/2.0.1/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/eeprom/2.0.1/7cea0993/pack.tar.br",
+        "sha256": "3efe762cbe884a1b30b7218ece4c96c54848834c595fb85e8b3fed2af0b0b60c",
+        "bytes": 5819,
+        "version": "2.0.1",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "c6e97791983a7b5d1fcd98219e7be4fc78e4cf7a3878afa3978cf4e51ac93ad9",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/eeprom/2.0.1/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "2.0.1",
+        "objects": 1,
+        "objectSha256": "893b6549f637581653d5f95ad78ba8ddbe7208bc1855d9180972d9106127714c",
+        "objectPath": "obj/EEPROM/utility/stm32_eeprom.c.o",
+        "rebuiltFrom": "dist/stm32-libs/stm32/eeprom/2.0.1/7cea0993/pack.tar.br"
+      }
+    },
+    {
+      "rank": 2,
+      "name": "HID",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "AVR USB HID library; STM32 HID lives in the core USBDevice library, not this AVR library."
+    },
+    {
+      "rank": 3,
+      "name": "SoftwareSerial",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/stm32-libs/stm32/softwareserial/1.0.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/stm32-libs/stm32/softwareserial/1.0.0/7cea0993/pack.tar.br",
+        "sha256": "a909c31fab602279a138b97d8cb4d2bea6a21bdf3c52c06a6af6d0c7c3ad0c6e",
+        "bytes": 6409,
+        "version": "1.0.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "ef6aea098b7da39dd221996b3e0603bf498d405871e4b2752d4827402a6f047a",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/softwareserial/1.0.0/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "1.0.0"
+      },
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 4,
+      "name": "SPI",
+      "status": "packed",
+      "pack": {
+        "path": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/spi/1.1.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/spi/1.1.0/7cea0993/pack.tar.br",
+        "sha256": "a84c0566b6a86743eb3dc5be40e40f6897545983a755949c33be4e4138175968",
+        "bytes": 7723,
+        "version": "1.1.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "474681f66027bb398e853ec96c4b9d6faf5a4e5be32091eaab4c94ad7b3c6e05",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/spi/1.1.0/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "1.1.0",
+        "objects": 2
+      }
+    },
+    {
+      "rank": 5,
+      "name": "Wire",
+      "status": "packed",
+      "pack": {
+        "path": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/wire/1.0.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/wire/1.0.0/7cea0993/pack.tar.br",
+        "sha256": "e3d5ba8026ae7ea460652f14dac6533971b8b37fe26b0c9af3acedeedcf41f5d",
+        "bytes": 10773,
+        "version": "1.0.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "97a7d92f9898945af92d6330c81a9344ef160604c5916bbc49ef817defeb6658",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/wire/1.0.0/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "1.0.0",
+        "objects": 2
+      }
+    },
+    {
+      "rank": 6,
+      "name": "Servo",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/stm32-libs/stm32/servo/1.1.2/7cea0993/pack.tar.br",
+        "repoPath": "dist/stm32-libs/stm32/servo/1.1.2/7cea0993/pack.tar.br",
+        "sha256": "2f149e7485e87078cf5d616827b522546346f5850fd5bba12017d9dbfb79ab06",
+        "bytes": 5679,
+        "version": "1.1.2",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "e57508901d7798f37cf2e1b0abe7055d9caa074fb3693eadcb81dfbfbb912c2d",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/servo/1.1.2/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "1.1.2"
+      },
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 7,
+      "name": "LiquidCrystal",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/liquidcrystal/1.0.7/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/liquidcrystal/1.0.7/7cea0993/pack.tar.br",
+        "sha256": "c2170dcf2be402f5ddf091bac82e3ff768fef0c28cfca47cbfd837fa892a7d20",
+        "bytes": 5099,
+        "version": "1.0.7",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "f7b14c42afbbdcfbe66073e6ef1e4cbaa03f5d11f52f9ab91c916b6ccac38434",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "LiquidCrystal-1.0.7.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 8,
+      "name": "Stepper",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/stepper/1.1.3/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/stepper/1.1.3/7cea0993/pack.tar.br",
+        "sha256": "25c04489bb16cdb473d6a1d0f6ed525b61065afcbae9b302edcc2d51f8548084",
+        "bytes": 4272,
+        "version": "1.1.3",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "85e91305a7c2a853ce9201d8261f150241be8c840d05a9adaff78412dcf66f7e",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Stepper-1.1.3.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 9,
+      "name": "SD",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/stm32-libs/stm32/sd/1.3.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/stm32-libs/stm32/sd/1.3.0/7cea0993/pack.tar.br",
+        "sha256": "75c17dc60847cf03e25f43a6c4d38b372ab676b1beac0cb81dfd52ed17dcfb59",
+        "bytes": 42175,
+        "version": "1.3.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "90d52f7006121de77c546aaeff85dc08b9794507338dbaaa902c2470a7d1948f",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/sd/1.3.0/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "1.3.0"
+      },
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 10,
+      "name": "FastLED",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/fastled/3.10.10/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/fastled/3.10.10/7cea0993/pack.tar.br",
+        "sha256": "24060fb99a181a63be795cac791a4a8c6b4be93a21f1dac3d57565286827a939",
+        "bytes": 3744621,
+        "version": "3.10.10",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 36,
+        "headers": 2568,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "ec3042d0a80529ecc1331b9f08b7590f21411093c409995186d82087befb2175",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "FastLED-3.10.10.zip"
+      },
+      "reason": "Real library pack: 36 GCC object(s), 2568 verbatim header(s); installed arduino-cli@3.10.10, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 11,
+      "name": "Adafruit NeoPixel",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/stm32-libs/stm32/adafruitneopixel/1.15.5/7cea0993/pack.tar.br",
+        "repoPath": "dist/stm32-libs/stm32/adafruitneopixel/1.15.5/7cea0993/pack.tar.br",
+        "sha256": "fa9cb9cbae5807e8617479468acc38a2764842869d7e13d941a44d11a472f6fe",
+        "bytes": 13347,
+        "version": "1.15.5",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "fe8383260d4510e37b9d4e1464efad8eb97200001b0733b6aad78e96c0ec516f",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/adafruitneopixel/1.15.5/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "1.15.5"
+      },
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 12,
+      "name": "Adafruit GFX Library",
+      "status": "packed",
+      "pack": {
+        "path": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitgfxlibrary/2.0.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitgfxlibrary/2.0.0/7cea0993/pack.tar.br",
+        "sha256": "208d8950d9aa62e31b4b983bd9d4d48a8d032b8fef56a534c608b1a9d62bc7c6",
+        "bytes": 233492,
+        "version": "2.0.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "75d9bcf4559449e75bf0b926087847598eeb68d6654911feb2fe20ced5c280bc",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/adafruitgfxlibrary/2.0.0/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "2.0.0",
+        "objects": 4
+      }
+    },
+    {
+      "rank": 13,
+      "name": "Adafruit SSD1306",
+      "status": "packed",
+      "pack": {
+        "path": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitssd1306/2.5.17/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitssd1306/2.5.17/7cea0993/pack.tar.br",
+        "sha256": "2d8bbfbb64a10a02f30be5689172a6298a9268da8958c7fd9939ec52fef78007",
+        "bytes": 11533,
+        "version": "2.5.17",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "79aa388a2581933e55cf065392d1c84d8e617afea7f4f3b6f9bd51f32aadeeab",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/adafruitssd1306/2.5.17/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "2.5.17",
+        "objects": 1
+      }
+    },
+    {
+      "rank": 14,
+      "name": "Adafruit BusIO",
+      "status": "packed",
+      "pack": {
+        "path": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitbusio/1.17.4/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitbusio/1.17.4/7cea0993/pack.tar.br",
+        "sha256": "fff8ec1e82edfacb22570664048de9e14c7c1788472e100f9be68cc2a9c9481a",
+        "bytes": 10900,
+        "version": "1.17.4",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "e4a51d7816bdfca89cf8be868bac09a4e2856c7b60a3bb2b0f474e8ca6b9aac7",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/adafruitbusio/1.17.4/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "1.17.4",
+        "objects": 4
+      }
+    },
+    {
+      "rank": 15,
+      "name": "Adafruit Unified Sensor",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/stm32-libs/stm32/adafruitunifiedsensor/1.1.15/7cea0993/pack.tar.br",
+        "repoPath": "dist/stm32-libs/stm32/adafruitunifiedsensor/1.1.15/7cea0993/pack.tar.br",
+        "sha256": "9aa6382412200b8240f93d9bbe4e7f1dcd3def70c6ca49454edf5aa527d5c96d",
+        "bytes": 8442,
+        "version": "1.1.15",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "399ebd5713c3d31d5176f86a506e99c8c539f29c1ea15ff23b0f67fafc9e6c51",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/adafruitunifiedsensor/1.1.15/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "1.1.15"
+      },
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 16,
+      "name": "DHT sensor library",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/stm32-libs/stm32/dhtsensorlibrary/1.4.7/7cea0993/pack.tar.br",
+        "repoPath": "dist/stm32-libs/stm32/dhtsensorlibrary/1.4.7/7cea0993/pack.tar.br",
+        "sha256": "e0e8aafd295af8d15099f38a3f0a6b2fd0b04144d9371434b635b2c1518ff370",
+        "bytes": 7679,
+        "version": "1.4.7",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "0650ae990c778bd6eb28d6219a622cffed18c1000240aa496442ec3c92324ae3",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/dhtsensorlibrary/1.4.7/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "1.4.7"
+      },
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 17,
+      "name": "ArduinoJson",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/fix-named/dist/named-fixes/stm32-nucleo64-nucleo-f411re/ArduinoJson/7.4.3/7cea09935768/pack.tar.br",
+        "repoPath": "dist/named-fixes/stm32-nucleo64-nucleo-f411re/ArduinoJson/7.4.3/7cea09935768/pack.tar.br",
+        "sha256": "f00f0700c2473083c5eb3e892868781209f898098c03df2c14a0739554b36b72",
+        "bytes": 62703,
+        "version": "7.4.3",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "ab5c448764124b9593c683a049f985ab6e0b0e0e3ff50552fa2530e4a69c0ee3",
+        "sourceHashKind": "installed-source-tree",
+        "sourceArtifact": "ArduinoJson@7.4.3",
+        "objects": 0,
+        "header": "ArduinoJson.h",
+        "fixKind": "missing config harvested from a documented example: the public header is ArduinoJson.h, not Configuration.hpp",
+        "pinnedInstall": "ArduinoJson@7.4.3"
+      },
+      "reason": "Real fix (missing config harvested from a documented example: the public header is ArduinoJson.h, not Configuration.hpp): unmodified ArduinoJson@7.4.3 installed by arduino-cli, real STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE canary compiled from documented ArduinoJson.h include, canonical pack verified offline; bytes/sha256 recomputed from the written pack. Filesystem/ABI evidence only; no L1/L2/ready claim.",
+      "version": "7.4.3"
+    },
+    {
+      "rank": 18,
+      "name": "PubSubClient",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/stm32-libs/stm32/pubsubclient/2.8/7cea0993/pack.tar.br",
+        "repoPath": "dist/stm32-libs/stm32/pubsubclient/2.8/7cea0993/pack.tar.br",
+        "sha256": "d0e913a574754d4306239e2555d11f1dd3f6ed38c00358187bde983f243eff44",
+        "bytes": 8824,
+        "version": "2.8",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "cedb9afbe1cc5b37b2693f26610db03d0429888201bdb37a2fff15b10762a6c8",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/pubsubclient/2.8/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "2.8"
+      },
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 19,
+      "name": "IRremote",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/stm32-libs/stm32/irremote/4.7.1/7cea0993/pack.tar.br",
+        "repoPath": "dist/stm32-libs/stm32/irremote/4.7.1/7cea0993/pack.tar.br",
+        "sha256": "256e9d9a54e5da786450412bc474304187705e28ab85c59cd4eec705eaf628b2",
+        "bytes": 110524,
+        "version": "4.7.1",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "cc00c01b1df3bfa8ce4de57c957b1a3bfa52ecb54988bbfb8f51560a07e773b5",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/irremote/4.7.1/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "4.7.1"
+      },
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 20,
+      "name": "U8glib",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 21,
+      "name": "U8g2",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/u8g2/2.36.19/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/u8g2/2.36.19/7cea0993/pack.tar.br",
+        "sha256": "5d1ca8a4ef38609d7912d345a5dce4cc6a5b4296add594dd51f847679f826b83",
+        "bytes": 6530431,
+        "version": "2.36.19",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 134,
+        "headers": 7,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "c9de6e5a5aa2e2884d3296c6a86be4bc2770e27b11d4302ab5134273ccb6a670",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "U8g2-2.36.19.zip"
+      },
+      "reason": "Real library pack: 134 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.36.19, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 22,
+      "name": "NeoPixelBus by Makuna",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/neopixelbusbymakuna/2.8.4/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/neopixelbusbymakuna/2.8.4/7cea0993/pack.tar.br",
+        "sha256": "2846623137c86da3fbbc7ecaf4aee810609798f876956661961b7b37c185073e",
+        "bytes": 103706,
+        "version": "2.8.4",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 26,
+        "headers": 132,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "35d341c0e49cbf0fabb23feeeaca390ede647b2e1ac7887cf19fcaf994dda005",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "NeoPixelBus_by_Makuna-2.8.4.zip"
+      },
+      "reason": "Real library pack: 26 GCC object(s), 132 verbatim header(s); installed arduino-cli@2.8.4, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 23,
+      "name": "Adafruit BME280 Library",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitbme280library/2.3.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitbme280library/2.3.0/7cea0993/pack.tar.br",
+        "sha256": "0e5a1f1c72516a3dbc9344dae4f81b38c2a358320c32e8048ebd637f23aedf46",
+        "bytes": 8917,
+        "version": "2.3.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "5aa74162cd944abb85143d2e9daa18b6dbe64f167f54c95d4e9e4f283573cfe5",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_BME280_Library-2.3.0.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 24,
+      "name": "Adafruit BMP280 Library",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/stm32-libs/stm32/adafruitbmp280library/3.0.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/stm32-libs/stm32/adafruitbmp280library/3.0.0/7cea0993/pack.tar.br",
+        "sha256": "11c5bc576f8981651dec60558a637d52ba1e69925d50cfd78b66a76aac6301ac",
+        "bytes": 7815,
+        "version": "3.0.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "2581c1d9a343a6ade1cc7a43cf6f42dc8019c4b760afe16c4cacdcc4354b6c4f",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/adafruitbmp280library/3.0.0/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "3.0.0"
+      },
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 25,
+      "name": "Adafruit SHT31 Library",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitsht31library/2.2.2/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitsht31library/2.2.2/7cea0993/pack.tar.br",
+        "sha256": "f36ad3b89bcde5a6c7631f89598ea3c831c04301abfb9fcfb270fdea4578c117",
+        "bytes": 4627,
+        "version": "2.2.2",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "3b5aad3dabb11d5738d363e41abfc396362305c9dad389e256fee062b2ce4af3",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_SHT31_Library-2.2.2.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 26,
+      "name": "Adafruit MCP9808 Library",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitmcp9808library/2.0.2/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitmcp9808library/2.0.2/7cea0993/pack.tar.br",
+        "sha256": "5e0ec7fb6ef73c6ee21190cce94d3fc4a6d517854b1b60d25a9d53867fd15ce5",
+        "bytes": 5220,
+        "version": "2.0.2",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "683d53eb28653ecb97b7a67a5941063fd526bfdafd63159b97d9c35fdf2a9d42",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_MCP9808_Library-2.0.2.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 27,
+      "name": "Adafruit ADS1X15",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitads1x15/2.6.2/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitads1x15/2.6.2/7cea0993/pack.tar.br",
+        "sha256": "dbe5e774e960d2a02f17a3154315a3153ab98b9ac0300a356c62e71a2b41ebb6",
+        "bytes": 5820,
+        "version": "2.6.2",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "a7c0e3c936a98847034ce7e720cab964b6ca651dfd761a62b6d7b55374d9bacb",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_ADS1X15-2.6.2.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.6.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 28,
+      "name": "Adafruit Motor Shield V2",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Requires the Adafruit Motor Shield V2 hardware; not present on this board."
+    },
+    {
+      "rank": 29,
+      "name": "Adafruit Wave Shield",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Requires the Adafruit Wave Shield (AVR-oriented audio hardware)."
+    },
+    {
+      "rank": 30,
+      "name": "CapacitiveSensor",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h: ~~~~~~~\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h: ~~~~~~~\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 31,
+      "name": "TimerOne",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: 00-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: 00-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 32,
+      "name": "TimerThree",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: tm/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: tm/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 33,
+      "name": "EnableInterrupt",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: cleo-f411re/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: cleo-f411re/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 34,
+      "name": "NewPing",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/newping/1.9.7/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/newping/1.9.7/7cea0993/pack.tar.br",
+        "sha256": "13d2f9c4f0ae329335678593d3a3c83dd67d53cc9a722ae1f9c88bbea9fbe670",
+        "bytes": 7597,
+        "version": "1.9.7",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "7f4c4ef7f39a1ce8a6bf05580717712fc3e669ee5b0c343479569d5e2e374564",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "NewPing-1.9.7.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.9.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 35,
+      "name": "OneWire",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/onewire/2.3.8/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/onewire/2.3.8/7cea0993/pack.tar.br",
+        "sha256": "6353b972bb4acd00eb8d2fe7dd60683e3c4d829148d7595359995fef327a57cf",
+        "bytes": 9705,
+        "version": "2.3.8",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 3,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "dd76d1480a2f4c94348e8c8307ea74206d2936d9c80c73be67783fd200f2be17",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "OneWire-2.3.8.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.3.8, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 36,
+      "name": "DallasTemperature",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/dallastemperature/4.0.6/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/dallastemperature/4.0.6/7cea0993/pack.tar.br",
+        "sha256": "7427ddb1be98a88bf4754e055a88f904654bb380852ec558ee8424fae45ce168",
+        "bytes": 8446,
+        "version": "4.0.6",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "fb90dffd2bbd10b8eb5943968e8300ada5e4af17793b0f80c10359702d9de4e4",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "DallasTemperature-4.0.6.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@4.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 37,
+      "name": "RTClib",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/stm32-libs/stm32/rtclib/2.1.4/7cea0993/pack.tar.br",
+        "repoPath": "dist/stm32-libs/stm32/rtclib/2.1.4/7cea0993/pack.tar.br",
+        "sha256": "ded974cdc8e484610f98c62cbc4033a5e33c2c7b910a5d2cb5744c617fdb42cc",
+        "bytes": 13893,
+        "version": "2.1.4",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "94185e344315b9ccccc669a75783c18363f008920b6a0e07e8313da8c4609cd6",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/rtclib/2.1.4/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "2.1.4"
+      },
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 38,
+      "name": "Time",
+      "status": "packed",
+      "pack": {
+        "path": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/time/1.6.1/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/time/1.6.1/7cea0993/pack.tar.br",
+        "sha256": "46ab10fdba644434cf8f03b296924bfb1379a16af97451a3b06e8a5c0d1f7b53",
+        "bytes": 8112,
+        "version": "1.6.1",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 2,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "09db5897c234f5726523fb45a11e9b6b76e56940dcc0adbbcd32a9490fa09834",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Time-1.6.1.zip"
+      },
+      "reason": "Real library pack: 2 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 39,
+      "name": "ArduinoHttpClient",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/arduinohttpclient/0.6.2/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/arduinohttpclient/0.6.2/7cea0993/pack.tar.br",
+        "sha256": "a48a8361088efd740a8f6d58f52e29874e8d340489e480220a681acde7168ae4",
+        "bytes": 21633,
+        "version": "0.6.2",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 5,
+        "headers": 7,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "4e1f20d155ac1d4f71a324c0a4aa291c69e98ad7dbfaba7fcbccfd7493458954",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "ArduinoHttpClient-0.6.2.zip"
+      },
+      "reason": "Real library pack: 5 GCC object(s), 7 verbatim header(s); installed arduino-cli@0.6.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 40,
+      "name": "WiFiNINA",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Requires an NINA WiFi module/shield; NUCLEO_F411RE has no such radio."
+    },
+    {
+      "rank": 41,
+      "name": "WiFiEsp",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Requires an ESP8266 WiFi shield; NUCLEO_F411RE has no such radio."
+    },
+    {
+      "rank": 42,
+      "name": "Adafruit ILI9341",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/stm32-libs/stm32/adafruitili9341/1.6.4/7cea0993/pack.tar.br",
+        "repoPath": "dist/stm32-libs/stm32/adafruitili9341/1.6.4/7cea0993/pack.tar.br",
+        "sha256": "0c178dfa3740256614e143054dfa92ed5d10f42539a35bc7b7dfd48f94bcd8fd",
+        "bytes": 5578,
+        "version": "1.6.4",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "7ce384d164748d420798efa8e817871820f507487155c1c1e1eeb3ea36e511fd",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/adafruitili9341/1.6.4/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "1.6.4"
+      },
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 43,
+      "name": "Adafruit ST7735 and ST7789 Library",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/stm32-libs/stm32/adafruitst7735andst7789library/1.11.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/stm32-libs/stm32/adafruitst7735andst7789library/1.11.0/7cea0993/pack.tar.br",
+        "sha256": "89379cfb6a87e0b5aafafd0330e702b8c3da686bfc5c8e40dc4f4f0b04c0a44b",
+        "bytes": 9203,
+        "version": "1.11.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "644a7bcc6a1832257aed45e39a8279429a440f1f6cb825fc1dc9a8524a4f205a",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/stm32-libs/stm32/adafruitst7735andst7789library/1.11.0/7cea0993/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "1.11.0"
+      },
+      "reason": "Verified library pack in read-only main: file re-opened, sha256/bytes recomputed and flagsHash read from the pack's embedded meta.json/plan.json. Filesystem/ABI evidence only."
+    },
+    {
+      "rank": 44,
+      "name": "Adafruit RGB LCD Shield Library",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Requires the Adafruit RGB LCD Shield hardware."
+    },
+    {
+      "rank": 45,
+      "name": "Adafruit PN532 Library",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 46,
+      "name": "Adafruit VS1053 Library",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Requires a VS1053 audio breakout; not present on this board."
+    },
+    {
+      "rank": 47,
+      "name": "SparkFun BME280",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/sparkfunbme280/2.0.11/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/sparkfunbme280/2.0.11/7cea0993/pack.tar.br",
+        "sha256": "13a25d12a48fdc30314c8e2f10c654dfabff55023e52b215d1620d47a5cec8f5",
+        "bytes": 8645,
+        "version": "2.0.11",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "c46ab286756c5f0b371112e82326a877343aac51ab93a2c2b246006bb2f113b1",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "SparkFun_BME280-2.0.11.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.11, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash)."
+    },
+    {
+      "rank": 48,
+      "name": "Sensirion SHT31",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Sensirion SHT31: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 49,
+      "name": "Arduino Modbus",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Arduino Modbus: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 50,
+      "name": "Arduino MQTT",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Arduino MQTT: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 51,
+      "name": "WiFi",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/wifi/1.2.7/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/wifi/1.2.7/7cea0993/pack.tar.br",
+        "sha256": "598bc19e1efe4fdfa469badc63b3cd3077708fd64aaf849010f071d032120781",
+        "bytes": 250750,
+        "version": "1.2.7",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 7,
+        "headers": 159,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "7364d34b37fe5e7e9343c18380a8fec288b3b8ba7115f49a7fe18c5b5cd94889",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "WiFi-1.2.7.zip"
+      },
+      "reason": "Real library pack: 7 GCC object(s), 159 verbatim header(s); installed arduino-cli@1.2.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "WiFi",
+        "version": "1.2.7",
+        "architectures": [
+          "*"
+        ],
+        "category": "Communication"
+      }
+    },
+    {
+      "rank": 52,
+      "name": "Ethernet",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/ethernet/2.0.2/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/ethernet/2.0.2/7cea0993/pack.tar.br",
+        "sha256": "6f89d827097c71ac74cf6f0389ee0f32fd1018b1cb497228a4fa2635e6e22960",
+        "bytes": 25598,
+        "version": "2.0.2",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 8,
+        "headers": 7,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "e8688e417039c79d547d005f4deecbdaffde965823cfa79f64a18d67df1112d6",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Ethernet-2.0.2.zip"
+      },
+      "reason": "Real library pack: 8 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Ethernet",
+        "version": "2.0.2",
+        "architectures": [
+          "*"
+        ],
+        "category": "Communication"
+      }
+    },
+    {
+      "rank": 53,
+      "name": "ArduinoBLE",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "ArduinoBLE",
+        "version": "2.1.1",
+        "architectures": [
+          "*"
+        ],
+        "category": "Communication"
+      },
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 54,
+      "name": "ArduinoMqttClient",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/arduinomqttclient/0.1.8/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/arduinomqttclient/0.1.8/7cea0993/pack.tar.br",
+        "sha256": "a3d79a69a22e7b309eb21a42a8509c3cde0f6ffb5d3fa7594be87259462eaf46",
+        "bytes": 16571,
+        "version": "0.1.8",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 2,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "97a19eab1ecb74bcdd6311cd5873dd15d265bd4f5f8a4a45fa0ac0871847c936",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "ArduinoMqttClient-0.1.8.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@0.1.8, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "ArduinoMqttClient",
+        "version": "0.1.8",
+        "architectures": [
+          "*"
+        ],
+        "category": "Communication"
+      }
+    },
+    {
+      "rank": 55,
+      "name": "WiFi101",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "WiFi101",
+        "version": "0.16.1",
+        "architectures": [
+          "*"
+        ],
+        "category": "Communication"
+      },
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: no objects from library for header WiFiServer.h"
+      }
+    },
+    {
+      "rank": 56,
+      "name": "WiFiManager",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Exact-name index entry 'WiFiManager' version 2.0.17 declares architectures [esp8266, esp32], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred.",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "WiFiManager",
+        "version": "2.0.17",
+        "architectures": [
+          "esp8266",
+          "esp32"
+        ]
+      }
+    },
+    {
+      "rank": 57,
+      "name": "GSM",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Exact-name index entry 'GSM' version 1.0.6 declares architectures [avr], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred.",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "GSM",
+        "version": "1.0.6",
+        "architectures": [
+          "avr"
+        ]
+      }
+    },
+    {
+      "rank": 58,
+      "name": "TinyGSM",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/tinygsm/0.10.6/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/tinygsm/0.10.6/7cea0993/pack.tar.br",
+        "sha256": "f47115f9c2caa2cd7d6090dc54b7617d6bae8cc32cc7af7daf4156d2a6f1450b",
+        "bytes": 40033,
+        "version": "0.10.6",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 0,
+        "headers": 20,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "a00d23fb03f218042bd6dda9f3fbd1ba9c276bb295419c1d1dca254589a60999",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "TinyGSM-0.10.6.zip"
+      },
+      "reason": "Real library pack: 0 GCC object(s), 20 verbatim header(s); installed arduino-cli@0.10.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "TinyGSM",
+        "version": "0.13.0-rc.1",
+        "architectures": [
+          "*"
+        ],
+        "category": "Communication"
+      }
+    },
+    {
+      "rank": 59,
+      "name": "ArduinoIoTCloud",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: stm/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "ArduinoIoTCloud",
+        "version": "2.10.0",
+        "architectures": [
+          "mbed",
+          "samd",
+          "esp8266",
+          "mbed_nano",
+          "mbed_portenta",
+          "mbed_nicla",
+          "esp32",
+          "mbed_opta",
+          "mbed_giga",
+          "renesas_portenta",
+          "renesas_uno",
+          "mbed_edge",
+          "stm32",
+          "zephyr",
+          "zephyr_main"
+        ],
+        "category": "Communication"
+      },
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: stm/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 60,
+      "name": "ArduinoECCX08",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Exact-name index entry 'ArduinoECCX08' version 1.4.1 declares architectures [samd, megaavr, mbed, mbed_nano, mbed_portenta, mbed_opta, mbed_giga, esp32, zephyr_main], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred.",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "ArduinoECCX08",
+        "version": "1.4.1",
+        "architectures": [
+          "samd",
+          "megaavr",
+          "mbed",
+          "mbed_nano",
+          "mbed_portenta",
+          "mbed_opta",
+          "mbed_giga",
+          "esp32",
+          "zephyr_main"
+        ]
+      }
+    },
+    {
+      "rank": 61,
+      "name": "ArduinoBearSSL",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/arduinobearssl/1.8.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/arduinobearssl/1.8.0/7cea0993/pack.tar.br",
+        "sha256": "43d610474573aaf58efaa06b5cbdd98ff35d6d2743fefdb9e76d19aedb2c952c",
+        "bytes": 256371,
+        "version": "1.8.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 287,
+        "headers": 26,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "f2523797abfb785fb86f2fd94a0048178d70b6dc65aa02afae198578f6f1966a",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "ArduinoBearSSL-1.8.0.zip"
+      },
+      "reason": "Real library pack: 287 GCC object(s), 26 verbatim header(s); installed arduino-cli@1.8.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "ArduinoBearSSL",
+        "version": "1.8.0",
+        "architectures": [
+          "*"
+        ],
+        "category": "Communication"
+      }
+    },
+    {
+      "rank": 62,
+      "name": "WebSockets",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/websockets/2.7.2/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/websockets/2.7.2/7cea0993/pack.tar.br",
+        "sha256": "9893cff4a674331efc9afc6e5846125e3d1cdac96ec93e1699df3d20fe1a86fb",
+        "bytes": 37916,
+        "version": "2.7.2",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 7,
+        "headers": 11,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "cace4969401d5a015d3558fd501c7449a946beaa90b7313cc5b262014b54ae7e",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "WebSockets-2.7.2.zip"
+      },
+      "reason": "Real library pack: 7 GCC object(s), 11 verbatim header(s); installed arduino-cli@2.7.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "WebSockets",
+        "version": "2.7.2",
+        "architectures": [
+          "*"
+        ],
+        "category": "Communication"
+      }
+    },
+    {
+      "rank": 63,
+      "name": "ESPAsyncWebServer",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Exact-name index entry 'ESPAsyncWebServer' version 3.1.0 declares architectures [esp8266, esp32], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred.",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "ESPAsyncWebServer",
+        "version": "3.1.0",
+        "architectures": [
+          "esp8266",
+          "esp32"
+        ]
+      }
+    },
+    {
+      "rank": 64,
+      "name": "AsyncTCP",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Exact-name index entry 'AsyncTCP' version 1.1.4 declares architectures [esp32], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred.",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "AsyncTCP",
+        "version": "1.1.4",
+        "architectures": [
+          "esp32"
+        ]
+      }
+    },
+    {
+      "rank": 65,
+      "name": "AsyncMqttClient",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Exact-name index entry 'AsyncMqttClient' version 0.9.0 declares architectures [esp8266, esp32], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred.",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "AsyncMqttClient",
+        "version": "0.9.0",
+        "architectures": [
+          "esp8266",
+          "esp32"
+        ]
+      }
+    },
+    {
+      "rank": 66,
+      "name": "ThingSpeak",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Exact-name index entry 'ThingSpeak' version 2.1.1 declares architectures [avr, esp8266, sam, samd, esp32, megaavr, renesas, renesas_portenta, renesas_uno, rp2040, rp2350], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred.",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "ThingSpeak",
+        "version": "2.1.1",
+        "architectures": [
+          "avr",
+          "esp8266",
+          "sam",
+          "samd",
+          "esp32",
+          "megaavr",
+          "renesas",
+          "renesas_portenta",
+          "renesas_uno",
+          "rp2040",
+          "rp2350"
+        ]
+      }
+    },
+    {
+      "rank": 67,
+      "name": "Blynk",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: ees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Blynk",
+        "version": "1.4.0",
+        "architectures": [
+          "*"
+        ],
+        "category": "Communication"
+      },
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: ees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 68,
+      "name": "Adafruit MQTT Library",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitmqttlibrary/3.0.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitmqttlibrary/3.0.0/7cea0993/pack.tar.br",
+        "sha256": "0c88cc6e84962a9dd16c9501fbac170fa174ffab1381c8966ebdb91ab22da6b2",
+        "bytes": 14738,
+        "version": "3.0.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 2,
+        "headers": 3,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "f8347bcb743a8d1109bec9ff98ca56c9aeca7d129e41022d7cf9d4409406dae4",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_MQTT_Library-3.0.0.zip"
+      },
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Adafruit MQTT Library",
+        "version": "3.0.0",
+        "architectures": [
+          "*"
+        ],
+        "category": "Communication"
+      }
+    },
+    {
+      "rank": 69,
+      "name": "Adafruit FONA Library",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitfonalibrary/2.0.6/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitfonalibrary/2.0.6/7cea0993/pack.tar.br",
+        "sha256": "41b46c9fa5b8b6e40b7fdc008acd5cc3c1e3ca0bee99d79510da864bcfa4b771",
+        "bytes": 18641,
+        "version": "2.0.6",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 5,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "4322c3b037c03cfc4de2f2f60925844b8fbdf83ad6d67b4095dfd717b0fa10e9",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_FONA_Library-2.0.6.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Adafruit FONA Library",
+        "version": "2.0.6",
+        "architectures": [
+          "*"
+        ],
+        "category": "Communication"
+      }
+    },
+    {
+      "rank": 70,
+      "name": "Adafruit GPS Library",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitgpslibrary/1.9.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitgpslibrary/1.9.0/7cea0993/pack.tar.br",
+        "sha256": "b030ba2fa7a2c41282788705313b0973456c6273b07c290b0a207e49eceaef26",
+        "bytes": 32879,
+        "version": "1.9.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 6,
+        "headers": 9,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "b7756acb7b3fdde12426b43b29ee32be716800688355cd088a45d44c4f1e4071",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_GPS_Library-1.9.0.zip"
+      },
+      "reason": "Real library pack: 6 GCC object(s), 9 verbatim header(s); installed arduino-cli@1.9.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Adafruit GPS Library",
+        "version": "1.9.0",
+        "architectures": [
+          "*"
+        ],
+        "category": "Sensors"
+      }
+    },
+    {
+      "rank": 71,
+      "name": "TinyGPSPlus",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/tinygpsplus/1.0.3/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/tinygpsplus/1.0.3/7cea0993/pack.tar.br",
+        "sha256": "71460648f9467629707c7a36db0572293198877661dd578b7659095b9d0faa8d",
+        "bytes": 7357,
+        "version": "1.0.3",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 2,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "4f057c0dfa1f047a968eb00fb2ee98e33e07448493fbf5209c82c2a8a3281cc2",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "TinyGPSPlus-1.0.3.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.0.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "TinyGPSPlus",
+        "version": "1.0.3",
+        "architectures": [
+          "*"
+        ],
+        "category": "Communication"
+      }
+    },
+    {
+      "rank": 72,
+      "name": "NeoGPS",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Exact-name index entry 'NeoGPS' version 4.2.9 declares architectures [avr, samd, sam, esp8266, arc32, esp32], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred.",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "NeoGPS",
+        "version": "4.2.9",
+        "architectures": [
+          "avr",
+          "samd",
+          "sam",
+          "esp8266",
+          "arc32",
+          "esp32"
+        ]
+      }
+    },
+    {
+      "rank": 73,
+      "name": "RTCZero",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Exact-name index entry 'RTCZero' version 1.6.0 declares architectures [samd], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred.",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "RTCZero",
+        "version": "1.6.0",
+        "architectures": [
+          "samd"
+        ]
+      }
+    },
+    {
+      "rank": 74,
+      "name": "Arduino Low Power",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Exact-name index entry 'Arduino Low Power' version 1.2.2 declares architectures [samd, nrf52], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred.",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Arduino Low Power",
+        "version": "1.2.2",
+        "architectures": [
+          "samd",
+          "nrf52"
+        ]
+      }
+    },
+    {
+      "rank": 75,
+      "name": "ArduinoOTA",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/arduinoota/1.1.1/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/arduinoota/1.1.1/7cea0993/pack.tar.br",
+        "sha256": "1b7be8e8559f69590309dcc39fe6187caccc96ee1214197a1e75fcfe1cf04948",
+        "bytes": 20331,
+        "version": "1.1.1",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 11,
+        "headers": 15,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "66df960b2b8631663811968d8513c02fd2681fa4d8523d56c0441c692dcd7241",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "ArduinoOTA-1.1.1.zip"
+      },
+      "reason": "Real library pack: 11 GCC object(s), 15 verbatim header(s); installed arduino-cli@1.1.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "ArduinoOTA",
+        "version": "1.1.1",
+        "architectures": [
+          "*"
+        ],
+        "category": "Other"
+      }
+    },
+    {
+      "rank": 76,
+      "name": "SdFat",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/fix-named/dist/named-fixes/stm32-nucleo64-nucleo-f411re/SdFat/2.3.0/7cea09935768/pack.tar.br",
+        "repoPath": "dist/named-fixes/stm32-nucleo64-nucleo-f411re/SdFat/2.3.0/7cea09935768/pack.tar.br",
+        "sha256": "5399aab597ac2889abdc08f0b753c64a6154c09231eb34626befbb003ef0111a",
+        "bytes": 201522,
+        "version": "2.3.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "dc83c9ba6e90ac4c2fcfbccc945e16239cb58a419b0f60ae9155b705d32ffaad",
+        "sourceHashKind": "installed-source-tree",
+        "sourceArtifact": "SdFat@2.3.0",
+        "objects": 45,
+        "header": "SdFat.h",
+        "fixKind": "wrong pinned version (2.3.1 has no Library Manager entry; correct pin 2.3.0 compiles)",
+        "pinnedInstall": "SdFat@2.3.0"
+      },
+      "reason": "Real fix (wrong pinned version (2.3.1 has no Library Manager entry; correct pin 2.3.0 compiles)): unmodified SdFat@2.3.0 installed by arduino-cli, real STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE canary compiled from documented SdFat.h include, canonical pack verified offline; bytes/sha256 recomputed from the written pack. Filesystem/ABI evidence only; no L1/L2/ready claim.",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "SdFat",
+        "version": "2.3.0",
+        "architectures": [
+          "*"
+        ],
+        "category": "Data Storage"
+      },
+      "version": "2.3.0"
+    },
+    {
+      "rank": 77,
+      "name": "DS3231",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/ds3231/1.2.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/ds3231/1.2.0/7cea0993/pack.tar.br",
+        "sha256": "b7a4af078a259d94bac91334406d36cd85331cb98508abffdb5e7c16419c34e6",
+        "bytes": 10086,
+        "version": "1.2.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 2,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "23486d557091d1f9662daa78678a0cb5c28acebf8d666218062acd2aff410f65",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "DS3231-1.2.0.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "DS3231",
+        "version": "1.2.0",
+        "architectures": [
+          "*"
+        ],
+        "category": "Timing"
+      }
+    },
+    {
+      "rank": 78,
+      "name": "TFT_eSPI",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/tftespi/2.5.43/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/tftespi/2.5.43/7cea0993/pack.tar.br",
+        "sha256": "7b9497dc193d127bc2552ba4f451349da0c38be7b62476306c72c6ab8c96007f",
+        "bytes": 314438,
+        "version": "2.5.43",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 236,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "277a05b523f839e37309fc4de4dfcf0910d4eb0895b7335d10f4940aaf8e17fc",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "TFT_eSPI-2.5.43.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 236 verbatim header(s); installed arduino-cli@2.5.43, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "TFT_eSPI",
+        "version": "2.5.43",
+        "architectures": [
+          "*"
+        ],
+        "category": "Display"
+      }
+    },
+    {
+      "rank": 79,
+      "name": "lvgl",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: trees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "lvgl",
+        "version": "9.6.0",
+        "architectures": [
+          "*"
+        ],
+        "category": "Display"
+      },
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: trees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 80,
+      "name": "MsTimer2",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: r2.ino:3:\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "MsTimer2",
+        "version": "1.1.0",
+        "architectures": [
+          "*"
+        ],
+        "category": "Timing"
+      },
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header MsTimer2.h: r2.ino:3:\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 81,
+      "name": "SimpleTimer",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/simpletimer/1.0.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/simpletimer/1.0.0/7cea0993/pack.tar.br",
+        "sha256": "876fcc9d589fe1b35476df957b95dba02c75f89d2b7e3aedf8ca05ee2ae04078",
+        "bytes": 3087,
+        "version": "1.0.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "38ad1f4d671f5a85e201bfcfd98fee04a9b5140f766f03c2e61c2a99b1b5f5ec",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "SimpleTimer-1.0.0.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "SimpleTimer",
+        "version": "1.0.0",
+        "architectures": [
+          "*"
+        ],
+        "category": "Timing"
+      }
+    },
+    {
+      "rank": 82,
+      "name": "AccelStepper",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/accelstepper/1.64/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/accelstepper/1.64/7cea0993/pack.tar.br",
+        "sha256": "044fb42bcff530f376a06db1b3757a8475a53bb54f9927a061fbace2fa7145d8",
+        "bytes": 17525,
+        "version": "1.64",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 2,
+        "headers": 2,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "ae284f99d2f169b50e9483f0b8c483c3ad52d3250f31935ab91378f3f3dd8bfc",
+        "sourceHashKind": "installed-source-tree",
+        "sourceArtifact": "AccelStepper@1.64"
+      },
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.64.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "AccelStepper",
+        "version": "1.64.0",
+        "architectures": [
+          "*"
+        ],
+        "category": "Device Control"
+      }
+    },
+    {
+      "rank": 83,
+      "name": "Adafruit PWM Servo Driver Library",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitpwmservodriverlibrary/3.0.3/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitpwmservodriverlibrary/3.0.3/7cea0993/pack.tar.br",
+        "sha256": "06d5e5d3049b0083eb39e48d12ccd1c979bdb80991e63dc5756882202508aa07",
+        "bytes": 5644,
+        "version": "3.0.3",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "320902ab529a1cfcf4df35212fa0c30293956a6a456b198820df58de3504dbc6",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_PWM_Servo_Driver_Library-3.0.3.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Adafruit PWM Servo Driver Library",
+        "version": "3.0.3",
+        "architectures": [
+          "*"
+        ],
+        "category": "Device Control"
+      }
+    },
+    {
+      "rank": 84,
+      "name": "Keypad",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/keypad/3.1.1/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/keypad/3.1.1/7cea0993/pack.tar.br",
+        "sha256": "961762ce6c21bd801e2ca7fd9e5303a59aa3badbf471c974210c8c50e0c1d537",
+        "bytes": 15893,
+        "version": "3.1.1",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 2,
+        "headers": 2,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "816e366073a7ca0353b962a973ba3a7c6852f73f8cc2ccb8a6c5223807e5faf5",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Keypad-3.1.1.zip"
+      },
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@3.1.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Keypad",
+        "version": "3.1.1",
+        "architectures": [
+          "*"
+        ],
+        "category": "Device Control"
+      }
+    },
+    {
+      "rank": 85,
+      "name": "Encoder",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: orktrees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Encoder",
+        "version": "1.4.4",
+        "architectures": [
+          "*"
+        ],
+        "category": "Signal Input/Output"
+      },
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: orktrees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 86,
+      "name": "Bounce2",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/bounce2/2.71/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/bounce2/2.71/7cea0993/pack.tar.br",
+        "sha256": "3f785168aa7ccde91bf1162753110b3a70d32b2c2bbe2ef7c101ccd79116fa07",
+        "bytes": 5607,
+        "version": "2.71",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "5c5c3540b69911a5c4ba7705c42a4b7f5c895b8255d28af02aa618e09a0e15c1",
+        "sourceHashKind": "installed-source-tree",
+        "sourceArtifact": "Bounce2@2.71"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.71.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Bounce2",
+        "version": "2.71.0",
+        "architectures": [
+          "*"
+        ],
+        "category": "Signal Input/Output"
+      }
+    },
+    {
+      "rank": 87,
+      "name": "AltSoftSerial",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Exact-name index entry 'AltSoftSerial' version 1.4.0 declares architectures [avr], which exclude the stm32 family; no exact-name compatible pack or install path for stm32 and no substitute library was inferred.",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "AltSoftSerial",
+        "version": "1.4.0",
+        "architectures": [
+          "avr"
+        ]
+      }
+    },
+    {
+      "rank": 88,
+      "name": "TM1637",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/tm1637/1.2.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/tm1637/1.2.0/7cea0993/pack.tar.br",
+        "sha256": "8764e2984c58c4bccf1ef0bb10b6b11a45b604f2a9ca7b4de2b9a1a14c68ffcc",
+        "bytes": 7078,
+        "version": "1.2.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "ece036479f5d983d1656ff0a1b1d750a1289e231db6dfec8939473185bf80eb1",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "TM1637-1.2.0.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "TM1637",
+        "version": "1.2.0",
+        "architectures": [
+          "*"
+        ],
+        "category": "Display"
+      }
+    },
+    {
+      "rank": 89,
+      "name": "LedControl",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/ledcontrol/1.0.6/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/ledcontrol/1.0.6/7cea0993/pack.tar.br",
+        "sha256": "3ada926c1cb5f448e7a3a910256474e22c3c4748e26092a9ce727f841997c9de",
+        "bytes": 5138,
+        "version": "1.0.6",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "977d48f508021a26d520a92766c03f63d2abe95e41e9e607d241e57015247afa",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "LedControl-1.0.6.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "LedControl",
+        "version": "1.0.6",
+        "architectures": [
+          "*"
+        ],
+        "category": "Display"
+      }
+    },
+    {
+      "rank": 90,
+      "name": "Streaming",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/fix-named/dist/named-fixes/stm32-nucleo64-nucleo-f411re/Streaming/6.3.0/7cea09935768/pack.tar.br",
+        "repoPath": "dist/named-fixes/stm32-nucleo64-nucleo-f411re/Streaming/6.3.0/7cea09935768/pack.tar.br",
+        "sha256": "c4101eb7546229fcf3a0a311e9d5f7816aebbca05faa5851afca7b16b417c232",
+        "bytes": 5951,
+        "version": "6.3.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "39d2ab0a483975f8c4bbe1bc75cec5ccd653f685ef8a6a853d2a7c710f5aa0d7",
+        "sourceHashKind": "installed-source-tree",
+        "sourceArtifact": "Streaming@6.3.0",
+        "objects": 0,
+        "header": "Streaming.h",
+        "fixKind": "missing config harvested from a documented example: the library header is Streaming.h, not Arduino.h",
+        "pinnedInstall": "Streaming@6.3.0"
+      },
+      "reason": "Real fix (missing config harvested from a documented example: the library header is Streaming.h, not Arduino.h): unmodified Streaming@6.3.0 installed by arduino-cli, real STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE canary compiled from documented Streaming.h include, canonical pack verified offline; bytes/sha256 recomputed from the written pack. Filesystem/ABI evidence only; no L1/L2/ready claim.",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Streaming",
+        "version": "6.3.0",
+        "architectures": [
+          "*"
+        ],
+        "category": "Communication"
+      },
+      "version": "6.3.0"
+    },
+    {
+      "rank": 91,
+      "name": "CircularBuffer",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/circularbuffer/1.4.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/circularbuffer/1.4.0/7cea0993/pack.tar.br",
+        "sha256": "fbbb1a03104ba6a87710613401682893b6b49c95e377e84147861fe44d8ed089",
+        "bytes": 5302,
+        "version": "1.4.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 0,
+        "headers": 2,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "3b30610ac51a35d8528d5ea9be16ccfadc4bf32c8e46631d534ced81730f54b4",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "CircularBuffer-1.4.0.zip"
+      },
+      "reason": "Real library pack: 0 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "CircularBuffer",
+        "version": "1.4.0",
+        "architectures": [
+          "*"
+        ],
+        "category": "Data Storage"
+      }
+    },
+    {
+      "rank": 92,
+      "name": "Adafruit DotStar",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitdotstar/1.2.5/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitdotstar/1.2.5/7cea0993/pack.tar.br",
+        "sha256": "3d3b6f81da96337dffc2d7c917a2cb677bd16ba8c12d33c28180d735ae69b665",
+        "bytes": 16691,
+        "version": "1.2.5",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "f801e2f57697c61d00e001b361e9a772c624333e07037d40f678bc99e91d1d41",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_DotStar-1.2.5.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.5, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Adafruit DotStar",
+        "version": "1.2.5",
+        "architectures": [
+          "*"
+        ],
+        "category": "Display"
+      }
+    },
+    {
+      "rank": 93,
+      "name": "WS2812FX",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/ws2812fx/1.4.7/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/ws2812fx/1.4.7/7cea0993/pack.tar.br",
+        "sha256": "f4d437ab99d8381de9f8d3b44bb5d41e86777a3ed630270d4d9d371047cc4dd4",
+        "bytes": 33253,
+        "version": "1.4.7",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 3,
+        "headers": 21,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "faa2e7495524ef1f01e17f9da5d9a9cda0dc2d059c2fbaf926e232f0b13fed0f",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "WS2812FX-1.4.7.zip"
+      },
+      "reason": "Real library pack: 3 GCC object(s), 21 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "WS2812FX",
+        "version": "1.4.7",
+        "architectures": [
+          "*"
+        ],
+        "category": "Device Control"
+      }
+    },
+    {
+      "rank": 94,
+      "name": "Adafruit MPU6050",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitmpu6050/2.2.9/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitmpu6050/2.2.9/7cea0993/pack.tar.br",
+        "sha256": "2657f30126776587372d199109eabbe89f40488daf64a01e1f8ca54b4163c674",
+        "bytes": 8687,
+        "version": "2.2.9",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "acaad12ee2399f3225e6725e421d92699b006d7359cdda6ea5281c6b832cfc56",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_MPU6050-2.2.9.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.9, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Adafruit MPU6050",
+        "version": "2.2.9",
+        "architectures": [
+          "*"
+        ],
+        "category": "Sensors"
+      }
+    },
+    {
+      "rank": 95,
+      "name": "Adafruit LIS3DH",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitlis3dh/1.3.0/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitlis3dh/1.3.0/7cea0993/pack.tar.br",
+        "sha256": "8f9e5c4a9cc1a72eaf6e5c80017c9a5a27ae86f88479dd11b9a2ffacad3fdacb",
+        "bytes": 9333,
+        "version": "1.3.0",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "95d652abd0ed616429c124bc6a8287cf59d32af93f258c6bea61dbea3a999850",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_LIS3DH-1.3.0.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Adafruit LIS3DH",
+        "version": "1.3.0",
+        "architectures": [
+          "*"
+        ],
+        "category": "Sensors"
+      }
+    },
+    {
+      "rank": 96,
+      "name": "Adafruit TSL2591 Library",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruittsl2591library/1.4.5/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruittsl2591library/1.4.5/7cea0993/pack.tar.br",
+        "sha256": "afa1b0ac661f583b07dc3f80bb938b3a6ce5f4c0a6573e808b52c195f7284710",
+        "bytes": 5875,
+        "version": "1.4.5",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "f03c8d510c643718a70775e4b25e2fb1bf6158d0b459ee8fe937fdd3c440663e",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_TSL2591_Library-1.4.5.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Adafruit TSL2591 Library",
+        "version": "1.4.5",
+        "architectures": [
+          "*"
+        ],
+        "category": "Sensors"
+      }
+    },
+    {
+      "rank": 97,
+      "name": "Adafruit APDS9960 Library",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitapds9960library/1.3.1/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitapds9960library/1.3.1/7cea0993/pack.tar.br",
+        "sha256": "77fecf7153df0cb83666e754f34d88c178ef46e65c93cf1f79e0869efaf1f967",
+        "bytes": 9974,
+        "version": "1.3.1",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "398ebd20b9eebde98704bcd81d8f17e7751c0e35b449f17d0ec97313df2efc4d",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_APDS9960_Library-1.3.1.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Adafruit APDS9960 Library",
+        "version": "1.3.1",
+        "architectures": [
+          "*"
+        ],
+        "category": "Sensors"
+      }
+    },
+    {
+      "rank": 98,
+      "name": "Adafruit BNO055",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitbno055/1.6.4/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitbno055/1.6.4/7cea0993/pack.tar.br",
+        "sha256": "e13347dfdfcc86342c7bb4c13836742f8673b545a0383cd193ef8b77500ae340",
+        "bytes": 11003,
+        "version": "1.6.4",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 5,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "5c20e194016faad4c9c90926ec7254e33e68e222fdfd5179283c0d0aa7f43650",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_BNO055-1.6.4.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Adafruit BNO055",
+        "version": "1.6.4",
+        "architectures": [
+          "*"
+        ],
+        "category": "Sensors"
+      }
+    },
+    {
+      "rank": 99,
+      "name": "Adafruit BME680 Library",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitbme680library/2.0.6/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitbme680library/2.0.6/7cea0993/pack.tar.br",
+        "sha256": "374c39e428e36d4a9e5dbfaee591a1dcdf39d9d9e3ebf4e6842e2f07eedea59c",
+        "bytes": 16262,
+        "version": "2.0.6",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 2,
+        "headers": 3,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "824ea4a31716b41cab109e547971ab7ae58e5d24c8b2eea99d22ae15b936996a",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_BME680_Library-2.0.6.zip"
+      },
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Adafruit BME680 Library",
+        "version": "2.0.6",
+        "architectures": [
+          "*"
+        ],
+        "category": "Sensors"
+      }
+    },
+    {
+      "rank": 100,
+      "name": "Adafruit VEML7700 Library",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-stm/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitveml7700library/2.1.6/7cea0993/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/adafruitveml7700library/2.1.6/7cea0993/pack.tar.br",
+        "sha256": "eec867cd7d41c996189fd17ea9ba471803fa58ac960554e9912122d0917b15f7",
+        "bytes": 6223,
+        "version": "2.1.6",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "coreVersion": "2.12.0",
+        "sourceSha256": "64d11bcaf18425ebe643c3bab180f74642ca2d9e7003eb44d518d6ee63195497",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Adafruit_VEML7700_Library-2.1.6.zip"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "evidence": {
+        "source": "library-manager-index",
+        "indexName": "Adafruit VEML7700 Library",
+        "version": "2.1.6",
+        "architectures": [
+          "*"
+        ],
+        "category": "Sensors"
+      }
+    }
+  ],
+  "libraryFlagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7"
+}

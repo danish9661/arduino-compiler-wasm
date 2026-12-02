@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "cases": 9,
+  "passed": 9,
+  "failed": 0,
+  "verdict": "pass",
+  "note": "Auditor only. No ready flag can be granted here; L2 remains UNVERIFIED.",
+  "results": [
+    {
+      "name": "audit verdict blocked",
+      "ok": true
+    },
+    {
+      "name": "L2 gates unverified",
+      "ok": true
+    },
+    {
+      "name": "L2 pass exists but auditor never sets ready",
+      "ok": true
+    },
+    {
+      "name": "CLI exits 0 with no ready flag",
+      "ok": true
+    },
+    {
+      "name": "gate artifact never sets ready",
+      "ok": true
+    },
+    {
+      "name": "forged ready=true exits non-zero",
+      "ok": true
+    },
+    {
+      "name": "forged ready refused with named reason",
+      "ok": true
+    },
+    {
+      "name": "forged audit still reports ready:false",
+      "ok": true
+    },
+    {
+      "name": "second forged-ready run still refused",
+      "ok": true
+    }
+  ]
+}

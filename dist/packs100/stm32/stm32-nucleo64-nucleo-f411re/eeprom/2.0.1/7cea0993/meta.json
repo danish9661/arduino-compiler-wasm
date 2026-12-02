@@ -1,0 +1,39 @@
+{
+  "architectures": "stm32",
+  "arduinoCliVersion": "1.5.1",
+  "builtAt": "1970-01-01T00:00:00.000Z",
+  "coreVersion": "2.12.0",
+  "counts": {
+    "headers": 2,
+    "objects": 1
+  },
+  "family": "stm32",
+  "files": {
+    "canary.json": "2a08bcadf8454660ed704d8b6d64ae142f235aa6377ceb5a836ae74700af44dc",
+    "include/EEPROM/EEPROM.h": "7fa2173f2d16db20ab4c46d589c1134d0f09bb6a86908a797f81738fa66da065",
+    "include/EEPROM/utility/stm32_eeprom.h": "b1b5b32d8b517de253241ccd8f4848edee30cd3d831b61b17bb767123798b429",
+    "library.properties": "0ce1d3e4a8e9ec762971fe9ebb2ba6962d53ba3e6e1d5e6e36244fac6d09929d",
+    "obj/EEPROM/utility/stm32_eeprom.c.o": "893b6549f637581653d5f95ad78ba8ddbe7208bc1855d9180972d9106127714c",
+    "plan.json": "7e5d5673c8f27250f845ac712b8979e0fc022713dcbb44bd9517add3b5cd5160"
+  },
+  "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+  "kind": "lib",
+  "license": "unspecified",
+  "name": "EEPROM",
+  "schema": 1,
+  "sourceHashes": {
+    "EEPROM.h": "7fa2173f2d16db20ab4c46d589c1134d0f09bb6a86908a797f81738fa66da065",
+    "utility/stm32_eeprom.c": "893b6549f637581653d5f95ad78ba8ddbe7208bc1855d9180972d9106127714c",
+    "utility/stm32_eeprom.h": "b1b5b32d8b517de253241ccd8f4848edee30cd3d831b61b17bb767123798b429",
+    "gcc/stm32_eeprom.c.o": "893b6549f637581653d5f95ad78ba8ddbe7208bc1855d9180972d9106127714c",
+    "canary.json": "2a08bcadf8454660ed704d8b6d64ae142f235aa6377ceb5a836ae74700af44dc",
+    "include/EEPROM/EEPROM.h": "7fa2173f2d16db20ab4c46d589c1134d0f09bb6a86908a797f81738fa66da065",
+    "include/EEPROM/utility/stm32_eeprom.h": "b1b5b32d8b517de253241ccd8f4848edee30cd3d831b61b17bb767123798b429",
+    "library.properties": "0ce1d3e4a8e9ec762971fe9ebb2ba6962d53ba3e6e1d5e6e36244fac6d09929d"
+  },
+  "version": "2.0.1",
+  "notes": [
+    "EEPROM object is plan-declared (plan.objects / plan.artifacts.objects) so the browser linker consumes the real GCC object defining eeprom_write_byte/eeprom_read_byte. Object harvested from the eeprom-spi arduino-cli reference build; no flag hand-written, no fabricated object."
+  ]
+}

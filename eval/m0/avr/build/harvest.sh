@@ -1,0 +1,7 @@
+PROP_C='-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD'
+PROP_CPP='-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD'
+PROP_S='-c -g -x assembler-with-cpp -MMD'
+PROP_ELF='-w -Os -g -Wl,--gc-sections'
+DEFINES='-DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR'
+INCLUDES='-I/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/cores/arduino -I/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/variants/standard'
+SYSINCLUDES='-isystem /home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/lib/gcc/avr/7.3.0/include -isystem /home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/lib/gcc/avr/7.3.0/include-fixed -isystem /home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/avr/include'

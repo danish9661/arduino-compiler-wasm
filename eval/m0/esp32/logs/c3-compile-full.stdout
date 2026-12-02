@@ -1,0 +1,107 @@
+FQBN: esp32:esp32:esp32c3
+Using board 'esp32c3' from platform in folder: /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10
+Using core 'esp32' from platform in folder: /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10
+
+/usr/bin/env bash -c "[ ! -f \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/sketch\"/partitions.csv ] || cp -f \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/sketch\"/partitions.csv \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3\"/partitions.csv"
+/usr/bin/env bash -c "[ -f \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3\"/partitions.csv ] || [ ! -f \"/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/variants/esp32c3\"/partitions.csv ] || cp \"/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/variants/esp32c3\"/partitions.csv \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3\"/partitions.csv"
+/usr/bin/env bash -c "[ -f \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3\"/partitions.csv ] || cp \"/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10\"/tools/partitions/default.csv \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3\"/partitions.csv"
+/usr/bin/env bash -c "[ -f \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/sketch\"/bootloader.bin ] && cp -f \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/sketch\"/bootloader.bin \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3\"/sketch.ino.bootloader.bin || ( [ -f \"/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/variants/esp32c3\"/bootloader.bin ] && cp \"/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/variants/esp32c3\"/bootloader.bin \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3\"/sketch.ino.bootloader.bin || \"/home/danish1075/.arduino15/packages/esp32/tools/esptool_py/5.3.0\"/esptool --chip esp32c3 elf2image --flash-mode dio --flash-freq 80m --flash-size 4MB -o \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3\"/sketch.ino.bootloader.bin \"/home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10\"/bin/bootloader_qio_80m.elf )"
+esptool v5.3.0
+Creating ESP32-C3 image...
+Merged 2 ELF sections.
+Successfully created ESP32-C3 image.
+/usr/bin/env bash -c "[ ! -f \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/sketch\"/build_opt.h ] || cp -f \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/sketch\"/build_opt.h \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3\"/build_opt.h"
+/usr/bin/env bash -c "[ -f \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3\"/build_opt.h ] || : > \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3\"/build_opt.h"
+/usr/bin/env bash -c ": > '/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/file_opts'"
+/usr/bin/env bash -c "cp -f \"/home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10\"/sdkconfig \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3\"/sdkconfig"
+Detecting libraries used...
+Using cached library dependencies for file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/sketch/sketch.ino.cpp.merged
+Generating function prototypes...
+Using cached sketch with function prototypes.
+Compiling sketch...
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/sketch/sketch.ino.cpp.o
+Compiling libraries...
+Compiling core...
+/usr/bin/env bash -c "echo -DARDUINO_CORE_BUILD > '/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/file_opts'"
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/MD5Builder.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/HEXBuilder.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/FirmwareMSC.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/HashBuilder.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/StringUtils.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/ColorFormat.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/IPAddress.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/Stream.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/FunctionalInterrupt.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/HardwareSerial.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/Tone.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/USB.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/StreamString.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/HWCDC.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/Esp.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/MacAddress.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/WMath.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/Print.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/USBCDC.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/WString.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-dac.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/USBMSC.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-hosted.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/cbuf.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-i2c.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/base64.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-gpio.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-i2c-ng.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-cpu.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-adc.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/chip-debug-report.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-i2c-slave.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-ldo.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-log-wrapper.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-bt.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-ledc.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-psram.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-periman.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-misc.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-matrix.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-sigmadelta.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-rmt.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-rgb-led.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-touch.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-touch-ng.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-spi.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-time.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-uart.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/libb64/cdecode.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-tinyusb.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/firmware_msc_fat.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/esp32-hal-timer.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/idf_openthread_mpool_wrapper.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/wiring_pulse.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/stdlib_noniso.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/libb64/cencode.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/freertos_stats.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/wiring_shift.c.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/main.cpp.o
+Using previously compiled file: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/core.a
+/usr/bin/env bash -c ": > '/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/file_opts'"
+Linking everything together...
+/home/danish1075/.arduino15/packages/esp32/tools/esp-rv32/2601/bin/riscv32-esp-elf-g++ -Wl,--Map=/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/sketch.ino.map -L/home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/lib -L/home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/ld -L/home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/qio_qspi -Wl,--wrap=esp_panic_handler -Wl,--wrap=esp_bt_mem_release -Wl,--wrap=esp_bt_controller_mem_release @/home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/flags/ld_flags @/home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/flags/ld_scripts -Wl,--start-group /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/sketch/sketch.ino.cpp.o /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/core/core.a @/home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/flags/ld_libs -Wl,--end-group -Wl,-EL -o /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/sketch.ino.elf
+/home/danish1075/.arduino15/packages/esp32/tools/esptool_py/5.3.0/esptool --chip esp32c3 elf2image --flash-mode dio --flash-freq 80m --flash-size 4MB --elf-sha256-offset 0xb0 -o /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/sketch.ino.bin /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/sketch.ino.elf
+esptool v5.3.0
+Creating ESP32-C3 image...
+Merged 2 ELF sections.
+Successfully created ESP32-C3 image.
+python3 /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/tools/gen_esp32part.py -q /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/partitions.csv /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/sketch.ino.partitions.bin
+/usr/bin/env bash -c "[ ! -d \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3\"/libraries/Insights ] || python3 \"/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10\"/tools/gen_insights_package.py /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3 sketch.ino \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/sketch\""
+/usr/bin/env bash -c "[ ! -d \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3\"/libraries/ESP_SR ] || [ ! -f \"/home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10\"/esp_sr/srmodels.bin ] || cp -f \"/home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10\"/esp_sr/srmodels.bin \"/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3\"/srmodels.bin"
+/home/danish1075/.arduino15/packages/esp32/tools/esptool_py/5.3.0/esptool --chip esp32c3 merge-bin -o /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/sketch.ino.merged.bin --pad-to-size 4MB --flash-mode keep --flash-freq keep --flash-size keep 0x0 /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/sketch.ino.bootloader.bin 0x8000 /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/sketch.ino.partitions.bin 0xe000 /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/tools/partitions/boot_app0.bin 0x10000 /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/sketch.ino.bin
+esptool v5.3.0
+Wrote 0x400000 bytes to file '/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/sketch.ino.merged.bin', ready to flash to offset 0x0.
+/usr/bin/env bash -c "echo '--flash-mode dio --flash-freq 80m --flash-size 4MB'>'/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/flash_args'&& echo '0x0 sketch.ino.bootloader.bin'>> '/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/flash_args'&& echo '0x8000 sketch.ino.partitions.bin'>> '/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/flash_args'&& echo '0xe000 boot_app0.bin'>> '/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/flash_args'&& echo '0x10000 sketch.ino.bin'>> '/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/flash_args'"
+/usr/bin/env bash -c "cp -f '/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/tools/partitions/boot_app0.bin' '/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/boot_app0.bin'"
+/home/danish1075/.arduino15/packages/esp32/tools/esp-rv32/2601/bin/riscv32-esp-elf-size -A /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/c3/sketch.ino.elf
+Sketch uses 298734 bytes (22%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 14256 bytes (4%) of dynamic memory, leaving 313424 bytes for local variables. Maximum is 327680 bytes.
+
+[92mUsed platform[0m [92mVersion[0m [90mPath[0m
+[93mesp32:esp32[0m   3.3.10  [90m/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10[0m

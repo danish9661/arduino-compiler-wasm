@@ -1,0 +1,8 @@
+/home/danish1075/Pictures/wasm-worktrees/rp2040/eval/m0/rp2040/biglibs/build/reference/core/lwip/src/apps/snmp/snmp_snmpv2_framework.c.o: \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/lwip/src/apps/snmp/snmp_snmpv2_framework.c \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/lwip/src/apps/snmp/../../../../../../pico-sdk/lib/lwip/src/apps/snmp/snmp_snmpv2_framework.c \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/apps/snmp_opts.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/opt.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/debug.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/lib/lwip/src/include/lwip/arch.h \
+ /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0//pico-sdk/src/rp2_common/pico_lwip/include/arch/cc.h

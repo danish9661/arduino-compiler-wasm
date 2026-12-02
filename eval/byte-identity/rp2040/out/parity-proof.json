@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-29T02:54:55.906Z",
+  "board": "rp2040:rp2040:rpipico2",
+  "provenance": "real builds in this worktree; clang.wasm/lld from hash-pinned reference toolchain; GCC from arduino-cli 1.5.1 + rp2040 6.0.0",
+  "honesty": "No codegen/linker parity is claimed. This decomposes the observed hash differences.",
+  "inputs": {
+    "gccSource": {
+      "path": "ref/build-rpipico2/sketch/sketch.ino.cpp",
+      "sha256": "fcc8c340e79c5487828c69e5d7e34022f8b071b1183c9b9159dbc1585bedb7ab"
+    },
+    "compileArgvSha256": "7df2072e0afe6ca3506c7c006c1a237f9ea131f993f586c566b607fa63f94928",
+    "linkArgvSha256": "25895cf630df8304cef5781b9163e86870ab28ce19a906ab5937e8c081ccaf7f",
+    "planFlagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5"
+  },
+  "objects": {
+    "gcc": {
+      "sha256": "d4c3877d0bd0102e2b5a2f5417fc076d1f991632eed051f9a8ac1f4e2f6a205a",
+      "bytes": 44932,
+      "deterministicOnRetry": true,
+      "retrySha256": "d4c3877d0bd0102e2b5a2f5417fc076d1f991632eed051f9a8ac1f4e2f6a205a",
+      "sections": {
+        ".text": {
+          "type": "PROGBITS",
+          "size": 0
+        },
+        ".data": {
+          "type": "PROGBITS",
+          "size": 0
+        },
+        ".bss": {
+          "type": "NOBITS",
+          "size": 0
+        },
+        ".rodata.loop.str1.1": {
+          "type": "PROGBITS",
+          "size": 15
+        },
+        ".text.loop": {
+          "type": "PROGBITS",
+          "size": 28
+        },
+        ".rel.text.loop": {
+          "type": "REL",
+          "size": 32
+        },
+        ".text.setup": {
+          "type": "PROGBITS",
+          "size": 16
+        },
+        ".rel.text.setup": {
+          "type": "REL",
+          "size": 16
+        },
+        ".debug_info": {
+          "type": "PROGBITS",
+          "size": 19120
+        },
+        ".rel.debug_info": {
+          "type": "REL",
+          "size": 7952
+        },
+        ".debug_abbrev": {
+          "type": "PROGBITS",
+          "size": 1431
+        },
+        ".debug_aranges": {
+          "type": "PROGBITS",
+          "size": 40
+        },
+        ".rel.debug_aranges": {
+          "type": "REL",
+          "size": 24
+        },
+        ".debug_rnglists": {
+          "type": "PROGBITS",
+          "size": 25
+        },
+        ".rel.debug_rnglists": {
+          "type": "REL",
+          "size": 16
+        },
+        ".debug_line": {
+          "type": "PROGBITS",
+          "size": 1968
+        },
+        ".rel.debug_line": {
+          "type": "REL",
+          "size": 16
+        },
+        ".debug_str": {
+          "type": "PROGBITS",
+          "size": 12205
+        },
+        ".comment": {
+          "type": "PROGBITS",
+          "size": 19
+        },
+        ".debug_frame": {
+          "type": "PROGBITS",
+          "size": 60
+        },
+        ".rel.debug_frame": {
+          "type": "REL",
+          "size": 32
+        },
+        ".ARM.attributes": {
+          "type": "ARM_ATTRIBUTES",
+          "size": 56
+        },
+        ".symtab": {
+          "type": "SYMTAB",
+          "size": 432
+        },
+        ".strtab": {
+          "type": "STRTAB",
+          "size": 98
+        },
+        ".shstrtab": {
+          "type": "STRTAB",
+          "size": 233
+        }
+      }
+    },
+    "clangWasm": {
+      "sha256": "bb0c45245269f1be772369cd8f48b8976638f16dd80a8786f3fd9222ad8bb0a9",
+      "bytes": 14868,
+      "deterministicOnRetry": true,
+      "retrySha256": "bb0c45245269f1be772369cd8f48b8976638f16dd80a8786f3fd9222ad8bb0a9",
+      "sections": {
+        ".strtab": {
+          "type": "STRTAB",
+          "size": 406
+        },
+        ".text": {
+          "type": "PROGBITS",
+          "size": 0
+        },
+        ".text.setup": {
+          "type": "PROGBITS",
+          "size": 16
+        },
+        ".rel.text.setup": {
+          "type": "REL",
+          "size": 24
+        },
+        ".ARM.exidx.text.setup": {
+          "type": "ARM_EXIDX",
+          "size": 8
+        },
+        ".rel.ARM.exidx.text.setup": {
+          "type": "REL",
+          "size": 8
+        },
+        ".text.loop": {
+          "type": "PROGBITS",
+          "size": 32
+        },
+        ".rel.text.loop": {
+          "type": "REL",
+          "size": 48
+        },
+        ".ARM.exidx.text.loop": {
+          "type": "ARM_EXIDX",
+          "size": 8
+        },
+        ".rel.ARM.exidx.text.loop": {
+          "type": "REL",
+          "size": 8
+        },
+        ".rodata.str1.1": {
+          "type": "PROGBITS",
+          "size": 15
+        },
+        ".debug_abbrev": {
+          "type": "PROGBITS",
+          "size": 440
+        },
+        ".debug_info": {
+          "type": "PROGBITS",
+          "size": 5882
+        },
+        ".rel.debug_info": {
+          "type": "REL",
+          "size": 40
+        },
+        ".debug_rnglists": {
+          "type": "PROGBITS",
+          "size": 23
+        },
+        ".debug_str_offsets": {
+          "type": "PROGBITS",
+          "size": 1004
+        },
+        ".rel.debug_str_offsets": {
+          "type": "REL",
+          "size": 1992
+        },
+        ".debug_str": {
+          "type": "PROGBITS",
+          "size": 1850
+        },
+        ".debug_addr": {
+          "type": "PROGBITS",
+          "size": 28
+        },
+        ".rel.debug_addr": {
+          "type": "REL",
+          "size": 40
+        },
+        ".comment": {
+          "type": "PROGBITS",
+          "size": 107
+        },
+        ".note.GNU-stack": {
+          "type": "PROGBITS",
+          "size": 0
+        },
+        ".ARM.attributes": {
+          "type": "ARM_ATTRIBUTES",
+          "size": 74
+        },
+        ".debug_frame": {
+          "type": "PROGBITS",
+          "size": 60
+        },
+        ".rel.debug_frame": {
+          "type": "REL",
+          "size": 32
+        },
+        ".debug_line": {
+          "type": "PROGBITS",
+          "size": 211
+        },
+        ".rel.debug_line": {
+          "type": "REL",
+          "size": 240
+        },
+        ".debug_line_str": {
+          "type": "PROGBITS",
+          "size": 625
+        },
+        ".llvm_addrsig": {
+          "type": "LLVM_ADDRSIG",
+          "size": 1
+        },
+        ".symtab": {
+          "type": "SYMTAB",
+          "size": 352
+        }
+      },
+      "note": "pinned clang 22.1.4 from espressif/llvm-project via WASI host, exact plan sketch argv"
+    },
+    "byteDiffGccVsClang": {
+      "firstDifference": 32,
+      "differingBytesInCommonPrefix": 12239,
+      "lengthA": 44932,
+      "lengthB": 14868
+    }
+  },
+  "links": {
+    "referenceGccLd": {
+      "sha256": "3e026d80d491f1c50c5fe6ca5a2bb08eb4728f35a214c458f95a5e1bc7b069c0",
+      "bytes": 1253952,
+      "elfBuildId": null
+    },
+    "browserPinnedLld": {
+      "sha256": "c3c7cf0468ea49dc7e369228d267b1147ef181de7f23b897e3deb522a4e29641",
+      "bytes": 2374608,
+      "elfBuildId": null
+    },
+    "pinnedLldWithGccSketchObject": {
+      "sha256": "15a3fa74c59b89f4bd6ae5bee333d5ceadd0d8153bcd7446d719f0468672c40c",
+      "bytes": 2388028,
+      "equalsReferenceElf": false
+    },
+    "pinnedLldWithClangSketchObject": {
+      "sha256": "f94ea208e4de7859f6a118435c9ea566ed39babce8ead2cca9add7354cdbf8b0",
+      "bytes": 2374688,
+      "equalsBrowserElf": false
+    },
+    "gnuLdWithClangSketchObject": {
+      "sha256": "5f1007ff0ca6be5e5004354a1ca3b61c86904ef650ac9523d3b0a12b0a289652",
+      "bytes": 1240376,
+      "exit": 0,
+      "equalsReferenceElf": false,
+      "stderrTail": ".0-9576866/bin/../lib/gcc/arm-none-eabi/16.1.0/../../../../arm-none-eabi/bin/ld: warning: /home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/../lib/gcc/arm-none-eabi/16.1.0/thumb/crtn.o: missing .note.GNU-stack section implies executable stack\n/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/../lib/gcc/arm-none-eabi/16.1.0/../../../../arm-none-eabi/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker\n"
+    }
+  },
+  "uf2": {
+    "referenceGcc": {
+      "sha256": "4388427c5c8f31b6131b0ab73fb6617a9e4de982ba7c8ef4832bb99ad3ba6914",
+      "bytes": 140800
+    },
+    "browserPinned": {
+      "sha256": "bc1492d667fe6b8176d1b33e7b0976a14c18bee91fef7ed3bcb1ab24cbcca87f"
+    },
+    "lldWithGccObject": {
+      "sha256": "024004782e906a3721c4942ba337de00060aeaa2a668569f9657e969027f8abf",
+      "bytes": 141312
+    },
+    "lldWithClangObject": {
+      "sha256": "bc1492d667fe6b8176d1b33e7b0976a14c18bee91fef7ed3bcb1ab24cbcca87f",
+      "bytes": 141312
+    }
+  },
+  "verdict": {
+    "gccEqualsBrowserElf": false,
+    "gccEqualsBrowserUf2": false,
+    "reason": "compiled and/or linked by different programs; see objects/links sections for measured hashes and section sizes"
+  }
+}

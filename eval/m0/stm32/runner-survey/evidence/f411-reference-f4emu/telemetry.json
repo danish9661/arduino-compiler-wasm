@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "real simulator attempt (offline stm32f4-emu), not hardware",
+  "runner": "stm32f4-emu",
+  "runnerVersion": "1.6.0",
+  "runnerCli": "/home/danish1075/Documents/simulator/OpenHW-studio-frontend/node_modules/stm32f4-emu/cli.mjs",
+  "engineWasm": "/home/danish1075/Documents/simulator/OpenHW-studio-frontend/node_modules/stm32f4-emu/site/vendor/stm32_periph_wasm_bg.wasm",
+  "engineWasmSha256": "0324aff159bca00a16a8ee5a2842c76a7bc7c7afa268c8163f4b1809a963fd78",
+  "chip": "stm32f411",
+  "flashBytes": 524288,
+  "ramBytes": 131072,
+  "svd": "stm32f411.svd",
+  "firmware": "sketch.ino.elf",
+  "firmwareSha256Before": "6561d9c7427c949c6999ebb3944769c8ae6bacf90adca0916aca34467f3f4c21",
+  "firmwareSha256After": "6561d9c7427c949c6999ebb3944769c8ae6bacf90adca0916aca34467f3f4c21",
+  "firmwareUnchanged": true,
+  "instructionBudget": 50000000,
+  "exitCode": 0,
+  "uartBytes": 0,
+  "stderrTail": [],
+  "observed": "F411RE candidate reaches loop (delay/HAL_GetTick) but SysTick CSR @0xE000E010 reads 0 and uwTick stays 0; zero UART bytes. Known-good bare-metal F411 firmware on the same chip map prints, so this is a model/timebase gap for the Arduino-core firmware, not a runner transport failure.",
+  "banner": "NO L1/L2/L3 verdict and NO ready flag is emitted by this driver"
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "runner": "qemu-system-arm",
+  "qemuVersion": "10.1.5",
+  "machine": "olimex-stm32-h405",
+  "kernel": "app.elf",
+  "kernelSha256Before": "b97f6294e3f57acf80a22ab03349d6c8c1064ba1a5c798cab27d17e30303c0ba",
+  "kernelSha256After": "b97f6294e3f57acf80a22ab03349d6c8c1064ba1a5c798cab27d17e30303c0ba",
+  "runSeconds": 1,
+  "uartChannels": [
+    {
+      "index": 0,
+      "bytes": 0
+    },
+    {
+      "index": 1,
+      "bytes": 0
+    },
+    {
+      "index": 2,
+      "bytes": 0
+    }
+  ],
+  "uartCapturedFrom": null,
+  "peripheral": {
+    "registers": {
+      "RCC_CR": "0x00050001",
+      "RCC_CFGR": "0x00000000",
+      "USART2_SR": "0x000000c0",
+      "USART2_BRR": "0x00000000",
+      "USART2_CR1": "0x00000000"
+    }
+  },
+  "qemuStderrTail": [
+    "qemu-system-arm: -qmp tcp:127.0.0.1:45196,server: info: QEMU waiting for connection on: disconnected:tcp:127.0.0.1:45196,server=on",
+    "qemu-system-arm: terminating on signal 15 from pid 525196 (node)"
+  ],
+  "banner": "PROBE ONLY — no verdict; QEMU-adapted firmware is not the unmodified board firmware"
+}

@@ -1,0 +1,13 @@
+diff --git a/llvm/lib/Support/Unix/Process.inc b/llvm/lib/Support/Unix/Process.inc
+--- a/llvm/lib/Support/Unix/Process.inc
++++ b/llvm/lib/Support/Unix/Process.inc
+@@ -265,8 +265,9 @@ std::error_code Process::FixupStandardFileDescriptors() {
+   return std::error_code();
+ }
+ 
+ std::error_code Process::SafelyCloseFileDescriptor(int FD) {
+ #if defined(__wasi__)
++  errno = 0; // WASI close() may leave errno stale; reset before reading it.
+   ::close(FD);
+   return errnoAsErrorCode();
+ #else

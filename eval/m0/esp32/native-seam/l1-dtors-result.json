@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "fqbn": "esp32:esp32:esp32",
+  "toolchain": {
+    "clang": "/tmp/opencode/xtensa-toolchain/esp-clang/bin/clang",
+    "lld": "/tmp/opencode/xtensa-toolchain/esp-clang/bin/ld.lld"
+  },
+  "version": "Espressif clang version 22.1.4 (https://github.com/espressif/llvm-project.git esp-22.1.4_20260825)",
+  "compileExit": 0,
+  "linkExit": 1,
+  "errors": [
+    "ld.lld: error: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/native-seam/lnk/libxtensa.a(xtensa_vectors.S.obj):(.Level2InterruptVector.text+0x3): relocation R_XTENSA_SLOT0_OP out of range: 652 is not in [-262141, 18446744073709551612]; references section '.Level2InterruptVector.literal'",
+    "ld.lld: error: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/native-seam/lnk/libxtensa.a(xtensa_vectors.S.obj):(.Level3InterruptVector.text+0x3): relocation R_XTENSA_SLOT0_OP out of range: 592 is not in [-262141, 18446744073709551612]; references section '.Level3InterruptVector.literal'",
+    "ld.lld: error: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/native-seam/lnk/libxtensa.a(xtensa_vectors.S.obj):(.Level4InterruptVector.text+0x3): relocation R_XTENSA_SLOT0_OP out of range: 532 is not in [-262141, 18446744073709551612]; references section '.Level4InterruptVector.literal'",
+    "ld.lld: error: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/native-seam/lnk/libxtensa.a(xtensa_vectors.S.obj):(.Level5InterruptVector.text+0x3): relocation R_XTENSA_SLOT0_OP out of range: 472 is not in [-262141, 18446744073709551612]; references section '.Level5InterruptVector.literal'",
+    "ld.lld: error: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/native-seam/lnk/libxtensa.a(xtensa_vectors.S.obj):(.NMIExceptionVector.text+0x3): relocation R_XTENSA_SLOT0_OP out of range: 348 is not in [-262141, 18446744073709551612]; references section '.NMIExceptionVector.literal'",
+    "ld.lld: error: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/native-seam/lnk/libxtensa.a(xtensa_vectors.S.obj):(.KernelExceptionVector.text+0x3): relocation R_XTENSA_SLOT0_OP out of range: 260 is not in [-262141, 18446744073709551612]; references section '.KernelExceptionVector.literal'",
+    "ld.lld: error: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/native-seam/lnk/libxtensa.a(xtensa_vectors.S.obj):(.UserExceptionVector.text+0x3): relocation R_XTENSA_SLOT0_OP out of range: 200 is not in [-262141, 18446744073709551612]; references section '.UserExceptionVector.literal'",
+    "ld.lld: error: /tmp/opencode/wasm-m0/esp32/eval/m0/esp32/native-seam/lnk/libxtensa.a(xtensa_vectors.S.obj):(.DoubleExceptionVector.text+0x8): relocation R_XTENSA_SLOT0_OP out of range: 60 is not in [-262141, 18446744073709551612]; references section '.DoubleExceptionVector.literal'"
+  ],
+  "unresolved": [],
+  "normalizedArchives": 58,
+  "libTokens": 588,
+  "resolvedArchives": 297,
+  "levels": {
+    "L1": "NOT CLAIMED",
+    "L2": "NOT CLAIMED"
+  },
+  "note": "Native seam attempt with the real Espressif release; image parity was not attempted unless link succeeded."
+}

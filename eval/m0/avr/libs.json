@@ -1,0 +1,374 @@
+{
+  "schema": 1,
+  "family": "avr",
+  "fqbn": "arduino:avr:uno",
+  "coreFlagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+  "toolchain": {
+    "clang": "/usr/bin/clang++",
+    "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld",
+    "objcopy": "/usr/bin/llvm-objcopy"
+  },
+  "note": "L1 build evidence only. No engine, no serial/telemetry: L2 NOT claimed; no ready flag.",
+  "libraries": {
+    "EEPROM": {
+      "library": "EEPROM",
+      "version": "2.0",
+      "packPath": "dist/packs/libs/eeprom/2.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "8b1d03cf47ef7b7b53004f9a8c3377aadd812610e30c5dc27b32c3a5eb075205",
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerOnly": true,
+      "objects": [],
+      "commands": {
+        "gcc": "compile -b arduino:avr:uno /tmp/opencode/wasm-m0/avr/eval/m0/avr/probe-libs/EEPROM/EEPROM.ino --build-path /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/gcc --build-property compiler.c.flags=-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD --build-property compiler.cpp.flags=-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD --build-property compiler.S.flags=-c -g -x assembler-with-cpp -MMD --build-property compiler.c.elf.flags=-w -Os -g -Wl,--gc-sections",
+        "clang": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/gcc/sketch/EEPROM.ino.cpp -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/core -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/variant -isystem /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/system -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/lib-pack/include/EEPROM",
+        "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/avr5.xn --gc-sections -Tdata 0x800100 /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/crtatmega328p.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/sketch.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/obj/core.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libm.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libgcc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libatmega328p.a -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/sketch.elf",
+        "objcopy": "/usr/bin/llvm-objcopy -O ihex /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/sketch.elf /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/EEPROM/sketch.hex"
+      },
+      "gccReference": {
+        "data": {
+          "size": 0,
+          "addr": 8388864
+        },
+        "text": {
+          "size": 486,
+          "addr": 0
+        },
+        "bss": {
+          "size": 9,
+          "addr": 8388864
+        },
+        "ram": 9
+      },
+      "clangCandidate": {
+        "text": {
+          "size": 494,
+          "addr": 0
+        },
+        "data": {
+          "size": 0,
+          "addr": 8388864
+        },
+        "bss": {
+          "size": 9,
+          "addr": 8388864
+        },
+        "ram": 9
+      },
+      "deltas": {
+        "textBytes": 8,
+        "textPct": 1.65,
+        "dataBytes": 0,
+        "bssBytes": 0,
+        "ramBytes": 0,
+        "ramPct": 0
+      },
+      "unresolved": {
+        "total": 1,
+        "strong": [],
+        "weak": [
+          "         w _Z14serialEventRunv"
+        ]
+      },
+      "linkExit": 0,
+      "objcopyExit": 0,
+      "linkStderr": [
+        "rust-lld: warning: cannot find entry symbol _start; not setting start address"
+      ],
+      "l1Band": true,
+      "l1Seam": true,
+      "candidateHex": "eval/m0/avr/build/libs-consumption/EEPROM/sketch.hex",
+      "candidateHexSha256": "68f2adacb78307857aae4d8820de1f50796a9ec0a63c9f7e5e841c3afa2d1c12"
+    },
+    "HID": {
+      "library": "HID",
+      "version": "1.0",
+      "packPath": "dist/packs/libs/hid/1.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "f6db97834fe4b4a5d9376ddffa08064f54fc9f4db0468402367a262f8c914d1b",
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerOnly": false,
+      "objects": [
+        "obj/HID/HID.cpp.o"
+      ],
+      "commands": {
+        "gcc": "compile -b arduino:avr:uno /tmp/opencode/wasm-m0/avr/eval/m0/avr/probe-libs/HID/HID.ino --build-path /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/gcc --build-property compiler.c.flags=-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD --build-property compiler.cpp.flags=-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD --build-property compiler.S.flags=-c -g -x assembler-with-cpp -MMD --build-property compiler.c.elf.flags=-w -Os -g -Wl,--gc-sections",
+        "clang": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/gcc/sketch/HID.ino.cpp -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/core -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/variant -isystem /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/system -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/lib-pack/include/HID",
+        "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/avr5.xn --gc-sections -Tdata 0x800100 /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/crtatmega328p.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/sketch.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/lib-pack/obj/HID/HID.cpp.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/obj/core.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libm.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libgcc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libatmega328p.a -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/sketch.elf",
+        "objcopy": "/usr/bin/llvm-objcopy -O ihex /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/sketch.elf /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/HID/sketch.hex"
+      },
+      "gccReference": {
+        "data": {
+          "size": 0,
+          "addr": 8388864
+        },
+        "text": {
+          "size": 450,
+          "addr": 0
+        },
+        "bss": {
+          "size": 9,
+          "addr": 8388864
+        },
+        "ram": 9
+      },
+      "clangCandidate": {
+        "text": {
+          "size": 456,
+          "addr": 0
+        },
+        "data": {
+          "size": 0,
+          "addr": 8388864
+        },
+        "bss": {
+          "size": 9,
+          "addr": 8388864
+        },
+        "ram": 9
+      },
+      "deltas": {
+        "textBytes": 6,
+        "textPct": 1.33,
+        "dataBytes": 0,
+        "bssBytes": 0,
+        "ramBytes": 0,
+        "ramPct": 0
+      },
+      "unresolved": {
+        "total": 1,
+        "strong": [],
+        "weak": [
+          "         w _Z14serialEventRunv"
+        ]
+      },
+      "linkExit": 0,
+      "objcopyExit": 0,
+      "linkStderr": [
+        "rust-lld: warning: cannot find entry symbol _start; not setting start address"
+      ],
+      "l1Band": true,
+      "l1Seam": true,
+      "candidateHex": "eval/m0/avr/build/libs-consumption/HID/sketch.hex",
+      "candidateHexSha256": "a25bcffecc05db30cc05c7a639d64e61a987690ad0e55ef9b82d5f507a052041"
+    },
+    "SoftwareSerial": {
+      "library": "SoftwareSerial",
+      "version": "1.0",
+      "packPath": "dist/packs/libs/softwareserial/1.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "042f4e3e8fda6a81bf1816673a4532f119f5f971e56de2ed849d97de63b276a1",
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerOnly": false,
+      "objects": [
+        "obj/SoftwareSerial/SoftwareSerial.cpp.o"
+      ],
+      "commands": {
+        "gcc": "compile -b arduino:avr:uno /tmp/opencode/wasm-m0/avr/eval/m0/avr/probe-libs/SoftwareSerial/SoftwareSerial.ino --build-path /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/gcc --build-property compiler.c.flags=-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD --build-property compiler.cpp.flags=-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD --build-property compiler.S.flags=-c -g -x assembler-with-cpp -MMD --build-property compiler.c.elf.flags=-w -Os -g -Wl,--gc-sections",
+        "clang": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/gcc/sketch/SoftwareSerial.ino.cpp -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/core -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/variant -isystem /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/system -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/lib-pack/include/SoftwareSerial",
+        "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/avr5.xn --gc-sections -Tdata 0x800100 /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/crtatmega328p.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/sketch.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/lib-pack/obj/SoftwareSerial/SoftwareSerial.cpp.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/obj/core.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libm.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libgcc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libatmega328p.a -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/sketch.elf",
+        "objcopy": "/usr/bin/llvm-objcopy -O ihex /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/sketch.elf /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SoftwareSerial/sketch.hex"
+      },
+      "gccReference": {
+        "data": {
+          "size": 18,
+          "addr": 8388864
+        },
+        "text": {
+          "size": 2426,
+          "addr": 0
+        },
+        "bss": {
+          "size": 108,
+          "addr": 8388882
+        },
+        "ram": 126
+      },
+      "clangCandidate": {
+        "text": {
+          "size": 2450,
+          "addr": 0
+        },
+        "data": {
+          "size": 18,
+          "addr": 8388864
+        },
+        "bss": {
+          "size": 108,
+          "addr": 8388882
+        },
+        "ram": 126
+      },
+      "deltas": {
+        "textBytes": 24,
+        "textPct": 0.99,
+        "dataBytes": 0,
+        "bssBytes": 0,
+        "ramBytes": 0,
+        "ramPct": 0
+      },
+      "unresolved": {
+        "total": 1,
+        "strong": [],
+        "weak": [
+          "         w _Z14serialEventRunv"
+        ]
+      },
+      "linkExit": 0,
+      "objcopyExit": 0,
+      "linkStderr": [
+        "rust-lld: warning: cannot find entry symbol _start; not setting start address"
+      ],
+      "l1Band": true,
+      "l1Seam": true,
+      "candidateHex": "eval/m0/avr/build/libs-consumption/SoftwareSerial/sketch.hex",
+      "candidateHexSha256": "48707ae81ab57222cefdb2924dc32a2e940458489a5c8c2b227a21c9efdfb16a"
+    },
+    "SPI": {
+      "library": "SPI",
+      "version": "1.0",
+      "packPath": "dist/packs/libs/spi/1.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "1418069cd9fd948ff25d17653b053ae15f07829ea865b71afaeeb6bb3868743c",
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerOnly": false,
+      "objects": [
+        "obj/SPI/SPI.cpp.o"
+      ],
+      "commands": {
+        "gcc": "compile -b arduino:avr:uno /tmp/opencode/wasm-m0/avr/eval/m0/avr/probe-libs/SPI/SPI.ino --build-path /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/gcc --build-property compiler.c.flags=-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD --build-property compiler.cpp.flags=-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD --build-property compiler.S.flags=-c -g -x assembler-with-cpp -MMD --build-property compiler.c.elf.flags=-w -Os -g -Wl,--gc-sections",
+        "clang": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/gcc/sketch/SPI.ino.cpp -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/core -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/variant -isystem /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/system -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/lib-pack/include/SPI",
+        "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/avr5.xn --gc-sections -Tdata 0x800100 /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/crtatmega328p.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/sketch.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/lib-pack/obj/SPI/SPI.cpp.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/obj/core.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libm.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libgcc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libatmega328p.a -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/sketch.elf",
+        "objcopy": "/usr/bin/llvm-objcopy -O ihex /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/sketch.elf /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/SPI/sketch.hex"
+      },
+      "gccReference": {
+        "data": {
+          "size": 0,
+          "addr": 8388864
+        },
+        "text": {
+          "size": 934,
+          "addr": 0
+        },
+        "bss": {
+          "size": 10,
+          "addr": 8388864
+        },
+        "ram": 10
+      },
+      "clangCandidate": {
+        "text": {
+          "size": 942,
+          "addr": 0
+        },
+        "data": {
+          "size": 0,
+          "addr": 8388864
+        },
+        "bss": {
+          "size": 10,
+          "addr": 8388864
+        },
+        "ram": 10
+      },
+      "deltas": {
+        "textBytes": 8,
+        "textPct": 0.86,
+        "dataBytes": 0,
+        "bssBytes": 0,
+        "ramBytes": 0,
+        "ramPct": 0
+      },
+      "unresolved": {
+        "total": 1,
+        "strong": [],
+        "weak": [
+          "         w _Z14serialEventRunv"
+        ]
+      },
+      "linkExit": 0,
+      "objcopyExit": 0,
+      "linkStderr": [
+        "rust-lld: warning: cannot find entry symbol _start; not setting start address"
+      ],
+      "l1Band": true,
+      "l1Seam": true,
+      "candidateHex": "eval/m0/avr/build/libs-consumption/SPI/sketch.hex",
+      "candidateHexSha256": "dc7d1c39bdba40959ecce3b58a9dfe88fb3a3374e6b4ae2a1bd01d97f5c94fcd"
+    },
+    "Wire": {
+      "library": "Wire",
+      "version": "1.0",
+      "packPath": "dist/packs/libs/wire/1.0/avr/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "packSha256": "8d89a590cd057051d457c3b7df08aca34e78d61e94f12e9c5c97b9b1ebefc76c",
+      "packVerified": true,
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "headerOnly": false,
+      "objects": [
+        "obj/Wire/Wire.cpp.o",
+        "obj/Wire/utility/twi.c.o"
+      ],
+      "commands": {
+        "gcc": "compile -b arduino:avr:uno /tmp/opencode/wasm-m0/avr/eval/m0/avr/probe-libs/Wire/Wire.ino --build-path /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/gcc --build-property compiler.c.flags=-c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD --build-property compiler.cpp.flags=-c -g -Os -w -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD --build-property compiler.S.flags=-c -g -x assembler-with-cpp -MMD --build-property compiler.c.elf.flags=-w -Os -g -Wl,--gc-sections",
+        "clang": "/usr/bin/clang++ -target avr -mmcu=atmega328p -c /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/gcc/sketch/Wire.ino.cpp -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/sketch.o -Os -std=gnu++11 -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/core -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/variant -isystem /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/include/system -I /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/lib-pack/include/Wire",
+        "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld -T /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/avr5.xn --gc-sections -Tdata 0x800100 /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/crtatmega328p.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/sketch.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/lib-pack/obj/Wire/Wire.cpp.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/lib-pack/obj/Wire/utility/twi.c.o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/obj/core.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libm.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libgcc.a /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/core-pack/link/libatmega328p.a -o /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/sketch.elf",
+        "objcopy": "/usr/bin/llvm-objcopy -O ihex /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/sketch.elf /tmp/opencode/wasm-m0/avr/eval/m0/avr/build/libs-consumption/Wire/sketch.hex"
+      },
+      "gccReference": {
+        "data": {
+          "size": 18,
+          "addr": 8388864
+        },
+        "text": {
+          "size": 2138,
+          "addr": 0
+        },
+        "bss": {
+          "size": 210,
+          "addr": 8388882
+        },
+        "ram": 228
+      },
+      "clangCandidate": {
+        "text": {
+          "size": 2146,
+          "addr": 0
+        },
+        "data": {
+          "size": 18,
+          "addr": 8388864
+        },
+        "bss": {
+          "size": 210,
+          "addr": 8388882
+        },
+        "ram": 228
+      },
+      "deltas": {
+        "textBytes": 8,
+        "textPct": 0.37,
+        "dataBytes": 0,
+        "bssBytes": 0,
+        "ramBytes": 0,
+        "ramPct": 0
+      },
+      "unresolved": {
+        "total": 1,
+        "strong": [],
+        "weak": [
+          "         w _Z14serialEventRunv"
+        ]
+      },
+      "linkExit": 0,
+      "objcopyExit": 0,
+      "linkStderr": [
+        "rust-lld: warning: cannot find entry symbol _start; not setting start address"
+      ],
+      "l1Band": true,
+      "l1Seam": true,
+      "candidateHex": "eval/m0/avr/build/libs-consumption/Wire/sketch.hex",
+      "candidateHexSha256": "6d5d7487bc7aaccfbe058ea79341805b4f530fd2610017d8a6c35cbbbb77d3ed"
+    }
+  },
+  "verdict": "all five library packs consumed at L1"
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "level": "L2-simulator",
+  "physicalHardware": false,
+  "claim": "reference firmware executed in esp-emu; NOT a browser-built candidate and NOT L3",
+  "runner": "esp-emu 0.39.0",
+  "chip": "esp32c3",
+  "firmware": "eval/wokwi/esp32-c3/sketch.ino.merged.bin",
+  "firmwareBytes": 4194304,
+  "sha256Before": "4ed17e96f0cb8051a92da0b279a00d8a7d5a044820f24f76ee73e74ad4a8fda9",
+  "sha256After": "4ed17e96f0cb8051a92da0b279a00d8a7d5a044820f24f76ee73e74ad4a8fda9",
+  "exitStatus": 0,
+  "needle": "M0_ESP32_CANARY",
+  "needleCount": 1,
+  "args": [
+    "--chip",
+    "esp32c3",
+    "--firmware",
+    "<fixture>",
+    "--timeout",
+    "10s",
+    "--exit-on",
+    "M0_ESP32_CANARY",
+    "--log-color",
+    "never"
+  ],
+  "capture": {
+    "serial": "serial.txt (UART stdout)",
+    "emulatorLog": "emulator.log (stderr INFO)"
+  },
+  "host": {
+    "firmwareBytes": 4194304,
+    "rom": "embedded esp32c3",
+    "romBytes": 556332,
+    "bootSource": "real ROM reset vector (use --skip-rom to bypass)",
+    "romSymbols": 4468,
+    "romInterceptions": 15,
+    "cpuResetPc": "0x40000000",
+    "cpuResetSp": "0x3FCDE710",
+    "networkBackend": "user-mode (smoltcp NAT, 192.168.4.1 -> host loopback)",
+    "gateway": "192.168.4.1",
+    "hostfwdRules": 0,
+    "wifiSoftAp": "WPA2-PSK enabled for SSID 'myssid'",
+    "exitOnFound": true
+  }
+}

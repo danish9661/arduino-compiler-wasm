@@ -1,0 +1,140 @@
+{
+  "kind": "s3-ssd1306-link-proof",
+  "fqbn": "esp32:esp32:esp32s3",
+  "wasm": {
+    "bytes": 80735841,
+    "sha256": "7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5"
+  },
+  "packs": [
+    {
+      "rel": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32s3/cb661e7bf54c/pack.tar.br",
+      "brBytes": 22215358,
+      "brSha256": "05f7b3cb392575baa196d79e060d6add3f1dba8ce1eae2c76c90412ab1e7a30f",
+      "tarBytes": 122727936,
+      "tarSha256": "334d82499e15b99d7c22b623566d9cd1328b1931d041a95c92dc780f275d28f0",
+      "fileCount": 4184
+    },
+    {
+      "rel": "web/assets/esp32/x32-sysroot.tar.br",
+      "brBytes": 1404110,
+      "brSha256": "2568fa7adff2fb507b6b34aed933c9587bb71966cba253d6ebb0f28ccd766161",
+      "tarBytes": 15947776,
+      "tarSha256": "22389ef7cebfaece6fb1fe5e4ac0ba48890b1aba065abb0d425031968ef573d2",
+      "fileCount": 1157
+    },
+    {
+      "rel": "dist/packs/libs/esp32/esp32-esp32-esp32s3/Wire/3.3.10/cb661e7bf54c/pack.tar.br",
+      "name": "Wire",
+      "version": "3.3.10",
+      "brBytes": 166298,
+      "brSha256": "24e6de490e46cc634ba02bda5009e0fc19d14f9a978c837bbc0a00e9a7d4901e",
+      "tarBytes": 724480,
+      "tarSha256": "23a4a7cf10e838bbf91b08229cf8614f9fa7e82a1e273e4e82d5b4370b4e6a9f",
+      "fileCount": 10
+    },
+    {
+      "rel": "dist/packs/libs/esp32/esp32-esp32-esp32s3/SPI/3.3.10/cb661e7bf54c/pack.tar.br",
+      "name": "SPI",
+      "version": "3.3.10",
+      "brBytes": 12544,
+      "brSha256": "dfa76adc85117bd88dabb3f262834e58a95cbdd6029df3bb3ab5b970e9b93d98",
+      "tarBytes": 60928,
+      "tarSha256": "2e64fefc6501b3e7180f890b6ba54709af5c5734990d35cf68608284c443197f",
+      "fileCount": 8
+    },
+    {
+      "rel": "dist/packs/libs/esp32/esp32-esp32-esp32s3/Adafruit_BusIO/1.17.4/cb661e7bf54c/pack.tar.br",
+      "name": "Adafruit_BusIO",
+      "version": "1.17.4",
+      "brBytes": 31209,
+      "brSha256": "ce34867a74c0b6b719e31ad84d1e2d5b236555ecfa1f04fbce87f709b1c7b230",
+      "tarBytes": 168960,
+      "tarSha256": "84593cae3efff99b4b9195a494ad0f0cecf97642b32b49e026e3a0145124b215",
+      "fileCount": 33
+    },
+    {
+      "rel": "dist/packs/libs/esp32/esp32-esp32-esp32s3/Adafruit_GFX_Library/2.0.0/cb661e7bf54c/pack.tar.br",
+      "name": "Adafruit_GFX_Library",
+      "version": "2.0.0",
+      "brBytes": 377461,
+      "brSha256": "4f831cd308c04ddd7ddfc5a092122f59148887c109a23167f2855945fc27820c",
+      "tarBytes": 2449920,
+      "tarSha256": "182f7650374b7c3eb2c32b96f695fc563530b20f8c56d35020045e17019c99b3",
+      "fileCount": 88
+    },
+    {
+      "rel": "dist/packs/libs/esp32/esp32-esp32-esp32s3/Adafruit_SSD1306/2.5.18/cb661e7bf54c/pack.tar.br",
+      "name": "Adafruit_SSD1306",
+      "version": "2.5.18",
+      "brBytes": 35074,
+      "brSha256": "f2742ba8b418b3e5bc171bdbfda06c7d9290cf3828c5de3c6707b1e5e187e329",
+      "tarBytes": 220672,
+      "tarSha256": "270dd31517feeda98601efa6c78fb0be8edda87c7c418216bd42c2b9912b0b90",
+      "fileCount": 24
+    }
+  ],
+  "compile": {
+    "exit": 0,
+    "argvTokens": 799,
+    "argvSha256": "d51c8a1829dc6350280fa9009a04c6ad785da145f234a8893023ca39d0024910",
+    "objBytes": 17892,
+    "objSha256": "3e560eadcf0ef090b61d60dca8823e7442f1ae19bd71ba2915512351ddefcd1a"
+  },
+  "linkArgvTokens": 428,
+  "linkArgvSha256": "cb053e21ef89d243d8939552f90cf5c26347b3c8b30bb2ceadd7bbf0734d75fb",
+  "resolvedLibs": 302,
+  "libTokens": 703,
+  "baseline": {
+    "exit": 1,
+    "trapped": false,
+    "stderrSha256": "4d6bd8280eee186d66d96d32b49a8f6d67daef3dc07f69149e66a82b8e561895",
+    "errors": [
+      "/lnk/sections.ld:182: unable to move location counter (0x40374000) backward to 0x0 for section '.iram0.vectors'",
+      "DRAM segment data does not fit.",
+      "IRAM0 segment data does not fit.",
+      "section '.init_array' will not fit in region 'rtc_reserved_seg': overflowed by 4 bytes",
+      "section '.dtors' will not fit in region 'rtc_reserved_seg': overflowed by 12 bytes",
+      "section '.iram0.text' will not fit in region 'iram0_0_seg': overflowed by 3217325487 bytes",
+      "section '.dram0.dummy' will not fit in region 'dram0_0_seg': overflowed by 3217325568 bytes",
+      "section '.dram0.data' will not fit in region 'dram0_0_seg': overflowed by 3217338508 bytes",
+      "section '.noinit' will not fit in region 'dram0_0_seg': overflowed by 3217338508 bytes",
+      "section '.dram0.bss' will not fit in region 'dram0_0_seg': overflowed by 3217347248 bytes",
+      "section '.iram0.text_end' will not fit in region 'iram0_0_seg': overflowed by 3217325568 bytes",
+      "section '.iram0.data' will not fit in region 'iram0_0_seg': overflowed by 3217325568 bytes",
+      "section '.iram0.bss' will not fit in region 'iram0_0_seg': overflowed by 3217325568 bytes",
+      "section '.dram0.heap_start' will not fit in region 'dram0_0_seg': overflowed by 3217347248 bytes",
+      "unable to place section .iram0.vectors at file offset [0x3000, 0xFFFFFFFFBFC8F423]; check your linker script for overflows",
+      "section .iram0.vectors at 0x40374000 of size 0xffffffffbfc8c424 exceeds available address space",
+      "section .iram0.text at 0x100000424 of size 0x1308b exceeds available address space",
+      "section .iram0.text_end at 0x1000134af of size 0x51 exceeds available address space",
+      "section .iram0.data at 0x100013500 of size 0x0 exceeds available address space",
+      "too many errors emitted, stopping now (use --error-limit=0 to see all errors)"
+    ],
+    "elf": null
+  },
+  "fixed": {
+    "overlay": {
+      "rel": "assets/esp32/s3-overlay.tar.br",
+      "brBytes": 11716,
+      "brSha256": "1074922d62657e81a73fa2641660472ac892fd1920d8a7be3d883eb8a477121b",
+      "tarBytes": 101376,
+      "tarSha256": "8b29140cdb8a8579edb40019623fef8faf94b657721018555bd5e722b33ab617",
+      "sectionScriptSha256": "21b30a6f9b6ec03e9e7b121550cd6cf8454cade871717ae61a43618ede299a7b",
+      "sectionScriptBytes": 99578
+    },
+    "exit": 0,
+    "trapped": false,
+    "errors": [],
+    "stderrSha256": "dab73ec2bcf63eb6928591fbf40511157bcb88bf966bfecfd84b9a8d84e06518",
+    "stderrHead": "ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\n",
+    "elf": {
+      "magic": "7f454c46",
+      "machine": 94,
+      "type": 2,
+      "size": 8913940,
+      "sha256": "596e1e8de2a772b2ff64c07009a0e50997fb9323d743ad2d02ff29e22c782cbf"
+    },
+    "strongUndefined": 0,
+    "weakUndefined": 7
+  }
+}

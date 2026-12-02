@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "startedAt": "2026-11-30T14:51:37.369Z",
+  "finishedAt": "2026-11-30T14:51:51.503Z",
+  "base": "http://127.0.0.1:40693/",
+  "files": {
+    "served": "/home/danish1075/Pictures/wasm-compiler/web"
+  },
+  "totals": {
+    "pass": 11,
+    "fail": 0,
+    "total": 11
+  },
+  "cases": [
+    {
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=no_ota (No OTA (2MB APP/2MB SPIFFS)) has no harvested plan inputs; no build was attempted",
+        "hidden": false
+      },
+      "ok": true,
+      "id": "A1:failed-build-shows-named-error",
+      "detail": "named=E_NO_HARVESTED_PLAN hidden=false ok=false"
+    },
+    {
+      "success": {
+        "ok": true,
+        "error": null,
+        "fqbn": "esp32:esp32:esp32",
+        "artifact": {
+          "name": "classic.elf",
+          "size": 12670244,
+          "sha256": "db179b580e97cea0d671102e19bec4ed2f1f75e82c193fc1618531502adecfb7"
+        },
+        "merged": {
+          "name": "classic-merged.bin",
+          "size": 4194304,
+          "sha256": "1ba3aad3c7fd1bc761463cee24d939c9b4bf2a211197998099906d2b5184b6b2",
+          "fs": null
+        },
+        "named": {
+          "code": null,
+          "text": "",
+          "hidden": true
+        },
+        "artifactShown": true,
+        "buttons": {
+          "all": {
+            "disabled": false,
+            "hidden": false
+          },
+          "firmware": {
+            "disabled": false,
+            "hidden": false
+          },
+          "elf": {
+            "disabled": false,
+            "hidden": false
+          },
+          "merged": {
+            "disabled": false,
+            "hidden": false
+          },
+          "fs": {
+            "disabled": true,
+            "hidden": true
+          }
+        }
+      },
+      "failedNamed": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=no_ota (No OTA (2MB APP/2MB SPIFFS)) has no harvested plan inputs; no build was attempted",
+        "hidden": false
+      },
+      "id": "A2:success-clears-named-error",
+      "ok": true,
+      "detail": "ok=true named=none/hidden=true artifact=true dl=true"
+    },
+    {
+      "named": {
+        "code": "E_NO_FS_WRITER",
+        "text": "E_NO_FS_WRITER: rp2040:rp2040:rpipico: filesystem images are only supported on ESP32 boards; 1 data file(s) were ignored — no build was attempted",
+        "hidden": false
+      },
+      "error": "E_NO_FS_WRITER: rp2040:rp2040:rpipico: filesystem images are only supported on ESP32 boards; 1 data file(s) were ignored — no build was attempted",
+      "fsCardHidden": true,
+      "id": "B1:non-esp32-data-files-explicit-refusal",
+      "ok": true,
+      "detail": "named=E_NO_FS_WRITER/hidden=false error=E_NO_FS_WRITER: rp2040:rp2040:rpipico: filesystem images are only supported on ESP32 boards; 1 data file(s) were ignored — no build was attempted"
+    },
+    {
+      "ok": true,
+      "artifact": null,
+      "fs": null,
+      "id": "B2:non-esp32-no-silent-ignore",
+      "detail": "ok=false artifact=false fs=false"
+    },
+    {
+      "fs": {
+        "name": "classic-fs.bin",
+        "bytes": 1503232,
+        "sha256": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd"
+      },
+      "catalog": {
+        "bytes": 1503232,
+        "sha256": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd"
+      },
+      "id": "C1:fs-build-succeeds",
+      "ok": true,
+      "detail": "ok=true fs=classic-fs.bin 1503232 B sha=7f1a139c0072"
+    },
+    {
+      "name": "classic.elf",
+      "individual": {
+        "bytes": 12670244,
+        "sha256": "db179b580e97cea0d671102e19bec4ed2f1f75e82c193fc1618531502adecfb7"
+      },
+      "zipEntry": {
+        "bytes": 12670244,
+        "sha256": "db179b580e97cea0d671102e19bec4ed2f1f75e82c193fc1618531502adecfb7"
+      },
+      "id": "C2:zip-contains:classic.elf",
+      "ok": true,
+      "detail": "12670244 B sha=db179b580e97 == individual 12670244 B sha=db179b580e97"
+    },
+    {
+      "name": "classic-merged.bin",
+      "individual": {
+        "bytes": 4194304,
+        "sha256": "bf256a7e46e604a993816f31ad5abbfae6b97ccea284b616c37e70b8a215c5a9"
+      },
+      "zipEntry": {
+        "bytes": 4194304,
+        "sha256": "bf256a7e46e604a993816f31ad5abbfae6b97ccea284b616c37e70b8a215c5a9"
+      },
+      "id": "C2:zip-contains:classic-merged.bin",
+      "ok": true,
+      "detail": "4194304 B sha=bf256a7e46e6 == individual 4194304 B sha=bf256a7e46e6"
+    },
+    {
+      "name": "classic-fs.bin",
+      "individual": {
+        "bytes": 1503232,
+        "sha256": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd"
+      },
+      "zipEntry": {
+        "bytes": 1503232,
+        "sha256": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd"
+      },
+      "id": "C2:zip-contains:classic-fs.bin",
+      "ok": true,
+      "detail": "1503232 B sha=7f1a139c0072 == individual 1503232 B sha=7f1a139c0072"
+    },
+    {
+      "name": "classic.elf",
+      "individual": {
+        "bytes": 12670244,
+        "sha256": "db179b580e97cea0d671102e19bec4ed2f1f75e82c193fc1618531502adecfb7"
+      },
+      "zipEntry": {
+        "bytes": 12670244,
+        "sha256": "db179b580e97cea0d671102e19bec4ed2f1f75e82c193fc1618531502adecfb7"
+      },
+      "id": "C2:zip-contains:classic.elf",
+      "ok": true,
+      "detail": "12670244 B sha=db179b580e97 == individual 12670244 B sha=db179b580e97"
+    },
+    {
+      "zipEntries": [
+        {
+          "name": "main.ino",
+          "bytes": 387,
+          "sha256": "4862be3731d62affd1c71f6616fe6b4228d92947a7a969bab1b638535548c622"
+        },
+        {
+          "name": "manifest.txt",
+          "bytes": 1,
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "name": "plan.json",
+          "bytes": 597,
+          "sha256": "dbf3506c32df393bbd3525b9a4c83499d6f7dfcd12e359f448fcbe7eae6754a8"
+        },
+        {
+          "name": "build.log",
+          "bytes": 1692,
+          "sha256": "e8562c33bfd32911dd40728920d6ce62c2e5036172e61f94cb697a5cb28a58a6"
+        },
+        {
+          "name": "report.json",
+          "bytes": 1974,
+          "sha256": "8495d0ca649cc81b3651ced60b555545b0cdc1ed5337919d7cbf4b0d8b143c79"
+        },
+        {
+          "name": "classic.elf",
+          "bytes": 12670244,
+          "sha256": "db179b580e97cea0d671102e19bec4ed2f1f75e82c193fc1618531502adecfb7"
+        },
+        {
+          "name": "classic-merged.bin",
+          "bytes": 4194304,
+          "sha256": "bf256a7e46e604a993816f31ad5abbfae6b97ccea284b616c37e70b8a215c5a9"
+        },
+        {
+          "name": "classic-fs.bin",
+          "bytes": 1503232,
+          "sha256": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd"
+        }
+      ],
+      "missing": [],
+      "id": "C3:every-individual-download-in-zip",
+      "ok": true,
+      "detail": "all 4 downloads found in 8 ZIP entries"
+    },
+    {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "id": "D:no-console-or-page-errors",
+      "ok": true,
+      "detail": "console=[] page=[]"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

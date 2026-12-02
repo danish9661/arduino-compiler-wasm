@@ -1,0 +1,295 @@
+#!/usr/bin/env node
+// pack100 ESP32 lane — install pinned libraries with arduino-cli into worktree
+// scratch, compile real canaries for each board, and publish verified library packs.
+//
+// Hard rules: never edit upstream library/core source; inherit the core pack's
+// flagsHash by reusing its exact abiFlags/defines; serialize with the canonical
+// pack-format.mjs; verify every pack before writing it. No fabricated hashes.
+//
+// Modes:
+//   --install                 install every pinned LM library into scratch/libraries
+//   --build --slug <slug> [--shard i/n]   compile + publish packs for one board
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+
+const MAIN_ROOT = '/home/danish1075/Pictures/wasm-compiler';
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const CLI = '/home/danish1075/bin/arduino-cli';
+const OBJCOPY = '/usr/bin/llvm-objcopy';
+const USER_DIR = path.join(ROOT, 'scratch');
+const LIB_DIR = path.join(USER_DIR, 'libraries');
+const LEDGER_DIR = path.join(USER_DIR, 'ledger');
+const CORE_ROOT = '/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10';
+const SLUGS = ['esp32-esp32-esp32', 'esp32-esp32-esp32s3', 'esp32-esp32-esp32c3', 'esp32-esp32-esp32c6'];
+const CLICK_ENV = { ...process.env, ARDUINO_DIRECTORIES_USER: USER_DIR };
+
+const pf = await import(pathToFileURL(path.join(MAIN_ROOT, 'packs/pack-format.mjs')).href);
+const { PACK_SCHEMA, sha256, canonicalJSON, planBytes, serializePack, fileHashes, verifyPackBuffer, deserializePack, flagsHash: flagsHashOf } = pf;
+
+function args() {
+  const o = { mode: null, slug: null, shard: null, total: 1, only: null, limit: 0 };
+  for (let i = 0; i < process.argv.length - 2; i++) {
+    const a = process.argv[i + 2];
+    if (a === '--install') o.mode = 'install';
+    else if (a === '--build') o.mode = 'build';
+    else if (a === '--slug') o.slug = process.argv[++i + 2];
+    else if (a === '--shard') {
+      const m = /^(\d+)\/(\d+)$/.exec(process.argv[++i + 2] || '');
+      if (!m) throw new Error('--shard expects i/n');
+      o.shard = Number(m[1]); o.total = Number(m[2]);
+    } else if (a === '--only') o.only = process.argv[++i + 2];
+    else if (a === '--limit') o.limit = Number(process.argv[++i + 2]);
+    else throw new Error(`unknown argument: ${a}`);
+  }
+  return o;
+}
+const opts = args();
+if (!opts.mode || (opts.mode === 'build' && !SLUGS.includes(opts.slug))) throw new Error('mode --install or --build --slug <one of ' + SLUGS.join(', ') + '>');
+fs.mkdirSync(LEDGER_DIR, { recursive: true });
+
+function manifest(slug) {
+  return JSON.parse(fs.readFileSync(path.join(MAIN_ROOT, 'data/fqbns', slug, 'libraries.json'), 'utf8'));
+}
+function readJSON(p, fallback) {
+  if (!fs.existsSync(p)) return fallback;
+  return JSON.parse(fs.readFileSync(p, 'utf8'));
+}
+function writeJSON(p, value) {
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, JSON.stringify(value, null, 2) + '\n');
+}
+function tail(r, n = 3) {
+  return String(r.stderr || r.stdout || '').split('\n').filter(Boolean).slice(-n).join(' | ');
+}
+function properties(dir) {
+  const props = {};
+  const p = path.join(dir, 'library.properties');
+  if (fs.existsSync(p)) for (const line of fs.readFileSync(p, 'utf8').split('\n')) {
+    const j = line.indexOf('=');
+    if (j > 0) props[line.slice(0, j).trim()] = line.slice(j + 1).trim();
+  }
+  return props;
+}
+function allFiles(dir, prefix, out = {}) {
+  if (!fs.existsSync(dir)) return out;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) allFiles(p, `${prefix}/${e.name}`, out);
+    else if (e.isFile()) out[`${prefix}/${e.name}`] = fs.readFileSync(p);
+  }
+  return out;
+}
+function installedLibraries() {
+  const r = spawnSync(CLI, ['lib', 'list', '--format', 'json'], { encoding: 'utf8', env: CLICK_ENV, timeout: 120000 });
+  if (r.status !== 0) throw new Error('arduino-cli lib list failed: ' + tail(r));
+  const j = JSON.parse(r.stdout.replace(/^[^{]*/, ''));
+  return new Map((j.installed_libraries || []).map((l) => [l.library.name, l.library]));
+}
+
+// ---------- phase 1: pinned installs into worktree scratch -------------------
+if (opts.mode === 'install') {
+  const rows = manifest(SLUGS[0]).rows.filter((r) => r.status === 'installable-not-packed');
+  const ledger = readJSON(path.join(LEDGER_DIR, 'install.json'), { schema: 1, entries: {} });
+  for (const row of rows) {
+    const name = row.name;
+    if (ledger.entries[name]?.status === 'installed' || ledger.entries[name]?.status === 'core') continue;
+    if (row.evidence?.source === 'installed-core') {
+      const dir = path.join(CORE_ROOT, 'libraries', name);
+      if (!fs.existsSync(dir)) { ledger.entries[name] = { status: 'failed', reason: `bundled ESP32 core library ${name} not found at ${dir}` }; }
+      else ledger.entries[name] = { status: 'core', version: '3.3.10', dir, reason: 'unmodified bundled ESP32 core library' };
+      writeJSON(path.join(LEDGER_DIR, 'install.json'), ledger);
+      console.log(`${name.padEnd(40)} core ${dir}`);
+      continue;
+    }
+    const version = row.evidence?.version;
+    if (!version) {
+      ledger.entries[name] = { status: 'failed', reason: 'no pinned version recorded in the canonical ESP32 manifest' };
+      writeJSON(path.join(LEDGER_DIR, 'install.json'), ledger);
+      continue;
+    }
+    const r = spawnSync(CLI, ['lib', 'install', `${name}@${version}`], { encoding: 'utf8', env: CLICK_ENV, timeout: 600000 });
+    if (r.status !== 0) {
+      ledger.entries[name] = { status: 'failed', reason: `arduino-cli lib install ${name}@${version} failed: ${tail(r)}`, version };
+      writeJSON(path.join(LEDGER_DIR, 'install.json'), ledger);
+      console.log(`${name.padEnd(40)} FAILED ${ledger.entries[name].reason}`);
+      continue;
+    }
+    const lib = installedLibraries().get(name);
+    const dir = lib?.install_dir;
+    if (!dir || !fs.existsSync(dir)) {
+      ledger.entries[name] = { status: 'failed', reason: `install ${name}@${version} reported success but no install dir in arduino-cli lib list`, version };
+    } else {
+      const v = properties(dir).version || lib.version || version;
+      ledger.entries[name] = { status: 'installed', version: v, pinned: version, dir, reason: `arduino-cli lib install ${name}@${version}` };
+    }
+    writeJSON(path.join(LEDGER_DIR, 'install.json'), ledger);
+    console.log(`${name.padEnd(40)} ${ledger.entries[name].status} ${ledger.entries[name].version || ''}`);
+  }
+  process.exit(0);
+}
+
+// ---------- phase 2: real canary builds + packs ------------------------------
+const slug = opts.slug;
+const mf = manifest(slug);
+const flagsHash = mf.coreFlagsHash;
+const coreDir = path.join(MAIN_ROOT, 'dist/packs/cores/esp32/3.3.10', slug, flagsHash.slice(0, 12));
+const corePack = path.join(coreDir, 'pack.tar.br');
+if (!fs.existsSync(corePack)) throw new Error(`core pack missing: ${corePack}`);
+const core = deserializePack(fs.readFileSync(corePack));
+if (core.meta.flagsHash !== flagsHash || flagsHashOf({ flags: core.plan.abiFlags || [], defines: core.plan.defines || [] }) !== flagsHash)
+  throw new Error('core pack flagsHash collision for ' + slug);
+const cliVersion = spawnSync(CLI, ['version'], { encoding: 'utf8' }).stdout.split('\n')[0];
+const installLedger = readJSON(path.join(LEDGER_DIR, 'install.json'), { entries: {} }).entries;
+const shardName = opts.only ? `${slug}.smoke` : `${slug}.shard${opts.shard}-of-${opts.total}`;
+const shardLedgerPath = path.join(LEDGER_DIR, `${shardName}.json`);
+const shardLedger = readJSON(shardLedgerPath, { schema: 1, fqbn: mf.fqbn, flagsHash, entries: {} });
+shardLedger.fqbn = mf.fqbn; shardLedger.flagsHash = flagsHash;
+
+const rows = mf.rows.filter((r) => r.status === 'installable-not-packed'
+  && (!opts.only || r.name === opts.only)
+  && (opts.shard === null || ((rowsIndex(r) % opts.total) === opts.shard)));
+function rowsIndex(r) { return mf.rows.indexOf(r); }
+
+let n = 0;
+for (const row of rows) {
+  if (opts.limit && n >= opts.limit) break;
+  const name = row.name;
+  // Resumable: a prior crash must not re-run or lose already-verified rows.
+  if (shardLedger.entries[name] && (shardLedger.entries[name].status === 'packed'
+      || shardLedger.entries[name].status === 'installable-not-packed')) continue;
+  const libSlug = name.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  const inst = installLedger[name];
+  const fail = (reason, extra = {}) => {
+    shardLedger.entries[name] = { status: 'installable-not-packed', reason, ...extra };
+    writeJSON(shardLedgerPath, shardLedger);
+    console.log(`${name.padEnd(40)} FAIL ${reason.slice(0, 160)}`);
+    n++;
+  };
+  if (!inst || inst.status === 'failed') {
+    fail(`pinned library could not be installed into worktree scratch: ${inst?.reason || 'no install ledger entry'}`, { version: inst?.version ?? null });
+    continue;
+  }
+  const dir = inst.dir;
+  if (!dir || !fs.existsSync(dir)) { fail(`installed source directory missing: ${dir}`, { version: inst.version }); continue; }
+  const props = properties(dir);
+  const version = props.version || inst.version;
+  const sourceDir = fs.existsSync(path.join(dir, 'src')) ? path.join(dir, 'src') : dir;
+  const lib = installedLibraries().get(name);
+  const headerCandidates = [...new Set([
+    ...(lib?.provides_includes || []).filter((h) => /\.h(pp|xx)?$/i.test(h)),
+    ...fs.readdirSync(sourceDir, { withFileTypes: true }).filter((e) => e.isFile() && /\.h(pp|xx)?$/i.test(e.name)).map((e) => e.name),
+    `${name.replace(/[^A-Za-z0-9]/g, '')}.h`,
+  ])].slice(0, 8);
+  if (!headerCandidates.length) { fail(`no C/C++ header found in ${sourceDir}; no canary possible`, { version }); continue; }
+
+  const canaryDir = path.join(USER_DIR, 'canary', slug, libSlug);
+  fs.rmSync(canaryDir, { recursive: true, force: true });
+  fs.mkdirSync(canaryDir, { recursive: true });
+  const workDir = path.join(USER_DIR, 'build', slug, libSlug);
+  fs.rmSync(workDir, { recursive: true, force: true });
+  fs.mkdirSync(workDir, { recursive: true });
+  let built = null, lastError = '';
+  for (let hi = 0; hi < headerCandidates.length; hi++) {
+    const header = headerCandidates[hi];
+    const sketch = path.join(canaryDir, `${libSlug}.ino`);
+    fs.writeFileSync(sketch, `#include <${header}>\nvoid setup() {}\nvoid loop() {}\n`);
+    const r = spawnSync(CLI, ['compile', '-b', mf.fqbn, sketch, '--build-path', workDir, '--warnings', 'none'],
+      { encoding: 'utf8', env: CLICK_ENV, timeout: 420000 });
+    if (r.status === 0) { built = { header, sketch, workDir }; break; }
+    lastError = tail(r, 4);
+    fs.rmSync(workDir, { recursive: true, force: true });
+    fs.mkdirSync(workDir, { recursive: true });
+  }
+  if (!built) {
+    fail(`installed ${name}@${version} but no canary header compiled for ${mf.fqbn} (${headerCandidates.join(', ')}): ${lastError.slice(0, 400)}`, { version, headers: headerCandidates });
+    continue;
+  }
+
+  // Copy library source verbatim; collect only this library's real GCC objects.
+  const files = allFiles(sourceDir, `include/${name}`);
+  if (fs.existsSync(path.join(dir, 'library.properties'))) files['library.properties'] = fs.readFileSync(path.join(dir, 'library.properties'));
+  const srcKeys = Object.keys(files).filter((k) => k.startsWith(`include/${name}/`)).sort();
+  const sourceHashes = Object.fromEntries(srcKeys.map((k) => [k, sha256(files[k])]));
+  const sourceSha256 = sha256(canonicalJSON(sourceHashes));
+  const objRootGuess = path.join(built.workDir, 'libraries', path.basename(dir));
+  let objRoot = fs.existsSync(objRootGuess) ? objRootGuess : null;
+  if (!objRoot) {
+    const root = path.join(built.workDir, 'libraries');
+    if (fs.existsSync(root)) {
+      const key = libSlug.replaceAll('_', '').toLowerCase();
+      const hit = fs.readdirSync(root).find((d) => d.replace(/[^A-Za-z0-9]/g, '').toLowerCase() === key);
+      if (hit) objRoot = path.join(root, hit);
+    }
+  }
+  const objects = [];
+  if (objRoot && fs.existsSync(objRoot)) {
+    const collect = (d) => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) collect(p);
+        else if (e.isFile() && e.name.endsWith('.o')) {
+          const stripped = path.join(USER_DIR, 'build', slug, libSlug + '.stripped.o');
+          const s = spawnSync(OBJCOPY, ['--strip-debug', p, stripped], { encoding: 'utf8', timeout: 120000 });
+          if (s.status !== 0) throw new Error(`[${name}] llvm-objcopy --strip-debug failed for ${p}: ${tail(s)}`);
+          const rel = path.relative(objRoot, p).replaceAll(path.sep, '/');
+          const dst = `obj/${libSlug}/${rel}`;
+          files[dst] = fs.readFileSync(stripped);
+          objects.push(dst);
+        }
+      }
+    };
+    collect(objRoot);
+  }
+  files['canary.json'] = JSON.stringify({
+    schema: 1, fqbn: mf.fqbn, slug, header: built.header,
+    sketch: path.relative(ROOT, built.sketch), gccBuildExit: 0, objectCount: objects.length,
+    sourceSha256, sourceFiles: sourceHashes, objects,
+  }, null, 2) + '\n';
+  files['NOTICE'] = [
+    `Library pack ${name} ${version} for esp32:esp32@3.3.10 / ${mf.fqbn}.`,
+    'Sources/headers copied byte-for-byte from the arduino-cli installed library; no upstream source edit.',
+    `Objects: real arduino-cli GCC canary build for ${mf.fqbn}, debug stripped with llvm-objcopy.`,
+    `flagsHash inherited unchanged from the ${mf.fqbn} core pack: ${flagsHash}.`,
+    '',
+  ].join('\n');
+  const plan = {
+    schema: PACK_SCHEMA, kind: 'lib', family: 'esp32', fqbn: mf.fqbn, coreVersion: mf.coreVersion,
+    name, version, flagsHash,
+    abiFlags: core.plan.abiFlags, defines: core.plan.defines, abiDefines: core.plan.abiDefines,
+    includeDirs: [`include/${name}`],
+    artifacts: { headers: `include/${name}`, objects, canary: 'canary.json' },
+    steps: [
+      { id: 'canary', tool: 'clang', argv: ['-c', '{{IN}}', '-o', '{{OUT}}', ...core.plan.abiFlags, '{{DEFINES}}', '{{INCLUDES}}'] },
+    ],
+    notes: [
+      'Unmodified upstream library sources copied byte-for-byte from the arduino-cli install.',
+      `flagsHash inherited from the real ESP32 core pack (${flagsHash}); no hand-added ABI flags.`,
+      'Link recipe and ABI flags come from the core pack plan; objects are appended before obj/core.a.',
+    ],
+  };
+  const meta = {
+    schema: PACK_SCHEMA, kind: 'lib', name, version, family: 'esp32', fqbn: mf.fqbn,
+    coreVersion: mf.coreVersion, flagsHash, arduinoCliVersion: cliVersion,
+    builtAt: new Date(0).toISOString(), libraryProperties: props, sourceSha256,
+    files: { ...fileHashes(files), 'plan.json': sha256(planBytes(plan)) },
+  };
+  const buf = serializePack({ meta, plan, files });
+  const v = verifyPackBuffer(buf, { expectedFlagsHash: flagsHash });
+  if (!v.ok) throw new Error(`[${name}] refusing to publish unverified pack: ${v.errors.join('; ')}`);
+  const outDir = path.join(ROOT, 'dist/packs/libs/esp32', slug, libSlug, version, flagsHash.slice(0, 12));
+  fs.mkdirSync(outDir, { recursive: true });
+  const packPath = path.join(outDir, 'pack.tar.br');
+  fs.writeFileSync(packPath, buf);
+  shardLedger.entries[name] = {
+    status: 'packed', version, flagsHash, header: built.header, objects: objects.length,
+    reason: `real arduino-cli GCC canary pack built from unmodified ${name}@${version} for ${mf.fqbn}`,
+    repoPath: path.relative(ROOT, packPath), packPath, bytes: buf.length, sha256: sha256(buf), sourceSha256,
+  };
+  writeJSON(shardLedgerPath, shardLedger);
+  console.log(`${name.padEnd(40)} PACKED ${version} objects=${objects.length} bytes=${buf.length}`);
+  n++;
+}
+console.log(`${slug} shard ${opts.shard}/${opts.total}: ${n} packs, ${Object.keys(shardLedger.entries).length} rows processed -> ${shardLedgerPath}`);

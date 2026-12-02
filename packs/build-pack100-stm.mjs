@@ -1,0 +1,548 @@
+#!/usr/bin/env node
+// pack100-stm: build REAL library packs for the two STM32 FQBNs in the main registry.
+//
+// Reads only from read-only main (/home/danish1075/Pictures/wasm-compiler).
+// Writes only into this worktree: dist/packs100/stm32/**, data/fqbns/**, eval/pack100/**.
+// Scratch (arduino-cli installs + canary builds) lives under this worktree's scratch/
+// and is removed at the end of the run. Upstream library/core source is never edited.
+//
+// For every `installable-not-packed` row:
+//   1. pin the library (cached Library Manager index / documented store pin / core pin),
+//   2. install it with arduino-cli into this worktree's scratch,
+//   3. compile a real canary with arduino-cli for the exact FQBN,
+//   4. harvest the GCC objects and verbatim headers from that real build,
+//   5. serialize a pack with the canonical serializer (pack-format.mjs),
+//   6. verify it offline against the FQBN's documented flagsHash,
+//   7. record bytes / sha256 / source sha256 / pinned version.
+// Failures keep a named reason and stay `installable-not-packed`; no hash is fabricated.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SCRATCH = path.join(OUT, 'scratch');
+const CLI = '/home/danish1075/bin/arduino-cli';
+const CONFIG = path.join(SCRATCH, 'arduino-cli.yaml');
+const HOME_ARDUINO = '/home/danish1075/.arduino15';
+const STAGING_ZIPS = path.join(HOME_ARDUINO, 'staging/libraries');
+const CORE_LIBS = path.join(HOME_ARDUINO, 'packages/STMicroelectronics/hardware/stm32/2.12.0/libraries');
+// These five are bundled with STM32 core 2.12.0 and are the versions used by
+// main's existing F411 store (Servo is 1.1.2 there, not the index's 1.3.0).
+const CORE_BUNDLED = new Set(['EEPROM', 'SPI', 'Wire', 'SoftwareSerial', 'Servo']);
+const LIBRARY_INDEX = path.join(HOME_ARDUINO, 'library_index.json');
+
+const {
+  sha256, flagsHash, serializePack, planBytes, fileHashes, verifyPackBuffer,
+  deserializePack, canonicalJSON, verifyPackObjectsDeclared,
+} = await import(path.join(MAIN, 'packs/pack-format.mjs'));
+
+const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const writeJson = (p, v) => {
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
+};
+const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+
+const FQBNS = [
+  {
+    slug: 'stm32-genf1-bluepill-f103c8',
+    fqbn: 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/f1/build/harvest/plan.json',
+    expectedFlagsHash: '5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377',
+    sourceDoc: 'eval/m0/stm32/f1/build/harvest/plan.json (F1 core pack flagsHash)',
+  },
+  {
+    slug: 'stm32-nucleo64-nucleo-f411re',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/biglibs/build/harvest/plan.json',
+    expectedFlagsHash: '7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7',
+    sourceDoc: 'docs/stm32-top50-store.md (library store flagsHash)',
+  },
+];
+
+// Header hints where the file name does not match the library name. Extra
+// candidates are always also derived from the real installed file list.
+const HEADER_HINTS = {
+  'U8g2': ['U8g2lib.h'],
+  'U8glib': ['U8glib.h'],
+  'Time': ['TimeLib.h'],
+  'Blynk': ['Blynk.h'],
+  'ArduinoIoTCloud': ['ArduinoIoTCloud.h'],
+  'WebSockets': ['WebSockets.h'],
+  'ESPAsyncWebServer': ['ESPAsyncWebServer.h'],
+  'AsyncMqttClient': ['AsyncMqttClient.h'],
+  'TinyGSM': ['TinyGsmClient.h'],
+  'GSM': ['GSM.h'],
+  'Keypad': ['Keypad.h'],
+  'Encoder': ['Encoder.h'],
+  'Bounce2': ['Bounce2.h'],
+  'TM1637': ['TM1637Display.h'],
+  'LedControl': ['LedControl.h'],
+  'Streaming': ['Streaming.h'],
+  'AccelStepper': ['AccelStepper.h'],
+  'Adafruit FONA Library': ['Adafruit_FONA.h'],
+  'Adafruit GPS Library': ['Adafruit_GPS.h'],
+  'Adafruit MQTT Library': ['Adafruit_MQTT.h'],
+  'Adafruit DotStar': ['Adafruit_DotStar.h'],
+  'Adafruit LIS3DH': ['Adafruit_LIS3DH.h'],
+  'Adafruit TSL2591 Library': ['Adafruit_TSL2591.h'],
+  'Adafruit APDS9960 Library': ['Adafruit_APDS9960.h'],
+  'Adafruit BNO055': ['Adafruit_BNO055.h'],
+  'Adafruit BME680 Library': ['Adafruit_BME680.h'],
+  'Adafruit VEML7700 Library': ['Adafruit_VELLE7700.h', 'Adafruit_VEML7700.h'],
+  'ModbusMaster': ['ModbusMaster.h'],
+  'SimpleTimer': ['SimpleTimer.h'],
+  'MsTimer2': ['MsTimer2.h'],
+  'NeoGPS': ['NMEAGPS.h'],
+  'TinyGPSPlus': ['TinyGPS++.h'],
+  'RTCZero': ['RTCZero.h'],
+  'Arduino Low Power': ['LowPower.h'],
+  'ArduinoOTA': ['ArduinoOTA.h'],
+  'ArduinoECCX08': ['ArduinoECCX08.h'],
+  'ArduinoBearSSL': ['ArduinoBearSSL.h'],
+  'ArduinoMqttClient': ['ArduinoMqttClient.h'],
+  'WiFiManager': ['WiFiManager.h'],
+  'WiFi101': ['WiFi101.h'],
+  'WiFi': ['WiFi.h'],
+  'Ethernet': ['Ethernet.h'],
+  'ArduinoBLE': ['ArduinoBLE.h'],
+  'ThingSpeak': ['ThingSpeak.h'],
+  'DS3231': ['DS3231.h'],
+  'TFT_eSPI': ['TFT_eSPI.h'],
+  'lvgl': ['lvgl.h'],
+  'WS2812FX': ['WS2812FX.h'],
+  'CircularBuffer': ['CircularBuffer.h'],
+  'AltSoftSerial': ['AltSoftSerial.h'],
+  'Sensirion SHT31': ['SHT31.h'],
+  'Arduino Modbus': ['Modbus.h'],
+  'Arduino MQTT': ['ArduinoMQTT.h'],
+  'Adafruit PN532 Library': ['Adafruit_PN532.h'],
+};
+
+// Pinned versions documented by main's own stores (web/libraries.json is the
+// browser catalogue derived from those stores). Used where it records a real
+// pin; otherwise the pinned version comes from the local Library Manager index.
+function documentedPins() {
+  const out = new Map();
+  const p = path.join(MAIN, 'web/libraries.json');
+  if (!fs.existsSync(p)) return out;
+  for (const e of readJson(p).entries || []) {
+    if (e.name && e.version && !out.has(e.name)) out.set(e.name, e.version);
+  }
+  return out;
+}
+
+function libraryIndex() {
+  const idx = readJson(LIBRARY_INDEX);
+  const map = new Map();
+  for (const l of idx.libraries || []) {
+    if (!l.name) continue;
+    // The index lists a library's releases oldest -> newest; the last entry is
+    // the pinned (newest indexed) version. Never compare version strings.
+    map.set(l.name, l);
+  }
+  return map;
+}
+
+function props(file) {
+  const out = {};
+  if (!fs.existsSync(file)) return out;
+  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^([A-Za-z][\w.]*)\s*=\s*(.*)$/);
+    if (m) out[m[1]] = m[2].trim();
+  }
+  return out;
+}
+
+function walk(dir, exts) {
+  if (!fs.existsSync(dir)) return [];
+  const out = [];
+  const go = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      if (e.name === 'examples' || e.name === 'fontconvert' || e.name === '.git') continue;
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) go(p);
+      else if (!exts || exts.some((x) => e.name.toLowerCase().endsWith(x))) out.push(p);
+    }
+  };
+  go(dir);
+  return out.sort();
+}
+
+function canonicalDirHash(dir) {
+  const h = crypto.createHash('sha256');
+  for (const f of walk(dir)) {
+    const rel = path.relative(dir, f).split(path.sep).join('/');
+    h.update(rel + '\0');
+    h.update(fs.readFileSync(f));
+  }
+  return h.digest('hex');
+}
+
+function sourceEvidence(dir, name, version) {
+  const zipName = `${path.basename(dir)}-${version}.zip`;
+  const zip = path.join(STAGING_ZIPS, zipName);
+  if (fs.existsSync(zip)) {
+    return { sourceSha256: sha256(fs.readFileSync(zip)), sourceHashKind: 'arduino-cli-downloaded-zip',
+      sourceArtifact: zipName, sourceVersion: version };
+  }
+  // Core-bundled libraries have no downloaded zip: hash their real source tree.
+  const p = props(path.join(dir, 'library.properties'));
+  return { sourceSha256: canonicalDirHash(dir), sourceHashKind: 'installed-source-tree',
+    sourceArtifact: `${name}@${version}${p.version ? '' : ''}`, sourceVersion: version || p.version || null };
+}
+
+function installedDir(name) {
+  const root = path.join(SCRATCH, 'libraries');
+  if (!fs.existsSync(root)) return null;
+  const target = norm(name);
+  const dirs = fs.readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => path.join(root, e.name));
+  for (const d of dirs) {
+    if (props(path.join(d, 'library.properties')).name === name) return d;
+  }
+  for (const d of dirs) if (norm(path.basename(d)) === target) return d;
+  for (const d of dirs) if (norm(props(path.join(d, 'library.properties')).name || '') === target) return d;
+  return null;
+}
+
+export function candidateHeaders(dir, name) {
+  const out = [];
+  for (const h of HEADER_HINTS[name] || []) out.push(h);
+  const base = norm(name);
+  const tokens = name.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t && !['library', 'arduino', 'by', 'the'].includes(t));
+  const headers = walk(dir, ['.h', '.hpp', '.hh', '.hxx'])
+    .map((f) => path.relative(dir, f).split(path.sep).join('/'));
+  // Prefer shallow headers whose file name contains the library-name tokens.
+  const scored = headers.map((h) => {
+    const bn = norm(path.basename(h));
+    const hits = tokens.filter((t) => bn.includes(t)).length;
+    return {
+      h, depth: h.split('/').length,
+      match: bn === base ? 0 : (hits ? -hits : 2),
+    };
+  }).sort((a, b) => a.match - b.match || a.depth - b.depth || a.h.localeCompare(b.h));
+  for (const s of scored) if (!out.includes(s.h)) out.push(s.h);
+  // Include-path form: a subdirectory header may need its subdir prefix.
+  const withDirs = [];
+  for (const h of out) {
+    withDirs.push(h);
+    if (h.includes('/')) withDirs.push(path.basename(h));
+  }
+  return [...new Set(withDirs)].slice(0, 8);
+}
+
+export function compileCanary(spec, key, dir, header) {
+  const sketchDir = path.join(SCRATCH, 'sketches', spec.slug, key);
+  const buildDir = path.join(SCRATCH, 'build', spec.slug, key);
+  fs.rmSync(sketchDir, { recursive: true, force: true });
+  fs.rmSync(buildDir, { recursive: true, force: true });
+  fs.mkdirSync(sketchDir, { recursive: true });
+  fs.mkdirSync(buildDir, { recursive: true });
+  fs.writeFileSync(path.join(sketchDir, `${key}.ino`),
+    `// pack100-stm real canary for ${key} (unmodified installed library).\n` +
+    `#include <Arduino.h>\n#include <${header}>\nvoid setup() {}\nvoid loop() {}\n`);
+  const r = spawnSync(CLI, [
+    '--config-file', CONFIG, 'compile', '--fqbn', spec.fqbn,
+    '--build-path', buildDir, '--libraries', path.join(SCRATCH, 'libraries'), sketchDir,
+  ], { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024, timeout: 180000 });
+  if (r.status !== 0) {
+    return { ok: false, error: `arduino-cli compile failed for header ${header}: ${String(r.stderr || r.stdout || '').slice(-280)}` };
+  }
+  const ccPath = path.join(buildDir, 'compile_commands.json');
+  if (!fs.existsSync(ccPath)) return { ok: false, error: `no compile_commands.json for header ${header}` };
+  const cc = readJson(ccPath);
+  const srcRoot = fs.realpathSync(dir);
+  const entries = cc.filter((e) => {
+    const f = fs.existsSync(e.file) ? fs.realpathSync(e.file) : e.file;
+    return f.startsWith(srcRoot + path.sep);
+  });
+  const hasTUs = walk(dir, ['.cpp', '.c', '.cc', '.S']).length > 0;
+  if (!entries.length && hasTUs) return { ok: false, error: `no objects from library for header ${header}` };
+  return { ok: true, entries, buildDir };
+}
+
+function buildPack(spec, name, version, dir, compile, source) {
+  const srcRoot = fs.realpathSync(dir);
+  const files = {};
+  const sourceHashes = {};
+  const sources = [];
+  let objects = 0;
+  for (const e of compile.entries) {
+    const oi = e.arguments.indexOf('-o');
+    if (oi < 0 || !e.arguments[oi + 1]) throw new Error(`no -o for ${e.file}`);
+    const obj = e.arguments[oi + 1];
+    if (!fs.existsSync(obj)) throw new Error(`GCC object missing: ${obj}`);
+    const rel = path.relative(srcRoot, fs.realpathSync(e.file)).split(path.sep).join('/');
+    files[`obj/${name}/${rel}.o`] = fs.readFileSync(obj);
+    sourceHashes[rel] = sha256(fs.readFileSync(obj));
+    sources.push(rel);
+    objects++;
+  }
+  const headers = walk(dir, ['.h', '.hpp', '.hh', '.hxx']);
+  for (const h of headers) {
+    const rel = path.relative(dir, h).split(path.sep).join('/');
+    const buf = fs.readFileSync(h);
+    files[`include/${name}/${rel}`] = buf;
+    sourceHashes[rel] = sha256(buf);
+  }
+  const propsFile = path.join(dir, 'library.properties');
+  if (fs.existsSync(propsFile)) files['library.properties'] = fs.readFileSync(propsFile);
+  const lic = ['LICENSE', 'LICENSE.txt', 'license.txt', 'COPYING'].map((n) => path.join(dir, n)).find((p) => fs.existsSync(p));
+  if (lic) files['LICENSE'] = fs.readFileSync(lic);
+
+  // Every object member must be declared in plan.json, not merely present in
+  // meta.files. Older published packs omitted this; new/versioned packs must
+  // not repeat it (published packs are immutable and are never rewritten).
+  const objectNames = Object.keys(files).filter((p) => p.startsWith('obj/') && p.endsWith('.o')).sort();
+  if (objectNames.length !== objects) {
+    throw new Error(`object declaration drift for ${name}@${version}: ${objectNames.length} members vs ${objects} built`);
+  }
+  const flags = readJson(path.join(MAIN, spec.flagsPlan));
+  const plan = {
+    schema: 1, kind: 'lib', name, version, family: 'stm32', fqbn: spec.fqbn,
+    coreVersion: spec.coreVersion, flagsHash: spec.expectedFlagsHash,
+    abiFlags: flags.flags || flags.abiFlags || [], defines: flags.defines || [],
+    includes: flags.includes || [], source: sources,
+    objects: objectNames,
+    artifacts: { headers: `include/${name}`, objects: objectNames },
+    steps: [{ id: 'lib-compile', tool: 'arm-none-eabi-g++',
+      argv: ['-c', '{{IN}}', '-o', '{{OUT}}', '{{INCLUDES}}', '{{DEFINES}}'] }],
+    notes: [
+      `Objects built by the pinned GCC via arduino-cli for ${spec.fqbn}; headers copied verbatim from the pinned, unmodified library source.`,
+      `ABI flags/defines read from ${spec.sourceDoc}; flagsHash recomputed from the canonical serializer, never hand-added.`,
+    ],
+  };
+  if (flagsHash({ flags: plan.abiFlags, defines: plan.defines }) !== spec.expectedFlagsHash) {
+    throw new Error('flagsHash drift from documented artifact — refusing to build');
+  }
+  const declared = verifyPackObjectsDeclared(plan, files);
+  if (!declared.ok) {
+    throw new Error(`refusing pack with undeclared/phantom objects for ${name}@${version}: ` +
+      `undeclared=${declared.undeclared.join(',') || 'none'} phantom=${declared.phantom.join(',') || 'none'}`);
+  }
+  const meta = {
+    schema: 1, kind: 'lib', name, version, family: 'stm32', fqbn: spec.fqbn,
+    coreVersion: spec.coreVersion, flagsHash: spec.expectedFlagsHash,
+    arduinoCliVersion: '1.5.1', builtAt: '1970-01-01T00:00:00.000Z',
+    architectures: propsFile && fs.existsSync(propsFile) ? (props(propsFile).architectures || '*') : '*',
+    license: lic ? 'see LICENSE member' : 'unspecified',
+    sourceHashes, counts: { headers: headers.length, objects },
+    files: fileHashes({ ...files, 'plan.json': planBytes(plan) }),
+  };
+  const buf = serializePack({ meta, plan, files, quality: 11, lgwin: 24 });
+  const v = verifyPackBuffer(buf, { expectedFlagsHash: spec.expectedFlagsHash });
+  if (!v.ok) throw new Error(`refusing unverified pack: ${v.errors.join('; ')}`);
+  const dirOut = path.join(OUT, 'dist/packs100/stm32', spec.slug, norm(name), version, spec.expectedFlagsHash.slice(0, 8));
+  fs.mkdirSync(dirOut, { recursive: true });
+  const packPath = path.join(dirOut, 'pack.tar.br');
+  fs.writeFileSync(packPath, buf);
+  fs.writeFileSync(path.join(dirOut, 'meta.json'), JSON.stringify(meta, null, 2) + '\n');
+  fs.writeFileSync(path.join(dirOut, 'plan.json'), JSON.stringify(plan, null, 2) + '\n');
+  return {
+    path: packPath,
+    repoPath: path.relative(OUT, packPath),
+    sha256: sha256(buf), bytes: buf.length, version,
+    flagsHash: spec.expectedFlagsHash, objects, headers: headers.length,
+    ...source,
+    verified: true,
+    fqbn: spec.fqbn, coreVersion: spec.coreVersion,
+  };
+}
+
+function installPinned(name, version, indexByName) {
+  const info = indexByName.get(name);
+  if (!info) return { ok: false, reason: `no Library Manager index entry for ${name}@${version}` };
+  if (!info.url || !info.archiveFileName) return { ok: false, reason: `index entry for ${name}@${version} has no download URL` };
+  const r = spawnSync(CLI, ['--config-file', CONFIG, 'lib', 'install', '--no-overwrite', `${name}@${version}`],
+    { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 180000 });
+  if (r.status !== 0) {
+    const text = String(r.stderr || r.stdout || '').slice(-280);
+    return { ok: false, reason: `arduino-cli lib install ${name}@${version} failed: ${text}` };
+  }
+  const dir = installedDir(name);
+  if (!dir) return { ok: false, reason: `installed directory not found for ${name}@${version}` };
+  return { ok: true, dir };
+}
+
+// Test/debug knobs: PACK100_ONLY="Name,Name" and PACK100_LIMIT=N only affect
+// which installable rows are attempted; a full run uses neither.
+const ONLY = process.env.PACK100_ONLY ? new Set(process.env.PACK100_ONLY.split(',')) : null;
+const LIMIT = parseInt(process.env.PACK100_LIMIT || '0', 10) || 0;
+const START = parseInt(process.env.PACK100_START || '0', 10) || 0;
+// In chunk mode only packs + progress are written; a final full run writes the
+// manifests/reports from the accumulated progress.
+const CHUNK = Boolean(ONLY || LIMIT || START);
+
+function buildAll() {
+  fs.mkdirSync(SCRATCH, { recursive: true });
+  fs.mkdirSync(path.join(SCRATCH, 'libraries'), { recursive: true });
+  if (!fs.existsSync(CONFIG)) throw new Error(`missing scratch config ${CONFIG}`);
+  const indexByName = libraryIndex();
+  const pins = documentedPins();
+  const progressPath = path.join(SCRATCH, 'pack100-progress.json');
+  const progress = fs.existsSync(progressPath) ? readJson(progressPath) : {};
+  const summary = [];
+
+  for (const spec of FQBNS) {
+    const manifest = readJson(path.join(MAIN, `data/fqbns/${spec.slug}/libraries.json`));
+    const rows = manifest.rows.map((r) => ({ ...r }));
+    const reportRows = [];
+    console.log(`\n=== ${spec.slug} (${spec.fqbn}) flagsHash ${spec.expectedFlagsHash} ===`);
+    let attempted = 0;
+    for (const row of rows) {
+      if (row.status !== 'installable-not-packed') {
+        if (row.status === 'packed' && row.pack) {
+          // The 18 real packs inherited from main have no explicit source-sha
+          // field: derive one from the pack's own embedded sourceHashes so the
+          // manifest still records a real, recomputable source identity.
+          const d = deserializePack(fs.readFileSync(row.pack.path));
+          row.pack.sourceSha256 = sha256(Buffer.from(canonicalJSON(d.meta.sourceHashes || {})));
+          row.pack.sourceHashKind = 'embedded-in-main-pack';
+          row.pack.sourceArtifact = `${row.pack.repoPath} :: meta.sourceHashes`;
+          row.pack.sourceVersion = row.pack.version;
+        }
+        reportRows.push({ rank: row.rank, name: row.name, status: row.status,
+          reason: row.reason, pack: row.pack ? { repoPath: row.pack.repoPath, bytes: row.pack.bytes,
+            sha256: row.pack.sha256, flagsHash: row.pack.flagsHash, version: row.pack.version,
+            sourceSha256: row.pack.sourceSha256 } : null });
+        continue;
+      }
+      const idx = attempted++;
+      if ((ONLY && !ONLY.has(row.name)) || (START && idx + 1 < START) || (LIMIT && idx + 1 > START + LIMIT)) {
+        reportRows.push({ rank: row.rank, name: row.name, status: row.status,
+          reason: row.reason, pack: null });
+        continue;
+      }
+      const key = norm(row.name);
+      const progressKey = `${spec.slug}:${key}`;
+      if (progress[progressKey] && progress[progressKey].ok) {
+        const rec = progress[progressKey];
+        row.status = 'packed';
+        // Progress stores source evidence at the record level; merge it into
+        // the pack object so every manifest row carries a real source sha256.
+        row.pack = { ...rec.pack,
+          sourceSha256: rec.sourceSha256, sourceHashKind: rec.sourceHashKind,
+          sourceArtifact: rec.sourceArtifact, sourceVersion: rec.sourceVersion };
+        row.reason = rec.reason;
+        reportRows.push({ rank: row.rank, name: row.name, status: 'packed', ...rec });
+        console.log(`  RESUME  ${row.name}`);
+        continue;
+      }
+      let version = pins.get(row.name);
+      const indexed = indexByName.get(row.name);
+      if (!version) version = indexed ? indexed.version : null;
+      let dir = null;
+      let sourceKind = null;
+      let failure = null;
+      try {
+        if (!indexed || CORE_BUNDLED.has(row.name)) {
+          // Core-bundled libraries are pinned to the installed STM32 core (the
+          // same versions main's real F411 store uses). Use the real core
+          // source directly. Do NOT copy into scratch/libraries: the core copy
+          // wins include resolution and a scratch copy would never be compiled.
+          const coreDir = path.join(CORE_LIBS, row.name);
+          if (!fs.existsSync(coreDir)) throw new Error(`${row.name}: no Library Manager index entry and no core-bundled library`);
+          dir = coreDir;
+          sourceKind = 'core-bundled@2.12.0';
+          version = props(path.join(coreDir, 'library.properties')).version || 'core-2.12.0';
+        } else {
+          const got = installPinned(row.name, version, indexByName);
+          if (!got.ok) throw new Error(got.reason);
+          dir = got.dir;
+          sourceKind = `arduino-cli@${version}`;
+        }
+        const headers = candidateHeaders(dir, row.name);
+        if (!headers.length) throw new Error('no header found in installed library source');
+        let compiled = null;
+        let lastError = '';
+        for (const h of headers) {
+          const r = compileCanary(spec, key, dir, h);
+          if (r.ok) { compiled = r; break; }
+          lastError = r.error;
+        }
+        if (!compiled) throw new Error(`all header candidates failed: ${lastError}`);
+        // Record the version actually installed in scratch (a dependency pin may
+        // have installed a different version than the requested one).
+        const installedVersion = props(path.join(dir, 'library.properties')).version || version;
+        const source = sourceEvidence(dir, row.name, installedVersion);
+        const pack = buildPack(spec, row.name, installedVersion, dir, compiled, {
+          ...source, sourceKind: `${sourceKind} (requested ${version})`,
+          requestedVersion: version,
+        });
+        version = installedVersion;
+        row.status = 'packed';
+        row.pack = pack;
+        row.reason = `Real library pack: ${pack.objects} GCC object(s), ${pack.headers} verbatim header(s); installed ${sourceKind}, compiled by arduino-cli for ${spec.fqbn}; flagsHash read from ${spec.sourceDoc}.`;
+        const rec = { ok: true, version, sourceKind, sourceSha256: pack.sourceSha256,
+          sourceHashKind: pack.sourceHashKind, sourceArtifact: pack.sourceArtifact,
+          pack: { path: pack.path, repoPath: pack.repoPath, sha256: pack.sha256, bytes: pack.bytes,
+            version: pack.version, flagsHash: pack.flagsHash, objects: pack.objects,
+            headers: pack.headers, verified: true, fqbn: pack.fqbn, coreVersion: pack.coreVersion },
+          reason: row.reason };
+        progress[progressKey] = rec;
+        reportRows.push({ rank: row.rank, name: row.name, status: 'packed',
+          version, sourceKind, sourceSha256: pack.sourceSha256, sourceHashKind: pack.sourceHashKind,
+          sourceArtifact: pack.sourceArtifact, pack: rec.pack, reason: row.reason });
+        console.log(`  PACKED   ${row.name}@${version} -> ${pack.bytes} B (${pack.objects} obj / ${pack.headers} hdr)`);
+      } catch (e) {
+        failure = String(e.message || e).slice(0, 400);
+        row.status = 'installable-not-packed';
+        row.pack = null;
+        row.reason = `Installed/pinned library exists but no real pack: ${failure}`;
+        row.failure = { stage: 'pack100-stm', message: failure };
+        reportRows.push({ rank: row.rank, name: row.name, status: 'installable-not-packed',
+          version: version || null, sourceKind: sourceKind || null, reason: row.reason, failure: row.failure });
+        progress[progressKey] = { ok: false, reason: row.reason };
+        console.log(`  NOT PACKED ${row.name}: ${failure.slice(0, 140)}`);
+      }
+      writeJson(progressPath, progress);
+    }
+    if (!CHUNK) {
+      const counts = { packed: 0, 'installable-not-packed': 0, 'not-applicable-to-family': 0 };
+      for (const r of rows) counts[r.status]++;
+      manifest.counts = counts;
+      manifest.rows = rows;
+      manifest.generatedAt = new Date().toISOString();
+      manifest.source = 'data/top-100-libraries.json canonical order; packed rows are real, offline-verified packs built in the pack100-stm worktree; failures keep named reasons.';
+      manifest.note = 'Evaluation manifest only. No L2/ready claim. A packed row is backed by a real pack.tar.br with recomputed sha256/bytes and the FQBN flagsHash; it is not a browser download.';
+      manifest.libraryFlagsHash = counts.packed > 0
+        ? rows.find((r) => r.status === 'packed').pack.flagsHash : null;
+      writeJson(path.join(OUT, `data/fqbns/${spec.slug}/libraries.json`), manifest);
+
+      const bytes = rows.filter((r) => r.status === 'packed').reduce((a, r) => a + r.pack.bytes, 0);
+      const failures = reportRows.filter((r) => r.status === 'installable-not-packed');
+      const report = {
+        schema: 1, slug: spec.slug, fqbn: spec.fqbn, family: 'stm32',
+        coreVersion: spec.coreVersion, flagsHash: spec.expectedFlagsHash,
+        flagsSource: spec.sourceDoc, generatedAt: new Date().toISOString(),
+        claim: 'No L2/ready claim. Filesystem/ABI evidence only.',
+        counts, packedBytes: bytes,
+        packedNames: reportRows.filter((r) => r.status === 'packed').map((r) => r.name),
+        failures: failures.map((r) => ({ rank: r.rank, name: r.name, version: r.version, reason: r.reason })),
+        rows: reportRows,
+      };
+      writeJson(path.join(OUT, `eval/pack100/${spec.slug}.json`), report);
+      summary.push({ slug: spec.slug, fqbn: spec.fqbn, flagsHash: spec.expectedFlagsHash, counts, packedBytes: bytes,
+        failures: failures.map((r) => ({ name: r.name, reason: r.reason })) });
+    }
+  }
+  if (!CHUNK) {
+    writeJson(path.join(OUT, 'eval/pack100/summary.json'), {
+      schema: 1, generatedAt: new Date().toISOString(),
+      claim: 'No L2/ready claim. Filesystem/ABI evidence only.',
+      totalRows: 200,
+      totalPacked: summary.reduce((a, s) => a + s.counts.packed, 0),
+      totalBytes: summary.reduce((a, s) => a + s.packedBytes, 0), fqbns: summary,
+    });
+    console.log('\n=== summary ===');
+    for (const s of summary) console.log(`${s.slug}: packed=${s.counts.packed} not-packed=${s.counts['installable-not-packed']} na=${s.counts['not-applicable-to-family']} bytes=${s.packedBytes}`);
+  }
+}
+
+if (process.argv[1] && path.basename(process.argv[1]) === 'build-pack100-stm.mjs') buildAll();

@@ -1,0 +1,25 @@
+{
+  "tag": "f411",
+  "slug": "stm32-nucleo64-nucleo-f411re",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+  "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+  "packSha256": "3efe762cbe884a1b30b7218ece4c96c54848834c595fb85e8b3fed2af0b0b60c",
+  "objectSha256": "893b6549f637581653d5f95ad78ba8ddbe7208bc1855d9180972d9106127714c",
+  "linkExit": 0,
+  "elfSha256": "e882a1c8a718e625e0acca7d1732f660839b5caed9e4b9b56b2e8ddda534b392",
+  "elfBytes": 39504,
+  "elfClass": 1,
+  "elfMachine": 40,
+  "elfType": 2,
+  "unresolvedLibrarySymbols": [],
+  "negativeControl": {
+    "exit": 1,
+    "reproduced": true,
+    "symbols": [
+      "eeprom_write_byte",
+      "eeprom_read_byte"
+    ],
+    "stderr": "eeprom-spi.ino.cpp:(.text.setup+0x12): undefined reference to `eeprom_write_byte'\n/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: eeprom-spi.ino.cpp:(.text.setup+0x18): undefined reference to `eeprom_read_byte'"
+  },
+  "note": "Offline native re-link from the verbatim arduino-cli argv with real GCC objects. No browser/L2/ready claim."
+}

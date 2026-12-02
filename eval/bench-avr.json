@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "banner": "NATIVE ONLY — not browser; no §10 claim",
+  "family": "avr",
+  "fqbn": "arduino:avr:uno",
+  "coreFlagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+  "corePackSha256": "c4c2bd78accec627fb0082d5b1fc318448e7c33d0d5888e29b05492fa73ad224",
+  "sketch": "eval/m0/avr/multilib/multilib.ino",
+  "repetitions": 3,
+  "environment": {
+    "arduinoCli": {
+      "ms": 14.91,
+      "exit": 0,
+      "stderr": []
+    },
+    "clang": "/usr/bin/clang++",
+    "lld": "/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld",
+    "node": "v22.22.2"
+  },
+  "note": "Native process wall-clock only. No browser, no engine, no Vite, no throttling. No L2 verdict.",
+  "scenarios": {
+    "coldArduinoCli": {
+      "samples": [
+        2560.09,
+        1545.12,
+        1349.39
+      ],
+      "medianMs": 1545.12,
+      "minMs": 1349.39,
+      "maxMs": 2560.09
+    },
+    "warmArduinoCliRebuild": {
+      "samples": [
+        1299.76,
+        1497.82,
+        667.53
+      ],
+      "medianMs": 1299.76,
+      "minMs": 667.53,
+      "maxMs": 1497.82
+    },
+    "clangPackCompileLink": {
+      "samples": [
+        117.58,
+        146.22,
+        127.15
+      ],
+      "medianMs": 127.15,
+      "minMs": 117.58,
+      "maxMs": 146.22
+    },
+    "libraryPackVerify": {
+      "samples": [
+        637.36,
+        542.26,
+        295.27
+      ],
+      "medianMs": 542.26,
+      "minMs": 295.27,
+      "maxMs": 637.36,
+      "packsPerRun": 46,
+      "failed": [
+        0,
+        0,
+        0
+      ]
+    },
+    "objcopySeparate": {
+      "ms": 45.11,
+      "exit": 0,
+      "stderr": []
+    }
+  },
+  "budgetArithmetic": {
+    "source": "plan.md §10 (targets measured in a browser); numbers here are native-only and NOT comparable",
+    "cold12sTarget": 12000,
+    "warm3sTarget": 3000,
+    "editRun500msStretch": 500,
+    "ratios": {
+      "coldNativeOver12s": 0.1288,
+      "warmNativeOver3s": 0.4333,
+      "clangNativeOver500ms": 0.2543
+    }
+  },
+  "verdict": "measured natively; browser §10 benchmark still required; ready=false, L2 unclaimed"
+}

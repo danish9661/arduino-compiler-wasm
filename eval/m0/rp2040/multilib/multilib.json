@@ -1,0 +1,318 @@
+{
+  "schema": 1,
+  "banner": "NATIVE ONLY — not browser",
+  "generatedAt": "2026-11-27T23:00:26.333Z",
+  "family": "rp2040",
+  "board": "pico",
+  "fqbn": "rp2040:rp2040:rpipico",
+  "sketch": "multilib/multilib.ino (Wire + SPI + Adafruit NeoPixel)",
+  "level": "L1",
+  "l1Verdict": "pass",
+  "l2Claimed": false,
+  "ready": false,
+  "l2Reason": "No frontend repo, engine or runner in this worktree; no serial/telemetry trace.",
+  "libraries": [
+    {
+      "name": "rp2040",
+      "version": "6.0.0",
+      "kind": "core",
+      "pack": "/home/danish1075/Pictures/wasm-compiler/dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br",
+      "sha256": "016846cd0dad482e78a8769e779f141ae86d35dcd5ddaba962acabf6559e0e20",
+      "bytes": 15024583,
+      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
+      "verified": true
+    },
+    {
+      "name": "Wire",
+      "version": "1.0",
+      "kind": "lib",
+      "pack": "/home/danish1075/Pictures/wasm-compiler/dist/libs/wire/1.0/rp2040/608479fd/pack.tar.br",
+      "sha256": "f2d46b6b76db2df3c51705f3fd1c2d013c3c52923a7527b4d3c97f059414687e",
+      "bytes": 43355,
+      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
+      "verified": true
+    },
+    {
+      "name": "SPI",
+      "version": "1.0",
+      "kind": "lib",
+      "pack": "/tmp/opencode/wasm-m0/rp2040/dist/libs/spi/1.0/rp2040/608479fd/pack.tar.br",
+      "sha256": "3e0bba921e61a1d8b4023f3a890c2b974037fef2270fbb645059098ebe9751e7",
+      "bytes": 73490,
+      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
+      "verified": true
+    },
+    {
+      "name": "Adafruit NeoPixel",
+      "version": "1.15.5",
+      "kind": "lib",
+      "pack": "/tmp/opencode/wasm-m0/rp2040/dist/libs/neopixel/1.15.5/rp2040/608479fd/pack.tar.br",
+      "sha256": "4ff1d5e8a2c294f0502c7cd6b77e651883f9602b453ab64aa18e6f3951b9e8de",
+      "bytes": 51752,
+      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
+      "verified": true
+    }
+  ],
+  "packSources": {
+    "core": {
+      "pack": "/home/danish1075/Pictures/wasm-compiler/dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br",
+      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
+      "headers": 1953,
+      "objects": 345
+    },
+    "libraries": {
+      "Wire": {
+        "pack": "/home/danish1075/Pictures/wasm-compiler/dist/libs/wire/1.0/rp2040/608479fd/pack.tar.br",
+        "headers": 1,
+        "objects": 1
+      },
+      "SPI": {
+        "pack": "/tmp/opencode/wasm-m0/rp2040/dist/libs/spi/1.0/rp2040/608479fd/pack.tar.br",
+        "headers": 2,
+        "objects": 1
+      },
+      "Adafruit NeoPixel": {
+        "pack": "/tmp/opencode/wasm-m0/rp2040/dist/libs/neopixel/1.15.5/rp2040/608479fd/pack.tar.br",
+        "headers": 2,
+        "objects": 6
+      }
+    }
+  },
+  "packGaps": [
+    {
+      "packPath": "include/ArduinoCore-API/api/ArduinoAPI.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/ArduinoAPI.h",
+      "sha256": "81cfbeb59ea57b1e0e28e5dcebcbf60561285ea037a879495d6f9cf98f47c71d",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/Binary.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/Binary.h",
+      "sha256": "e424df9221d724316d151bb7b132d6448c3b100263ff2a5de78e7b22c1f515b4",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/CanMsg.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/CanMsg.h",
+      "sha256": "a32b3119f44ba32c352129344aa0792c36acd0f74aca60d7b89b86745a98981a",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/CanMsgRingbuffer.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/CanMsgRingbuffer.h",
+      "sha256": "fb5445501ce011e1b9af2908e67b51fe2cd0571acebccae1e9db26728146e1c1",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/Client.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/Client.h",
+      "sha256": "8a50aacda9bf79c5df0453159571b5b33c2f81a91cb8a8286ea31d66daa41c62",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/Common.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/Common.h",
+      "sha256": "87c4e9ad33b4a2169c872d86afe512922c43bdba83b8c3302bdd269113868ab0",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/Compat.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/Compat.h",
+      "sha256": "cb940ac0d23e0ed6a591771e550527f2efd3dacafbaa37d1385da007b163a1ff",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/DMAPool.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/DMAPool.h",
+      "sha256": "0f8f2e9c97a815958f091e2e15ab71f3c5d87f8d4c9ecbca32ccad06f4a6c2b3",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/HardwareCAN.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/HardwareCAN.h",
+      "sha256": "4a1f9d08dd99f430b8edc834e9015fb39695a727c12821995b33afc5e1593d73",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/HardwareI2C.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/HardwareI2C.h",
+      "sha256": "180ef79ccd4c71d8e5941f8ee25607d9a52d0c552fbce6b8fec31a3187db9f8d",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/HardwareSPI.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/HardwareSPI.h",
+      "sha256": "115f799313e100cfac110a44243aa9d33a915968b89e2b8c48341fc9fa0f338f",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/HardwareSerial.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/HardwareSerial.h",
+      "sha256": "0d285eb9ce15be0e1c772129638c5c940c490d974c7ecec58477339a04bea534",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/IPAddress.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/IPAddress.h",
+      "sha256": "55c807cff9d63648996d20d941e245c5966e4912eba8138c3f69e704cccb9edb",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/Interrupts.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/Interrupts.h",
+      "sha256": "e65784666f16d2fce53c3c06cb0f528f35e69b7b0bbf3e349708305accdc4db3",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/PluggableUSB.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/PluggableUSB.h",
+      "sha256": "6c5ca4f28328a7c0cd0cc5f5b25892248af521dda737dde2f6f055532b4618d3",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/Print.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/Print.h",
+      "sha256": "0987907cfed0b9e76c0d822a045247d4b0ef9721b19dc486be3351edb64b7281",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/Printable.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/Printable.h",
+      "sha256": "f0e4430449dbb08940468ea3598816e6057c61783b75bda2dd9069d796fafd01",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/RingBuffer.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/RingBuffer.h",
+      "sha256": "56516afcd8703c89b3da68ea16a72f789e9b5aed990e3786594f6c049c31ef8c",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/Server.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/Server.h",
+      "sha256": "58542091129cfa3ce873ba7f461b05281df4addfbe5d26cc684e52aafe4623c0",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/Stream.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/Stream.h",
+      "sha256": "c6944b04e52f07c2383887e747c726977c5c86ab0bdf76330dfeb143ff843694",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/String.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/String.h",
+      "sha256": "959929883f582a09f263f99e9aba0a24ce2efafc44e41692c76ff616185a8ba9",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/USBAPI.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/USBAPI.h",
+      "sha256": "e98bc2119ebfd0f1c0026683ccd7ee65950ccdae9371194d64d664ee681ac7c7",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/Udp.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/Udp.h",
+      "sha256": "e5bbe2b7c9c3434ddc39f242dbfc3285fad158463d64eb3d7477eeeb58a54ed3",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/WCharacter.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/WCharacter.h",
+      "sha256": "d92830148b49de2f9b806847e5918f5c130aae20b05a01c3b0fb60e4d3719a67",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/itoa.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/itoa.h",
+      "sha256": "2eae998324bda3decb5d9901447aa4d722ce2b4424b668fe50dde6eee5fdff43",
+      "reason": "core pack omits ArduinoCore-API headers"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/deprecated-avr-comp/avr/pgmspace.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/deprecated-avr-comp/avr/pgmspace.h",
+      "sha256": "5523d2c4f0766df74a981623afec52239e8f8bdb5e8843da00e816efa099471b",
+      "reason": "core pack omits ArduinoCore-API deprecated AVR shims"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/deprecated-avr-comp/avr/interrupt.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/deprecated-avr-comp/avr/interrupt.h",
+      "sha256": "647a88260e4b0545fce33900845c7961224c9c65db0fcf0202ddca658992bea0",
+      "reason": "core pack omits ArduinoCore-API deprecated AVR shims"
+    },
+    {
+      "packPath": "include/ArduinoCore-API/api/deprecated-avr-comp/avr/dtostrf.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/ArduinoCore-API/api/deprecated-avr-comp/avr/dtostrf.h",
+      "sha256": "7137a464dc2f1f461eb0e1f9379546b05747d571b07d71d5731dd41efb446b26",
+      "reason": "core pack omits ArduinoCore-API deprecated AVR shims"
+    },
+    {
+      "packPath": "include/variants/generic/common.h",
+      "source": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/variants/generic/common.h",
+      "sha256": "ae0904d076600f03cf6dffea468b145338c13b07e865b65e67877d1f572be9cb",
+      "reason": "core pack omits variants/generic/common.h"
+    }
+  ],
+  "flagsProvenance": {
+    "compile": "core pack plan.json steps[id=sketch].argv, includes and defines (verbatim; no hand-added ABI flags)",
+    "link": "core pack plan.json steps[id=link].argv and libraries (verbatim; -Map added for evidence only)",
+    "sysrootHeaders": "pack -isystem roots redirected to the pinned GCC 5.0.0-9576866 sysroot (plan §5.2); pack carries only the canary header subset",
+    "toolVersions": {
+      "clang": "clang version 21.1.8 (Fedora 21.1.8-6.fc43)",
+      "ldLld": "LLD 19.0.1 (compatible with GNU linkers)",
+      "arduinoCli": "arduino-cli  Version: 1.5.1 Commit: 01f3d4f2b Date: 2026-06-05T10:22:17Z"
+    }
+  },
+  "reference": {
+    "tool": "arduino-cli 1.5.1 / GCC 16.1.0",
+    "elf": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/multilib/build/reference/multilib.ino.elf",
+    "sha256": "c0ce9befa9b0cd5c849040434143ccfed7ac55ae52548b7663014cdf462a23a8",
+    "sections": {
+      ".text": 61012,
+      ".data": 4880,
+      ".bss": 4552
+    },
+    "ramBytes": 9432,
+    "buildLog": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/multilib/build/reference-compile.log"
+  },
+  "candidate": {
+    "tool": "clang 21 / ld.lld (NDK r28)",
+    "elf": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/multilib/build/candidate/app.elf",
+    "sha256": "b7002c1e859d5ad97fb179a375dca3ec9dd82878092c2cb35619cae5abf93f14",
+    "object": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/multilib/build/candidate/multilib.ino.cpp.o",
+    "objectSha256": "1fed78ea0e6817a9a82f3985f47df2bc56166d8b9cf100420fc452f76a78d79c",
+    "sections": {
+      ".text": 61184,
+      ".data": 4752,
+      ".bss": 4940
+    },
+    "ramBytes": 9692,
+    "arm": true,
+    "softFloat": true,
+    "unresolved": {
+      "strongGlobal": 0,
+      "weak": 10,
+      "names": []
+    },
+    "linkLog": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/multilib/build/candidate/lld.log",
+    "map": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/multilib/build/candidate/app.map"
+  },
+  "deltas": {
+    "textBytes": 172,
+    "dataBytes": -128,
+    "bssBytes": 388,
+    "ramBytes": 260,
+    "textPct": 0.2819,
+    "ramPct": 2.7566
+  },
+  "l1Band": {
+    "textPct": [
+      -10,
+      25
+    ],
+    "ramPctAbs": 10,
+    "unresolvedStrong": 0,
+    "source": "plan.md §9.3"
+  }
+}

@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import { makeEspImage, mergeEspImage } from '/home/danish1075/Pictures/wasm-compiler/web/esp32-image.js';
+const D='/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/build/c6';
+const elf=fs.readFileSync(D+'/sketch.ino.elf');
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const app=await makeEspImage(elf,{chip:'c6',flashMode:'dio',flashSize:'4MB',flashFreq:'80m',elfSha256Offset:0xb0});
+fs.writeFileSync('eval/byte-identity/out/c6-js.bin',app);
+console.log('elf',sha(elf),'app',app.length,sha(app));
+const m=mergeEspImage({bootloader:fs.readFileSync(D+'/sketch.ino.bootloader.bin'),partitions:fs.readFileSync(D+'/sketch.ino.partitions.bin'),bootApp0:fs.readFileSync(D+'/boot_app0.bin'),app},'c6',4*1024*1024);
+fs.writeFileSync('eval/byte-identity/out/c6-js-merged.bin',m.bytes);
+console.log('merged',m.bytes.length,sha(m.bytes),JSON.stringify(m.placed));

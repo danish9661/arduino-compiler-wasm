@@ -1,0 +1,114 @@
+{
+  "abiFlags": [
+    "-mcpu=cortex-m4",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "coreVersion": "2.12.0",
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32F4xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_NUCLEO_F411RE",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"NUCLEO_F411RE\"",
+    "-DVARIANT_H=\"variant_NUCLEO_F411RE.h\"",
+    "-DSTM32F411xE",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "family": "stm32",
+  "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+  "includes": [
+    "-I/tmp/opencode/wasm-m0/stm32/eval/m0/stm32/multilib/sketch",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/avr",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/stm32",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/SrcWrapper/inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/SrcWrapper/inc/LL",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/STM32F4xx_HAL_Driver/Inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/STM32F4xx_HAL_Driver/Src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/STM32F4xx",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/USBDevice/inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/ST/STM32_USB_Device_Library/Core/Inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/ST/STM32_USB_Device_Library/Core/Src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/VirtIO/inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP/open-amp/lib/include",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP/libmetal/lib/include",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP/virtual_driver",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/tools/CMSIS/6.2.0/CMSIS/Core/Include/",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/CMSIS/Device/ST/STM32F4xx/Include/",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/CMSIS/Device/ST/STM32F4xx/Source/Templates/gcc/",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/tools/CMSIS_DSP/1.16.2/Include",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/tools/CMSIS_DSP/1.16.2/PrivateInclude",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/variants/STM32F4xx/F411R(C-E)T",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/Wire/src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/SPI/src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/EEPROM/src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/SrcWrapper/src"
+  ],
+  "kind": "lib",
+  "name": "EEPROM",
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for NUCLEO_F411RE; headers copied verbatim from the installed library.",
+    "ABI flags and defines harvested from compile_commands.json, never hand-added."
+  ],
+  "schema": 1,
+  "source": [
+    "utility/stm32_eeprom.c"
+  ],
+  "steps": [
+    {
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ],
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++"
+    }
+  ],
+  "version": "2.0.1",
+  "objects": [
+    "obj/EEPROM/utility/stm32_eeprom.c.o"
+  ],
+  "artifacts": {
+    "headers": "include/EEPROM",
+    "objects": [
+      "obj/EEPROM/utility/stm32_eeprom.c.o"
+    ],
+    "canary": "canary.json",
+    "reference": {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+      "sketchSha256": "1a41ebc055389c0fc52dc98bbfa53cfe5961ae0f7f318bb49e0ce494125de934",
+      "compileCommandsCanonicalSha256": "84a8c22982f4e5d7f042918e09cdd4079b6ed5624fd2d7e3bb8a024e5d1be6df",
+      "mapSha256": "30eb9822e94d5cdb1901e9ce48c3190a10783fc7d55d33841e6e97b5d02abca1",
+      "elfSha256": "e882a1c8a718e625e0acca7d1732f660839b5caed9e4b9b56b2e8ddda534b392",
+      "objects": [
+        {
+          "source": "/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/EEPROM/src/utility/stm32_eeprom.c",
+          "rel": "libraries/EEPROM/utility/stm32_eeprom.c.o",
+          "object": "obj/EEPROM/utility/stm32_eeprom.c.o",
+          "sha256": "893b6549f637581653d5f95ad78ba8ddbe7208bc1855d9180972d9106127714c",
+          "bytes": 2460
+        }
+      ]
+    }
+  }
+}

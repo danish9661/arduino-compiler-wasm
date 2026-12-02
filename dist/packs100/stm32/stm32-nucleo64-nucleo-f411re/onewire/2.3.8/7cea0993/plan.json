@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "lib",
+  "name": "OneWire",
+  "version": "2.3.8",
+  "family": "stm32",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+  "coreVersion": "2.12.0",
+  "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+  "abiFlags": [
+    "-mcpu=cortex-m4",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32F4xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_NUCLEO_F411RE",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"NUCLEO_F411RE\"",
+    "-DVARIANT_H=\"variant_NUCLEO_F411RE.h\"",
+    "-DSTM32F411xE",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "includes": [
+    "-I/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/biglibs/sketch",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/avr",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/stm32",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/SrcWrapper/inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/SrcWrapper/inc/LL",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/STM32F4xx_HAL_Driver/Inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/STM32F4xx_HAL_Driver/Src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/STM32F4xx",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/USBDevice/inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/ST/STM32_USB_Device_Library/Core/Inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/ST/STM32_USB_Device_Library/Core/Src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/VirtIO/inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP/open-amp/lib/include",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP/libmetal/lib/include",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP/virtual_driver",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/tools/CMSIS/6.2.0/CMSIS/Core/Include/",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/CMSIS/Device/ST/STM32F4xx/Include/",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/CMSIS/Device/ST/STM32F4xx/Source/Templates/gcc/",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/tools/CMSIS_DSP/1.16.2/Include",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/tools/CMSIS_DSP/1.16.2/PrivateInclude",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/variants/STM32F4xx/F411R(C-E)T",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/Wire/src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/SPI/src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/EEPROM/src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/Servo/src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/SoftwareSerial/src",
+    "-I/home/danish1075/Arduino/libraries/Adafruit_NeoPixel",
+    "-I/home/danish1075/Arduino/libraries/Adafruit_GFX_Library/src",
+    "-I/home/danish1075/Arduino/libraries/Adafruit_BusIO",
+    "-I/home/danish1075/Arduino/libraries/Adafruit_SSD1306",
+    "-I/home/danish1075/Arduino/libraries/RTClib/src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/SrcWrapper/src"
+  ],
+  "source": [
+    "OneWire.cpp"
+  ],
+  "steps": [
+    {
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++",
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ]
+    }
+  ],
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; headers copied verbatim from the pinned, unmodified library source.",
+    "ABI flags/defines read from docs/stm32-top50-store.md (library store flagsHash); flagsHash recomputed from the canonical serializer, never hand-added."
+  ]
+}

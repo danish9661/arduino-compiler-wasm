@@ -1,0 +1,11 @@
+/home/danish1075/Pictures/wasm-worktrees/esp32/eval/m0/esp32/biglibs/build/1/core/HEXBuilder.cpp.o: \
+ /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/HEXBuilder.cpp \
+ /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/HEXBuilder.h \
+ /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/WString.h \
+ /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/pgmspace.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/include/newlib/platform_include/ctype.h \
+ /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/Stream.h \
+ /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/Print.h \
+ /home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/include/newlib/platform_include/stdio.h \
+ /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/WString.h \
+ /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/Printable.h

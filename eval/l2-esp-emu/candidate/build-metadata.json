@@ -1,0 +1,101 @@
+{
+  "source": {
+    "path": "eval/l2-esp-emu/candidate/canary.ino",
+    "sha256": "6a3b3ae32e44f5d1bbd94c39df10bc26831808d8f6742fe4f8c2c8a69871662f",
+    "bytes": 159
+  },
+  "base": "http://127.0.0.1:8791/",
+  "browser": "playwright-core + /usr/bin/google-chrome",
+  "note": "Artifacts downloaded from the real browser UI build button; no engine run is claimed here.",
+  "boards": {
+    "esp32c3": {
+      "fqbn": "esp32:esp32:esp32c3",
+      "merged": {
+        "file": "eval/l2-esp-emu/candidate/esp32c3/merged.bin",
+        "bytes": 4194304,
+        "sha256": "69c973080420ae40c6d52c581996791c84d4d5fe0fe340ff26625d8ce1d3b538",
+        "appReportedSha256": "69c973080420ae40c6d52c581996791c84d4d5fe0fe340ff26625d8ce1d3b538",
+        "appBinSha256": "a794dbd15f9e18d4c56694cc16e211e1770db6797339f281a605dd2916480ee0",
+        "placed": [
+          "0x0 19520 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 315744 B"
+        ]
+      },
+      "artifact": {
+        "name": "c3.elf",
+        "bytes": 10340632,
+        "sha256": "8345ad85d21261bc22b65800196cf954e66238e3a7c53efc38ad70468c714de4",
+        "machine": 243
+      },
+      "steps": [
+        {
+          "name": "clang (ESP32 plan) → sketch.o",
+          "tool": "clang",
+          "exit": 0,
+          "ms": 2061
+        },
+        {
+          "name": "ld.lld (ESP32 plan) → app.elf",
+          "tool": "ld.lld",
+          "exit": 0,
+          "ms": 732
+        },
+        {
+          "name": "esp-image: 0xE9 app + merged (selected options)",
+          "tool": "js",
+          "exit": 0,
+          "ms": 0
+        }
+      ],
+      "totalMs": 5462,
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
+    },
+    "esp32c6": {
+      "fqbn": "esp32:esp32:esp32c6",
+      "merged": {
+        "file": "eval/l2-esp-emu/candidate/esp32c6/merged.bin",
+        "bytes": 4194304,
+        "sha256": "eed0ec3ae104f55e1dfb700e51912225833f78aa6bbfc7ad730883ead500803f",
+        "appReportedSha256": "eed0ec3ae104f55e1dfb700e51912225833f78aa6bbfc7ad730883ead500803f",
+        "appBinSha256": "d27d885f4be894c8606a1d93acacce6e9a11dd6d66642b90425e1be068fe4edf",
+        "placed": [
+          "0x0 20976 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 294240 B"
+        ]
+      },
+      "artifact": {
+        "name": "c6.elf",
+        "bytes": 10559128,
+        "sha256": "d271d414ef4b4ae21791b85e93ed57c2bf2e60c81b2a6705182530ff97f87145",
+        "machine": 243
+      },
+      "steps": [
+        {
+          "name": "clang (ESP32 plan) → sketch.o",
+          "tool": "clang",
+          "exit": 0,
+          "ms": 785
+        },
+        {
+          "name": "ld.lld (ESP32 plan) → app.elf",
+          "tool": "ld.lld",
+          "exit": 0,
+          "ms": 913
+        },
+        {
+          "name": "esp-image: 0xE9 app + merged (selected options)",
+          "tool": "js",
+          "exit": 0,
+          "ms": 0
+        }
+      ],
+      "totalMs": 3515,
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden."
+    }
+  },
+  "consoleErrors": []
+}

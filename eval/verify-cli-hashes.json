@@ -1,0 +1,503 @@
+{
+  "at": "2026-11-28T01:24:25.638Z",
+  "sourceDateEpoch": "0",
+  "note": "NATIVE arduino-cli only; ESP32 uses deterministic -g0 path; no WASM/engine/L1/L2",
+  "results": [
+    {
+      "family": "avr",
+      "board": "uno",
+      "fqbn": "arduino:avr:uno",
+      "buildMethod": "original arduino-cli",
+      "ok": true,
+      "deterministic": true,
+      "artifacts": {
+        "sketch.ino.hex": {
+          "build1": {
+            "bytes": 6367,
+            "sha256": "e8ed81048630ac488436a13dedbc7c78fd70c04824669efe3231f2040b097af0"
+          },
+          "build2": {
+            "bytes": 6367,
+            "sha256": "e8ed81048630ac488436a13dedbc7c78fd70c04824669efe3231f2040b097af0"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        },
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 28332,
+            "sha256": "6384f9ec5baa200eddd082a933bcfc61b5c23dabd84751d5bc8e77a6281ae265"
+          },
+          "build2": {
+            "bytes": 28332,
+            "sha256": "6384f9ec5baa200eddd082a933bcfc61b5c23dabd84751d5bc8e77a6281ae265"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        }
+      },
+      "error": null
+    },
+    {
+      "family": "avr",
+      "board": "nano",
+      "fqbn": "arduino:avr:nano:cpu=atmega328old",
+      "buildMethod": "original arduino-cli",
+      "ok": true,
+      "deterministic": true,
+      "artifacts": {
+        "sketch.ino.hex": {
+          "build1": {
+            "bytes": 6367,
+            "sha256": "e8ed81048630ac488436a13dedbc7c78fd70c04824669efe3231f2040b097af0"
+          },
+          "build2": {
+            "bytes": 6367,
+            "sha256": "e8ed81048630ac488436a13dedbc7c78fd70c04824669efe3231f2040b097af0"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        },
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 28352,
+            "sha256": "9455bc6038d8a25cda4536fddc8c9f8d26c1dc14a8e490ebc83c130479690d99"
+          },
+          "build2": {
+            "bytes": 28352,
+            "sha256": "9455bc6038d8a25cda4536fddc8c9f8d26c1dc14a8e490ebc83c130479690d99"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        }
+      },
+      "error": null
+    },
+    {
+      "family": "avr",
+      "board": "mega",
+      "fqbn": "arduino:avr:mega:cpu=atmega2560",
+      "buildMethod": "original arduino-cli",
+      "ok": true,
+      "deterministic": true,
+      "artifacts": {
+        "sketch.ino.hex": {
+          "build1": {
+            "bytes": 8380,
+            "sha256": "248f136e03762e828cb5b43ce4e69df37aa4570d606d34958b886d6ddcfc7b93"
+          },
+          "build2": {
+            "bytes": 8380,
+            "sha256": "248f136e03762e828cb5b43ce4e69df37aa4570d606d34958b886d6ddcfc7b93"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        },
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 33516,
+            "sha256": "4f8562d2f8d265301849a0fa783828b5d475e612c77b2b1f8f76eecac1a95f7c"
+          },
+          "build2": {
+            "bytes": 33516,
+            "sha256": "4f8562d2f8d265301849a0fa783828b5d475e612c77b2b1f8f76eecac1a95f7c"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        }
+      },
+      "error": null
+    },
+    {
+      "family": "avr",
+      "board": "leonardo",
+      "fqbn": "arduino:avr:leonardo",
+      "buildMethod": "original arduino-cli",
+      "ok": true,
+      "deterministic": true,
+      "artifacts": {
+        "sketch.ino.hex": {
+          "build1": {
+            "bytes": 12143,
+            "sha256": "052aae2b25ba9002f9bb4000bac0ad39ec0f669b0d139bcfaa42ebbfc83a0ea9"
+          },
+          "build2": {
+            "bytes": 12143,
+            "sha256": "052aae2b25ba9002f9bb4000bac0ad39ec0f669b0d139bcfaa42ebbfc83a0ea9"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        },
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 49408,
+            "sha256": "59bf4dff24969aa048dd3beaa354b8fc4483a8ccc2f69cd954673c3d0a732e56"
+          },
+          "build2": {
+            "bytes": 49408,
+            "sha256": "59bf4dff24969aa048dd3beaa354b8fc4483a8ccc2f69cd954673c3d0a732e56"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        }
+      },
+      "error": null
+    },
+    {
+      "family": "rp2040",
+      "board": "pico",
+      "fqbn": "rp2040:rp2040:rpipico",
+      "buildMethod": "original arduino-cli",
+      "ok": true,
+      "deterministic": true,
+      "artifacts": {
+        "sketch.ino.uf2": {
+          "build1": {
+            "bytes": 143360,
+            "sha256": "d57454c09afc3534d98d80369861c8f6f094e44413c9c002fdef638d492e0a28"
+          },
+          "build2": {
+            "bytes": 143360,
+            "sha256": "d57454c09afc3534d98d80369861c8f6f094e44413c9c002fdef638d492e0a28"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        },
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 854464,
+            "sha256": "e2be01aeb35010aed706e88f8ca84580f24a507a605a7e5a2db83dabcffcc3fd"
+          },
+          "build2": {
+            "bytes": 854464,
+            "sha256": "e2be01aeb35010aed706e88f8ca84580f24a507a605a7e5a2db83dabcffcc3fd"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        }
+      },
+      "error": null
+    },
+    {
+      "family": "rp2040",
+      "board": "pico-w",
+      "fqbn": "rp2040:rp2040:rpipicow",
+      "buildMethod": "original arduino-cli",
+      "ok": true,
+      "deterministic": true,
+      "artifacts": {
+        "sketch.ino.uf2": {
+          "build1": {
+            "bytes": 660480,
+            "sha256": "a1bbc7d42101866a76366397c73ff346a9e5d81dfa23c3e2cc7503f9b46cf021"
+          },
+          "build2": {
+            "bytes": 660480,
+            "sha256": "a1bbc7d42101866a76366397c73ff346a9e5d81dfa23c3e2cc7503f9b46cf021"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        },
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 1372760,
+            "sha256": "a7a1062a7f837e7188ceb31aa1780667d593965e79745b667ecfd7d447b302cf"
+          },
+          "build2": {
+            "bytes": 1372760,
+            "sha256": "a7a1062a7f837e7188ceb31aa1780667d593965e79745b667ecfd7d447b302cf"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        }
+      },
+      "error": null
+    },
+    {
+      "family": "rp2040",
+      "board": "pico2",
+      "fqbn": "rp2040:rp2040:rpipico2",
+      "buildMethod": "original arduino-cli",
+      "ok": true,
+      "deterministic": true,
+      "artifacts": {
+        "sketch.ino.uf2": {
+          "build1": {
+            "bytes": 141824,
+            "sha256": "7f3f9999e0b0b669ac549ec49893d5b75c4f72b206f9b329532c219e14e2d85e"
+          },
+          "build2": {
+            "bytes": 141824,
+            "sha256": "7f3f9999e0b0b669ac549ec49893d5b75c4f72b206f9b329532c219e14e2d85e"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        },
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 851228,
+            "sha256": "747eea8d850a3828be659ad7f0d4ffd3a221c566855f14518e699dc342e9b374"
+          },
+          "build2": {
+            "bytes": 851228,
+            "sha256": "747eea8d850a3828be659ad7f0d4ffd3a221c566855f14518e699dc342e9b374"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        }
+      },
+      "error": null
+    },
+    {
+      "family": "stm32",
+      "board": "f411",
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "buildMethod": "original arduino-cli",
+      "ok": true,
+      "deterministic": true,
+      "artifacts": {
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 39956,
+            "sha256": "6561d9c7427c949c6999ebb3944769c8ae6bacf90adca0916aca34467f3f4c21"
+          },
+          "build2": {
+            "bytes": 39956,
+            "sha256": "6561d9c7427c949c6999ebb3944769c8ae6bacf90adca0916aca34467f3f4c21"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        },
+        "sketch.ino.hex": {
+          "build1": {
+            "bytes": 39931,
+            "sha256": "cc8de20c918c66c456ef922cd51cb0da8bc19231d8de9a56a84fea6123091221"
+          },
+          "build2": {
+            "bytes": 39931,
+            "sha256": "cc8de20c918c66c456ef922cd51cb0da8bc19231d8de9a56a84fea6123091221"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        }
+      },
+      "error": null
+    },
+    {
+      "family": "esp32",
+      "board": "esp32",
+      "fqbn": "esp32:esp32:esp32",
+      "buildMethod": "deterministic -g0 build properties",
+      "ok": true,
+      "deterministic": true,
+      "artifacts": {
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 5185416,
+            "sha256": "a023442733aca3eb5405c00043ba1a7986918a41174fba98d2e828f5a2bdbf93"
+          },
+          "build2": {
+            "bytes": 5185416,
+            "sha256": "a023442733aca3eb5405c00043ba1a7986918a41174fba98d2e828f5a2bdbf93"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": false
+        },
+        "sketch.ino.bin": {
+          "build1": {
+            "bytes": 285264,
+            "sha256": "2be6bd1e3dadcc1ff4bf10d00445c11f7250f0d4f69d7dbc2d170f633df89daf"
+          },
+          "build2": {
+            "bytes": 285264,
+            "sha256": "2be6bd1e3dadcc1ff4bf10d00445c11f7250f0d4f69d7dbc2d170f633df89daf"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": false
+        },
+        "sketch.ino.merged.bin": {
+          "build1": {
+            "bytes": 4194304,
+            "sha256": "71d07c66d697bb367cc74e571e023e696e723283d4dff33a9bdc5bca96abe629"
+          },
+          "build2": {
+            "bytes": 4194304,
+            "sha256": "71d07c66d697bb367cc74e571e023e696e723283d4dff33a9bdc5bca96abe629"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": false
+        }
+      },
+      "error": null
+    },
+    {
+      "family": "esp32",
+      "board": "esp32c3",
+      "fqbn": "esp32:esp32:esp32c3",
+      "buildMethod": "deterministic -g0 build properties",
+      "ok": true,
+      "deterministic": true,
+      "artifacts": {
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 5902556,
+            "sha256": "206d4b966b52dad2dcfee8a74d0d603676184ca2fba26533ef8e8f4c540a4f19"
+          },
+          "build2": {
+            "bytes": 5902556,
+            "sha256": "206d4b966b52dad2dcfee8a74d0d603676184ca2fba26533ef8e8f4c540a4f19"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": false
+        },
+        "sketch.ino.bin": {
+          "build1": {
+            "bytes": 298880,
+            "sha256": "67cb33600be04752438cd095ca47c0dc4db32eb471e7a93a24346b82d8939856"
+          },
+          "build2": {
+            "bytes": 298880,
+            "sha256": "67cb33600be04752438cd095ca47c0dc4db32eb471e7a93a24346b82d8939856"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": false
+        },
+        "sketch.ino.merged.bin": {
+          "build1": {
+            "bytes": 4194304,
+            "sha256": "b5fdec45c78eb1fa1a636401b05eb948d83986a85e190ce99df6f1b07aee8a42"
+          },
+          "build2": {
+            "bytes": 4194304,
+            "sha256": "b5fdec45c78eb1fa1a636401b05eb948d83986a85e190ce99df6f1b07aee8a42"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": false
+        }
+      },
+      "error": null
+    },
+    {
+      "family": "esp32",
+      "board": "esp32s3",
+      "fqbn": "esp32:esp32:esp32s3",
+      "buildMethod": "deterministic -g0 build properties",
+      "ok": true,
+      "deterministic": true,
+      "artifacts": {
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 6187572,
+            "sha256": "9429add0b174cd8ef201564c4f2afbb696e1178c84bc81282e5a4bbdce0dafc6"
+          },
+          "build2": {
+            "bytes": 6187572,
+            "sha256": "9429add0b174cd8ef201564c4f2afbb696e1178c84bc81282e5a4bbdce0dafc6"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        },
+        "sketch.ino.bin": {
+          "build1": {
+            "bytes": 313872,
+            "sha256": "d55168b425f2ae0371010413f1a16e66d842c7a2cf6f813bf5038e4cbaa94f28"
+          },
+          "build2": {
+            "bytes": 313872,
+            "sha256": "d55168b425f2ae0371010413f1a16e66d842c7a2cf6f813bf5038e4cbaa94f28"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        },
+        "sketch.ino.merged.bin": {
+          "build1": {
+            "bytes": 4194304,
+            "sha256": "a559cc715655f92d0a22da97cdca7c86b5907f687d4e3db7c1cc2888417dba4f"
+          },
+          "build2": {
+            "bytes": 4194304,
+            "sha256": "a559cc715655f92d0a22da97cdca7c86b5907f687d4e3db7c1cc2888417dba4f"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        }
+      },
+      "error": null
+    },
+    {
+      "family": "esp32",
+      "board": "esp32c6",
+      "fqbn": "esp32:esp32:esp32c6",
+      "buildMethod": "deterministic -g0 build properties",
+      "ok": true,
+      "deterministic": true,
+      "artifacts": {
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 5897504,
+            "sha256": "93ce89b2f5f949619f0a7543960040f3d0bd0503926728e621c4edab15754b40"
+          },
+          "build2": {
+            "bytes": 5897504,
+            "sha256": "93ce89b2f5f949619f0a7543960040f3d0bd0503926728e621c4edab15754b40"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        },
+        "sketch.ino.bin": {
+          "build1": {
+            "bytes": 276272,
+            "sha256": "ad2c12d2511f7c01f9fd870a0a45b4d601a1fe2940393a70761c12ab4b1a90a2"
+          },
+          "build2": {
+            "bytes": 276272,
+            "sha256": "ad2c12d2511f7c01f9fd870a0a45b4d601a1fe2940393a70761c12ab4b1a90a2"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        },
+        "sketch.ino.merged.bin": {
+          "build1": {
+            "bytes": 4194304,
+            "sha256": "aecd0e1e5694087a202427fc44304ae013eb4f3b264d7f3637ddc2fe7c6fccb8"
+          },
+          "build2": {
+            "bytes": 4194304,
+            "sha256": "aecd0e1e5694087a202427fc44304ae013eb4f3b264d7f3637ddc2fe7c6fccb8"
+          },
+          "match": true,
+          "golden": null,
+          "goldenMatch": null
+        }
+      },
+      "error": null
+    }
+  ]
+}

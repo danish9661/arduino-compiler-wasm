@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "family": "avr",
+  "fqbn": "arduino:avr:uno",
+  "sketch": "i2c-ssd1306",
+  "path": "eval/corpus/avr/i2c-ssd1306/sketch.ino",
+  "needles": [],
+  "status": "pending",
+  "level": "L2",
+  "verdict": null,
+  "evidence": { "serial": null, "telemetry": null, "engineRun": false },
+  "reason": "No AVR needle for this sketch in the canonical vocabulary (eval/fixtures/needles.json): quotedTokens contains PICO_OLED_READY, which is the rp2040 token, and familyOverrides.avr lists no needle for i2c-ssd1306. plan §9.2 asserts vramFillPercent, not a serial needle. No needle name is invented. The bundled core has Wire but no SSD1306 library, so this fixture exercises the Wire/I2C portion only; the display half needs a catalog library pack.",
+  "expectedTelemetry": { "vramFillPercent": "plan §9.2 host-model value, to be defined by the engine lane" }
+}

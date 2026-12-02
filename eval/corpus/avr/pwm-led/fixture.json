@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "family": "avr",
+  "fqbn": "arduino:avr:uno",
+  "sketch": "pwm-led",
+  "path": "eval/corpus/avr/pwm-led/sketch.ino",
+  "needles": [],
+  "status": "pending",
+  "level": "L2",
+  "verdict": null,
+  "evidence": { "serial": null, "telemetry": null, "engineRun": false },
+  "reason": "The only PWM needle in the canonical vocabulary is PICO_PIO_TICK, an rp2040 token (eval/fixtures/needles.json quotedTokens/familyOverrides.rp2040); familyOverrides.avr has no PWM needle. plan §9.2 asserts host LED brightness, not a serial needle. No needle name is invented."
+}

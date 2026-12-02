@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "module": "src/compile/library-github.ts",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+  "origin": "http://127.0.0.1:46359",
+  "executablePath": "/usr/bin/google-chrome",
+  "generatedAt": "2026-11-28T02:07:23.894Z",
+  "cases": 10,
+  "passed": 10,
+  "failed": 0,
+  "verdict": "pass",
+  "endpoints": {
+    "raw": {
+      "ok": true,
+      "status": 200,
+      "statusText": "",
+      "accessControlAllowOrigin": null,
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 363,
+      "ms": 262
+    },
+    "apiTarball": {
+      "ok": false,
+      "error": "Failed to fetch",
+      "ms": 697
+    },
+    "codeload": {
+      "ok": false,
+      "error": "Failed to fetch",
+      "ms": 303
+    },
+    "apiCommit": {
+      "ok": true,
+      "status": 200,
+      "statusText": "",
+      "accessControlAllowOrigin": null,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 6151,
+      "ms": 377
+    },
+    "apiTree": {
+      "ok": true,
+      "status": 200,
+      "statusText": "",
+      "accessControlAllowOrigin": null,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 9867,
+      "ms": 474
+    }
+  },
+  "resolution": {
+    "ms": 8757,
+    "order": [
+      "Adafruit SSD1306",
+      "Adafruit GFX Library",
+      "Adafruit BusIO"
+    ],
+    "includeDirs": [
+      "sketch",
+      "core",
+      "variant",
+      "github:adafruit/Adafruit_BusIO@3b8364267c3ee6e16bad91bc2101aefbd5b5915f",
+      "github:adafruit/Adafruit-GFX-Library@249bc2b105bdeb0022f7e4762e77a38e94aa0d7b/src",
+      "github:adafruit/Adafruit-GFX-Library@249bc2b105bdeb0022f7e4762e77a38e94aa0d7b",
+      "github:adafruit/Adafruit_SSD1306@67dee7c809a9b1442362f1ba331cf4105e222526"
+    ],
+    "manifestRewrites": [
+      "github:adafruit/Adafruit_SSD1306@67dee7c809a9b1442362f1ba331cf4105e222526#sha256=44bad7790ea6fa2d70f8530f93743294744d61b2167b2aa08a341e19fbdb83ae",
+      "github:adafruit/Adafruit-GFX-Library@249bc2b105bdeb0022f7e4762e77a38e94aa0d7b#sha256=7f833fd2ca459d5c737db339b01fd55739ee71b97029fcb8770cf42ec81e205d",
+      "github:adafruit/Adafruit_BusIO@3b8364267c3ee6e16bad91bc2101aefbd5b5915f#sha256=d40e734bf6a124b37e926de14fb66c3b4de31203e332a0bf8e15a9827523ef9d"
+    ],
+    "libraries": [
+      {
+        "name": "Adafruit SSD1306",
+        "version": "2.5.18",
+        "sha": "67dee7c809a9b1442362f1ba331cf4105e222526",
+        "kind": "github",
+        "owner": "adafruit",
+        "repo": "Adafruit_SSD1306",
+        "depends": [
+          "Adafruit GFX Library"
+        ],
+        "arch": [
+          "*"
+        ],
+        "fileCount": 5,
+        "bytes": 70733,
+        "includeDirs": [
+          "."
+        ],
+        "treeSha256": "44bad7790ea6fa2d70f8530f93743294744d61b2167b2aa08a341e19fbdb83ae",
+        "treeSha256Expected": "44bad7790ea6fa2d70f8530f93743294744d61b2167b2aa08a341e19fbdb83ae",
+        "samplePaths": [
+          "Adafruit_SSD1306.cpp",
+          "Adafruit_SSD1306.h",
+          "library.properties",
+          "license.txt",
+          "splash.h"
+        ]
+      },
+      {
+        "name": "Adafruit GFX Library",
+        "version": "2.0.0",
+        "sha": "249bc2b105bdeb0022f7e4762e77a38e94aa0d7b",
+        "kind": "github",
+        "owner": "adafruit",
+        "repo": "Adafruit-GFX-Library",
+        "depends": [
+          "Adafruit BusIO"
+        ],
+        "arch": [
+          "*"
+        ],
+        "fileCount": 81,
+        "bytes": 2202753,
+        "includeDirs": [
+          "src",
+          "."
+        ],
+        "treeSha256": "7f833fd2ca459d5c737db339b01fd55739ee71b97029fcb8770cf42ec81e205d",
+        "treeSha256Expected": "7f833fd2ca459d5c737db339b01fd55739ee71b97029fcb8770cf42ec81e205d",
+        "samplePaths": [
+          "library.properties",
+          "license.txt",
+          "src/Adafruit_GFX.cpp",
+          "src/Adafruit_GFX.h",
+          "src/Adafruit_GrayOLED.cpp"
+        ]
+      },
+      {
+        "name": "Adafruit BusIO",
+        "version": "1.17.4",
+        "sha": "3b8364267c3ee6e16bad91bc2101aefbd5b5915f",
+        "kind": "github",
+        "owner": "adafruit",
+        "repo": "Adafruit_BusIO",
+        "depends": [],
+        "arch": [
+          "*"
+        ],
+        "fileCount": 11,
+        "bytes": 53898,
+        "includeDirs": [
+          "."
+        ],
+        "treeSha256": "d40e734bf6a124b37e926de14fb66c3b4de31203e332a0bf8e15a9827523ef9d",
+        "treeSha256Expected": "d40e734bf6a124b37e926de14fb66c3b4de31203e332a0bf8e15a9827523ef9d",
+        "samplePaths": [
+          "Adafruit_BusIO_Register.cpp",
+          "Adafruit_BusIO_Register.h",
+          "Adafruit_GenericDevice.cpp",
+          "Adafruit_GenericDevice.h",
+          "Adafruit_I2CDevice.cpp"
+        ]
+      }
+    ],
+    "fetchLogCount": 97,
+    "fetchLog": [
+      {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit_SSD1306/67dee7c809a9b1442362f1ba331cf4105e222526/Adafruit_SSD1306.cpp",
+        "status": 200,
+        "accessControlAllowOrigin": null,
+        "contentType": "text/plain; charset=utf-8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit_SSD1306/67dee7c809a9b1442362f1ba331cf4105e222526/Adafruit_SSD1306.h",
+        "status": 200,
+        "accessControlAllowOrigin": null,
+        "contentType": "text/plain; charset=utf-8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit_SSD1306/67dee7c809a9b1442362f1ba331cf4105e222526/library.properties",
+        "status": 200,
+        "accessControlAllowOrigin": null,
+        "contentType": "text/plain; charset=utf-8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit_SSD1306/67dee7c809a9b1442362f1ba331cf4105e222526/license.txt",
+        "status": 200,
+        "accessControlAllowOrigin": null,
+        "contentType": "text/plain; charset=utf-8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit_SSD1306/67dee7c809a9b1442362f1ba331cf4105e222526/splash.h",
+        "status": 200,
+        "accessControlAllowOrigin": null,
+        "contentType": "text/plain; charset=utf-8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-GFX-Library/249bc2b105bdeb0022f7e4762e77a38e94aa0d7b/library.properties",
+        "status": 200,
+        "accessControlAllowOrigin": null,
+        "contentType": "text/plain; charset=utf-8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-GFX-Library/249bc2b105bdeb0022f7e4762e77a38e94aa0d7b/license.txt",
+        "status": 200,
+        "accessControlAllowOrigin": null,
+        "contentType": "text/plain; charset=utf-8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-GFX-Library/249bc2b105bdeb0022f7e4762e77a38e94aa0d7b/src/Adafruit_GFX.cpp",
+        "status": 200,
+        "accessControlAllowOrigin": null,
+        "contentType": "text/plain; charset=utf-8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-GFX-Library/249bc2b105bdeb0022f7e4762e77a38e94aa0d7b/src/Adafruit_GFX.h",
+        "status": 200,
+        "accessControlAllowOrigin": null,
+        "contentType": "text/plain; charset=utf-8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-GFX-Library/249bc2b105bdeb0022f7e4762e77a38e94aa0d7b/src/Adafruit_GrayOLED.cpp",
+        "status": 200,
+        "accessControlAllowOrigin": null,
+        "contentType": "text/plain; charset=utf-8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-GFX-Library/249bc2b105bdeb0022f7e4762e77a38e94aa0d7b/src/Adafruit_GrayOLED.h",
+        "status": 200,
+        "accessControlAllowOrigin": null,
+        "contentType": "text/plain; charset=utf-8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-GFX-Library/249bc2b105bdeb0022f7e4762e77a38e94aa0d7b/src/Adafruit_SPITFT.cpp",
+        "status": 200,
+        "accessControlAllowOrigin": null,
+        "contentType": "text/plain; charset=utf-8"
+      }
+    ],
+    "allRuntimeFetchesRaw200": true,
+    "acaoVisibleToJS": null
+  },
+  "failureCase": {
+    "name": "LibraryGithubError",
+    "code": "GITHUB_HTTP",
+    "message": "github:adafruit/Adafruit_SSD1306@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: HTTP 404  fetching https://raw.githubusercontent.com/adafruit/Adafruit_SSD1306/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/Adafruit_SSD1306.cpp",
+    "details": {
+      "owner": "adafruit",
+      "repo": "Adafruit_SSD1306",
+      "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "url": "https://raw.githubusercontent.com/adafruit/Adafruit_SSD1306/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/Adafruit_SSD1306.cpp",
+      "status": 404,
+      "statusText": ""
+    }
+  },
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Access to fetch at 'https://codeload.github.com/adafruit/Adafruit_SSD1306/legacy.tar.gz/67dee7c809a9b1442362f1ba331cf4105e222526' (redirected from 'https://api.github.com/repos/adafruit/Adafruit_SSD1306/tarball/67dee7c809a9b1442362f1ba331cf4105e222526') from origin 'http://127.0.0.1:46359' has been blocked by CORS policy: The 'Access-Control-Allow-Origin' header has a value 'https://render.githubusercontent.com' that is not equal to the supplied origin. Have the server send the header with a valid value.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'https://codeload.github.com/adafruit/Adafruit_SSD1306/tar.gz/67dee7c809a9b1442362f1ba331cf4105e222526' from origin 'http://127.0.0.1:46359' has been blocked by CORS policy: The 'Access-Control-Allow-Origin' header has a value 'https://render.githubusercontent.com' that is not equal to the supplied origin. Have the server send the header with a valid value.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "corsConsoleEvidence": [
+    "Access to fetch at 'https://codeload.github.com/adafruit/Adafruit_SSD1306/legacy.tar.gz/67dee7c809a9b1442362f1ba331cf4105e222526' (redirected from 'https://api.github.com/repos/adafruit/Adafruit_SSD1306/tarball/67dee7c809a9b1442362f1ba331cf4105e222526') from origin 'http://127.0.0.1:46359' has been blocked by CORS policy: The 'Access-Control-Allow-Origin' header has a value 'https://render.githubusercontent.com' that is not equal to the supplied origin. Have the server send the header with a valid value.",
+    "Access to fetch at 'https://codeload.github.com/adafruit/Adafruit_SSD1306/tar.gz/67dee7c809a9b1442362f1ba331cf4105e222526' from origin 'http://127.0.0.1:46359' has been blocked by CORS policy: The 'Access-Control-Allow-Origin' header has a value 'https://render.githubusercontent.com' that is not equal to the supplied origin. Have the server send the header with a valid value."
+  ],
+  "unexpectedConsole": [],
+  "acaoNote": "Access-Control-Allow-Origin is not a CORS-safelisted response header, so JavaScript sees null even when the server sends it. curl measured `*` on raw/api.github.com and `https://render.githubusercontent.com` on codeload; Chrome blocked codeload with the exact reason recorded in corsConsoleEvidence.",
+  "checks": [
+    {
+      "name": "raw.githubusercontent.com fetch succeeds from browser (CORS)",
+      "ok": true,
+      "detail": "{\"ok\":true,\"status\":200,\"statusText\":\"\",\"accessControlAllowOrigin\":null,\"contentType\":\"text/plain; charset=utf-8\",\"bytes\":363,\"ms\":262}"
+    },
+    {
+      "name": "API tarball endpoint blocked by CORS after redirect to codeload",
+      "ok": true,
+      "detail": "{\"ok\":false,\"error\":\"Failed to fetch\",\"ms\":697}"
+    },
+    {
+      "name": "codeload.github.com blocked by CORS from app origin",
+      "ok": true,
+      "detail": "{\"ok\":false,\"error\":\"Failed to fetch\",\"ms\":303}"
+    },
+    {
+      "name": "api.github.com ref/tree endpoints CORS-enabled",
+      "ok": true,
+      "detail": "{\"commit\":200,\"tree\":200}"
+    },
+    {
+      "name": "real pinned library resolved in browser",
+      "ok": true,
+      "detail": "[\"Adafruit SSD1306\",\"Adafruit GFX Library\",\"Adafruit BusIO\"]"
+    },
+    {
+      "name": "depends BFS resolved GFX + BusIO from pins",
+      "ok": true,
+      "detail": "[\"Adafruit SSD1306\",\"Adafruit GFX Library\",\"Adafruit BusIO\"]"
+    },
+    {
+      "name": "browser recomputed tree sha256 equals published",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all runtime fetches were raw + HTTP 200",
+      "ok": true,
+      "detail": "97 requests"
+    },
+    {
+      "name": "missing commit produces named HTTP 404 browser error",
+      "ok": true,
+      "detail": "{\"name\":\"LibraryGithubError\",\"code\":\"GITHUB_HTTP\",\"message\":\"github:adafruit/Adafruit_SSD1306@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: HTTP 404  fetching https://raw.githubusercontent.com/adafruit/Adafruit_SSD1306/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/Adafruit_SSD1306.cpp\",\"details\":{\"owner\":\"adafruit\",\"repo\":\"Adafruit_SSD1306\",\"sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"url\":\"https://raw.githubusercontent.com/adafruit/Adafruit_SSD1306/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/Adafruit_SSD1306.cpp\",\"status\":404,\"statusText\":\"\"}}"
+    },
+    {
+      "name": "no unexpected console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "note": "Browser-only resolver; static test server only. No L2 claim, no ready flag."
+}

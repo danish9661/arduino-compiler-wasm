@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "generator": "packs/build-core-extra.mjs",
+  "serializer": "packs/pack-format.mjs (verbatim copy of main)",
+  "serializerSha256": "f0631fd75cec644384794ef4f9bfbb7755749c11115a486e7fe6a8c8ddc55dba",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI",
+  "board": "NUCLEO_F429ZI",
+  "family": "stm32",
+  "core": "STMicroelectronics:stm32@2.12.0",
+  "target": "cortex-m4",
+  "floatAbi": "hard",
+  "mcu": "cortex-m4",
+  "sourceDateEpoch": "0",
+  "builtAt": "1970-01-01T00:00:00.000Z",
+  "flagsHash": "815cf0e8cd58c71e9e8cf040aae8606b11de0ddc2d66128e45908f5aed94a88f",
+  "packPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI/815cf0e8cd58/pack.tar.br",
+  "bytes": 5203310,
+  "sha256": "9d3ad3e5f6a5dd542fec0635bdbec3212dca61c39dde16eb7371b621a3f65491",
+  "files": 1613,
+  "counts": {
+    "headers": 1409,
+    "coreArchives": 1,
+    "directObjects": 187,
+    "syslibs": 11,
+    "linkerScripts": 3,
+    "steps": 3
+  },
+  "planSteps": [
+    "sketch:clang",
+    "link:ld.lld",
+    "objcopy:llvm-objcopy"
+  ],
+  "planIncludes": 23,
+  "verify": {
+    "ok": true,
+    "errors": [],
+    "stats": {
+      "files": 1613,
+      "bytes": 5203310,
+      "flagsHash": "815cf0e8cd58c71e9e8cf040aae8606b11de0ddc2d66128e45908f5aed94a88f"
+    }
+  },
+  "l1": {
+    "verdict": "L1-build pass",
+    "deltas": {
+      "textPct": 0.2005,
+      "dataPct": 0,
+      "bssPct": 0,
+      "rodataPct": -0.1789,
+      "ramPct": 0,
+      "ramBytes": {
+        "reference": 1256,
+        "candidate": 1256
+      },
+      "flashPct": 0.1468,
+      "flashBytes": {
+        "reference": 16348,
+        "candidate": 16372
+      }
+    },
+    "flagsHash": "815cf0e8cd58c71e9e8cf040aae8606b11de0ddc2d66128e45908f5aed94a88f",
+    "unresolved": 0
+  },
+  "ready": false,
+  "l1Only": true
+}

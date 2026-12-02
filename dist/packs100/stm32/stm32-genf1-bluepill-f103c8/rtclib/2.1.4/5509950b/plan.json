@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "kind": "lib",
+  "name": "RTClib",
+  "version": "2.1.4",
+  "family": "stm32",
+  "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+  "coreVersion": "2.12.0",
+  "flagsHash": "5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377",
+  "abiFlags": [
+    "-mcpu=cortex-m3",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32F1xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_BLUEPILL_F103C8",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"BLUEPILL_F103C8\"",
+    "-DVARIANT_H=\"variant_PILL_F103Cx.h\"",
+    "-DSTM32F103xB",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "includes": [
+    "-I/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/sketch",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/avr",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/stm32",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/SrcWrapper/inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/SrcWrapper/inc/LL",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/STM32F1xx_HAL_Driver/Inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/STM32F1xx_HAL_Driver/Src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/STM32F1xx",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/USBDevice/inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/ST/STM32_USB_Device_Library/Core/Inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/ST/STM32_USB_Device_Library/Core/Src",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino/../../libraries/VirtIO/inc",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP/open-amp/lib/include",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP/libmetal/lib/include",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Middlewares/OpenAMP/virtual_driver",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/tools/CMSIS/6.2.0/CMSIS/Core/Include/",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/CMSIS/Device/ST/STM32F1xx/Include/",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/Drivers/CMSIS/Device/ST/STM32F1xx/Source/Templates/gcc/",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/tools/CMSIS_DSP/1.16.2/Include",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/tools/CMSIS_DSP/1.16.2/PrivateInclude",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/cores/arduino",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/variants/STM32F1xx/F103C8T_F103CB(T-U)",
+    "-I/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/SrcWrapper/src"
+  ],
+  "source": [
+    "src/RTC_DS3231.cpp",
+    "src/RTC_DS1307.cpp",
+    "src/RTC_Micros.cpp",
+    "src/RTC_PCF8523.cpp",
+    "src/RTClib.cpp",
+    "src/RTC_PCF8563.cpp",
+    "src/RTC_Millis.cpp"
+  ],
+  "steps": [
+    {
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++",
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ]
+    }
+  ],
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8; headers copied verbatim from the pinned, unmodified library source.",
+    "ABI flags/defines read from eval/m0/stm32/f1/build/harvest/plan.json (F1 core pack flagsHash); flagsHash recomputed from the canonical serializer, never hand-added."
+  ]
+}

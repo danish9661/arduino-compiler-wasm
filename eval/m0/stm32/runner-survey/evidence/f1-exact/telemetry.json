@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "runner": "qemu-system-arm",
+  "qemuVersion": "10.1.5",
+  "machine": "netduino2",
+  "kernel": "app.elf",
+  "kernelSha256Before": "3e9bf7a0f717b1179d236722e9246d5df5f7c69d7a7258a846cf8b76df01836c",
+  "kernelSha256After": "3e9bf7a0f717b1179d236722e9246d5df5f7c69d7a7258a846cf8b76df01836c",
+  "runSeconds": 2,
+  "uartChannels": [
+    {
+      "index": 0,
+      "bytes": 0
+    },
+    {
+      "index": 1,
+      "bytes": 0
+    },
+    {
+      "index": 2,
+      "bytes": 0
+    }
+  ],
+  "uartCapturedFrom": null,
+  "peripheral": {
+    "registers": {
+      "RCC_CR": "0000000040021000: Cannot access memory",
+      "RCC_CFGR": "0000000040021004: Cannot access memory",
+      "USART1_SR": "0x00000000",
+      "USART1_BRR": "0x00000000",
+      "USART1_CR1": "0x00000000"
+    }
+  },
+  "qemuStderrTail": [
+    "qemu-system-arm: -qmp tcp:127.0.0.1:46303,server: info: QEMU waiting for connection on: disconnected:tcp:127.0.0.1:46303,server=on",
+    "qemu-system-arm: terminating on signal 15 from pid 46303 (node)"
+  ],
+  "banner": "PROBE ONLY — no verdict; QEMU-adapted firmware is not the unmodified board firmware"
+}

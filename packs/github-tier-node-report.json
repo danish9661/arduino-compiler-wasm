@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "module": "src/compile/library-github.ts",
+  "mode": "offline-fixtures",
+  "generatedAt": "2026-12-02T13:01:52.906Z",
+  "cases": 39,
+  "passed": 39,
+  "failed": 0,
+  "verdict": "pass",
+  "pins": [
+    {
+      "owner": "adafruit",
+      "repo": "Adafruit_SSD1306",
+      "sha": "67dee7c809a9b1442362f1ba331cf4105e222526",
+      "name": "Adafruit SSD1306",
+      "version": "2.5.18",
+      "depends": [
+        "Adafruit GFX Library"
+      ],
+      "files": 5,
+      "treeSha256": "44bad7790ea6fa2d70f8530f93743294744d61b2167b2aa08a341e19fbdb83ae"
+    },
+    {
+      "owner": "adafruit",
+      "repo": "Adafruit-GFX-Library",
+      "sha": "249bc2b105bdeb0022f7e4762e77a38e94aa0d7b",
+      "name": "Adafruit GFX Library",
+      "version": "2.0.0",
+      "depends": [
+        "Adafruit BusIO"
+      ],
+      "files": 81,
+      "treeSha256": "7f833fd2ca459d5c737db339b01fd55739ee71b97029fcb8770cf42ec81e205d"
+    },
+    {
+      "owner": "adafruit",
+      "repo": "Adafruit_BusIO",
+      "sha": "3b8364267c3ee6e16bad91bc2101aefbd5b5915f",
+      "name": "Adafruit BusIO",
+      "version": "1.17.4",
+      "depends": [],
+      "files": 11,
+      "treeSha256": "d40e734bf6a124b37e926de14fb66c3b4de31203e332a0bf8e15a9827523ef9d"
+    }
+  ],
+  "note": "No L2 claim; no ready flag; no runtime server. Browser CORS evidence is in docs/github-tier.md.",
+  "results": [
+    {
+      "name": "parse pinned entry + inline sha256",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "floating tag rejected",
+      "ok": true,
+      "detail": "LibraryGithubError:GITHUB_REF_NOT_PINNED github:adafruit/Adafruit_SSD1306@master: floating ref is forbidden at build time; the manifest MUST be rewritten to a 40-char commit SHA"
+    },
+    {
+      "name": "short SHA rejected",
+      "ok": true,
+      "detail": "LibraryGithubError:GITHUB_REF_NOT_PINNED github:adafruit/Adafruit_SSD1306@67dee7c: floating ref is forbidden at build time; the manifest MUST be rewritten to a 40-char commit SHA"
+    },
+    {
+      "name": "inline sha256 mismatch rejected",
+      "ok": true,
+      "detail": "LibraryGithubError:GITHUB_PIN_SHA_MISMATCH github:adafruit/Adafruit_SSD1306@67dee7c809a9b1442362f1ba331cf4105e222526: manifest sha256 0000000000000000000000000000000000000000000000000000000000000000 != published t"
+    },
+    {
+      "name": "missing published pin is named",
+      "ok": true,
+      "detail": "LibraryGithubError:GITHUB_PIN_MISSING github:someone/else@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: no published sha256 pin for this commit; publish one before use (no silent fallback)"
+    },
+    {
+      "name": "unsafe pin path rejected",
+      "ok": true,
+      "detail": "LibraryGithubError:GITHUB_PIN_INVALID github:adafruit/Adafruit_SSD1306@67dee7c809a9b1442362f1ba331cf4105e222526: published pin has unsafe path or bad sha256 for \"../evil.h\""
+    },
+    {
+      "name": "fetchPinnedFiles file count/bytes",
+      "ok": true,
+      "detail": "5 files"
+    },
+    {
+      "name": "raw URL is exact + CORS-shaped request",
+      "ok": true,
+      "detail": "https://raw.githubusercontent.com/adafruit/Adafruit_SSD1306/67dee7c809a9b1442362f1ba331cf4105e222526/Adafruit_SSD1306.cpp"
+    },
+    {
+      "name": "canonical tree sha256 recomputes",
+      "ok": true,
+      "detail": "44bad7790ea6fa2d70f8530f93743294744d61b2167b2aa08a341e19fbdb83ae"
+    },
+    {
+      "name": "per-file sha256 mismatch named",
+      "ok": true,
+      "detail": "LibraryGithubError:GITHUB_SHA256_MISMATCH github:adafruit/Adafruit_SSD1306@67dee7c809a9b1442362f1ba331cf4105e222526: sha256 mismatch for Adafruit_SSD1306.cpp: got ddbd788bfaf97dd3b5ba5ee67eb62ab51652cbe86e34c2e7d"
+    },
+    {
+      "name": "tree sha256 mismatch named",
+      "ok": true,
+      "detail": "LibraryGithubError:GITHUB_TREE_SHA256_MISMATCH github:adafruit/Adafruit_SSD1306@67dee7c809a9b1442362f1ba331cf4105e222526: tree sha256 mismatch: got 44bad7790ea6fa2d70f8530f93743294744d61b2167b2aa08a341e19fbdb83ae, exp"
+    },
+    {
+      "name": "HTTP 404 named with status",
+      "ok": true,
+      "detail": "LibraryGithubError:GITHUB_HTTP github:adafruit/Adafruit_SSD1306@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: HTTP 404 Not Found fetching https://raw.githubusercontent.com/adafruit/Adafruit_SSD1306/bbbbbbb"
+    },
+    {
+      "name": "CORS failure named with reason",
+      "ok": true,
+      "detail": "LibraryGithubError:GITHUB_CORS_OR_NETWORK github:adafruit/Adafruit_SSD1306@67dee7c809a9b1442362f1ba331cf4105e222526: CORS/network failure fetching https://raw.githubusercontent.com/adafruit/Adafruit_SSD1306/67dee"
+    },
+    {
+      "name": "parse library.properties",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "resolve SSD1306 properties",
+      "ok": true,
+      "detail": "Adafruit SSD1306@2.5.18 depends=Adafruit GFX Library"
+    },
+    {
+      "name": "file map returned for compiler",
+      "ok": true,
+      "detail": "5 files, 3 sources, includeDirs=."
+    },
+    {
+      "name": "returned map recomputes published tree hash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest rewrite is SHA + tree hash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "arch mismatch named",
+      "ok": true,
+      "detail": "LibraryGithubError:GITHUB_ARCH_MISMATCH github:test/arch-only@cccccccccccccccccccccccccccccccccccccccc: architecture mismatch: avr does not include stm32"
+    },
+    {
+      "name": "arch-exact library accepted for its arch",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "malformed library.properties named with owner/repo/sha",
+      "ok": true,
+      "detail": "LibraryGithubError:GITHUB_LIBRARY_PROPERTIES_INVALID github:test/bad-properties@eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee: library.properties has no name= (no legacy heuristic in the GitHub tier)"
+    },
+    {
+      "name": "pin content mismatch named",
+      "ok": true,
+      "detail": "LibraryGithubError:GITHUB_PIN_CONTENT_MISMATCH github:adafruit/Adafruit_SSD1306@67dee7c809a9b1442362f1ba331cf4105e222526: library.properties says Adafruit SSD1306@2.5.18, pin says Wrong Name@2.5.18"
+    },
+    {
+      "name": "depends BFS across GitHub + catalog tiers",
+      "ok": true,
+      "detail": "Adafruit SSD1306,EEPROM,Adafruit GFX Library,Adafruit BusIO"
+    },
+    {
+      "name": "BFS depth order (roots first, then deps)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "one version per name + tier order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest rewritten to immutable SHAs",
+      "ok": true,
+      "detail": "3 rewrites"
+    },
+    {
+      "name": "include order: sketch → core → variant → libs",
+      "ok": true,
+      "detail": "sketch | core | variant | EEPROM | github:adafruit/Adafruit_BusIO@3b8364267c3ee6e16bad91bc2101aefbd5b5915f | github:adafruit/Adafruit-GFX-Library@249bc2b105bdeb0022f7e4762e77a38e94aa0d7b/src"
+    },
+    {
+      "name": "arch-exact catalog library before wildcard GitHub libs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "arch-matching library before alphabetical wildcard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy utility include dir appended",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shared catalog dependency deduped, not a false conflict",
+      "ok": true,
+      "detail": "X,Y,Shared"
+    },
+    {
+      "name": "two versions for one name rejected",
+      "ok": true,
+      "detail": "LibraryGithubError:LIBRARY_DUPLICATE_VERSION two versions requested for EEPROM: 2.0 and 1.0"
+    },
+    {
+      "name": "dependency cycle detected",
+      "ok": true,
+      "detail": "LibraryGithubError:LIBRARY_DEPENDENCY_CYCLE dependency cycle: A -> B -> A"
+    },
+    {
+      "name": "missing in all four tiers is named",
+      "ok": true,
+      "detail": "LibraryGithubError:LIBRARY_NOT_FOUND_IN_ANY_TIER NoSuch@9.9: not found in catalog, local store, GitHub pin or zip (no silent skip)"
+    },
+    {
+      "name": "zip without resolver is named",
+      "ok": true,
+      "detail": "LibraryGithubError:LIBRARY_ZIP_RESOLVER_MISSING zip:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: zip tier resolver is not available in this resolver (catalog → local-store → github → zip)"
+    },
+    {
+      "name": "empty manifest rejected",
+      "ok": true,
+      "detail": "LibraryGithubError:LIBRARY_MANIFEST_EMPTY empty library manifest: nothing to resolve"
+    },
+    {
+      "name": "ref → SHA via API",
+      "ok": true,
+      "detail": "https://api.github.com/repos/adafruit/Adafruit_SSD1306/commits/master"
+    },
+    {
+      "name": "tree listing via API",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "published per-file sha256 matches fixture bytes",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

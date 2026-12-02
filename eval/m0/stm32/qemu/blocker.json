@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "banner": "BLOCKER EVIDENCE — exact FQBN firmware cannot run on installed QEMU; NO L2, NO L3, NO ready",
+  "qemu": { "path": "/usr/bin/qemu-system-arm", "version": "10.1.5" },
+  "machinesAvailable": [
+    "netduino2 (Cortex-M3 / STM32F205, 1 MB flash @0x08000000, 128 KB SRAM @0x20000000, SYSCLK fixed 120 MHz)",
+    "netduinoplus2 (Cortex-M4F / STM32F405, 1 MB flash @0x08000000, 128 KB SRAM + 64 KB CCM, SYSCLK fixed 168 MHz)",
+    "stm32vldiscovery (Cortex-M3 / STM32F100, 128 KB flash @0x08000000, 8 KB SRAM @0x20000000, SYSCLK fixed 24 MHz)",
+    "olimex-stm32-h405 (Cortex-M4F / STM32F405, same map/SYSCLK as netduinoplus2)"
+  ],
+  "firmware": {
+    "f411": {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "elf": "eval/m0/stm32/f411/build/candidate/app.elf",
+      "sha256": "b97f6294e3f57acf80a22ab03349d6c8c1064ba1a5c798cab27d17e30303c0ba",
+      "entry": "0x080031c5",
+      "initialSP": "0x20020000 (128 KB SRAM; F411RE correct)",
+      "targetSysclk": "96 MHz from HSE bypass (real board / ST-Link MCO)",
+      "flag": "0x5000400 (hard float)"
+    },
+    "f1": {
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+      "elf": "eval/m0/stm32/f1/build/candidate/app.elf",
+      "sha256": "3e9bf7a0f717b1179d236722e9246d5df5f7c69d7a7258a846cf8b76df01836c",
+      "entry": "0x08002d05",
+      "initialSP": "0x20005000 (20 KB SRAM; F103C8 correct)",
+      "targetSysclk": "72 MHz from 8 MHz HSE + PLL",
+      "flag": "0x5000200 (soft float)"
+    }
+  },
+  "observed": [
+    {
+      "case": "f411 on netduinoplus2",
+      "evidenceDir": "evidence/blockers/f411-netduinoplus2",
+      "serialBytes": 0,
+      "rccCrAfterBoot": "0x00050001 (HSEON|HSEBYP|HSION, but HSERDY=0 and PLLRDY=0)",
+      "guestState": "traced PC spins at SystemClock_Config+0x6e (0x08002236: self-branch after HAL_RCC_OscConfig returned HAL_TIMEOUT=3 at ~100 ms)"
+    },
+    {
+      "case": "f411 on olimex-stm32-h405",
+      "evidenceDir": "evidence/blockers/f411-olimex",
+      "serialBytes": 0,
+      "rccCrAfterBoot": "0x00050001",
+      "guestState": "same HAL_RCC_OscConfig timeout loop"
+    },
+    {
+      "case": "f1 on netduino2",
+      "evidenceDir": "evidence/blockers/f1-netduino2",
+      "serialBytes": 0,
+      "rccCrAfterBoot": "RCC not mapped at F1 base 0x40021000 (QEMU F205 RCC is at 0x40023800); USART1 of F103 (0x40013800) is not QEMU's F205 USART1 (0x40011000)",
+      "guestState": "HAL_RCC_OscConfig timeout; peripheral/periph mapping mismatch"
+    },
+    {
+      "case": "f1 on stm32vldiscovery",
+      "evidenceDir": "evidence/blockers/f1-vldiscovery",
+      "serialBytes": 0,
+      "rccCrAfterBoot": "RCC @0x40021000 reads 0 (unimplemented device, ready bits never set)",
+      "guestState": "initial SP 0x20005000 is beyond the machine's 8 KB SRAM (0x20000000-0x20001fff); early fault in trace"
+    }
+  ],
+  "rootCauses": [
+    "QEMU 10.1.5 hw/misc/stm32_rcc.c implements only RCC reset/enable registers: 'The RCC peripheral only supports enable and reset in QEMU'. Ready bits (HSIRDY/HSERDY/PLLRDY) are never set, so the real STM32duino HAL_RCC_OscConfig waits until timeout and SystemClock_Config spins forever.",
+    "QEMU board code fixes SYSCLK at board-specific values (120/168/24 MHz) and ignores guest RCC configuration; the F411RE firmware targets 96 MHz and F103C8 targets 72 MHz.",
+    "SoC peripherals differ: F205/F405 USART and RCC maps are not F103's; stm32vldiscovery has 8 KB SRAM vs the F103C8 ELF's 20 KB stack; F100 RCC/GPIO/ADC are unimplemented devices.",
+    "No -serial backend is reached because the guest never gets past clock setup."
+  ],
+  "qemuSourceEvidence": [
+    "hw/misc/stm32_rcc.c (v10.1.5): only AHB/APB reset+enable registers are handled; all other writes log LOG_UNIMP and merely store the value.",
+    "hw/arm/stm32f405_soc.c: 'TODO: ideally we should model the SoC RCC and its ability to change the sysclk frequency'; board fixes SYSCLK_FRQ=168000000.",
+    "hw/arm/netduino2.c: SYSCLK_FRQ=120000000; armv7m_load_kernel loads the ELF; no RCC dynamics.",
+    "hw/arm/stm32vldiscovery.c: SYSCLK_FRQ=24000000; FLASH_SIZE=128 KB, SRAM_SIZE=8 KB.",
+    "hw/char/stm32f2xx_usart.c: USART ignores BRR; writes to DR are emitted verbatim to the chardev (this is why the QEMU-adapted canary can still print)."
+  ],
+  "whatIsNeeded": [
+    "A QEMU machine matching the exact FQBN (STM32F411RE / STM32F103C8) with an RCC model that asserts HSIRDY/HSERDY/PLLRDY and honours guest SYSCLK selection, OR",
+    "A runner with real hardware / a faithful emulator (e.g. Wokwi STM32 model, Renode with STM32F4xx RCC, or physical boards); Wokwi STM32 is currently blocked by transport 1006 per plan.md §9.7.",
+    "For a browser-built artifact to be compared at L2, the missing frontend repo/engine and the prototype src/compile/client.ts (which explicitly refuses to build) must first be implemented; this worktree cannot satisfy §9.4's 'same client path' requirement."
+  ],
+  "verdict": "BLOCKED",
+  "l2Claim": false,
+  "l3Claim": false,
+  "ready": false
+}

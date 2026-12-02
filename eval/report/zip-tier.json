@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-28T02:19:27.509Z",
+  "chrome": "/usr/bin/google-chrome",
+  "tier": "3 — zip:sha256:<hash> (browser-only)",
+  "provenance": "clang-v3 REFERENCE clang.wasm (sha 7546c54c…), NOT our build. Object compile only; NO L2 claim; ready=false.",
+  "source": {
+    "library": "SoftwareSerial@1.0",
+    "from": "installed arduino:avr@1.8.8 core — unmodified bytes",
+    "tu": "/lib/SoftwareSerial/src/SoftwareSerial.cpp",
+    "argv": [
+      "-target",
+      "avr",
+      "-mmcu=atmega328p",
+      "-std=gnu++11",
+      "-Os",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-DF_CPU=16000000UL",
+      "-D__AVR_ATmega328P__",
+      "-DARDUINO=10819",
+      "-DARDUINO_AVR_UNO",
+      "-DARDUINO_ARCH_AVR",
+      "-I/lib/SoftwareSerial/src",
+      "-c",
+      "/lib/SoftwareSerial/src/SoftwareSerial.cpp",
+      "-o",
+      "/build/SoftwareSerial.o"
+    ]
+  },
+  "fixtures": {
+    "valid": {
+      "bytes": 4868612,
+      "sha256": "33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8"
+    },
+    "traversal": {
+      "bytes": 4868769,
+      "sha256": "8daa316479db818368519078d95c49cf6517a3a6672ffd7bfc261416e47dacba"
+    },
+    "absolute": {
+      "bytes": 4868756,
+      "sha256": "0659a8ab293c2a604490a3e228b29b9f533973577f47db7332d4b918de289a15"
+    },
+    "symlink": {
+      "bytes": 4868612,
+      "sha256": "54580c5539f2b28c5bed8ef6c64f794e898f118a8edffbf9ad7edd3935d178ce"
+    },
+    "wrongHashManifest": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "checks": [
+    {
+      "name": "static dev server healthy (no compile endpoint)",
+      "ok": true,
+      "detail": "clang-v3 verified; web=/home/danish1075/Pictures/wasm-worktrees/lib-zip/web"
+    },
+    {
+      "name": "UI loads with honest provenance banner",
+      "ok": true,
+      "detail": "no L2 / no ready claim"
+    },
+    {
+      "name": "valid ZIP with matching sha256 resolves",
+      "ok": true,
+      "detail": "SoftwareSerial@1.0 · 389 files · 28650395 B"
+    },
+    {
+      "name": "returned source is the unmodified AVR TU",
+      "ok": true,
+      "detail": "TU 13476 B sha=f49b152375ede361c7475ac9a83d9fa23bef7f3c9c58c46ca036b1aa85cd65b0"
+    },
+    {
+      "name": "object cache key is sha256(source)+argv-shaped",
+      "ok": true,
+      "detail": "f49b152375ede361c7475ac9a83d9fa23bef7f3c9c58c46ca036b1aa85cd65b0:119382f74461193a33c14a517e2909d2da099d55f58f3e6940f11ea7d439333d"
+    },
+    {
+      "name": "real unmodified library TU compiles to object bytes",
+      "ok": true,
+      "detail": "5828 B · sha 39eb40fdde1aeabcc3304b294e1a5257d99b175196c76481af48ddb707f00d7d"
+    },
+    {
+      "name": "compiler stderr recorded exactly (empty means a clean compile)",
+      "ok": true,
+      "detail": "/lib/SoftwareSerial/src/SoftwareSerial.cpp:228:1: warning: unknown attribute 'externally_visible' ig"
+    },
+    {
+      "name": "artifact panel shows the compiled object",
+      "ok": true,
+      "detail": "5828 bytes · 39eb40fdde1a…"
+    },
+    {
+      "name": "object cache hit reuses object with 0 compile steps",
+      "ok": true,
+      "detail": "memory-hit · 5828 B · sha 39eb40fdde1a…"
+    },
+    {
+      "name": "wrong hash is a named refusal with no object",
+      "ok": true,
+      "detail": "expected=0000000000000000000000000000000000000000000000000000000000000000 actual=33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8"
+    },
+    {
+      "name": "traversal ZIP is a named refusal (E_ZIP_PATH_TRAVERSAL)",
+      "ok": true,
+      "detail": "E_ZIP_PATH_TRAVERSAL · SoftwareSerial/../../escape.cpp"
+    },
+    {
+      "name": "absolute ZIP is a named refusal (E_ZIP_ABSOLUTE_PATH)",
+      "ok": true,
+      "detail": "E_ZIP_ABSOLUTE_PATH · /tmp/absolute-escape.cpp"
+    },
+    {
+      "name": "symlink ZIP is a named refusal (E_ZIP_SYMLINK)",
+      "ok": true,
+      "detail": "E_ZIP_SYMLINK · SoftwareSerial/src/SoftwareSerial.h"
+    },
+    {
+      "name": "duplicate library name/version rejected by name",
+      "ok": true,
+      "detail": "E_DUPLICATE_LIBRARY: library \"SoftwareSerial\" is listed twice (SoftwareSerial@1.0 and zip:sha256:33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8); one version per name per project"
+    },
+    {
+      "name": "missing GitHub-SHA tier is a named error (contract order)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no browser console or page errors",
+      "ok": true,
+      "detail": "console=[] page=[]"
+    }
+  ],
+  "ready": false,
+  "l2Claim": "none",
+  "upstreamSourceEdits": 0,
+  "valid": {
+    "zipSha256": "33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8",
+    "name": "SoftwareSerial",
+    "version": "1.0",
+    "tu": {
+      "name": "src/SoftwareSerial.cpp",
+      "bytes": 13476,
+      "sha256": "f49b152375ede361c7475ac9a83d9fa23bef7f3c9c58c46ca036b1aa85cd65b0"
+    },
+    "cacheKey": "f49b152375ede361c7475ac9a83d9fa23bef7f3c9c58c46ca036b1aa85cd65b0:119382f74461193a33c14a517e2909d2da099d55f58f3e6940f11ea7d439333d",
+    "exit": 0,
+    "argv": [
+      "clang",
+      "-target",
+      "avr",
+      "-mmcu=atmega328p",
+      "-std=gnu++11",
+      "-Os",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-DF_CPU=16000000UL",
+      "-D__AVR_ATmega328P__",
+      "-DARDUINO=10819",
+      "-DARDUINO_AVR_UNO",
+      "-DARDUINO_ARCH_AVR",
+      "-I/lib/SoftwareSerial/src",
+      "-c",
+      "/lib/SoftwareSerial/src/SoftwareSerial.cpp",
+      "-o",
+      "/build/SoftwareSerial.o"
+    ],
+    "objectBytes": 5828,
+    "objectSha256": "39eb40fdde1aeabcc3304b294e1a5257d99b175196c76481af48ddb707f00d7d",
+    "warnings": "/lib/SoftwareSerial/src/SoftwareSerial.cpp:228:1: warning: unknown attribute 'externally_visible' ignored [-Wunknown-attributes]\n  228 | ISR(PCINT0_vect)\n      | ^~~~~~~~~~~~~~~~\n/usr/include/avr/interrupt.h:136:58: note: expanded from macro 'ISR'\n  136 |     extern \"C\" void vector (void) __attribute__ ((signal,__INTR_ATTRS)) __VA_ARGS__; \\\n      |                                                          ^~~~~~~~~~~~\n/usr/include/avr/interrupt.h:129:30: note: expanded from macro '__INTR_ATTRS'\n  129 | #  define __INTR_ATTRS used, externally_visible\n      |                              ^~~~~~~~~~~~~~~~~~\n/lib/SoftwareSerial/src/SoftwareSerial.cpp:235:1: warning: unknown attribute 'externally_visible' ignored [-Wunknown-attributes]\n  235 | ISR(PCINT1_vect, ISR_ALIASOF(PCINT0_vect));\n      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/usr/include/avr/interrupt.h:136:58: note: expanded from macro 'ISR'\n  136 |     extern \"C\" void vector (void) __attribute__ ((signal,__INTR_ATTRS)) __VA_ARGS__; \\\n      |                                                          ^~~~~~~~~~~~\n/usr/include/avr/interrupt.h:129:30: note: expanded from macro '__INTR_ATTRS'\n  129 | #  define __INTR_ATTRS used, externally_visible\n      |                              ^~~~~~~~~~~~~~~~~~\n/lib/SoftwareSerial/src/SoftwareSerial.cpp:239:1: warning: unknown attribute 'externally_visible' ignored [-Wunknown-attributes]\n  239 | ISR(PCINT2_vect, ISR_ALIASOF(PCINT0_vect));\n      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/usr/include/avr/interrupt.h:136:58: note: expanded from macro 'ISR'\n  136 |     extern \"C\" void vector (void) __attribute__ ((signal,__INTR_ATTRS)) __VA_ARGS__; \\\n      |                                                          ^~~~~~~~~~~~\n/usr/include/avr/interrupt.h:129:30: note: expanded from macro '__INTR_ATTRS'\n  129 | #  define __INTR_ATTRS used, externally_visible\n      |                              ^~~~~~~~~~~~~~~~~~\n3 warnings generated.\n",
+    "cacheState": {
+      "clang": "cache-miss",
+      "source": "unmodified ZIP bytes",
+      "compileSteps": 1,
+      "reused": false,
+      "vfsFiles": 1082,
+      "vfsMs": 417
+    },
+    "ok": true,
+    "totalMs": 2743
+  },
+  "cacheReuse": {
+    "cache": "memory-hit",
+    "compileSteps": 0,
+    "objectBytes": 5828,
+    "objectSha256": "39eb40fdde1aeabcc3304b294e1a5257d99b175196c76481af48ddb707f00d7d",
+    "key": "f49b152375ede361c7475ac9a83d9fa23bef7f3c9c58c46ca036b1aa85cd65b0:119382f74461193a33c14a517e2909d2da099d55f58f3e6940f11ea7d439333d"
+  },
+  "wrongHash": {
+    "manifestHash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "actualHash": "33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8",
+    "code": "E_ZIP_HASH_MISMATCH",
+    "objectDropped": true
+  },
+  "traversal": {
+    "zipSha256": "8daa316479db818368519078d95c49cf6517a3a6672ffd7bfc261416e47dacba",
+    "code": "E_ZIP_PATH_TRAVERSAL",
+    "refusedName": "SoftwareSerial/../../escape.cpp",
+    "objectDropped": true
+  },
+  "absolute": {
+    "zipSha256": "0659a8ab293c2a604490a3e228b29b9f533973577f47db7332d4b918de289a15",
+    "code": "E_ZIP_ABSOLUTE_PATH",
+    "refusedName": "/tmp/absolute-escape.cpp",
+    "objectDropped": true
+  },
+  "symlink": {
+    "zipSha256": "54580c5539f2b28c5bed8ef6c64f794e898f118a8edffbf9ad7edd3935d178ce",
+    "code": "E_ZIP_SYMLINK",
+    "refusedName": "SoftwareSerial/src/SoftwareSerial.h",
+    "objectDropped": true
+  },
+  "duplicate": {
+    "code": "E_DUPLICATE_LIBRARY",
+    "detail": {
+      "name": "SoftwareSerial",
+      "first": "SoftwareSerial@1.0",
+      "second": "zip:sha256:33d60e20b55cdd1529c7cd5c5427537e322b01eed56759a434296ad9f790afe8",
+      "firstVersion": "1.0",
+      "secondVersion": "1.0"
+    }
+  },
+  "githubContract": {
+    "code": "E_GITHUB_RESOLVER_UNAVAILABLE",
+    "fallback": "none"
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "totalChecks": 16,
+  "passed": 16,
+  "failed": 0,
+  "verdict": "pass"
+}

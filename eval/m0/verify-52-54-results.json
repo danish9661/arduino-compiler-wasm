@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-02T13:14:02.728Z",
+  "pass": 3,
+  "total": 3,
+  "results": [
+    {
+      "name": "web-full-ui",
+      "command": "cd web && node test-full-ui.mjs",
+      "exit": 0,
+      "tail": "(node:103223) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/danish1075/Pictures/wasm-compiler/web/vendor/fflate.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /home/danish1075/Pictures/wasm-compiler/web/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "web-esp32-browser",
+      "command": "cd web && node test-esp32-browser.mjs",
+      "exit": 0,
+      "tail": "(node:103477) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/danish1075/Pictures/wasm-compiler/web/toolchain.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /home/danish1075/Pictures/wasm-compiler/web/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "web-zip-tier",
+      "command": "cd web && node test-zip-upload.mjs",
+      "exit": 0,
+      "tail": "PASS  missing GitHub-SHA tier is a named error (contract order)\nPASS  no browser console or page errors — console=[] page=[]\n\n17/17 passed; report /home/danish1075/Pictures/wasm-compiler/web/zip-tier-report.json"
+    }
+  ]
+}

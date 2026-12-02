@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-27T20:31:11.707Z",
+  "family": "stm32",
+  "board": "NUCLEO_F411RE",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+  "sketch": "/tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/sketch/sketch.ino",
+  "lines": 1195,
+  "verdict": "L1-build pass",
+  "level": "L1",
+  "l2Claim": false,
+  "reference": {
+    "elf": "/tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/reference/sketch.ino.elf",
+    "sha256": "702dd2ad37726ba6f953f7ab1abbd6659bbc518a84a9a7e296345f8dd7b7a266",
+    "bytes": 45000,
+    "sections": {
+      "NULL": 0,
+      ".isr_vector": 408,
+      ".text": 15172,
+      ".rodata": 2476,
+      ".ARM.extab": 0,
+      ".ARM": 8,
+      ".preinit_array": 0,
+      ".init_array": 16,
+      ".fini_array": 8,
+      ".data": 128,
+      ".bss": 1036,
+      ".noinit": 0,
+      "._user_heap_stack": 1540,
+      ".ARM.attributes": 48,
+      ".comment": 57,
+      ".symtab": 12160,
+      ".strtab": 7135,
+      ".shstrtab": 170
+    }
+  },
+  "candidate": {
+    "elf": "/tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/app.elf",
+    "sha256": "d3ecb134b462d660d5c6511fe234306e38f8cd3c8b91f6dfb70737fdb0b7868b",
+    "bytes": 160344,
+    "sections": {
+      "NULL": 0,
+      ".isr_vector": 408,
+      ".text": 15388,
+      ".rodata": 2476,
+      ".ARM.extab": 0,
+      ".ARM": 16,
+      ".preinit_array": 0,
+      ".init_array": 16,
+      ".fini_array": 8,
+      ".data": 128,
+      ".bss": 1036,
+      ".noinit": 0,
+      "._user_heap_stack": 1540,
+      ".ARM.attributes": 32,
+      ".comment": 121,
+      ".symtab": 14064,
+      ".shstrtab": 170,
+      ".strtab": 11455
+    },
+    "bin": "/tmp/opencode/wasm-m0/stm32/eval/m0/stm32/bigfirmware/build/candidate/app.bin"
+  },
+  "deltas": {
+    "textBytes": {
+      "reference": 15172,
+      "candidate": 15388,
+      "deltaPct": 1.4237
+    },
+    "dataBytes": {
+      "reference": 128,
+      "candidate": 128,
+      "deltaPct": 0
+    },
+    "bssBytes": {
+      "reference": 1036,
+      "candidate": 1036,
+      "deltaPct": 0
+    },
+    "rodataBytes": {
+      "reference": 2476,
+      "candidate": 2476,
+      "deltaPct": 0
+    },
+    "init_arrayBytes": {
+      "reference": 16,
+      "candidate": 16,
+      "deltaPct": 0
+    }
+  },
+  "unresolved": {
+    "reference": [],
+    "candidate": []
+  },
+  "gates": {
+    "lldLinked": true,
+    "zeroUnresolved": true,
+    "elfValid": true,
+    "textWithinRange": true,
+    "ramWithinRange": true
+  },
+  "gccObjects": 187,
+  "notes": [
+    "Only the sketch is compiled by clang; core.a and all other objects are unmodified GCC-built upstream artifacts.",
+    "No L2: no engine/frontend in this worktree; no serial/telemetry comparison was run."
+  ]
+}

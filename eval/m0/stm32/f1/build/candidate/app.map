@@ -1,0 +1,1481 @@
+     VMA      LMA     Size Align Out     In      Symbol
+       0        0        0     1 
+       0        0        0     1 
+       0        0        0     1 
+       0        0        0     1 _estack = ORIGIN ( RAM ) + LENGTH ( RAM )
+       0        0        0     1 _Min_Heap_Size = 0x200
+       0        0        0     1 _Min_Stack_Size = 0x400
+ 8000000  8000000      10c     1 .isr_vector
+ 8000000  8000000        0     1         . = ALIGN ( 4 )
+ 8000000  8000000      10c     1         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o):(.isr_vector)
+ 8000000  8000000        0     1                 g_pfnVectors
+ 800010c  800010c        0     1         . = ALIGN ( 4 )
+ 800010c  800010c     2c60     4 .text
+ 800010c  800010c        0     1         . = ALIGN ( 4 )
+ 800010c  800010c       10     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-strlen.o):(.text)
+ 800010c  800010c        0     1                 $t
+ 800010d  800010d       10     1                 strlen
+ 800011c  800011c       24     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crtbegin.o:(.text.__do_global_dtors_aux)
+ 800011c  800011c        0     1                 $t
+ 800011d  800011d        0     1                 __do_global_dtors_aux
+ 8000134  8000134        0     1                 $d
+ 8000140  8000140       1c     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crtbegin.o:(.text.frame_dummy)
+ 8000140  8000140        0     1                 $t
+ 8000141  8000141        0     1                 frame_dummy
+ 8000150  8000150        0     1                 $d
+ 800015c  800015c        2     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.text.HAL_MspInit)
+ 800015c  800015c        0     1                 $t
+ 800015d  800015d        2     1                 HAL_MspInit
+ 8000160  8000160       48     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.text.HAL_InitTick)
+ 8000160  8000160        0     1                 $t
+ 8000161  8000161       48     1                 HAL_InitTick
+ 800019c  800019c        0     1                 $d
+ 80001a8  80001a8       24     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.text.HAL_Init)
+ 80001a8  80001a8        0     1                 $t
+ 80001a9  80001a9       24     1                 HAL_Init
+ 80001c8  80001c8        0     1                 $d
+ 80001cc  80001cc       18     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.text.HAL_IncTick)
+ 80001cc  80001cc        0     1                 $t
+ 80001cd  80001cd       18     1                 HAL_IncTick
+ 80001dc  80001dc        0     1                 $d
+ 80001e4  80001e4        c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.text.HAL_GetTick)
+ 80001e4  80001e4        0     1                 $t
+ 80001e5  80001e5        c     1                 HAL_GetTick
+ 80001ec  80001ec        0     1                 $d
+ 80001f0  80001f0       24     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_NVIC_SetPriorityGrouping)
+ 80001f0  80001f0        0     1                 $t
+ 80001f1  80001f1       24     1                 HAL_NVIC_SetPriorityGrouping
+ 8000210  8000210        0     1                 $d
+ 8000214  8000214       60     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_NVIC_SetPriority)
+ 8000214  8000214        0     1                 $t
+ 8000215  8000215       60     1                 HAL_NVIC_SetPriority
+ 800026c  800026c        0     1                 $d
+ 8000274  8000274       1c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_NVIC_EnableIRQ)
+ 8000274  8000274        0     1                 $t
+ 8000275  8000275       1c     1                 HAL_NVIC_EnableIRQ
+ 800028c  800028c        0     1                 $d
+ 8000290  8000290       24     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_NVIC_DisableIRQ)
+ 8000290  8000290        0     1                 $t
+ 8000291  8000291       24     1                 HAL_NVIC_DisableIRQ
+ 80002b0  80002b0        0     1                 $d
+ 80002b4  80002b4       28     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_SYSTICK_Config)
+ 80002b4  80002b4        0     1                 $t
+ 80002b5  80002b5       28     1                 HAL_SYSTICK_Config
+ 80002d8  80002d8        0     1                 $d
+ 80002dc  80002dc       1c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_NVIC_ClearPendingIRQ)
+ 80002dc  80002dc        0     1                 $t
+ 80002dd  80002dd       1c     1                 HAL_NVIC_ClearPendingIRQ
+ 80002f4  80002f4        0     1                 $d
+ 80002f8  80002f8        2     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_SYSTICK_Callback)
+ 80002f8  80002f8        0     1                 $t
+ 80002f9  80002f9        2     1                 HAL_SYSTICK_Callback
+ 80002fa  80002fa        8     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o:(.text.HAL_SYSTICK_IRQHandler)
+ 80002fa  80002fa        0     1                 $t
+ 80002fb  80002fb        8     1                 HAL_SYSTICK_IRQHandler
+ 8000302  8000302        2     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_crc.c.o:(.text.HAL_CRC_MspInit)
+ 8000302  8000302        0     1                 $t
+ 8000303  8000303        2     1                 HAL_CRC_MspInit
+ 8000304  8000304       20     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_crc.c.o:(.text.HAL_CRC_Init)
+ 8000304  8000304        0     1                 $t
+ 8000305  8000305       20     1                 HAL_CRC_Init
+ 8000324  8000324       3e     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_dma.c.o:(.text.HAL_DMA_Abort)
+ 8000324  8000324        0     1                 $t
+ 8000325  8000325       3e     1                 HAL_DMA_Abort
+ 8000364  8000364       8c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_dma.c.o:(.text.HAL_DMA_Abort_IT)
+ 8000364  8000364        0     1                 $t
+ 8000365  8000365       8c     1                 HAL_DMA_Abort_IT
+ 80003e8  80003e8        0     1                 $d
+ 80003f0  80003f0       18     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_gpio.c.o:(.text.HAL_GPIO_EXTI_IRQHandler)
+ 80003f0  80003f0        0     1                 $t
+ 80003f1  80003f1       18     1                 HAL_GPIO_EXTI_IRQHandler
+ 8000404  8000404        0     1                 $d
+ 8000408  8000408      338     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o:(.text.HAL_RCC_OscConfig)
+ 8000408  8000408        0     1                 $t
+ 8000409  8000409      338     1                 HAL_RCC_OscConfig
+ 800067c  800067c        0     1                 $d
+ 800068c  800068c        0     1                 $t
+ 8000738  8000738        0     1                 $d
+ 8000740  8000740       4c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o:(.text.HAL_RCC_GetSysClockFreq)
+ 8000740  8000740        0     1                 $t
+ 8000741  8000741       4c     1                 HAL_RCC_GetSysClockFreq
+ 8000778  8000778        0     1                 $d
+ 800078c  800078c      138     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o:(.text.HAL_RCC_ClockConfig)
+ 800078c  800078c        0     1                 $t
+ 800078d  800078d      138     1                 HAL_RCC_ClockConfig
+ 80008b0  80008b0        0     1                 $d
+ 80008c4  80008c4       20     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o:(.text.HAL_RCC_GetPCLK1Freq)
+ 80008c4  80008c4        0     1                 $t
+ 80008c5  80008c5       20     1                 HAL_RCC_GetPCLK1Freq
+ 80008d8  80008d8        0     1                 $d
+ 80008e4  80008e4       20     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o:(.text.HAL_RCC_GetPCLK2Freq)
+ 80008e4  80008e4        0     1                 $t
+ 80008e5  80008e5       20     1                 HAL_RCC_GetPCLK2Freq
+ 80008f8  80008f8        0     1                 $d
+ 8000904  8000904       f4     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc_ex.c.o:(.text.HAL_RCCEx_PeriphCLKConfig)
+ 8000904  8000904        0     1                 $t
+ 8000905  8000905       f4     1                 HAL_RCCEx_PeriphCLKConfig
+ 80009ec  80009ec        0     1                 $d
+ 80009f8  80009f8        2     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o:(.text.HAL_TIM_PWM_PulseFinishedCallback)
+ 80009f8  80009f8        0     1                 $t
+ 80009f9  80009f9        2     1                 HAL_TIM_PWM_PulseFinishedCallback
+ 80009fa  80009fa        2     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o:(.text.HAL_TIM_TriggerCallback)
+ 80009fa  80009fa        0     1                 $t
+ 80009fb  80009fb        2     1                 HAL_TIM_TriggerCallback
+ 80009fc  80009fc      128     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o:(.text.HAL_TIM_IRQHandler)
+ 80009fc  80009fc        0     1                 $t
+ 80009fd  80009fd      128     1                 HAL_TIM_IRQHandler
+ 8000b24  8000b24       64     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o:(.text.TIM_Base_SetConfig)
+ 8000b24  8000b24        0     1                 $t
+ 8000b25  8000b25       64     1                 TIM_Base_SetConfig
+ 8000b84  8000b84        0     1                 $d
+ 8000b88  8000b88       58     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o:(.text.HAL_TIM_Base_Init)
+ 8000b88  8000b88        0     1                 $t
+ 8000b89  8000b89       58     1                 HAL_TIM_Base_Init
+ 8000be0  8000be0        2     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o:(.text.HAL_TIMEx_CommutCallback)
+ 8000be0  8000be0        0     1                 $t
+ 8000be1  8000be1        2     1                 HAL_TIMEx_CommutCallback
+ 8000be2  8000be2        2     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o:(.text.HAL_TIMEx_BreakCallback)
+ 8000be2  8000be2        0     1                 $t
+ 8000be3  8000be3        2     1                 HAL_TIMEx_BreakCallback
+ 8000be4  8000be4       5c     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.UART_EndRxTransfer)
+ 8000be4  8000be4        0     1                 $t
+ 8000be5  8000be5       5c     1                 UART_EndRxTransfer
+ 8000c40  8000c40       74     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.UART_SetConfig)
+ 8000c40  8000c40        0     1                 $t
+ 8000c41  8000c41       74     1                 UART_SetConfig
+ 8000cb0  8000cb0        0     1                 $d
+ 8000cb4  8000cb4        2     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_UART_MspInit)
+ 8000cb4  8000cb4        0     1                 $t
+ 8000cb5  8000cb5        2     1                 HAL_UART_MspInit
+ 8000cb6  8000cb6       5e     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_UART_Init)
+ 8000cb6  8000cb6        0     1                 $t
+ 8000cb7  8000cb7       5e     1                 HAL_UART_Init
+ 8000d14  8000d14       66     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_HalfDuplex_Init)
+ 8000d14  8000d14        0     1                 $t
+ 8000d15  8000d15       66     1                 HAL_HalfDuplex_Init
+ 8000d7a  8000d7a       32     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_UART_Transmit_IT)
+ 8000d7a  8000d7a        0     1                 $t
+ 8000d7b  8000d7b       32     1                 HAL_UART_Transmit_IT
+ 8000dac  8000dac       10     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.UART_DMAAbortOnError)
+ 8000dac  8000dac        0     1                 $t
+ 8000dad  8000dad       10     1                 UART_DMAAbortOnError
+ 8000dbc  8000dbc        2     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_UARTEx_RxEventCallback)
+ 8000dbc  8000dbc        0     1                 $t
+ 8000dbd  8000dbd        2     1                 HAL_UARTEx_RxEventCallback
+ 8000dbe  8000dbe       b6     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.UART_Receive_IT.isra.0)
+ 8000dbe  8000dbe        0     1                 $t
+ 8000dbf  8000dbf       b6     1                 UART_Receive_IT.isra.0
+ 8000e74  8000e74      294     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_UART_IRQHandler)
+ 8000e74  8000e74        0     1                 $t
+ 8000e75  8000e75      294     1                 HAL_UART_IRQHandler
+ 8001104  8001104        0     1                 $d
+ 8001108  8001108       30     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_HalfDuplex_EnableTransmitter)
+ 8001108  8001108        0     1                 $t
+ 8001109  8001109       30     1                 HAL_HalfDuplex_EnableTransmitter
+ 8001138  8001138       30     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_HalfDuplex_EnableReceiver)
+ 8001138  8001138        0     1                 $t
+ 8001139  8001139       30     1                 HAL_HalfDuplex_EnableReceiver
+ 8001168  8001168        c     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_UART_GetState)
+ 8001168  8001168        0     1                 $t
+ 8001169  8001169        c     1                 HAL_UART_GetState
+ 8001174  8001174       32     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.UART_Start_Receive_IT)
+ 8001174  8001174        0     1                 $t
+ 8001175  8001175       32     1                 UART_Start_Receive_IT
+ 80011a6  80011a6       22     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o:(.text.HAL_UART_Receive_IT)
+ 80011a6  80011a6        0     1                 $t
+ 80011a7  80011a7       22     1                 HAL_UART_Receive_IT
+ 80011c8  80011c8       16     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZNSt8functionIFvvEEaSEDn.isra.0)
+ 80011c8  80011c8        0     1                 $t
+ 80011c9  80011c9       16     1                 std::function<void ()>::operator=(std::nullptr_t) (.isra.0)
+ 80011de  80011de       12     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZNSt14_Function_baseD2Ev)
+ 80011de  80011de        0     1                 $t
+ 80011df  80011df       12     1                 std::_Function_base::~_Function_base()
+ 80011df  80011df       12     1                 std::_Function_base::~_Function_base()
+ 80011f0  80011f0       34     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._Z15get_timer_indexP11TIM_TypeDef)
+ 80011f0  80011f0        0     1                 $t
+ 80011f1  80011f1       34     1                 get_timer_index(TIM_TypeDef*)
+ 8001220  8001220        0     1                 $d
+ 8001224  8001224       40     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZN13HardwareTimerD2Ev)
+ 8001224  8001224        0     1                 $t
+ 8001225  8001225       40     1                 HardwareTimer::~HardwareTimer()
+ 8001225  8001225       40     1                 HardwareTimer::~HardwareTimer()
+ 8001260  8001260        0     1                 $d
+ 8001264  8001264       84     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZN13HardwareTimer5setupEP11TIM_TypeDef)
+ 8001264  8001264        0     1                 $t
+ 8001265  8001265       84     1                 HardwareTimer::setup(TIM_TypeDef*)
+ 80012e4  80012e4        0     1                 $d
+ 80012e8  80012e8       14     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.TIM1_UP_IRQHandler)
+ 80012e8  80012e8        0     1                 $t
+ 80012e9  80012e9       14     1                 TIM1_UP_IRQHandler
+ 80012f8  80012f8        0     1                 $d
+ 80012fc  80012fc        4     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.TIM1_CC_IRQHandler)
+ 80012fc  80012fc        0     1                 $t
+ 80012fd  80012fd        4     1                 TIM1_CC_IRQHandler
+ 8001300  8001300       14     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.TIM2_IRQHandler)
+ 8001300  8001300        0     1                 $t
+ 8001301  8001301       14     1                 TIM2_IRQHandler
+ 8001310  8001310        0     1                 $d
+ 8001314  8001314       14     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.TIM3_IRQHandler)
+ 8001314  8001314        0     1                 $t
+ 8001315  8001315       14     1                 TIM3_IRQHandler
+ 8001324  8001324        0     1                 $d
+ 8001328  8001328       14     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.TIM4_IRQHandler)
+ 8001328  8001328        0     1                 $t
+ 8001329  8001329       14     1                 TIM4_IRQHandler
+ 8001338  8001338        0     1                 $d
+ 800133c  800133c        c     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZNSt8functionIFvvEEC2Ev)
+ 800133c  800133c        0     1                 $t
+ 800133d  800133d        c     1                 std::function<void ()>::function()
+ 800133d  800133d        c     1                 std::function<void ()>::function()
+ 8001348  8001348       2a     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZN13HardwareTimerC2EP11TIM_TypeDef)
+ 8001348  8001348        0     1                 $t
+ 8001349  8001349       2a     1                 HardwareTimer::HardwareTimer(TIM_TypeDef*)
+ 8001349  8001349       2a     1                 HardwareTimer::HardwareTimer(TIM_TypeDef*)
+ 8001372  8001372       12     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZNKSt8functionIFvvEEclEv)
+ 8001372  8001372        0     1                 $t
+ 8001373  8001373       12     1                 std::function<void ()>::operator()() const
+ 8001384  8001384       18     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZN13HardwareTimer14updateCallbackEP17TIM_HandleTypeDef)
+ 8001384  8001384        0     1                 $t
+ 8001385  8001385       18     1                 HardwareTimer::updateCallback(TIM_HandleTypeDef*)
+ 800139c  800139c        4     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.HAL_TIM_PeriodElapsedCallback)
+ 800139c  800139c        0     1                 $t
+ 800139d  800139d        4     1                 HAL_TIM_PeriodElapsedCallback
+ 80013a0  80013a0       3e     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text._ZN13HardwareTimer22captureCompareCallbackEP17TIM_HandleTypeDef)
+ 80013a0  80013a0        0     1                 $t
+ 80013a1  80013a1       3e     1                 HardwareTimer::captureCompareCallback(TIM_HandleTypeDef*)
+ 80013b2  80013b2        0     1                 $d
+ 80013ba  80013ba        0     1                 $t
+ 80013de  80013de        4     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.HAL_TIM_OC_DelayElapsedCallback)
+ 80013de  80013de        0     1                 $t
+ 80013df  80013df        4     1                 HAL_TIM_OC_DelayElapsedCallback
+ 80013e2  80013e2        4     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.text.HAL_TIM_IC_CaptureCallback)
+ 80013e2  80013e2        0     1                 $t
+ 80013e3  80013e3        4     1                 HAL_TIM_IC_CaptureCallback
+ 80013e6  80013e6        4     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/new.cpp.o:(.text._Znwj)
+ 80013e6  80013e6        0     1                 $t
+ 80013e7  80013e7        4     1                 operator new(unsigned int)
+ 80013ea  80013ea        4     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/new.cpp.o:(.text._ZdlPvj)
+ 80013ea  80013ea        0     1                 $t
+ 80013eb  80013eb        4     1                 operator delete(void*, unsigned int)
+ 80013f0  80013f0       a8     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/PortNames.c.o:(.text.set_GPIO_Port_Clock)
+ 80013f0  80013f0        0     1                 $t
+ 80013f1  80013f1       a8     1                 set_GPIO_Port_Clock
+ 80013fa  80013fa        0     1                 $d
+ 80013ff  80013ff        0     1                 $d
+ 8001400  8001400        0     1                 $t
+ 8001480  8001480        0     1                 $d
+ 8001498  8001498       58     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o:(.text.pwm_stop)
+ 8001498  8001498        0     1                 $t
+ 8001499  8001499       58     1                 pwm_stop
+ 80014e8  80014e8        0     1                 $d
+ 80014f0  80014f0        4     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o:(.text.getCurrentMillis)
+ 80014f0  80014f0        0     1                 $t
+ 80014f1  80014f1        4     1                 getCurrentMillis
+ 80014f4  80014f4        2     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o:(.text.noOsSystickHandler)
+ 80014f4  80014f4        0     1                 $t
+ 80014f5  80014f5        2     1                 noOsSystickHandler
+ 80014f5  80014f5        2     1                 osSystickHandler
+ 80014f6  80014f6       10     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o:(.text.SysTick_Handler)
+ 80014f6  80014f6        0     1                 $t
+ 80014f7  80014f7       10     1                 SysTick_Handler
+ 8001506  8001506        2     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o:(.text.configHSECapacitorTuning)
+ 8001506  8001506        0     1                 $t
+ 8001507  8001507        2     1                 configHSECapacitorTuning
+ 8001508  8001508       44     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o:(.text.configIPClock)
+ 8001508  8001508        0     1                 $t
+ 8001509  8001509       44     1                 configIPClock
+ 8001548  8001548        0     1                 $d
+ 800154c  800154c       3c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/dwt.c.o:(.text.dwt_init)
+ 800154c  800154c        0     1                 $t
+ 800154d  800154d       3c     1                 dwt_init
+ 8001580  8001580        0     1                 $d
+ 8001588  8001588       24     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o:(.text.hw_config_init)
+ 8001588  8001588        0     1                 $t
+ 8001589  8001589       24     1                 hw_config_init
+ 80015a8  80015a8        0     1                 $d
+ 80015ac  80015ac        c     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.startup._ZNSt8functionIFvvEEC2EDn.constprop.0.isra.0)
+ 80015ac  80015ac        0     1                 $t
+ 80015ad  80015ad        c     1                 std::function<void ()>::function(std::nullptr_t) (.constprop.0.isra.0)
+ 80015b8  80015b8       2c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.HAL_GPIO_EXTI_Callback)
+ 80015b8  80015b8        0     1                 $t
+ 80015b9  80015b9       2c     1                 HAL_GPIO_EXTI_Callback
+ 80015e0  80015e0        0     1                 $d
+ 80015e4  80015e4        6     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.EXTI0_IRQHandler)
+ 80015e4  80015e4        0     1                 $t
+ 80015e5  80015e5        6     1                 EXTI0_IRQHandler
+ 80015ea  80015ea        6     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.EXTI1_IRQHandler)
+ 80015ea  80015ea        0     1                 $t
+ 80015eb  80015eb        6     1                 EXTI1_IRQHandler
+ 80015f0  80015f0        6     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.EXTI2_IRQHandler)
+ 80015f0  80015f0        0     1                 $t
+ 80015f1  80015f1        6     1                 EXTI2_IRQHandler
+ 80015f6  80015f6        6     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.EXTI3_IRQHandler)
+ 80015f6  80015f6        0     1                 $t
+ 80015f7  80015f7        6     1                 EXTI3_IRQHandler
+ 80015fc  80015fc        6     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.EXTI4_IRQHandler)
+ 80015fc  80015fc        0     1                 $t
+ 80015fd  80015fd        6     1                 EXTI4_IRQHandler
+ 8001602  8001602       28     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.EXTI9_5_IRQHandler)
+ 8001602  8001602        0     1                 $t
+ 8001603  8001603       28     1                 EXTI9_5_IRQHandler
+ 800162a  800162a       18     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.EXTI15_10_IRQHandler)
+ 800162a  800162a        0     1                 $t
+ 800162b  800162b       18     1                 EXTI15_10_IRQHandler
+ 8001644  8001644       d8     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.startup._GLOBAL__sub_I__Z22stm32_interrupt_enable7PinNameSt8functionIFvvEEm)
+ 8001644  8001644        0     1                 $t
+ 8001645  8001645       d8     1                 _GLOBAL__sub_I__Z22stm32_interrupt_enable7PinNameSt8functionIFvvEEm
+ 8001718  8001718        0     1                 $d
+ 800171c  800171c       1c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.text.exit._GLOBAL__sub_D__Z22stm32_interrupt_enable7PinNameSt8functionIFvvEEm)
+ 800171c  800171c        0     1                 $t
+ 800171d  800171d       1c     1                 _GLOBAL__sub_D__Z22stm32_interrupt_enable7PinNameSt8functionIFvvEEm
+ 8001734  8001734        0     1                 $d
+ 8001738  8001738      1f8     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pin_SetF1AFPin)
+ 8001738  8001738        0     1                 $t
+ 8001739  8001739      1f8     1                 pin_SetF1AFPin
+ 8001758  8001758        0     1                 $d
+ 80017a0  80017a0        0     1                 $t
+ 8001928  8001928        0     1                 $d
+ 8001930  8001930       2c     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.LL_GPIO_SetPinMode)
+ 8001930  8001930        0     1                 $t
+ 8001931  8001931       2c     1                 LL_GPIO_SetPinMode
+ 800195c  800195c       2c     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.LL_GPIO_SetPinOutputType)
+ 800195c  800195c        0     1                 $t
+ 800195d  800195d       2c     1                 LL_GPIO_SetPinOutputType
+ 8001988  8001988       1e     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pin_in_pinmap)
+ 8001988  8001988        0     1                 $t
+ 8001989  8001989       1e     1                 pin_in_pinmap
+ 80019a8  80019a8      180     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pin_function)
+ 80019a8  80019a8        0     1                 $t
+ 80019a9  80019a9      180     1                 pin_function
+ 8001a10  8001a10        0     1                 $d
+ 8001a20  8001a20        0     1                 $t
+ 8001b1c  8001b1c        0     1                 $d
+ 8001b28  8001b28       1a     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pinmap_pinout)
+ 8001b28  8001b28        0     1                 $t
+ 8001b29  8001b29       1a     1                 pinmap_pinout
+ 8001b42  8001b42       16     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pinmap_find_peripheral)
+ 8001b42  8001b42        0     1                 $t
+ 8001b43  8001b43       16     1                 pinmap_find_peripheral
+ 8001b58  8001b58        c     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pinmap_peripheral)
+ 8001b58  8001b58        0     1                 $t
+ 8001b59  8001b59        c     1                 pinmap_peripheral
+ 8001b64  8001b64       16     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pinmap_find_pin)
+ 8001b64  8001b64        0     1                 $t
+ 8001b65  8001b65       16     1                 pinmap_find_pin
+ 8001b7a  8001b7a        c     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pinmap_pin)
+ 8001b7a  8001b7a        0     1                 $t
+ 8001b7b  8001b7b        c     1                 pinmap_pin
+ 8001b86  8001b86       14     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.text.pinmap_merge_peripheral)
+ 8001b86  8001b86        0     1                 $t
+ 8001b87  8001b87       14     1                 pinmap_merge_peripheral
+ 8001b9c  8001b9c       4c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o:(.text.SystemInit)
+ 8001b9c  8001b9c        0     1                 $t
+ 8001b9d  8001b9d       4c     1                 SystemInit
+ 8001bdc  8001bdc        0     1                 $d
+ 8001be8  8001be8        4     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o:(.text.get_timer_obj)
+ 8001be8  8001be8        0     1                 $t
+ 8001be9  8001be9        4     1                 get_timer_obj
+ 8001bec  8001bec       88     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o:(.text.enableTimerClock)
+ 8001bec  8001bec        0     1                 $t
+ 8001bed  8001bed       88     1                 enableTimerClock
+ 8001c64  8001c64        0     1                 $d
+ 8001c74  8001c74       5c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o:(.text.disableTimerClock)
+ 8001c74  8001c74        0     1                 $t
+ 8001c75  8001c75       5c     1                 disableTimerClock
+ 8001cc0  8001cc0        0     1                 $d
+ 8001cd0  8001cd0       40     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o:(.text.getTimerUpIrq)
+ 8001cd0  8001cd0        0     1                 $t
+ 8001cd1  8001cd1       40     1                 getTimerUpIrq
+ 8001d08  8001d08        0     1                 $d
+ 8001d10  8001d10       40     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o:(.text.getTimerCCIrq)
+ 8001d10  8001d10        0     1                 $t
+ 8001d11  8001d11       40     1                 getTimerCCIrq
+ 8001d48  8001d48        0     1                 $d
+ 8001d50  8001d50       4e     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o:(.text.HAL_TIM_Base_MspInit)
+ 8001d50  8001d50        0     1                 $t
+ 8001d51  8001d51       4e     1                 HAL_TIM_Base_MspInit
+ 8001da0  8001da0      1cc     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.uart_init)
+ 8001da0  8001da0        0     1                 $t
+ 8001da1  8001da1      1cc     1                 uart_init
+ 8001f4c  8001f4c        0     1                 $d
+ 8001f6c  8001f6c       24     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.serial_rx_active)
+ 8001f6c  8001f6c        0     1                 $t
+ 8001f6d  8001f6d       24     1                 serial_rx_active
+ 8001f8c  8001f8c        0     1                 $d
+ 8001f90  8001f90       24     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.serial_tx_active)
+ 8001f90  8001f90        0     1                 $t
+ 8001f91  8001f91       24     1                 serial_tx_active
+ 8001fb0  8001fb0        0     1                 $d
+ 8001fb4  8001fb4       38     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.uart_getc)
+ 8001fb4  8001fb4        0     1                 $t
+ 8001fb5  8001fb5       38     1                 uart_getc
+ 8001fe8  8001fe8        0     1                 $d
+ 8001fec  8001fec       40     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.uart_attach_rx_callback)
+ 8001fec  8001fec        0     1                 $t
+ 8001fed  8001fed       40     1                 uart_attach_rx_callback
+ 8002028  8002028        0     1                 $d
+ 800202c  800202c       40     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.uart_attach_tx_callback)
+ 800202c  800202c        0     1                 $t
+ 800202d  800202d       40     1                 uart_attach_tx_callback
+ 8002068  8002068        0     1                 $d
+ 800206c  800206c       1c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.uart_enable_tx)
+ 800206c  800206c        0     1                 $t
+ 800206d  800206d       1c     1                 uart_enable_tx
+ 8002084  8002084        0     1                 $d
+ 8002088  8002088       1c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.uart_enable_rx)
+ 8002088  8002088        0     1                 $t
+ 8002089  8002089       1c     1                 uart_enable_rx
+ 80020a0  80020a0        0     1                 $d
+ 80020a4  80020a4        6     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.HAL_UART_RxCpltCallback)
+ 80020a4  80020a4        0     1                 $t
+ 80020a5  80020a5        6     1                 HAL_UART_RxCpltCallback
+ 80020aa  80020aa        6     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.HAL_UART_TxCpltCallback)
+ 80020aa  80020aa        0     1                 $t
+ 80020ab  80020ab        6     1                 HAL_UART_TxCpltCallback
+ 80020b0  80020b0       7c     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.HAL_UART_ErrorCallback)
+ 80020b0  80020b0        0     1                 $t
+ 80020b1  80020b1       7c     1                 HAL_UART_ErrorCallback
+ 800212c  800212c       18     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.USART1_IRQHandler)
+ 800212c  800212c        0     1                 $t
+ 800212d  800212d       18     1                 USART1_IRQHandler
+ 8002140  8002140        0     1                 $d
+ 8002144  8002144       1c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.USART2_IRQHandler)
+ 8002144  8002144        0     1                 $t
+ 8002145  8002145       1c     1                 USART2_IRQHandler
+ 800215c  800215c        0     1                 $d
+ 8002160  8002160       1c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.text.USART3_IRQHandler)
+ 8002160  8002160        0     1                 $t
+ 8002161  8002161       1c     1                 USART3_IRQHandler
+ 8002178  8002178        0     1                 $d
+ 800217c  800217c       3c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/syscalls.c.o:(.text._sbrk)
+ 800217c  800217c        0     1                 $t
+ 800217d  800217d       3c     1                 _sbrk
+ 80021a8  80021a8        0     1                 $d
+ 80021b8  80021b8        2     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/syscalls.c.o:(.text._exit)
+ 80021b8  80021b8        0     1                 $t
+ 80021b9  80021b9        2     1                 _exit
+ 80021bc  80021bc       10     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/syscalls.c.o:(.text._kill)
+ 80021bc  80021bc        0     1                 $t
+ 80021bd  80021bd       10     1                 _kill
+ 80021c8  80021c8        0     1                 $d
+ 80021cc  80021cc        4     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/syscalls.c.o:(.text._getpid)
+ 80021cc  80021cc        0     1                 $t
+ 80021cd  80021cd        4     1                 _getpid
+ 80021d0  80021d0       7c     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/variant_PILL_F103Cx.cpp.o:(.text.SystemClock_Config)
+ 80021d0  80021d0        0     1                 $t
+ 80021d1  80021d1       7c     1                 SystemClock_Config
+ 800224c  800224c       4e     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o:(.text.setup)
+ 800224c  800224c        0     1                 $t
+ 800224d  800224d       4e     1                 setup
+ 800229a  800229a       7e     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o:(.text.loop)
+ 800229a  800229a        0     1                 $t
+ 800229b  800229b       7e     1                 loop
+ 8002318  8002318       10     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial9availableEv)
+ 8002318  8002318        0     1                 $t
+ 8002319  8002319       10     1                 HardwareSerial::available()
+ 8002328  8002328       1a     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial4peekEv)
+ 8002328  8002328        0     1                 $t
+ 8002329  8002329       1a     1                 HardwareSerial::peek()
+ 8002342  8002342       1c     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial17availableForWriteEv)
+ 8002342  8002342        0     1                 $t
+ 8002343  8002343       1c     1                 HardwareSerial::availableForWrite()
+ 800235e  800235e       18     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial5writeEh)
+ 800235e  800235e        0     1                 $t
+ 800235f  800235f       18     1                 HardwareSerial::write(unsigned char)
+ 8002376  8002376       36     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial16_rx_complete_irqEP8serial_s)
+ 8002376  8002376        0     1                 $t
+ 8002377  8002377       36     1                 HardwareSerial::_rx_complete_irq(serial_s*)
+ 80023ac  80023ac       60     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial16_tx_complete_irqEP8serial_s)
+ 80023ac  80023ac        0     1                 $t
+ 80023ad  80023ad       60     1                 HardwareSerial::_tx_complete_irq(serial_s*)
+ 8002408  8002408        0     1                 $d
+ 800240c  800240c       e4     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial5writeEPKhj)
+ 800240c  800240c        0     1                 $t
+ 800240d  800240d       e4     1                 HardwareSerial::write(unsigned char const*, unsigned int)
+ 80024ec  80024ec        0     1                 $d
+ 80024f0  80024f0       32     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial4initE7PinNameS0_S0_S0_)
+ 80024f0  80024f0        0     1                 $t
+ 80024f1  80024f1       32     1                 HardwareSerial::init(PinName, PinName, PinName, PinName)
+ 8002524  8002524       94     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerialC2EPv16HalfDuplexMode_t)
+ 8002524  8002524        0     1                 $t
+ 8002525  8002525       94     1                 HardwareSerial::HardwareSerial(void*, HalfDuplexMode_t)
+ 8002525  8002525       94     1                 HardwareSerial::HardwareSerial(void*, HalfDuplexMode_t)
+ 80025a4  80025a4        0     1                 $d
+ 80025b8  80025b8       36     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial5flushEm)
+ 80025b8  80025b8        0     1                 $t
+ 80025b9  80025b9       36     1                 HardwareSerial::flush(unsigned long)
+ 80025ee  80025ee        6     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial5flushEv)
+ 80025ee  80025ee        0     1                 $t
+ 80025ef  80025ef        6     1                 HardwareSerial::flush()
+ 80025f4  80025f4       2c     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial18enableHalfDuplexRxEv)
+ 80025f4  80025f4        0     1                 $t
+ 80025f5  80025f5       2c     1                 HardwareSerial::enableHalfDuplexRx()
+ 8002620  8002620       9c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial5beginEmh)
+ 8002620  8002620        0     1                 $t
+ 8002621  8002621       9c     1                 HardwareSerial::begin(unsigned long, unsigned char)
+ 80026b4  80026b4        0     1                 $d
+ 80026bc  80026bc       2e     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.text._ZN14HardwareSerial4readEv)
+ 80026bc  80026bc        0     1                 $t
+ 80026bd  80026bd       2e     1                 HardwareSerial::read()
+ 80026ec  80026ec       14     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.text.startup._GLOBAL__sub_I_Serial1)
+ 80026ec  80026ec        0     1                 $t
+ 80026ed  80026ed       14     1                 _GLOBAL__sub_I_Serial1
+ 80026f8  80026f8        0     1                 $d
+ 8002700  8002700       20     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print5writeEPKc)
+ 8002700  8002700        0     1                 $t
+ 8002701  8002701       20     1                 Print::write(char const*)
+ 8002720  8002720        8     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print5printEPK19__FlashStringHelper)
+ 8002720  8002720        0     1                 $t
+ 8002721  8002721        8     1                 Print::print(__FlashStringHelper const*)
+ 8002728  8002728       10     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print7printlnEv)
+ 8002728  8002728        0     1                 $t
+ 8002729  8002729       10     1                 Print::println()
+ 8002734  8002734        0     1                 $d
+ 8002738  8002738       14     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print7printlnEPK19__FlashStringHelper)
+ 8002738  8002738        0     1                 $t
+ 8002739  8002739       14     1                 Print::println(__FlashStringHelper const*)
+ 800274c  800274c       3a     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print11printNumberEmh)
+ 800274c  800274c        0     1                 $t
+ 800274d  800274d       3a     1                 Print::printNumber(unsigned long, unsigned char)
+ 8002786  8002786       16     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print5printEmi)
+ 8002786  8002786        0     1                 $t
+ 8002787  8002787       16     1                 Print::print(unsigned long, int)
+ 800279c  800279c       14     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o):(.text._ZN5Print7printlnEji)
+ 800279c  800279c        0     1                 $t
+ 800279d  800279d       14     1                 Print::println(unsigned int, int)
+ 80027b0  80027b0       2a     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Stream.cpp.o):(.text._ZN6Stream9timedReadEv)
+ 80027b0  80027b0        0     1                 $t
+ 80027b1  80027b1       2a     1                 Stream::timedRead()
+ 80027da  80027da       22     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Stream.cpp.o):(.text._ZN6Stream9readBytesEPcj)
+ 80027da  80027da        0     1                 $t
+ 80027db  80027db       22     1                 Stream::readBytes(char*, unsigned int)
+ 80027fc  80027fc       30     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Stream.cpp.o):(.text._ZN6Stream14readBytesUntilEcPcj)
+ 80027fc  80027fc        0     1                 $t
+ 80027fd  80027fd       30     1                 Stream::readBytesUntil(char, char*, unsigned int)
+ 800282c  800282c       10     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(main.cpp.o):(.text.startup._Z7premainv)
+ 800282c  800282c        0     1                 $t
+ 800282d  800282d       10     1                 premain()
+ 800283c  800283c       14     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(main.cpp.o):(.text.startup.main)
+ 800283c  800283c        0     1                 $t
+ 800283d  800283d       14     1                 main
+ 8002850  8002850        4     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(board.c.o):(.text.init)
+ 8002850  8002850        0     1                 $t
+ 8002851  8002851        4     1                 init
+ 8002854  8002854       1c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(WSerial.cpp.o):(.text._Z14serialEventRunv)
+ 8002854  8002854        0     1                 $t
+ 8002855  8002855       1c     1                 serialEventRun()
+ 8002868  8002868        0     1                 $d
+ 8002870  8002870       bc     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_digital.c.o):(.text.pinMode)
+ 8002870  8002870        0     1                 $t
+ 8002871  8002871       bc     1                 pinMode
+ 80028cc  80028cc        0     1                 $d
+ 80028d2  80028d2        0     1                 $t
+ 800291c  800291c        0     1                 $d
+ 800292c  800292c       74     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_digital.c.o):(.text.digitalWrite)
+ 800292c  800292c        0     1                 $t
+ 800292d  800292d       74     1                 digitalWrite
+ 8002990  8002990        0     1                 $d
+ 80029a0  80029a0        4     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_time.c.o):(.text.millis)
+ 80029a0  80029a0        0     1                 $t
+ 80029a1  80029a1        4     1                 millis
+ 80029a4  80029a4       1c     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_time.c.o):(.text.delay)
+ 80029a4  80029a4        0     1                 $t
+ 80029a5  80029a5       1c     1                 delay
+ 80029c0  80029c0        2     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(hooks.c.o):(.text.__empty)
+ 80029c0  80029c0        0     1                 $t
+ 80029c1  80029c1        2     1                 __empty
+ 80029c1  80029c1        2     1                 yield
+ 80029c2  80029c2        6     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libstdc++_nano.a(functional.o):(.text.unlikely._ZSt25__throw_bad_function_callv)
+ 80029c2  80029c2        0     1                 $t
+ 80029c3  80029c3        6     1                 std::__throw_bad_function_call()
+ 80029c8  80029c8        e     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-abort.o):(.text.abort)
+ 80029c8  80029c8        0     1                 $t
+ 80029c9  80029c9        e     1                 abort
+ 80029d8  80029d8       10     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-malloc.o):(.text.malloc)
+ 80029d8  80029d8        0     1                 $t
+ 80029d9  80029d9       10     1                 malloc
+ 80029e4  80029e4        0     1                 $d
+ 80029e8  80029e8       10     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-malloc.o):(.text.free)
+ 80029e8  80029e8        0     1                 $t
+ 80029e9  80029e9       10     1                 free
+ 80029f4  80029f4        0     1                 $d
+ 80029f8  80029f8       90     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-freer.o):(.text._free_r)
+ 80029f8  80029f8        0     1                 $t
+ 80029f9  80029f9       90     1                 _free_r
+ 8002a84  8002a84        0     1                 $d
+ 8002a88  8002a88       44     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mallocr.o):(.text.sbrk_aligned)
+ 8002a88  8002a88        0     1                 $t
+ 8002a89  8002a89       44     1                 sbrk_aligned
+ 8002ac8  8002ac8        0     1                 $d
+ 8002acc  8002acc      100     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mallocr.o):(.text._malloc_r)
+ 8002acc  8002acc        0     1                 $t
+ 8002acd  8002acd      100     1                 _malloc_r
+ 8002bc8  8002bc8        0     1                 $d
+ 8002bcc  8002bcc        c     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mlock.o):(.text.__malloc_lock)
+ 8002bcc  8002bcc        0     1                 $t
+ 8002bcd  8002bcd        c     1                 __malloc_lock
+ 8002bd4  8002bd4        0     1                 $d
+ 8002bd8  8002bd8        c     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mlock.o):(.text.__malloc_unlock)
+ 8002bd8  8002bd8        0     1                 $t
+ 8002bd9  8002bd9        c     1                 __malloc_unlock
+ 8002be0  8002be0        0     1                 $d
+ 8002be4  8002be4       10     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o):(.text.memset)
+ 8002be4  8002be4        0     1                 $t
+ 8002be5  8002be5       10     1                 memset
+ 8002bf4  8002bf4       50     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-signal.o):(.text._raise_r)
+ 8002bf4  8002bf4        0     1                 $t
+ 8002bf5  8002bf5       50     1                 _raise_r
+ 8002c44  8002c44       10     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-signal.o):(.text.raise)
+ 8002c44  8002c44        0     1                 $t
+ 8002c45  8002c45       10     1                 raise
+ 8002c50  8002c50        0     1                 $d
+ 8002c54  8002c54       24     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-signalr.o):(.text._kill_r)
+ 8002c54  8002c54        0     1                 $t
+ 8002c55  8002c55       24     1                 _kill_r
+ 8002c74  8002c74        0     1                 $d
+ 8002c78  8002c78        4     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-signalr.o):(.text._getpid_r)
+ 8002c78  8002c78        0     1                 $t
+ 8002c79  8002c79        4     1                 _getpid_r
+ 8002c7c  8002c7c       20     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-sbrkr.o):(.text._sbrk_r)
+ 8002c7c  8002c7c        0     1                 $t
+ 8002c7d  8002c7d       20     1                 _sbrk_r
+ 8002c98  8002c98        0     1                 $d
+ 8002c9c  8002c9c       48     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-init.o):(.text.__libc_init_array)
+ 8002c9c  8002c9c        0     1                 $t
+ 8002c9d  8002c9d       48     1                 __libc_init_array
+ 8002cd4  8002cd4        0     1                 $d
+ 8002ce4  8002ce4        2     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-lock.o):(.text.__retarget_lock_acquire_recursive)
+ 8002ce4  8002ce4        0     1                 $t
+ 8002ce5  8002ce5        2     1                 __retarget_lock_acquire_recursive
+ 8002ce6  8002ce6        2     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-lock.o):(.text.__retarget_lock_release_recursive)
+ 8002ce6  8002ce6        0     1                 $t
+ 8002ce7  8002ce7        2     1                 __retarget_lock_release_recursive
+ 8002ce8  8002ce8       1c     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy-stub.o):(.text.memcpy)
+ 8002ce8  8002ce8        0     1                 $t
+ 8002ce9  8002ce9       1c     1                 memcpy
+ 8002d04  8002d04       48     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o):(.text.Reset_Handler)
+ 8002d04  8002d04        0     1                 $t
+ 8002d05  8002d05       34     1                 Reset_Handler
+ 8002d12  8002d12        0     1                 CopyDataInit
+ 8002d18  8002d18        0     1                 LoopCopyDataInit
+ 8002d26  8002d26        0     1                 FillZerobss
+ 8002d2a  8002d2a        0     1                 LoopFillZerobss
+ 8002d38  8002d38        0     1                 $d
+ 8002d4c  8002d4c        2     2         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o):(.text.Default_Handler)
+ 8002d4c  8002d4c        0     1                 Infinite_Loop
+ 8002d4c  8002d4c        0     1                 $t
+ 8002d4c  8002d4c        2     1                 Default_Handler
+ 8002d4d  8002d4d        2     1                 NMI_Handler
+ 8002d4d  8002d4d        2     1                 HardFault_Handler
+ 8002d4d  8002d4d        2     1                 MemManage_Handler
+ 8002d4d  8002d4d        2     1                 BusFault_Handler
+ 8002d4d  8002d4d        2     1                 UsageFault_Handler
+ 8002d4d  8002d4d        2     1                 SVC_Handler
+ 8002d4d  8002d4d        2     1                 DebugMon_Handler
+ 8002d4d  8002d4d        2     1                 PendSV_Handler
+ 8002d4d  8002d4d        2     1                 WWDG_IRQHandler
+ 8002d4d  8002d4d        2     1                 PVD_IRQHandler
+ 8002d4d  8002d4d        2     1                 TAMPER_IRQHandler
+ 8002d4d  8002d4d        2     1                 RTC_IRQHandler
+ 8002d4d  8002d4d        2     1                 FLASH_IRQHandler
+ 8002d4d  8002d4d        2     1                 RCC_IRQHandler
+ 8002d4d  8002d4d        2     1                 DMA1_Channel1_IRQHandler
+ 8002d4d  8002d4d        2     1                 DMA1_Channel2_IRQHandler
+ 8002d4d  8002d4d        2     1                 DMA1_Channel3_IRQHandler
+ 8002d4d  8002d4d        2     1                 DMA1_Channel4_IRQHandler
+ 8002d4d  8002d4d        2     1                 DMA1_Channel5_IRQHandler
+ 8002d4d  8002d4d        2     1                 DMA1_Channel6_IRQHandler
+ 8002d4d  8002d4d        2     1                 DMA1_Channel7_IRQHandler
+ 8002d4d  8002d4d        2     1                 ADC1_2_IRQHandler
+ 8002d4d  8002d4d        2     1                 USB_HP_CAN1_TX_IRQHandler
+ 8002d4d  8002d4d        2     1                 USB_LP_CAN1_RX0_IRQHandler
+ 8002d4d  8002d4d        2     1                 CAN1_RX1_IRQHandler
+ 8002d4d  8002d4d        2     1                 CAN1_SCE_IRQHandler
+ 8002d4d  8002d4d        2     1                 TIM1_BRK_IRQHandler
+ 8002d4d  8002d4d        2     1                 TIM1_TRG_COM_IRQHandler
+ 8002d4d  8002d4d        2     1                 I2C1_EV_IRQHandler
+ 8002d4d  8002d4d        2     1                 I2C1_ER_IRQHandler
+ 8002d4d  8002d4d        2     1                 I2C2_EV_IRQHandler
+ 8002d4d  8002d4d        2     1                 I2C2_ER_IRQHandler
+ 8002d4d  8002d4d        2     1                 SPI1_IRQHandler
+ 8002d4d  8002d4d        2     1                 SPI2_IRQHandler
+ 8002d4d  8002d4d        2     1                 RTC_Alarm_IRQHandler
+ 8002d4d  8002d4d        2     1                 USBWakeUp_IRQHandler
+ 8002d54  8002d54        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crti.o:(.init)
+ 8002d54  8002d54        0     1                 $t
+ 8002d55  8002d55        0     1                 _init
+ 8002d58  8002d58        8     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crtn.o:(.init)
+ 8002d58  8002d58        0     1                 $t
+ 8002d60  8002d60        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crti.o:(.fini)
+ 8002d60  8002d60        0     1                 $t
+ 8002d61  8002d61        0     1                 _fini
+ 8002d64  8002d64        8     2         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crtn.o:(.fini)
+ 8002d64  8002d64        0     1                 $t
+ 8002d6c  8002d6c        0     1         . = ALIGN ( 4 )
+ 8002d6c  8002d6c        0     1         _etext = .
+ 8002d6c  8002d6c      468     4 .rodata
+ 8002d6c  8002d6c        0     1         . = ALIGN ( 4 )
+ 8002d6c  8002d6c        2     1         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o:(.rodata.aPredivFactorTable.0)
+ 8002d6c  8002d6c        2     1                 aPredivFactorTable.0
+ 8002d6e  8002d6e       10     1         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o:(.rodata.aPLLMULFactorTable.1)
+ 8002d6e  8002d6e       10     1                 aPLLMULFactorTable.1
+ 8002d80  8002d80       40     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o:(.rodata.pin_map_ll)
+ 8002d80  8002d80        0     1                 $d
+ 8002d80  8002d80       40     1                 pin_map_ll
+ 8002dc0  8002dc0        8     1         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o:(.rodata.APBPrescTable)
+ 8002dc0  8002dc0        8     1                 APBPrescTable
+ 8002dc8  8002dc8       10     1         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o:(.rodata.AHBPrescTable)
+ 8002dc8  8002dc8       10     1                 AHBPrescTable
+ 8002dd8  8002dd8       3c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/PeripheralPins.c.o:(.rodata.PinMap_UART_CTS)
+ 8002dd8  8002dd8        0     1                 $d
+ 8002dd8  8002dd8       3c     1                 PinMap_UART_CTS
+ 8002e14  8002e14       3c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/PeripheralPins.c.o:(.rodata.PinMap_UART_RTS)
+ 8002e14  8002e14        0     1                 $d
+ 8002e14  8002e14       3c     1                 PinMap_UART_RTS
+ 8002e50  8002e50       3c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/PeripheralPins.c.o:(.rodata.PinMap_UART_RX)
+ 8002e50  8002e50        0     1                 $d
+ 8002e50  8002e50       3c     1                 PinMap_UART_RX
+ 8002e8c  8002e8c       3c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/PeripheralPins.c.o:(.rodata.PinMap_UART_TX)
+ 8002e8c  8002e8c        0     1                 $d
+ 8002e8c  8002e8c       3c     1                 PinMap_UART_TX
+ 8002ec8  8002ec8      204     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/PeripheralPins.c.o:(.rodata.PinMap_TIM)
+ 8002ec8  8002ec8        0     1                 $d
+ 8002ec8  8002ec8      204     1                 PinMap_TIM
+ 80030cc  80030cc       28     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/variant_PILL_F103Cx.cpp.o:(.rodata.analogInputPin)
+ 80030cc  80030cc        0     1                 $d
+ 80030cc  80030cc       28     1                 analogInputPin
+ 80030f4  80030f4       8c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/variant_PILL_F103Cx.cpp.o:(.rodata.digitalPin)
+ 80030f4  80030f4        0     1                 $d
+ 80030f4  80030f4       8c     1                 digitalPin
+ 8003180  8003180       23     1         <internal>:(.rodata.str1.1)
+ 80031a3  80031a3        5     1         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.rodata.CSWTCH.73)
+ 80031a3  80031a3        5     1                 CSWTCH.73
+ 80031a8  80031a8       2c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.rodata._ZTV14HardwareSerial)
+ 80031a8  80031a8        0     1                 $d
+ 80031a8  80031a8       2c     1                 vtable for HardwareSerial
+ 80031d4  80031d4        0     1         . = ALIGN ( 4 )
+ 80031d4  80031d4        0     1 .ARM.extab
+ 80031d4  80031d4        0     1         . = ALIGN ( 4 )
+ 80031d4  80031d4        0     1         . = ALIGN ( 4 )
+ 80031d4  80031d4       10     4 .ARM
+ 80031d4  80031d4        0     1         . = ALIGN ( 4 )
+ 80031d4  80031d4        0     1         __exidx_start = .
+ 80031d4  80031d4       10     4         <internal>:(.ARM.exidx)
+ 80031e4  80031e4        0     1         __exidx_end = .
+ 80031e4  80031e4        0     1         . = ALIGN ( 4 )
+ 80031e4  80031e4        0     1 .preinit_array
+ 80031e4  80031e4        0     1         . = ALIGN ( 4 )
+ 80031e4  80031e4        0     1         PROVIDE_HIDDEN ( __preinit_array_start = . )
+ 80031e4  80031e4        0     1         PROVIDE_HIDDEN ( __preinit_array_end = . )
+ 80031e4  80031e4        0     1         . = ALIGN ( 4 )
+ 80031e4  80031e4       10     4 .init_array
+ 80031e4  80031e4        0     1         . = ALIGN ( 4 )
+ 80031e4  80031e4        0     1         PROVIDE_HIDDEN ( __init_array_start = . )
+ 80031e4  80031e4        4     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(main.cpp.o):(.init_array.00101)
+ 80031e4  80031e4        0     1                 $d
+ 80031e8  80031e8        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crtbegin.o:(.init_array)
+ 80031e8  80031e8        0     1                 $d
+ 80031e8  80031e8        0     1                 __frame_dummy_init_array_entry
+ 80031ec  80031ec        4     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.init_array)
+ 80031ec  80031ec        0     1                 $d
+ 80031f0  80031f0        4     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.init_array)
+ 80031f0  80031f0        0     1                 $d
+ 80031f4  80031f4        0     1         PROVIDE_HIDDEN ( __init_array_end = . )
+ 80031f4  80031f4        0     1         . = ALIGN ( 4 )
+ 80031f4  80031f4        8     4 .fini_array
+ 80031f4  80031f4        0     1         . = ALIGN ( 4 )
+ 80031f4  80031f4        0     1         PROVIDE_HIDDEN ( __fini_array_start = . )
+ 80031f4  80031f4        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crtbegin.o:(.fini_array)
+ 80031f4  80031f4        0     1                 $d
+ 80031f4  80031f4        0     1                 __do_global_dtors_aux_fini_array_entry
+ 80031f8  80031f8        4     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.fini_array)
+ 80031f8  80031f8        0     1                 $d
+ 80031fc  80031fc        0     1         PROVIDE_HIDDEN ( __fini_array_end = . )
+ 80031fc  80031fc        0     1         . = ALIGN ( 4 )
+ 80031fc  80031fc        0     1 _sidata = LOADADDR ( .data )
+20000000  80031fc       7c     4 .data
+20000000  80031fc        0     1         . = ALIGN ( 4 )
+20000000  80031fc        0     1         _sdata = .
+20000000  80031fc        1     1         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.data.uwTickFreq)
+20000000  80031fc        1     1                 uwTickFreq
+20000004  8003200        4     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.data.uwTickPrio)
+20000004  8003200        0     1                 $d
+20000004  8003200        4     1                 uwTickPrio
+20000008  8003204       14     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/PortNames.c.o:(.data.GPIOPort_list)
+20000008  8003204        0     1                 $d
+20000008  8003204       14     1                 GPIOPort_list
+2000001c  8003218        8     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o:(.data.hcrc)
+2000001c  8003218        0     1                 $d
+2000001c  8003218        8     1                 hcrc
+20000024  8003220        4     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o:(.data.SystemCoreClock)
+20000024  8003220        0     1                 $d
+20000024  8003220        4     1                 SystemCoreClock
+20000028  8003224        4     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/syscalls.c.o:(.data.heap_end.0)
+20000028  8003224        4     1                 heap_end.0
+20000028  8003224        0     1                 $d
+2000002c  8003228        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-impure.o):(.data._impure_ptr)
+2000002c  8003228        0     1                 $d
+2000002c  8003228        4     1                 _impure_ptr
+20000030  800322c       4c     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-impure.o):(.data._impure_data)
+20000030  800322c        0     1                 $d
+20000030  800322c       4c     1                 _impure_data
+2000007c  8003278        0     1         . = ALIGN ( 4 )
+2000007c  8003278        0     1         _edata = .
+2000007c  8003278        0     1 . = ALIGN ( 4 )
+2000007c 2000007c      400     4 .bss
+2000007c 2000007c        0     1         _sbss = .
+2000007c 2000007c        0     1         __bss_start__ = _sbss
+2000007c 2000007c        1     1         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crtbegin.o:(.bss.completed.1)
+2000007c 2000007c        0     1                 completed.1
+2000007c 2000007c        0     1                 $d
+20000080 20000080       18     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crtbegin.o:(.bss.object.0)
+20000080 20000080        0     1                 object.0
+20000080 20000080        0     1                 $d
+20000098 20000098        4     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o:(.bss.uwTick)
+20000098 20000098        0     1                 $d
+20000098 20000098        4     1                 uwTick
+2000009c 2000009c       10     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o:(.bss.HardwareTimer_Handle)
+2000009c 2000009c        0     1                 $d
+2000009c 2000009c       10     1                 HardwareTimer_Handle
+200000ac 200000ac      140     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o:(.bss._ZL13gpio_irq_conf)
+200000ac 200000ac      140     1                 gpio_irq_conf
+200000ac 200000ac        0     1                 $d
+200001ec 200001ec        c     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o:(.bss.uart_handlers)
+200001ec 200001ec        c     1                 uart_handlers
+200001ec 200001ec        0     1                 $d
+200001f8 200001f8        4     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o:(.bss._ZL9lastBlink)
+200001f8 200001f8        4     1                 lastBlink
+200001fc 200001fc        4     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o:(.bss._ZL10lastReport)
+200001fc 200001fc        4     1                 lastReport
+20000200 20000200        1     1         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o:(.bss._ZL5ledOn)
+20000200 20000200        1     1                 ledOn
+20000204 20000204        4     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o:(.bss._ZL5ticks)
+20000204 20000204        4     1                 ticks
+20000208 20000208      118     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o):(.bss.Serial1)
+20000208 20000208        0     1                 $d
+20000208 20000208      118     1                 Serial1
+20000320 20000320       14     4         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_analog.c.o):(.bss.g_anOutputPinConfigured)
+20000320 20000320        0     1                 $d
+20000320 20000320       14     1                 g_anOutputPinConfigured
+20000334 20000334        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mallocr.o):(.bss.__malloc_sbrk_start)
+20000334 20000334        0     1                 $d
+20000334 20000334        4     1                 __malloc_sbrk_start
+20000338 20000338        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mallocr.o):(.bss.__malloc_free_list)
+20000338 20000338        0     1                 $d
+20000338 20000338        4     1                 __malloc_free_list
+2000033c 2000033c      138     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-findfp.o):(.bss.__sf)
+2000033c 2000033c        0     1                 $d
+2000033c 2000033c      138     1                 __sf
+20000474 20000474        4     4         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-reent.o):(.bss.errno)
+20000474 20000474        0     1                 $d
+20000474 20000474        4     1                 errno
+20000478 20000478        1     1         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-lock.o):(.bss.__lock___malloc_recursive_mutex)
+20000478 20000478        0     1                 $d
+20000478 20000478        1     1                 __lock___malloc_recursive_mutex
+20000479 20000479        3     1         . = ALIGN ( 4 )
+2000047c 2000047c        0     1         _ebss = .
+2000047c 2000047c        0     1         __bss_end__ = _ebss
+2000047c 2000047c        0     1 .noinit
+2000047c 2000047c        0     1         . = ALIGN ( 4 )
+2000047c 2000047c        0     1         _snoinit = .
+2000047c 2000047c        0     1         . = ALIGN ( 4 )
+2000047c 2000047c        0     1         _enoinit = .
+2000047c 2000047c      604     1 ._user_heap_stack
+2000047c 2000047c        4     1         . = ALIGN ( 8 )
+20000480 20000480        0     1         PROVIDE ( _end = . )
+20000480 20000480      200     1         . = . + _Min_Heap_Size
+20000680 20000680      400     1         . = . + _Min_Stack_Size
+20000a80 20000a80        0     1         . = ALIGN ( 8 )
+       0        0       1b     1 .ARM.attributes
+       0        0       1b     1         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o:(.ARM.attributes)
+       0        0       79     1 .comment
+       0        0       79     1         <internal>:(.comment)
+       0        0     33c0     4 .symtab
+       0        0     33c0     4         <internal>:(.symtab)
+       0        0       aa     1 .shstrtab
+       0        0       aa     1         <internal>:(.shstrtab)
+       0        0     2a8e     1 .strtab
+       0        0     2a8e     1         <internal>:(.strtab)
+
+Cross Reference Table
+
+Symbol                                            File
+memset                                            /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_adc_ex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/variant_PILL_F103Cx.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Stream.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(dtostrf.c.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-callocr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-findfp.o)
+__libc_init_array                                 /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-init.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+main                                              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(main.cpp.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+__bss_start__                                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/link/combined.ld:147
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+__bss_end__                                       /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/link/combined.ld:154
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+_init                                             /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crti.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-init.o)
+_fini                                             /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crti.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-fini.o)
+HAL_MspInit                                       /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+HAL_InitTick                                      /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+HAL_SYSTICK_Config                                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+HAL_NVIC_SetPriority                              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+uwTickFreq                                        /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+SystemCoreClock                                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_adc.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_adc_ex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_i2c.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_spi.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/LL/stm32yyxx_ll_utils.c.o
+uwTickPrio                                        /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+HAL_Init                                          /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+HAL_NVIC_SetPriorityGrouping                      /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(main.cpp.o)
+HAL_IncTick                                       /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+uwTick                                            /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+HAL_GetTick                                       /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_adc.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_adc_ex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_dma.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_flash.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_i2c.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc_ex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rtc.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rtc_ex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_spi.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+HAL_DMA_Abort                                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_dma.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_adc.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_adc_ex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_spi.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_NVIC_EnableIRQ                                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_NVIC_DisableIRQ                               /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_NVIC_ClearPendingIRQ                          /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_SYSTICK_Callback                              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+HAL_SYSTICK_IRQHandler                            /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+HAL_CRC_MspInit                                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_crc.c.o
+HAL_CRC_Init                                      /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_crc.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+HAL_DMA_Abort_IT                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_dma.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_i2c.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_spi.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_GPIO_EXTI_Callback                            /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_gpio.c.o
+HAL_GPIO_EXTI_IRQHandler                          /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_gpio.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+HAL_RCC_GetPCLK1Freq                              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_i2c.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HAL_RCC_OscConfig                                 /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/variant_PILL_F103Cx.cpp.o
+HAL_RCC_GetSysClockFreq                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+HAL_RCC_ClockConfig                               /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/variant_PILL_F103Cx.cpp.o
+AHBPrescTable                                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/LL/stm32yyxx_ll_rcc.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/LL/stm32yyxx_ll_utils.c.o
+APBPrescTable                                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/LL/stm32yyxx_ll_rcc.c.o
+HAL_RCC_GetPCLK2Freq                              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc_ex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HAL_RCCEx_PeriphCLKConfig                         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc_ex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/variant_PILL_F103Cx.cpp.o
+HAL_TIM_Base_MspInit                              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+HAL_TIM_PeriodElapsedCallback                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+HAL_TIM_OC_DelayElapsedCallback                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+HAL_TIM_IC_CaptureCallback                        /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+HAL_TIM_PWM_PulseFinishedCallback                 /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o
+HAL_TIM_TriggerCallback                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+HAL_TIM_IRQHandler                                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HAL_TIMEx_BreakCallback                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+HAL_TIMEx_CommutCallback                          /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+TIM_Base_SetConfig                                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o
+HAL_TIM_Base_Init                                 /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HAL_UART_MspInit                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_UART_Init                                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_HalfDuplex_Init                               /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_UART_Transmit_IT                              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_UART_TxCpltCallback                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_UART_RxCpltCallback                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_UART_ErrorCallback                            /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_UARTEx_RxEventCallback                        /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_UART_IRQHandler                               /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_HalfDuplex_EnableTransmitter                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_HalfDuplex_EnableReceiver                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+HAL_UART_GetState                                 /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+UART_Start_Receive_IT                             /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+HAL_UART_Receive_IT                               /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+getCurrentMillis                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/PeripheralPins.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Stream.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(main.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_digital.c.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_analog.c.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_time.c.o)
+std::_Function_base::~_Function_base()            /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+std::_Function_base::~_Function_base()            /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+pinmap_pinout                                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+pinMode                                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_digital.c.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_analog.c.o)
+PinMap_TIM                                        /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/PeripheralPins.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_digital.c.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_analog.c.o)
+digitalPin                                        /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/variant_PILL_F103Cx.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(pins_arduino.c.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_digital.c.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_analog.c.o)
+analogInputPin                                    /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/variant_PILL_F103Cx.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(pins_arduino.c.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_digital.c.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_analog.c.o)
+getTimerUpIrq                                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+getTimerCCIrq                                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+get_timer_index(TIM_TypeDef*)                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+HardwareTimer::~HardwareTimer()                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+disableTimerClock                                 /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HardwareTimer_Handle                              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+HardwareTimer::~HardwareTimer()                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+HardwareTimer::setup(TIM_TypeDef*)                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+enableTimerClock                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+TIM1_UP_IRQHandler                                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+TIM1_CC_IRQHandler                                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+TIM2_IRQHandler                                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+TIM3_IRQHandler                                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+TIM4_IRQHandler                                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+std::function<void ()>::function()                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+std::function<void ()>::function()                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HardwareTimer::HardwareTimer(TIM_TypeDef*)        /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HardwareTimer::HardwareTimer(TIM_TypeDef*)        /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+std::function<void ()>::operator()() const        /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+std::__throw_bad_function_call()                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libstdc++_nano.a(functional.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HardwareTimer::updateCallback(TIM_HandleTypeDef*) /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+get_timer_obj                                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/timer.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+HardwareTimer::captureCompareCallback(TIM_HandleTypeDef*) /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/HardwareTimer.cpp.o
+operator new(unsigned int)                        /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/new.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+malloc                                            /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-malloc.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/new.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(dtostrf.c.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-__atexit.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mprec.o)
+free                                              /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-malloc.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/new.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(WString.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(dtostrf.c.o)
+operator delete(void*, unsigned int)              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/new.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libstdc++_nano.a(eh_exception.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libstdc++_nano.a(class_type_info.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libstdc++_nano.a(tinfo.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libstdc++_nano.a(si_class_type_info.o)
+set_GPIO_Port_Clock                               /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/PortNames.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+GPIOPort_list                                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/PortNames.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_digital.c.o)
+pinmap_peripheral                                 /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+pwm_stop                                          /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/analog.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_digital.c.o)
+noOsSystickHandler                                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+osSystickHandler                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+SysTick_Handler                                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+configHSECapacitorTuning                          /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+configIPClock                                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/clock.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+dwt_init                                          /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/dwt.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+hw_config_init                                    /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(board.c.o)
+SystemClock_Config                                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/variant_PILL_F103Cx.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+hcrc                                              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/hw_config.c.o
+pin_map_ll                                        /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_digital.c.o)
+EXTI0_IRQHandler                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+EXTI1_IRQHandler                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+EXTI2_IRQHandler                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+EXTI3_IRQHandler                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+EXTI4_IRQHandler                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+EXTI9_5_IRQHandler                                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+EXTI15_10_IRQHandler                              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/interrupt.cpp.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+pin_in_pinmap                                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_digital.c.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_analog.c.o)
+pin_function                                      /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_digital.c.o)
+pinmap_find_peripheral                            /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+pinmap_find_pin                                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+pinmap_pin                                        /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+pinmap_merge_peripheral                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/pinmap.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+SystemInit                                        /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+uart_init                                         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+PinMap_UART_TX                                    /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/PeripheralPins.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+PinMap_UART_RX                                    /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/PeripheralPins.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+PinMap_UART_RTS                                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/PeripheralPins.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+PinMap_UART_CTS                                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/PeripheralPins.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+serial_rx_active                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+serial_tx_active                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+uart_getc                                         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+uart_attach_rx_callback                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+uart_attach_tx_callback                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+uart_enable_tx                                    /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+uart_enable_rx                                    /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+USART1_IRQHandler                                 /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+USART2_IRQHandler                                 /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+USART3_IRQHandler                                 /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/stm32/uart.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+_sbrk                                             /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/syscalls.c.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-sbrkr.o)
+errno                                             /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-reent.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/syscalls.c.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-closer.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-fstatr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-isattyr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-lseekr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-readr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-signalr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-sbrkr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-writer.o)
+_estack                                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/link/combined.ld:38
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/syscalls.c.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+_Min_Stack_Size                                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/link/combined.ld:41
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/syscalls.c.o
+_exit                                             /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/syscalls.c.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-abort.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-exit.o)
+_kill                                             /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/syscalls.c.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-signalr.o)
+_getpid                                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/syscalls.c.o
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-signalr.o)
+_end                                              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/link/combined.ld:162
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/libraries/SrcWrapper/syscalls.c.o
+setup                                             /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(main.cpp.o)
+Serial1                                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(WSerial.cpp.o)
+HardwareSerial::begin(unsigned long, unsigned char) /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o
+millis                                            /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_time.c.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Stream.cpp.o)
+Print::println(__FlashStringHelper const*)        /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o
+loop                                              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(main.cpp.o)
+digitalWrite                                      /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_digital.c.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_analog.c.o)
+Print::print(__FlashStringHelper const*)          /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o
+Print::println(unsigned int, int)                 /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o
+delay                                             /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_time.c.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/sketch.o
+HardwareSerial::available()                       /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(WSerial.cpp.o)
+HardwareSerial::peek()                            /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::availableForWrite()               /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::write(unsigned char)              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::_rx_complete_irq(serial_s*)       /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::_tx_complete_irq(serial_s*)       /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::write(unsigned char const*, unsigned int) /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+memcpy                                            /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy-stub.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(WString.cpp.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-reallocr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-strtod.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mprec.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-gdtoa-gethex.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-fvwrite.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-nano-svfprintf.o)
+HardwareSerial::init(PinName, PinName, PinName, PinName) /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+vtable for HardwareSerial                         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::HardwareSerial(void*, HalfDuplexMode_t) /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::HardwareSerial(void*, HalfDuplexMode_t) /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::flush(unsigned long)              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::flush()                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::enableHalfDuplexRx()              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+HardwareSerial::read()                            /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+Stream::readBytes(char*, unsigned int)            /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Stream.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+Stream::readBytesUntil(char, char*, unsigned int) /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Stream.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(HardwareSerial.cpp.o)
+Print::write(char const*)                         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o)
+strlen                                            /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-strlen.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Stream.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(WString.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(dtostrf.c.o)
+Print::println()                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o)
+Print::printNumber(unsigned long, unsigned char)  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o)
+Print::print(unsigned long, int)                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Print.cpp.o)
+Stream::timedRead()                               /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(Stream.cpp.o)
+premain()                                         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(main.cpp.o)
+init                                              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(board.c.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(main.cpp.o)
+serialEventRun()                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(WSerial.cpp.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(main.cpp.o)
+g_anOutputPinConfigured                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_analog.c.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_digital.c.o)
+yield                                             /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(hooks.c.o)
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(wiring_time.c.o)
+abort                                             /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-abort.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libstdc++_nano.a(functional.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-assert.o)
+raise                                             /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-signal.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-abort.o)
+__retarget_lock_acquire_recursive                 /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-lock.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-__atexit.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-__call_atexit.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mlock.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-findfp.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-fflush.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-nano-vfprintf.o)
+__retarget_lock_release_recursive                 /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-lock.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-__atexit.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-__call_atexit.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mlock.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-findfp.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-fflush.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-nano-vfprintf.o)
+_malloc_r                                         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mallocr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-malloc.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-reallocr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-callocr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-findfp.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-fvwrite.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-nano-svfprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-makebuf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-signal.o)
+_impure_ptr                                       /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-impure.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-malloc.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-realloc.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-strtod.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-assert.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-strtol.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-fflush.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-fprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-nano-vfprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-sprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-vdprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-wbuf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-wsetup.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-vasnprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-signal.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-locale.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-reent.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-errno.o)
+_free_r                                           /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-freer.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-malloc.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-reallocr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-fflush.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-fvwrite.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-nano-svfprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-vdprintf.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-wsetup.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-reent.o)
+__malloc_lock                                     /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mlock.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-freer.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mallocr.o)
+__malloc_unlock                                   /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mlock.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-freer.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mallocr.o)
+__malloc_free_list                                /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mallocr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-freer.o)
+_sbrk_r                                           /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-sbrkr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mallocr.o)
+__malloc_sbrk_start                               /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mallocr.o)
+__lock___malloc_recursive_mutex                   /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-lock.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-mlock.o)
+__sf                                              /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-findfp.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-impure.o)
+_impure_data                                      /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-impure.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-findfp.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-fflush.o)
+_raise_r                                          /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-signal.o)
+_getpid_r                                         /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-signalr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-signal.o)
+_kill_r                                           /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-signalr.o)
+                                                  /home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-signal.o)
+g_pfnVectors                                      /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+Default_Handler                                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+_sidata                                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/link/combined.ld:124
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+_sdata                                            /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/link/combined.ld:130
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+_edata                                            /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/link/combined.ld:137
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+_sbss                                             /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/link/combined.ld:146
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+_ebss                                             /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/link/combined.ld:153
+                                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+Reset_Handler                                     /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+NMI_Handler                                       /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+HardFault_Handler                                 /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+MemManage_Handler                                 /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+BusFault_Handler                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+UsageFault_Handler                                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+SVC_Handler                                       /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DebugMon_Handler                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+PendSV_Handler                                    /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+WWDG_IRQHandler                                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+PVD_IRQHandler                                    /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+TAMPER_IRQHandler                                 /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+RTC_IRQHandler                                    /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+FLASH_IRQHandler                                  /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+RCC_IRQHandler                                    /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA1_Channel1_IRQHandler                          /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA1_Channel2_IRQHandler                          /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA1_Channel3_IRQHandler                          /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA1_Channel4_IRQHandler                          /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA1_Channel5_IRQHandler                          /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA1_Channel6_IRQHandler                          /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+DMA1_Channel7_IRQHandler                          /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+ADC1_2_IRQHandler                                 /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+USB_HP_CAN1_TX_IRQHandler                         /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+USB_LP_CAN1_RX0_IRQHandler                        /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+CAN1_RX1_IRQHandler                               /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+CAN1_SCE_IRQHandler                               /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+TIM1_BRK_IRQHandler                               /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+TIM1_TRG_COM_IRQHandler                           /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+I2C1_EV_IRQHandler                                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+I2C1_ER_IRQHandler                                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+I2C2_EV_IRQHandler                                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+I2C2_ER_IRQHandler                                /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+SPI1_IRQHandler                                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+SPI2_IRQHandler                                   /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+RTC_Alarm_IRQHandler                              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)
+USBWakeUp_IRQHandler                              /home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/reference/core/core.a(startup_stm32yyxx.S.o)

@@ -1,0 +1,1218 @@
+{
+  "schema": 1,
+  "tag": "f411",
+  "slug": "stm32-nucleo64-nucleo-f411re",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+  "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+  "generatedAt": "2026-11-29T08:23:36.358Z",
+  "cxx": "/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/bin/arm-none-eabi-gcc",
+  "cxxSha256": "a47ae91699d0611c817a166c986df647d56ce57e9162afa6d25385dd1771b204",
+  "argv": [
+    "{{CXX}}",
+    "-mcpu=cortex-m4",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-mthumb",
+    "-Os",
+    "-DNDEBUG",
+    "--specs=nano.specs",
+    "-Wl,--defsym=LD_FLASH_OFFSET=0x0",
+    "-Wl,--defsym=LD_MAX_SIZE=524288",
+    "-Wl,--defsym=LD_MAX_DATA_SIZE=131072",
+    "-Wl,--cref",
+    "-Wl,--check-sections",
+    "-Wl,--gc-sections",
+    "-Wl,--entry=Reset_Handler",
+    "-Wl,--unresolved-symbols=report-all",
+    "-Wl,--warn-common",
+    "-Wl,--default-script=/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/variants/STM32F4xx/F411R(C-E)T/ldscript.ld",
+    "-Wl,--script=/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/system/ldscript.ld",
+    "-Wl,-Map,/home/danish1075/Pictures/wasm-worktrees/stm32/scratch/eeprom-spi/f411/build/eeprom-spi.ino.map",
+    "-Wl,--no-warn-rwx-segments",
+    "-o",
+    "{{BUILD}}/eeprom-spi.ino.elf",
+    "-L/home/danish1075/Pictures/wasm-worktrees/stm32/scratch/eeprom-spi/f411/build",
+    "-Wl,--start-group",
+    "{{BUILD}}/sketch/eeprom-spi.ino.cpp.o",
+    "{{BUILD}}/sketch/requiredLibraries.cpp.o",
+    "{{LIBOBJ}}/stm32_eeprom.c.o",
+    "{{LIBOBJ}}/SPI.cpp.o",
+    "{{LIBOBJ}}/spi_com.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_adc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_adc_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_can.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_ccb.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_cec.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_comp.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_comp_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_cordic.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_crc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_crc_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_cryp.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_cryp_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_dac.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_dac_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_dcache.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_dcmi.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_dcmi_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_dfsdm.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_dfsdm_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_dma.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_dma2d.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_dma_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_dsi.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_dts.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_eth.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_eth_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_exti.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_fdcan.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_firewall.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_flash.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_flash_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_flash_ramfunc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_fmac.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_fmpi2c.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_fmpi2c_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_fmpsmbus.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_fmpsmbus_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_gfxmmu.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_gfxtim.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_gpio.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_gpio_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_gpu2d.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_gtzc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_hash.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_hash_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_hcd.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_hrtim.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_hsem.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_i2c.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_i2c_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_i2s.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_i2s_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_i3c.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_icache.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_ipcc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_irda.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_iwdg.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_jpeg.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_lcd.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_lpawur.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_lptim.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_ltdc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_ltdc_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_mdf.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_mdios.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_mdma.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_mmc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_mmc_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_mrsubg.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_mrsubg_timer.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_nand.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_nor.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_opamp.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_opamp_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_ospi.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_otfdec.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_pccard.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_pcd.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_pcd_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_pka.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_pssi.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_pwr.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_pwr_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_qspi.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_radio.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_radio_timer.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_ramcfg.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_ramecc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_rng.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_rng_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_rtc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_rtc_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_sai.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_sai_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_sd.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_sd_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_sdadc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_sdio.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_sdram.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_smartcard.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_smartcard_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_smbus.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_smbus_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_spdifrx.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_spi.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_spi_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_sram.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_subghz.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_swpmi.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_tsc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_uart_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_usart.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_usart_ex.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_wwdg.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HAL/stm32yyxx_hal_xspi.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/HardwareTimer.cpp.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_adc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_bdma.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_comp.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_cordic.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_crc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_crs.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_dac.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_delayblock.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_dlyb.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_dma.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_dma2d.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_exti.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_fmac.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_fmc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_fmpi2c.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_fsmc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_gpio.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_hrtim.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_i2c.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_i3c.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_icache.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_lcsc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_lpgpio.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_lptim.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_lpuart.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_mdma.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_opamp.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_pka.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_pwr.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_rcc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_rng.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_rtc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_sdmmc.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_spi.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_swpmi.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_system.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_tim.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_ucpd.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_usart.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_usb.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/LL/stm32yyxx_ll_utils.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/new.cpp.o",
+    "{{BUILD}}/libraries/SrcWrapper/stm32/PortNames.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/stm32/analog.cpp.o",
+    "{{BUILD}}/libraries/SrcWrapper/stm32/bootloader.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/stm32/clock.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/stm32/core_callback.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/stm32/dwt.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/stm32/hw_config.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/stm32/interrupt.cpp.o",
+    "{{BUILD}}/libraries/SrcWrapper/stm32/otp.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/stm32/pinmap.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/stm32/stm32_def.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/stm32/system_stm32yyxx.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/stm32/timer.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/stm32/uart.c.o",
+    "{{BUILD}}/libraries/SrcWrapper/syscalls.c.o",
+    "{{BUILD}}/core/PeripheralPins.c.o",
+    "{{BUILD}}/core/PeripheralPins_PYBSTICK26_STD.c.o",
+    "{{BUILD}}/core/generic_clock.c.o",
+    "{{BUILD}}/core/variant_NUCLEO_F411RE.cpp.o",
+    "{{BUILD}}/core/variant_PYBSTICK26_STD.cpp.o",
+    "{{BUILD}}/core/variant_generic.cpp.o",
+    "{{BUILD}}/core/core.a",
+    "-lc",
+    "-Wl,--end-group",
+    "-lm",
+    "-lgcc",
+    "-lstdc++"
+  ],
+  "inputs": [
+    {
+      "rel": "sketch/eeprom-spi.ino.cpp.o",
+      "sha256": "b5930249a6c4e442e377d761ce6401b2abf0d4ecf495a76efcce91723904c6e3",
+      "bytes": 2068
+    },
+    {
+      "rel": "sketch/requiredLibraries.cpp.o",
+      "sha256": "aa9a7b29639024885c4300b4fe830f6717019c71d76dad132054aaa17ead1b0e",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal.c.o",
+      "sha256": "ef3198c87a8746ae362c8382e19a1f586850dac9862468a2e8c0ff1ef26faaeb",
+      "bytes": 6220
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_adc.c.o",
+      "sha256": "f06c0b48b7c934bf05d61f0f0509a2a845df288bca51a5e8be702ef6bd616795",
+      "bytes": 7524
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_adc_ex.c.o",
+      "sha256": "680d6f64c569db3eddb18a5c5169454da52492c401984d064b16fb4676554abc",
+      "bytes": 5596
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_can.c.o",
+      "sha256": "cedbb51933f4d4fbd3605a37575116b7d0bb912179068a385f86e80f1ee41cee",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_ccb.c.o",
+      "sha256": "aa18e672661225beda86c2eb1047bc65a846423116f1575040bc3b224e793029",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_cec.c.o",
+      "sha256": "8c08a64d2858394b79daf3c6c31081ea3e532012f3f4ab1bb03a2ba654f6c9de",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_comp.c.o",
+      "sha256": "026d4e7d2f59efa6cf68aff53b3762c91fd3b08653286d941730da5414644a73",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_comp_ex.c.o",
+      "sha256": "dfa211fa83f505e42008aae9d17eff1af6b6f33675f420fa4c187f9d6983cccf",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_cordic.c.o",
+      "sha256": "e74faea0b2b1779025fc084d044993735dd1c3d1ede85b4d342be273458f79ac",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_cortex.c.o",
+      "sha256": "e6f11f7728bc4fdc817cdd657f7171d7d262911cee0e15a9fd5fcdce7d9c89c4",
+      "bytes": 4696
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_crc.c.o",
+      "sha256": "6fac8aff6ef3010398d395c4266f2fae10ba2d7d54ddb197b8325766833bdfcc",
+      "bytes": 1888
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_crc_ex.c.o",
+      "sha256": "3478e73d713345a27f5967620976910405a2c4eeea93aa07f157d874e5e628c5",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_cryp.c.o",
+      "sha256": "c141ad46ad78f533a301aafa9c34f2df251dbb919151d8124448438b37d76332",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_cryp_ex.c.o",
+      "sha256": "921d24387e1432d6cb07c5b9e49fc398774989747eba116c2a14034b958fe5ce",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_dac.c.o",
+      "sha256": "ec2affdf0db8f7b6ba1de485c02b776196a9897dddde099d43486f3ac631a55b",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_dac_ex.c.o",
+      "sha256": "3f5c7a1a8aed1e7f1f3bc36b6b888933fe84637e27619bc6266e734a0d1ec9d4",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_dcache.c.o",
+      "sha256": "da6466973188b93690693d962c61f83adb8a4d9597492c592afbabf517e3a96c",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_dcmi.c.o",
+      "sha256": "185cc58889c857884f6f4234fbf17b2f7eb83473c7ec7838d19fb6f6d23bb60e",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_dcmi_ex.c.o",
+      "sha256": "bf50c1991cc26332885d8b2be225772cb246653a0fd11bccff2dd9889ef75e7a",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_dfsdm.c.o",
+      "sha256": "62285ee9fe7f231e0c38526426fb70bc7024e25d792fa5864e7e63815d412416",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_dfsdm_ex.c.o",
+      "sha256": "68532295fa4bf74247c16ce68f09c5d769e3e98558f363325186e126221b9518",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_dma.c.o",
+      "sha256": "2b0aa96c2b4415064982ab8beb6f2ab47c0ead698b84f3456dcc2d61c1bfaee3",
+      "bytes": 4736
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_dma2d.c.o",
+      "sha256": "8e4d5f7415371dc4ec032a627c38e0733b7c130aede7730e814093123f74a0b6",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_dma_ex.c.o",
+      "sha256": "086a3e055a74394a31d2570b8900b9fa1ea4228a3835e417c7ea7d8a052208ac",
+      "bytes": 2060
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_dsi.c.o",
+      "sha256": "dcf2b1505b2256d98f9317bf64699a8756409875bda3849c24227785f8d33246",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_dts.c.o",
+      "sha256": "e09f3173fa3d3e5b34ec90cae671f45c08a47edc5702e19dd699e5716d8fd3b7",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_eth.c.o",
+      "sha256": "658694b3ef63c025a1f5e07eece1eae01d898747a738f422696bffd1eeae4b14",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_eth_ex.c.o",
+      "sha256": "5303c8d3500f255bca7e4266926c1146337367cedd01ca99305726b8c180775a",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_exti.c.o",
+      "sha256": "08a0bc6dd1bf7cf3729df2bf74abff7e311164bbf6dcd6ce0f7c95200716ea46",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_fdcan.c.o",
+      "sha256": "01ba80da014761125a026312ce08dbf53709b6e4724ca2e4a8ef2c675d518df6",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_firewall.c.o",
+      "sha256": "c6f934916526b672a56ac23dc05638d7e993d5a2c4b6cb6fc5f7a889b0a9627a",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_flash.c.o",
+      "sha256": "d3a5d3b388418063313db1a3ab74a224bc9e502dd5d3830344c7afde87901937",
+      "bytes": 4832
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_flash_ex.c.o",
+      "sha256": "fa97c3d2a0502247d5f45b8ec715e6ce44e4be4229ad1181e66de5fc74ea0495",
+      "bytes": 3620
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_flash_ramfunc.c.o",
+      "sha256": "66b88bf69262943b0666d97cacd479f38725927b67a1d0839f2762a79755f98a",
+      "bytes": 1328
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_fmac.c.o",
+      "sha256": "2501453e2b4ebb2a393cc662673df48c0533c7582c1f1b84cbba0581b6adcf1a",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_fmpi2c.c.o",
+      "sha256": "39166c4235f2ece170c7481c9a1722b706c685e7506b5aa99f88c6e34ddf12f7",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_fmpi2c_ex.c.o",
+      "sha256": "67dfea33de8d4b51d94f4fad7a3c6a520f7c5e36e65be2bb6f5605180681c2aa",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_fmpsmbus.c.o",
+      "sha256": "f352786852269c9f6236ddea5381dff2612d6b02f9ea3fec2f5eeddd7a2c1a53",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_fmpsmbus_ex.c.o",
+      "sha256": "356d7a99cea3c6cf96d46b5afe1840cff13939df7d7992204ac5bcec182c287f",
+      "bytes": 736
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_gfxmmu.c.o",
+      "sha256": "bfb8f73a37b504a5ab5c7df30f8f23ba72ff6f4ad118a366665676adb479850c",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_gfxtim.c.o",
+      "sha256": "b4cac9c263a3e854a3377aac6a90687fc91a74f78ce4382b2b1ab8cfe6452aee",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_gpio.c.o",
+      "sha256": "2f95c53fdf994bdde631d65e771a083d5b9eceaf1fad9d38dfb415a3ae53970e",
+      "bytes": 2640
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_gpio_ex.c.o",
+      "sha256": "0a04f0069d8ffa8615ee17c0c41a5b90a3fb908e275fdaf061f672b82990f221",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_gpu2d.c.o",
+      "sha256": "af1d6a50e4c3c802a607077587627fbfe7d8bc0a4b73069dde707c0bca01c2b2",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_gtzc.c.o",
+      "sha256": "b2bd4e4490a3163b4e8c74c49682a8a5dbcf7b0dd4e054ae895e922297094b79",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_hash.c.o",
+      "sha256": "517866a1a0a2a605c70210ba28a5c1b8f9fc1fe9683a5235ec09c2a66a88db58",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_hash_ex.c.o",
+      "sha256": "fb5aa5772290824acdfcc567ae1dd43736b82a59b2e39dd76b9cf3827019c796",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_hcd.c.o",
+      "sha256": "ea420e20cea60c5ddb4c32a3b3f2a37f4bbd81875b4a9cd9a90623d4712cdb7c",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_hrtim.c.o",
+      "sha256": "b6cc197e9b1f64153422083a5b5667bf0b1c7563ba1502a3442939055b3a8895",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_hsem.c.o",
+      "sha256": "cbd383120f4fc2db510820a95d39b7e7fcc9a37817a047b9fae19acc939612e8",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_i2c.c.o",
+      "sha256": "1bfc86abf5c39a0540dbda4fbe6685eb894a654fc22665db1e40ff121117e64a",
+      "bytes": 26932
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_i2c_ex.c.o",
+      "sha256": "3863f035497b6e1b133f9e27b98ea4612631ad82caf6996afe71d88aeef56699",
+      "bytes": 1164
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_i2s.c.o",
+      "sha256": "0114bc4e1661ff3d7fef6b111eec7f018b8a62622ff235679e99559912b93aa7",
+      "bytes": 8256
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_i2s_ex.c.o",
+      "sha256": "ed2872408ef635d22b709af9688dfdc6841a8add13096806f61d0f903f702ca9",
+      "bytes": 5156
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_i3c.c.o",
+      "sha256": "eb966095b308fc565f75bc405738296278ec3880c4c0c5c5e1ae8fa20a53274b",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_icache.c.o",
+      "sha256": "afa7e91aa666310060b9590c72ad06ccc4ac72038b702c3397d5433421e783c6",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_ipcc.c.o",
+      "sha256": "f6f4ce8ea02f922a9c59d311a37701f552dfef1ab00ef67d572382444df82ec6",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_irda.c.o",
+      "sha256": "560c17abb9c1490797b67bc6c7b15740a89eedf6e4e299ba7e979fbe7d4e6a1b",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_iwdg.c.o",
+      "sha256": "cd23ad00906f68f0b33479d276753b7842316159f3cae3acf646c2ca319cf043",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_jpeg.c.o",
+      "sha256": "9929523cd6378b76ad490dcd35a28eb080eb6bede11daa9f674815c3be400d64",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_lcd.c.o",
+      "sha256": "8acfd4dcc5adfcc8d9b7eaec7a7ea554436b014dd5fdac2a0f0c27b59cf937cb",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_lpawur.c.o",
+      "sha256": "81d489bfde8d13458c0fa9dfded0141576a2cd42a54639093a7574faf25d3b8d",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_lptim.c.o",
+      "sha256": "92104684b85f9eca1c2e4f2e813106626375f9b3cbf6f2ff061e7ac574fa2df9",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_ltdc.c.o",
+      "sha256": "4c9aa65a59ce1e3c4cf09f784e5c8f4ba3dcb08231e82824d34b6803f5c4855b",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_ltdc_ex.c.o",
+      "sha256": "56142de023093ff1ffc91967dacba7173e9ae925e7e90c2cfcf5febd5adae576",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_mdf.c.o",
+      "sha256": "41518e6ac3a4fd17f5371774e5a51fc18e0bd5a8be6220c313eca49e1b0daa01",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_mdios.c.o",
+      "sha256": "c6790a7ba4424d549bf5165795806c2ccbcd79a89c8f914c61e8a71a5d56d198",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_mdma.c.o",
+      "sha256": "ff07046f797a850ca275ce129d0485d8749810b0a9000ff98951dda72bc37b8b",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_mmc.c.o",
+      "sha256": "5d3f28143708b96e71bae27ea1d29e65690557b7c0e1904286c9e9db112c2d86",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_mmc_ex.c.o",
+      "sha256": "96eaa68a0d9fabe01e5abdb76ef4c4c352aacd8223d2fcf7ff22714ff5592e2d",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_mrsubg.c.o",
+      "sha256": "74690c1fa2ecb67554f42b57dafd8038cee1af477fdbaf04a912cb4f59ec12fe",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_mrsubg_timer.c.o",
+      "sha256": "c2804e4c4cf75267e5a9a4c20608ede5a2c2cf91d7a75b4afef39f29b06f1cc8",
+      "bytes": 736
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_nand.c.o",
+      "sha256": "d5f27ade20b919b3b0efb213e4e5006861d04637dc25a52d92bec0f3589dc55b",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_nor.c.o",
+      "sha256": "9faa5d0422b9cac7e62f3095d2039f0eefcdf74dd42f66417760205acf0a35fb",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_opamp.c.o",
+      "sha256": "dce6a8cbd9df6769825439c621ca60df33ac3092e59dd98e0dcd48216dc308c5",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_opamp_ex.c.o",
+      "sha256": "d06ca1f411e0ee6ec7af857bccf4219bfc635411573942c08ee53b2cccd56215",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_ospi.c.o",
+      "sha256": "25c4f99f15540f4961edfb8e39c5caa5ae6986d6fc40804c0710d92ce2589df2",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_otfdec.c.o",
+      "sha256": "e2376c885e035abc58a7483baf9a68532695979bdb2ad9f4e3276f1a6c72146e",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_pccard.c.o",
+      "sha256": "f393b375aa1592c46c50aeb372a111f7ef6e54f24076ac18c5dddc4674658e3d",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_pcd.c.o",
+      "sha256": "16948f9960b42a51f2d4a72ed0eb3a8215cace9fabf20a87dd201f4527c6f7cd",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_pcd_ex.c.o",
+      "sha256": "3f91887517387c8f419e8dad19db4b83808ac212ae121b1c70246ea58897456b",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_pka.c.o",
+      "sha256": "aa50881195db088407bedae5e90e931f9cc9d6f0e269a1fc860fdacb3c3ee36e",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_pssi.c.o",
+      "sha256": "4d2a3fb26fbcf75e9fa570a749fe92a4d9d6a94497a7f5752e8e7e887cf1f408",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_pwr.c.o",
+      "sha256": "5a5a84b2e968617db565120a8ceba82c97ae54621f882bae98dd4cca21dc99c9",
+      "bytes": 3880
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_pwr_ex.c.o",
+      "sha256": "373fd9e3265fb8aba368528b3125d6fde039ef1cf08ec3f60627efa76dfcd05b",
+      "bytes": 3104
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_qspi.c.o",
+      "sha256": "9fd5dba532ff9f8cee1a39012ff043c943e317b511f0b61dcba095803eca5e6a",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_radio.c.o",
+      "sha256": "abc9c9cf94bded2e31f7ca8d7a1e1c55e0db7a0b634dc1aec2a9e29e42bd237a",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_radio_timer.c.o",
+      "sha256": "3e8f90e3cacc2c416a85fca1a217a94457932b54dcf75d85fc4ef95e3115cb8e",
+      "bytes": 736
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_ramcfg.c.o",
+      "sha256": "4c1e355bb7e4db9ca9a1848b53565ec7a43aa242419637526d7a3d2f0ae8b59f",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_ramecc.c.o",
+      "sha256": "9da31660743321115e2bfb275b758c14a6c6cf3a5b31b66d93ffb52c918d9e3b",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc.c.o",
+      "sha256": "dd82e2df570cf1fd16fea68061000a8067ed257df36d84c1dca12dc0b09e382c",
+      "bytes": 5484
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_rcc_ex.c.o",
+      "sha256": "58b62bf93e3428f62fc6cd1397d98e068af0cb38b705e21c48caec539fa3d7ea",
+      "bytes": 3292
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_rng.c.o",
+      "sha256": "cef2a013a2070ec25122a026f184e125e77b3ba4cadd6f80d1374034af4485c2",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_rng_ex.c.o",
+      "sha256": "63a240073249d8a5b03a0b5d66bb24aa6d0acb581e0c7c8e9b67ec483e5097c5",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_rtc.c.o",
+      "sha256": "f209bad2b545cedb62f2c4aabbacc470aa3287869f0512820f6559a60ad61a1c",
+      "bytes": 7584
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_rtc_ex.c.o",
+      "sha256": "8f8e164a1e7b019934be08772e3bb73705e4d5107781ec9d3587af1be0bc9611",
+      "bytes": 9272
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_sai.c.o",
+      "sha256": "ea8205f34c93108d7eb64f01ce7278bf88b06d4c651e49c4297aa6624d582267",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_sai_ex.c.o",
+      "sha256": "3099fe25b5fb26bae78515d7e5a21a3c635821a3a763968b3977a99794ef63f3",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_sd.c.o",
+      "sha256": "55671fbdf5bc7be5f7edf8ead5344b38edbcc5c3ae9aa115c604b4d99279d619",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_sd_ex.c.o",
+      "sha256": "01f31e6c68df2b793584766dcb02f653f7a5b19a6993de6a6499b19faf52cd1c",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_sdadc.c.o",
+      "sha256": "011d6c2734f678b26ed6ab08df8760038c60683808989f1f3f2abe444b652e0a",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_sdio.c.o",
+      "sha256": "9fb170bd17514d275f38140b5f0798fa253ac63b104837201516396bb28f5422",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_sdram.c.o",
+      "sha256": "2f03a6faf4d08a8883a053e5d710ee4265c05be5f3ed30ceaae45e43a8d1dc65",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_smartcard.c.o",
+      "sha256": "7b3910635dfb52ba32e74d8116ebd4096604f49cada694d9c6471f05075650fb",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_smartcard_ex.c.o",
+      "sha256": "af4599e5410bf13dbe07765f627dabb2a6dbef18d24655064a4b80740dc3404f",
+      "bytes": 736
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_smbus.c.o",
+      "sha256": "715a691a8c01fa3bd3de779c43ad0043c4313ac6e53c7b01a70cf1dab816226b",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_smbus_ex.c.o",
+      "sha256": "72d26d3127674228a58b951092bcd393697ad6aa8633bf688480568770951251",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_spdifrx.c.o",
+      "sha256": "f02dfe844d490fe2e9e9e5bcdb96a963eb1580d4a698c27cf53e03e735b327da",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_spi.c.o",
+      "sha256": "4195b12620ade26fb8085fbc71f19b2ae4f60aa48870b3754d0cea094694d6aa",
+      "bytes": 16680
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_spi_ex.c.o",
+      "sha256": "8dc5718b276776505db65bd3f6f69a033159908f5da4a3e7a48009e1a0ecb3f6",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_sram.c.o",
+      "sha256": "a553877cc9eeeb4c72db2a907817963296b52943c706cc5ee735594d65ee9c9c",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_subghz.c.o",
+      "sha256": "553deaceb2f3a1f20ae6f3205d0beedb20a0578841b17fd4168870ee2df68535",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_swpmi.c.o",
+      "sha256": "6b7f9b950b65ea2081fa5c907390862bbceaef0b418f2076deffd0bb83bacf39",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_tim.c.o",
+      "sha256": "80db189e8ed5cb31b87eacda45e8dce1c4998d51b3c0331bc8d02687360ab782",
+      "bytes": 30672
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_tim_ex.c.o",
+      "sha256": "92f83ba2485582418931cf9d393c7bb54c4a3831c230cc0e18ab77ebd4c730c3",
+      "bytes": 12496
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_tsc.c.o",
+      "sha256": "523f43b3b8e81b97e38369cbd1d8186dc41cda46e65cb7f2f6df24680c59591b",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_uart.c.o",
+      "sha256": "2183be56117e5523d1f45ae165f120ea944a8aa2b931f45a94c9f8ea3247bd63",
+      "bytes": 16752
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_uart_ex.c.o",
+      "sha256": "f864e5ec2f8f19dbd5e6a4383373f6b4995b67f81aa54a48385a2b298523b988",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_usart.c.o",
+      "sha256": "145795c15b8a9b4add219341e1a4f15c907438014dcd9bb3e6fccd597121ba4f",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_usart_ex.c.o",
+      "sha256": "d1c47e95f7ae3d1cac6f7a7ef6c647e16ede9dd7d37cab27cdbc9e88641db4cc",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_wwdg.c.o",
+      "sha256": "6b4307537fe492587ae615b9f10c79f7e1c2bb87ebb9e485d3e26a25ada1ccfe",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HAL/stm32yyxx_hal_xspi.c.o",
+      "sha256": "1727d60c7b88a12c9758bbe716ee8d7d0ffbb783ed40c8e7ce6d1b82887ce0e4",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/HardwareTimer.cpp.o",
+      "sha256": "8cda077811448c863d68837533c08a57488f840c0f06172cc18962d87a8e0c43",
+      "bytes": 21076
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_adc.c.o",
+      "sha256": "f172cc7c70afe76ea375ef6636a670892c73a582f832ed61b30591045bf8fdbe",
+      "bytes": 2580
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_bdma.c.o",
+      "sha256": "a7196d78e312fddc5477d9a3801449cd7c876da13781ad4bb52fd3f83b564207",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_comp.c.o",
+      "sha256": "02e3a7f69c2799f3a616c3da887c293abaf6a2bca78b16e68c1cdae43f7aa7f6",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_cordic.c.o",
+      "sha256": "cd0c91c0a3b3f00e7504026fdeaa7b081a9d8b3ac59b7398c10825cb22b89994",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_crc.c.o",
+      "sha256": "5757997a3b2c4ab7c1747d08be74d303346055aa6335a700a239f662f504b22a",
+      "bytes": 916
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_crs.c.o",
+      "sha256": "db649b6815ac40f05a77d5fa0dbabae2d52805a9a3467bbe5520d43d7127c5cb",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_dac.c.o",
+      "sha256": "c16d9bedd8d9a1c09944686da8767cf78162a33e4863a8a01707720fbf547785",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_delayblock.c.o",
+      "sha256": "167a7fc08e1afc78c9e5bf4c3058b0131eb1e7243f88def935f0629a79c1cd4d",
+      "bytes": 732
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_dlyb.c.o",
+      "sha256": "7c8bb73cf614305bce90c8917f79632e5dd59d301a3d0e97301cf8587643aede",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_dma.c.o",
+      "sha256": "96d1fd2cbd1a1dc5971b51049f19a6d6eec3ab305ca6a48783b582afd135039b",
+      "bytes": 1940
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_dma2d.c.o",
+      "sha256": "04fd2d29ddc6e7fb02c4e88195a984ef90f972e69c49eb7e3da340a7a1ba68db",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_exti.c.o",
+      "sha256": "84b1176675f0bcb1b02ca505c0aa8e91e79f9dbd3749be51cd0c3c1d5c192fd7",
+      "bytes": 1348
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_fmac.c.o",
+      "sha256": "a5d273c77462b36aa02e3f4d9ced4dc5d3ac461b43d32795a511b6e70ef8b6b2",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_fmc.c.o",
+      "sha256": "d392ae5082651c3e277d3529d9b2411b878efe3ee658406a9ef1dafec6efaff5",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_fmpi2c.c.o",
+      "sha256": "451cca9503c0a5ea9c91be01b8be4bc037e1b3c8b0eeab48f36f7edf3dc1839a",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_fsmc.c.o",
+      "sha256": "18d09b2e0038d675f42908c04ff59ff487a9108200b76baaf8d90424e62b9529",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_gpio.c.o",
+      "sha256": "1d7e0b996e6700235721796a938cd492fcc700f1d085554a3d945dcde9919231",
+      "bytes": 1644
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_hrtim.c.o",
+      "sha256": "20ed5314901816de234412d6fa8441cf5222d0cea91f63e565155343a2383ec6",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_i2c.c.o",
+      "sha256": "44709f44bc90d7a448c28cbdb5aca17380131f51c9e80b9f3ea61bc4f7054775",
+      "bytes": 1600
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_i3c.c.o",
+      "sha256": "9b74d0ec225d4a9fa75e4701a49de099244ab67dcc797759ca633466d2580cf4",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_icache.c.o",
+      "sha256": "b3ab4a4ac64de3ab80677d4c8e8b9c2919749e0871d34d45975b4f690c298ca6",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_lcsc.c.o",
+      "sha256": "656cec40548cbb6341defc67cc525e3ccfd1c9c6ad855773ede4edeb997d6c4d",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_lpgpio.c.o",
+      "sha256": "a70e9c3886d434ff43f5f15597dc5185746ed1a6de9b6e1a132138cc0b613f1f",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_lptim.c.o",
+      "sha256": "47ea669891aa147302278f5e229c9a950bfcaaf960d4edb9d418111ed6e9e30e",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_lpuart.c.o",
+      "sha256": "8219c3da6f31ec9b4b3d41c51c5b5447c9689a2b94cf7aae97b8ece2a2de57fb",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_mdma.c.o",
+      "sha256": "a2882dae5d729c9d61e52591b1714ba6038c5af5deb86aa3d10d9e2f9c7c1784",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_opamp.c.o",
+      "sha256": "2b82f86b0a3bfa11b1fe36dddd135bc414feeee510f9875c085aabc07b67708f",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_pka.c.o",
+      "sha256": "8b030b01581eba405c6ab402045749703b1e1585a5d7bba1ce8c9287106fa3f3",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_pwr.c.o",
+      "sha256": "59e9f6a1c05addd3715a69f88897c51ce185f2cc9ee5c6206fee797902438866",
+      "bytes": 900
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_rcc.c.o",
+      "sha256": "8c26794454401bcda02db5560b52c9ec5ad7e3fb4c96ad8dce5b7b0296274370",
+      "bytes": 3684
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_rng.c.o",
+      "sha256": "700765dfdb3eda2c75b334d9d959adbadec0d1bff944e16c71871d7f77869a63",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_rtc.c.o",
+      "sha256": "c5eaafea9444f10241e32595ed07c0558907644603bede63444ed08ab01170c9",
+      "bytes": 4092
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_sdmmc.c.o",
+      "sha256": "5cf96ebb83759aa0b0b73d5af06379a260e0d4b36d5e708abf3d4643d853dbf9",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_spi.c.o",
+      "sha256": "c4ecaed4b81c1484694e4163504c16f3fa677cfc26f46d15802d10a17ce003bf",
+      "bytes": 2444
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_swpmi.c.o",
+      "sha256": "4a71a8fabdb5a325155f291020db55c89c691a7d792a02314df1e959ff775cbf",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_system.c.o",
+      "sha256": "86ba8bc159b055765d2e808fdeac64d600b67dc7a204ae4ae72a09404644a3af",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_tim.c.o",
+      "sha256": "9be8b30e04aa7efd745e86c126ed7d2f5c43e65e5a232bc5505d2504be1ff180",
+      "bytes": 3840
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_ucpd.c.o",
+      "sha256": "0d2869e31963d1db08a05f7de75e7b6636b505522a3cc4cd3e1d1095ab1aa145",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_usart.c.o",
+      "sha256": "4ae190c783c70b4d79b21f21566997cb3adeaf93e5d30de232793e9df993651a",
+      "bytes": 1988
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_usb.c.o",
+      "sha256": "0f75fac736b8e200dfc57a55b96e38c5556ae333ef242e2019724b55afa55a03",
+      "bytes": 728
+    },
+    {
+      "rel": "libraries/SrcWrapper/LL/stm32yyxx_ll_utils.c.o",
+      "sha256": "32ab7b8893f9923af76771b62dfb3df2ec6241d63cd003b644c258f2e5d92f82",
+      "bytes": 2916
+    },
+    {
+      "rel": "libraries/SrcWrapper/new.cpp.o",
+      "sha256": "98bbee918ab1ff37ae49889b1a19f92937d2b0ba5bce1f35a889804f8e7f1d4a",
+      "bytes": 1748
+    },
+    {
+      "rel": "libraries/SrcWrapper/stm32/PortNames.c.o",
+      "sha256": "4039e41a62a078c34b3ec6542017c231cfb13f66d257bc0cb5f0cf26ce71eeeb",
+      "bytes": 1260
+    },
+    {
+      "rel": "libraries/SrcWrapper/stm32/analog.cpp.o",
+      "sha256": "5dfe5981ce1a03c4fdc2ff6b2cdb960af26892abacf831a76ab177e2bc9fbd18",
+      "bytes": 4284
+    },
+    {
+      "rel": "libraries/SrcWrapper/stm32/bootloader.c.o",
+      "sha256": "0a2f857ab8580bc4444a7d54ec530f57a13d6b0ded05b19659eed9c304b008da",
+      "bytes": 720
+    },
+    {
+      "rel": "libraries/SrcWrapper/stm32/clock.c.o",
+      "sha256": "4bee5eedab2e235653d55da83c3be9f0335a274af57daa6624a757cc5226f7e6",
+      "bytes": 2500
+    },
+    {
+      "rel": "libraries/SrcWrapper/stm32/core_callback.c.o",
+      "sha256": "56166da6b7571cee796c12caae292ca1b36d4f224689472ed778d32bc018324d",
+      "bytes": 724
+    },
+    {
+      "rel": "libraries/SrcWrapper/stm32/dwt.c.o",
+      "sha256": "e6f23af6874fa2f88e20fc8d0c66995b81977c8582cb8b9786afb6e6cd7365b9",
+      "bytes": 1024
+    },
+    {
+      "rel": "libraries/SrcWrapper/stm32/hw_config.c.o",
+      "sha256": "195a176692f909a55f09af29ddf3ed0681588bd35535a581f6ff5928dd1a7ea5",
+      "bytes": 1300
+    },
+    {
+      "rel": "libraries/SrcWrapper/stm32/interrupt.cpp.o",
+      "sha256": "2dc79515a9910873e8cecded839e9c9130cb5ad8b0a735466b4ce30343701199",
+      "bytes": 6664
+    },
+    {
+      "rel": "libraries/SrcWrapper/stm32/otp.c.o",
+      "sha256": "39b35051b9ad30e238870dcc53f3c83934be65dd6fe80d0159a837a185ba70e9",
+      "bytes": 712
+    },
+    {
+      "rel": "libraries/SrcWrapper/stm32/pinmap.c.o",
+      "sha256": "9bc267ffcbbea8db8b3c9f8cef8a51bb5b4e33a2720ebf532781495a6bad99c5",
+      "bytes": 3180
+    },
+    {
+      "rel": "libraries/SrcWrapper/stm32/stm32_def.c.o",
+      "sha256": "d813589d917b6ed25258622da0aef3ac3162fa34930d914105a4713d01446af8",
+      "bytes": 720
+    },
+    {
+      "rel": "libraries/SrcWrapper/stm32/system_stm32yyxx.c.o",
+      "sha256": "9f6709521ec0911987a60eb2a1c987b144e13725ea6edb5c73fb69b3a2059da3",
+      "bytes": 1636
+    },
+    {
+      "rel": "libraries/SrcWrapper/stm32/timer.c.o",
+      "sha256": "00354b2ac576d7ee17093246498ee09d626ccf8af98a5d9da88ecb3a4e93840d",
+      "bytes": 4096
+    },
+    {
+      "rel": "libraries/SrcWrapper/stm32/uart.c.o",
+      "sha256": "10c71e38da4ca11278592b4d891de3916bc96c8b0c8941e151447131a2b20594",
+      "bytes": 7632
+    },
+    {
+      "rel": "libraries/SrcWrapper/syscalls.c.o",
+      "sha256": "135c16de33f9ccfa4c01fda7e584f1314cc740372f201a2c26fe17303a97ea5b",
+      "bytes": 2240
+    },
+    {
+      "rel": "core/PeripheralPins.c.o",
+      "sha256": "6b02ce427ec217e20bdb86456ab4fc8ad04ceb9317ea98bc0c1fff9b8e865465",
+      "bytes": 4108
+    },
+    {
+      "rel": "core/PeripheralPins_PYBSTICK26_STD.c.o",
+      "sha256": "b92304eb0e938468e8a007c32a461f84724e6daaabb1c5ef3404218a149b697b",
+      "bytes": 740
+    },
+    {
+      "rel": "core/generic_clock.c.o",
+      "sha256": "9312fb5ecf56a23a74ca6e4d7a50e6aa645731953c8c81243e422ec084d8cc54",
+      "bytes": 724
+    },
+    {
+      "rel": "core/variant_NUCLEO_F411RE.cpp.o",
+      "sha256": "053b2fceaa2e3bdcac7c17bd558549747076b1bbf884d528073d8f4d27531f2f",
+      "bytes": 1724
+    },
+    {
+      "rel": "core/variant_PYBSTICK26_STD.cpp.o",
+      "sha256": "610de0743443ce1e9e4d3e969737824c15c67f4e338f4be6cc0860361e854324",
+      "bytes": 736
+    },
+    {
+      "rel": "core/variant_generic.cpp.o",
+      "sha256": "8706e4644fbccae35cbf3c61af1b64f4ecaf54b95359dbf908ba8e9093086427",
+      "bytes": 728
+    },
+    {
+      "rel": "core/core.a",
+      "sha256": "9d54549a765c5e0898301d5a865e001b50e86cf1f3eaa92afc01278648d3de01",
+      "bytes": 105524
+    }
+  ],
+  "libObjectTokens": [
+    {
+      "rel": "libraries/EEPROM/utility/stm32_eeprom.c.o",
+      "token": "{{LIBOBJ}}/stm32_eeprom.c.o"
+    },
+    {
+      "rel": "libraries/SPI/SPI.cpp.o",
+      "token": "{{LIBOBJ}}/SPI.cpp.o"
+    },
+    {
+      "rel": "libraries/SPI/utility/spi_com.c.o",
+      "token": "{{LIBOBJ}}/spi_com.c.o"
+    }
+  ],
+  "referenceLibraryObjects": [
+    {
+      "source": "/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/EEPROM/src/utility/stm32_eeprom.c",
+      "rel": "libraries/EEPROM/utility/stm32_eeprom.c.o",
+      "name": "stm32_eeprom.c.o",
+      "sha256": "893b6549f637581653d5f95ad78ba8ddbe7208bc1855d9180972d9106127714c",
+      "bytes": 2460
+    }
+  ],
+  "reference": {
+    "mapSha256": "30eb9822e94d5cdb1901e9ce48c3190a10783fc7d55d33841e6e97b5d02abca1",
+    "elfSha256": "e882a1c8a718e625e0acca7d1732f660839b5caed9e4b9b56b2e8ddda534b392",
+    "elfBytes": 39504,
+    "sketchSha256": "1a41ebc055389c0fc52dc98bbfa53cfe5961ae0f7f318bb49e0ce494125de934",
+    "compileCommandsSha256": "c6986283fd410cb15b26e80d38111f07fcdc9d83ac58b9502557d2a1811fe449",
+    "compileCommandsCanonicalSha256": "84a8c22982f4e5d7f042918e09cdd4079b6ed5624fd2d7e3bb8a024e5d1be6df",
+    "undefinedBeforeFix": [
+      "eeprom_write_byte",
+      "eeprom_read_byte"
+    ]
+  },
+  "canary": "#include <EEPROM.h>\n#include <SPI.h>\nvoid setup() {\n  Serial.begin(9600);\n#if defined(ARDUINO_ARCH_ESP32) || defined(ARDUINO_ARCH_RP2040)\n  EEPROM.begin(64);\n#endif\n  EEPROM.write(0, 0xA5);\n  uint8_t stored = EEPROM.read(0);\n  SPI.begin();\n  uint8_t back = SPI.transfer(stored);\n  SPI.end();\n#if defined(ARDUINO_ARCH_ESP32) || defined(ARDUINO_ARCH_RP2040)\n  EEPROM.commit();\n#endif\n  Serial.print(\"eeprom=\"); Serial.println(stored);\n  Serial.print(\"spi=\"); Serial.println(back);\n}\nvoid loop() { delay(1000); }",
+  "note": "Real arduino-cli 1.5.1 / core 2.12.0 build of the verbatim eeprom-spi sketch. argv is verbatim from --verbose with only build-dir paths tokenised. No flag is hand-written, no object fabricated."
+}

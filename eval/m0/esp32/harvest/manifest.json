@@ -1,0 +1,674 @@
+{
+  "schema": 1,
+  "kind": "core-pack-harvest-skeleton",
+  "family": "esp32",
+  "fqbn": "esp32:esp32:esp32",
+  "coreVersion": "3.3.10",
+  "arduinoCli": "1.5.1",
+  "coreRoot": "/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10",
+  "gccToolchain": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601",
+  "idfLibs": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10",
+  "buildPath": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference",
+  "flagsHash": "05fc37d818fdfbedcd4ddd581dcfa240e7550fa55e7c91c566da772be554356a",
+  "abiFlags": [
+    "-Os",
+    "-fdata-sections",
+    "-fexceptions",
+    "-ffunction-sections",
+    "-fno-builtin-bzero",
+    "-fno-builtin-memcpy",
+    "-fno-builtin-memset",
+    "-fno-jump-tables",
+    "-fno-rtti",
+    "-fstack-protector",
+    "-fstrict-volatile-bitfields",
+    "-fuse-cxa-atexit",
+    "-mdisable-hardware-atomics",
+    "-mfix-esp32-psram-cache-issue",
+    "-mfix-esp32-psram-cache-strategy=memw",
+    "-mlongcalls",
+    "-std=gnu++2a"
+  ],
+  "abiDefineCount": 38,
+  "core": {
+    "archive": {
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/core/core.a",
+      "bytes": 2756438,
+      "sha256": "29ee9a784eaf98b24c6f1dc8f6595889c75b8b6a3b61d91581ee304f46c45db1"
+    },
+    "objectCount": 59,
+    "objects": [
+      "ColorFormat.c.o",
+      "Esp.cpp.o",
+      "FirmwareMSC.cpp.o",
+      "FunctionalInterrupt.cpp.o",
+      "HEXBuilder.cpp.o",
+      "HWCDC.cpp.o",
+      "HardwareSerial.cpp.o",
+      "HashBuilder.cpp.o",
+      "IPAddress.cpp.o",
+      "MD5Builder.cpp.o",
+      "MacAddress.cpp.o",
+      "Print.cpp.o",
+      "Stream.cpp.o",
+      "StreamString.cpp.o",
+      "StringUtils.cpp.o",
+      "Tone.cpp.o",
+      "USB.cpp.o",
+      "USBCDC.cpp.o",
+      "USBMSC.cpp.o",
+      "WMath.cpp.o",
+      "WString.cpp.o",
+      "base64.cpp.o",
+      "cbuf.cpp.o",
+      "chip-debug-report.cpp.o",
+      "esp32-hal-adc.c.o",
+      "esp32-hal-bt.c.o",
+      "esp32-hal-cpu.c.o",
+      "esp32-hal-dac.c.o",
+      "esp32-hal-gpio.c.o",
+      "esp32-hal-hosted.c.o",
+      "esp32-hal-i2c-ng.c.o",
+      "esp32-hal-i2c-slave.c.o",
+      "esp32-hal-i2c.c.o",
+      "esp32-hal-ldo.c.o",
+      "esp32-hal-ledc.c.o",
+      "esp32-hal-log-wrapper.c.o",
+      "esp32-hal-matrix.c.o",
+      "esp32-hal-misc.c.o",
+      "esp32-hal-periman.c.o",
+      "esp32-hal-psram.c.o",
+      "esp32-hal-rgb-led.c.o",
+      "esp32-hal-rmt.c.o",
+      "esp32-hal-sigmadelta.c.o",
+      "esp32-hal-spi.c.o",
+      "esp32-hal-time.c.o",
+      "esp32-hal-timer.c.o",
+      "esp32-hal-tinyusb.c.o",
+      "esp32-hal-touch-ng.c.o",
+      "esp32-hal-touch.c.o",
+      "esp32-hal-uart.c.o",
+      "firmware_msc_fat.c.o",
+      "freertos_stats.cpp.o",
+      "idf_openthread_mpool_wrapper.c.o",
+      "cdecode.c.o",
+      "cencode.c.o",
+      "main.cpp.o",
+      "stdlib_noniso.c.o",
+      "wiring_pulse.c.o",
+      "wiring_shift.c.o"
+    ]
+  },
+  "idf": {
+    "directory": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib",
+    "archivesTotal": 141,
+    "archivesTotalBytes": 117671559,
+    "contributingCount": 57,
+    "contributingArchiveFilter": "basenames matching /([A-Za-z0-9_+.-]+\\.a)\\(/ in sketch.ino.map, lib* only",
+    "contributingArchives": [
+      {
+        "name": "libapp_update.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libapp_update.a",
+        "bytes": 133162,
+        "sha256": "1262088438c12b8ae4c73709dc5918005f6da0c85842dae5d7b305f2cd1d14cb"
+      },
+      {
+        "name": "libbootloader_support.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libbootloader_support.a",
+        "bytes": 570138,
+        "sha256": "e2eaae324822c370ca60079f7e8fc8b9ddca28d0d7bd6cdef4a323f1c9609afe"
+      },
+      {
+        "name": "libbt.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libbt.a",
+        "bytes": 5565516,
+        "sha256": "d500529efd1d391492a4e5798f39f722e3bf0bbc359ff7c819bce56b1ca7141f"
+      },
+      {
+        "name": "libbtdm_app.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/ld/libbtdm_app.a",
+        "bytes": 866058,
+        "sha256": "bfa8a139b8c405090646e71914880d7979c876e9ade375f007f4bd2779c45007"
+      },
+      {
+        "name": "libc.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/xtensa-esp-elf/lib/esp32/libc.a",
+        "bytes": 8881268,
+        "sha256": "c98afb06753b8e70feedcd692d3f9300c7c0c28cde994e9f145c216e8fc88c09"
+      },
+      {
+        "name": "libcoexist.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libcoexist.a",
+        "bytes": 124522,
+        "sha256": "d86f9352f4b21f59bfb8bafccb962eae1c074451be1e64525b2a81729a6d61b4"
+      },
+      {
+        "name": "libcore.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libcore.a",
+        "bytes": 4876,
+        "sha256": "1de00e97e876d47180322ba0f802fc6aec40019b093d16fcdfead87859bb3d53"
+      },
+      {
+        "name": "libcxx.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libcxx.a",
+        "bytes": 55326,
+        "sha256": "14997a27d3c137f1f5396b34e7543bad19a6dc3bff5aee242d810054bad94622"
+      },
+      {
+        "name": "libefuse.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libefuse.a",
+        "bytes": 331146,
+        "sha256": "6bebd2458b432e465fe191ed6028a2477ce2096c3c8eccd49af967a8475de293"
+      },
+      {
+        "name": "libesp_app_format.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_app_format.a",
+        "bytes": 14632,
+        "sha256": "1a951fce6382a6837a7184bcffc9f88b0c64775670915387ad1295d6f46a7f04"
+      },
+      {
+        "name": "libesp_coex.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_coex.a",
+        "bytes": 58244,
+        "sha256": "9afef7e4a11d4e3e72c682947e6fb4ae1b62e87940c4b382802777307925b1cb"
+      },
+      {
+        "name": "libesp_common.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_common.a",
+        "bytes": 25402,
+        "sha256": "2c23d3f8034fddfa303234114b627542f40888a204825201d2ad6d75ba045869"
+      },
+      {
+        "name": "libesp_driver_gpio.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_gpio.a",
+        "bytes": 374764,
+        "sha256": "0f0102c486369eb353c9c3e793122a3d23b7eb8567c73ec62c58a6aa33112338"
+      },
+      {
+        "name": "libesp_driver_spi.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_spi.a",
+        "bytes": 455340,
+        "sha256": "78d2738cbb1aa696222a387da54dae31d84c012cc410bf29cb7b28ab91f0e639"
+      },
+      {
+        "name": "libesp_driver_uart.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_uart.a",
+        "bytes": 536908,
+        "sha256": "d70b37e413bf9f2b2797c5995222eb692dc5cd1893d76c8b1894ce8a0de6041e"
+      },
+      {
+        "name": "libesp_event.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_event.a",
+        "bytes": 149272,
+        "sha256": "5759359624d07d1ece8d16cd376499b32c0227063e1e5c359281d4d8435dd183"
+      },
+      {
+        "name": "libesp_hw_support.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_hw_support.a",
+        "bytes": 1554852,
+        "sha256": "21322b32601f5d63765a20fb8045cd53676f1f6b2f37098800d699b082e117fd"
+      },
+      {
+        "name": "libesp_mm.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_mm.a",
+        "bytes": 201938,
+        "sha256": "0baf1fcd14621085ec5db8f778ffa067214daaa57d1ad2d61e0f0582e5306787"
+      },
+      {
+        "name": "libesp_partition.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_partition.a",
+        "bytes": 112334,
+        "sha256": "c9cec9fd62864634ad9cbe414b90b76c5d2d53705709d24d88cb51a732d48dc5"
+      },
+      {
+        "name": "libesp_phy.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_phy.a",
+        "bytes": 152240,
+        "sha256": "0d2ea5a1114d884d9ccd4d77f8b0b2c28a8906c07e6a993521e4c6fb1c8ad053"
+      },
+      {
+        "name": "libesp_psram.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_psram.a",
+        "bytes": 262446,
+        "sha256": "4e5abf4ea7ffd7898fcabf1d52f527f9b912c8a28b6ef5c3795fea0a66aa8c5f"
+      },
+      {
+        "name": "libesp_ringbuf.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_ringbuf.a",
+        "bytes": 148678,
+        "sha256": "da7f6eb1a5c9b374b45c9d64aafa92a064d0f4f8c93a89783dc047032bdf9796"
+      },
+      {
+        "name": "libesp_rom.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_rom.a",
+        "bytes": 149806,
+        "sha256": "40d2e098d20a3990fcd9cf456455d1b1d3d741aa61e762e10d39c7bd83e960c4"
+      },
+      {
+        "name": "libesp_security.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_security.a",
+        "bytes": 27746,
+        "sha256": "fdef8a4b270c2b8483e9c4f739592375e5afbc9981f78417a9149605643dc21a"
+      },
+      {
+        "name": "libesp_system.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_system.a",
+        "bytes": 979492,
+        "sha256": "0b67c7aea56c5d46f57ad890300eb9c52024f59b9b1671884a21e3209f3ead8b"
+      },
+      {
+        "name": "libesp_timer.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_timer.a",
+        "bytes": 178840,
+        "sha256": "bdb45e7818573980b75ae0d92df6e46be64840582a5b21caba418201eaf25754"
+      },
+      {
+        "name": "libesp_vfs_console.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_vfs_console.a",
+        "bytes": 45156,
+        "sha256": "4e4d8ab6184bac5be79885a402d7c529d3c6dc3580358f3e5133380169ef94a6"
+      },
+      {
+        "name": "libesp_wifi.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_wifi.a",
+        "bytes": 354420,
+        "sha256": "340d9319360baac3516d84eb9ae3e6062440694476620bf4c77b861e56d93fe5"
+      },
+      {
+        "name": "libespcoredump.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libespcoredump.a",
+        "bytes": 327602,
+        "sha256": "7c68d57bd28d79d7a1ce4b763bf23540ca84b58b102f83fb529b31d477e2dac1"
+      },
+      {
+        "name": "libespnow.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libespnow.a",
+        "bytes": 65572,
+        "sha256": "e01f602b50f77cb076c86fb2e1792947e09e5a486a7b2d92138cc654739511b6"
+      },
+      {
+        "name": "libespressif__esp_diagnostics.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libespressif__esp_diagnostics.a",
+        "bytes": 289062,
+        "sha256": "c5327fafc492cfc644eb8e1c976d8c7175697dff2f9a0e95d4f939fad08073b6"
+      },
+      {
+        "name": "libfreertos.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libfreertos.a",
+        "bytes": 914910,
+        "sha256": "ea315b45e4c6b07ca142d4b3367b831b071ad04ad27870893c08b8d5ce9f4cde"
+      },
+      {
+        "name": "libgcc.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/lib/gcc/xtensa-esp-elf/14.2.0/esp32/libgcc.a",
+        "bytes": 688150,
+        "sha256": "68987016e378c417ebf5f05aeaf6f509740263d8f5c1e6d415499c255ba7cd78"
+      },
+      {
+        "name": "libhal.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libhal.a",
+        "bytes": 1830380,
+        "sha256": "a4bf963c0e3021cee799fb6cc960c6c37bac63aebe195d1ec4b38e35048f731b"
+      },
+      {
+        "name": "libheap.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libheap.a",
+        "bytes": 627282,
+        "sha256": "6f2ece0c4b114627e09ba0b7a241b8ebc962d1965f07d306160713f0bf0ab937"
+      },
+      {
+        "name": "liblog.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/liblog.a",
+        "bytes": 170532,
+        "sha256": "dc0bf6ad799eff0bb6243331f0d16475a671b048c441fda0d8398af2ee8607bc"
+      },
+      {
+        "name": "liblwip.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/liblwip.a",
+        "bytes": 4188356,
+        "sha256": "2ca18834f0d5368c550c61bfca626f922d48f309e9d14c408999d4f7170af902"
+      },
+      {
+        "name": "libmbedcrypto.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libmbedcrypto.a",
+        "bytes": 4820116,
+        "sha256": "d228c30651ce4b5d6469ca5a541fc8773e415eb88086b138db436911691af685"
+      },
+      {
+        "name": "libmbedtls.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libmbedtls.a",
+        "bytes": 122388,
+        "sha256": "eccc54fded2f06d71317ac718b15235b95f120658b3c9e13b3e36665d83754b9"
+      },
+      {
+        "name": "libmbedtls_2.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libmbedtls_2.a",
+        "bytes": 1391588,
+        "sha256": "2c9ad6db0f6ef8705cfeaf23b826d0d8dc08fca8b5e8909b3f14669fc6acb433"
+      },
+      {
+        "name": "libmbedx509.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libmbedx509.a",
+        "bytes": 679142,
+        "sha256": "998c4c9d76d38064447d0134dec84161cbc4c1d592a079f293008c40c7260799"
+      },
+      {
+        "name": "libmesh.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libmesh.a",
+        "bytes": 1005348,
+        "sha256": "d66d9301753c22b3ed42b00a6f7651abf3bfc96d8eb36e757d981176345461fd"
+      },
+      {
+        "name": "libnet80211.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libnet80211.a",
+        "bytes": 1555349,
+        "sha256": "39c06f8aaf66cc798a85cec3f8bbcc3db7e607f6f597c617a7307f641ea8578b"
+      },
+      {
+        "name": "libnewlib.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libnewlib.a",
+        "bytes": 731592,
+        "sha256": "11062af505fe88adcebb3fe5b404c47f6fd9e1fc6c37d43990cc153f33a02bcb"
+      },
+      {
+        "name": "libnvs_flash.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libnvs_flash.a",
+        "bytes": 1616320,
+        "sha256": "6df0c76bc582da663fa20829165440ef81f7c15ff4c6486d571d21261f9c2777"
+      },
+      {
+        "name": "libnvs_sec_provider.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libnvs_sec_provider.a",
+        "bytes": 6782,
+        "sha256": "b14a7bb150457a8cae713bd0b6ea2da660fd6baf11f104c2abb4fa93ef9a3931"
+      },
+      {
+        "name": "libphy.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/ld/libphy.a",
+        "bytes": 864848,
+        "sha256": "c2521071695734afa8f6f1ca3d3b604a1d08dd63fe52060449a11cfe8bac5740"
+      },
+      {
+        "name": "libpp.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libpp.a",
+        "bytes": 626812,
+        "sha256": "538ce39f092887ec8640d14d0d69ef4803d86b9cf83c685c4eb8c0326a99764c"
+      },
+      {
+        "name": "libpthread.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libpthread.a",
+        "bytes": 224296,
+        "sha256": "539577631185866cb231f32aca08f94f9acc8b8a13b32246159586bde1bc9f9a"
+      },
+      {
+        "name": "librtc.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/ld/librtc.a",
+        "bytes": 297160,
+        "sha256": "e3411aeeb48d1da8acd304808290196baa0d6a2397db1a0c7741abee85dade61"
+      },
+      {
+        "name": "libsoc.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libsoc.a",
+        "bytes": 198502,
+        "sha256": "dcf6fba286307e3fec50020ccfdb0cd35435e0fad55f7663e47dcebb46748cb6"
+      },
+      {
+        "name": "libspi_flash.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/qio_qspi/libspi_flash.a",
+        "bytes": 743288,
+        "sha256": "6a6299db3dcf766d9dde025633c4b6a5bf62bdfcc68d3f8a94478a25a821220e"
+      },
+      {
+        "name": "libstdc++.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/xtensa-esp-elf/lib/esp32/libstdc++.a",
+        "bytes": 30962752,
+        "sha256": "f8cdf67ee5b19952e2fddb4587d13615be2c04663da60cd008160f5aadfc51e0"
+      },
+      {
+        "name": "libvfs.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libvfs.a",
+        "bytes": 446466,
+        "sha256": "7df8a75edab36d223fa15a7e0326fca790cf31c6b59ec6e3061c433891ee2f20"
+      },
+      {
+        "name": "libwpa_supplicant.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libwpa_supplicant.a",
+        "bytes": 4662062,
+        "sha256": "83461a5ff83775fe8cefedab6fe7bfad0f9e8aabb87195728af03651be925d4b"
+      },
+      {
+        "name": "libxt_hal.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libxt_hal.a",
+        "bytes": 462242,
+        "sha256": "8ccf843aac8fd0b4aa2c90f022f52cf8f867aabe34436cd1d41f50ddf72c19e2"
+      },
+      {
+        "name": "libxtensa.a",
+        "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libxtensa.a",
+        "bytes": 68022,
+        "sha256": "f0fb114d8697b0078f848155dc4544ad33e3b8a106a888a6f9fac3db82833d5d"
+      }
+    ]
+  },
+  "mandatorySyslibs": [
+    {
+      "name": "libgcc.a",
+      "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/lib/gcc/xtensa-esp-elf/14.2.0/esp32/libgcc.a",
+      "bytes": 688150,
+      "sha256": "68987016e378c417ebf5f05aeaf6f509740263d8f5c1e6d415499c255ba7cd78"
+    },
+    {
+      "name": "libc.a",
+      "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/xtensa-esp-elf/lib/esp32/libc.a",
+      "bytes": 8881268,
+      "sha256": "c98afb06753b8e70feedcd692d3f9300c7c0c28cde994e9f145c216e8fc88c09"
+    },
+    {
+      "name": "libm.a",
+      "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/xtensa-esp-elf/lib/esp32/libm.a",
+      "bytes": 2726438,
+      "sha256": "5b4ad094f2c1dccda37b8b8e85c31973150e3f464fcb07198e91db002462973e"
+    },
+    {
+      "name": "libstdc++.a",
+      "path": "/home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/xtensa-esp-elf/lib/esp32/libstdc++.a",
+      "bytes": 30962752,
+      "sha256": "f8cdf67ee5b19952e2fddb4587d13615be2c04663da60cd008160f5aadfc51e0"
+    }
+  ],
+  "linkerScripts": [
+    {
+      "name": "esp32.peripherals.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/esp32.peripherals.ld",
+      "bytes": 1272,
+      "sha256": "66872fcfebd015b6d297fafa6741d5aaba68683f654804d95ca29245f8c157db"
+    },
+    {
+      "name": "esp32.rom.api.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/esp32.rom.api.ld",
+      "bytes": 2942,
+      "sha256": "e0438d826affdb8a0b62d0e8d448fa36c598647eff068b5f668e0ba9a2a055d4"
+    },
+    {
+      "name": "esp32.rom.eco3.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/esp32.rom.eco3.ld",
+      "bytes": 385,
+      "sha256": "f4cd1c4e71f49ca72517b9375c4bcddcc4aa08e88ac7e308bca38ec61081c5ec"
+    },
+    {
+      "name": "esp32.rom.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/esp32.rom.ld",
+      "bytes": 76056,
+      "sha256": "88fdbcaf022737dbbca67b56c35433f768d2751ae19aafde093de0e36edb5ba8"
+    },
+    {
+      "name": "esp32.rom.libc-funcs.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/esp32.rom.libc-funcs.ld",
+      "bytes": 1813,
+      "sha256": "39313a44dc1aaed03907eaa2d1800b5ff6a5e4a86b7bc54fee2cfae10a77de72"
+    },
+    {
+      "name": "esp32.rom.libgcc.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/esp32.rom.libgcc.ld",
+      "bytes": 2420,
+      "sha256": "fde777f43fddcc8594b56745b79af404c2fb10fc9256c10a093fb4d51a361eb2"
+    },
+    {
+      "name": "esp32.rom.newlib-data.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/esp32.rom.newlib-data.ld",
+      "bytes": 909,
+      "sha256": "48fe1ea1c4d258d10f0c47573cb82c6ebd429d86ad324b866eb9de2afa76eb6b"
+    },
+    {
+      "name": "esp32.rom.newlib-locale.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/esp32.rom.newlib-locale.ld",
+      "bytes": 767,
+      "sha256": "b65732d838685de58b535f823970631c1d0c406c11df834b1f7af39198b20a59"
+    },
+    {
+      "name": "esp32.rom.newlib-nano.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/esp32.rom.newlib-nano.ld",
+      "bytes": 3347,
+      "sha256": "80b0bed97f239fdcafe7ef7225c734265fbaad62cda7afcc4df60c1267166162"
+    },
+    {
+      "name": "esp32.rom.newlib-reent-funcs.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/esp32.rom.newlib-reent-funcs.ld",
+      "bytes": 1833,
+      "sha256": "e0f6bbf01653852645e33cef75a62676741307e7b00b083f014008981cea8d5c"
+    },
+    {
+      "name": "esp32.rom.newlib-time.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/esp32.rom.newlib-time.ld",
+      "bytes": 1164,
+      "sha256": "835f94f9cf49f7d6a1f02ebe7ba64255ba3989070c82077b0fe7f650eb736087"
+    },
+    {
+      "name": "esp32.rom.redefined.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/esp32.rom.redefined.ld",
+      "bytes": 1424,
+      "sha256": "5dbe160fb8387d2d366dc45a4655b9dd186186c62ae8c372ffb0a5d875f12c15"
+    },
+    {
+      "name": "esp32.rom.spiflash_legacy.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/esp32.rom.spiflash_legacy.ld",
+      "bytes": 1227,
+      "sha256": "99c9ad65aaf721acdc2a3e318712f3374a36678be7f41548fcde83bc8e061e25"
+    },
+    {
+      "name": "esp32.rom.syscalls.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/esp32.rom.syscalls.ld",
+      "bytes": 2159,
+      "sha256": "42aa0e2c376e956cbb6f3b327c77ebb1019f77cd74850fafa69dddc54fdd7d12"
+    },
+    {
+      "name": "memory.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/memory.ld",
+      "bytes": 6073,
+      "sha256": "9ed6a4974c4045644330d669dd08e11b76974b29353fbc56826299dd7704dad2"
+    },
+    {
+      "name": "sections.ld",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/ld/sections.ld",
+      "bytes": 138561,
+      "sha256": "96ac2ddfdb315fd83fc93cc2546a1dcb9247a112ea87647070790f4c3a5812de"
+    }
+  ],
+  "bootArtifacts": {
+    "bootloader": {
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/sketch.ino.bootloader.bin",
+      "bytes": 25024,
+      "sha256": "f508dfe30f34c2490ec08caaa96f20dc2853f66a0a92f6fb759b205e82924f29"
+    },
+    "partitions": {
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/sketch.ino.partitions.bin",
+      "bytes": 3072,
+      "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+    },
+    "bootApp0": {
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/boot_app0.bin",
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    }
+  },
+  "flagsFiles": [
+    {
+      "name": "S_flags",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/flags/S_flags",
+      "bytes": 584,
+      "sha256": "da29b47e076fe00d5d0192ae718cb76047694dd40208bc6777cadae685e1b576"
+    },
+    {
+      "name": "c_flags",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/flags/c_flags",
+      "bytes": 645,
+      "sha256": "7aef6e1256e19f5f080dbe4fbd88ebb6f000b7dd589e9dfa44019a3598684cba"
+    },
+    {
+      "name": "cpp_flags",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/flags/cpp_flags",
+      "bytes": 650,
+      "sha256": "3bdcc819bf9b92085572cc19cfd09971a325cbacb5dbee7c68540ef253172e35"
+    },
+    {
+      "name": "defines",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/flags/defines",
+      "bytes": 787,
+      "sha256": "a983cabaed5698d15f8a45dab77eb67516b206150219479409988b9eed81ac68"
+    },
+    {
+      "name": "includes",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/flags/includes",
+      "bytes": 15069,
+      "sha256": "1b3a56f57465d4e44ec4631381fa88067d7ae798f489a173c7ccc8a870944416"
+    },
+    {
+      "name": "ld_flags",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/flags/ld_flags",
+      "bytes": 1535,
+      "sha256": "b569e71fc0fd267f71bcaaf3a833919796bd44be7c52b6b49c085ceea4a39762"
+    },
+    {
+      "name": "ld_libs",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/flags/ld_libs",
+      "bytes": 8253,
+      "sha256": "d05a4d822c373dd395eaa32c0c10381091a8c22715a5cc32c553f0b085d6c448"
+    },
+    {
+      "name": "ld_scripts",
+      "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/flags/ld_scripts",
+      "bytes": 190,
+      "sha256": "dc6e29b08a4a88e2173deb2050bf0a2e4c7bee21461495e21f06c8cd26e22616"
+    }
+  ],
+  "compileDb": {
+    "path": "/tmp/opencode/wasm-m0/esp32/eval/m0/esp32/build/reference/compile_commands.json",
+    "bytes": 108779,
+    "sha256": "22b9ce759fe13edfaa2f5fe37afd5e8149d517ff432335daeebea19e4f381569"
+  },
+  "outputShape": {
+    "pack.tar.br": [
+      "meta.json",
+      "plan.json",
+      "include/**",
+      "obj/**",
+      "link/**",
+      "LICENSE",
+      "NOTICE"
+    ],
+    "link/": [
+      "core.a",
+      "idf/lib*.a (only contributing)",
+      "libgcc.a",
+      "libc.a",
+      "libm.a",
+      "libstdc++.a",
+      "*.ld",
+      "bootloader.bin",
+      "partitions.bin",
+      "boot_app0.bin"
+    ],
+    "meta.json": "{schema, kind, name, version, family, fqbn, coreVersion, flagsHash, arduinoCliVersion, builtAt, cliArgs}",
+    "hashing": "flagsHash = sha256(canonical JSON of ABI flags + defines); pack id = sha256(tar bytes)"
+  }
+}

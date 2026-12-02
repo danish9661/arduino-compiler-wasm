@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "note": "Evaluation only. Real pinned-IDF LEDC archive for the browser pwm-analog failure; no L1/L2/ready claim.",
+  "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+  "cause": "core plan declares -lesp_driver_ledc; no mounted pack carried /lnk/libesp_driver_ledc.a",
+  "boards": [
+    {
+      "slug": "esp32-esp32-esp32",
+      "fqbn": "esp32:esp32:esp32",
+      "reference": {
+        "sketch": "pwm-analog (browser matrix, no libraries)",
+        "fqbn": "esp32:esp32:esp32",
+        "mapPath": "scratch/ledc/build/esp32-esp32-esp32/pwm.ino.map",
+        "mapSha256": "e19b6fc7730af790ffc5516286ca8dcebdf75ebe077e769a64001a2aa89d5d45",
+        "compileCommandsPath": "build/esp32-esp32-esp32/compile_commands.json",
+        "compileCommandsEntries": 60,
+        "compileCommandsDigest": "0e72fe9885eadf991f78b1eebde4221f0b9212f3a0c264c105d85973c6720360",
+        "mapLines": [
+          "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                              /home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj) (ledc_hal_init)",
+          "                              /home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj) (ledc_hal_ls_channel_update)",
+          "                              /home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj) (ledc_periph_signal)",
+          "                              /home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj) (periph_rtc_dig_clk8m_enable)",
+          "                0x00000000        0x8 /home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000        0x8 /home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000       0x10 /home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000       0x34 /home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000       0x3c /home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000       0x50 /home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000        0x4 /home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)"
+        ]
+      },
+      "archive": {
+        "source": "/home/danish1075/.arduino15/packages/esp32/tools/esp32-libs/3.3.10/lib/libesp_driver_ledc.a",
+        "bytes": 276090,
+        "sha256": "607100a4fe9dbbc56fa47ff42b58a6d8a2506c2539c5e210bf5329338d481abb",
+        "members": [
+          "ledc.c.obj"
+        ],
+        "memberSha256": {
+          "ledc.c.obj": "87a7a041d32b6f1b887aaa16a88291dca48a8deb3a28ca5007961c7ce11a719a"
+        },
+        "symbols": [
+          "ledc_channel_config",
+          "ledc_fade_func_uninstall",
+          "ledc_get_duty",
+          "ledc_set_duty",
+          "ledc_set_pin",
+          "ledc_timer_config",
+          "ledc_timer_pause",
+          "ledc_update_duty"
+        ],
+        "declaredPath": "lnk/libesp_driver_ledc.a",
+        "declaredLibTokens": 6,
+        "coreMemberCollisions": [],
+        "coreASha256": "29ee9a784eaf98b24c6f1dc8f6595889c75b8b6a3b61d91581ee304f46c45db1",
+        "sketchObjSha256": "4a914a914b977e194ec04fe4aabdb55c6d4900baf5d87dafa3b1a60b8982f251"
+      },
+      "pack": {
+        "repoPath": "dist/packs/aux/esp32/esp32/ledc/3.3.10/cb661e7bf54c/pack.tar.br",
+        "bytes": 67864,
+        "sha256": "ab8098755e8da5e22a07331be4d2902c334630eeff0be04ea9683f24be814785",
+        "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2"
+      },
+      "overlay": {
+        "repoPath": "dist/packs/aux/esp32/esp32/ledc/overlay.tar.br",
+        "url": "/packs/esp32/esp32-ledc-overlay.tar.br",
+        "bytes": 61445,
+        "sha256": "c40f9ae55bdbe85108a16e453e7ae0a5d66e41f7a4216eac5d2acabb4d211cde",
+        "unpackedBytes": 278016,
+        "unpackedSha256": "5f1c51928f868abaa58e70a1d8910afead33d98c0e0a625eefc2e2edc8c51ae8",
+        "files": 1,
+        "file": "lnk/libesp_driver_ledc.a",
+        "fileSha256": "607100a4fe9dbbc56fa47ff42b58a6d8a2506c2539c5e210bf5329338d481abb"
+      }
+    },
+    {
+      "slug": "esp32-esp32-esp32s3",
+      "fqbn": "esp32:esp32:esp32s3",
+      "reference": {
+        "sketch": "pwm-analog (browser matrix, no libraries)",
+        "fqbn": "esp32:esp32:esp32s3",
+        "mapPath": "scratch/ledc/build/esp32-esp32-esp32s3/pwm.ino.map",
+        "mapSha256": "dc2ef169ea17347ea46fa27f3b8d68a95144fed3695a38bc4ade277c285b6e1c",
+        "compileCommandsPath": "build/esp32-esp32-esp32s3/compile_commands.json",
+        "compileCommandsEntries": 60,
+        "compileCommandsDigest": "c8fd9bdb6334a1e3c0742c78add8f0538fec340bcc61bc6ad96548ed1324d619",
+        "mapLines": [
+          "/home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                              /home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj) (ledc_hal_init)",
+          "                              /home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj) (ledc_hal_ls_channel_update)",
+          "                              /home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj) (ledc_periph_signal)",
+          "                0x00000000       0x10 /home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000        0x8 /home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000        0x8 /home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000       0x34 /home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000       0x2c /home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000       0x50 /home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000        0x4 /home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000       0x24 /home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)"
+        ]
+      },
+      "archive": {
+        "source": "/home/danish1075/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/lib/libesp_driver_ledc.a",
+        "bytes": 325714,
+        "sha256": "edb27953e5c04f690a77a1e60ba4f35e971ea4b8e76d79238b6a53e6d5d9f60c",
+        "members": [
+          "ledc.c.obj"
+        ],
+        "memberSha256": {
+          "ledc.c.obj": "9ab7f742a74d7ace8e501d31e22e0d97eec51bd9b5007964138f555b5b594487"
+        },
+        "symbols": [
+          "ledc_channel_config",
+          "ledc_fade_func_uninstall",
+          "ledc_get_duty",
+          "ledc_set_duty",
+          "ledc_set_pin",
+          "ledc_timer_config",
+          "ledc_timer_pause",
+          "ledc_update_duty"
+        ],
+        "declaredPath": "lnk/libesp_driver_ledc.a",
+        "declaredLibTokens": 7,
+        "coreMemberCollisions": [],
+        "coreASha256": "58fa0d206d7b8e9a1531f5643ebd0804403483fd01924e208543d47ce221c5d9",
+        "sketchObjSha256": "3b856c477cb212fac4bc624b2853f73d6da28743c5279ea0976feaa1378d55e3"
+      },
+      "pack": {
+        "repoPath": "dist/packs/aux/esp32/esp32s3/ledc/3.3.10/cb661e7bf54c/pack.tar.br",
+        "bytes": 80177,
+        "sha256": "d35951ab83c46b448e9d931cd007a0005579e5ff85cd206ecdf1fca6f9a68884",
+        "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2"
+      },
+      "overlay": {
+        "repoPath": "dist/packs/aux/esp32/esp32s3/ledc/overlay.tar.br",
+        "url": "/packs/esp32/esp32s3-ledc-overlay.tar.br",
+        "bytes": 72275,
+        "sha256": "b3bd642a5e933194ff77533ada05677034b50041c6a81eeb820f541f063bc95e",
+        "unpackedBytes": 327680,
+        "unpackedSha256": "248c31d82eeffbc2ba8fa2551549f468f6f5374db1ca8eb5000c283d18e1961f",
+        "files": 1,
+        "file": "lnk/libesp_driver_ledc.a",
+        "fileSha256": "edb27953e5c04f690a77a1e60ba4f35e971ea4b8e76d79238b6a53e6d5d9f60c"
+      }
+    },
+    {
+      "slug": "esp32-esp32-esp32c3",
+      "fqbn": "esp32:esp32:esp32c3",
+      "reference": {
+        "sketch": "pwm-analog (browser matrix, no libraries)",
+        "fqbn": "esp32:esp32:esp32c3",
+        "mapPath": "scratch/ledc/build/esp32-esp32-esp32c3/pwm.ino.map",
+        "mapSha256": "073e467fd0a7c508f1a45790c019894a79e63b8d664aeb8274984cd52c9a7df8",
+        "compileCommandsPath": "build/esp32-esp32-esp32c3/compile_commands.json",
+        "compileCommandsEntries": 60,
+        "compileCommandsDigest": "1919ea75469622d85104af4fbffcea30be4cf12384466d516c1c08bbfa6c4199",
+        "mapLines": [
+          "/home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                              /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj) (ledc_hal_init)",
+          "                              /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj) (ledc_hal_ls_channel_update)",
+          "                              /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj) (ledc_periph_signal)",
+          " .text          0x00000000        0x0 /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          " .data          0x00000000        0x0 /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          " .bss           0x00000000        0x0 /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          " .text.ilog2    0x00000000       0x36 /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000       0x40 /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000       0x22 /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000       0x45 /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000       0xe0 /home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)"
+        ]
+      },
+      "archive": {
+        "source": "/home/danish1075/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10/lib/libesp_driver_ledc.a",
+        "bytes": 519570,
+        "sha256": "38fd9f3184c1adde4f681e3fd63d326ad619ae6f4c77eb2507c13b90fbac3751",
+        "members": [
+          "ledc.c.obj"
+        ],
+        "memberSha256": {
+          "ledc.c.obj": "506674130a0dd75a905f07246fc31c16eefc9dbddfcd9535da7466e0af5cac14"
+        },
+        "symbols": [
+          "ledc_channel_config",
+          "ledc_fade_func_uninstall",
+          "ledc_get_duty",
+          "ledc_set_duty",
+          "ledc_set_pin",
+          "ledc_timer_config",
+          "ledc_timer_pause",
+          "ledc_update_duty"
+        ],
+        "declaredPath": "lnk/libesp_driver_ledc.a",
+        "declaredLibTokens": 7,
+        "coreMemberCollisions": [],
+        "coreASha256": "774ce7fe92b6408820415796c5b0093abd7cfa91498d55cdaa5854f4e677ec68",
+        "sketchObjSha256": "c12f9a46332155b5a251512470a342ce82ca8bf790002c575d07c0c949ef72a4"
+      },
+      "pack": {
+        "repoPath": "dist/packs/aux/esp32/esp32c3/ledc/3.3.10/cb661e7bf54c/pack.tar.br",
+        "bytes": 105505,
+        "sha256": "c2baec3aec6393f46ab954953c346a35499c53e7ebe3ab61da943e7334868d20",
+        "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2"
+      },
+      "overlay": {
+        "repoPath": "dist/packs/aux/esp32/esp32c3/ledc/overlay.tar.br",
+        "url": "/packs/esp32/esp32c3-ledc-overlay.tar.br",
+        "bytes": 89799,
+        "sha256": "965177225ba6bf50374edce9758aeca3ab18ae86313cc4df7de9bfd3ee4c4d7c",
+        "unpackedBytes": 521216,
+        "unpackedSha256": "5c5a0b5ae1fbe911ffe39af76b59d98e9de459a80ded5baca39bdd880bd82d85",
+        "files": 1,
+        "file": "lnk/libesp_driver_ledc.a",
+        "fileSha256": "38fd9f3184c1adde4f681e3fd63d326ad619ae6f4c77eb2507c13b90fbac3751"
+      }
+    },
+    {
+      "slug": "esp32-esp32-esp32c6",
+      "fqbn": "esp32:esp32:esp32c6",
+      "reference": {
+        "sketch": "pwm-analog (browser matrix, no libraries)",
+        "fqbn": "esp32:esp32:esp32c6",
+        "mapPath": "scratch/ledc/build/esp32-esp32-esp32c6/pwm.ino.map",
+        "mapSha256": "987edf0bd56aecb64798177bcead664be297fb63bea05e15cf944dc5ad5cba1b",
+        "compileCommandsPath": "build/esp32-esp32-esp32c6/compile_commands.json",
+        "compileCommandsEntries": 60,
+        "compileCommandsDigest": "79dc7f784833c598186431fa5036fdce054eef9d8ee5eed139f4443368abc760",
+        "mapLines": [
+          "/home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                              /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj) (ledc_hal_init)",
+          "                              /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj) (ledc_hal_ls_channel_update)",
+          "                              /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj) (ledc_periph_signal)",
+          " .text          0x00000000        0x0 /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          " .data          0x00000000        0x0 /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          " .bss           0x00000000        0x0 /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          " .text.ilog2    0x00000000       0x36 /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000       0x3e /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000       0x34 /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000      0x156 /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)",
+          "                0x00000000       0x22 /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/lib/libesp_driver_ledc.a(ledc.c.obj)"
+        ]
+      },
+      "archive": {
+        "source": "/home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/lib/libesp_driver_ledc.a",
+        "bytes": 572848,
+        "sha256": "73bc719f04a65061a747b01098850a950b1b32b7e488c4eabb0ae9b821e42370",
+        "members": [
+          "ledc.c.obj"
+        ],
+        "memberSha256": {
+          "ledc.c.obj": "11e867c3aa2341df9974b1cdfb90e3dd5d5c88d14ee302620f14c23c60d39ded"
+        },
+        "symbols": [
+          "ledc_channel_config",
+          "ledc_fade_func_uninstall",
+          "ledc_get_duty",
+          "ledc_set_duty",
+          "ledc_set_pin",
+          "ledc_timer_config",
+          "ledc_timer_pause",
+          "ledc_update_duty"
+        ],
+        "declaredPath": "lnk/libesp_driver_ledc.a",
+        "declaredLibTokens": 7,
+        "coreMemberCollisions": [],
+        "coreASha256": "42d955e69552cf1c4d79776466594dbc5ce4a4101b1de20abe8baba3b2e3d71c",
+        "sketchObjSha256": "1082775a53c8878c28ee4f04cbf5c6f9419a9f611374861885e91e2cd94c937a"
+      },
+      "pack": {
+        "repoPath": "dist/packs/aux/esp32/esp32c6/ledc/3.3.10/cb661e7bf54c/pack.tar.br",
+        "bytes": 116614,
+        "sha256": "401ad3f7ca00693aaf6f76fded286e4420228caf75d8928bd6bdbb350be7985d",
+        "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2"
+      },
+      "overlay": {
+        "repoPath": "dist/packs/aux/esp32/esp32c6/ledc/overlay.tar.br",
+        "url": "/packs/esp32/esp32c6-ledc-overlay.tar.br",
+        "bytes": 102696,
+        "sha256": "09845c1431f939c4964227ad5e020c615c7550920f4022ab1da5aee1f87b12e4",
+        "unpackedBytes": 574464,
+        "unpackedSha256": "f62c320dbf25bde1128d880348af6e5f634f731e6fd01aacc0ec963343f3a446",
+        "files": 1,
+        "file": "lnk/libesp_driver_ledc.a",
+        "fileSha256": "73bc719f04a65061a747b01098850a950b1b32b7e488c4eabb0ae9b821e42370"
+      }
+    }
+  ]
+}

@@ -1,0 +1,652 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-29T12:54:33.407Z",
+  "base": "http://127.0.0.1:8791/",
+  "main": "/home/danish1075/Pictures/wasm-compiler",
+  "pinnedWeb": "/home/danish1075/Pictures/wasm-worktrees/stm32/web-pin",
+  "probeNote": "Byte-pinned copy of main/web (sha256 below) served from <worktree>/web-pin on :8791; packs/data read from read-only main. No source/core/library edits, no harness retries.",
+  "pinnedWebSha256": {
+    "dev-server.mjs": "75616c4f3301a37cb95ce74fc207778b500c399d09e25cb0f8130f3a5d141b09",
+    "index.html": "b9319bf55fcdbb43a4e763a961e3e48b44459fd4c43f4d347ca88c840aaa8d60",
+    "app.js": "2793da307c7bfca095ea23a09c46542d977432cbf87b6d2233f19a3e00178904",
+    "full-ui.js": "c444a163c56bd75c514d740e6023348690a97b4f556be4a524704406f7866d5d",
+    "full-worker.js": "ce80e55ad00acaa47be87ee8e3f6fa4b82dd9f1f7a879be0777477c86a19da97",
+    "toolchain.js": "f08a5c2ecfe2ab84d0ae1a706b651834e556eb75c2e68ce9e8133121dcad35b6",
+    "preprocess.js": "b50273ed458b4002622074dc8510806435837fcb5eb1957596ad32fe87514fff",
+    "pack-files.json": "4caf3fc79cb709363feadb394589e21b2d80223db078dd0498066e20b8b983d6",
+    "board-options.json": "50d24a72d01d16d278894e4612b2529d7eea49358a2b44a12376f70d0529445d",
+    "board-runtime.json": "34c11ce95f6001dbde1e06a7ab9499688208bb20798ba4bd6b5e5414cb48e1af"
+  },
+  "mainWebSha256AtStart": {
+    "dev-server.mjs": "75616c4f3301a37cb95ce74fc207778b500c399d09e25cb0f8130f3a5d141b09",
+    "index.html": "b9319bf55fcdbb43a4e763a961e3e48b44459fd4c43f4d347ca88c840aaa8d60",
+    "app.js": "2793da307c7bfca095ea23a09c46542d977432cbf87b6d2233f19a3e00178904",
+    "full-ui.js": "c444a163c56bd75c514d740e6023348690a97b4f556be4a524704406f7866d5d",
+    "full-worker.js": "ce80e55ad00acaa47be87ee8e3f6fa4b82dd9f1f7a879be0777477c86a19da97",
+    "toolchain.js": "f08a5c2ecfe2ab84d0ae1a706b651834e556eb75c2e68ce9e8133121dcad35b6",
+    "preprocess.js": "b50273ed458b4002622074dc8510806435837fcb5eb1957596ad32fe87514fff",
+    "pack-files.json": "4caf3fc79cb709363feadb394589e21b2d80223db078dd0498066e20b8b983d6",
+    "board-options.json": "50d24a72d01d16d278894e4612b2529d7eea49358a2b44a12376f70d0529445d",
+    "board-runtime.json": "34c11ce95f6001dbde1e06a7ab9499688208bb20798ba4bd6b5e5414cb48e1af"
+  },
+  "boards": [
+    {
+      "label": "f1",
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8"
+    },
+    {
+      "label": "f411",
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE"
+    },
+    {
+      "label": "uno",
+      "fqbn": "arduino:avr:uno"
+    },
+    {
+      "label": "pico",
+      "fqbn": "rp2040:rp2040:rpipico"
+    }
+  ],
+  "cases": [
+    "stm32-hal-direct",
+    "stm32-hal-family",
+    "avr-avrlibc-direct",
+    "avr-avrlibc-regs",
+    "rp2040-sdk-direct",
+    "inline-asm",
+    "asm-tab"
+  ],
+  "results": [
+    {
+      "board": "f1",
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+      "case": "stm32-hal-direct",
+      "ok": false,
+      "tabs": [
+        "sketch.ino"
+      ],
+      "elfBytes": null,
+      "elfSha256": null,
+      "mergedBytes": null,
+      "steps": [
+        {
+          "name": "sketch (plan.json)",
+          "tool": "clang",
+          "exit": 1,
+          "ms": 1332,
+          "stderr": "In file included from <built-in>:472:\n<command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-redefined]\n    1 | #define __INT32_TYPE__ long int\n      |         ^\n<built-in>:261:9: note: previous definition is here\n  261 | #define __INT32_TYPE__ int\n      |         ^\nIn file included from <built-in>:472:\n<command line>:2:9: warning: '__UINT32_TYPE__' macro redefined [-Wmacro-redefined]\n    2 | #define __UINT32_TYPE__ long unsigned int\n      |         ^\n<built-in>:289:9: note: previous definition is here\n  289 | #define __UINT32_TYPE__ unsigned int\n      |         ^\nsketch.ino:1:10: fatal error: 'stm32yyxx_hal.h' file not found\n    1 | #include <stm32yyxx_hal.h>\n      |          ^~~~~~~~~~~~~~~~~\n2 warnings and 1 error generated.\n"
+        }
+      ],
+      "firstStderrLine": "In file included from <built-in>:472:",
+      "firstErrorLine": "sketch.ino:1:10: fatal error: 'stm32yyxx_hal.h' file not found",
+      "stderr": "In file included from <built-in>:472:\n<command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-redefined]\n    1 | #define __INT32_TYPE__ long int\n      |         ^\n<built-in>:261:9: note: previous definition is here\n  261 | #define __INT32_TYPE__ int\n      |         ^\nIn file included from <built-in>:472:\n<command line>:2:9: warning: '__UINT32_TYPE__' macro redefined [-Wmacro-redefined]\n    2 | #define __UINT32_TYPE__ long unsigned int\n      |         ^\n<built-in>:289:9: note: previous definition is here\n  289 | #define __UINT32_TYPE__ unsigned int\n      |         ^\nsketch.ino:1:10: fatal error: 'stm32yyxx_hal.h' file not found\n    1 | #include <stm32yyxx_hal.h>\n      |          ^~~~~~~~~~~~~~~~~\n2 warnings and 1 error generated.\n",
+      "undefinedSymbols": [],
+      "error": {
+        "step": "sketch (plan.json)",
+        "exit": 1,
+        "message": "clang exited 1",
+        "stderr": "In file included from <built-in>:472:\n<command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-redefined]\n    1 | #define __INT32_TYPE__ long int\n      |         ^\n<built-in>:261:9: note: previous definition is here\n  261 | #define __INT32_TYPE__ int\n      |         ^\nIn file included from <built-in>:472:\n<command line>:2:9: warning: '__UINT32_TYPE__' macro redefined [-Wmacro-redefined]\n    2 | #define __UINT32_TYPE__ long unsigned int\n      |         ^\n<built-in>:289:9: note: previous definition is here\n  289 | #define __UINT32_TYPE__ unsigned int\n      |         ^\nsketch.ino:1:10: fatal error: 'stm32yyxx_hal.h' file not found\n    1 | #include <stm32yyxx_hal.h>\n      |          ^~~~~~~~~~~~~~~~~\n2 warnings and 1 error generated.\n"
+      },
+      "status": "FAILED · clang exited 1",
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "namedBehavior": null,
+      "elapsedMs": 4556,
+      "checkedAt": "2026-11-29T12:54:33.838Z",
+      "attempts": 1
+    },
+    {
+      "board": "f411",
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "case": "stm32-hal-direct",
+      "ok": false,
+      "tabs": [
+        "sketch.ino"
+      ],
+      "elfBytes": null,
+      "elfSha256": null,
+      "mergedBytes": null,
+      "steps": [
+        {
+          "name": "sketch (plan.json)",
+          "tool": "clang",
+          "exit": 1,
+          "ms": 1265,
+          "stderr": "In file included from <built-in>:479:\n<command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-redefined]\n    1 | #define __INT32_TYPE__ long int\n      |         ^\n<built-in>:261:9: note: previous definition is here\n  261 | #define __INT32_TYPE__ int\n      |         ^\nIn file included from <built-in>:479:\n<command line>:2:9: warning: '__UINT32_TYPE__' macro redefined [-Wmacro-redefined]\n    2 | #define __UINT32_TYPE__ long unsigned int\n      |         ^\n<built-in>:289:9: note: previous definition is here\n  289 | #define __UINT32_TYPE__ unsigned int\n      |         ^\nsketch.ino:1:10: fatal error: 'stm32yyxx_hal.h' file not found\n    1 | #include <stm32yyxx_hal.h>\n      |          ^~~~~~~~~~~~~~~~~\n2 warnings and 1 error generated.\n"
+        }
+      ],
+      "firstStderrLine": "In file included from <built-in>:479:",
+      "firstErrorLine": "sketch.ino:1:10: fatal error: 'stm32yyxx_hal.h' file not found",
+      "stderr": "In file included from <built-in>:479:\n<command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-redefined]\n    1 | #define __INT32_TYPE__ long int\n      |         ^\n<built-in>:261:9: note: previous definition is here\n  261 | #define __INT32_TYPE__ int\n      |         ^\nIn file included from <built-in>:479:\n<command line>:2:9: warning: '__UINT32_TYPE__' macro redefined [-Wmacro-redefined]\n    2 | #define __UINT32_TYPE__ long unsigned int\n      |         ^\n<built-in>:289:9: note: previous definition is here\n  289 | #define __UINT32_TYPE__ unsigned int\n      |         ^\nsketch.ino:1:10: fatal error: 'stm32yyxx_hal.h' file not found\n    1 | #include <stm32yyxx_hal.h>\n      |          ^~~~~~~~~~~~~~~~~\n2 warnings and 1 error generated.\n",
+      "undefinedSymbols": [],
+      "error": {
+        "step": "sketch (plan.json)",
+        "exit": 1,
+        "message": "clang exited 1",
+        "stderr": "In file included from <built-in>:479:\n<command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-redefined]\n    1 | #define __INT32_TYPE__ long int\n      |         ^\n<built-in>:261:9: note: previous definition is here\n  261 | #define __INT32_TYPE__ int\n      |         ^\nIn file included from <built-in>:479:\n<command line>:2:9: warning: '__UINT32_TYPE__' macro redefined [-Wmacro-redefined]\n    2 | #define __UINT32_TYPE__ long unsigned int\n      |         ^\n<built-in>:289:9: note: previous definition is here\n  289 | #define __UINT32_TYPE__ unsigned int\n      |         ^\nsketch.ino:1:10: fatal error: 'stm32yyxx_hal.h' file not found\n    1 | #include <stm32yyxx_hal.h>\n      |          ^~~~~~~~~~~~~~~~~\n2 warnings and 1 error generated.\n"
+      },
+      "status": "FAILED · clang exited 1",
+      "targetNote": "Real immutable CI core pack; compile artifact only — no engine run, no L2, no ready claim.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "namedBehavior": null,
+      "elapsedMs": 3896,
+      "checkedAt": "2026-11-29T12:54:38.394Z",
+      "attempts": 1
+    },
+    {
+      "board": "f1",
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+      "case": "stm32-hal-family",
+      "ok": true,
+      "tabs": [
+        "sketch.ino"
+      ],
+      "elfBytes": 154348,
+      "elfSha256": "efdd5a50557b9d579b7248ad219457056692b9ed63422bfa16ccb57243ca8aa7",
+      "mergedBytes": null,
+      "steps": [
+        {
+          "name": "sketch (plan.json)",
+          "tool": "clang",
+          "exit": 0,
+          "ms": 1506,
+          "stderr": "In file included from <built-in>:472:\n<command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-redefined]\n    1 | #define __INT32_TYPE__ long int\n      |         ^\n<built-in>:261:9: note: previous definition is here\n  261 | #define __INT32_TYPE__ int\n      |         ^\nIn file included from <built-in>:472:\n<command line>:2:9: warning: '__UINT32_TYPE__' macro redefined [-Wmacro-redefined]\n    2 | #define __UINT32_TYPE__ long unsigned int\n      |         ^\n<built-in>:289:9: note: previous definition is here\n  289 | #define __UINT32_TYPE__ unsigned int\n      |         ^\n2 warnings generated.\n"
+        },
+        {
+          "name": "link (plan.json)",
+          "tool": "ld.lld",
+          "exit": 0,
+          "ms": 94,
+          "stderr": ""
+        },
+        {
+          "name": "js packager → f1.bin",
+          "tool": "js",
+          "exit": 0,
+          "ms": 1,
+          "stderr": ""
+        }
+      ],
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "undefinedSymbols": [],
+      "error": null,
+      "status": "ok · 154348 B",
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "namedBehavior": null,
+      "elapsedMs": 3702,
+      "checkedAt": "2026-11-29T12:54:42.291Z",
+      "attempts": 1
+    },
+    {
+      "board": "f411",
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "case": "stm32-hal-family",
+      "ok": true,
+      "tabs": [
+        "sketch.ino"
+      ],
+      "elfBytes": 155004,
+      "elfSha256": "f2ae205a318f67b209a3853883fa720266d2ae9001c54417ecb95b7152210889",
+      "mergedBytes": null,
+      "steps": [
+        {
+          "name": "sketch (plan.json)",
+          "tool": "clang",
+          "exit": 0,
+          "ms": 1565,
+          "stderr": "In file included from <built-in>:479:\n<command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-redefined]\n    1 | #define __INT32_TYPE__ long int\n      |         ^\n<built-in>:261:9: note: previous definition is here\n  261 | #define __INT32_TYPE__ int\n      |         ^\nIn file included from <built-in>:479:\n<command line>:2:9: warning: '__UINT32_TYPE__' macro redefined [-Wmacro-redefined]\n    2 | #define __UINT32_TYPE__ long unsigned int\n      |         ^\n<built-in>:289:9: note: previous definition is here\n  289 | #define __UINT32_TYPE__ unsigned int\n      |         ^\n2 warnings generated.\n"
+        },
+        {
+          "name": "link (plan.json)",
+          "tool": "ld.lld",
+          "exit": 0,
+          "ms": 76,
+          "stderr": ""
+        },
+        {
+          "name": "js packager → f411.bin",
+          "tool": "js",
+          "exit": 0,
+          "ms": 1,
+          "stderr": ""
+        }
+      ],
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "undefinedSymbols": [],
+      "error": null,
+      "status": "ok · 155004 B",
+      "targetNote": "Real immutable CI core pack; compile artifact only — no engine run, no L2, no ready claim.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "namedBehavior": null,
+      "elapsedMs": 3937,
+      "checkedAt": "2026-11-29T12:54:45.993Z",
+      "attempts": 1
+    },
+    {
+      "board": "uno",
+      "fqbn": "arduino:avr:uno",
+      "case": "avr-avrlibc-direct",
+      "ok": false,
+      "tabs": [
+        "sketch.ino"
+      ],
+      "elfBytes": null,
+      "elfSha256": null,
+      "mergedBytes": null,
+      "steps": [
+        {
+          "name": "clang (plan.json) → sketch.o",
+          "tool": "clang",
+          "exit": 0,
+          "ms": 592,
+          "stderr": "sketch.ino:6:1: warning: unknown attribute 'externally_visible' ignored [-Wunknown-attributes]\n    6 | ISR(INT0_vect) { isrTicks++; }\n      | ^~~~~~~~~~~~~~\n/include/system/avr/interrupt.h:136:58: note: expanded from macro 'ISR'\n  136 |     extern \"C\" void vector (void) __attribute__ ((signal,__INTR_ATTRS)) __VA_ARGS__; \\\n      |                                                          ^~~~~~~~~~~~\n/include/system/avr/interrupt.h:129:30: note: expanded from macro '__INTR_ATTRS'\n  129 | #  define __INTR_ATTRS used, externally_visible\n      |                              ^~~~~~~~~~~~~~~~~~\n1 warning generated.\n"
+        },
+        {
+          "name": "ld.lld (plan.json) → app.elf",
+          "tool": "ld.lld",
+          "exit": 1,
+          "ms": 68,
+          "stderr": "ld.lld: error: undefined symbol: __builtin_avr_delay_cycles(unsigned long)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(loop)\n"
+        }
+      ],
+      "firstStderrLine": "ld.lld: error: undefined symbol: __builtin_avr_delay_cycles(unsigned long)",
+      "firstErrorLine": "ld.lld: error: undefined symbol: __builtin_avr_delay_cycles(unsigned long)",
+      "stderr": "ld.lld: error: undefined symbol: __builtin_avr_delay_cycles(unsigned long)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(loop)\n",
+      "undefinedSymbols": [
+        "__builtin_avr_delay_cycles(unsigned long)"
+      ],
+      "error": {
+        "step": "ld.lld (plan.json) → app.elf",
+        "exit": 1,
+        "message": "ld.lld exited 1",
+        "stderr": "ld.lld: error: undefined symbol: __builtin_avr_delay_cycles(unsigned long)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(setup)\n>>> referenced by sketch.cpp\n>>>               /build/sketch.o:(loop)\n"
+      },
+      "status": "FAILED · ld.lld exited 1",
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "namedBehavior": null,
+      "elapsedMs": 2812,
+      "checkedAt": "2026-11-29T12:54:49.930Z",
+      "attempts": 1
+    },
+    {
+      "board": "uno",
+      "fqbn": "arduino:avr:uno",
+      "case": "avr-avrlibc-regs",
+      "ok": true,
+      "tabs": [
+        "sketch.ino"
+      ],
+      "elfBytes": 18368,
+      "elfSha256": "39f8a1e591bd59a5cbb086696621da490596fbcb73cffb049aaa24410f712935",
+      "mergedBytes": null,
+      "steps": [
+        {
+          "name": "clang (plan.json) → sketch.o",
+          "tool": "clang",
+          "exit": 0,
+          "ms": 521,
+          "stderr": "sketch.ino:5:1: warning: unknown attribute 'externally_visible' ignored [-Wunknown-attributes]\n    5 | ISR(INT0_vect) { isrTicks++; }\n      | ^~~~~~~~~~~~~~\n/include/system/avr/interrupt.h:136:58: note: expanded from macro 'ISR'\n  136 |     extern \"C\" void vector (void) __attribute__ ((signal,__INTR_ATTRS)) __VA_ARGS__; \\\n      |                                                          ^~~~~~~~~~~~\n/include/system/avr/interrupt.h:129:30: note: expanded from macro '__INTR_ATTRS'\n  129 | #  define __INTR_ATTRS used, externally_visible\n      |                              ^~~~~~~~~~~~~~~~~~\n1 warning generated.\n"
+        },
+        {
+          "name": "ld.lld (plan.json) → app.elf",
+          "tool": "ld.lld",
+          "exit": 0,
+          "ms": 59,
+          "stderr": "ld.lld: warning: cannot find entry symbol _start; not setting start address\n"
+        },
+        {
+          "name": "js packager → uno.hex",
+          "tool": "js",
+          "exit": 0,
+          "ms": 1,
+          "stderr": ""
+        }
+      ],
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "undefinedSymbols": [],
+      "error": null,
+      "status": "ok · 18368 B",
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "namedBehavior": null,
+      "elapsedMs": 2517,
+      "checkedAt": "2026-11-29T12:54:52.742Z",
+      "attempts": 1
+    },
+    {
+      "board": "pico",
+      "fqbn": "rp2040:rp2040:rpipico",
+      "case": "rp2040-sdk-direct",
+      "ok": true,
+      "tabs": [
+        "sketch.ino"
+      ],
+      "elfBytes": 2410488,
+      "elfSha256": "f0d5ac9713f74e2de14c538e92feb831425ff17c64f583c185b7fffa6832abe4",
+      "mergedBytes": null,
+      "steps": [
+        {
+          "name": "clang (plan.json) → sketch.o",
+          "tool": "clang",
+          "exit": 0,
+          "ms": 1182,
+          "stderr": "In file included from <built-in>:482:\n<command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-redefined]\n    1 | #define __INT32_TYPE__ long int\n      |         ^\n<built-in>:280:9: note: previous definition is here\n  280 | #define __INT32_TYPE__ int\n      |         ^\nIn file included from <built-in>:482:\n<command line>:2:9: warning: '__UINT32_TYPE__' macro redefined [-Wmacro-redefined]\n    2 | #define __UINT32_TYPE__ long unsigned int\n      |         ^\n<built-in>:308:9: note: previous definition is here\n  308 | #define __UINT32_TYPE__ unsigned int\n      |         ^\nIn file included from <built-in>:482:\n<command line>:124:9: warning: 'F_CPU' macro redefined [-Wmacro-redefined]\n  124 | #define F_CPU 16000000L\n      |         ^\n<command line>:123:9: note: previous definition is here\n  123 | #define F_CPU 200000000L\n      |         ^\nIn file included from /build/sketch.cpp:1:\nIn file included from /include/cores/rp2040/Arduino.h:28:\nIn file included from /include/cores/rp2040/api/ArduinoAPI.h:2:\nIn file included from /include/cores/rp2040/api/../../../ArduinoCore-API/api/ArduinoAPI.h:29:\nIn file included from /include/cores/rp2040/api/../../../ArduinoCore-API/api/Interrupts.h:27:\n/include/cores/rp2040/api/../../../ArduinoCore-API/api/Common.h:111:5: warning: 'main' should not be 'extern \"C\"' [-Wmain]\n  111 | int main() __attribute__((weak));\n      |     ^\nIn file included from /build/sketch.cpp:1:\nIn file included from /include/cores/rp2040/Arduino.h:28:\nIn file included from /include/cores/rp2040/api/ArduinoAPI.h:2:\nIn file included from /include/cores/rp2040/api/../../../ArduinoCore-API/api/ArduinoAPI.h:30:\nIn file included from /include/cores/rp2040/api/../../../ArduinoCore-API/api/IPAddress.h:26:\nIn file included from /include/pico-sdk/lib/lwip/src/include/lwip/init.h:40:\nIn file included from /include/pico-sdk/lib/lwip/src/include/lwip/opt.h:52:\nIn file included from /include/pico-sdk/lib/lwip/src/include/lwip/debug.h:40:\nIn file included from /inclu"
+        },
+        {
+          "name": "ld.lld (plan.json) → app.elf",
+          "tool": "ld.lld",
+          "exit": 0,
+          "ms": 135,
+          "stderr": ""
+        },
+        {
+          "name": "js packager → pico.uf2",
+          "tool": "js",
+          "exit": 0,
+          "ms": 1,
+          "stderr": ""
+        }
+      ],
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "undefinedSymbols": [],
+      "error": null,
+      "status": "ok · 2410488 B",
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "namedBehavior": null,
+      "elapsedMs": 4172,
+      "checkedAt": "2026-11-29T12:54:55.259Z",
+      "attempts": 1
+    },
+    {
+      "board": "uno",
+      "fqbn": "arduino:avr:uno",
+      "case": "inline-asm",
+      "ok": true,
+      "tabs": [
+        "sketch.ino"
+      ],
+      "elfBytes": 18252,
+      "elfSha256": "0b07b0d63b48540c64c3a7d8f290a0b4025520e72eea4f776d83a0d2ca216989",
+      "mergedBytes": null,
+      "steps": [
+        {
+          "name": "clang (plan.json) → sketch.o",
+          "tool": "clang",
+          "exit": 0,
+          "ms": 397,
+          "stderr": ""
+        },
+        {
+          "name": "ld.lld (plan.json) → app.elf",
+          "tool": "ld.lld",
+          "exit": 0,
+          "ms": 44,
+          "stderr": "ld.lld: warning: cannot find entry symbol _start; not setting start address\n"
+        },
+        {
+          "name": "js packager → uno.hex",
+          "tool": "js",
+          "exit": 0,
+          "ms": 2,
+          "stderr": ""
+        }
+      ],
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "undefinedSymbols": [],
+      "error": null,
+      "status": "ok · 18252 B",
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "namedBehavior": null,
+      "elapsedMs": 2259,
+      "checkedAt": "2026-11-29T12:54:59.431Z",
+      "attempts": 1
+    },
+    {
+      "board": "f1",
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+      "case": "inline-asm",
+      "ok": true,
+      "tabs": [
+        "sketch.ino"
+      ],
+      "elfBytes": 154232,
+      "elfSha256": "c56ed5cb9914bbd696fa1c444b39beb7d3ea2d487bbf9c216d5a814ce631b017",
+      "mergedBytes": null,
+      "steps": [
+        {
+          "name": "sketch (plan.json)",
+          "tool": "clang",
+          "exit": 0,
+          "ms": 1310,
+          "stderr": "In file included from <built-in>:472:\n<command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-redefined]\n    1 | #define __INT32_TYPE__ long int\n      |         ^\n<built-in>:261:9: note: previous definition is here\n  261 | #define __INT32_TYPE__ int\n      |         ^\nIn file included from <built-in>:472:\n<command line>:2:9: warning: '__UINT32_TYPE__' macro redefined [-Wmacro-redefined]\n    2 | #define __UINT32_TYPE__ long unsigned int\n      |         ^\n<built-in>:289:9: note: previous definition is here\n  289 | #define __UINT32_TYPE__ unsigned int\n      |         ^\n2 warnings generated.\n"
+        },
+        {
+          "name": "link (plan.json)",
+          "tool": "ld.lld",
+          "exit": 0,
+          "ms": 65,
+          "stderr": ""
+        },
+        {
+          "name": "js packager → f1.bin",
+          "tool": "js",
+          "exit": 0,
+          "ms": 0,
+          "stderr": ""
+        }
+      ],
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "undefinedSymbols": [],
+      "error": null,
+      "status": "ok · 154232 B",
+      "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "namedBehavior": null,
+      "elapsedMs": 3348,
+      "checkedAt": "2026-11-29T12:55:01.690Z",
+      "attempts": 1
+    },
+    {
+      "board": "f411",
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "case": "inline-asm",
+      "ok": true,
+      "tabs": [
+        "sketch.ino"
+      ],
+      "elfBytes": 154888,
+      "elfSha256": "9368d2280ff961459aaa935116009080054eb787e7b5dd84a9fdf56b8d290ce9",
+      "mergedBytes": null,
+      "steps": [
+        {
+          "name": "sketch (plan.json)",
+          "tool": "clang",
+          "exit": 0,
+          "ms": 1452,
+          "stderr": "In file included from <built-in>:479:\n<command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-redefined]\n    1 | #define __INT32_TYPE__ long int\n      |         ^\n<built-in>:261:9: note: previous definition is here\n  261 | #define __INT32_TYPE__ int\n      |         ^\nIn file included from <built-in>:479:\n<command line>:2:9: warning: '__UINT32_TYPE__' macro redefined [-Wmacro-redefined]\n    2 | #define __UINT32_TYPE__ long unsigned int\n      |         ^\n<built-in>:289:9: note: previous definition is here\n  289 | #define __UINT32_TYPE__ unsigned int\n      |         ^\n2 warnings generated.\n"
+        },
+        {
+          "name": "link (plan.json)",
+          "tool": "ld.lld",
+          "exit": 0,
+          "ms": 85,
+          "stderr": ""
+        },
+        {
+          "name": "js packager → f411.bin",
+          "tool": "js",
+          "exit": 0,
+          "ms": 1,
+          "stderr": ""
+        }
+      ],
+      "firstStderrLine": "",
+      "firstErrorLine": "",
+      "stderr": "",
+      "undefinedSymbols": [],
+      "error": null,
+      "status": "ok · 154888 B",
+      "targetNote": "Real immutable CI core pack; compile artifact only — no engine run, no L2, no ready claim.",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "namedBehavior": null,
+      "elapsedMs": 3603,
+      "checkedAt": "2026-11-29T12:55:05.038Z",
+      "attempts": 1
+    },
+    {
+      "board": "uno",
+      "fqbn": "arduino:avr:uno",
+      "case": "asm-tab",
+      "ok": false,
+      "tabs": [
+        "sketch.ino",
+        "asm.S"
+      ],
+      "elfBytes": null,
+      "elfSha256": null,
+      "mergedBytes": null,
+      "steps": [],
+      "firstStderrLine": "invalid tab name: asm.S",
+      "firstErrorLine": "invalid tab name: asm.S",
+      "stderr": "invalid tab name: asm.S",
+      "undefinedSymbols": [],
+      "error": null,
+      "status": "idle",
+      "targetNote": null,
+      "consoleErrors": [],
+      "pageErrors": [
+        "invalid tab name: asm.S"
+      ],
+      "namedBehavior": {
+        "uiAddDialogs": [
+          {
+            "index": 0,
+            "type": "prompt",
+            "message": "New tab name (.ino/.cpp/.c/.h):"
+          },
+          {
+            "index": 1,
+            "type": "alert",
+            "message": "Invalid or duplicate tab name"
+          }
+        ],
+        "tabsAfterUiAdd": [
+          "sketch.ino"
+        ],
+        "programmatic": {
+          "buildCount": 0,
+          "status": "idle",
+          "named": "",
+          "namedHidden": true,
+          "preprocessed": false,
+          "lastResult": null
+        }
+      },
+      "elapsedMs": 2332,
+      "checkedAt": "2026-11-29T12:55:08.641Z",
+      "attempts": 1
+    }
+  ],
+  "mainWebSha256AtEnd": {
+    "dev-server.mjs": "75616c4f3301a37cb95ce74fc207778b500c399d09e25cb0f8130f3a5d141b09",
+    "index.html": "b9319bf55fcdbb43a4e763a961e3e48b44459fd4c43f4d347ca88c840aaa8d60",
+    "app.js": "2793da307c7bfca095ea23a09c46542d977432cbf87b6d2233f19a3e00178904",
+    "full-ui.js": "c444a163c56bd75c514d740e6023348690a97b4f556be4a524704406f7866d5d",
+    "full-worker.js": "ce80e55ad00acaa47be87ee8e3f6fa4b82dd9f1f7a879be0777477c86a19da97",
+    "toolchain.js": "f08a5c2ecfe2ab84d0ae1a706b651834e556eb75c2e68ce9e8133121dcad35b6",
+    "preprocess.js": "b50273ed458b4002622074dc8510806435837fcb5eb1957596ad32fe87514fff",
+    "pack-files.json": "4caf3fc79cb709363feadb394589e21b2d80223db078dd0498066e20b8b983d6",
+    "board-options.json": "50d24a72d01d16d278894e4612b2529d7eea49358a2b44a12376f70d0529445d",
+    "board-runtime.json": "34c11ce95f6001dbde1e06a7ab9499688208bb20798ba4bd6b5e5414cb48e1af"
+  },
+  "pinnedWebUnchanged": true,
+  "summary": {
+    "total": 11,
+    "ok": 7,
+    "failed": 4,
+    "perCase": {
+      "stm32-hal-direct": {
+        "total": 2,
+        "ok": 0
+      },
+      "stm32-hal-family": {
+        "total": 2,
+        "ok": 2
+      },
+      "avr-avrlibc-direct": {
+        "total": 1,
+        "ok": 0
+      },
+      "avr-avrlibc-regs": {
+        "total": 1,
+        "ok": 1
+      },
+      "rp2040-sdk-direct": {
+        "total": 1,
+        "ok": 1
+      },
+      "inline-asm": {
+        "total": 3,
+        "ok": 3
+      },
+      "asm-tab": {
+        "total": 1,
+        "ok": 0
+      }
+    },
+    "failures": [
+      {
+        "board": "f1",
+        "case": "stm32-hal-direct",
+        "firstStderrLine": "In file included from <built-in>:472:",
+        "undefinedSymbols": []
+      },
+      {
+        "board": "f411",
+        "case": "stm32-hal-direct",
+        "firstStderrLine": "In file included from <built-in>:479:",
+        "undefinedSymbols": []
+      },
+      {
+        "board": "uno",
+        "case": "avr-avrlibc-direct",
+        "firstStderrLine": "ld.lld: error: undefined symbol: __builtin_avr_delay_cycles(unsigned long)",
+        "undefinedSymbols": [
+          "__builtin_avr_delay_cycles(unsigned long)"
+        ]
+      },
+      {
+        "board": "uno",
+        "case": "asm-tab",
+        "firstStderrLine": "invalid tab name: asm.S",
+        "undefinedSymbols": []
+      }
+    ]
+  }
+}

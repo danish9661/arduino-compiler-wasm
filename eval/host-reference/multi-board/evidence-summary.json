@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "kind": "multi-board-two-library-hash-gate",
+  "scope": "Compile artifacts only; same pinned clang.wasm/lld toolchain; REAL browser UI captures vs LOCAL reference rebuild. Not GCC parity, no L1/L2/L3, no ready.",
+  "source": "SPI + Wire selected from each board's 100-row library manifest; #fqbn and #build-firmware on http://127.0.0.1:8791/",
+  "boards": [
+    {
+      "board": "pico",
+      "fqbn": "rp2040:rp2040:rpipico",
+      "libraries": [
+        "SPI",
+        "Wire"
+      ],
+      "elfSha256": "735d7eae8ee2244298e71f501a1e7ddf63675fe343e571b37b2f4bd27f36f727",
+      "elfBytes": 2556744,
+      "packagedKind": "uf2",
+      "packagedSha256": "ef83045b53e0f98ae01f8aab88626211d1f7ffb42d2da16b394b3e5a759f32da",
+      "packagedBytes": 157696,
+      "appBinSha256": null,
+      "browserElfSha256": "735d7eae8ee2244298e71f501a1e7ddf63675fe343e571b37b2f4bd27f36f727",
+      "browserPackagedSha256": "ef83045b53e0f98ae01f8aab88626211d1f7ffb42d2da16b394b3e5a759f32da",
+      "verdict": "host-browser-byte-identical",
+      "deterministic": true,
+      "argvDerivationMatch": true,
+      "match": true,
+      "blockers": []
+    },
+    {
+      "board": "pico2",
+      "fqbn": "rp2040:rp2040:rpipico2",
+      "libraries": [
+        "SPI",
+        "Wire"
+      ],
+      "elfSha256": "47121c2a76c2ee2362313c93be3557953717bbd5ea1fecf80db7fce5ae0f8a8e",
+      "elfBytes": 2546204,
+      "packagedKind": "uf2",
+      "packagedSha256": "c8a3b50f33fa8caf5b365090f94e60407529e58247ef18d3f8a7256ba3482840",
+      "packagedBytes": 156160,
+      "appBinSha256": null,
+      "browserElfSha256": "47121c2a76c2ee2362313c93be3557953717bbd5ea1fecf80db7fce5ae0f8a8e",
+      "browserPackagedSha256": "c8a3b50f33fa8caf5b365090f94e60407529e58247ef18d3f8a7256ba3482840",
+      "verdict": "host-browser-byte-identical",
+      "deterministic": true,
+      "argvDerivationMatch": true,
+      "match": true,
+      "blockers": []
+    },
+    {
+      "board": "esp32c3",
+      "fqbn": "esp32:esp32:esp32c3",
+      "libraries": [
+        "SPI",
+        "Wire"
+      ],
+      "elfSha256": "02a747e4ba8640ef6288abb57a218ea8959a8d4f303226fc96a6fc00841a527f",
+      "elfBytes": 11299252,
+      "packagedKind": "merged",
+      "packagedSha256": "6eeba829a81d6489f51adea5ba3e72956e07e02332a29ead7cd46a0c7265105e",
+      "packagedBytes": 4194304,
+      "appBinSha256": "98d95a1dc350c2e7463d9a6c547cd1824b4a5b50ad020c82f4673b6a50117c1a",
+      "browserElfSha256": "02a747e4ba8640ef6288abb57a218ea8959a8d4f303226fc96a6fc00841a527f",
+      "browserPackagedSha256": "6eeba829a81d6489f51adea5ba3e72956e07e02332a29ead7cd46a0c7265105e",
+      "verdict": "host-browser-byte-identical",
+      "deterministic": true,
+      "argvDerivationMatch": true,
+      "match": true,
+      "blockers": []
+    },
+    {
+      "board": "esp32c6",
+      "fqbn": "esp32:esp32:esp32c6",
+      "libraries": [
+        "SPI",
+        "Wire"
+      ],
+      "elfSha256": "e4e6cc02ac369d4f63db9cadfcb869640d90d51dcf91557d4b294c0652b48258",
+      "elfBytes": 11450764,
+      "packagedKind": "merged",
+      "packagedSha256": "9849496b25a0b5bef53c774af3aa177db67f89c7bf5d0406bff006471d9191d9",
+      "packagedBytes": 4194304,
+      "appBinSha256": "cd4f77680762bdde54b5c189e5b0275921dd792f131ba78c0cb8a2c770c6ce8f",
+      "browserElfSha256": "e4e6cc02ac369d4f63db9cadfcb869640d90d51dcf91557d4b294c0652b48258",
+      "browserPackagedSha256": "9849496b25a0b5bef53c774af3aa177db67f89c7bf5d0406bff006471d9191d9",
+      "verdict": "host-browser-byte-identical",
+      "deterministic": true,
+      "argvDerivationMatch": true,
+      "match": true,
+      "blockers": []
+    },
+    {
+      "board": "f1",
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+      "libraries": [
+        "SPI",
+        "Wire"
+      ],
+      "elfSha256": "da498adafd7cca1eca335bc6fffb5a9b2dbccd7674381a682b4a8f28b865fd40",
+      "elfBytes": 162848,
+      "packagedKind": "bin",
+      "packagedSha256": "510e370d926f7f480c175ddca57e74e19f251e1065b1387fa429696794e6941d",
+      "packagedBytes": 18756,
+      "appBinSha256": null,
+      "browserElfSha256": "da498adafd7cca1eca335bc6fffb5a9b2dbccd7674381a682b4a8f28b865fd40",
+      "browserPackagedSha256": "510e370d926f7f480c175ddca57e74e19f251e1065b1387fa429696794e6941d",
+      "verdict": "host-browser-byte-identical",
+      "deterministic": true,
+      "argvDerivationMatch": true,
+      "match": true,
+      "blockers": []
+    }
+  ],
+  "totals": {
+    "boards": 5,
+    "matched": 5,
+    "unmatched": 0
+  },
+  "banner": "Host/browser reproducibility only. NOT GCC parity. No L1/L2/L3 verdict, no ready flag."
+}

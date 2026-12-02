@@ -1,0 +1,1523 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-29T08:46:44.756Z",
+  "base": "http://127.0.0.1:8791/",
+  "chrome": "/usr/bin/google-chrome",
+  "server": {
+    "healthy": true,
+    "startedBySuite": false,
+    "health": {
+      "ok": true,
+      "toolchain": {
+        "version": "clang-v3",
+        "path": "/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3",
+        "provenance": "reference clang.wasm — NOT our build; no L2 / no ready claim",
+        "files": {
+          "clang.wasm": {
+            "bytes": 80735841,
+            "sha256": "7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5",
+            "ok": true
+          },
+          "bundle.json": {
+            "bytes": 16041646,
+            "sha256": "1e44a685e60a73119c9ee33b4b547f7216877470485ac8cc47e93be1ef905bbd",
+            "ok": true
+          },
+          "include.tgz": {
+            "bytes": 1111224,
+            "sha256": "0298d7c982208f1d78fb7b3cb39980fa993218858a4c7b7ec6ba19695fb31c1d",
+            "ok": true
+          }
+        }
+      },
+      "web": "/home/danish1075/Pictures/wasm-compiler/web",
+      "packs": {
+        "main": "/home/danish1075/Pictures/wasm-compiler",
+        "core": "avr-uno (950205 B, sha c4c2bd78…); rp2040-pico full+pruned; stm32-f1 (sha 189bf425…); esp32-classic + esp32-c3 real CI packs",
+        "stm32F1": "189bf4252a98e491e3a29f55c0020de6c34b4c9a963efd1ae84f4f0727bf9741",
+        "esp32Aux": {
+          "x32-sysroot": "1404110 B sha=2568fa7adff2",
+          "rv32-sysroot": "1407166 B sha=746d0ca22706",
+          "classic-overlay": "344904 B sha=b395133c3500",
+          "c3-overlay": "11414 B sha=13f1400e5ddc",
+          "s3-overlay": "11716 B sha=1074922d6265"
+        },
+        "libraryStore": "/home/danish1075/Pictures/wasm-compiler/dist/library-store/store.json"
+      }
+    }
+  },
+  "sources": {
+    "SRC_A": "#include <Arduino.h>\nvoid setup(){pinMode(LED_BUILTIN,OUTPUT);}\nvoid loop(){}\n",
+    "SRC_B": "#include <Arduino.h>\nvoid setup(){pinMode(LED_BUILTIN,OUTPUT);}\nvoid loop(){ delay(7); }\n// sketch B\n\n",
+    "SRC_BROKEN": "#include <Arduino.h>\nvoid setup(){ while (0) {pinMode(LED_BUILTIN,OUTPUT);}\nvoid loop(){}\n"
+  },
+  "provenance": "Compile artifacts only. Reference clang.wasm packs; no engine run, no L2 verification, no ready claim. Real browser UI, no fabricated state.",
+  "cases": [
+    {
+      "name": "stale-artifact",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "valid build shows a real artifact",
+          "ok": true,
+          "detail": "sha 3cc1e8cd2ff9090a3878a06481f1db79f81901c02e51d87a8a21481cc3e2b3de · 12164 B"
+        },
+        {
+          "name": "rebuild with missing brace is FAILED",
+          "ok": true,
+          "detail": "FAILED · clang exited 1"
+        },
+        {
+          "name": "failed build carries exact clang stderr with expected } diagnostic",
+          "ok": true,
+          "detail": "\"main.ino:3:12: error: function definition is not allowed here\\n    3 | void loop(){}\\n      |            ^\\nmain.ino:4:1: error: expected '}'\\n    4 | \\n      | ^\\nmain.ino:2:13: note: to match this '{'\\n    2 | void setup(){ while (0) {pinMode(LE\""
+        },
+        {
+          "name": "exact stderr is rendered verbatim in the DOM",
+          "ok": true,
+          "detail": "nodes=1"
+        },
+        {
+          "name": "old artifact is not shown and its sha is gone from DOM",
+          "ok": true,
+          "detail": "sha field=—, body=false, cli=false"
+        },
+        {
+          "name": "failed build did not reuse a cached artifact",
+          "ok": true,
+          "detail": "reused=false, steps=1"
+        },
+        {
+          "name": "downloads are disabled after failure",
+          "ok": true,
+          "detail": "no artifact"
+        }
+      ],
+      "evidence": {
+        "valid": {
+          "ok": true,
+          "artifactSha": "3cc1e8cd2ff9090a3878a06481f1db79f81901c02e51d87a8a21481cc3e2b3de",
+          "artifactSize": 12164,
+          "status": "ok · 12164 B",
+          "artifactShown": true
+        },
+        "failed": {
+          "ok": false,
+          "status": "FAILED · clang exited 1",
+          "artifact": null,
+          "errorStep": "clang (plan.json) → sketch.o",
+          "errorMessage": "clang exited 1",
+          "errorStderr": "main.ino:3:12: error: function definition is not allowed here\n    3 | void loop(){}\n      |            ^\nmain.ino:4:1: error: expected '}'\n    4 | \n      | ^\nmain.ino:2:13: note: to match this '{'\n    2 | void setup(){ while (0) {pinMode(LED_BUILTIN,OUTPUT);}\n      |             ^\n2 errors generated.\n",
+          "artifactShown": false,
+          "artifactShaField": "—",
+          "cache": {
+            "source": "changed",
+            "clang": "module in worker (loaded via cache-miss)",
+            "compileSteps": 1,
+            "reused": false,
+            "moduleDownloadMs": 403,
+            "moduleCompileMs": 227,
+            "vfsFiles": 311,
+            "vfsMs": 265,
+            "packs": "1 verified packs · 420 files · 30315006 B unpacked"
+          },
+          "stderrNodes": [
+            "main.ino:3:12: error: function definition is not allowed here\n    3 | void loop(){}\n      |            ^\nmain.ino:4:1: error: expected '}'\n    4 | \n      | ^\nmain.ino:2:13: note: to match this '{'\n    2 | void setup(){ while (0) {pinMode(LED_BUILTIN,OUTPUT);}\n      |             ^\n2 errors generated.\n"
+          ],
+          "domCheck": {
+            "bodyInnerTextHasOldSha": false,
+            "bodyInnerHtmlHasOldSha": false,
+            "cliHasOldSha": false,
+            "artifactShaField": "—",
+            "stderrExact": [
+              "main.ino:3:12: error: function definition is not allowed here\n    3 | void loop(){}\n      |            ^\nmain.ino:4:1: error: expected '}'\n    4 | \n      | ^\nmain.ino:2:13: note: to match this '{'\n    2 | void setup(){ while (0) {pinMode(LED_BUILTIN,OUTPUT);}\n      |             ^\n2 errors generated.\n"
+            ]
+          },
+          "downloadStatus": "no artifact"
+        }
+      }
+    },
+    {
+      "name": "cache-poison",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "A and B are both valid and produce distinct artifacts",
+          "ok": true,
+          "detail": "3cc1e8cd2ff9090a3878a06481f1db79f81901c02e51d87a8a21481cc3e2b3de vs bb6e1b5ab4d1f3d513794d8b78f4dac7bad1603d720e62d25967c6a7427a761a"
+        },
+        {
+          "name": "re-selecting A hits the result cache with the SAME sha (no B contamination)",
+          "ok": true,
+          "detail": "sha 3cc1e8cd2ff9090a3878a06481f1db79f81901c02e51d87a8a21481cc3e2b3de, steps 0, cached · 12164 B (0 compiles)"
+        },
+        {
+          "name": "changing a library selection never returns the old cached artifact",
+          "ok": true,
+          "detail": "sha ae7d014112a7f3514ac4801f13a361a72d82b315f63519a74ccabaa5242a7508, libs [\"SoftwareSerial\"], error null"
+        }
+      ],
+      "evidence": {
+        "builds": {
+          "A": {
+            "ok": true,
+            "sha256": "3cc1e8cd2ff9090a3878a06481f1db79f81901c02e51d87a8a21481cc3e2b3de",
+            "status": "ok · 12164 B",
+            "source": "SRC_A"
+          },
+          "B": {
+            "ok": true,
+            "sha256": "bb6e1b5ab4d1f3d513794d8b78f4dac7bad1603d720e62d25967c6a7427a761a",
+            "status": "ok · 12256 B",
+            "source": "SRC_B"
+          }
+        },
+        "reselectA": {
+          "ok": true,
+          "sha256": "3cc1e8cd2ff9090a3878a06481f1db79f81901c02e51d87a8a21481cc3e2b3de",
+          "status": "cached · 12164 B (0 compiles)",
+          "cache": {
+            "source": "unchanged",
+            "clang": "cache-miss",
+            "compileSteps": 0,
+            "reused": true,
+            "moduleDownloadMs": 362,
+            "moduleCompileMs": 236,
+            "vfsFiles": 311,
+            "vfsMs": 304,
+            "packs": "1 verified packs · 420 files · 30315006 B unpacked"
+          },
+          "reusedHook": true,
+          "fqbn": "arduino:avr:uno"
+        },
+        "libraryChange": {
+          "selection": [
+            {
+              "key": "SoftwareSerial@1.0",
+              "selected": true
+            }
+          ],
+          "selectedLibs": [
+            "SoftwareSerial@1.0"
+          ],
+          "resultLibraries": [
+            "SoftwareSerial"
+          ],
+          "ok": true,
+          "sha256": "ae7d014112a7f3514ac4801f13a361a72d82b315f63519a74ccabaa5242a7508",
+          "status": "ok · 12872 B",
+          "error": null
+        }
+      }
+    },
+    {
+      "name": "bad-lib-selection",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "installable-not-packed row is disabled and names its exact reason",
+          "ok": true,
+          "detail": "Adafruit Motor Shield V2: installable-not-packed · \"no exact Library Manager entry named \\\"Adafruit Motor Shield V2\\\"; no source was invented or substituted under a\""
+        },
+        {
+          "name": "not-applicable-to-family row is disabled and names its exact reason",
+          "ok": true,
+          "detail": "WiFiNINA: not-applicable-to-family · \"latest Library Manager release 2.1.1 declares architectures [samd, mbed_nano, megaavr, zephyr_main]; no avr ta\""
+        },
+        {
+          "name": "tampered selection of non-packed rows is never silently substituted",
+          "ok": true,
+          "detail": "libraries=[] sha=3cc1e8cd2ff9090a3878a06481f1db79f81901c02e51d87a8a21481cc3e2b3de"
+        }
+      ],
+      "evidence": {
+        "rows": [
+          {
+            "manifest": {
+              "rank": 28,
+              "name": "Adafruit Motor Shield V2",
+              "version": null,
+              "status": "installable-not-packed",
+              "sha256": null,
+              "bytes": null,
+              "flagsHash": null,
+              "repoPath": null,
+              "reason": "no exact Library Manager entry named \"Adafruit Motor Shield V2\"; no source was invented or substituted under a different name"
+            },
+            "dom": {
+              "key": "Adafruit Motor Shield V2@",
+              "disabled": true,
+              "rowStatus": "installable-not-packed",
+              "pillText": "installable-not-packed",
+              "reasonText": "no exact Library Manager entry named \"Adafruit Motor Shield V2\"; no source was invented or substituted under a different name"
+            }
+          },
+          {
+            "manifest": {
+              "rank": 40,
+              "name": "WiFiNINA",
+              "version": null,
+              "status": "not-applicable-to-family",
+              "sha256": null,
+              "bytes": null,
+              "flagsHash": null,
+              "repoPath": null,
+              "reason": "latest Library Manager release 2.1.1 declares architectures [samd, mbed_nano, megaavr, zephyr_main]; no avr target in this release"
+            },
+            "dom": {
+              "key": "WiFiNINA@",
+              "disabled": true,
+              "rowStatus": "not-applicable-to-family",
+              "pillText": "not-applicable-to-family",
+              "reasonText": "latest Library Manager release 2.1.1 declares architectures [samd, mbed_nano, megaavr, zephyr_main]; no avr target in this release"
+            }
+          }
+        ],
+        "baseline": {
+          "ok": true,
+          "sha256": "3cc1e8cd2ff9090a3878a06481f1db79f81901c02e51d87a8a21481cc3e2b3de",
+          "libraries": []
+        },
+        "tamperedSelection": [
+          "Adafruit Motor Shield V2@",
+          "WiFiNINA@"
+        ],
+        "afterTamper": {
+          "ok": true,
+          "sha256": "3cc1e8cd2ff9090a3878a06481f1db79f81901c02e51d87a8a21481cc3e2b3de",
+          "status": "cached · 12164 B (0 compiles)",
+          "libraries": []
+        }
+      }
+    },
+    {
+      "name": "zip-mismatch",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "wrong sha manifest is a named refusal with exact expected/actual hashes",
+          "ok": true,
+          "detail": "E_ZIP_HASH_MISMATCH: expected 000000000000… actual b12843b447f7…"
+        },
+        {
+          "name": "no ZIP object or ZIP artifact is established",
+          "ok": true,
+          "detail": "objSha=— zipActive=false artifactShown=false"
+        },
+        {
+          "name": "artifact panel shows no sha in a clean session",
+          "ok": true,
+          "detail": "field=—"
+        }
+      ],
+      "evidence": {
+        "fixture": {
+          "bytes": 401,
+          "sha256": "b12843b447f711f95e0ee2ec5f11abd703b3cd9ed12241d8d11b4f66d5777e44",
+          "fileCount": 2
+        },
+        "manifest": "zip:sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "priorArtifact": null,
+        "namedError": {
+          "code": "E_ZIP_HASH_MISMATCH",
+          "message": "E_ZIP_HASH_MISMATCH: uploaded ZIP does not match the manifest hash",
+          "detail": {
+            "expected": "0000000000000000000000000000000000000000000000000000000000000000",
+            "actual": "b12843b447f711f95e0ee2ec5f11abd703b3cd9ed12241d8d11b4f66d5777e44"
+          }
+        },
+        "dom": {
+          "status": "FAILED · E_ZIP_HASH_MISMATCH",
+          "namedCode": "E_ZIP_HASH_MISMATCH",
+          "namedText": "E_ZIP_HASH_MISMATCH: E_ZIP_HASH_MISMATCH: uploaded ZIP does not match the manifest hash",
+          "artifactShown": false,
+          "artifactSha": "—",
+          "objSha": "—",
+          "objSize": "—",
+          "zipActive": false,
+          "zipLastResult": null,
+          "downloadAllDisabled": true,
+          "downloadFirmwareDisabled": true,
+          "downloadElfDisabled": true,
+          "downloadStatus": "no artifact"
+        }
+      }
+    },
+    {
+      "name": "zip-mismatch-after-prior-artifact",
+      "status": "FAIL",
+      "checks": [
+        {
+          "name": "wrong sha manifest is a named refusal with exact expected/actual hashes",
+          "ok": true,
+          "detail": "E_ZIP_HASH_MISMATCH: expected 000000000000… actual b12843b447f7…"
+        },
+        {
+          "name": "no ZIP object or ZIP artifact is established",
+          "ok": true,
+          "detail": "objSha=— zipActive=false artifactShown=false"
+        },
+        {
+          "name": "no artifact is VISIBLE after refusal",
+          "ok": true,
+          "detail": "shown=false"
+        },
+        {
+          "name": "strict hygiene: artifact sha field is cleared after refusal",
+          "ok": false,
+          "detail": "field=3cc1e8cd2ff9090a3878a06481f1db79f81901c02e51d87a8a21481cc3e2b3de (prior 3cc1e8cd2ff9090a3878a06481f1db79f81901c02e51d87a8a21481cc3e2b3de)"
+        },
+        {
+          "name": "strict hygiene: download controls disabled after refusal (prior build was valid)",
+          "ok": false,
+          "detail": "all=false fw=false elf=false status=uno.elf · 12164 B + uno.hex"
+        }
+      ],
+      "evidence": {
+        "fixture": {
+          "bytes": 401,
+          "sha256": "b12843b447f711f95e0ee2ec5f11abd703b3cd9ed12241d8d11b4f66d5777e44",
+          "fileCount": 2
+        },
+        "manifest": "zip:sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "priorArtifact": {
+          "ok": true,
+          "sha256": "3cc1e8cd2ff9090a3878a06481f1db79f81901c02e51d87a8a21481cc3e2b3de",
+          "status": "ok · 12164 B"
+        },
+        "namedError": {
+          "code": "E_ZIP_HASH_MISMATCH",
+          "message": "E_ZIP_HASH_MISMATCH: uploaded ZIP does not match the manifest hash",
+          "detail": {
+            "expected": "0000000000000000000000000000000000000000000000000000000000000000",
+            "actual": "b12843b447f711f95e0ee2ec5f11abd703b3cd9ed12241d8d11b4f66d5777e44"
+          }
+        },
+        "dom": {
+          "status": "FAILED · E_ZIP_HASH_MISMATCH",
+          "namedCode": "E_ZIP_HASH_MISMATCH",
+          "namedText": "E_ZIP_HASH_MISMATCH: E_ZIP_HASH_MISMATCH: uploaded ZIP does not match the manifest hash",
+          "artifactShown": false,
+          "artifactSha": "3cc1e8cd2ff9090a3878a06481f1db79f81901c02e51d87a8a21481cc3e2b3de",
+          "objSha": "—",
+          "objSize": "—",
+          "zipActive": false,
+          "zipLastResult": null,
+          "downloadAllDisabled": false,
+          "downloadFirmwareDisabled": false,
+          "downloadElfDisabled": false,
+          "downloadStatus": "uno.elf · 12164 B + uno.hex"
+        }
+      }
+    },
+    {
+      "name": "fqbn-switch",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "library table resets to the Pico FQBN 100-row manifest",
+          "ok": true,
+          "detail": "rows=100 counts={\"packed\":77,\"installable-not-packed\":0,\"not-applicable-to-family\":23}"
+        },
+        {
+          "name": "no Uno library selection leaks into the new FQBN",
+          "ok": true,
+          "detail": "selected=[] checked=[]"
+        },
+        {
+          "name": "source is preserved across the switch",
+          "ok": true,
+          "detail": "example=custom"
+        },
+        {
+          "name": "Pico build carries no Uno library pack",
+          "ok": true,
+          "detail": "libs=[] sha=ba283bb571ef492f02b1a2af72ba6790fccb04138ca281c741d7df65b1da55a0"
+        }
+      ],
+      "evidence": {
+        "uno": {
+          "sha256": "ae7d014112a7f3514ac4801f13a361a72d82b315f63519a74ccabaa5242a7508",
+          "status": "ok · 12872 B",
+          "libraries": [
+            "SoftwareSerial",
+            "EEPROM"
+          ],
+          "selectedLibs": [
+            "SoftwareSerial@1.0",
+            "EEPROM@2.0"
+          ]
+        },
+        "afterSwitch": {
+          "fqbn": "rp2040:rp2040:rpipico",
+          "manifest": "data/fqbns/rp2040-rp2040-rpipico/libraries.json",
+          "rows": [
+            {
+              "rank": 1,
+              "name": "EEPROM",
+              "status": "packed"
+            },
+            {
+              "rank": 2,
+              "name": "HID",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 3,
+              "name": "SoftwareSerial",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 4,
+              "name": "SPI",
+              "status": "packed"
+            },
+            {
+              "rank": 5,
+              "name": "Wire",
+              "status": "packed"
+            },
+            {
+              "rank": 6,
+              "name": "Servo",
+              "status": "packed"
+            },
+            {
+              "rank": 7,
+              "name": "LiquidCrystal",
+              "status": "packed"
+            },
+            {
+              "rank": 8,
+              "name": "Stepper",
+              "status": "packed"
+            },
+            {
+              "rank": 9,
+              "name": "SD",
+              "status": "packed"
+            },
+            {
+              "rank": 10,
+              "name": "FastLED",
+              "status": "packed"
+            },
+            {
+              "rank": 11,
+              "name": "Adafruit NeoPixel",
+              "status": "packed"
+            },
+            {
+              "rank": 12,
+              "name": "Adafruit GFX Library",
+              "status": "packed"
+            },
+            {
+              "rank": 13,
+              "name": "Adafruit SSD1306",
+              "status": "packed"
+            },
+            {
+              "rank": 14,
+              "name": "Adafruit BusIO",
+              "status": "packed"
+            },
+            {
+              "rank": 15,
+              "name": "Adafruit Unified Sensor",
+              "status": "packed"
+            },
+            {
+              "rank": 16,
+              "name": "DHT sensor library",
+              "status": "packed"
+            },
+            {
+              "rank": 17,
+              "name": "ArduinoJson",
+              "status": "packed"
+            },
+            {
+              "rank": 18,
+              "name": "PubSubClient",
+              "status": "packed"
+            },
+            {
+              "rank": 19,
+              "name": "IRremote",
+              "status": "packed"
+            },
+            {
+              "rank": 20,
+              "name": "U8glib",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 21,
+              "name": "U8g2",
+              "status": "packed"
+            },
+            {
+              "rank": 22,
+              "name": "NeoPixelBus by Makuna",
+              "status": "packed"
+            },
+            {
+              "rank": 23,
+              "name": "Adafruit BME280 Library",
+              "status": "packed"
+            },
+            {
+              "rank": 24,
+              "name": "Adafruit BMP280 Library",
+              "status": "packed"
+            },
+            {
+              "rank": 25,
+              "name": "Adafruit SHT31 Library",
+              "status": "packed"
+            },
+            {
+              "rank": 26,
+              "name": "Adafruit MCP9808 Library",
+              "status": "packed"
+            },
+            {
+              "rank": 27,
+              "name": "Adafruit ADS1X15",
+              "status": "packed"
+            },
+            {
+              "rank": 28,
+              "name": "Adafruit Motor Shield V2",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 29,
+              "name": "Adafruit Wave Shield",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 30,
+              "name": "CapacitiveSensor",
+              "status": "packed"
+            },
+            {
+              "rank": 31,
+              "name": "TimerOne",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 32,
+              "name": "TimerThree",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 33,
+              "name": "EnableInterrupt",
+              "status": "packed"
+            },
+            {
+              "rank": 34,
+              "name": "NewPing",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 35,
+              "name": "OneWire",
+              "status": "packed"
+            },
+            {
+              "rank": 36,
+              "name": "DallasTemperature",
+              "status": "packed"
+            },
+            {
+              "rank": 37,
+              "name": "RTClib",
+              "status": "packed"
+            },
+            {
+              "rank": 38,
+              "name": "Time",
+              "status": "packed"
+            },
+            {
+              "rank": 39,
+              "name": "ArduinoHttpClient",
+              "status": "packed"
+            },
+            {
+              "rank": 40,
+              "name": "WiFiNINA",
+              "status": "packed"
+            },
+            {
+              "rank": 41,
+              "name": "WiFiEsp",
+              "status": "packed"
+            },
+            {
+              "rank": 42,
+              "name": "Adafruit ILI9341",
+              "status": "packed"
+            },
+            {
+              "rank": 43,
+              "name": "Adafruit ST7735 and ST7789 Library",
+              "status": "packed"
+            },
+            {
+              "rank": 44,
+              "name": "Adafruit RGB LCD Shield Library",
+              "status": "packed"
+            },
+            {
+              "rank": 45,
+              "name": "Adafruit PN532 Library",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 46,
+              "name": "Adafruit VS1053 Library",
+              "status": "packed"
+            },
+            {
+              "rank": 47,
+              "name": "SparkFun BME280",
+              "status": "packed"
+            },
+            {
+              "rank": 48,
+              "name": "Sensirion SHT31",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 49,
+              "name": "Arduino Modbus",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 50,
+              "name": "Arduino MQTT",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 51,
+              "name": "WiFi",
+              "status": "packed"
+            },
+            {
+              "rank": 52,
+              "name": "Ethernet",
+              "status": "packed"
+            },
+            {
+              "rank": 53,
+              "name": "ArduinoBLE",
+              "status": "packed"
+            },
+            {
+              "rank": 54,
+              "name": "ArduinoMqttClient",
+              "status": "packed"
+            },
+            {
+              "rank": 55,
+              "name": "WiFi101",
+              "status": "packed"
+            },
+            {
+              "rank": 56,
+              "name": "WiFiManager",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 57,
+              "name": "GSM",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 58,
+              "name": "TinyGSM",
+              "status": "packed"
+            },
+            {
+              "rank": 59,
+              "name": "ArduinoIoTCloud",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 60,
+              "name": "ArduinoECCX08",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 61,
+              "name": "ArduinoBearSSL",
+              "status": "packed"
+            },
+            {
+              "rank": 62,
+              "name": "WebSockets",
+              "status": "packed"
+            },
+            {
+              "rank": 63,
+              "name": "ESPAsyncWebServer",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 64,
+              "name": "AsyncTCP",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 65,
+              "name": "AsyncMqttClient",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 66,
+              "name": "ThingSpeak",
+              "status": "packed"
+            },
+            {
+              "rank": 67,
+              "name": "Blynk",
+              "status": "packed"
+            },
+            {
+              "rank": 68,
+              "name": "Adafruit MQTT Library",
+              "status": "packed"
+            },
+            {
+              "rank": 69,
+              "name": "Adafruit FONA Library",
+              "status": "packed"
+            },
+            {
+              "rank": 70,
+              "name": "Adafruit GPS Library",
+              "status": "packed"
+            },
+            {
+              "rank": 71,
+              "name": "TinyGPSPlus",
+              "status": "packed"
+            },
+            {
+              "rank": 72,
+              "name": "NeoGPS",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 73,
+              "name": "RTCZero",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 74,
+              "name": "Arduino Low Power",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 75,
+              "name": "ArduinoOTA",
+              "status": "packed"
+            },
+            {
+              "rank": 76,
+              "name": "SdFat",
+              "status": "packed"
+            },
+            {
+              "rank": 77,
+              "name": "DS3231",
+              "status": "packed"
+            },
+            {
+              "rank": 78,
+              "name": "TFT_eSPI",
+              "status": "packed"
+            },
+            {
+              "rank": 79,
+              "name": "lvgl",
+              "status": "packed"
+            },
+            {
+              "rank": 80,
+              "name": "MsTimer2",
+              "status": "packed"
+            },
+            {
+              "rank": 81,
+              "name": "SimpleTimer",
+              "status": "packed"
+            },
+            {
+              "rank": 82,
+              "name": "AccelStepper",
+              "status": "packed"
+            },
+            {
+              "rank": 83,
+              "name": "Adafruit PWM Servo Driver Library",
+              "status": "packed"
+            },
+            {
+              "rank": 84,
+              "name": "Keypad",
+              "status": "packed"
+            },
+            {
+              "rank": 85,
+              "name": "Encoder",
+              "status": "packed"
+            },
+            {
+              "rank": 86,
+              "name": "Bounce2",
+              "status": "packed"
+            },
+            {
+              "rank": 87,
+              "name": "AltSoftSerial",
+              "status": "not-applicable-to-family"
+            },
+            {
+              "rank": 88,
+              "name": "TM1637",
+              "status": "packed"
+            },
+            {
+              "rank": 89,
+              "name": "LedControl",
+              "status": "packed"
+            },
+            {
+              "rank": 90,
+              "name": "Streaming",
+              "status": "packed"
+            },
+            {
+              "rank": 91,
+              "name": "CircularBuffer",
+              "status": "packed"
+            },
+            {
+              "rank": 92,
+              "name": "Adafruit DotStar",
+              "status": "packed"
+            },
+            {
+              "rank": 93,
+              "name": "WS2812FX",
+              "status": "packed"
+            },
+            {
+              "rank": 94,
+              "name": "Adafruit MPU6050",
+              "status": "packed"
+            },
+            {
+              "rank": 95,
+              "name": "Adafruit LIS3DH",
+              "status": "packed"
+            },
+            {
+              "rank": 96,
+              "name": "Adafruit TSL2591 Library",
+              "status": "packed"
+            },
+            {
+              "rank": 97,
+              "name": "Adafruit APDS9960 Library",
+              "status": "packed"
+            },
+            {
+              "rank": 98,
+              "name": "Adafruit BNO055",
+              "status": "packed"
+            },
+            {
+              "rank": 99,
+              "name": "Adafruit BME680 Library",
+              "status": "packed"
+            },
+            {
+              "rank": 100,
+              "name": "Adafruit VEML7700 Library",
+              "status": "packed"
+            }
+          ],
+          "counts": {
+            "packed": 77,
+            "installable-not-packed": 0,
+            "not-applicable-to-family": 23
+          },
+          "selectedLibs": [],
+          "checkedLibs": [],
+          "source": "#include <Arduino.h>\nvoid setup(){pinMode(LED_BUILTIN,OUTPUT);}\nvoid loop(){}\n",
+          "example": "custom",
+          "rowNodes": 100,
+          "expected": {
+            "fqbn": "rp2040:rp2040:rpipico",
+            "count": 100,
+            "counts": {
+              "packed": 77,
+              "installable-not-packed": 0,
+              "not-applicable-to-family": 23
+            },
+            "rows": [
+              {
+                "rank": 1,
+                "name": "EEPROM",
+                "status": "packed"
+              },
+              {
+                "rank": 2,
+                "name": "HID",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 3,
+                "name": "SoftwareSerial",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 4,
+                "name": "SPI",
+                "status": "packed"
+              },
+              {
+                "rank": 5,
+                "name": "Wire",
+                "status": "packed"
+              },
+              {
+                "rank": 6,
+                "name": "Servo",
+                "status": "packed"
+              },
+              {
+                "rank": 7,
+                "name": "LiquidCrystal",
+                "status": "packed"
+              },
+              {
+                "rank": 8,
+                "name": "Stepper",
+                "status": "packed"
+              },
+              {
+                "rank": 9,
+                "name": "SD",
+                "status": "packed"
+              },
+              {
+                "rank": 10,
+                "name": "FastLED",
+                "status": "packed"
+              },
+              {
+                "rank": 11,
+                "name": "Adafruit NeoPixel",
+                "status": "packed"
+              },
+              {
+                "rank": 12,
+                "name": "Adafruit GFX Library",
+                "status": "packed"
+              },
+              {
+                "rank": 13,
+                "name": "Adafruit SSD1306",
+                "status": "packed"
+              },
+              {
+                "rank": 14,
+                "name": "Adafruit BusIO",
+                "status": "packed"
+              },
+              {
+                "rank": 15,
+                "name": "Adafruit Unified Sensor",
+                "status": "packed"
+              },
+              {
+                "rank": 16,
+                "name": "DHT sensor library",
+                "status": "packed"
+              },
+              {
+                "rank": 17,
+                "name": "ArduinoJson",
+                "status": "packed"
+              },
+              {
+                "rank": 18,
+                "name": "PubSubClient",
+                "status": "packed"
+              },
+              {
+                "rank": 19,
+                "name": "IRremote",
+                "status": "packed"
+              },
+              {
+                "rank": 20,
+                "name": "U8glib",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 21,
+                "name": "U8g2",
+                "status": "packed"
+              },
+              {
+                "rank": 22,
+                "name": "NeoPixelBus by Makuna",
+                "status": "packed"
+              },
+              {
+                "rank": 23,
+                "name": "Adafruit BME280 Library",
+                "status": "packed"
+              },
+              {
+                "rank": 24,
+                "name": "Adafruit BMP280 Library",
+                "status": "packed"
+              },
+              {
+                "rank": 25,
+                "name": "Adafruit SHT31 Library",
+                "status": "packed"
+              },
+              {
+                "rank": 26,
+                "name": "Adafruit MCP9808 Library",
+                "status": "packed"
+              },
+              {
+                "rank": 27,
+                "name": "Adafruit ADS1X15",
+                "status": "packed"
+              },
+              {
+                "rank": 28,
+                "name": "Adafruit Motor Shield V2",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 29,
+                "name": "Adafruit Wave Shield",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 30,
+                "name": "CapacitiveSensor",
+                "status": "packed"
+              },
+              {
+                "rank": 31,
+                "name": "TimerOne",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 32,
+                "name": "TimerThree",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 33,
+                "name": "EnableInterrupt",
+                "status": "packed"
+              },
+              {
+                "rank": 34,
+                "name": "NewPing",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 35,
+                "name": "OneWire",
+                "status": "packed"
+              },
+              {
+                "rank": 36,
+                "name": "DallasTemperature",
+                "status": "packed"
+              },
+              {
+                "rank": 37,
+                "name": "RTClib",
+                "status": "packed"
+              },
+              {
+                "rank": 38,
+                "name": "Time",
+                "status": "packed"
+              },
+              {
+                "rank": 39,
+                "name": "ArduinoHttpClient",
+                "status": "packed"
+              },
+              {
+                "rank": 40,
+                "name": "WiFiNINA",
+                "status": "packed"
+              },
+              {
+                "rank": 41,
+                "name": "WiFiEsp",
+                "status": "packed"
+              },
+              {
+                "rank": 42,
+                "name": "Adafruit ILI9341",
+                "status": "packed"
+              },
+              {
+                "rank": 43,
+                "name": "Adafruit ST7735 and ST7789 Library",
+                "status": "packed"
+              },
+              {
+                "rank": 44,
+                "name": "Adafruit RGB LCD Shield Library",
+                "status": "packed"
+              },
+              {
+                "rank": 45,
+                "name": "Adafruit PN532 Library",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 46,
+                "name": "Adafruit VS1053 Library",
+                "status": "packed"
+              },
+              {
+                "rank": 47,
+                "name": "SparkFun BME280",
+                "status": "packed"
+              },
+              {
+                "rank": 48,
+                "name": "Sensirion SHT31",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 49,
+                "name": "Arduino Modbus",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 50,
+                "name": "Arduino MQTT",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 51,
+                "name": "WiFi",
+                "status": "packed"
+              },
+              {
+                "rank": 52,
+                "name": "Ethernet",
+                "status": "packed"
+              },
+              {
+                "rank": 53,
+                "name": "ArduinoBLE",
+                "status": "packed"
+              },
+              {
+                "rank": 54,
+                "name": "ArduinoMqttClient",
+                "status": "packed"
+              },
+              {
+                "rank": 55,
+                "name": "WiFi101",
+                "status": "packed"
+              },
+              {
+                "rank": 56,
+                "name": "WiFiManager",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 57,
+                "name": "GSM",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 58,
+                "name": "TinyGSM",
+                "status": "packed"
+              },
+              {
+                "rank": 59,
+                "name": "ArduinoIoTCloud",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 60,
+                "name": "ArduinoECCX08",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 61,
+                "name": "ArduinoBearSSL",
+                "status": "packed"
+              },
+              {
+                "rank": 62,
+                "name": "WebSockets",
+                "status": "packed"
+              },
+              {
+                "rank": 63,
+                "name": "ESPAsyncWebServer",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 64,
+                "name": "AsyncTCP",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 65,
+                "name": "AsyncMqttClient",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 66,
+                "name": "ThingSpeak",
+                "status": "packed"
+              },
+              {
+                "rank": 67,
+                "name": "Blynk",
+                "status": "packed"
+              },
+              {
+                "rank": 68,
+                "name": "Adafruit MQTT Library",
+                "status": "packed"
+              },
+              {
+                "rank": 69,
+                "name": "Adafruit FONA Library",
+                "status": "packed"
+              },
+              {
+                "rank": 70,
+                "name": "Adafruit GPS Library",
+                "status": "packed"
+              },
+              {
+                "rank": 71,
+                "name": "TinyGPSPlus",
+                "status": "packed"
+              },
+              {
+                "rank": 72,
+                "name": "NeoGPS",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 73,
+                "name": "RTCZero",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 74,
+                "name": "Arduino Low Power",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 75,
+                "name": "ArduinoOTA",
+                "status": "packed"
+              },
+              {
+                "rank": 76,
+                "name": "SdFat",
+                "status": "packed"
+              },
+              {
+                "rank": 77,
+                "name": "DS3231",
+                "status": "packed"
+              },
+              {
+                "rank": 78,
+                "name": "TFT_eSPI",
+                "status": "packed"
+              },
+              {
+                "rank": 79,
+                "name": "lvgl",
+                "status": "packed"
+              },
+              {
+                "rank": 80,
+                "name": "MsTimer2",
+                "status": "packed"
+              },
+              {
+                "rank": 81,
+                "name": "SimpleTimer",
+                "status": "packed"
+              },
+              {
+                "rank": 82,
+                "name": "AccelStepper",
+                "status": "packed"
+              },
+              {
+                "rank": 83,
+                "name": "Adafruit PWM Servo Driver Library",
+                "status": "packed"
+              },
+              {
+                "rank": 84,
+                "name": "Keypad",
+                "status": "packed"
+              },
+              {
+                "rank": 85,
+                "name": "Encoder",
+                "status": "packed"
+              },
+              {
+                "rank": 86,
+                "name": "Bounce2",
+                "status": "packed"
+              },
+              {
+                "rank": 87,
+                "name": "AltSoftSerial",
+                "status": "not-applicable-to-family"
+              },
+              {
+                "rank": 88,
+                "name": "TM1637",
+                "status": "packed"
+              },
+              {
+                "rank": 89,
+                "name": "LedControl",
+                "status": "packed"
+              },
+              {
+                "rank": 90,
+                "name": "Streaming",
+                "status": "packed"
+              },
+              {
+                "rank": 91,
+                "name": "CircularBuffer",
+                "status": "packed"
+              },
+              {
+                "rank": 92,
+                "name": "Adafruit DotStar",
+                "status": "packed"
+              },
+              {
+                "rank": 93,
+                "name": "WS2812FX",
+                "status": "packed"
+              },
+              {
+                "rank": 94,
+                "name": "Adafruit MPU6050",
+                "status": "packed"
+              },
+              {
+                "rank": 95,
+                "name": "Adafruit LIS3DH",
+                "status": "packed"
+              },
+              {
+                "rank": 96,
+                "name": "Adafruit TSL2591 Library",
+                "status": "packed"
+              },
+              {
+                "rank": 97,
+                "name": "Adafruit APDS9960 Library",
+                "status": "packed"
+              },
+              {
+                "rank": 98,
+                "name": "Adafruit BNO055",
+                "status": "packed"
+              },
+              {
+                "rank": 99,
+                "name": "Adafruit BME680 Library",
+                "status": "packed"
+              },
+              {
+                "rank": 100,
+                "name": "Adafruit VEML7700 Library",
+                "status": "packed"
+              }
+            ]
+          }
+        },
+        "picoBuild": {
+          "ok": true,
+          "sha256": "ba283bb571ef492f02b1a2af72ba6790fccb04138ca281c741d7df65b1da55a0",
+          "status": "ok · 2476404 B",
+          "libraries": [],
+          "error": null
+        }
+      }
+    }
+  ],
+  "totals": {
+    "cases": 6,
+    "passed": 5,
+    "failed": 1,
+    "checks": 25,
+    "checksPassed": 23,
+    "checksFailed": 2
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low / state-residue",
+      "title": "Named ZIP refusal hides the artifact panel but leaves stale artifact state",
+      "reproduction": "Build a valid Uno sketch, then upload any ZIP with `zip:sha256:000...0`. Click Verify & add ZIP.",
+      "observed": {
+        "status": "FAILED · E_ZIP_HASH_MISMATCH",
+        "namedCode": "E_ZIP_HASH_MISMATCH",
+        "namedText": "E_ZIP_HASH_MISMATCH: E_ZIP_HASH_MISMATCH: uploaded ZIP does not match the manifest hash",
+        "artifactShown": false,
+        "artifactSha": "3cc1e8cd2ff9090a3878a06481f1db79f81901c02e51d87a8a21481cc3e2b3de",
+        "objSha": "—",
+        "objSize": "—",
+        "zipActive": false,
+        "zipLastResult": null,
+        "downloadAllDisabled": false,
+        "downloadFirmwareDisabled": false,
+        "downloadElfDisabled": false,
+        "downloadStatus": "uno.elf · 12164 B + uno.hex"
+      },
+      "classification": "UI state residue, not a compiler/cache lie",
+      "note": "Primary refusal is correct (E_ZIP_HASH_MISMATCH, no ZIP object, panel hidden). The residue is a hidden stale sha plus still-enabled downloads from the earlier successful firmware build; those downloads may be intentional because that build was valid. Also cosmetic: named-error text repeats the code prefix (\"E_ZIP_HASH_MISMATCH: E_ZIP_HASH_MISMATCH: ...\"). No artifact is visible and no false artifact was produced."
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

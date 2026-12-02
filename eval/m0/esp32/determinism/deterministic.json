@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T12:59:45.091Z",
+  "banner": "NATIVE arduino-cli reproducibility — no WASM/engine/L1/L2",
+  "method": "SOURCE_DATE_EPOCH=0 + cloned SDK response files with only -g* removed (build properties)",
+  "results": [
+    {
+      "board": "esp32",
+      "fqbn": "esp32:esp32:esp32",
+      "sourceDateEpoch": "0",
+      "strippedDebugFlags": {
+        "c_flags": [
+          "-gdwarf-4",
+          "-ggdb"
+        ],
+        "cpp_flags": [
+          "-gdwarf-4",
+          "-ggdb"
+        ],
+        "S_flags": [
+          "-gdwarf-4",
+          "-ggdb"
+        ]
+      },
+      "buildDirs": [
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32-1",
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32-2"
+      ],
+      "artifacts": {
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 5185416,
+            "sha256": "a023442733aca3eb5405c00043ba1a7986918a41174fba98d2e828f5a2bdbf93"
+          },
+          "build2": {
+            "bytes": 5185416,
+            "sha256": "a023442733aca3eb5405c00043ba1a7986918a41174fba98d2e828f5a2bdbf93"
+          },
+          "match": true
+        },
+        "sketch.ino.bin": {
+          "build1": {
+            "bytes": 285264,
+            "sha256": "2be6bd1e3dadcc1ff4bf10d00445c11f7250f0d4f69d7dbc2d170f633df89daf"
+          },
+          "build2": {
+            "bytes": 285264,
+            "sha256": "2be6bd1e3dadcc1ff4bf10d00445c11f7250f0d4f69d7dbc2d170f633df89daf"
+          },
+          "match": true
+        },
+        "sketch.ino.merged.bin": {
+          "build1": {
+            "bytes": 4194304,
+            "sha256": "71d07c66d697bb367cc74e571e023e696e723283d4dff33a9bdc5bca96abe629"
+          },
+          "build2": {
+            "bytes": 4194304,
+            "sha256": "71d07c66d697bb367cc74e571e023e696e723283d4dff33a9bdc5bca96abe629"
+          },
+          "match": true
+        }
+      },
+      "deterministic": true,
+      "flashParity": {
+        "baseline": null,
+        "note": "baseline build dir not present; parity not checked"
+      }
+    },
+    {
+      "board": "esp32c3",
+      "fqbn": "esp32:esp32:esp32c3",
+      "sourceDateEpoch": "0",
+      "strippedDebugFlags": {
+        "c_flags": [
+          "-gdwarf-4",
+          "-ggdb"
+        ],
+        "cpp_flags": [
+          "-gdwarf-4",
+          "-ggdb"
+        ],
+        "S_flags": [
+          "-gdwarf-4",
+          "-ggdb"
+        ]
+      },
+      "buildDirs": [
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32c3-1",
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32c3-2"
+      ],
+      "artifacts": {
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 5902556,
+            "sha256": "206d4b966b52dad2dcfee8a74d0d603676184ca2fba26533ef8e8f4c540a4f19"
+          },
+          "build2": {
+            "bytes": 5902556,
+            "sha256": "206d4b966b52dad2dcfee8a74d0d603676184ca2fba26533ef8e8f4c540a4f19"
+          },
+          "match": true
+        },
+        "sketch.ino.bin": {
+          "build1": {
+            "bytes": 298880,
+            "sha256": "67cb33600be04752438cd095ca47c0dc4db32eb471e7a93a24346b82d8939856"
+          },
+          "build2": {
+            "bytes": 298880,
+            "sha256": "67cb33600be04752438cd095ca47c0dc4db32eb471e7a93a24346b82d8939856"
+          },
+          "match": true
+        },
+        "sketch.ino.merged.bin": {
+          "build1": {
+            "bytes": 4194304,
+            "sha256": "b5fdec45c78eb1fa1a636401b05eb948d83986a85e190ce99df6f1b07aee8a42"
+          },
+          "build2": {
+            "bytes": 4194304,
+            "sha256": "b5fdec45c78eb1fa1a636401b05eb948d83986a85e190ce99df6f1b07aee8a42"
+          },
+          "match": true
+        }
+      },
+      "deterministic": true,
+      "flashParity": {
+        "baseline": null,
+        "note": "baseline build dir not present; parity not checked"
+      }
+    },
+    {
+      "board": "esp32s3",
+      "fqbn": "esp32:esp32:esp32s3",
+      "sourceDateEpoch": "0",
+      "strippedDebugFlags": {
+        "c_flags": [
+          "-gdwarf-4",
+          "-ggdb"
+        ],
+        "cpp_flags": [
+          "-gdwarf-4",
+          "-ggdb"
+        ],
+        "S_flags": [
+          "-gdwarf-4",
+          "-ggdb"
+        ]
+      },
+      "buildDirs": [
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32s3-1",
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32s3-2"
+      ],
+      "artifacts": {
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 6187572,
+            "sha256": "9429add0b174cd8ef201564c4f2afbb696e1178c84bc81282e5a4bbdce0dafc6"
+          },
+          "build2": {
+            "bytes": 6187572,
+            "sha256": "9429add0b174cd8ef201564c4f2afbb696e1178c84bc81282e5a4bbdce0dafc6"
+          },
+          "match": true
+        },
+        "sketch.ino.bin": {
+          "build1": {
+            "bytes": 313872,
+            "sha256": "d55168b425f2ae0371010413f1a16e66d842c7a2cf6f813bf5038e4cbaa94f28"
+          },
+          "build2": {
+            "bytes": 313872,
+            "sha256": "d55168b425f2ae0371010413f1a16e66d842c7a2cf6f813bf5038e4cbaa94f28"
+          },
+          "match": true
+        },
+        "sketch.ino.merged.bin": {
+          "build1": {
+            "bytes": 4194304,
+            "sha256": "a559cc715655f92d0a22da97cdca7c86b5907f687d4e3db7c1cc2888417dba4f"
+          },
+          "build2": {
+            "bytes": 4194304,
+            "sha256": "a559cc715655f92d0a22da97cdca7c86b5907f687d4e3db7c1cc2888417dba4f"
+          },
+          "match": true
+        }
+      },
+      "deterministic": true,
+      "flashParity": {
+        "baseline": null,
+        "note": "baseline build dir not present; parity not checked"
+      }
+    },
+    {
+      "board": "esp32c6",
+      "fqbn": "esp32:esp32:esp32c6",
+      "sourceDateEpoch": "0",
+      "strippedDebugFlags": {
+        "c_flags": [
+          "-gdwarf-4",
+          "-ggdb"
+        ],
+        "cpp_flags": [
+          "-gdwarf-4",
+          "-ggdb"
+        ],
+        "S_flags": [
+          "-gdwarf-4",
+          "-ggdb"
+        ]
+      },
+      "buildDirs": [
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32c6-1",
+        "/home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/determinism/build/esp32c6-2"
+      ],
+      "artifacts": {
+        "sketch.ino.elf": {
+          "build1": {
+            "bytes": 5897504,
+            "sha256": "93ce89b2f5f949619f0a7543960040f3d0bd0503926728e621c4edab15754b40"
+          },
+          "build2": {
+            "bytes": 5897504,
+            "sha256": "93ce89b2f5f949619f0a7543960040f3d0bd0503926728e621c4edab15754b40"
+          },
+          "match": true
+        },
+        "sketch.ino.bin": {
+          "build1": {
+            "bytes": 276272,
+            "sha256": "ad2c12d2511f7c01f9fd870a0a45b4d601a1fe2940393a70761c12ab4b1a90a2"
+          },
+          "build2": {
+            "bytes": 276272,
+            "sha256": "ad2c12d2511f7c01f9fd870a0a45b4d601a1fe2940393a70761c12ab4b1a90a2"
+          },
+          "match": true
+        },
+        "sketch.ino.merged.bin": {
+          "build1": {
+            "bytes": 4194304,
+            "sha256": "aecd0e1e5694087a202427fc44304ae013eb4f3b264d7f3637ddc2fe7c6fccb8"
+          },
+          "build2": {
+            "bytes": 4194304,
+            "sha256": "aecd0e1e5694087a202427fc44304ae013eb4f3b264d7f3637ddc2fe7c6fccb8"
+          },
+          "match": true
+        }
+      },
+      "deterministic": true,
+      "flashParity": {
+        "baseline": null,
+        "note": "baseline build dir not present; parity not checked"
+      }
+    }
+  ],
+  "reproducible": 4,
+  "total": 4
+}

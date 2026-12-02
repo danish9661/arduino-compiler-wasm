@@ -1,0 +1,58 @@
+{
+  "name": "arduino-compiler-wasm",
+  "version": "0.1.0",
+  "description": "Browser-based Arduino firmware compiler using real cores and libraries: FQBN selection, multi-file sketches, library manager, hash-verified packs and reproducible builds. No compile server.",
+  "keywords": [
+    "arduino",
+    "wasm",
+    "compiler",
+    "firmware",
+    "browser",
+    "fqbn",
+    "avr",
+    "rp2040",
+    "stm32",
+    "esp32",
+    "reproducible-build"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "files": [
+    "web/",
+    "src/",
+    "docs/",
+    "data/",
+    "libraries/",
+    "packs/",
+    "toolchain/",
+    "!toolchain/clang-v3/",
+    "eval/host-reference/",
+    "eval/hash-gate/",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "plan.md",
+    "agent.md"
+  ],
+  "exports": {
+    ".": "./src/engine/index.js",
+    "./engine": "./src/engine/index.js",
+    "./engine/libraries": "./src/engine/libraries.js",
+    "./engine/boards": "./src/engine/boards.js",
+    "./engine/catalog": "./src/engine/catalog.js",
+    "./data/core-libraries.json": "./data/core-libraries.json",
+    "./libraries/index.json": "./libraries/index.json"
+  },
+  "scripts": {
+    "start": "node web/dev-server.mjs",
+    "verify": "node eval/m0/verify-all.mjs",
+    "matrix": "node eval/m0/browser-matrix.mjs",
+    "l2-matrix": "python3 eval/m0/l2-matrix.py",
+    "hash-check": "node eval/hash-gate/check.mjs",
+    "test:engine": "node --test tests/engine-libraries.test.mjs tests/engine-api.test.mjs tests/engine-real-data.test.mjs",
+    "build:index": "node packs/build-library-index.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

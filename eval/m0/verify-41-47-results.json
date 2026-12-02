@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-02T13:11:19.436Z",
+  "pass": 7,
+  "total": 7,
+  "results": [
+    {
+      "name": "esp32-linker-scripts",
+      "command": "node packs/test-esp32-linker-scripts.mjs",
+      "exit": 0,
+      "tail": "  - The gap between .eh_frame and .flash.tdata must not exist to produce the final bin image.\n  - The gap between .flash.tdata and .flash.tbss must not exist to produce the final bin image.\n\nALL PASS — syntax-level script checks only. No full link or L1/L2 claim."
+    },
+    {
+      "name": "esp32-image",
+      "command": "node packs/test-esp-image.mjs /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/build/reference /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/image",
+      "exit": 0,
+      "tail": "PASS negative: missing provenance hash refused (exit=1)\nPASS valid artifacts unchanged after negative tests\n\nALL PASS — outputs in /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/image"
+    },
+    {
+      "name": "esp32-aggregate",
+      "command": "node packs/test-esp32-all.mjs",
+      "exit": 0,
+      "tail": "PASS c6-seam: exit=0 duration=2.7s\nPASS final-decision: exit=0 duration=0.1s (SKIP)\n\n13/13 suites PASS — report: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/all-tests-worktree.json"
+    },
+    {
+      "name": "runtime-prototype",
+      "command": "node --test --experimental-strip-types src/compile/test-plan.mjs src/compile/test-pack.mjs src/compile/test-cache.mjs src/compile/test-diagnostics.mjs",
+      "exit": 0,
+      "tail": "# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 761.584656"
+    },
+    {
+      "name": "toolchain-host",
+      "command": "node --test eval/wasi-host/test.mjs eval/wasi-host/test-errno.mjs toolchain/test-prune-bundle.mjs toolchain/test-verify-published.mjs",
+      "exit": 0,
+      "tail": "# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 863.73862"
+    },
+    {
+      "name": "l2-harness-gate",
+      "command": "node eval/run.mjs --self-test",
+      "exit": 0,
+      "tail": "PASS  all pending sketches have a stated reason\nPASS  ADC override is scoped to stm32; avr/adc stays pending\n\nself-test: all checks passed (synthetic fixtures; no L2 claim)"
+    },
+    {
+      "name": "bench-protocol-dry-run",
+      "command": "node eval/bench-first-run.mjs --dry-run",
+      "exit": 0,
+      "tail": "  - no OpenHW-studio-frontend repo in this worktree (no app to serve)\n  - engine adapter is a stub (ADAPTER_PRESENT=false): no runner to execute artifacts\nstructure complete: 9/9 protocol markers present\nno timing numbers, no sha256, and no benchmark verdict are emitted in this mode"
+    }
+  ]
+}

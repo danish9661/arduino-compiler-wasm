@@ -1,0 +1,3052 @@
+{
+  "schema": 1,
+  "startedAt": "2026-11-29T10:49:53.596Z",
+  "finishedAt": "2026-11-29T10:54:21.515Z",
+  "base": "http://127.0.0.1:39067/",
+  "provenance": "Live UI against a byte-copy of main/web pinned at test start; main/web was NOT edited. Compile artifacts only: no engine run, no L2 / ready claim.",
+  "pinnedWeb": {
+    "atStart": {
+      "count": 212,
+      "hash": "93b3d0f83436be0ebc8812ba65307ac148ba00d757b7adce26c476fd59def6e8"
+    },
+    "atEnd": {
+      "count": 212,
+      "hash": "93b3d0f83436be0ebc8812ba65307ac148ba00d757b7adce26c476fd59def6e8"
+    },
+    "unchanged": true
+  },
+  "mainWeb": {
+    "atStart": {
+      "count": 212,
+      "hash": "4ba06239d33bad50c03c59fadcab107f9455ac0b5696ca2306aaf0d3e99651fc"
+    },
+    "atEnd": {
+      "count": 212,
+      "hash": "9cb2d7fbca41b667d8a260976aef6f77d615230cf87598acce06b76f21109f0a"
+    },
+    "changedMidRun": true
+  },
+  "catalog": {
+    "fileSetSha256": "1263eb4475e17185015f82ddcdbc5981969417c227688bc5819f045a87579ea6",
+    "image": {
+      "file": "assets/esp32/esp32-default-littlefs.bin",
+      "bytes": 1503232,
+      "sha256": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd"
+    },
+    "spiffs": {
+      "offset": 2691072,
+      "size": 1503232,
+      "subtype": 130
+    }
+  },
+  "totals": {
+    "pass": 44,
+    "failed": 106,
+    "total": 150,
+    "bugs": 6
+  },
+  "bugs": [
+    {
+      "id": "harvested-partition-schemes-fail",
+      "title": "Every non-default harvested PartitionScheme is selectable but fails E_NO_HARVESTED_PLAN (no harvested partition blob), despite harvested:true in board-options.json",
+      "evidence": {
+        "fqbn": "esp32:esp32:esp32",
+        "menu": "PartitionScheme",
+        "value": "defaultffat",
+        "named": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat",
+        "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat"
+      }
+    },
+    {
+      "id": "cross-architecture-harvested-tokens",
+      "title": "board-options.json marks ESP32 PSRAM/DebugLevel values harvested from unrelated AVR plans; their tokens (-DARDUINO_AVR_*, -DF_CPU=16000000L) are appended verbatim to ESP32 compile/link argv",
+      "evidence": {
+        "fqbn": "esp32:esp32:esp32",
+        "tokens": [
+          "-DARDUINO_AVR_LEONARDO",
+          "-DF_CPU=16000000L"
+        ]
+      }
+    },
+    {
+      "id": "wrong-fcpu-token",
+      "title": "CPUFreq=40 is marked harvested but injects -DF_CPU=240000000L (default 240 MHz token) instead of boards.txt f_cpu=40000000L",
+      "evidence": {
+        "fqbn": "esp32:esp32:esp32",
+        "value": "40",
+        "tokens": [
+          "-DF_CPU=16000000L",
+          "-DF_CPU=240000000L"
+        ],
+        "boardsTxt": "esp32.menu.CPUFreq.40.build.f_cpu=40000000L"
+      }
+    },
+    {
+      "id": "stale-named-error",
+      "title": "A named E_NO_HARVESTED_PLAN from a failed build remains visible (hidden=false) after a subsequent successful build; artifact panel and downloads are re-enabled while the error is still shown",
+      "evidence": {
+        "failed": {
+          "hidden": false,
+          "code": "E_NO_HARVESTED_PLAN"
+        },
+        "success": {
+          "ok": true,
+          "named": {
+            "code": "E_NO_HARVESTED_PLAN",
+            "text": "E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota",
+            "hidden": false
+          },
+          "artifactShown": false
+        }
+      }
+    },
+    {
+      "id": "non-esp32-fs-silently-ignored",
+      "title": "RP2040 build with data files present silently ignores them (no E_NO_FS_WRITER, no FS artifact) instead of a named refusal",
+      "evidence": {
+        "fqbn": "rp2040:rp2040:rpipico",
+        "ok": true,
+        "named": {
+          "code": null,
+          "text": "",
+          "hidden": true
+        },
+        "fsCardHidden": true
+      }
+    },
+    {
+      "id": "download-all-missing-fs",
+      "title": "download-all ZIP omits the filesystem .bin that the UI offers as a separate download",
+      "evidence": {
+        "zipEntries": [
+          "main.ino",
+          "manifest.txt",
+          "plan.json",
+          "build.log",
+          "report.json",
+          "classic.elf",
+          "classic-merged.bin"
+        ],
+        "individual": {
+          "bytes": 1503232,
+          "sha256": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd"
+        },
+        "zipEntry": null
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "setup:pinned-snapshot",
+      "category": "setup",
+      "ok": true,
+      "detail": "212 files sha=93b3d0f83436be0e; base=http://127.0.0.1:39067/"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "FlashSize",
+      "value": "8M",
+      "label": "8MB (64Mb)",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "classic-merged.bin",
+        "size": 8388608,
+        "sha256": "e386e6fba43c39c919710f1661d03a81bfa763da9f3031953ac0ab0bfccb51b6",
+        "placed": [
+          "0x1000 25024 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 260160 B"
+        ],
+        "flashSize": "8MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:classic:FlashSize=8M",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 8388608 B; offsets 0x1000 25024 B 0x8000 3072 B 0xe000 8192 B 0x10000 260160 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "FlashSize",
+      "value": "2M",
+      "label": "2MB (16Mb)",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "classic-merged.bin",
+        "size": 2097152,
+        "sha256": "5774373ff5e960ea6ac44388a840c2cb6073937fcae3a48a46f71a3a138d5fa2",
+        "placed": [
+          "0x1000 25024 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 260160 B"
+        ],
+        "flashSize": "2MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:classic:FlashSize=2M",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 2097152 B; offsets 0x1000 25024 B 0x8000 3072 B 0xe000 8192 B 0x10000 260160 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "FlashSize",
+      "value": "16M",
+      "label": "16MB (128Mb)",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "classic-merged.bin",
+        "size": 16777216,
+        "sha256": "8a7cc25cce154de21e20a1a9ab6f5f4be5bae85b99f2e4fbb11580e07e172519",
+        "placed": [
+          "0x1000 25024 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 260160 B"
+        ],
+        "flashSize": "16MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:classic:FlashSize=16M",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 16777216 B; offsets 0x1000 25024 B 0x8000 3072 B 0xe000 8192 B 0x10000 260160 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "FlashMode",
+      "value": "dio",
+      "label": "DIO",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "classic-merged.bin",
+        "size": 4194304,
+        "sha256": "d4e91b0091537ec0b71b435d3fd91934c7168f4ebabfdf4bb63b128c97183e15",
+        "placed": [
+          "0x1000 25024 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 260160 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:classic:FlashMode=dio",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x1000 25024 B 0x8000 3072 B 0xe000 8192 B 0x10000 260160 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "FlashFreq",
+      "value": "40",
+      "label": "40MHz",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "classic-merged.bin",
+        "size": 4194304,
+        "sha256": "b11769150a05d6b9cf265bd0622f32eb4a1b03f78de21b6f3f315e8a1a18b92b",
+        "placed": [
+          "0x1000 25024 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 260160 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "40m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:classic:FlashFreq=40",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x1000 25024 B 0x8000 3072 B 0xe000 8192 B 0x10000 260160 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "defaultffat",
+      "label": "Default 4MB with ffat (1.2MB APP/1.5MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=defaultffat",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "default_8MB",
+      "label": "8M with spiffs (3MB APP/1.5MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=default_8MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "minimal",
+      "label": "Minimal (1.3MB APP/700KB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=minimal",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "no_fs",
+      "label": "No FS 4MB (2MB APP x2)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=no_fs",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "no_ota",
+      "label": "No OTA (2MB APP/2MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=no_ota",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "noota_3g",
+      "label": "No OTA (1MB APP/3MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=noota_3g",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "noota_ffat",
+      "label": "No OTA (2MB APP/2MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=noota_ffat",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "noota_3gffat",
+      "label": "No OTA (1MB APP/3MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=noota_3gffat",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "huge_app",
+      "label": "Huge APP (3MB No OTA/1MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=huge_app",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "min_spiffs",
+      "label": "Minimal SPIFFS (1.9MB APP with OTA/128KB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=min_spiffs",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "fatflash",
+      "label": "16M Flash (2MB APP/12.5MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=fatflash",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "app3M_fat9M_16MB",
+      "label": "16M Flash (3MB APP/9.9MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=app3M_fat9M_16MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "rainmaker",
+      "label": "RainMaker 4MB",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=rainmaker",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_4MB",
+      "label": "RainMaker 4MB No OTA",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=rainmaker_4MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_8MB",
+      "label": "RainMaker 8MB",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=rainmaker_8MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "storage_4MB",
+      "label": "Storage APP (2MB APP/1MB NVS/1MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for storage_4MB_noota",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for storage_4MB_noota",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=storage_4MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for storage_4MB_noota error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for storage_4MB_noota merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr",
+      "label": "Zigbee ZCZR 4MB with spiffs",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=zigbee_zczr",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr_8MB",
+      "label": "Zigbee ZCZR 8MB with spiffs",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=zigbee_zczr_8MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PartitionScheme",
+      "value": "custom",
+      "label": "Custom",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:classic:PartitionScheme=custom",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for  error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for  merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "CPUFreq",
+      "value": "160",
+      "label": "160MHz (WiFi/BT)",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "classic-merged.bin",
+        "size": 4194304,
+        "sha256": "d4e91b0091537ec0b71b435d3fd91934c7168f4ebabfdf4bb63b128c97183e15",
+        "placed": [
+          "0x1000 25024 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 260160 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:classic:CPUFreq=160",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x1000 25024 B 0x8000 3072 B 0xe000 8192 B 0x10000 260160 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "CPUFreq",
+      "value": "40",
+      "label": "40MHz (40MHz XTAL)",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "classic-merged.bin",
+        "size": 4194304,
+        "sha256": "d4e91b0091537ec0b71b435d3fd91934c7168f4ebabfdf4bb63b128c97183e15",
+        "placed": [
+          "0x1000 25024 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 260160 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:classic:CPUFreq=40",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x1000 25024 B 0x8000 3072 B 0xe000 8192 B 0x10000 260160 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "PSRAM",
+      "value": "enabled",
+      "label": "Enabled",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "classic-merged.bin",
+        "size": 4194304,
+        "sha256": "d4e91b0091537ec0b71b435d3fd91934c7168f4ebabfdf4bb63b128c97183e15",
+        "placed": [
+          "0x1000 25024 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 260160 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:classic:PSRAM=enabled",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x1000 25024 B 0x8000 3072 B 0xe000 8192 B 0x10000 260160 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "DebugLevel",
+      "value": "error",
+      "label": "Error",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "classic-merged.bin",
+        "size": 4194304,
+        "sha256": "72f50864110fef605ea51034acfcd9c1db5d76b61e2a823ef41b95545bd331bd",
+        "placed": [
+          "0x1000 25024 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 260160 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:classic:DebugLevel=error",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x1000 25024 B 0x8000 3072 B 0xe000 8192 B 0x10000 260160 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "DebugLevel",
+      "value": "warn",
+      "label": "Warn",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:classic:DebugLevel=warn",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "DebugLevel",
+      "value": "info",
+      "label": "Info",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:classic:DebugLevel=info",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "DebugLevel",
+      "value": "debug",
+      "label": "Debug",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:classic:DebugLevel=debug",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "DebugLevel",
+      "value": "verbose",
+      "label": "Verbose",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:classic:DebugLevel=verbose",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "FlashSize",
+      "value": "8M",
+      "label": "8MB (64Mb)",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "c3-merged.bin",
+        "size": 8388608,
+        "sha256": "c85b3da9f37f4db9f4f6ae7305bf3b1593e6f557309f8d7875dbece7b2804870",
+        "placed": [
+          "0x0 19520 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 302896 B"
+        ],
+        "flashSize": "8MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L"
+      ],
+      "id": "matrix:c3:FlashSize=8M",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 8388608 B; offsets 0x0 19520 B 0x8000 3072 B 0xe000 8192 B 0x10000 302896 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "FlashSize",
+      "value": "2M",
+      "label": "2MB (16Mb)",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "c3-merged.bin",
+        "size": 2097152,
+        "sha256": "d752a7df7f7865dd8f753c084f4106bd8fd6bb2758801f123efb83bb01af0c3f",
+        "placed": [
+          "0x0 19520 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 302896 B"
+        ],
+        "flashSize": "2MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L"
+      ],
+      "id": "matrix:c3:FlashSize=2M",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 2097152 B; offsets 0x0 19520 B 0x8000 3072 B 0xe000 8192 B 0x10000 302896 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "FlashSize",
+      "value": "16M",
+      "label": "16MB (128Mb)",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "c3-merged.bin",
+        "size": 16777216,
+        "sha256": "0f64df1d50e82a9c87f5d2627c79a271e4120b2343e6bf58716b86b4f77377ce",
+        "placed": [
+          "0x0 19520 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 302896 B"
+        ],
+        "flashSize": "16MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L"
+      ],
+      "id": "matrix:c3:FlashSize=16M",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 16777216 B; offsets 0x0 19520 B 0x8000 3072 B 0xe000 8192 B 0x10000 302896 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "FlashMode",
+      "value": "dio",
+      "label": "DIO",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "c3-merged.bin",
+        "size": 4194304,
+        "sha256": "dede9ebff6630fb31e08cf3cfd8e24e3fb120598c149d3bafc5fc35820497aca",
+        "placed": [
+          "0x0 19520 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 302896 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L"
+      ],
+      "id": "matrix:c3:FlashMode=dio",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 19520 B 0x8000 3072 B 0xe000 8192 B 0x10000 302896 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "FlashFreq",
+      "value": "40",
+      "label": "40MHz",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "c3-merged.bin",
+        "size": 4194304,
+        "sha256": "75b1729356a7e0966b551756d5aa9905ef2f08fe014e307a129ea1c89ffc615d",
+        "placed": [
+          "0x0 19520 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 302896 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "40m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L"
+      ],
+      "id": "matrix:c3:FlashFreq=40",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 19520 B 0x8000 3072 B 0xe000 8192 B 0x10000 302896 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "defaultffat",
+      "label": "Default 4MB with ffat (1.2MB APP/1.5MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=defaultffat",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "default_8MB",
+      "label": "8M with spiffs (3MB APP/1.5MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=default_8MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "minimal",
+      "label": "Minimal (1.3MB APP/700KB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=minimal",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "no_fs",
+      "label": "No FS 4MB (2MB APP x2)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=no_fs",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "no_ota",
+      "label": "No OTA (2MB APP/2MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=no_ota",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "noota_3g",
+      "label": "No OTA (1MB APP/3MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=noota_3g",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "noota_ffat",
+      "label": "No OTA (2MB APP/2MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=noota_ffat",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "noota_3gffat",
+      "label": "No OTA (1MB APP/3MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=noota_3gffat",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "huge_app",
+      "label": "Huge APP (3MB No OTA/1MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=huge_app",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "min_spiffs",
+      "label": "Minimal SPIFFS (1.9MB APP with OTA/128KB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=min_spiffs",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "fatflash",
+      "label": "16M Flash (2MB APP/12.5MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=fatflash",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "app3M_fat9M_16MB",
+      "label": "16M Flash (3MB APP/9.9MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=app3M_fat9M_16MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "rainmaker",
+      "label": "RainMaker 4MB",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=rainmaker",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_4MB",
+      "label": "RainMaker 4MB No OTA",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=rainmaker_4MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_8MB",
+      "label": "RainMaker 8MB",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=rainmaker_8MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr",
+      "label": "Zigbee ZCZR 4MB with spiffs",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=zigbee_zczr",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr_8MB",
+      "label": "Zigbee ZCZR 8MB with spiffs",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=zigbee_zczr_8MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "PartitionScheme",
+      "value": "custom",
+      "label": "Custom",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c3:PartitionScheme=custom",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for  error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for  merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "CPUFreq",
+      "value": "40",
+      "label": "40MHz",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "c3-merged.bin",
+        "size": 4194304,
+        "sha256": "dede9ebff6630fb31e08cf3cfd8e24e3fb120598c149d3bafc5fc35820497aca",
+        "placed": [
+          "0x0 19520 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 302896 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:c3:CPUFreq=40",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 19520 B 0x8000 3072 B 0xe000 8192 B 0x10000 302896 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "DebugLevel",
+      "value": "error",
+      "label": "Error",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "c3-merged.bin",
+        "size": 4194304,
+        "sha256": "bfeff68cec125c26d43427bae2f4c87ca22e0f6f0e29d4de9b8c99b1cdbed8f8",
+        "placed": [
+          "0x0 19520 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 302896 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L"
+      ],
+      "id": "matrix:c3:DebugLevel=error",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 19520 B 0x8000 3072 B 0xe000 8192 B 0x10000 302896 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "DebugLevel",
+      "value": "warn",
+      "label": "Warn",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "id": "matrix:c3:DebugLevel=warn",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "DebugLevel",
+      "value": "info",
+      "label": "Info",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "id": "matrix:c3:DebugLevel=info",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "DebugLevel",
+      "value": "debug",
+      "label": "Debug",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:c3:DebugLevel=debug",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "menu": "DebugLevel",
+      "value": "verbose",
+      "label": "Verbose",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "id": "matrix:c3:DebugLevel=verbose",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "FlashSize",
+      "value": "8M",
+      "label": "8MB (64Mb)",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "s3-merged.bin",
+        "size": 8388608,
+        "sha256": "84b8fb11e2df75305b61ee560ce0377d02a26f70521de0eba29ef88253bc8e0a",
+        "placed": [
+          "0x0 19984 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 261168 B"
+        ],
+        "flashSize": "8MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:s3:FlashSize=8M",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 8388608 B; offsets 0x0 19984 B 0x8000 3072 B 0xe000 8192 B 0x10000 261168 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "FlashSize",
+      "value": "16M",
+      "label": "16MB (128Mb)",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "s3-merged.bin",
+        "size": 16777216,
+        "sha256": "71d9f75369e7f3ea8b014cb0a8390140f70ccbdb50780c84e1c7deabe71cf2cf",
+        "placed": [
+          "0x0 19984 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 261168 B"
+        ],
+        "flashSize": "16MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:s3:FlashSize=16M",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 16777216 B; offsets 0x0 19984 B 0x8000 3072 B 0xe000 8192 B 0x10000 261168 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "FlashSize",
+      "value": "32M",
+      "label": "32MB (256Mb)",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "s3-merged.bin",
+        "size": 33554432,
+        "sha256": "30596fa55b31202a9d1ec86c31a83528bf96f1144855a4e06416cab7532c4d96",
+        "placed": [
+          "0x0 19984 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 261168 B"
+        ],
+        "flashSize": "32MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:s3:FlashSize=32M",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 33554432 B; offsets 0x0 19984 B 0x8000 3072 B 0xe000 8192 B 0x10000 261168 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "FlashMode",
+      "value": "qio120",
+      "label": "QIO 120MHz",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "s3-merged.bin",
+        "size": 4194304,
+        "sha256": "05dc69d384877c9d37fac20c21920a6076297e83cd9b15f63715d7d7306995be",
+        "placed": [
+          "0x0 19984 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 261168 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:s3:FlashMode=qio120",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 19984 B 0x8000 3072 B 0xe000 8192 B 0x10000 261168 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "FlashMode",
+      "value": "dio",
+      "label": "DIO 80MHz",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "s3-merged.bin",
+        "size": 4194304,
+        "sha256": "05dc69d384877c9d37fac20c21920a6076297e83cd9b15f63715d7d7306995be",
+        "placed": [
+          "0x0 19984 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 261168 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:s3:FlashMode=dio",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 19984 B 0x8000 3072 B 0xe000 8192 B 0x10000 261168 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "FlashMode",
+      "value": "opi",
+      "label": "OPI 80MHz",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "s3-merged.bin",
+        "size": 4194304,
+        "sha256": "ccf46ada169f65ccead20ca9e8344f541d3b032d9dabea5d8c563c50f973a337",
+        "placed": [
+          "0x0 19984 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 261168 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dout",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:s3:FlashMode=opi",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 19984 B 0x8000 3072 B 0xe000 8192 B 0x10000 261168 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "defaultffat",
+      "label": "Default 4MB with ffat (1.2MB APP/1.5MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=defaultffat",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "default_8MB",
+      "label": "8M with spiffs (3MB APP/1.5MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=default_8MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "minimal",
+      "label": "Minimal (1.3MB APP/700KB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=minimal",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "no_fs",
+      "label": "No FS 4MB (2MB APP x2)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=no_fs",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "no_ota",
+      "label": "No OTA (2MB APP/2MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=no_ota",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "noota_3g",
+      "label": "No OTA (1MB APP/3MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=noota_3g",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "noota_ffat",
+      "label": "No OTA (2MB APP/2MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=noota_ffat",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "noota_3gffat",
+      "label": "No OTA (1MB APP/3MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=noota_3gffat",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "huge_app",
+      "label": "Huge APP (3MB No OTA/1MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=huge_app",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "min_spiffs",
+      "label": "Minimal SPIFFS (1.9MB APP with OTA/128KB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=min_spiffs",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "fatflash",
+      "label": "16M Flash (2MB APP/12.5MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=fatflash",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "app3M_fat9M_16MB",
+      "label": "16M Flash (3MB APP/9.9MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=app3M_fat9M_16MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "rainmaker",
+      "label": "RainMaker 4MB",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=rainmaker",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_4MB",
+      "label": "RainMaker 4MB No OTA",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=rainmaker_4MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_8MB",
+      "label": "RainMaker 8MB",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=rainmaker_8MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "app5M_fat24M_32MB",
+      "label": "32M Flash (4.8MB APP/22MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for large_fat_32MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for large_fat_32MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=app5M_fat24M_32MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for large_fat_32MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for large_fat_32MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "app5M_little24M_32MB",
+      "label": "32M Flash (4.8MB APP/22MB LittleFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for large_littlefs_32MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for large_littlefs_32MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=app5M_little24M_32MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for large_littlefs_32MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for large_littlefs_32MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "app13M_data7M_32MB",
+      "label": "32M Flash (13MB APP/6.75MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_32MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_32MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=app13M_data7M_32MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_32MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_32MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "esp_sr_16",
+      "label": "ESP SR 16M (3MB APP/6MB SPIFFS/3.9MB MODEL)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for esp_sr_16",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for esp_sr_16",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=esp_sr_16",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for esp_sr_16 error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for esp_sr_16 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr",
+      "label": "Zigbee ZCZR 4MB with spiffs",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=zigbee_zczr",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr_8MB",
+      "label": "Zigbee ZCZR 8MB with spiffs",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=zigbee_zczr_8MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PartitionScheme",
+      "value": "custom",
+      "label": "Custom",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:s3:PartitionScheme=custom",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for  error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for  merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "CPUFreq",
+      "value": "160",
+      "label": "160MHz (WiFi)",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "s3-merged.bin",
+        "size": 4194304,
+        "sha256": "05dc69d384877c9d37fac20c21920a6076297e83cd9b15f63715d7d7306995be",
+        "placed": [
+          "0x0 19984 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 261168 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:s3:CPUFreq=160",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 19984 B 0x8000 3072 B 0xe000 8192 B 0x10000 261168 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "CPUFreq",
+      "value": "40",
+      "label": "40MHz",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "s3-merged.bin",
+        "size": 4194304,
+        "sha256": "05dc69d384877c9d37fac20c21920a6076297e83cd9b15f63715d7d7306995be",
+        "placed": [
+          "0x0 19984 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 261168 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:s3:CPUFreq=40",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 19984 B 0x8000 3072 B 0xe000 8192 B 0x10000 261168 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PSRAM",
+      "value": "enabled",
+      "label": "QSPI PSRAM",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "s3-merged.bin",
+        "size": 4194304,
+        "sha256": "05dc69d384877c9d37fac20c21920a6076297e83cd9b15f63715d7d7306995be",
+        "placed": [
+          "0x0 19984 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 261168 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:s3:PSRAM=enabled",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 19984 B 0x8000 3072 B 0xe000 8192 B 0x10000 261168 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "PSRAM",
+      "value": "opi",
+      "label": "OPI PSRAM",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "s3-merged.bin",
+        "size": 4194304,
+        "sha256": "05dc69d384877c9d37fac20c21920a6076297e83cd9b15f63715d7d7306995be",
+        "placed": [
+          "0x0 19984 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 261168 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:s3:PSRAM=opi",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 19984 B 0x8000 3072 B 0xe000 8192 B 0x10000 261168 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "DebugLevel",
+      "value": "error",
+      "label": "Error",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "s3-merged.bin",
+        "size": 4194304,
+        "sha256": "e39ca6f5967306fb924e8ca211f2406cb0073db764e9389a31a5af239017a65c",
+        "placed": [
+          "0x0 19984 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 261168 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:s3:DebugLevel=error",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 19984 B 0x8000 3072 B 0xe000 8192 B 0x10000 261168 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "DebugLevel",
+      "value": "warn",
+      "label": "Warn",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:s3:DebugLevel=warn",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "DebugLevel",
+      "value": "info",
+      "label": "Info",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:s3:DebugLevel=info",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "DebugLevel",
+      "value": "debug",
+      "label": "Debug",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:s3:DebugLevel=debug",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "menu": "DebugLevel",
+      "value": "verbose",
+      "label": "Verbose",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:s3:DebugLevel=verbose",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "FlashSize",
+      "value": "8M",
+      "label": "8MB (64Mb)",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "c6-merged.bin",
+        "size": 8388608,
+        "sha256": "0a3b583dcc1ca289a9921d9ee9fd631c5d7dbb1d715d2e0fcb649a012ff5cd21",
+        "placed": [
+          "0x0 20976 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 281856 B"
+        ],
+        "flashSize": "8MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L"
+      ],
+      "id": "matrix:c6:FlashSize=8M",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 8388608 B; offsets 0x0 20976 B 0x8000 3072 B 0xe000 8192 B 0x10000 281856 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "FlashSize",
+      "value": "2M",
+      "label": "2MB (16Mb)",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "c6-merged.bin",
+        "size": 2097152,
+        "sha256": "f24d4883e534e7c159e68fc095b1d3673e63933e6fa9eeef6f2372af4f6eb1fa",
+        "placed": [
+          "0x0 20976 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 281856 B"
+        ],
+        "flashSize": "2MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L"
+      ],
+      "id": "matrix:c6:FlashSize=2M",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 2097152 B; offsets 0x0 20976 B 0x8000 3072 B 0xe000 8192 B 0x10000 281856 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "FlashSize",
+      "value": "16M",
+      "label": "16MB (128Mb)",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "c6-merged.bin",
+        "size": 16777216,
+        "sha256": "7d37b4ebf3ee9d3bb280163efa7943441511c4007a41f1ef2645d475c6b62207",
+        "placed": [
+          "0x0 20976 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 281856 B"
+        ],
+        "flashSize": "16MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L"
+      ],
+      "id": "matrix:c6:FlashSize=16M",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 16777216 B; offsets 0x0 20976 B 0x8000 3072 B 0xe000 8192 B 0x10000 281856 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "FlashMode",
+      "value": "dio",
+      "label": "DIO",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "c6-merged.bin",
+        "size": 4194304,
+        "sha256": "9c99741050d9fd68bb6c18bc8dcb7fc8c8cbeacd334edf56f25653d3ba480fc2",
+        "placed": [
+          "0x0 20976 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 281856 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L"
+      ],
+      "id": "matrix:c6:FlashMode=dio",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 20976 B 0x8000 3072 B 0xe000 8192 B 0x10000 281856 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "FlashFreq",
+      "value": "40",
+      "label": "40MHz",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "c6-merged.bin",
+        "size": 4194304,
+        "sha256": "9c99741050d9fd68bb6c18bc8dcb7fc8c8cbeacd334edf56f25653d3ba480fc2",
+        "placed": [
+          "0x0 20976 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 281856 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "40m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L"
+      ],
+      "id": "matrix:c6:FlashFreq=40",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 20976 B 0x8000 3072 B 0xe000 8192 B 0x10000 281856 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "defaultffat",
+      "label": "Default 4MB with ffat (1.2MB APP/1.5MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=defaultffat",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_ffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "default_8MB",
+      "label": "8M with spiffs (3MB APP/1.5MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=default_8MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for default_8MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "minimal",
+      "label": "Minimal (1.3MB APP/700KB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=minimal",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for minimal merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "no_fs",
+      "label": "No FS 4MB (2MB APP x2)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=no_fs",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_fs merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "no_ota",
+      "label": "No OTA (2MB APP/2MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=no_ota",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "noota_3g",
+      "label": "No OTA (1MB APP/3MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=noota_3g",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3g merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "noota_ffat",
+      "label": "No OTA (2MB APP/2MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=noota_ffat",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_ffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "noota_3gffat",
+      "label": "No OTA (1MB APP/3MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=noota_3gffat",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for noota_3gffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "huge_app",
+      "label": "Huge APP (3MB No OTA/1MB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=huge_app",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for huge_app merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "min_spiffs",
+      "label": "Minimal SPIFFS (1.9MB APP with OTA/128KB SPIFFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=min_spiffs",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for min_spiffs merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "fatflash",
+      "label": "16M Flash (2MB APP/12.5MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=fatflash",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ffat merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "app3M_fat9M_16MB",
+      "label": "16M Flash (3MB APP/9.9MB FATFS)",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=app3M_fat9M_16MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for app3M_fat9M_16MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "rainmaker",
+      "label": "RainMaker 4MB",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=rainmaker",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_4MB",
+      "label": "RainMaker 4MB No OTA",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=rainmaker_4MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_4MB_no_ota merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "rainmaker_8MB",
+      "label": "RainMaker 8MB",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=rainmaker_8MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for rainmaker_8MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "zigbee_2MB",
+      "label": "Zigbee 2MB with spiffs",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_2MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_2MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=zigbee_2MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_2MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_2MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "zigbee",
+      "label": "Zigbee 4MB with spiffs",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=zigbee",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "zigbee_8MB",
+      "label": "Zigbee 8MB with spiffs",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_8MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_8MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=zigbee_8MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_8MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_8MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr_2MB",
+      "label": "Zigbee ZCZR 2MB with spiffs",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_2MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_2MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=zigbee_zczr_2MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_2MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_2MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr",
+      "label": "Zigbee ZCZR 4MB with spiffs",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=zigbee_zczr",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "zigbee_zczr_8MB",
+      "label": "Zigbee ZCZR 8MB with spiffs",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=zigbee_zczr_8MB",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for zigbee_zczr_8MB merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "PartitionScheme",
+      "value": "custom",
+      "label": "Custom",
+      "okBuild": false,
+      "namedErr": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ",
+      "error": "Error: E_NO_HARVESTED_PLAN: no harvested partition blob for ",
+      "merged": null,
+      "cpuTokens": [],
+      "id": "matrix:c6:PartitionScheme=custom",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for  error=Error: E_NO_HARVESTED_PLAN: no harvested partition blob for  merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "CPUFreq",
+      "value": "40",
+      "label": "40MHz",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "c6-merged.bin",
+        "size": 4194304,
+        "sha256": "9c99741050d9fd68bb6c18bc8dcb7fc8c8cbeacd334edf56f25653d3ba480fc2",
+        "placed": [
+          "0x0 20976 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 281856 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:c6:CPUFreq=40",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 20976 B 0x8000 3072 B 0xe000 8192 B 0x10000 281856 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "DebugLevel",
+      "value": "error",
+      "label": "Error",
+      "okBuild": true,
+      "namedErr": null,
+      "error": null,
+      "merged": {
+        "name": "c6-merged.bin",
+        "size": 4194304,
+        "sha256": "4d3597b08c877588a68f02c2cd9ae216939b475aef4d4120914e525d558b7331",
+        "placed": [
+          "0x0 20976 B",
+          "0x8000 3072 B",
+          "0xe000 8192 B",
+          "0x10000 281856 B"
+        ],
+        "flashSize": "4MB",
+        "flashMode": "dio",
+        "flashFreq": "80m",
+        "partitionScheme": "default",
+        "fs": null
+      },
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L"
+      ],
+      "id": "matrix:c6:DebugLevel=error",
+      "category": "option-matrix",
+      "ok": true,
+      "detail": "ok; merged 4194304 B; offsets 0x0 20976 B 0x8000 3072 B 0xe000 8192 B 0x10000 281856 B"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "DebugLevel",
+      "value": "warn",
+      "label": "Warn",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "id": "matrix:c6:DebugLevel=warn",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "DebugLevel",
+      "value": "info",
+      "label": "Info",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "id": "matrix:c6:DebugLevel=info",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "DebugLevel",
+      "value": "debug",
+      "label": "Debug",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "matrix:c6:DebugLevel=debug",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "menu": "DebugLevel",
+      "value": "verbose",
+      "label": "Verbose",
+      "okBuild": false,
+      "namedErr": null,
+      "error": "clang exited 1",
+      "merged": null,
+      "cpuTokens": [
+        "-DF_CPU=160000000L"
+      ],
+      "id": "matrix:c6:DebugLevel=verbose",
+      "category": "option-matrix",
+      "ok": false,
+      "detail": "named=none error=clang exited 1 merged=none offsets=none"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "avrTokens": [
+        "-DARDUINO_AVR_LEONARDO",
+        "-DF_CPU=16000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "flags:classic:no-avr-tokens",
+      "category": "flag-integrity",
+      "ok": false,
+      "detail": "cross-architecture tokens appended to ESP32 argv: -DARDUINO_AVR_LEONARDO -DF_CPU=16000000L"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "avrTokens": [
+        "-DF_CPU=16000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L"
+      ],
+      "id": "flags:c3:no-avr-tokens",
+      "category": "flag-integrity",
+      "ok": false,
+      "detail": "cross-architecture tokens appended to ESP32 argv: -DF_CPU=16000000L"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "avrTokens": [
+        "-DARDUINO_AVR_LEONARDO",
+        "-DARDUINO_AVR_MEGA2560",
+        "-DF_CPU=16000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "flags:s3:no-avr-tokens",
+      "category": "flag-integrity",
+      "ok": false,
+      "detail": "cross-architecture tokens appended to ESP32 argv: -DARDUINO_AVR_LEONARDO -DARDUINO_AVR_MEGA2560 -DF_CPU=16000000L"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "avrTokens": [
+        "-DF_CPU=16000000L"
+      ],
+      "cpuTokens": [
+        "-DF_CPU=160000000L",
+        "-DF_CPU=16000000L"
+      ],
+      "id": "flags:c6:no-avr-tokens",
+      "category": "flag-integrity",
+      "ok": false,
+      "detail": "cross-architecture tokens appended to ESP32 argv: -DF_CPU=16000000L"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "CPUFreq",
+      "value": "40",
+      "cpuTokens": [
+        "-DF_CPU=16000000L",
+        "-DF_CPU=240000000L"
+      ],
+      "id": "flags:classic:CPUFreq=40-token",
+      "category": "flag-integrity",
+      "ok": false,
+      "detail": "boards.txt f_cpu=40000000L but argv uses -DF_CPU=16000000L -DF_CPU=240000000L"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "menu": "CPUFreq",
+      "value": "80",
+      "named": {
+        "code": "E_NO_HARVESTED_PLAN",
+        "text": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option CPUFreq=80 (80MHz (WiFi/BT)) has no harvested plan inputs; no build was attempted",
+        "hidden": false
+      },
+      "okBuild": false,
+      "id": "unharvested:CPUFreq=80",
+      "category": "unharvested-option",
+      "ok": true,
+      "detail": "E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option CPUFreq=80 (80MHz (WiFi/BT)) has no harvested plan inputs; no build was attempted | artifactShown=false merged=false"
+    },
+    {
+      "failed": {
+        "hidden": false,
+        "code": "E_NO_HARVESTED_PLAN"
+      },
+      "success": {
+        "ok": true,
+        "named": {
+          "code": "E_NO_HARVESTED_PLAN",
+          "text": "E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota",
+          "hidden": false
+        }
+      },
+      "id": "unharvested:stale-error-after-success",
+      "category": "unharvested-option",
+      "ok": false,
+      "detail": "successful build still shows E_NO_HARVESTED_PLAN: E_NO_HARVESTED_PLAN: Error: E_NO_HARVESTED_PLAN: no harvested partition blob for no_ota"
+    },
+    {
+      "files": [
+        {
+          "name": "hello.txt",
+          "bytes": 18,
+          "sha256": "5c1e625dc7e34b260d5c5130b775a939f89c008302a630bcf38d79e4269b325e"
+        }
+      ],
+      "fileSetSha": "1263eb4475e17185015f82ddcdbc5981969417c227688bc5819f045a87579ea6",
+      "id": "fs:demo-set-sha",
+      "category": "fs-image",
+      "ok": true,
+      "detail": "1263eb4475e17185015f82ddcdbc5981969417c227688bc5819f045a87579ea6 vs catalog 1263eb4475e17185015f82ddcdbc5981969417c227688bc5819f045a87579ea6"
+    },
+    {
+      "ok": true,
+      "fs": {
+        "name": "classic-fs.bin",
+        "sha256": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd",
+        "bytes": 1503232,
+        "offset": 2691072,
+        "fileSetSha256": "1263eb4475e17185015f82ddcdbc5981969417c227688bc5819f045a87579ea6"
+      },
+      "placed": [
+        "0x1000 25024 B",
+        "0x8000 3072 B",
+        "0xe000 8192 B",
+        "0x10000 280528 B",
+        "0x291000 1503232 B"
+      ],
+      "cli": [
+        "Filesystem: classic-fs.bin · 1503232 bytes · sha256 7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd · offset 0x291000 · scheme default",
+        "Offsets: 0=0x1000 25024 B 1=0x8000 3072 B 2=0xe000 8192 B 3=0x10000 280528 B 4=0x291000 1503232 B"
+      ],
+      "id": "fs:esp32-build",
+      "category": "fs-image",
+      "detail": "ok=true fs=7f1a139c0072 offset=2691072 bytes=1503232"
+    },
+    {
+      "download": {
+        "name": "classic-fs.bin",
+        "bytes": 1503232,
+        "sha256": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd"
+      },
+      "appReported": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd",
+      "catalog": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd",
+      "id": "fs:downloaded-sha-matches-app",
+      "category": "fs-image",
+      "ok": true,
+      "detail": "download 7f1a139c0072 app 7f1a139c0072 catalog 7f1a139c0072"
+    },
+    {
+      "offset": 2691072,
+      "sha256": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd",
+      "id": "fs:merged-bytes-match-download",
+      "category": "fs-image",
+      "ok": true,
+      "detail": "merged[0x291000] sha=7f1a139c0072"
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico",
+      "hidden": true,
+      "id": "fs:non-esp32-card-hidden",
+      "category": "fs-image",
+      "ok": true,
+      "detail": "fs-card.hidden=true"
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico",
+      "ok": false,
+      "named": {
+        "code": null,
+        "text": "",
+        "hidden": true
+      },
+      "fs": null,
+      "id": "fs:non-esp32-named-error",
+      "category": "fs-image",
+      "detail": "data files silently ignored: ok=true named=none fs=false"
+    },
+    {
+      "name": "classic.elf",
+      "individual": {
+        "bytes": 12670244,
+        "sha256": "db179b580e97cea0d671102e19bec4ed2f1f75e82c193fc1618531502adecfb7"
+      },
+      "zipEntry": {
+        "bytes": 12670244,
+        "sha256": "db179b580e97cea0d671102e19bec4ed2f1f75e82c193fc1618531502adecfb7"
+      },
+      "id": "zip:entry:classic.elf",
+      "category": "download-all-integrity",
+      "ok": true,
+      "detail": "classic.elf 12670244 B sha=db179b580e97 identical in ZIP"
+    },
+    {
+      "name": "classic-merged.bin",
+      "individual": {
+        "bytes": 4194304,
+        "sha256": "bf256a7e46e604a993816f31ad5abbfae6b97ccea284b616c37e70b8a215c5a9"
+      },
+      "zipEntry": {
+        "bytes": 4194304,
+        "sha256": "bf256a7e46e604a993816f31ad5abbfae6b97ccea284b616c37e70b8a215c5a9"
+      },
+      "id": "zip:entry:classic-merged.bin",
+      "category": "download-all-integrity",
+      "ok": true,
+      "detail": "classic-merged.bin 4194304 B sha=bf256a7e46e6 identical in ZIP"
+    },
+    {
+      "name": "classic-fs.bin",
+      "individual": {
+        "bytes": 1503232,
+        "sha256": "7f1a139c00720ad8c473c56486ee602431aa711b2bceaf326c4f04fe3ab93acd"
+      },
+      "zipEntry": null,
+      "id": "zip:entry:classic-fs.bin",
+      "category": "download-all-integrity",
+      "ok": false,
+      "detail": "individual 1503232 B sha=7f1a139c0072; ZIP entry MISSING"
+    },
+    {
+      "zipEntries": [
+        {
+          "name": "main.ino",
+          "bytes": 387,
+          "sha256": "4862be3731d62affd1c71f6616fe6b4228d92947a7a969bab1b638535548c622"
+        },
+        {
+          "name": "manifest.txt",
+          "bytes": 1,
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "name": "plan.json",
+          "bytes": 597,
+          "sha256": "dbf3506c32df393bbd3525b9a4c83499d6f7dfcd12e359f448fcbe7eae6754a8"
+        },
+        {
+          "name": "build.log",
+          "bytes": 1690,
+          "sha256": "4ea40a9ee99901de168a0e4cab1ad3513c92ee1250397362af1315499b951e4a"
+        },
+        {
+          "name": "report.json",
+          "bytes": 1590,
+          "sha256": "764cea5157f5819490eef001e7f88321b961d17725fceff10d1617777cef8de9"
+        },
+        {
+          "name": "classic.elf",
+          "bytes": 12670244,
+          "sha256": "db179b580e97cea0d671102e19bec4ed2f1f75e82c193fc1618531502adecfb7"
+        },
+        {
+          "name": "classic-merged.bin",
+          "bytes": 4194304,
+          "sha256": "bf256a7e46e604a993816f31ad5abbfae6b97ccea284b616c37e70b8a215c5a9"
+        }
+      ],
+      "missing": [
+        "classic-fs.bin"
+      ],
+      "id": "zip:all-individual-downloads-present",
+      "category": "download-all-integrity",
+      "ok": false,
+      "detail": "missing from ZIP: classic-fs.bin"
+    },
+    {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "id": "zip:no-console-errors",
+      "category": "download-all-integrity",
+      "ok": true,
+      "detail": "console=[] page=[]"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

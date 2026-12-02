@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "generatedAt": "1970-01-01T00:00:00.000Z",
+  "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+  "core": "rp2040:rp2040@6.0.0",
+  "cliVersion": "1.5.1",
+  "toolchain": {
+    "name": "pqt-gcc-riscv",
+    "version": "5.0.0-9576866",
+    "prefix": "riscv32-unknown-elf"
+  },
+  "canary": {
+    "source": "eval/m0/rp2040/sketch/sketch.ino (read-only main), verbatim",
+    "name": "sketch.ino"
+  },
+  "harvested": {
+    "compileCommandsBytes": 426140,
+    "compileCommandsSha256": "36b0ef63fa1879e3d70a47b362b6d6552758b1211db9a9c2d8f5ee825c0e355f",
+    "buildOptionsSha256": "f17cf681ab4fd6ebbc02bb34be3000da9871bdbb87a825d670dd42c6b081b685",
+    "defines": 103,
+    "abiFlags": [
+      "-march=rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb",
+      "-mabi=ilp32",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-std=gnu++23",
+      "-Os"
+    ],
+    "responseFiles": [
+      "platform_def.txt",
+      "platform_def.txt",
+      "platform_inc.txt",
+      "core_inc.txt"
+    ],
+    "coreArchiveMembers": 188,
+    "linkerScriptSha256": "624076463ee827ed79a6c4dbee2eb73fd80e198594154967dca305c388aeac93",
+    "boot2Sha256": "f9adc096594928bdcbe28d5e8cf387b0a774c6b61c421cc36255b8aa42b52571",
+    "boot2BinBytes": 0,
+    "syslibs": {
+      "libc": "90ee1861842a1107734757fbecfd80fc0e828c57ffd0fdb769d01b562e87ff16",
+      "libm": "027b8787290b67e82a7a2f49fa424d4e52827c61f09d6da05b19518522eacbec",
+      "libgcc": "1ada14805723f5c3e293944feb858ba75a3c947daf0ad7198f3b78b00732e57a",
+      "libstdcxx": "29e7eadc33b5b1ef38a835dae0eb4470d149597d5d4d17aa42eaf001de8193d3",
+      "libgloss": "89887b398b864c2c099f6db0f2f5bab7411db7710fae925316009ca2331d2520"
+    },
+    "libpicoTransform": {
+      "upstreamArchiveSha256": "94af405c02bcdd0042e4ab01784e147ef14884c4c44c34abd69d6d40a024df20",
+      "transformedArchiveSha256": "d32fa4ed7c5dc24703c1a2a413eaefc2882565aeb1a58249a1d68970746f1009",
+      "upstreamObjectSha256": "a080da8aca85589c7f52be9d2e7cdef1239c8158e071ff1dbf509e68de68dd3b",
+      "transformedObjectSha256": "036955ad35c84938bb5f2834e12d45c73104fdabad064f6d6e7ad5ae341bc270",
+      "flagsBefore": "[ 4] .time_critical.hardware_exception PROGBITS 00000000 000034 0000aa 00 0 0 4",
+      "flagsAfter": "[ 4] .time_critical.hardware_exception PROGBITS 00000000 000034 0000aa 00 AX 0 0 4",
+      "relocationsBefore": [
+        {
+          "offset": "00000000",
+          "info": "00000b01",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_instr_align_exception + 0"
+        },
+        {
+          "offset": "00000004",
+          "info": "00000c01",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_instr_fault_exception + 0"
+        },
+        {
+          "offset": "00000008",
+          "info": "00000d01",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_instr_illegal_exception + 0"
+        },
+        {
+          "offset": "0000000c",
+          "info": "00000e01",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_ebreak_exception + 0"
+        },
+        {
+          "offset": "00000010",
+          "info": "00000f01",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_load_align_exception + 0"
+        },
+        {
+          "offset": "00000014",
+          "info": "00001001",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_load_fault_exception + 0"
+        },
+        {
+          "offset": "00000018",
+          "info": "00001101",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_store_align_exception + 0"
+        },
+        {
+          "offset": "0000001c",
+          "info": "00001201",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_store_fault_exception + 0"
+        },
+        {
+          "offset": "00000020",
+          "info": "00001301",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_ecall_umode_exception + 0"
+        },
+        {
+          "offset": "00000024",
+          "info": "00001401",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_ecall_smode_exception + 0"
+        },
+        {
+          "offset": "00000028",
+          "info": "00001501",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   __unhandled_exception + 0"
+        },
+        {
+          "offset": "0000002c",
+          "info": "00001601",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_ecall_mmode_exception + 0"
+        },
+        {
+          "offset": "00000034",
+          "info": "00000510",
+          "type": "R_RISCV_BRANCH",
+          "rest": "000000a8   __nested_exception + 0"
+        },
+        {
+          "offset": "0000005e",
+          "info": "00001510",
+          "type": "R_RISCV_BRANCH",
+          "rest": "0000009e   __unhandled_exception + 0"
+        },
+        {
+          "offset": "00000062",
+          "info": "00000a17",
+          "type": "R_RISCV_PCREL_HI20",
+          "rest": "00000000   __riscv_exception_table + 0"
+        },
+        {
+          "offset": "00000062",
+          "info": "00000033",
+          "type": "R_RISCV_RELAX",
+          "rest": "0"
+        },
+        {
+          "offset": "00000066",
+          "info": "00000618",
+          "type": "R_RISCV_PCREL_LO12_I",
+          "rest": "00000062   .L0  + 0"
+        },
+        {
+          "offset": "00000066",
+          "info": "00000033",
+          "type": "R_RISCV_RELAX",
+          "rest": "0"
+        },
+        {
+          "offset": "000000a6",
+          "info": "0000072d",
+          "type": "R_RISCV_RVC_JUMP",
+          "rest": "000000a6   .L1\u00021 + 0"
+        },
+        {
+          "offset": "000000a8",
+          "info": "0000082d",
+          "type": "R_RISCV_RVC_JUMP",
+          "rest": "000000a8   .L1\u00022 + 0"
+        }
+      ],
+      "relocationsAfter": [
+        {
+          "offset": "00000000",
+          "info": "00000b01",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_instr_align_exception + 0"
+        },
+        {
+          "offset": "00000004",
+          "info": "00000c01",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_instr_fault_exception + 0"
+        },
+        {
+          "offset": "00000008",
+          "info": "00000d01",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_instr_illegal_exception + 0"
+        },
+        {
+          "offset": "0000000c",
+          "info": "00000e01",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_ebreak_exception + 0"
+        },
+        {
+          "offset": "00000010",
+          "info": "00000f01",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_load_align_exception + 0"
+        },
+        {
+          "offset": "00000014",
+          "info": "00001001",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_load_fault_exception + 0"
+        },
+        {
+          "offset": "00000018",
+          "info": "00001101",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_store_align_exception + 0"
+        },
+        {
+          "offset": "0000001c",
+          "info": "00001201",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_store_fault_exception + 0"
+        },
+        {
+          "offset": "00000020",
+          "info": "00001301",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_ecall_umode_exception + 0"
+        },
+        {
+          "offset": "00000024",
+          "info": "00001401",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_ecall_smode_exception + 0"
+        },
+        {
+          "offset": "00000028",
+          "info": "00001501",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   __unhandled_exception + 0"
+        },
+        {
+          "offset": "0000002c",
+          "info": "00001601",
+          "type": "R_RISCV_32",
+          "rest": "0000009e   isr_riscv_machine_ecall_mmode_exception + 0"
+        },
+        {
+          "offset": "00000034",
+          "info": "00000510",
+          "type": "R_RISCV_BRANCH",
+          "rest": "000000a8   __nested_exception + 0"
+        },
+        {
+          "offset": "0000005e",
+          "info": "00001510",
+          "type": "R_RISCV_BRANCH",
+          "rest": "0000009e   __unhandled_exception + 0"
+        },
+        {
+          "offset": "00000062",
+          "info": "00000a17",
+          "type": "R_RISCV_PCREL_HI20",
+          "rest": "00000000   __riscv_exception_table + 0"
+        },
+        {
+          "offset": "00000062",
+          "info": "00000033",
+          "type": "R_RISCV_RELAX",
+          "rest": "0"
+        },
+        {
+          "offset": "00000066",
+          "info": "00000618",
+          "type": "R_RISCV_PCREL_LO12_I",
+          "rest": "00000062   .L0  + 0"
+        },
+        {
+          "offset": "00000066",
+          "info": "00000033",
+          "type": "R_RISCV_RELAX",
+          "rest": "0"
+        },
+        {
+          "offset": "000000a6",
+          "info": "0000072d",
+          "type": "R_RISCV_RVC_JUMP",
+          "rest": "000000a6   .L1\u00021 + 0"
+        },
+        {
+          "offset": "000000a8",
+          "info": "0000082d",
+          "type": "R_RISCV_RVC_JUMP",
+          "rest": "000000a8   .L1\u00022 + 0"
+        }
+      ]
+    }
+  },
+  "reference": {
+    "elf": {
+      "bytes": 1744084,
+      "sha256": "8eb070320ebd9a6fae32ee7d5401ae90afd8c6e10958eb6cbb5e16c913cbc5a6",
+      "text": 57568,
+      "rodata": 3152,
+      "data": 18588,
+      "bss": 3728,
+      "flashText": 60720,
+      "ram": 22316,
+      "sections": {
+        ".ota": 11640,
+        ".partition": 648,
+        ".text": 57568,
+        ".rodata": 3152,
+        ".uninitialized_data": 0,
+        ".data": 18588,
+        ".tdata": 0,
+        ".tbss": 0,
+        ".bss": 3728,
+        ".heap": 501968,
+        ".scratch_x": 0,
+        ".scratch_y": 0,
+        ".stack1_dummy": 2048,
+        ".stack_dummy": 2048,
+        ".flash_end": 20,
+        ".psram": 0,
+        ".comment": 18,
+        ".riscv.attributes": 137,
+        ".debug_info": 810701,
+        ".debug_abbrev": 107055,
+        ".debug_loclists": 208456,
+        ".debug_aranges": 9976,
+        ".debug_rnglists": 20536,
+        ".debug_line": 283147,
+        ".debug_str": 109931,
+        ".debug_line_str": 24667,
+        ".debug_frame": 28800
+      }
+    },
+    "uf2": {
+      "bytes": 183808,
+      "sha256": "4de251413f2baa01b295b405811e2e72a35174acedba7b8a8fe64fdb40cacd16"
+    }
+  },
+  "pack": {
+    "repoPath": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2-arch-riscv/4eb5501e/pack.tar.br",
+    "bytes": 48806932,
+    "sha256": "d87ec4ed4d9d28f0ce651249c5f58c3c5686c2c51c13de734c1f9335f2802709",
+    "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
+    "verified": true,
+    "verifyErrors": [],
+    "deterministicReserialize": true,
+    "files": 6796
+  },
+  "l1": {
+    "verdict": "not-yet-measured"
+  }
+}

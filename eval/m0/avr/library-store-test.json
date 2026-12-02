@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "cases": 14,
+  "passed": 14,
+  "failed": 0,
+  "verdict": "pass",
+  "note": "Local store only; no runtime server. L2 and ready flags unchanged.",
+  "results": [
+    {
+      "name": "prewarm produced five entries",
+      "ok": true
+    },
+    {
+      "name": "second prewarm created no new packs",
+      "ok": true
+    },
+    {
+      "name": "store lists at least five immutable keys with valid format + sha256",
+      "ok": true
+    },
+    {
+      "name": "store verify passes",
+      "ok": true
+    },
+    {
+      "name": "key format name@version@family@flagsHash",
+      "ok": true
+    },
+    {
+      "name": "get/find returns a verified pack",
+      "ok": true
+    },
+    {
+      "name": "wrong flagsHash misses store",
+      "ok": true
+    },
+    {
+      "name": "unverified pack refused by store",
+      "ok": true
+    },
+    {
+      "name": "tampered stored pack detected",
+      "ok": true
+    },
+    {
+      "name": "catalog path still resolves",
+      "ok": true
+    },
+    {
+      "name": "store fallback resolves a library absent from catalog",
+      "ok": true
+    },
+    {
+      "name": "unknown library still a named error",
+      "ok": true
+    },
+    {
+      "name": "CLI verify exits 0",
+      "ok": true
+    },
+    {
+      "name": "CLI get prints a pack path",
+      "ok": true
+    }
+  ]
+}

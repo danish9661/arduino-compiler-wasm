@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "board": "pico2",
+  "fqbn": "rp2040:rp2040:rpipico2",
+  "family": "rp2040",
+  "level": "L1",
+  "l2Claimed": false,
+  "lldVersion": "LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145) (compatible with GNU linkers)",
+  "linkerScriptTransform": "pack-local EXCLUDE_FILE(*libgcc.a:) -> *libgcc.a* (lld matches the archive member string, not the colon form)",
+  "target": "thumbv8m-none-eabi",
+  "abiFlags": [
+    "-mcpu=cortex-m33",
+    "-mthumb",
+    "-march=armv8-m.main+fp+dsp",
+    "-mfloat-abi=softfp",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-std=gnu++23",
+    "-Os"
+  ],
+  "source": {
+    "corePack": "/tmp/opencode/wasm-m0/rp2040/dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br",
+    "corePackBytes": 15246757,
+    "corePackSha256": "89f353d6a23e9c32fb04d56cf4c76f29df1e1ac405edf23c59da9a02773bb28f",
+    "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
+    "prunedPack": "/tmp/opencode/wasm-m0/rp2040/dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br",
+    "prunedPackBytes": 2125837,
+    "prunedPackSha256": "8caa61827d24bf84aef566bcbb62181a2359cfd18a2cde835df632a668704ce0",
+    "referenceElf": "/tmp/opencode/wasm-m0/rp2040/dist/packs/.work/rp2040-rp2040-rpipico2/build/canary.ino.elf",
+    "referenceMap": "/tmp/opencode/wasm-m0/rp2040/dist/packs/.work/rp2040-rp2040-rpipico2/build/canary.ino.map",
+    "referenceSketch": "/tmp/opencode/wasm-m0/rp2040/dist/packs/.work/rp2040-rp2040-rpipico2/build/sketch/canary.ino.cpp"
+  },
+  "candidate": {
+    "elf": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/boards/pico2/candidate-lld23/app.elf",
+    "sha256": "bc82584bcc1600dd6ff38038e66298069722883bd09cc77b501b46bb4ac2678d",
+    "map": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/boards/pico2/candidate-lld23/app.map",
+    "arm": true,
+    "softFloat": true
+  },
+  "sections": {
+    "reference": {
+      "text": 49580,
+      "data": 6016,
+      "bss": 3396,
+      "rodata": 2576,
+      "flash": 52164,
+      "ram": 9684
+    },
+    "candidate": {
+      "text": 49488,
+      "data": 6040,
+      "bss": 3368,
+      "rodata": 2576,
+      "flash": 52080,
+      "ram": 9680
+    },
+    "deltasPct": {
+      "text": -0.1856,
+      "data": 0.3989,
+      "bss": -0.8245,
+      "flash": -0.161,
+      "ram": -0.0413
+    }
+  },
+  "unresolved": {
+    "strongGlobal": 0,
+    "names": []
+  },
+  "gate": {
+    "unresolvedZero": true,
+    "textWithinMinus10Plus25": true,
+    "ramWithinPlusMinus10": true,
+    "elfValid": true
+  },
+  "notes": [
+    "L1 build seam only; no serial/telemetry was captured, so L2 is UNVERIFIED."
+  ],
+  "l1VerifiedLocally": true
+}

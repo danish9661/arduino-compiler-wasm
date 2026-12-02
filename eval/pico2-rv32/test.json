@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "cases": 43,
+  "passed": 43,
+  "failed": 0,
+  "verdict": "pass",
+  "note": "Offline evidence validation only: no browser, no L2, no ready, no upstream edits.",
+  "results": [
+    {
+      "name": "core pack file exists at manifest repoPath",
+      "ok": true
+    },
+    {
+      "name": "core pack bytes match manifest",
+      "ok": true
+    },
+    {
+      "name": "core pack sha256 matches manifest",
+      "ok": true
+    },
+    {
+      "name": "core pack passes offline verifier with expected flagsHash",
+      "ok": true
+    },
+    {
+      "name": "canonical reserialize is byte-identical",
+      "ok": true
+    },
+    {
+      "name": "meta/plan flagsHash agree with manifest",
+      "ok": true
+    },
+    {
+      "name": "flagsHash recomputes from plan.abiFlags + defines",
+      "ok": true
+    },
+    {
+      "name": "pack carries real GCC objects and headers",
+      "ok": true
+    },
+    {
+      "name": "pack carries Hazard3 boot2, linker script and RV32 syslibs",
+      "ok": true
+    },
+    {
+      "name": "pack carries upstream + transformed object copies and transformed archive",
+      "ok": true
+    },
+    {
+      "name": "shipped object hashes match the recorded before/after transform",
+      "ok": true
+    },
+    {
+      "name": "upstream object lacks SHF_ALLOC; transformed object has it",
+      "ok": true
+    },
+    {
+      "name": "SHF_ALLOC transform leaves every RISC-V relocation identical",
+      "ok": true
+    },
+    {
+      "name": "upstream libpico.a sha unchanged (installed file never edited)",
+      "ok": true
+    },
+    {
+      "name": "plan.json contains no absolute filesystem paths or @response paths",
+      "ok": true
+    },
+    {
+      "name": "abiFlags are RISC-V only (no ARM flags)",
+      "ok": true
+    },
+    {
+      "name": "abiFlags carry harvested -march/-mabi",
+      "ok": true
+    },
+    {
+      "name": "plan steps are clang/ld.lld/objcopy with unresolved-symbols=report-all",
+      "ok": true
+    },
+    {
+      "name": "plan FQBN is the RISC-V option",
+      "ok": true
+    },
+    {
+      "name": "plan uses the transformed libpico archive for linking",
+      "ok": true
+    },
+    {
+      "name": "plan records both upstream and transformed object copies",
+      "ok": true
+    },
+    {
+      "name": "builder uses shared abiFlagsFrom() with no local -mabi regex patch",
+      "ok": true
+    },
+    {
+      "name": "plan.abiFlags equal shared abiFlagsFrom(harvested argv)",
+      "ok": true
+    },
+    {
+      "name": "manifest schema/count/rows consistent",
+      "ok": true
+    },
+    {
+      "name": "100 unique names in main top-100 order",
+      "ok": true
+    },
+    {
+      "name": "ranks are 1..100",
+      "ok": true
+    },
+    {
+      "name": "statuses restricted to the three honest values",
+      "ok": true
+    },
+    {
+      "name": "counts match rows",
+      "ok": true
+    },
+    {
+      "name": "no RV32 library pack is claimed",
+      "ok": true
+    },
+    {
+      "name": "every non-packed row has a named reason and no pack/hash/bytes claims",
+      "ok": true
+    },
+    {
+      "name": "manifest contains no absolute paths",
+      "ok": true
+    },
+    {
+      "name": "family hook descriptor is additive (main registry untouched)",
+      "ok": true
+    },
+    {
+      "name": "family hook has native L1 but stays not ready / no L2",
+      "ok": true
+    },
+    {
+      "name": "linker-script hook reproduces the recorded transform",
+      "ok": true
+    },
+    {
+      "name": "harvest records real CLI/FQBN and reference numbers",
+      "ok": true
+    },
+    {
+      "name": "L1 evidence was actually measured (clang + before + 2 after links)",
+      "ok": true
+    },
+    {
+      "name": "manifest L1 verdict matches measured evidence",
+      "ok": true
+    },
+    {
+      "name": "L1 PASS is backed by valid RISC-V ELFs, 0 unresolved, 0 errors and both size bands",
+      "ok": true
+    },
+    {
+      "name": "before evidence records exact lld errors (R_RISCV_BRANCH out of range)",
+      "ok": true
+    },
+    {
+      "name": "transform relocations measured before and after are identical",
+      "ok": true
+    },
+    {
+      "name": "link logs for before and both after attempts are on disk",
+      "ok": true
+    },
+    {
+      "name": "L2 is not claimed and ready stays false",
+      "ok": true
+    },
+    {
+      "name": "only one core pack directory exists (no stale hash)",
+      "ok": true
+    }
+  ]
+}

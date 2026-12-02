@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-02T13:13:02.484Z",
+  "pass": 33,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "board-options.json covers all 14 FQBNs",
+      "ok": true,
+      "detail": "14 boards"
+    },
+    {
+      "name": "checklist: cpu=atmega328old / cpu present",
+      "ok": true,
+      "detail": "3 values"
+    },
+    {
+      "name": "checklist: cpu=atmega328old / clock named-unavailable",
+      "ok": true,
+      "detail": "no nano.menu.clock.* entry in installed 1.8.8/boards.txt boards.txt; option does"
+    },
+    {
+      "name": "checklist: cpu=atmega328old / bod named-unavailable",
+      "ok": true,
+      "detail": "no nano.menu.bod.* entry in installed 1.8.8/boards.txt boards.txt; option does n"
+    },
+    {
+      "name": "checklist: rpipico / flash present",
+      "ok": true,
+      "detail": "6 values"
+    },
+    {
+      "name": "checklist: rpipico / freq present",
+      "ok": true,
+      "detail": "14 values"
+    },
+    {
+      "name": "checklist: rpipico / opt present",
+      "ok": true,
+      "detail": "7 values"
+    },
+    {
+      "name": "checklist: rpipico / usbstack present",
+      "ok": true,
+      "detail": "4 values"
+    },
+    {
+      "name": "checklist: rpipico / boot2 named-unavailable",
+      "ok": true,
+      "detail": "no rpipico.menu.boot2.* entry in installed 6.0.0/boards.txt boards.txt; option d"
+    },
+    {
+      "name": "checklist: pnum=BLUEPILL_F103C8 / pnum present",
+      "ok": true,
+      "detail": "87 values"
+    },
+    {
+      "name": "checklist: pnum=BLUEPILL_F103C8 / xserial present",
+      "ok": true,
+      "detail": "3 values"
+    },
+    {
+      "name": "checklist: pnum=BLUEPILL_F103C8 / opt present",
+      "ok": true,
+      "detail": "10 values"
+    },
+    {
+      "name": "checklist: pnum=BLUEPILL_F103C8 / fab named-unavailable",
+      "ok": true,
+      "detail": "no GenF1.menu.fab.* entry in installed 2.12.0/boards.txt boards.txt; option does"
+    },
+    {
+      "name": "checklist: pnum=BLUEPILL_F103C8 / clock named-unavailable",
+      "ok": true,
+      "detail": "no GenF1.menu.clock.* entry in installed 2.12.0/boards.txt boards.txt; option do"
+    },
+    {
+      "name": "checklist: esp32 / FlashSize present",
+      "ok": true,
+      "detail": "4 values"
+    },
+    {
+      "name": "checklist: esp32 / FlashMode present",
+      "ok": true,
+      "detail": "2 values"
+    },
+    {
+      "name": "checklist: esp32 / FlashFreq present",
+      "ok": true,
+      "detail": "2 values"
+    },
+    {
+      "name": "checklist: esp32 / PartitionScheme present",
+      "ok": true,
+      "detail": "20 values"
+    },
+    {
+      "name": "checklist: esp32 / CPUFreq present",
+      "ok": true,
+      "detail": "8 values"
+    },
+    {
+      "name": "checklist: esp32 / PSRAM present",
+      "ok": true,
+      "detail": "2 values"
+    },
+    {
+      "name": "checklist: esp32 / DebugLevel present",
+      "ok": true,
+      "detail": "6 values"
+    },
+    {
+      "name": "checklist: esp32 / UploadSpeed present",
+      "ok": true,
+      "detail": "6 values"
+    },
+    {
+      "name": "Upload Speed is informational only",
+      "ok": true,
+      "detail": "flash-time only; no compile flag"
+    },
+    {
+      "name": "UI dropdowns for cpu=atmega328old",
+      "ok": true,
+      "detail": "cpu:false clock:false bod:false"
+    },
+    {
+      "name": "UI dropdowns for rpipico",
+      "ok": true,
+      "detail": "flash:true freq:true opt:true usbstack:true boot2:false"
+    },
+    {
+      "name": "UI dropdowns for pnum=BLUEPILL_F103C8",
+      "ok": true,
+      "detail": "pnum:true xserial:true opt:true fab:false clock:false"
+    },
+    {
+      "name": "UI dropdowns for esp32",
+      "ok": true,
+      "detail": "FlashSize:true FlashMode:true FlashFreq:true PartitionScheme:true CPUFreq:true PSRAM:true DebugLevel:true UploadSpeed:true"
+    },
+    {
+      "name": "ESP32 Flash Size changes selected options + cache key",
+      "ok": true,
+      "detail": "options=FlashSize=8M"
+    },
+    {
+      "name": "ESP32 Flash Size feeds the 0xE9 image writer",
+      "ok": true,
+      "detail": "merged 8388608 B · dio/8MB/80m"
+    },
+    {
+      "name": "CLI summary includes FQBN, options and image offsets",
+      "ok": true,
+      "detail": "Board: esp32:esp32:esp32 · options: FlashSize=8M, FlashMode=qio, FlashFreq=80, PartitionScheme=default, CPUFreq=240, PSRAM=disabled, DebugLevel=none, UploadSpeed=921600 | Image: classic-merged.bin · 8"
+    },
+    {
+      "name": "unharvested Partition Scheme gives a named error, no artifact",
+      "ok": true,
+      "detail": "E_NO_HARVESTED_PLAN: esp32:esp32:esp32: option PartitionScheme=no_ota (No OTA (2MB APP/2MB SPIFFS)) has no harvested plan inputs; "
+    },
+    {
+      "name": "RP2040 Flash Size token appears in harvested argv",
+      "ok": true,
+      "detail": "value=2097152_65536 token=-DPICO_FLASH_SIZE_BYTES=2097152"
+    },
+    {
+      "name": "no console or page errors",
+      "ok": true,
+      "detail": "console=[] page=[]"
+    }
+  ],
+  "provenance": "Installed cores boards.txt + read-only main eval/m0. No L2 / ready claim."
+}

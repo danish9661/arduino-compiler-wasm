@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-29T07:52:50.812Z",
+  "banner": "ENVIRONMENT SURVEY ONLY — no L1/L2/L3 verdict, no ready flag. Offline runner found for F103C8 only; F411RE still blocked.",
+  "scope": "offline availability of a faithful runner for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 and STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+  "renode": {
+    "path": {
+      "argv": [
+        "sh",
+        "-c",
+        "command -v renode || true"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "pathCli": {
+      "argv": [
+        "sh",
+        "-c",
+        "command -v renode-cli || true"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "aptPolicy": {
+      "argv": [
+        "sh",
+        "-c",
+        "apt-cache policy renode 2>/dev/null || true"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "aptCacheDebs": {
+      "argv": [
+        "sh",
+        "-c",
+        "find /var/cache/apt/archives -maxdepth 1 -iname '*renode*' -print 2>/dev/null || true"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "dpkg": {
+      "argv": [
+        "sh",
+        "-c",
+        "dpkg -l 2>/dev/null | grep -i renode || true"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "dnfCacheOnly": {
+      "argv": [
+        "sh",
+        "-c",
+        "dnf --cacheonly --quiet list renode 2>&1 || true"
+      ],
+      "exit": 0,
+      "stdout": "No matching packages to list\n",
+      "stderr": ""
+    },
+    "pipCache": {
+      "argv": [
+        "sh",
+        "-c",
+        "python3 -m pip cache list 2>/dev/null | grep -i renode || true"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "pythonImport": {
+      "argv": [
+        "python3",
+        "-c",
+        "import importlib.util\nfor m in [\"renode\",\"stm32\",\"stm32f1\",\"stm32f4\",\"unicorn\",\"wokwi\",\"pyOCD\",\"openocd\"]:\n  try: s=importlib.util.find_spec(m)\n  except Exception as e: s=\"error:\"+str(e)\n  print(m+\": \"+(str(s.get(\"origin\")) if s else \"None\"))"
+      ],
+      "exit": 1,
+      "stdout": "renode: None\nstm32: None\nstm32f1: None\nstm32f4: None\n",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n    print(m+\": \"+(str(s.get(\"origin\")) if s else \"None\"))\n                      ^^^^^\nAttributeError: 'ModuleSpec' object has no attribute 'get'\n"
+    },
+    "localPaths": []
+  },
+  "qemu": {
+    "binary": "/usr/bin/qemu-system-arm",
+    "version": {
+      "argv": [
+        "/usr/bin/qemu-system-arm",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "QEMU emulator version 10.1.5 (qemu-10.1.5-1.fc43)\nCopyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers\n",
+      "stderr": ""
+    },
+    "machineHelp": {
+      "argv": [
+        "/usr/bin/qemu-system-arm",
+        "-machine",
+        "help"
+      ],
+      "exit": 0,
+      "stdout": "Supported machines are:\nast1030-evb          Aspeed AST1030 MiniBMC (Cortex-M4)\nast2500-evb          Aspeed AST2500 EVB (ARM1176)\nast2600-evb          Aspeed AST2600 EVB (Cortex-A7)\nb-l475e-iot01a       B-L475E-IOT01A Discovery Kit (Cortex-M4)\nbletchley-bmc        Facebook Bletchley BMC (Cortex-A7)\nbpim2u               Bananapi M2U (Cortex-A7)\ncanon-a1100          Canon PowerShot A1100 IS (ARM946)\ncatalina-bmc         Facebook Catalina BMC (Cortex-A7)\ncollie               Sharp SL-5500 (Collie) PDA (SA-1110)\ncubieboard           cubietech cubieboard (Cortex-A8)\nemcraft-sf2          SmartFusion2 SOM kit from Emcraft (M2S010)\nfby35-bmc            Facebook fby35 BMC (Cortex-A7)\nfby35                Meta Platforms fby35\nfp5280g2-bmc         Inspur FP5280G2 BMC (ARM1176)\nfuji-bmc             Facebook Fuji BMC (Cortex-A7)\ng220a-bmc            Bytedance G220A BMC (ARM1176)\ngb200nvl-bmc         Nvidia GB200NVL BMC (Cortex-A7)\nhighbank             Calxeda Highbank (ECX-1000) (deprecated)\nimx25-pdk            ARM i.MX25 PDK board (ARM926)\nintegratorcp         ARM Integrator/CP (ARM926EJ-S)\nkudo-bmc             Kudo BMC (Cortex-A9)\nkzm                  ARM KZM Emulation Baseboard (ARM1136)\nlm3s6965evb          Stellaris LM3S6965EVB (Cortex-M3)\nlm3s811evb           Stellaris LM3S811EVB (Cortex-M3)\nmax78000fthr         MAX78000FTHR Board (Cortex-M4 / (Unimplemented) RISC-V)\nmcimx6ul-evk         Freescale i.MX6UL Evaluation Kit (Cortex-A7)\nmcimx7d-sabre        Freescale i.MX7 DUAL SABRE (Cortex-A7)\nmicrobit             BBC micro:bit (Cortex-M0)\nmidway               Calxeda Midway (ECX-2000) (deprecated)\nmori-bmc             Mori BMC (Cortex-A9)\nmps2-an385           ARM MPS2 with AN385 FPGA image for Cortex-M3\nmps2-an386           ARM MPS2 with AN386 FPGA image for Cortex-M4\nmps2-an500           ARM MPS2 with AN500 FPGA image for Cortex-M7\nmps2-an505           ARM MPS2 with AN505 FPGA image for Cortex-M33\nmps2-an511           ARM MPS2 with AN511 DesignStart FPGA image for Cortex-M3\nmps2-an521           ARM MPS2 with AN521 FPGA image for dual Cortex-M33\nmps3-an524           ARM MPS3 with AN524 FPGA image for dual Cortex-M33\nmps3-an536           ARM MPS3 with AN536 FPGA image for Cortex-R52\nmps3-an547           ARM MPS3 with AN547 FPGA image for Cortex-M55\nmusca-a              ARM Musca-A board (dual Cortex-M33)\nmusca-b1             ARM Musca-B1 board (dual Cortex-M33)\nmusicpal             Marvell 88w8618 / MusicPal (ARM926EJ-S)\nnetduino2            Netduino 2 Machine (Cortex-M3)\nnetduinoplus2        Netduino Plus 2 Machine (Cortex-M4)\nnone                 empty machine\nnpcm750-evb          Nuvoton NPCM750 Evaluation Board (Cortex-A9)\nnuri                 Samsung NURI board (Exynos4210)\nolimex-stm32-h405    Olimex STM32-H405 (Cortex-M4)\norangepi-pc          Orange Pi PC (Cortex-A7)\npalmetto-bmc         OpenPOWER Palmetto BMC (ARM926EJ-S)\nqcom-dc-scm-v1-bmc   Qualcomm DC-SCM V1 BMC (Cortex A7)\nqcom-firework-bmc    Qualcomm DC-SCM V1/Firework BMC (Cortex A7)\nquanta-gbs-bmc       Quanta GBS (Cortex-A9)\nquanta-gsj           Quanta GSJ (Cortex-A9)\nquanta-q71l-bmc      Quanta-Q71l BMC (ARM926EJ-S)\nrainier-bmc          IBM Rainier BMC (Cortex-A7)\nraspi0               Raspberry Pi Zero (revision 1.2)\nraspi1ap             Raspberry Pi A+ (revision 1.1)\nraspi2b              Raspberry Pi 2B (revision 1.1)\nrealview-eb          ARM RealView Emulation Baseboard (ARM926EJ-S)\nrealview-eb-mpcore   ARM RealView Emulation Baseboard (ARM11MPCore)\nrealview-pb-a8       ARM RealView Platform Baseboard for Cortex-A8\nrealview-pbx-a9      ARM RealView Platform Baseboard Explore for Cortex-A9\nromulus-bmc          OpenPOWER Romulus BMC (ARM1176)\nsabrelite            Freescale i.MX6 Quad SABRE Lite Board (Cortex-A9)\nsmdkc210             Samsung SMDKC210 board (Exynos4210)\nsonorapass-bmc       OCP SonoraPass BMC (ARM1176)\nstm32vldiscovery     ST STM32VLDISCOVERY (Cortex-M3)\nsupermicro-x11spi-bmc Supermicro X11 SPI BMC (ARM1176)\nsupermicrox11-bmc    Supermicro X11 BMC (ARM926EJ-S)\nsx1                  Siemens SX1 (OMAP310) V2\nsx1-v1               Siemens SX1 (OMAP310) V1\ntiogapass-bmc        Facebook Tiogapass BMC (ARM1176)\nversatileab          ARM Versatile/AB (ARM926EJ-S)\nversatilepb          ARM Versatile/PB (ARM926EJ-S)\nvexpress-a15         ARM Versatile Express for Cortex-A15\nvexpress-a9          ARM Versatile Express for Cortex-A9\nvirt-10.0            QEMU 10.0 ARM Virtual Machine\nvirt                 QEMU 10.1 ARM Virtual Machine (alias of virt-10.1)\nvirt-10.1            QEMU 10.1 ARM Virtual Machine\nvirt-4.2             QEMU 4.2 ARM Virtual Machine (deprecated)\nvirt-5.0             QEMU 5.0 ARM Virtual Machine (deprecated)\nvirt-5.1             QEMU 5.1 ARM Virtual Machine (deprecated)\nvirt-5.2             QEMU 5.2 ARM Virtual Machine (deprecated)\nvirt-6.0             QEMU 6.0 ARM Virtual Machine (deprecated)\nvirt-6.1             QEMU 6.1 ARM Virtual Machine (deprecated)\nvirt-6.2             QEMU 6.2 ARM Virtual Machine (deprecated)\nvirt-7.0             QEMU 7.0 ARM Virtual Machine (deprecated)\nvirt-7.1             QEMU 7.1 ARM Virtual Machine (deprecated)\nvirt-7.2             QEMU 7.2 ARM Virtual Machine\nvirt-8.0             QEMU 8.0 ARM Virtual Machine\nvirt-8.1             QEMU 8.1 ARM Virtual Machine\nvirt-8.2             QEMU 8.2 ARM Virtual Machine\nvirt-9.0             QEMU 9.0 ARM Virtual Machine\nvirt-9.1             QEMU 9.1 ARM Virtual Machine\nvirt-9.2             QEMU 9.2 ARM Virtual Machine\nwitherspoon-bmc      OpenPOWER Witherspoon BMC (ARM1176)\nxilinx-zynq-a9       Xilinx Zynq 7000 Platform Baseboard for Cortex-A9\nyosemitev2-bmc       Facebook YosemiteV2 BMC (ARM1176)\n",
+      "stderr": ""
+    },
+    "deviceHelpStm32": {
+      "argv": [
+        "sh",
+        "-c",
+        "/usr/bin/qemu-system-arm -device help 2>/dev/null | grep -i stm32 || true"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "deviceHelpCount": {
+      "argv": [
+        "sh",
+        "-c",
+        "/usr/bin/qemu-system-arm -device help 2>/dev/null | wc -l"
+      ],
+      "exit": 0,
+      "stdout": "427\n",
+      "stderr": ""
+    },
+    "cpuHelpCortexM": {
+      "argv": [
+        "sh",
+        "-c",
+        "/usr/bin/qemu-system-arm -cpu help 2>/dev/null | grep -i -E 'cortex-m[0347]' || true"
+      ],
+      "exit": 0,
+      "stdout": "  cortex-m0\n  cortex-m3\n  cortex-m33\n  cortex-m4\n  cortex-m7\n",
+      "stderr": ""
+    },
+    "stm32Machines": [
+      "netduino2",
+      "netduinoplus2",
+      "olimex-stm32-h405",
+      "stm32vldiscovery"
+    ]
+  },
+  "otherEmulatorPaths": [
+    "/home/danish1075/Downloads/stm32F4-emulator-master.zip",
+    "/home/danish1075/Documents/Portfolio-main/app/blog/stm32f1-emulator-done",
+    "/home/danish1075/Documents/Portfolio-main/public/blog/stm32f1-emulator-done",
+    "/home/danish1075/Documents/Portfolio-main/.next/types/app/blog/stm32f1-emulator-done",
+    "/home/danish1075/Documents/Portfolio-main/.next/server/app/blog/stm32f1-emulator-done",
+    "/home/danish1075/Documents/Portfolio-main/.next/server/app/blog/stm32f1-emulator-done.rsc",
+    "/home/danish1075/Documents/Portfolio-main/.next/server/app/blog/stm32f1-emulator-done.html",
+    "/home/danish1075/Documents/Portfolio-main/.next/server/app/blog/stm32f1-emulator-done.meta",
+    "/home/danish1075/Documents/Portfolio-main/.next/static/chunks/app/blog/stm32f1-emulator-done",
+    "/home/danish1075/Documents/Portfolio-main/out/blog/stm32f1-emulator-done",
+    "/home/danish1075/Android/Sdk/emulator/qemu/linux-x86_64/qemu-system-armel-headless",
+    "/home/danish1075/Android/Sdk/emulator/qemu/linux-x86_64/qemu-system-armel",
+    "/home/danish1075/unicorn_exp/jit/qemu-wasm-poc/qemu-system-arm",
+    "/home/danish1075/unicorn_exp/jit/qemu-wasm-poc/qemu-system-arm.wasm",
+    "/home/danish1075/unicorn_exp/jit/qemu-wasm-poc/qemu-system-arm.worker.js",
+    "/home/danish1075/unicorn_exp/jit/browser_harness/qemu-system-arm",
+    "/home/danish1075/unicorn_exp/jit/browser_harness/qemu-system-arm.worker.js",
+    "/home/danish1075/unicorn_exp/jit/browser_harness/qemu-system-arm.js",
+    "/home/danish1075/unicorn_exp/jit/browser_harness/qemu-system-arm.wasm",
+    "/home/danish1075/miniconda3/pkgs/qt6-main-6.12.0-pl5321hcf69127_1/include/qt6/QtQuick/QSGSimpleTextureNode",
+    "/home/danish1075/miniconda3/pkgs/qt6-main-6.12.0-pl5321hcf69127_1/include/qt6/QtQuick/qsgsimpletexturenode.h",
+    "/home/danish1075/miniconda3/envs/osdagbridge-env/include/qt6/QtQuick/QSGSimpleTextureNode",
+    "/home/danish1075/miniconda3/envs/osdagbridge-env/include/qt6/QtQuick/qsgsimpletexturenode.h"
+  ],
+  "localEmulators": {
+    "stm32f1": {
+      "path": "/home/danish1075/Documents/simulator/OpenHW-studio-frontend/node_modules/stm32f1-emu",
+      "present": true,
+      "version": "3.3.0",
+      "description": "Full-system WASM emulator for the STM32F1 family (STM32F103 Blue Pill, F105, etc.) - run Arduino/STM32 firmware in Node.js or the browser"
+    },
+    "stm32f4": {
+      "path": "/home/danish1075/Documents/simulator/OpenHW-studio-frontend/node_modules/stm32f4-emu",
+      "present": true,
+      "version": "1.6.0",
+      "description": "STM32F407 emulator: Rust CPU + peripheral model (WASM). Runs real Cortex-M4 firmware in Node or the browser."
+    }
+  },
+  "wokwi": {
+    "cli": {
+      "argv": [
+        "sh",
+        "-c",
+        "command -v wokwi-cli || command -v wokwi || true"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "localBinary": {
+      "argv": [
+        "sh",
+        "-c",
+        "ls -la /tmp/opencode/wokwi-cli/wokwi-cli 2>/dev/null || true"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "note": "Wokwi CLI needs WOKWI_CLI_TOKEN (a secret; never requested or stored here) plus network; STM32 L2 recorded as blocked by transport 1006 in main plan.md §9.7. No local CLI binary found."
+  },
+  "firmware": {
+    "f411Exact": {
+      "path": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f411/build/candidate/app.elf",
+      "sha256": "b97f6294e3f57acf80a22ab03349d6c8c1064ba1a5c798cab27d17e30303c0ba"
+    },
+    "f1Exact": {
+      "path": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/f1/build/candidate/app.elf",
+      "sha256": "3e9bf7a0f717b1179d236722e9246d5df5f7c69d7a7258a846cf8b76df01836c"
+    },
+    "qemuCanary": {
+      "path": "/home/danish1075/Pictures/wasm-worktrees/stm32/eval/m0/stm32/qemu/qemu-canary.elf",
+      "sha256": "388d3dd2e88f9026b26cb5f15cd935798cc67631d9d932d2c13faf10b5ed8539"
+    }
+  },
+  "findings": {
+    "renodeInstalled": false,
+    "renodeInstallableOffline": false,
+    "exactMachineForF103C8": false,
+    "exactMachineForF411RE": false,
+    "faithfulOfflineRunnerForF103C8": true,
+    "faithfulOfflineRunnerForF411RE": false
+  }
+}

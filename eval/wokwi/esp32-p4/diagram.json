@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "author": "wasm-compiler verification",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-p4-preview",
+      "id": "esp",
+      "attrs": { "chipRevision": "1.0" }
+    }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", ""],
+    ["esp:RX", "$serialMonitor:TX", ""]
+  ]
+}

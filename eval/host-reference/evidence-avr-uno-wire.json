@@ -1,0 +1,306 @@
+{
+  "schema": 1,
+  "board": "avr-uno",
+  "fqbn": "arduino:avr:uno",
+  "family": "avr",
+  "generatedAt": "2026-11-29T03:59:43.485Z",
+  "purpose": "LOCAL reference builder vs REAL browser artifact (same pinned clang.wasm/lld, same plan, same source)",
+  "banner": "Host/browser reproducibility only. NOT GCC parity. No L1/L2/L3 verdict, no ready flag.",
+  "inputs": {
+    "toolchain": {
+      "clang.wasm": {
+        "sha256": "7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5",
+        "expected": "7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5",
+        "verified": true
+      },
+      "bundle.json": {
+        "sha256": "1e44a685e60a73119c9ee33b4b547f7216877470485ac8cc47e93be1ef905bbd",
+        "expected": "1e44a685e60a73119c9ee33b4b547f7216877470485ac8cc47e93be1ef905bbd",
+        "verified": true
+      },
+      "include.tgz": {
+        "sha256": "0298d7c982208f1d78fb7b3cb39980fa993218858a4c7b7ec6ba19695fb31c1d",
+        "expected": "0298d7c982208f1d78fb7b3cb39980fa993218858a4c7b7ec6ba19695fb31c1d",
+        "verified": true
+      }
+    },
+    "toolchainPath": "/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3",
+    "wasiHost": "main/web/wasi.js (the browser WASI host), node ES module",
+    "source": {
+      "sha256": "6e5415d82e6a632266744c0361a3ed058eaf05094b982a159834f00b13b4323c",
+      "bytes": 118,
+      "kind": "UI-preprocessed source captured from window.__fullPreprocessed.source",
+      "sourceSha256": "abbb11447b60eefc91fb37840bfc7347826164310848bdbad595f2a4cd91fe9a",
+      "tabs": [
+        "main.ino"
+      ]
+    },
+    "sysroot": null,
+    "packs": [
+      {
+        "name": "arduino:avr:uno",
+        "rel": "dist/packs/cores/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+        "sha256": "c4c2bd78accec627fb0082d5b1fc318448e7c33d0d5888e29b05492fa73ad224",
+        "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+        "verified": true
+      },
+      {
+        "name": "EEPROM",
+        "rel": "eval/pack100/packs/arduino-avr-uno/EEPROM@2.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+        "sha256": "8b1d03cf47ef7b7b53004f9a8c3377aadd812610e30c5dc27b32c3a5eb075205",
+        "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+        "verified": true
+      },
+      {
+        "name": "SPI",
+        "rel": "eval/pack100/packs/arduino-avr-uno/SPI@1.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+        "sha256": "1418069cd9fd948ff25d17653b053ae15f07829ea865b71afaeeb6bb3868743c",
+        "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+        "verified": true
+      },
+      {
+        "name": "Wire",
+        "rel": "eval/pack100/packs/arduino-avr-uno/Wire@1.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+        "sha256": "8d89a590cd057051d457c3b7df08aca34e78d61e94f12e9c5c97b9b1ebefc76c",
+        "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+        "verified": true
+      },
+      {
+        "name": "Servo",
+        "rel": "eval/pack100/packs/arduino-avr-uno/Servo@1.3.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+        "sha256": "e0683c885eef327085b3a354106db3c28acf96ed604a81bc4d3b78f47fa6c488",
+        "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+        "verified": true
+      },
+      {
+        "name": "LiquidCrystal",
+        "rel": "eval/pack100/packs/arduino-avr-uno/LiquidCrystal@1.0.7@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+        "sha256": "83827d13cc4896c7aa981c22da52fcd5be57c86394aa524d9d2ba9ba185f4188",
+        "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+        "verified": true
+      },
+      {
+        "name": "Stepper",
+        "rel": "eval/pack100/packs/arduino-avr-uno/Stepper@1.1.3@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+        "sha256": "da3a5e496b8edb0c4aac1ae437ed500c1cb87e5c47851f616e48cb1a9ce9f372",
+        "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+        "verified": true
+      },
+      {
+        "name": "Adafruit BusIO",
+        "rel": "eval/pack100/packs/arduino-avr-uno/Adafruit_BusIO@1.17.4@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+        "sha256": "36a91e1d025a6824bb76f8d34bfe7d7944e12321383bb8577918923fc41fa886",
+        "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+        "verified": true
+      },
+      {
+        "name": "RTClib",
+        "rel": "eval/pack100/packs/arduino-avr-uno/RTClib@2.1.4@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+        "sha256": "5f6a0e80ff51be81abf7021aee50b3673d9682b255b5ebcf90d50d82eb4f7415",
+        "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+        "verified": true
+      }
+    ],
+    "argvDerivationMatch": true,
+    "derivedArgv": [
+      {
+        "tool": "clang",
+        "argv": [
+          "clang",
+          "-target",
+          "avr",
+          "-mmcu=atmega328p",
+          "-c",
+          "/build/sketch.cpp",
+          "-o",
+          "/build/sketch.o",
+          "-Os",
+          "-std=gnu++11",
+          "-fno-exceptions",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fno-threadsafe-statics",
+          "-DF_CPU=16000000L",
+          "-DARDUINO=10607",
+          "-DARDUINO_AVR_UNO",
+          "-DARDUINO_ARCH_AVR",
+          "-I/include/core",
+          "-I/include/variant",
+          "-I/include/system",
+          "-I/include/EEPROM",
+          "-I/include/SPI",
+          "-I/include/Wire",
+          "-I/include/Servo",
+          "-I/include/LiquidCrystal",
+          "-I/include/Stepper",
+          "-I/include/Adafruit BusIO",
+          "-I/include/RTClib"
+        ]
+      },
+      {
+        "tool": "ld.lld",
+        "argv": [
+          "ld.lld",
+          "-T",
+          "/link/avr5.xn",
+          "--gc-sections",
+          "-Tdata",
+          "0x800100",
+          "/link/crtatmega328p.o",
+          "/build/sketch.o",
+          "/obj/SPI/SPI.cpp.o",
+          "/obj/Wire/Wire.cpp.o",
+          "/obj/Wire/utility/twi.c.o",
+          "/obj/Servo/avr/Servo.cpp.o",
+          "/obj/LiquidCrystal/LiquidCrystal.cpp.o",
+          "/obj/Stepper/Stepper.cpp.o",
+          "/obj/Adafruit BusIO/Adafruit_BusIO_Register.cpp.o",
+          "/obj/Adafruit BusIO/Adafruit_GenericDevice.cpp.o",
+          "/obj/Adafruit BusIO/Adafruit_I2CDevice.cpp.o",
+          "/obj/Adafruit BusIO/Adafruit_SPIDevice.cpp.o",
+          "/obj/RTClib/RTC_DS1307.cpp.o",
+          "/obj/RTClib/RTC_DS3231.cpp.o",
+          "/obj/RTClib/RTC_Micros.cpp.o",
+          "/obj/RTClib/RTC_Millis.cpp.o",
+          "/obj/RTClib/RTC_PCF8523.cpp.o",
+          "/obj/RTClib/RTC_PCF8563.cpp.o",
+          "/obj/RTClib/RTClib.cpp.o",
+          "/obj/core.a",
+          "/link/libm.a",
+          "/link/libc.a",
+          "/link/libgcc.a",
+          "/link/libatmega328p.a",
+          "-o",
+          "/build/app.elf"
+        ]
+      }
+    ],
+    "browserArgv": [
+      {
+        "tool": "clang",
+        "argv": [
+          "clang",
+          "-target",
+          "avr",
+          "-mmcu=atmega328p",
+          "-c",
+          "/build/sketch.cpp",
+          "-o",
+          "/build/sketch.o",
+          "-Os",
+          "-std=gnu++11",
+          "-fno-exceptions",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fno-threadsafe-statics",
+          "-DF_CPU=16000000L",
+          "-DARDUINO=10607",
+          "-DARDUINO_AVR_UNO",
+          "-DARDUINO_ARCH_AVR",
+          "-I/include/core",
+          "-I/include/variant",
+          "-I/include/system",
+          "-I/include/EEPROM",
+          "-I/include/SPI",
+          "-I/include/Wire",
+          "-I/include/Servo",
+          "-I/include/LiquidCrystal",
+          "-I/include/Stepper",
+          "-I/include/Adafruit BusIO",
+          "-I/include/RTClib"
+        ]
+      },
+      {
+        "tool": "ld.lld",
+        "argv": [
+          "ld.lld",
+          "-T",
+          "/link/avr5.xn",
+          "--gc-sections",
+          "-Tdata",
+          "0x800100",
+          "/link/crtatmega328p.o",
+          "/build/sketch.o",
+          "/obj/SPI/SPI.cpp.o",
+          "/obj/Wire/Wire.cpp.o",
+          "/obj/Wire/utility/twi.c.o",
+          "/obj/Servo/avr/Servo.cpp.o",
+          "/obj/LiquidCrystal/LiquidCrystal.cpp.o",
+          "/obj/Stepper/Stepper.cpp.o",
+          "/obj/Adafruit BusIO/Adafruit_BusIO_Register.cpp.o",
+          "/obj/Adafruit BusIO/Adafruit_GenericDevice.cpp.o",
+          "/obj/Adafruit BusIO/Adafruit_I2CDevice.cpp.o",
+          "/obj/Adafruit BusIO/Adafruit_SPIDevice.cpp.o",
+          "/obj/RTClib/RTC_DS1307.cpp.o",
+          "/obj/RTClib/RTC_DS3231.cpp.o",
+          "/obj/RTClib/RTC_Micros.cpp.o",
+          "/obj/RTClib/RTC_Millis.cpp.o",
+          "/obj/RTClib/RTC_PCF8523.cpp.o",
+          "/obj/RTClib/RTC_PCF8563.cpp.o",
+          "/obj/RTClib/RTClib.cpp.o",
+          "/obj/core.a",
+          "/link/libm.a",
+          "/link/libc.a",
+          "/link/libgcc.a",
+          "/link/libatmega328p.a",
+          "-o",
+          "/build/app.elf"
+        ]
+      }
+    ],
+    "includedFlags": {
+      "isystemAdded": false,
+      "gccToolchainAdded": false
+    }
+  },
+  "steps": [
+    {
+      "name": "clang (plan.json) → sketch.o",
+      "tool": "clang",
+      "exit": 0,
+      "trapped": false,
+      "bytes": 1056,
+      "sha256": "399647204a606cb7b3e315cf81cda3e48966cac15bf7aaf4c80f19e33e34aab7",
+      "expectedSha256": "399647204a606cb7b3e315cf81cda3e48966cac15bf7aaf4c80f19e33e34aab7",
+      "argvMatchesBrowser": true,
+      "argc": 29,
+      "stderrTail": ""
+    },
+    {
+      "name": "ld.lld (plan.json) → app.elf",
+      "tool": "ld.lld",
+      "exit": 0,
+      "trapped": false,
+      "bytes": 18644,
+      "sha256": "6fbff85c3672aa563db49f5c1564886b16feb4ffc0ccce2c4bd3dd3af3a0360a",
+      "expectedSha256": "6fbff85c3672aa563db49f5c1564886b16feb4ffc0ccce2c4bd3dd3af3a0360a",
+      "argvMatchesBrowser": true,
+      "argc": 32,
+      "stderrTail": "ld.lld: warning: cannot find entry symbol _start; not setting start address\n"
+    }
+  ],
+  "artifact": {
+    "elf": {
+      "bytes": 18644,
+      "sha256": "6fbff85c3672aa563db49f5c1564886b16feb4ffc0ccce2c4bd3dd3af3a0360a",
+      "sha256Browser": "6fbff85c3672aa563db49f5c1564886b16feb4ffc0ccce2c4bd3dd3af3a0360a",
+      "match": true
+    },
+    "packaged": {
+      "kind": "hex",
+      "name": "arduino:avr:uno.hex",
+      "bytes": 7524,
+      "sha256": "f42ab1d3ba4ceda32a4233b23c95c72a54d597554c1c045d926f2958bc11a19f",
+      "sha256Browser": "f42ab1d3ba4ceda32a4233b23c95c72a54d597554c1c045d926f2958bc11a19f",
+      "match": true
+    },
+    "vfsFiles": 784
+  },
+  "determinism": {
+    "secondElfSha256": "6fbff85c3672aa563db49f5c1564886b16feb4ffc0ccce2c4bd3dd3af3a0360a",
+    "secondPackagedSha256": "f42ab1d3ba4ceda32a4233b23c95c72a54d597554c1c045d926f2958bc11a19f",
+    "identical": true
+  },
+  "verdict": "host-browser-byte-identical",
+  "blockers": []
+}

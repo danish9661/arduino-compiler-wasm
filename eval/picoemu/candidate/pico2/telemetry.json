@@ -1,0 +1,50 @@
+{
+  "level": "L2",
+  "kind": "simulator execution of browser-built candidate (native picoemu, not hardware)",
+  "board": "pico2",
+  "fqbn": "rp2040:rp2040:rpipico2",
+  "arch": "m33",
+  "sketch": {
+    "path": "/home/danish1075/Pictures/wasm-compiler/eval/picoemu/candidate/sketch.ino",
+    "sha256": "d35cfe8170a82b9867eef650ace0910e73698f7b51fd079e546a7f43aba405fb"
+  },
+  "browserArtifact": {
+    "elf": "/home/danish1075/Pictures/wasm-compiler/eval/picoemu/candidate/pico2/pico2.elf",
+    "sha256": "c3c7cf0468ea49dc7e369228d267b1147ef181de7f23b897e3deb522a4e29641",
+    "uiReportedSha256": "c3c7cf0468ea49dc7e369228d267b1147ef181de7f23b897e3deb522a4e29641",
+    "uf2": "/home/danish1075/Pictures/wasm-compiler/eval/picoemu/candidate/pico2/pico2.uf2",
+    "uf2Sha256": "bc1492d667fe6b8176d1b33e7b0976a14c18bee91fef7ed3bcb1ab24cbcca87f"
+  },
+  "runner": {
+    "path": "/home/danish1075/Documents/rp2350/Pico-emu/picoemu",
+    "sha256": "905fcd159228456789ee108930fa6f357693857e7bbed7186ee35a4784bd70f6"
+  },
+  "invocation": [
+    "/home/danish1075/Documents/rp2350/Pico-emu/picoemu",
+    "-clock",
+    "125",
+    "-max-steps",
+    "10000000",
+    "-arch",
+    "m33"
+  ],
+  "clockMHz": 125,
+  "maxSteps": 10000000,
+  "exitCode": 0,
+  "spawnError": null,
+  "firmware": {
+    "sha256Before": "c3c7cf0468ea49dc7e369228d267b1147ef181de7f23b897e3deb522a4e29641",
+    "sha256After": "c3c7cf0468ea49dc7e369228d267b1147ef181de7f23b897e3deb522a4e29641",
+    "unchanged": true
+  },
+  "serial": {
+    "path": "/home/danish1075/Pictures/wasm-compiler/eval/picoemu/candidate/pico2/serial.txt",
+    "bytes": 3586,
+    "sha256": "d683268f80175f5e7b79655ca73ed6a7edd427a9095e900f81275ec89a162f67"
+  },
+  "needleCounts": {
+    "PICOSWEEP_TICK": 224
+  },
+  "stderrLog": "/home/danish1075/Pictures/wasm-compiler/eval/picoemu/candidate/pico2/runner.stderr.log",
+  "note": "serial.txt is raw stdout of picoemu; needles.json is derived from it."
+}

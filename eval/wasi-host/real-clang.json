@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-02T05:01:46.120Z",
+  "provenance": "Upstream clang-v3 reference artifact — NOT our clang.wasm build. Host = eval/wasi-host/wasi.mjs (our TypeScript host).",
+  "hashes": {
+    "clang.wasm": {
+      "bytes": 80735841,
+      "sha256": "7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5"
+    },
+    "include.tgz": {
+      "bytes": 1111224,
+      "sha256": "0298d7c982208f1d78fb7b3cb39980fa993218858a4c7b7ec6ba19695fb31c1d"
+    }
+  },
+  "imports": {
+    "needed": [
+      "args_get",
+      "args_sizes_get",
+      "clock_time_get",
+      "environ_get",
+      "environ_sizes_get",
+      "fd_close",
+      "fd_fdstat_get",
+      "fd_fdstat_set_flags",
+      "fd_filestat_get",
+      "fd_filestat_set_size",
+      "fd_filestat_set_times",
+      "fd_pread",
+      "fd_prestat_dir_name",
+      "fd_prestat_get",
+      "fd_read",
+      "fd_readdir",
+      "fd_seek",
+      "fd_write",
+      "path_create_directory",
+      "path_filestat_get",
+      "path_link",
+      "path_open",
+      "path_readlink",
+      "path_remove_directory",
+      "path_rename",
+      "path_symlink",
+      "path_unlink_file",
+      "poll_oneoff",
+      "proc_exit",
+      "random_get"
+    ],
+    "provided": [
+      "args_get",
+      "args_sizes_get",
+      "clock_res_get",
+      "clock_time_get",
+      "environ_get",
+      "environ_sizes_get",
+      "fd_close",
+      "fd_fdstat_get",
+      "fd_fdstat_set_flags",
+      "fd_filestat_get",
+      "fd_filestat_set_size",
+      "fd_filestat_set_times",
+      "fd_pread",
+      "fd_prestat_dir_name",
+      "fd_prestat_get",
+      "fd_read",
+      "fd_readdir",
+      "fd_seek",
+      "fd_write",
+      "path_create_directory",
+      "path_filestat_get",
+      "path_link",
+      "path_open",
+      "path_readlink",
+      "path_remove_directory",
+      "path_rename",
+      "path_symlink",
+      "path_unlink_file",
+      "poll_oneoff",
+      "proc_exit",
+      "random_get"
+    ],
+    "missing": []
+  },
+  "run": {
+    "clang --version": {
+      "tool": "clang",
+      "args": [
+        "--version"
+      ],
+      "status": "ran",
+      "exit": 0,
+      "stdout": "clang version 22.1.4 (https://github.com/espressif/llvm-project 3f19539fb25df04eb74664ddf9dc81574953192c)\nTarget: riscv32-unknown-unknown-elf\nThread model: posix\nInstalledDir: \n",
+      "stderr": "",
+      "trace": [
+        "environ_sizes_get(8387276,8387272) -> 0",
+        "fd_seek(2,0n,1,8388456) -> 76",
+        "fd_filestat_get(2,8388256) -> 0",
+        "args_sizes_get(8388600,8388604) -> 0",
+        "args_get(26592224,26615360) -> 0",
+        "fd_filestat_get(0,8376400) -> 0",
+        "fd_filestat_get(1,8376400) -> 0",
+        "fd_filestat_get(2,8376400) -> 0",
+        "fd_fdstat_get(2,8366488) -> 0",
+        "fd_prestat_get(3,8373240) -> 0",
+        "fd_prestat_dir_name(3,26633408,1) -> 0",
+        "fd_prestat_get(4,8373240) -> 0",
+        "fd_prestat_dir_name(4,26633408,4) -> 0",
+        "fd_prestat_get(5,8373240) -> 0",
+        "fd_prestat_dir_name(5,26633408,8) -> 0",
+        "fd_prestat_get(6,8373240) -> 0",
+        "fd_prestat_dir_name(6,26633408,6) -> 0",
+        "fd_prestat_get(7,8373240) -> 8",
+        "path_filestat_get(4,1,26633536,31,8373200) -> 44",
+        "path_filestat_get(3,1,26633536,34,8373200) -> 44",
+        "path_filestat_get(4,1,26633536,31,8373904) -> 44",
+        "path_filestat_get(4,1,26633536,19,8373904) -> 44",
+        "path_filestat_get(4,1,26633536,13,8372464) -> 44",
+        "path_filestat_get(3,1,26633536,33,8372720) -> 44",
+        "fd_seek(1,0n,1,8375176) -> 76",
+        "fd_filestat_get(1,8374976) -> 0",
+        "fd_filestat_get(1,8375056) -> 0",
+        "fd_fdstat_get(1,8375096) -> 0",
+        "fd_write(1,8375256,1,8375252) -> 0",
+        "fd_write(1,8375240,1,8375236) -> 0",
+        "fd_write(1,8375256,1,8375252) -> 0",
+        "fd_write(1,8375256,1,8375252) -> 0",
+        "fd_write(1,8375240,1,8375236) -> 0",
+        "fd_write(1,8375256,1,8375252) -> 0",
+        "fd_write(1,8375256,1,8375252) -> 0",
+        "fd_write(1,8375240,1,8375236) -> 0",
+        "fd_write(1,8375256,1,8375252) -> 0",
+        "fd_write(1,8375240,1,8375236) -> 0"
+      ]
+    },
+    "clang -cc1 -version": {
+      "tool": "clang",
+      "args": [
+        "-cc1",
+        "-version"
+      ],
+      "status": "ran",
+      "exit": 0,
+      "stdout": "LLVM (http://llvm.org/):\n  LLVM version 22.1.4\n  Optimized build.\n",
+      "stderr": "",
+      "trace": [
+        "environ_sizes_get(8387276,8387272) -> 0",
+        "fd_seek(2,0n,1,8388456) -> 76",
+        "fd_filestat_get(2,8388256) -> 0",
+        "args_sizes_get(8388600,8388604) -> 0",
+        "args_get(26615728,26615360) -> 0",
+        "fd_filestat_get(0,8376400) -> 0",
+        "fd_filestat_get(1,8376400) -> 0",
+        "fd_filestat_get(2,8376400) -> 0",
+        "fd_seek(1,0n,1,8366008) -> 76",
+        "fd_filestat_get(1,8365808) -> 0",
+        "fd_filestat_get(1,8365936) -> 0",
+        "fd_fdstat_get(1,8365976) -> 0",
+        "fd_write(1,8366136,1,8366132) -> 0",
+        "fd_write(1,8366136,1,8366132) -> 0",
+        "fd_write(1,8366136,1,8366132) -> 0",
+        "fd_write(1,8366136,1,8366132) -> 0",
+        "fd_write(1,8366136,1,8366132) -> 0",
+        "fd_write(1,8366136,1,8366132) -> 0",
+        "fd_write(1,8366136,1,8366132) -> 0",
+        "fd_seek(2,0n,1,8366072) -> 76",
+        "fd_filestat_get(2,8365872) -> 0"
+      ]
+    },
+    "ld.lld --version": {
+      "tool": "ld.lld",
+      "args": [
+        "--version"
+      ],
+      "status": "ran",
+      "exit": 0,
+      "stdout": "LLD 22.1.4 (https://github.com/espressif/llvm-project 3f19539fb25df04eb74664ddf9dc81574953192c) (compatible with GNU linkers)\n",
+      "stderr": ""
+    },
+    "llvm-objcopy --version": {
+      "tool": "llvm-objcopy",
+      "args": [
+        "--version"
+      ],
+      "status": "ran",
+      "exit": 0,
+      "stdout": "llvm-objcopy, compatible with GNU objcopy\nLLVM (http://llvm.org/):\n  LLVM version 22.1.4\n  Optimized build.\n",
+      "stderr": ""
+    }
+  },
+  "debug": {
+    "driverTrace": [
+      "environ_sizes_get(8387276,8387272) -> 0",
+      "fd_seek(2,0n,1,8388456) -> 76",
+      "fd_filestat_get(2,8388256) -> 0",
+      "args_sizes_get(8388600,8388604) -> 0",
+      "args_get(26592224,26615360) -> 0",
+      "fd_filestat_get(0,8376400) -> 0",
+      "fd_filestat_get(1,8376400) -> 0",
+      "fd_filestat_get(2,8376400) -> 0",
+      "fd_fdstat_get(2,8366488) -> 0",
+      "fd_prestat_get(3,8373240) -> 0",
+      "fd_prestat_dir_name(3,26633408,1) -> 0",
+      "fd_prestat_get(4,8373240) -> 0",
+      "fd_prestat_dir_name(4,26633408,4) -> 0",
+      "fd_prestat_get(5,8373240) -> 0",
+      "fd_prestat_dir_name(5,26633408,8) -> 0",
+      "fd_prestat_get(6,8373240) -> 0",
+      "fd_prestat_dir_name(6,26633408,6) -> 0",
+      "fd_prestat_get(7,8373240) -> 8",
+      "path_filestat_get(4,1,26633536,31,8373200) -> 44",
+      "path_filestat_get(3,1,26633536,34,8373200) -> 44",
+      "path_filestat_get(4,1,26633536,31,8373904) -> 44",
+      "path_filestat_get(4,1,26633536,19,8373904) -> 44",
+      "path_filestat_get(4,1,26633536,13,8372464) -> 44",
+      "path_filestat_get(3,1,26633536,33,8372720) -> 44",
+      "fd_seek(1,0n,1,8375176) -> 76",
+      "fd_filestat_get(1,8374976) -> 0",
+      "fd_filestat_get(1,8375056) -> 0",
+      "fd_fdstat_get(1,8375096) -> 0",
+      "fd_write(1,8375256,1,8375252) -> 0",
+      "fd_write(1,8375240,1,8375236) -> 0",
+      "fd_write(1,8375256,1,8375252) -> 0",
+      "fd_write(1,8375256,1,8375252) -> 0",
+      "fd_write(1,8375240,1,8375236) -> 0",
+      "fd_write(1,8375256,1,8375252) -> 0",
+      "fd_write(1,8375256,1,8375252) -> 0",
+      "fd_write(1,8375240,1,8375236) -> 0",
+      "fd_write(1,8375256,1,8375252) -> 0",
+      "fd_write(1,8375240,1,8375236) -> 0"
+    ],
+    "frontendTrace": [
+      "environ_sizes_get(8387276,8387272) -> 0",
+      "fd_seek(2,0n,1,8388456) -> 76",
+      "fd_filestat_get(2,8388256) -> 0",
+      "args_sizes_get(8388600,8388604) -> 0",
+      "args_get(26615728,26615360) -> 0",
+      "fd_filestat_get(0,8376400) -> 0",
+      "fd_filestat_get(1,8376400) -> 0",
+      "fd_filestat_get(2,8376400) -> 0",
+      "fd_seek(1,0n,1,8366008) -> 76",
+      "fd_filestat_get(1,8365808) -> 0",
+      "fd_filestat_get(1,8365936) -> 0",
+      "fd_fdstat_get(1,8365976) -> 0",
+      "fd_write(1,8366136,1,8366132) -> 0",
+      "fd_write(1,8366136,1,8366132) -> 0",
+      "fd_write(1,8366136,1,8366132) -> 0",
+      "fd_write(1,8366136,1,8366132) -> 0",
+      "fd_write(1,8366136,1,8366132) -> 0",
+      "fd_write(1,8366136,1,8366132) -> 0",
+      "fd_write(1,8366136,1,8366132) -> 0",
+      "fd_seek(2,0n,1,8366072) -> 76",
+      "fd_filestat_get(2,8365872) -> 0"
+    ],
+    "finding": "node:wasi control made clang --version work; tracing both hosts showed our ERRNO constants were off (BADF 9 vs 8, std-stream seek 73 vs NOTCAPABLE 76). After correcting to authoritative wasi-libc values, the driver runs through OUR host too. No fabricated version result."
+  },
+  "compile": {
+    "attempted": true,
+    "targets": [
+      "avr",
+      "thumbv6m",
+      "riscv32",
+      "xtensa"
+    ],
+    "results": {
+      "avr": {
+        "exit": 0,
+        "status": "ran",
+        "error": null,
+        "stderr": "",
+        "objectBytes": 672,
+        "objectSha256": "be14cb79ea42201d2ca84196074e5ca2a7a9cd65220a442ab80e2feec6a761d9",
+        "link": {
+          "exit": 0,
+          "stderr": "ld.lld: warning: cannot find entry symbol _start; not setting start address\n",
+          "bytes": 768,
+          "sha256": "6b6af171344f1b2aff7b8775ba4d422eaa4bcf1f66be2dbfe65f72cec1a29216",
+          "elfMagic": "127,69,76,70"
+        },
+        "objcopy": {
+          "exit": 1,
+          "stderr": "llvm-objcopy: error: '/build/avr.bin': Function not implemented\n",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "thumbv6m": {
+        "exit": 0,
+        "status": "ran",
+        "error": null,
+        "stderr": "",
+        "objectBytes": 780,
+        "objectSha256": "b364e29161127d0fa5e4bfa4210df61c27ebfff05dd3e12735e1bed5a3919966",
+        "link": {
+          "exit": 0,
+          "stderr": "ld.lld: warning: cannot find entry symbol _start; not setting start address\n",
+          "bytes": 760,
+          "sha256": "2430e208a43606c31e7b1df797afcf532a53b86e4c6c441a6706b2715ef1c7a6",
+          "elfMagic": "127,69,76,70"
+        },
+        "objcopy": {
+          "exit": 1,
+          "stderr": "llvm-objcopy: error: '/build/thumbv6m.bin': Function not implemented\n",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "riscv32": {
+        "exit": 0,
+        "status": "ran",
+        "error": null,
+        "stderr": "",
+        "objectBytes": 668,
+        "objectSha256": "47016c0f6425e7662976f2e10370bb5498d9e32bbe5b2844b08a963f9e26cfb9",
+        "link": {
+          "exit": 0,
+          "stderr": "ld.lld: warning: cannot find entry symbol _start; not setting start address\n",
+          "bytes": 808,
+          "sha256": "073735727fcd621f583260866cbcb75aaab3379b8bacbb84eb5b3d3cf818a6a9",
+          "elfMagic": "127,69,76,70"
+        },
+        "objcopy": {
+          "exit": 1,
+          "stderr": "llvm-objcopy: error: '/build/riscv32.bin': Function not implemented\n",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "xtensa": {
+        "exit": 0,
+        "status": "ran",
+        "error": null,
+        "stderr": "",
+        "objectBytes": 512,
+        "objectSha256": "7ba3cbb1c2264ce92070da94f75f06942dbb8374bc30ec9237a1591ac36e2217",
+        "link": {
+          "exit": 0,
+          "stderr": "ld.lld: warning: cannot find entry symbol _start; not setting start address\n",
+          "bytes": 636,
+          "sha256": "7f05c67656155bb6683b840735464d0a840eb74d9dd16d34629c4c6f9aea59ae",
+          "elfMagic": "127,69,76,70"
+        },
+        "objcopy": {
+          "exit": 1,
+          "stderr": "llvm-objcopy: error: '/build/xtensa.bin': Function not implemented\n",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "reason": null,
+    "note": "Our host: clang exits 0 but writes short (50 B) objects, so ld.lld reports \"file is too short\". node:wasi control produced 672/780/668/512 B objects (see node-wasi-control.json). This is a remaining in-memory-FS write/persistence semantics gap; no fake pass is claimed."
+  },
+  "verdict": "host-validation-pass"
+}
