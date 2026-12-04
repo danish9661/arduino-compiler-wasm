@@ -25,7 +25,9 @@ import net from 'node:net';
 const WEB = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(WEB);
 const PORT = Number(process.env.PORT ?? 8795);
-const CDP = Number(process.env.CDP ?? 9333);
+// A per-process port keeps two profiler runs from attaching to the same
+// Chrome; override with CDP when the default range is not free.
+const CDP = Number(process.env.CDP ?? (9300 + (process.pid % 500)));
 const CHROME = process.env.CHROME ?? '/usr/bin/google-chrome';
 const BASE = process.env.BASE ?? `http://127.0.0.1:${PORT}/`;
 const FQBN = 'esp32:esp32:esp32';
@@ -118,6 +120,14 @@ const chrome = spawn(CHROME, [
   '--no-first-run', '--no-default-browser-check', 'about:blank',
 ], { stdio: 'ignore' });
 const chromePid = chrome.pid;
+// A thrown assertion below must not leave Chrome or the dev server behind.
+const cleanup = () => {
+  try { chrome.kill('SIGKILL'); } catch { /* already gone */ }
+  if (server && server.exitCode === null) server.kill('SIGTERM');
+  try { fs.rmSync(profileDir, { recursive: true, force: true }); } catch { /* best effort */ }
+};
+process.on('exit', cleanup);
+process.on('SIGINT', () => process.exit(130));
 await waitPort(CDP);
 
 const browser = await chromium.connectOverCDP(`http://127.0.0.1:${CDP}`);
@@ -128,7 +138,17 @@ page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text(
 
 await page.goto(BASE, { waitUntil: 'networkidle', timeout: 120000 });
 await page.selectOption('#fqbn', FQBN);
-await page.waitForTimeout(800);
+// The board switch loads the registry, its library manifest and the saved
+// selection asynchronously. A row from the previous board also contains
+// "Adafruit SSD1306" (the AVR pin), so wait for the ESP32 manifest itself and
+// give the post-load render a beat to settle. Checking rows earlier races
+// renderLibraries() and loses the checks.
+await page.waitForFunction((fqbn) => window.__fullSelectedFqbn === fqbn
+  && String(window.__fullLibraryManifestPath ?? '').includes('esp32-esp32-esp32')
+  && Array.isArray(window.__fullLibraryRows) && window.__fullLibraryRows.length > 0,
+FQBN, { timeout: 60000 });
+await sleep(1000);
+
 const rows = page.locator('[data-testid="lib-row"][data-status="packed"]');
 const rowCount = await rows.count();
 for (const prefix of LIBS) {
@@ -138,7 +158,17 @@ for (const prefix of LIBS) {
   }
 }
 await page.evaluate(async (tabs) => window.__fullSetTabs(tabs, tabs[0].name), [{ name: 'sketch.ino', source: SSD1306 }]);
-await sleep(1500);
+await sleep(1000);
+
+// Fail loudly rather than profile a build that silently lost the libraries.
+const chosen = await page.evaluate(() => [...document.querySelectorAll('[data-testid="lib-row"]')]
+  .filter((r) => r.querySelector('input')?.checked)
+  .map((r) => r.innerText.split('\n')[0]));
+for (const want of ['Adafruit GFX Library', 'Adafruit SSD1306']) {
+  if (!chosen.some((t) => t.includes(want))) {
+    throw new Error(`library not selected: ${want} (checked: ${chosen.join(', ')})`);
+  }
+}
 
 const idleSamples = [];
 for (let i = 0; i < 10; i++) { idleSamples.push(treePss(chromePid)); await sleep(100); }
@@ -165,6 +195,7 @@ const result = await page.evaluate(() => {
     ok: r.ok,
     artifact: r.artifact ? { size: r.artifact.size, sha256: r.artifact.sha256 } : null,
     merged: r.merged ? { size: r.merged.size, sha256: r.merged.sha256 } : null,
+    error: r.error ?? null,
     cache: r.cache ?? {},
     steps: (r.steps ?? []).map((s) => ({ name: s.name, ms: s.ms })),
     packs: (r.packs ?? []).map((p) => ({ name: p.name, bytes: p.bytes, ms: p.ms })),

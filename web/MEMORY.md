@@ -6,15 +6,15 @@ shared pages are counted once, in proportion to mappings). Compile artifact
 only: no engine run, no L2, no board/family ready claim.
 
 Fixture: `esp32:esp32:esp32` · SPI, Wire, Adafruit GFX, Adafruit SSD1306,
-Adafruit BusIO · 9 verified packs (141.2 MiB unpacked).
+Adafruit BusIO · 9 verified packs (142.2 MiB unpacked).
 
 ## Result
 
-| | Before | After (4 runs) |
+| | Before | After (6 runs) |
 |---|---|---|
 | Idle before build | 482–496 MB | 464–480 MB |
 | **Peak during build** | **1,481 MB** | **1,105–1,179 MB** |
-| Idle after build | 1,470–1,480 MB | 578–903 MB (GC timing) |
+| Idle after build | 1,470–1,480 MB | 578–934 MB (GC timing) |
 | Warm unchanged source | no compile | no compile (result cache) |
 | Edit → rebuild | ~1.5 s | ~3.5 s (packs reload; accepted) |
 
@@ -23,6 +23,10 @@ bytes are unchanged: ELF `13,006,844 B`
 `b3dfdb0ac3a10ab216306e409438a836dbf2ae2712ef2c95fcd6258b470c9b42` and merged
 `4,194,304 B`
 `a5419a047e4e389f9e6e5c505448aa02d07017941e9cfb1e269d004e604ecedc` in every run.
+
+The deployed Pages build was checked the same way after the workflow
+finished: 9 packs, 315 resolved archives, peak 1,162 MB, idle-after 622 MB,
+both hashes identical, no console errors.
 
 ## What was holding the memory
 
