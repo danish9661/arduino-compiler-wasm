@@ -117,9 +117,13 @@ try {
     `${art(timing.classicCold)}, ${ms(timing.classicCold)}`);
   check('cold build fetched clang.wasm exactly once', wasmRequests.length === 1,
     `${wasmRequests.length} request(s)`);
-  check('cold build fetched classic core pack exactly once',
-    packRequests.filter(u => u.includes('/packs/main/') && decodeURIComponent(u).includes('esp32-esp32-esp32/cb661e')).length === 1,
-    `${packRequests.filter(u => decodeURIComponent(u).includes('esp32-esp32-esp32/')).length} request(s)`);
+  check('cold build fetched the pruned classic core pack once, no full pack',
+    packRequests.filter(u => decodeURIComponent(u).includes('esp32-esp32-esp32-pruned')).length === 1
+    && packRequests.filter(u => u.includes('/packs/main/') && decodeURIComponent(u).includes('esp32-esp32-esp32/cb661e')).length === 0
+    && !cc.fallback,
+    `pruned=${packRequests.filter(u => decodeURIComponent(u).includes('esp32-esp32-esp32-pruned')).length}`
+    + ` full=${packRequests.filter(u => u.includes('/packs/main/') && decodeURIComponent(u).includes('esp32-esp32-esp32/cb661e')).length}`
+    + ` fallback=${!!cc.fallback}`);
   const steps = cc.steps ?? [];
   check('compile + link steps both exited 0 with exact argv',
     steps.filter(s => s.tool === 'clang').length === 1
@@ -226,11 +230,16 @@ pinned inputs — no upstream core source was edited.
 | Input | Bytes | SHA256 |
 |---|---|---|
 | clang.wasm (reference, NOT our build) | 80735841 | \`${EXPECT_WASM_SHA}\` |
-| ${ESP32.classic.pack.name} core pack | ${ESP32.classic.pack.bytes} | \`${ESP32.classic.pack.sha256}\` |
+| ${ESP32.classic.pack.name} full core pack | ${ESP32.classic.pack.bytes} | \`${ESP32.classic.pack.sha256}\` |
+| esp32:esp32:esp32 pruned core pack | 9349548 | \`a33005ac09f958eb4d0679015248f3592fece56ecf25645db0aedc1e1a7c1d85\` |
 | ${ESP32.c3.pack.name} core pack | ${ESP32.c3.pack.bytes} | \`${ESP32.c3.pack.sha256}\` |
 ${Object.entries(ESP32_ASSETS).map(([k, v]) => `| ${k} (on-wire br) | ${v.bytes} | \`${v.sha256}\` |`).join('\n')}
 
-Core packs: \`dist/packs/cores/esp32/3.3.10/{esp32-esp32-esp32,esp32-esp32-esp32c3}/cb661e7bf54c/pack.tar.br\`.
+Core packs: \`dist/packs/cores/esp32/3.3.10/{esp32-esp32-esp32,esp32-esp32-esp32c3}/cb661e7bf54c/pack.tar.br\`;
+classic also publishes a pruned pack at
+\`dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br\` (9,349,548 B).
+The worker loads the pruned pack first and only retries with the full pack when the build
+fails on content the pruner omitted (marked \`fallback:true\`).
 Auxiliary packs are rebuilt deterministically by \`node web/build-esp32-assets.mjs\`; the
 \`cb661e\` pack variant is the family plan whose droppedFlags already remove the four GCC-only
 Xtensa flags, so no ABI flag is added by hand in the browser.
@@ -239,7 +248,7 @@ Xtensa flags, so no ABI flag is added by hand in the browser.
 
 | Run | Worker time | Wall time (incl. UI round-trip) |
 |---|---|---|
-| ESP32 classic cold (25.3 MB pack + VFS + compile + link) | ${timing.classicCold ? timing.classicCold.result.totalMs : 'n/a'} ms | ${timing.classicCold?.wallMs ?? 'n/a'} ms |
+| ESP32 classic cold (9.3 MB pruned pack + VFS + compile + link) | ${timing.classicCold ? timing.classicCold.result.totalMs : 'n/a'} ms | ${timing.classicCold?.wallMs ?? 'n/a'} ms |
 | ESP32 classic unchanged (0 compiles) | ${timing.classicWarm ? timing.classicWarm.result.totalMs : 'n/a'} ms | ${timing.classicWarm?.wallMs ?? 'n/a'} ms |
 | ESP32 classic edit + Run | ${timing.classicEdit ? timing.classicEdit.result.totalMs : 'n/a'} ms | ${timing.classicEdit?.wallMs ?? 'n/a'} ms |
 | ESP32-C3 cold (27.5 MB pack, module cached) | ${timing.c3Cold ? timing.c3Cold.result.totalMs : 'n/a'} ms | ${timing.c3Cold?.wallMs ?? 'n/a'} ms |

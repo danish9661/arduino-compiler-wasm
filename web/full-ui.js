@@ -965,6 +965,9 @@ function renderCli(result) {
     lines.push(`Global variables use ${ram === null ? 'n/a' : ram.toLocaleString()} bytes of dynamic memory (ELF section accounting; board limit not measured).`);
   }
   for (const g of result.gccFallbacks ?? []) lines.push(g.logLine);
+  if (result.fallback) {
+    lines.push(`Pack: pruned core pack omitted ${result.fallback.named?.[0] ?? 'content'} → rebuilt from the full core pack (fallback)`);
+  }
   lines.push(`Artifact: ${result.artifact.name} · ${result.artifact.size} bytes · sha256 ${result.artifact.sha256}`);
   if (result.packaged) {
     lines.push(`Packaged: ${result.packaged.name} · ${result.packaged.size} bytes · sha256 ${result.packaged.sha256}`);
@@ -1475,6 +1478,7 @@ async function downloadAll() {
     options: snapshot.options,
     tus: result.tus ?? [],
     ok: result.ok, targetNote: result.targetNote,
+    fallback: result.fallback ?? null,
     provenance: 'clang.wasm reference artifact, NOT our build; real immutable packs from main dist. No engine run, no L2, no ready claim.',
     artifact: { name: result.artifact.name, size: result.artifact.size, sha256: result.artifact.sha256 },
     steps: (result.steps ?? []).map((s) => ({ name: s.name, tool: s.tool, exit: s.exit, ms: s.ms, bytes: s.bytes, sha256: s.sha256 })),

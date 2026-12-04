@@ -236,7 +236,9 @@ const ESP_ASSETS = (() => {
   const src = fs.readFileSync(path.join(WEB, 'esp32-assets.js'), 'utf8');
   const m = /export const ESP32_ASSETS = Object\.freeze\((\{[\s\S]*\})\);/.exec(src);
   if (!m) fail('cannot read esp32-assets.js');
-  return JSON.parse(m[1]);
+  // The generated file wraps each URL in assetUrl("..."); the manifest needs the
+  // literal route, so unwrap it before parsing the object as JSON.
+  return JSON.parse(m[1].replace(/assetUrl\("([^"]*)"\)/g, '"$1"'));
 })();
 function espAssets(board) {
   const riscv = board === 'c3' || board === 'c6';

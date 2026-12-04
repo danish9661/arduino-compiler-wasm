@@ -87,8 +87,8 @@ RP2040's 14.68 MB pack is ~1.7–1.9× smaller; its pruned ~1.86 MB variant is ~
 packs are dominated by IDF headers (44 MB uncompressed) and contributing archives.
 
 This is a sizing signal, **not** a measured browser result. Pruning IDF headers to the ones a
-freestanding sketch opens (as plan §10 proposes for `bundle.json`) is the next size lever; no
-pruning was applied here, so no pruned ESP32 number is claimed.
+freestanding sketch opens (as plan §10 proposes for `bundle.json`) is the next size lever; §5b
+records the classic pruned pack measured from the real `clang.wasm`/`ld.lld` build.
 
 ## 5. Pruned C3 pack (measured, arithmetic-only download)
 
@@ -108,12 +108,48 @@ members in the GNU ld map (`build/c3/sketch.ino.map`) and the ld.lld map
 `node packs/test-prune-esp32.mjs` → ALL PASS: canonical verify, deterministic re-prune
 (sha256 `e4736802…`), C3 canary link with **0 unresolved globals and 0 lld errors** using the
 pruned archives and diagnostic scripts, and `OmittedPackFileError` naming an omitted header and
-an omitted archive member. Classic LX6 pruning is **not** proven: header reachability needs an
-Xtensa clang backend, which this machine does not have (blocker unchanged).
+an omitted archive member. Classic LX6 pruning is proven separately in §5b by harvesting
+reachability from the pinned `clang.wasm` itself, so no host Xtensa backend is needed.
 
 Arithmetic-only at 20 Mbit/s: pruned pack 6,247,573 B → **2.50 s**; with the ~15.6 MB toolchain
 → **8.74 s**, now under plan §10's ≤12 s budget. This is byte ÷ rate arithmetic, **not** a
 browser timing, and it does **not** prove the toolchain works.
+
+## 5b. Pruned classic (Xtensa) pack (measured, exact-byte proof)
+
+The classic pack cannot reuse `packs/prune-esp32.mjs`: host clang has no Xtensa target, so there
+is no host `-M`/GNU ld map. `packs/esp32-prune.mjs` instead harvests header reachability and the
+pulled archive members from the **same pinned `clang.wasm` + `ld.lld` run** that produces the
+reference firmware, using the real plan argv (`packs/esp32-classic-build.mjs`). Header policy:
+all `inc/core/**` + `inc/variant/**`, plus `inc/idf/**`/`inc/qio/**` reachable from the SSD1306
+reference sketch. `lnk/*.a` and `obj/core.a` are thin-split to the pulled members, keeping every
+occurrence of a duplicate basename. Any archive that defines a linker-script `PROVIDE` symbol
+outside the pulled set is kept **byte-identical**: its symbol-index order feeds lld's output
+`.symtab`, so regenerating it would change the ELF hash even with the same extracted members.
+
+| Item | Full pack | Pruned pack | Saved |
+|---|---|---|---|
+| Pack bytes | 25,273,382 | **9,349,548** | 63.01% |
+| Unpacked tar | 131,643,392 | 50,113,024 | — |
+| Files | 3,853 | 341 | — |
+| Headers | 3,773 | 261 | 3,512 omitted |
+| Archives | 59 | 59 | 0 whole omitted; 1,218 members omitted |
+
+Exact-byte proof (`node packs/test-esp32-classic-prune.mjs`): the full pack reproduces the
+reference SSD1306 ELF `b3dfdb0a…` (13,006,844 B) and sketch object `f7f6f410…` (18,208 B); the
+pruned pack rebuilds the **same sketch object and the same ELF sha256**. `plan.json` and
+`flagsHash` are byte-identical, so pruning changed no argv, include path or library. The pruned
+pack is deterministic under `SOURCE_DATE_EPOCH=0` (sha256
+`a33005ac09f958eb4d0679015248f3592fece56ecf25645db0aedc1e1a7c1d85`). The default canary also
+matches exactly: full and pruned both produce object `01d882a6…` (15,768 B) and ELF `35778ce4…`
+(13,000,816 B).
+
+At runtime the worker loads **only the pruned pack first**. If a sketch needs an omitted
+header/member, the build fails loudly by name; the worker then retries the whole build once with
+the full pack and reports `fallback: true`. An unrelated failure (syntax error, bad flag) is not
+retried. `node packs/test-esp32-pruned-fallback.mjs` → ALL PASS for the mocked control flow
+(pruned first, named-header retry, no retry for unrelated errors). No browser timing, engine run,
+L1/L2 or family-ready claim is made here.
 
 ## 6. Final artifact table (sha256 + arithmetic-only cold seconds)
 
@@ -123,6 +159,8 @@ At 20 Mbit/s = 2,500,000 byte/s. Times are byte ÷ rate only — no browser meas
 |---|---|---|---|
 | Toolchain `clang.wasm` brotli (plan §10 reference) | ~15,600,000 | not rebuilt here | 6.24 s |
 | Classic ESP32 core pack | 25,273,382 | `66188874b1b39cd223777f0c3ab286509fb96efdc33152ac8d02c45603e322e5` | 10.11 s |
+| Pruned classic ESP32 pack | 9,349,548 | `a33005ac09f958eb4d0679015248f3592fece56ecf25645db0aedc1e1a7c1d85` | 3.74 s |
+| Toolchain + pruned classic | — | — | **9.98 s** |
 | C3 core pack | 27,451,665 | `093767356ff96c63a13e82397238f2d766b7c95becb5ca7d91c487322e775470` | 10.98 s |
 | S3 core pack | 22,215,358 | `05f7b3cb392575baa196d79e060d6add3f1dba8ce1eae2c76c90412ab1e7a30f` | 8.89 s |
 | C6 core pack | 28,616,979 | `04b766bda56b4488524fad09c7828df3ac4e798ba9d1574d98d122b91970bac1` | 11.45 s |
@@ -140,5 +178,6 @@ suite alone took ~160 s here, so runners must allow **at least 300 s** (the scri
 - Pack serialization, sha256 and flagsHash binding: **VERIFIED LOCALLY**.
 - ESP image writer and family hook: **VERIFIED LOCALLY** (byte-exact app + merged images).
 - C3 prune + byte-exact link proof (diagnostic scripts): **VERIFIED LOCALLY**.
+- Classic LX6 prune + exact-byte firmware proof (real `clang.wasm`/`ld.lld`, SSD1306 + canary): **VERIFIED LOCALLY**.
 - Browser cold download, L1, L2, engine acceptance: **NOT VERIFIED / not claimed**.
 - Xtensa backend/lld blocker: **STILL BLOCKED** (pruning does not change it).
