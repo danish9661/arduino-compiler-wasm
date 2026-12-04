@@ -1005,9 +1005,12 @@ from real arduino-cli/IDF evidence, with no upstream edit and no `ready` claim.
 **Classic / C6 GC-root shims** (`web/full-worker.js`, gated per board): the real
 GNU ld maps show zero `.init_array` inputs and `.fini_array` discarded by
 `--gc-sections`; clang.wasm emits both as GC roots, which lld drops into tiny
-IDF reserved segments. A documented `SECTIONS { /DISCARD/ : { ... } }` fragment
-restores the real GNU ld layout. Fragment hashes
-`49fdf625…` (classic) and `a53c9ec5…` (C6); proofs
+IDF reserved segments. Classic now **keeps** `.init_array` inside the real
+`__init_array_start/end` bracket (one-line script KEEP; the old `/DISCARD/`
+deleted the constructor). C6 keeps its documented
+`SECTIONS { /DISCARD/ : { ... } }` fragment for the unmatched `.fini_array`,
+which has no startup consumer. Fragment hashes
+`49fdf625…` (classic negative control) and `a53c9ec5…` (C6); proofs
 `packs/test-esp32-classic-lld.mjs` (8/8) and `packs/test-pack100-esp-fini.mjs`.
 C6 additionally needs `--no-check-sections` because vanilla lld rejects an
 IDF NOLOAD VMA overlap that GNU ld and Espressif's fork tolerate.
@@ -1066,10 +1069,10 @@ between `__init_array_start`/`__init_array_end`; clang.wasm emits `.init_array`.
 The old `/DISCARD/` shim avoided the overflow but deleted the constructor. The
 collected `classic-overlay` now contains the real script plus ONE proven line
 `KEEP (*(EXCLUDE_FILE (*crtend.* *crtbegin.*) .init_array))` inside that
-bracket (derived script sha `423a6b0c…`, aux pack sha `b395133c…`). C6's real
+bracket (deployed script sha `73d402f1…`, aux pack sha `f5095cf6…`). C6's real
 script already brackets `.init_array`, so its constructor was never lost; only
 the unmatched `.fini_array` (no script placement, no startup consumer) is
-discarded. `packs/test-esp32-global-ctors.mjs` 30/30 proves static bracketing
+discarded. `packs/test-esp32-global-ctors.mjs` 27/27 proves static bracketing
 (`_GLOBAL__sub_I_sketch.cpp` between start/end; 11/11 classic and 14/14 C6
 bracket pointers resolve to real ELF symbols) and that the real
 `libesp_system.a:startup.c.obj` consumes those symbols. S3's proof is in

@@ -1,6 +1,6 @@
 # Full firmware UI — Playwright acceptance
 
-Generated 2026-12-02T13:13:21.113Z · `node web/test-full-ui.mjs` · Chrome `/usr/bin/google-chrome`.
+Generated 2026-12-04T11:34:52.549Z · `node web/test-full-ui.mjs` · Chrome `/usr/bin/google-chrome`.
 
 Registry: read-only main `data/fqbns.json` (14 FQBNs, 1400 rows, 64 packed). Each board's library table is its own 100-row `data/fqbns/<slug>/libraries.json`.
 
@@ -88,10 +88,10 @@ Provenance: reference clang.wasm, NOT our build. Compile artifacts only: **no en
 | PASS | Custom draft survives FQBN switch (no silent overwrite) | textarea kept verbatim |
 | PASS | selecting a demo explicitly loads it | AVR big demo |
 | PASS | FQBN build produces a real artifact | uno.elf · 26464 B · 7efc8ed03528… |
-| PASS | arduino-cli size report lines printed | Board: arduino:avr:uno · options: (defaults) \| Sketch uses 26,464 bytes (82%) of program storage space. Maximum is 32,256 bytes. |
+| PASS | arduino-cli size report lines printed | Board: arduino:avr:uno · options: (defaults) \| Sketch uses 8,332 bytes (25%) of program storage space. Maximum is 32,256 bytes. |
 | PASS | each build step has a name and millisecond timing | 3 steps |
 | PASS | no engine / L2 / ready claim in report lines | honest footer line |
-| PASS | unchanged source + argv = 0 compiles (IndexedDB result hit) | {"source":"unchanged","clang":"cache-miss","compileSteps":0,"reused":true,"moduleDownloadMs":743,"moduleCompileMs":319,"vfsFiles":286,"vfsMs |
+| PASS | unchanged source + argv = 0 compiles (IndexedDB result hit) | {"source":"unchanged","clang":"cache-miss","compileSteps":0,"reused":true,"moduleDownloadMs":477,"moduleCompileMs":175,"vfsFiles":286,"vfsMs |
 | PASS | edit changes the cache key and recompiles | 26464 B · new sha b38f6a358560… |
 | PASS | download-all ZIP has the expected entries | main.ino, manifest.txt, plan.json, build.log, report.json, uno.elf, uno.hex |
 | PASS | downloaded report.json is honest | fqbn=arduino:avr:uno · artifact=uno.elf |
@@ -103,5 +103,5 @@ Provenance: reference clang.wasm, NOT our build. Compile artifacts only: **no en
 
 Total: **71/71 passed, 0 failed**.
 Screenshot: `/tmp/opencode/full-ui.png`.
-Download ZIP: 22493 B · main.ino, manifest.txt, plan.json, build.log, report.json, uno.elf, uno.hex.
-Cold build 2846 ms; warm 0 compiles.
+Download ZIP: 22490 B · main.ino, manifest.txt, plan.json, build.log, report.json, uno.elf, uno.hex.
+Cold build 1709 ms; warm 0 compiles.

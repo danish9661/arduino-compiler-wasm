@@ -5,10 +5,12 @@
 // `.init_array`; without this the constructor is discarded. Every other byte
 // (including lnk/libnet80211.a) is copied verbatim from the collected overlay.
 //
-// Provenance (from packs/test-esp32-global-ctors.mjs / docs/esp32-global-ctors.md):
-//   real script  ba7a9d2a5dc1dac3991ace0391a42ea9b1252abdfb89ea39c8c33ead189f895e
-//   inserted line 2ee1f826dcafa9448428e4efb3e68cc83446c42a5ea7d6f66ebe118f47fc9f89
-//   derived script 423a6b0c0a572160f21d99445bd7901e7921e6f9a18cb27afcd48d46d3f12516
+// The script has two real generations:
+//   ba7a9d2a…  original collected script; + INSERT => 423a6b0c…
+//   9bd8ee2a…  eval-generated script with the later ALIGN(0x400) vector fix;
+//              + INSERT => 73d402f1… (the deployed overlay today)
+// The tool is idempotent: on the already-fixed script it verifies the hashes
+// and exits without rewriting.
 // No upstream edit; pack-local transform only; no L2/ready claim.
 
 import fs from 'node:fs';
@@ -24,7 +26,12 @@ const enc = new TextEncoder();
 
 const ANCHOR = '    KEEP (*(EXCLUDE_FILE (*crtend.* *crtbegin.*) .ctors SORT(.ctors.*)))\n';
 const INSERT = '    KEEP (*(EXCLUDE_FILE (*crtend.* *crtbegin.*) .init_array))\n';
-const REAL_SHA = 'ba7a9d2a5dc1dac3991ace0391a42ea9b1252abdfb89ea39c8c33ead189f895e';
+const SCRIPT_GENERATIONS = new Map([
+  ['ba7a9d2a5dc1dac3991ace0391a42ea9b1252abdfb89ea39c8c33ead189f895e',
+    '423a6b0c0a572160f21d99445bd7901e7921e6f9a18cb27afcd48d46d3f12516'],
+  ['9bd8ee2abd02e41fd8eb65b3fc8a5a36ef4abf000500bde4a37d7b4420757d24',
+    '73d402f16d0a9c3939a53f9c341291826ea581c29530f573d7537371d0259956'],
+]);
 
 function readTar(bytes) {
   const files = [];
@@ -72,15 +79,22 @@ function writeTar(files) {
 const files = readTar(zlib.brotliDecompressSync(fs.readFileSync(FILE)));
 const script = files.find(([n]) => n === 'lnk/sections.ld');
 if (!script) throw new Error('classic-overlay has no lnk/sections.ld');
-if (sha(script[1]) !== REAL_SHA) throw new Error(`unexpected real script sha ${sha(script[1])}`);
+const currentSha = sha(script[1]);
 if (sha(Buffer.from(INSERT)) !== '2ee1f826dcafa9448428e4efb3e68cc83446c42a5ea7d6f66ebe118f47fc9f89') {
   throw new Error('inserted line sha mismatch');
 }
 const text = new TextDecoder('latin1').decode(script[1]);
 if (text.split(ANCHOR).length !== 2) throw new Error('ctors anchor must occur exactly once');
+if (currentSha === '73d402f16d0a9c3939a53f9c341291826ea581c29530f573d7537371d0259956') {
+  if (text.split(INSERT).length !== 2) throw new Error('fixed script is missing the .init_array KEEP');
+  console.log(JSON.stringify({ state: 'already fixed', scriptSha256: currentSha }, null, 2));
+  process.exit(0);
+}
+const expected = SCRIPT_GENERATIONS.get(currentSha);
+if (!expected) throw new Error(`unexpected script sha ${currentSha}`);
 const derived = Buffer.from(text.replace(ANCHOR, ANCHOR + INSERT), 'latin1');
-if (sha(derived) !== '423a6b0c0a572160f21d99445bd7901e7921e6f9a18cb27afcd48d46d3f12516') {
-  throw new Error(`derived script sha mismatch ${sha(derived)}`);
+if (sha(derived) !== expected) {
+  throw new Error(`derived script sha mismatch ${sha(derived)} (expected ${expected})`);
 }
 const out = files.map(([n, d]) => [n, n === 'lnk/sections.ld' ? derived : d]);
 const tar = writeTar(out);

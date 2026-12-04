@@ -1,5 +1,12 @@
 # ESP32 classic `.init_array` / `rtc_slow_reserved_seg` — lld link fix
 
+> **SUPERSEDED for the deployed web lane (2026-12-02).** Do **not** apply the
+> `/DISCARD/` route below: it removes the overflow but deletes clang's global
+> constructor. The deployed classic overlay keeps `.init_array` inside the real
+> `__init_array_start/__init_array_end` bracket; see
+> `docs/esp32-global-ctors.md`. This document remains the record of the original
+> overflow and the discarded-shim negative control.
+
 Branch `m0/esp32-det2`, 2026-11-28. **OFFLINE evidence with the pinned Xtensa-capable
 ld.lld; no L1, no L2, no `ready` claim. No main/web/upstream file was edited.**
 

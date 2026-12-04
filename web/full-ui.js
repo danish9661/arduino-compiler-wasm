@@ -861,26 +861,72 @@ onResult((result) => {
   }
 });
 
-/** Read .data + .bss from a 32/64-bit ELF's section headers. The number is
- *  ELF-based size accounting, not a claim of arduino-cli execution. */
-function elfRam(bytes) {
+/** Read a 32-bit ELF's section headers (name/type/flags/addr/size). The size
+ *  numbers below are ELF section accounting, not a claim of arduino-cli
+ *  execution. */
+function elfSections(bytes) {
   try {
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     const shoff = view.getUint32(32, true);
     const entsize = view.getUint16(46, true);
     const count = view.getUint16(48, true);
+    const shstrndx = view.getUint16(50, true);
     if (!shoff || !entsize || !count || shoff + count * entsize > bytes.length) return null;
-    let used = 0;
-    let found = false;
+    if (shstrndx >= count) return null;
+    const strOff = view.getUint32(shoff + shstrndx * entsize + 16, true);
+    const strSize = view.getUint32(shoff + shstrndx * entsize + 20, true);
+    if (strOff + strSize > bytes.length) return null;
+    const dec = new TextDecoder('latin1');
+    const sections = [];
     for (let i = 0; i < count; i++) {
       const o = shoff + i * entsize;
-      const type = view.getUint32(o + 4, true);
-      const flags = view.getUint32(o + 8, true);
-      const size = view.getUint32(o + 20, true);
-      if ((flags & 2) && (flags & 1) && (type === 1 || type === 8)) { used += size; found = true; }
+      const nameOff = view.getUint32(o, true);
+      if (nameOff >= strSize) continue;
+      let end = strOff + nameOff;
+      while (end < strOff + strSize && bytes[end] !== 0) end++;
+      sections.push({
+        name: dec.decode(bytes.subarray(strOff + nameOff, end)),
+        type: view.getUint32(o + 4, true),
+        flags: view.getUint32(o + 8, true),
+        addr: view.getUint32(o + 12, true),
+        size: view.getUint32(o + 20, true),
+      });
     }
-    return found ? used : null;
+    return sections;
   } catch { return null; }
+}
+
+/** Static RAM = writable allocated PROGBITS/NOBITS sections. ESP32's DROM
+ *  (`.flash.rodata`) carries SHF_WRITE in its output section flags but lives in
+ *  flash-mapped address space, and `.ext_ram*` is PSRAM, so neither is on-chip
+ *  RAM. `.rtc_*` reserved regions are counted: they are real internal RAM. */
+function elfRam(bytes) {
+  const sections = elfSections(bytes);
+  if (!sections) return null;
+  let used = 0;
+  let found = false;
+  for (const s of sections) {
+    if (!(s.flags & 2) || !(s.flags & 1)) continue;
+    if (s.type !== 1 && s.type !== 8) continue;
+    if (s.name.startsWith('.flash') || s.name.startsWith('.ext_ram')) continue;
+    used += s.size; found = true;
+  }
+  return found ? used : null;
+}
+
+/** Flash load image = allocated PROGBITS sections (text/rodata/data). NOBITS
+ *  (.bss) is RAM only. ESP32 callers prefer the real app.bin size instead. */
+function elfFlash(bytes) {
+  const sections = elfSections(bytes);
+  if (!sections) return null;
+  let used = 0;
+  let found = false;
+  for (const s of sections) {
+    if (!(s.flags & 2) || s.type !== 1) continue;
+    if (s.name.startsWith('.debug')) continue;
+    used += s.size; found = true;
+  }
+  return found ? used : null;
 }
 
 function renderCli(result) {
@@ -901,8 +947,11 @@ function renderCli(result) {
     return;
   }
   const limits = board?.limits ?? result.limits ?? null;
-  const used = result.artifact.size;
-  const ram = elfRam(new Uint8Array(result.artifact.bytes));
+  const elfBytes = new Uint8Array(result.artifact.bytes);
+  // ESP32 flashes the 0xE9 app image; other families flash the ELF load image
+  // (allocated PROGBITS), never the debug-laden ELF file itself.
+  const used = result.merged?.appBinBytes ?? elfFlash(elfBytes) ?? result.artifact.size;
+  const ram = elfRam(elfBytes);
   const lines = [];
   if (limits?.flash) {
     lines.push(`Sketch uses ${used.toLocaleString()} bytes (${Math.floor(used * 100 / limits.flash)}%) of program storage space. Maximum is ${limits.flash.toLocaleString()} bytes.`);

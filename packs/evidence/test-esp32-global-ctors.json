@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-28T15:33:36.767Z",
+  "generatedAt": "2026-12-04T11:32:47.729Z",
   "banner": "OFFLINE ESP32 GLOBAL-CONSTRUCTOR EVIDENCE — no L1/L2, no ready claim",
   "toolchain": {
     "clangWasm": "/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3/clang.wasm",
@@ -13,7 +13,9 @@
     "c6IdfTemplate": "/home/danish1075/esp-idf-v5.5.4/components/esp_system/ld/esp32c6/sections.ld.in",
     "startup": "/home/danish1075/esp-idf-v5.5.4/components/esp_system/startup.c",
     "startupSha256": "98447f9e3562015bce39337d4f15e35e739f40c1e63d97aec72b25d62de98a44",
-    "classicScriptSha256": "ba7a9d2a5dc1dac3991ace0391a42ea9b1252abdfb89ea39c8c33ead189f895e",
+    "classicScriptSha256": "73d402f16d0a9c3939a53f9c341291826ea581c29530f573d7537371d0259956",
+    "classicOverlaySha256": "f5095cf6dfdaf3dade47a11af50fd33a354ff40a89942679621d0708e34ae335",
+    "classicOldFixtureScriptSha256": "ba7a9d2a5dc1dac3991ace0391a42ea9b1252abdfb89ea39c8c33ead189f895e",
     "c6ScriptSha256": "e29137ff119989557e62a3d3608a633d853fe5ba982783c3bed4138e81f45339",
     "corePackClassic": "/home/danish1075/Pictures/wasm-compiler/dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br",
     "corePackClassicSha256": "66188874b1b39cd223777f0c3ab286509fb96efdc33152ac8d02c45603e322e5",
@@ -34,15 +36,13 @@
         "-fuse-cxa-atexit",
         "-std=gnu++2b",
         "-w",
-        "-Xclang",
-        "-fno-use-init-array",
         "-c",
         "/project/sketch.cpp",
         "-o",
-        "/build/sketch-ctors.o"
+        "/build/sketch-init.o"
       ],
       "sourceSha256": "b882df0088f2a935e81f2f5284d6d610160b1bed63c86ea108f11acac8d521f1",
-      "objectSha256": "cde61552e4008be729e9f105b623aa01cc0e95052b92b24f488f23722a864dfa",
+      "objectSha256": "fd57f3ec08a08f22aed14751b93e02663dcb8c6b13ca99fdd2ffd7330ae1f8bd",
       "sections": {
         "": {
           "type": 0,
@@ -50,7 +50,7 @@
         },
         ".strtab": {
           "type": 3,
-          "size": 368
+          "size": 373
         },
         ".text": {
           "type": 1,
@@ -132,11 +132,11 @@
           "type": 8,
           "size": 1
         },
-        ".ctors": {
-          "type": 1,
+        ".init_array": {
+          "type": 14,
           "size": 4
         },
-        ".rela.ctors": {
+        ".rela.init_array": {
           "type": 4,
           "size": 12
         },
@@ -271,11 +271,11 @@
       "bytes": "SECTIONS { /DISCARD/ : { *(.fini_array .fini_array.*) } }\n",
       "sha256": "a53c9ec535d41081403a913bfe648b6336995fad7cc1f0ac7b78adfa62ae7cdc"
     },
-    "classicInsertAfterCtorKeep": {
+    "classicDeployedKeep": {
       "bytes": "    KEEP (*(EXCLUDE_FILE (*crtend.* *crtbegin.*) .init_array))\n",
       "sha256": "2ee1f826dcafa9448428e4efb3e68cc83446c42a5ea7d6f66ebe118f47fc9f89",
       "anchor": "    KEEP (*(EXCLUDE_FILE (*crtend.* *crtbegin.*) .ctors SORT(.ctors.*)))\n",
-      "derivedScriptSha256": "423a6b0c0a572160f21d99445bd7901e7921e6f9a18cb27afcd48d46d3f12516"
+      "scriptSha256": "73d402f16d0a9c3939a53f9c341291826ea581c29530f573d7537371d0259956"
     }
   },
   "link": {
@@ -454,66 +454,66 @@
       "undef": [],
       "proof": {
         "machine": 94,
-        "elfBytes": 12599460,
-        "elfSha256": "ff2e7170ad903ae3a3fd8edb8c625332c9ec09ccb081e0b7d48337e7bfb14911",
+        "elfBytes": 12600452,
+        "elfSha256": "59ef27ee3375085e4a25bf9b4419ca8d3484dffa85f426f67ea92e978ddf0d95",
         "start": 1061190104,
         "end": 1061190148,
         "ctor": 1074593900,
         "pointers": [
           {
             "addr": 1061190104,
-            "value": 1074593900,
-            "symbol": "_GLOBAL__sub_I_sketch.cpp"
-          },
-          {
-            "addr": 1061190108,
             "value": 1074595092,
             "symbol": "_GLOBAL__sub_I_hardware_serial_end"
           },
           {
-            "addr": 1061190112,
+            "addr": 1061190108,
             "value": 1074604140,
             "symbol": "_GLOBAL__sub_I__ZN6StringC2EPKc"
           },
           {
-            "addr": 1061190116,
+            "addr": 1061190112,
             "value": 1074607144,
             "symbol": "_GLOBAL__sub_I__Zli4_kHzy"
           },
           {
-            "addr": 1061190120,
+            "addr": 1061190116,
             "value": 1074619376,
             "symbol": "esp_ipc_init"
           },
           {
-            "addr": 1061190124,
+            "addr": 1061190120,
             "value": 1074734960,
             "symbol": "__esp_stack_guard_setup"
           },
           {
-            "addr": 1061190128,
-            "value": 1074293864,
+            "addr": 1061190124,
+            "value": 1074294856,
             "symbol": "enable_timer_group0_for_calibration"
           },
           {
-            "addr": 1061190132,
+            "addr": 1061190128,
             "value": 1074734804,
             "symbol": "esp_reset_reason_init"
           },
           {
-            "addr": 1061190136,
+            "addr": 1061190132,
             "value": 1074667732,
             "symbol": "s_set_default_wifi_log_level"
           },
           {
-            "addr": 1061190140,
+            "addr": 1061190136,
             "value": 1074719144,
             "symbol": "_GLOBAL__sub_I__ZN9__gnu_cxx9__freeresEv"
           },
           {
-            "addr": 1061190144,
+            "addr": 1061190140,
             "value": 1074722132,
             "symbol": "_GLOBAL__sub_I__ZN17__eh_globals_init7_S_initE"
+          },
+          {
+            "addr": 1061190144,
+            "value": 1074593900,
+            "symbol": "_GLOBAL__sub_I_sketch.cpp"
           }
         ],
         "ownCount": 1,
@@ -521,6 +521,11 @@
         "allNamed": true,
         "hasFiniArray": false
       }
+    },
+    "classicOldScriptControl": {
+      "exit": 1,
+      "overflow": "4",
+      "scriptSha256": "ba7a9d2a5dc1dac3991ace0391a42ea9b1252abdfb89ea39c8c33ead189f895e"
     },
     "oldDiscardControl": {
       "exit": 0,
@@ -585,81 +590,6 @@
         ],
         "ownCount": 0,
         "inBracket": false,
-        "allNamed": true,
-        "hasFiniArray": false
-      }
-    },
-    "classicDerivedScript": {
-      "exit": 0,
-      "overflow": "0",
-      "undef": [],
-      "scriptSha256": "423a6b0c0a572160f21d99445bd7901e7921e6f9a18cb27afcd48d46d3f12516",
-      "proof": {
-        "machine": 94,
-        "elfBytes": 12599460,
-        "elfSha256": "aff5713d10a5362e0d810b5b45579142ec95e148adea5bc9b94156fedb4f72e2",
-        "start": 1061190104,
-        "end": 1061190148,
-        "ctor": 1074593900,
-        "pointers": [
-          {
-            "addr": 1061190104,
-            "value": 1074595092,
-            "symbol": "_GLOBAL__sub_I_hardware_serial_end"
-          },
-          {
-            "addr": 1061190108,
-            "value": 1074604140,
-            "symbol": "_GLOBAL__sub_I__ZN6StringC2EPKc"
-          },
-          {
-            "addr": 1061190112,
-            "value": 1074607144,
-            "symbol": "_GLOBAL__sub_I__Zli4_kHzy"
-          },
-          {
-            "addr": 1061190116,
-            "value": 1074619376,
-            "symbol": "esp_ipc_init"
-          },
-          {
-            "addr": 1061190120,
-            "value": 1074734960,
-            "symbol": "__esp_stack_guard_setup"
-          },
-          {
-            "addr": 1061190124,
-            "value": 1074293864,
-            "symbol": "enable_timer_group0_for_calibration"
-          },
-          {
-            "addr": 1061190128,
-            "value": 1074734804,
-            "symbol": "esp_reset_reason_init"
-          },
-          {
-            "addr": 1061190132,
-            "value": 1074667732,
-            "symbol": "s_set_default_wifi_log_level"
-          },
-          {
-            "addr": 1061190136,
-            "value": 1074719144,
-            "symbol": "_GLOBAL__sub_I__ZN9__gnu_cxx9__freeresEv"
-          },
-          {
-            "addr": 1061190140,
-            "value": 1074722132,
-            "symbol": "_GLOBAL__sub_I__ZN17__eh_globals_init7_S_initE"
-          },
-          {
-            "addr": 1061190144,
-            "value": 1074593900,
-            "symbol": "_GLOBAL__sub_I_sketch.cpp"
-          }
-        ],
-        "ownCount": 1,
-        "inBracket": true,
         "allNamed": true,
         "hasFiniArray": false
       }
@@ -982,8 +912,8 @@
     }
   },
   "totals": {
-    "checks": 30,
-    "passed": 30,
+    "checks": 27,
+    "passed": 27,
     "failed": 0
   },
   "results": [
@@ -1003,17 +933,22 @@
       "detail": "argv=116"
     },
     {
-      "name": "classic real IDF sections.ld sha",
+      "name": "deployed classic overlay sha256",
       "ok": true,
-      "detail": "ba7a9d2a5dc1dac3991ace0391a42ea9b1252abdfb89ea39c8c33ead189f895e"
+      "detail": "f5095cf6dfdaf3dade47a11af50fd33a354ff40a89942679621d0708e34ae335"
     },
     {
-      "name": "classic real script brackets .ctors at __init_array_*",
+      "name": "deployed classic sections.ld sha256",
       "ok": true,
-      "detail": "KEEP(*(... .ctors SORT(.ctors.*))) between __init_array_start/end"
+      "detail": "73d402f16d0a9c3939a53f9c341291826ea581c29530f573d7537371d0259956"
     },
     {
-      "name": "classic insertion anchor is unique in real script",
+      "name": "deployed script keeps .init_array inside __init_array_*",
+      "ok": true,
+      "detail": "KEEP .ctors + KEEP .init_array between __init_array_start/end"
+    },
+    {
+      "name": "deployed script has exactly one .init_array KEEP",
       "ok": true,
       "detail": "occurrences=1"
     },
@@ -1023,34 +958,44 @@
       "detail": "2ee1f826dcafa9448428e4efb3e68cc83446c42a5ea7d6f66ebe118f47fc9f89"
     },
     {
-      "name": "classic clang emits .ctors (not .init_array) with cc1 flag",
+      "name": "classic clang emits .init_array by default",
       "ok": true,
-      "detail": "obj sha=cde61552e4008be729e9f105b623aa01cc0e95052b92b24f488f23722a864dfa .ctors=4"
+      "detail": "obj sha=fd57f3ec08a08f22aed14751b93e02663dcb8c6b13ca99fdd2ffd7330ae1f8bd .init_array=4"
     },
     {
-      "name": "classic fix: 0 init_array overflow",
+      "name": "deployed overlay: 0 init_array overflow",
       "ok": true,
       "detail": "overflow=0"
     },
     {
-      "name": "classic fix: 0 strong undefined",
+      "name": "deployed overlay: 0 strong undefined",
       "ok": true,
       "detail": "[]"
     },
     {
-      "name": "classic fix: Xtensa e_machine=94",
+      "name": "deployed overlay: Xtensa e_machine=94",
       "ok": true,
       "detail": "e_machine=94"
     },
     {
-      "name": "classic fix: ctor pointer inside __init_array bracket",
+      "name": "deployed overlay: ctor pointer inside __init_array bracket",
       "ok": true,
       "detail": "start=0x3f4079d8 ptr=0x400d006c end=0x3f407a04"
     },
     {
-      "name": "classic fix: every pointer in bracket is a real ELF symbol",
+      "name": "deployed overlay: every pointer in bracket is a real ELF symbol",
       "ok": true,
-      "detail": "11 pointers: _GLOBAL__sub_I_sketch.cpp, _GLOBAL__sub_I_hardware_serial_end, _GLOBAL__sub_I__ZN6StringC2EPKc, _GLOBAL__sub_I__Zli4_kHzy, esp_ipc_init, __esp_stack_guard_setup, enable_timer_group0_for_calibration, esp_reset_reason_init, s_set_default_wifi_log_level, _GLOBAL__sub_I__ZN9__gnu_cxx9__freeresEv, _GLOBAL__sub_I__ZN17__eh_globals_init7_S_initE"
+      "detail": "11 pointers: _GLOBAL__sub_I_hardware_serial_end, _GLOBAL__sub_I__ZN6StringC2EPKc, _GLOBAL__sub_I__Zli4_kHzy, esp_ipc_init, __esp_stack_guard_setup, enable_timer_group0_for_calibration, esp_reset_reason_init, s_set_default_wifi_log_level, _GLOBAL__sub_I__ZN9__gnu_cxx9__freeresEv, _GLOBAL__sub_I__ZN17__eh_globals_init7_S_initE, _GLOBAL__sub_I_sketch.cpp"
+    },
+    {
+      "name": "old fixture sections.ld sha256 (no .init_array KEEP)",
+      "ok": true,
+      "detail": "ba7a9d2a5dc1dac3991ace0391a42ea9b1252abdfb89ea39c8c33ead189f895e"
+    },
+    {
+      "name": "old script reproduces 4-byte .init_array overflow",
+      "ok": true,
+      "detail": "overflow=4"
     },
     {
       "name": "baseline .init_array object sha256 pinned",
@@ -1061,36 +1006,6 @@
       "name": "old /DISCARD/ shim loses the clang global constructor pointer",
       "ok": true,
       "detail": "ctorInBracket=false bracketPointers=10 elfSha=586cc82ecf447effedfebb83e24f032d1baa0e289377637daa3bb8b8eaa9887d"
-    },
-    {
-      "name": "derived classic sections.ld sha256 recorded",
-      "ok": true,
-      "detail": "423a6b0c0a572160f21d99445bd7901e7921e6f9a18cb27afcd48d46d3f12516"
-    },
-    {
-      "name": "derived-script link argv unchanged (116-token harvest)",
-      "ok": true,
-      "detail": "argv=166"
-    },
-    {
-      "name": "derived script: 0 init_array overflow",
-      "ok": true,
-      "detail": "overflow=0"
-    },
-    {
-      "name": "derived script: 0 strong undefined",
-      "ok": true,
-      "detail": "[]"
-    },
-    {
-      "name": "derived script: ctor pointer inside __init_array bracket",
-      "ok": true,
-      "detail": "start=0x3f4079d8 ptr=0x400d006c end=0x3f407a04 elfSha=aff5713d10a5362e0d810b5b45579142ec95e148adea5bc9b94156fedb4f72e2"
-    },
-    {
-      "name": "derived script: every pointer in bracket is a real ELF symbol",
-      "ok": true,
-      "detail": "11 pointers"
     },
     {
       "name": "C6 real IDF script brackets .init_array at __init_array_*",
@@ -1138,5 +1053,5 @@
       "detail": "hasFiniArray=false"
     }
   ],
-  "note": "All bytes from real pinned packs/toolchain/IDF scripts. The -Xclang flag and /DISCARD/ fragments are PROPOSED web-side changes, not IDF artifacts. No L1/L2/ready claim. No Wokwi token available; no external simulation performed."
+  "note": "All bytes from real pinned packs/toolchain/IDF scripts. The deployed classic aux pack (web/assets/esp32/classic-overlay.tar.br) carries the one-line .init_array KEEP inside the real __init_array_start/end bracket. The /DISCARD/ shim is only a negative control. No L1/L2/ready claim. No Wokwi token available; no external simulation performed."
 }

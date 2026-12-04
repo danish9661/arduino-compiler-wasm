@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-02T13:22:31.198Z",
+  "generatedAt": "2026-12-04T10:56:04.942Z",
   "base": "http://127.0.0.1:8791/",
   "boards": [
     {
@@ -384,16 +384,13 @@
       "board": "esp32",
       "fqbn": "esp32:esp32:esp32",
       "case": "ssd1306",
-      "ok": false,
-      "elf": null,
-      "elfSha": null,
-      "merged": null,
-      "status": "FAILED · ld.lld exited 1",
-      "firstError": "ld.lld: error: section '.init_array' will not fit in region 'rtc_slow_reserved_seg': overflowed by 4 bytes",
-      "error": {
-        "message": "ld.lld exited 1",
-        "stderr": "ld.lld: warning: /build/sketch.o:(.init_array) is being placed in '.init_array'\nld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'\nld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'\nld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'\nld.lld: error: section '.init_array' will not fit in region 'rtc_slow_reserved_seg': overflowed by 4 bytes\n"
-      },
+      "ok": true,
+      "elf": 13006844,
+      "elfSha": "b3dfdb0ac3a10ab216306e409438a836dbf2ae2712ef2c95fcd6258b470c9b42",
+      "merged": 4194304,
+      "status": "ok · 13006844 B",
+      "firstError": "",
+      "error": null,
       "targetNote": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
       "consoleErrors": []
     },

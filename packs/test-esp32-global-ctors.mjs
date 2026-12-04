@@ -31,6 +31,12 @@ const WASM = '/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3/c
 const WASM_SHA = '7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5';
 const CORE_CLASSIC = 'dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br';
 const CORE_C6 = 'dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br';
+// The aux pack the browser actually mounts for classic. The test must exercise
+// THESE bytes; a stale packs/evidence fixture previously hid a regression.
+const DEPLOYED_OVERLAY = 'web/assets/esp32/classic-overlay.tar.br';
+const DEPLOYED_OVERLAY_SHA = 'f5095cf6dfdaf3dade47a11af50fd33a354ff40a89942679621d0708e34ae335';
+const DEPLOYED_SCRIPT_SHA = '73d402f16d0a9c3939a53f9c341291826ea581c29530f573d7537371d0259956';
+const OLD_FIXTURE_SCRIPT_SHA = 'ba7a9d2a5dc1dac3991ace0391a42ea9b1252abdfb89ea39c8c33ead189f895e';
 const C6_LIBS = [
   ['Wire', '3.3.10'], ['SPI', '3.3.10'], ['Adafruit_BusIO', '1.17.4'],
   ['Adafruit_GFX_Library', '2.0.0'], ['Adafruit_SSD1306', '2.5.18'],
@@ -219,66 +225,64 @@ async function main() {
     if (n === 'obj/core.a') filesC['/obj/core.a'] = b;
     if (n.startsWith('lnk/') && n.endsWith('.a') && !filesC[`/${n}`]) filesC[`/${n}`] = b;
   }
-  for (const [n, b] of entries(path.join(MAIN, 'packs/evidence/classic-overlay-real.tar.br'))) filesC[`/${n}`] = b;
-  check('classic real IDF sections.ld sha', sha(filesC['/lnk/sections.ld']) === 'ba7a9d2a5dc1dac3991ace0391a42ea9b1252abdfb89ea39c8c33ead189f895e',
-    sha(filesC['/lnk/sections.ld']));
-  const realScript = latin1.decode(filesC['/lnk/sections.ld']);
-  check('classic real script brackets .ctors at __init_array_*',
-    /__init_array_start = ABSOLUTE\(\.\);\s*KEEP \(\*\(EXCLUDE_FILE \(\*crtend\.\* \*crtbegin\.\*\) \.ctors SORT\(\.ctors\.\*\)\)\)\s*__init_array_end = ABSOLUTE\(\.\);/.test(realScript),
-    'KEEP(*(... .ctors SORT(.ctors.*))) between __init_array_start/end');
-  check('classic insertion anchor is unique in real script',
-    realScript.split(CTORS_ANCHOR).length === 2, `occurrences=${realScript.split(CTORS_ANCHOR).length - 1}`);
+  // Mount the DEPLOYED aux pack last, exactly as the browser does (it overrides
+  // the core pack's lnk/sections.ld and lnk/libnet80211.a).
+  const deployed = entries(path.join(MAIN, DEPLOYED_OVERLAY));
+  for (const [n, b] of deployed) filesC[`/${n}`] = b;
+  check('deployed classic overlay sha256', sha(fs.readFileSync(path.join(MAIN, DEPLOYED_OVERLAY))) === DEPLOYED_OVERLAY_SHA, DEPLOYED_OVERLAY_SHA);
+  check('deployed classic sections.ld sha256', sha(filesC['/lnk/sections.ld']) === DEPLOYED_SCRIPT_SHA, sha(filesC['/lnk/sections.ld']));
+  const deployedScript = latin1.decode(filesC['/lnk/sections.ld']);
+  check('deployed script keeps .init_array inside __init_array_*',
+    /__init_array_start = ABSOLUTE\(\.\);\s*KEEP \(\*\(EXCLUDE_FILE \(\*crtend\.\* \*crtbegin\.\*\) \.ctors SORT\(\.ctors\.\*\)\)\)\s*KEEP \(\*\(EXCLUDE_FILE \(\*crtend\.\* \*crtbegin\.\*\) \.init_array\)\)\s*__init_array_end = ABSOLUTE\(\.\);/.test(deployedScript),
+    'KEEP .ctors + KEEP .init_array between __init_array_start/end');
+  check('deployed script has exactly one .init_array KEEP',
+    deployedScript.split(INIT_KEEP).length === 2, `occurrences=${deployedScript.split(INIT_KEEP).length - 1}`);
   check('insert KEEP line sha256 recorded', sha(enc.encode(INIT_KEEP)) === '2ee1f826dcafa9448428e4efb3e68cc83446c42a5ea7d6f66ebe118f47fc9f89', sha(enc.encode(INIT_KEEP)));
 
-  const compiledCtor = await compile(module, 'xtensa-esp32-elf', ['-Xclang', '-fno-use-init-array'], 'sketch-ctors');
-  check('classic clang emits .ctors (not .init_array) with cc1 flag',
-    compiledCtor.sections.get('.ctors')?.size === 4 && !compiledCtor.sections.has('.init_array'),
-    `obj sha=${compiledCtor.sha256} .ctors=${compiledCtor.sections.get('.ctors')?.size}`);
+  // Default clang (no cc1 flag): emits .init_array, which the deployed script
+  // now KEEPs inside the real startup bracket.
+  const compiledCtor = await compile(module, 'xtensa-esp32-elf', [], 'sketch-init');
+  check('classic clang emits .init_array by default',
+    compiledCtor.sections.get('.init_array')?.size === 4 && !compiledCtor.sections.has('.ctors'),
+    `obj sha=${compiledCtor.sha256} .init_array=${compiledCtor.sections.get('.init_array')?.size}`);
   filesC['/build/sketch.o'] = compiledCtor.obj;
   const builtC = linkArgv(targetC, filesC, '/build/sketch.o');
   const fixedC = await runLink(module, filesC, builtC.argv);
-  check('classic fix: 0 init_array overflow', fixedC.overflowInit === '0', `overflow=${fixedC.overflowInit}`);
-  check('classic fix: 0 strong undefined', fixedC.undef.length === 0, JSON.stringify(fixedC.undef.slice(0, 6)));
+  check('deployed overlay: 0 init_array overflow', fixedC.overflowInit === '0', `overflow=${fixedC.overflowInit}`);
+  check('deployed overlay: 0 strong undefined', fixedC.undef.length === 0, JSON.stringify(fixedC.undef.slice(0, 6)));
   let proofC = null;
   if (fixedC.elf) {
     proofC = bracketProof(fixedC.elf, '_GLOBAL__sub_I_sketch.cpp');
-    check('classic fix: Xtensa e_machine=94', proofC.machine === 94, `e_machine=${proofC.machine}`);
-    check('classic fix: ctor pointer inside __init_array bracket', proofC.inBracket,
+    check('deployed overlay: Xtensa e_machine=94', proofC.machine === 94, `e_machine=${proofC.machine}`);
+    check('deployed overlay: ctor pointer inside __init_array bracket', proofC.inBracket,
       `start=0x${proofC.start.toString(16)} ptr=0x${proofC.ctor.toString(16)} end=0x${proofC.end.toString(16)}`);
-    check('classic fix: every pointer in bracket is a real ELF symbol', proofC.allNamed,
+    check('deployed overlay: every pointer in bracket is a real ELF symbol', proofC.allNamed,
       `${proofC.pointers.length} pointers: ${proofC.pointers.map((p) => p.symbol).join(', ')}`);
-  } else check('classic fix: valid ELF', false, `exit=${fixedC.exit} ${fixedC.stderr.slice(0, 300)}`);
+  } else check('deployed overlay: valid ELF', false, `exit=${fixedC.exit} ${fixedC.stderr.slice(0, 300)}`);
+
+  // Regression control: the OLD real script (no .init_array KEEP) overflows by
+  // exactly 4 bytes with the same default clang object.
+  const oldFixture = entries(path.join(MAIN, 'packs/evidence/classic-overlay-real.tar.br'));
+  const filesOldReal = { ...filesC };
+  for (const [n, b] of oldFixture) filesOldReal[`/${n}`] = b;
+  check('old fixture sections.ld sha256 (no .init_array KEEP)',
+    sha(filesOldReal['/lnk/sections.ld']) === OLD_FIXTURE_SCRIPT_SHA, sha(filesOldReal['/lnk/sections.ld']));
+  const oldRealBuilt = linkArgv(targetC, filesOldReal, '/build/sketch.o');
+  const oldRealLink = await runLink(module, filesOldReal, oldRealBuilt.argv);
+  check('old script reproduces 4-byte .init_array overflow',
+    oldRealLink.overflowInit === '4', `overflow=${oldRealLink.overflowInit}`);
 
   // Negative control: the OLD /DISCARD/ shim, with the unmodified clang
   // .init_array object, removes the overflow but loses the sketch constructor.
   const baselineObj = fs.readFileSync(path.join(WORK, 'packs/evidence/sketch.o'));
   check('baseline .init_array object sha256 pinned', sha(baselineObj) === 'fd57f3ec08a08f22aed14751b93e02663dcb8c6b13ca99fdd2ffd7330ae1f8bd', sha(baselineObj));
-  const filesOld = { ...filesC, '/build/sketch-old.o': baselineObj, '/lnk/init-discard.ld': enc.encode(DISCARD_INIT) };
+  const filesOld = { ...filesOldReal, '/build/sketch-old.o': baselineObj, '/lnk/init-discard.ld': enc.encode(DISCARD_INIT) };
   const oldBuilt = linkArgv(targetC, filesOld, '/build/sketch-old.o', { fragmentName: 'init-discard.ld' });
   const oldLink = await runLink(module, filesOld, oldBuilt.argv);
   const oldProof = oldLink.elf ? bracketProof(oldLink.elf, '_GLOBAL__sub_I_sketch.cpp') : null;
   check('old /DISCARD/ shim loses the clang global constructor pointer',
     !!oldProof && !oldProof.inBracket,
     oldProof ? `ctorInBracket=${oldProof.inBracket} bracketPointers=${oldProof.pointers.length} elfSha=${oldProof.elfSha256}` : `exit=${oldLink.exit}`);
-
-  // S3-lane analogue: deterministic in-place insertion of the KEEP line into
-  // the REAL transformed script, keeping the unmodified clang .init_array
-  // object and the byte-identical browser argv (no -T addition).
-  const derivedScript = enc.encode(realScript.replace(CTORS_ANCHOR, CTORS_ANCHOR + INIT_KEEP));
-  const derivedSha = sha(derivedScript);
-  check('derived classic sections.ld sha256 recorded', derivedSha === '423a6b0c0a572160f21d99445bd7901e7921e6f9a18cb27afcd48d46d3f12516', derivedSha);
-  const filesDerived = { ...filesC, '/lnk/sections.ld': derivedScript, '/build/sketch.o': baselineObj };
-  const derivedBuilt = linkArgv(targetC, filesDerived, '/build/sketch.o');
-  check('derived-script link argv unchanged (116-token harvest)', derivedBuilt.argv.length === builtC.argv.length
-    && derivedBuilt.argv.every((t, i) => t === builtC.argv[i]), `argv=${derivedBuilt.argv.length}`);
-  const derivedLink = await runLink(module, filesDerived, derivedBuilt.argv);
-  check('derived script: 0 init_array overflow', derivedLink.overflowInit === '0', `overflow=${derivedLink.overflowInit}`);
-  check('derived script: 0 strong undefined', derivedLink.undef.length === 0, JSON.stringify(derivedLink.undef.slice(0, 6)));
-  const derivedProof = derivedLink.elf ? bracketProof(derivedLink.elf, '_GLOBAL__sub_I_sketch.cpp') : null;
-  check('derived script: ctor pointer inside __init_array bracket', !!derivedProof && derivedProof.inBracket,
-    derivedProof ? `start=0x${derivedProof.start.toString(16)} ptr=0x${derivedProof.ctor.toString(16)} end=0x${derivedProof.end.toString(16)} elfSha=${derivedProof.elfSha256}` : `exit=${derivedLink.exit}`);
-  check('derived script: every pointer in bracket is a real ELF symbol', !!derivedProof && derivedProof.allNamed,
-    derivedProof ? `${derivedProof.pointers.length} pointers` : 'no ELF');
 
   // -------------------------------------------------------------------- C6
   const core6 = entries(path.join(MAIN, CORE_C6));
@@ -329,6 +333,8 @@ async function main() {
       startup: '/home/danish1075/esp-idf-v5.5.4/components/esp_system/startup.c',
       startupSha256: sha(fs.readFileSync('/home/danish1075/esp-idf-v5.5.4/components/esp_system/startup.c')),
       classicScriptSha256: sha(filesC['/lnk/sections.ld']),
+      classicOverlaySha256: DEPLOYED_OVERLAY_SHA,
+      classicOldFixtureScriptSha256: sha(filesOldReal['/lnk/sections.ld']),
       c6ScriptSha256: sha(files6['/lnk/sections.ld']),
       corePackClassic: path.join(MAIN, CORE_CLASSIC), corePackClassicSha256: sha(fs.readFileSync(path.join(MAIN, CORE_CLASSIC))),
       corePackC6: path.join(MAIN, CORE_C6), corePackC6Sha256: sha(fs.readFileSync(path.join(MAIN, CORE_C6))),
@@ -340,20 +346,20 @@ async function main() {
     fragments: {
       classicOldDiscard: { bytes: DISCARD_INIT, sha256: DISCARD_INIT_SHA },
       c6FiniDiscard: { bytes: DISCARD_FINI, sha256: DISCARD_FINI_SHA },
-      classicInsertAfterCtorKeep: { bytes: INIT_KEEP, sha256: sha(enc.encode(INIT_KEEP)),
-        anchor: CTORS_ANCHOR, derivedScriptSha256: derivedSha },
+      classicDeployedKeep: { bytes: INIT_KEEP, sha256: sha(enc.encode(INIT_KEEP)),
+        anchor: CTORS_ANCHOR, scriptSha256: DEPLOYED_SCRIPT_SHA },
     },
     link: {
       classic: { argv: builtC.argv, argvCount: builtC.argv.length, exit: fixedC.exit, overflow: fixedC.overflowInit, undef: fixedC.undef, proof: proofC },
+      classicOldScriptControl: { exit: oldRealLink.exit, overflow: oldRealLink.overflowInit,
+        scriptSha256: sha(filesOldReal['/lnk/sections.ld']) },
       oldDiscardControl: { exit: oldLink.exit, proof: oldProof },
-      classicDerivedScript: { exit: derivedLink.exit, overflow: derivedLink.overflowInit, undef: derivedLink.undef,
-        scriptSha256: derivedSha, proof: derivedProof },
       c6: { argv: built6.argv, argvCount: built6.argv.length, exit: fixed6.exit, overflow: fixed6.overflowFini, undef: fixed6.undef,
         diagnosticFlag: '--no-check-sections', proof: proof6 },
     },
     totals: { checks: results.length, passed: results.filter((r) => r.ok).length, failed: results.filter((r) => !r.ok).length },
     results,
-    note: 'All bytes from real pinned packs/toolchain/IDF scripts. The -Xclang flag and /DISCARD/ fragments are PROPOSED web-side changes, not IDF artifacts. No L1/L2/ready claim. No Wokwi token available; no external simulation performed.',
+    note: 'All bytes from real pinned packs/toolchain/IDF scripts. The deployed classic aux pack (web/assets/esp32/classic-overlay.tar.br) carries the one-line .init_array KEEP inside the real __init_array_start/end bracket. The /DISCARD/ shim is only a negative control. No L1/L2/ready claim. No Wokwi token available; no external simulation performed.',
   };
   fs.mkdirSync(path.join(WORK, 'packs/evidence'), { recursive: true });
   fs.writeFileSync(path.join(WORK, 'packs/evidence/test-esp32-global-ctors.json'), JSON.stringify(report, null, 2) + '\n');

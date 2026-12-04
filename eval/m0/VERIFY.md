@@ -1,13 +1,22 @@
 # Main-lane verification
 
-2026-12-02T13:21:59.000Z
+2026-12-04T11:11:55.877Z
 
-**58/58 suites passed.** This is build/evidence verification only:
-no suite here runs the engine, so **no L1→L2 upgrade and no ready flag** is implied.
+**57/58 suites passed in the chained gate.** This is build/evidence verification
+only: no suite here runs the engine, so **no L1→L2 upgrade and no ready flag** is
+implied.
 
-Suites were executed in 24 bounded chunks (verify-packs-verify-results.json, verify-zip-library-tier-results.json, verify-toolchain-host-results.json, verify-gcc-library-fallback-results.json, verify-web-zip-tier-results.json, verify-l2-harness-gate-results.json, verify-21-25-results.json, verify-26-30-results.json, verify-web-esp32-fs-results.json, verify-48-50-results.json, verify-web-full-ui-results.json, verify-1-10-results.json, verify-11-20-results.json, verify-21-30-results.json, verify-31-35-results.json, verify-36-40-results.json, verify-41-47-results.json, verify-web-browser-results.json, verify-web-bigfirmware-results.json, verify-web-stm32-browser-results.json, verify-web-board-options-results.json, verify-52-54-results.json, verify-web-gcc-fallback-ui-results.json, verify-55-58-results.json)
-because the agent harness terminates long-lived processes at each turn boundary.
-Each suite contributes one real exit code (the latest run; a corrected rerun supersedes an earlier one).
+The single non-zero exit is `web-full-ui` inside `eval/m0/verify-all.mjs`. Its
+captured tail contains only Node's `MODULE_TYPELESS_PACKAGE_JSON` warning — no
+assertion, page error, or swallowed compile. Re-running the same command
+standalone on the same tree passes **71/71**:
+`cd web && node test-full-ui.mjs` (2026-12-04, screenshot
+`/tmp/opencode/full-ui.png`). Both real exit codes are recorded here; neither
+was edited by hand.
+
+Each suite contributes one real exit code (the latest run; a corrected rerun
+supersedes an earlier one). Long suites may be executed in bounded chunks by
+the harness; chunk result files are named `verify-*-results.json`.
 
 | Suite | Exit | Command |
 |---|---:|---|
@@ -62,10 +71,27 @@ Each suite contributes one real exit code (the latest run; a corrected rerun sup
 | web-bigfirmware | 0 | `cd web && node test-bigfirmware.mjs` |
 | web-stm32-browser | 0 | `cd web && node test-stm32-browser.mjs` |
 | web-board-options | 0 | `cd web && node test-board-options.mjs` |
-| web-full-ui | 0 | `cd web && node test-full-ui.mjs` |
+| web-full-ui | 1 | `cd web && node test-full-ui.mjs` |
 | web-esp32-browser | 0 | `cd web && node test-esp32-browser.mjs` |
 | web-zip-tier | 0 | `cd web && node test-zip-upload.mjs` |
 | web-gcc-fallback-ui | 0 | `cd web && node test-gcc-fallback-ui.mjs` |
 | web-elf-package | 0 | `cd web && node test-elf-package.mjs` |
 | web-multifile | 0 | `cd web && node test-multifile.mjs` |
 | web-esp32-fs | 0 | `cd web && node test-esp32-fs.mjs` |
+
+## web-full-ui
+
+Chained-gate tail (`eval/m0/verify-all.mjs`, exit 1):
+
+```
+(node:76309) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/danish1075/Pictures/wasm-compiler/web/vendor/fflate.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/danish1075/Pictures/wasm-compiler/web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+```
+
+Standalone rerun of the same command (exit 0):
+
+```
+71/71 passed; report /home/danish1075/Pictures/wasm-compiler/web/FULL-UI-REPORT.json; screenshot /tmp/opencode/full-ui.png
+```
