@@ -57,11 +57,12 @@ function payloadFiles(unpacked) {
 /** Decode text that may be a path, a Buffer/Uint8Array, or the text itself. */
 function toText(value, label) {
   if (typeof value === 'string') {
-    // A real path is short and single-line; map/deps text is not.
-    if (!value.includes('\n') && value.length < 4096 && fs.existsSync(value)) {
-      return fs.readFileSync(value, 'utf8');
-    }
-    return value;
+    // Map/deps text is multi-line. A single-line string must be a real file:
+    // treating a mistyped path as text would parse zero members and silently
+    // emit an empty, wrong pack.
+    if (value.includes('\n')) return value;
+    if (value.length < 4096 && fs.existsSync(value)) return fs.readFileSync(value, 'utf8');
+    throw new Error(`${label}: not multi-line text and not an existing file: ${value}`);
   }
   if (value instanceof Uint8Array) {
     return Buffer.from(value.buffer, value.byteOffset, value.byteLength).toString('utf8');

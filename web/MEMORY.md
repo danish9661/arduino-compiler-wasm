@@ -6,7 +6,8 @@ shared pages are counted once, in proportion to mappings). Compile artifact
 only: no engine run, no L2, no board/family ready claim.
 
 Fixture: `esp32:esp32:esp32` · SPI, Wire, Adafruit GFX, Adafruit SSD1306,
-Adafruit BusIO · 9 verified packs (142.2 MiB unpacked).
+Adafruit BusIO · 9 verified packs (142.2 MiB unpacked with the full core pack;
+67.0 MiB with the pruned core pack — see the follow-up below).
 
 ## Result
 
@@ -27,6 +28,29 @@ bytes are unchanged: ELF `13,006,844 B`
 The deployed Pages build was checked the same way after the workflow
 finished: 9 packs, 315 resolved archives, peak 1,162 MB, idle-after 622 MB,
 both hashes identical, no console errors.
+
+## Pruned classic pack (follow-up)
+
+The classic ESP32 worker now loads **only the pruned core pack first**:
+`esp32-esp32-esp32-pruned` is 9,349,548 B on the wire / 50,113,024 B unpacked,
+instead of the full 25,273,382 B / 131,643,392 B pack. The full pack is fetched
+only when a build fails on content the pruner omitted (`fallback: true`).
+
+Four fresh runs of `web/mem-profile.mjs` on the same fixture:
+
+| | Full pack (6 runs) | Pruned pack (4 runs) |
+|---|---|---|
+| Idle before build | 464–496 MB | 425–488 MB |
+| **Peak during build** | **1,105–1,179 MB** | **976–1,089 MB** |
+| Idle after build | 578–934 MB (GC timing) | 817–1,083 MB (GC timing) |
+| Unpacked packs | 142.2 MiB | **67.0 MiB** (70,235,434 B) |
+
+Every run produced the same firmware bytes: ELF `13,006,844 B`
+`b3dfdb0ac3a10ab216306e409438a836dbf2ae2712ef2c95fcd6258b470c9b42` and merged
+`4,194,304 B`
+`a5419a047e4e389f9e6e5c505448aa02d07017941e9cfb1e269d004e604ecedc`, with no
+console errors. The fallback path keeps both packs resident for one retry; that
+worst case is not measured here.
 
 ## What was holding the memory
 

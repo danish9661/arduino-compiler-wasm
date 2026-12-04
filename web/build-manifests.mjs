@@ -64,6 +64,18 @@ function addPack(file, kind, key, fqbnOverride) {
   const { meta, plan } = readPack(file);
   const fqbn = fqbnOverride ?? plan.fqbn ?? meta.fqbn;
   if (!fqbn) return null; // e.g. the older 5f781b ESP32 plan has no fqbn: skip it
+  // A pruned pack is only valid for the exact full pack it was derived from.
+  // Refuse to publish a stale pruned pack after a core rebuild instead of
+  // silently serving members from an older toolchain.
+  if (kind === 'pruned' && meta.prunedFromSha256) {
+    const core = packsByFqbn.get(fqbn)?.core;
+    if (!core) {
+      fail(`${rel(file)}: pruned pack for ${fqbn} has no core pack to prune from`);
+    }
+    if (meta.prunedFromSha256 !== core.sha256) {
+      fail(`${rel(file)}: prunedFromSha256 ${meta.prunedFromSha256} != core ${core.key} sha256 ${core.sha256}; re-run the pruner`);
+    }
+  }
   const spec = {
     key, kind, fqbn, family: plan.family ?? meta.family,
     path: rel(file), bytes: raw.length, sha256: sha256(raw),
