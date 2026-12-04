@@ -1,6 +1,6 @@
 # STM32F1 Blue Pill in the browser
 
-Generated 2026-12-04T12:05:12.883Z · `node test-stm32-browser.mjs` · Chrome `/usr/bin/google-chrome` + playwright-core.
+Generated 2026-12-04T12:22:11.555Z · `node test-stm32-browser.mjs` · Chrome `/usr/bin/google-chrome` + playwright-core.
 
 ## Banner / provenance
 
@@ -23,9 +23,9 @@ contract was enforced in the worker (absolute host paths refuse the build).
 
 | Run | Worker time | Wall time |
 |---|---|---|
-| cold (1 clang.wasm fetch + 1 pack + header overlay, compile + link) | 3062 ms | 3304 ms |
-| warm (unchanged → 0 compile steps) | 3062 ms | 260 ms |
-| edit (`BLINK_INTERVAL_MS` 250 → 260) | 452 ms | 675 ms |
+| cold (1 clang.wasm fetch + 1 pack + header overlay, compile + link) | 2174 ms | 2268 ms |
+| warm (unchanged → 0 compile steps) | 2174 ms | 252 ms |
+| edit (`BLINK_INTERVAL_MS` 250 → 260) | 887 ms | 1097 ms |
 
 Cold ELF: **159084 bytes**, sha256
 `7170d24c1429dc6584c1098ae9f5cbb127fab1c98c4c08b1dd58d93ffd659647`, magic `7f454c46`.
@@ -42,13 +42,13 @@ warning; the ELF is kept and **no .bin is claimed**.
 | PASS | health verifies reference toolchain + F1 pack | F1 sha 189bf4252a98… |
 | PASS | honest banner |  |
 | PASS | F1 canary sketch loaded |  |
-| PASS | STM32F1 ELF built in browser from real pack | 159084 B · sha 7170d24c1429… · 3062 ms worker / 3304 ms wall |
+| PASS | STM32F1 ELF built in browser from real pack | 159084 B · sha 7170d24c1429… · 2174 ms worker / 2268 ms wall |
 | PASS | one clang.wasm fetch, one F1 pack, one sysroot on cold | wasm=1 pack=1 sysroot=1 |
-| PASS | plan steps ran verbatim via argv[0] dispatch | sketch (plan.json):0 883ms \| link (plan.json):0 69ms \| js packager → f1.bin:0 1ms |
+| PASS | plan steps ran verbatim via argv[0] dispatch | sketch (plan.json):0 795ms \| link (plan.json):0 61ms \| js packager → f1.bin:0 0ms |
 | PASS | no invented ABI flags (plan argv only) |  |
 | PASS | wasm llvm-objcopy replaced by JS section-scoped binary writer | js packager → f1.bin · 12920 B sha 33c08b3c1ea8… |
-| PASS | unchanged F1 firmware = 0 compile steps, 0 requests | 3062 ms worker / 260 ms wall |
-| PASS | edit + Run recompiles with new ELF | 452 ms worker / 675 ms wall · sha 5fd401aa2b2f… |
+| PASS | unchanged F1 firmware = 0 compile steps, 0 requests | 2174 ms worker / 252 ms wall |
+| PASS | edit + Run recompiles with new ELF | 887 ms worker / 1097 ms wall · sha 5fd401aa2b2f… |
 | PASS | screenshot saved | /tmp/opencode/frontend-stm32.png |
 | PASS | failed build shows exact stderr and drops old artifact | In file included from <built-in>:472: \| <command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-r |
 | PASS | no browser console or page errors | console=[] page=[] |
@@ -56,4 +56,4 @@ warning; the ELF is kept and **no .bin is claimed**.
 Total: **13/13 passed, 0 failed**. Screenshot: `/tmp/opencode/frontend-stm32.png`.
 Console errors: 0; page errors: 0.
 clang.wasm requests: 1; F1 pack requests: 1;
-sysroot requests: 1 (all 1 on cold, 0 on warm/edit).
+sysroot requests: 3 (all 1 on cold, 0 on warm/edit).

@@ -7,6 +7,7 @@ import { WASIHost, createWasiImports, WasiExitError } from './wasi.js';
 import {
   TOOLCHAIN, BIG_AVR, BIG_RP2040, STM32_F1, ESP32,
   getModule, getFs, getPack, getStm32Sysroot, getAuxPack, sha256Hex,
+  releaseToolchainCaches,
 } from './toolchain.js';
 import { makeEspImage, mergeEspImage } from './esp32-image.js';
 import { makeFullBuilder } from './full-worker.js';
@@ -862,13 +863,14 @@ async function buildEsp32(id, source, boardName) {
 }
 
 // Full-UI board builds share the exact same verifier, VFS and WASI runner.
-const fullBuild = makeFullBuilder({
+const fullCtx = {
   enc, PREOPENS,
   getModule, getFs, getPack, getAuxPack, getStm32Sysroot, sha256Hex,
   makeEspImage, mergeEspImage,
   runTool, progress,
   post: (result) => self.postMessage(result),
-});
+};
+const fullBuild = makeFullBuilder(fullCtx);
 
 /** TIER-3 ZIP library TU: compile unmodified source with the supplied argv. */
 /** Expand the placeholders of a harvested plan's sketch step. The values come
@@ -990,6 +992,9 @@ self.onmessage = async (event) => {
     catch (e) {
       self.postMessage({ type: 'result', id: msg.id, ok: false, kind: 'library', steps: [],
         object: null, error: { step: 'worker', exit: null, message: `${e.name}: ${e.message}`, stderr: '' } });
+    } finally {
+      // A library build also mounts packs; release them once its result is out.
+      releaseToolchainCaches();
     }
     return;
   }
@@ -1009,5 +1014,11 @@ self.onmessage = async (event) => {
       totalMs: 0,
     });
     progress(msg.id, 'error', `${e.name}: ${e.message}`, 100);
+  } finally {
+    // The build is over; drop the 130 MB+ pack tars and the compiled module.
+    // The next build reloads and re-verifies them (slower by design), while
+    // unchanged-source reuse still answers from the result cache above.
+    fullCtx.module = null;
+    releaseToolchainCaches();
   }
 };
