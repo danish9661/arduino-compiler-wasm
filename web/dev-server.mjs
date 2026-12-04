@@ -24,15 +24,8 @@ const STORE = path.join(MAIN, 'dist/library-store');
 // transcoding; X-Pack-SHA256 stays the pinned SOURCE artifact digest so the
 // client's header check matches its manifest. No tracked dist asset is changed.
 const gzipTranscodeCache = new Map();
-function packResponse(req, res, buf, sha, extraHeaders, asGzip) {
-  let out = buf;
-  if (asGzip) {
-    out = gzipTranscodeCache.get(sha);
-    if (!out) {
-      out = zlib.gzipSync(zlib.brotliDecompressSync(buf), { level: 6 });
-      gzipTranscodeCache.set(sha, out);
-    }
-  }
+const gzipTranscodePending = new Map();
+function sendPack(req, res, out, sha, extraHeaders, asGzip) {
   res.writeHead(200, {
     'Content-Type': asGzip ? 'application/gzip' : 'application/x-tar',
     ...(asGzip ? {} : { 'Content-Encoding': 'br' }),
@@ -43,6 +36,34 @@ function packResponse(req, res, buf, sha, extraHeaders, asGzip) {
   });
   if (req.method === 'HEAD') { res.end(); return; }
   res.end(out);
+}
+function packResponse(req, res, buf, sha, extraHeaders, asGzip) {
+  if (!asGzip) { sendPack(req, res, buf, sha, extraHeaders, false); return; }
+  const cached = gzipTranscodeCache.get(sha);
+  if (cached) { sendPack(req, res, cached, sha, extraHeaders, true); return; }
+  // Transcode off the event loop. The old synchronous brotli+gzip calls
+  // blocked every other pack/asset request for ~2 s on the 25 MB ESP32 pack,
+  // which made a parallel cold build look serial in local timings.
+  const pending = gzipTranscodePending.get(sha);
+  if (pending) { pending.push({ req, res, extraHeaders }); return; }
+  const waiters = [{ req, res, extraHeaders }];
+  gzipTranscodePending.set(sha, waiters);
+  zlib.brotliDecompress(buf, (err, tar) => {
+    if (err) {
+      gzipTranscodePending.delete(sha);
+      for (const w of waiters) { w.res.writeHead(500); w.res.end(`pack transcode failed: ${err.message}`); }
+      return;
+    }
+    zlib.gzip(tar, { level: 6 }, (err2, out) => {
+      gzipTranscodePending.delete(sha);
+      if (err2) {
+        for (const w of waiters) { w.res.writeHead(500); w.res.end(`pack transcode failed: ${err2.message}`); }
+        return;
+      }
+      gzipTranscodeCache.set(sha, out);
+      for (const w of waiters) sendPack(w.req, w.res, out, sha, w.extraHeaders, true);
+    });
+  });
 }
 
 const STM32_SYSROOT = {

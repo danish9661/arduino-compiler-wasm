@@ -140,19 +140,18 @@ async function step(ctx, state, name, tool, args, out, fatal) {
 }
 
 async function loadPacks(ctx, state, specs) {
-  const out = [];
-  for (const spec of specs) {
-    out.push(await ctx.getPack({
-      name: spec.name ?? spec.key ?? fqbnName(spec),
-      url: spec.url,
-      key: spec.key,
-      bytes: spec.bytes,
-      sha256: spec.sha256,
-      flagsHash: spec.flagsHash,
-      cleanPaths: false,
-    }, (p) => ctx.progress(state.id, p.phase, p.detail, p.percent)));
-  }
-  return out;
+  // Core and library packs are independent immutable files. Start all fetches
+  // together so a cold build overlaps their network/decode time; `packCache`
+  // still deduplicates the same URL, and the caller mounts in manifest order.
+  return Promise.all(specs.map((spec) => ctx.getPack({
+    name: spec.name ?? spec.key ?? fqbnName(spec),
+    url: spec.url,
+    key: spec.key,
+    bytes: spec.bytes,
+    sha256: spec.sha256,
+    flagsHash: spec.flagsHash,
+    cleanPaths: false,
+  }, (p) => ctx.progress(state.id, p.phase, p.detail, p.percent))));
 }
 function fqbnName(spec) { return String(spec?.name ?? spec?.url ?? 'pack').split('/').pop(); }
 
@@ -356,21 +355,33 @@ export function makeFullBuilder(ctx) {
     }
 
     try {
-      const { module, meta: moduleInfo, fromMemory } = await ctx.getModule((p) => ctx.progress(id, p.phase, p.detail, p.percent));
+      // All four cold-start inputs are independent: the compiler module, the
+      // include VFS, the core pack, the library packs, and (for ESP32) the
+      // auxiliary packs. Start them before awaiting any one of them; otherwise
+      // a cold build serialises 80 MB of wasm with a 130 MB pack and the UI
+      // sits idle between network waits. The retained set is the same at the
+      // end of the build, so this changes latency, not steady-state memory.
+      const auxPromise = cfg.mode.startsWith('esp32')
+        ? Promise.all((cfg.auxPacks ?? []).filter((spec) => spec.url).map((spec) =>
+          ctx.getAuxPack({ ...spec, name: spec.key }, (p) => ctx.progress(id, p.phase, p.detail, p.percent))))
+        : Promise.resolve([]);
+      const [mod, fsResult, corePacks, libPacks, auxResults] = await Promise.all([
+        ctx.getModule((p) => ctx.progress(id, p.phase, p.detail, p.percent)),
+        ctx.getFs((p) => ctx.progress(id, p.phase, p.detail, p.percent)),
+        loadPacks(ctx, state, cfg.packs),
+        cfg.libs?.length ? loadPacks(ctx, state, cfg.libs) : Promise.resolve([]),
+        auxPromise,
+      ]);
+      const { module, meta: moduleInfo, fromMemory } = mod;
       ctx.module = module;
-      const { files: vfs, meta: fsMeta } = await ctx.getFs((p) => ctx.progress(id, p.phase, p.detail, p.percent));
+      const { files: vfs, meta: fsMeta } = fsResult;
       state.files = new Map(vfs);
-      const corePacks = await loadPacks(ctx, state, cfg.packs);
       // The pruned core pack is only a faster first fetch; the full core pack
       // is mounted LAST so its superset of real pico-sdk archives (e.g. the
-      // i2c objects in libpico.a) wins instead of being shadowed by the
-      // pruned copy. Both packs carry byte-identical plan.json.
+      // i2c objects in libpico.a) wins instead of being shadowed by the pruned
+      // copy. Both packs carry byte-identical plan.json.
       for (const p of [...corePacks].reverse()) mount(state, p);
-      let libPacks = [];
-      if (cfg.libs?.length) {
-        libPacks = await loadPacks(ctx, state, cfg.libs);
-        for (const p of libPacks) mount(state, p);
-      }
+      for (const p of libPacks) mount(state, p);
       // Servo's upstream header asks for avr/ServoTimers.h while the pack is flat.
       if (state.files.has('/include/Servo/ServoTimers.h')) {
         state.files.set('/include/Servo/avr/ServoTimers.h', state.files.get('/include/Servo/ServoTimers.h'));
@@ -385,7 +396,7 @@ export function makeFullBuilder(ctx) {
       } else if (cfg.mode === 'stm32') {
         await stmBuild(ctx, state, cfg, corePacks, libPacks, source);
       } else if (cfg.mode.startsWith('esp32')) {
-        await espBuild(ctx, state, cfg, corePacks, libPacks);
+        await espBuild(ctx, state, cfg, corePacks, libPacks, auxResults);
       } else {
         throw new Error(`unsupported full-UI mode: ${cfg.mode}`);
       }
@@ -629,20 +640,23 @@ async function stmBuild(ctx, state, cfg, corePacks, libPacks, source) {
   }
 }
 /** ESP32 S3/C6: same plan-driven path as classic/C3, with cfg-supplied packs. */
-async function espBuild(ctx, state, cfg, corePacks, libPacks = []) {
+async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPromise = null) {
   const core = corePacks[0];
   const plan = core.plan;
   const target = plan.targets?.[cfg.fqbn];
   if (!target) throw new Error(`${cfg.fqbn}: absent from pack plan.json targets[]`);
   const aux = [];
   state.auxStats = [];
-  for (const spec of cfg.auxPacks ?? []) {
-    if (spec.url) {
-      const r = await ctx.getAuxPack({ ...spec, name: spec.key }, (p) => ctx.progress(state.id, p.phase, p.detail, p.percent));
-      aux.push(r);
-      state.auxStats.push(r.stats);
-      for (const [p, bytes] of r.files) state.files.set('/' + p.replace(/^\/+/, ''), bytes);
-    }
+  const auxSpecs = (cfg.auxPacks ?? []).filter((spec) => spec.url);
+  // Sysroot, lld overlay and LEDC overlay are independent immutable packs.
+  // main() already started them alongside clang/VFS/core; fall back to starting
+  // them here for callers that invoke espBuild directly.
+  const auxResults = auxResultsPromise ?? await Promise.all(auxSpecs.map((spec) =>
+    ctx.getAuxPack({ ...spec, name: spec.key }, (p) => ctx.progress(state.id, p.phase, p.detail, p.percent))));
+  for (const r of auxResults) {
+    aux.push(r);
+    state.auxStats.push(r.stats);
+    for (const [p, bytes] of r.files) state.files.set('/' + p.replace(/^\/+/, ''), bytes);
   }
   const ipIdx = target.includes.indexOf('-iprefix');
   const idfPrefix = ipIdx >= 0 ? target.includes[ipIdx + 1] : null;

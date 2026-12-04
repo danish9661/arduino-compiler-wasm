@@ -144,9 +144,10 @@ let modulePromise = null;
 let moduleMeta = null;
 let fsPromise = null;
 
+const HEX = Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, '0'));
 export async function sha256Hex(bytes) {
   const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes);
-  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+  return Array.from(new Uint8Array(digest), (b) => HEX[b]).join('');
 }
 
 function cachedResponseValid(response) {
@@ -256,7 +257,9 @@ function parseTar(bytes) {
     const size = parseInt(str(124, 136).replace(/\s/g, ''), 8) || 0;
     const type = String.fromCharCode(h[156]);
     if (type === '5') dirs.add(name.replace(/\/$/, ''));
-    else if (type === '0' && size) files.set(name, bytes.slice(off + 512, off + 512 + size));
+    // A view, not a copy: the VFS only reads these bytes. copy() here would
+    // duplicate the whole include archive (and peak memory) for no benefit.
+    else if (type === '0' && size) files.set(name, bytes.subarray(off + 512, off + 512 + size));
     off += 512 + Math.ceil(size / 512) * 512;
   }
   return { files, dirs };
@@ -353,7 +356,9 @@ function parsePackTar(bytes) {
     if (String.fromCharCode(h[156]) === '0') {
       const member = prefix ? `${prefix}/${name}` : name;
       if (files.has(member)) throw new Error(`pack: duplicate tar member: ${member}`);
-      files.set(member, bytes.slice(off + 512, off + 512 + size));
+      // Keep a view into the verified tar. The old copy duplicated every
+      // member (122 MB for the classic ESP32 core) before the first compile.
+      files.set(member, bytes.subarray(off + 512, off + 512 + size));
     }
     off += 512 + Math.ceil(size / 512) * 512;
   }
@@ -388,6 +393,31 @@ async function rememberPack(url, bytes, sha256, name) {
   } catch { /* caching is best effort; verification still happens */ }
 }
 
+// A pack has thousands of small members. Hashing them one at a time serialises
+// WebCrypto's digest calls and leaves the CPU idle between them; a bounded pool
+// keeps the same per-file check without changing what is trusted. Eight is
+// enough to fill WebCrypto without holding many large inputs at once.
+const PACK_VERIFY_CONCURRENCY = 8;
+async function verifyPackFiles(files, expected, name) {
+  const entries = Object.entries(expected ?? {});
+  let next = 0;
+  let failure = null;
+  const worker = async () => {
+    while (!failure) {
+      const i = next++;
+      if (i >= entries.length) return;
+      const [p, hash] = entries[i];
+      const bytes = files.get(p);
+      if (!bytes || await sha256Hex(bytes) !== hash) {
+        failure = new Error(`pack file sha256 mismatch: ${name}:${p}`);
+        return;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(PACK_VERIFY_CONCURRENCY, entries.length) }, worker));
+  if (failure) throw failure;
+}
+
 /**
  * Fetch and FULLY verify a real CI pack: served sha/size header, every file's
  * sha256 from meta.json, and the flagsHash over plan.abiFlags/defines. Nothing
@@ -404,10 +434,16 @@ export function getPack(spec, onProgress = () => {}) {
     const t0 = performance.now();
     let response = await cachedPack(url, spec.sha256);
     let compressed;
+    let fetchMs = 0;
+    let decodeMs = 0;
+    let storeMs = 0;
     if (response) {
+      const tf = performance.now();
       onProgress({ phase: 'pack-cache', detail: `${spec.name ?? spec.key}: Cache API hit`, percent: 40 });
       compressed = new Uint8Array(await response.arrayBuffer());
+      fetchMs = performance.now() - tf;
     } else {
+      const tf = performance.now();
       response = await fetch(url, { cache: 'force-cache' });
       if (!response.ok) {
         // A 404 here is almost always an old page/manifest cached by the
@@ -419,9 +455,12 @@ export function getPack(spec, onProgress = () => {}) {
         throw new Error(`GET ${url} -> HTTP ${response.status}`);
       }
       let raw = new Uint8Array(await response.arrayBuffer());
+      fetchMs = performance.now() - tf;
       // The dev server and GitHub Pages both serve raw .tar.gz bytes here;
       // decode before verifying the hash-pinned, decompressed pack contents.
+      const td = performance.now();
       raw = await decodePackBytes(raw, spec.name ?? spec.key ?? url);
+      decodeMs = performance.now() - td;
       compressed = raw;
       // The dev server pins X-Pack-SHA256 to the source artifact's digest;
       // static hosts (GitHub Pages) have no header. Integrity is enforced
@@ -430,11 +469,15 @@ export function getPack(spec, onProgress = () => {}) {
       if (headerSha && headerSha !== spec.sha256) {
         throw new Error(`pack hash header mismatch: ${spec.name ?? spec.key} — stale page/manifest; hard-reload the page and retry`);
       }
+      const ts = performance.now();
       await rememberPack(url, compressed, spec.sha256, spec.name ?? spec.key);
+      storeMs = performance.now() - ts;
     }
+    const tp = performance.now();
     const tar = parsePackTar(compressed);
     const meta = JSON.parse(dec.decode(tar.get('meta.json')));
     const plan = JSON.parse(dec.decode(tar.get('plan.json')));
+    const parseMs = performance.now() - tp;
     if (spec.cleanPaths) {
       const text = JSON.stringify(plan) + JSON.stringify(meta) + [...tar.keys()].join('\n');
       for (const bad of ['/home/', '/tmp/', '.arduino15', 'wasm-worktrees']) {
@@ -447,12 +490,9 @@ export function getPack(spec, onProgress = () => {}) {
     if (meta.flagsHash !== plan.flagsHash) throw new Error(`pack flagsHash mismatch: ${spec.name ?? spec.key}`);
     const flags = await sha256Hex(enc.encode(canonicalJSON({ defines: plan.defines, flags: plan.abiFlags })));
     if (flags !== meta.flagsHash) throw new Error(`pack flagsHash recompute failed: ${spec.name ?? spec.key}`);
-    for (const [p, hash] of Object.entries(meta.files ?? {})) {
-      const bytes = tar.get(p);
-      if (!bytes || await sha256Hex(bytes) !== hash) {
-        throw new Error(`pack file sha256 mismatch: ${(spec.name ?? spec.key)}:${p}`);
-      }
-    }
+    const tv = performance.now();
+    await verifyPackFiles(tar, meta.files, spec.name ?? spec.key);
+    const verifyMs = performance.now() - tv;
     const verified = {
       meta, plan, files: tar,
       stats: {
@@ -464,6 +504,11 @@ export function getPack(spec, onProgress = () => {}) {
         bytes: [...tar.values()].reduce((n, b) => n + b.byteLength, 0),
         flagsHash: meta.flagsHash,
         ms: Math.round(performance.now() - t0),
+        fetchMs: Math.round(fetchMs),
+        decodeMs: Math.round(decodeMs),
+        storeMs: Math.round(storeMs),
+        parseMs: Math.round(parseMs),
+        verifyMs: Math.round(verifyMs),
       },
     };
     onProgress({
