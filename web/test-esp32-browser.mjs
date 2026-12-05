@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Browser acceptance test for ESP32 classic + C3 against the hash-pinned
+// Browser acceptance test for ESP32 classic + C3/S3/C6 against the hash-pinned
 // reference clang.wasm and the REAL CI core packs from main dist/packs.
 //   node web/test-esp32-browser.mjs
 // Writes web/ESP32-BROWSER.md. No engine run, no L2, no ready claim.
@@ -13,6 +13,9 @@ import { ESP32 } from './toolchain.js';
 import { ESP32_ASSETS } from './esp32-assets.js';
 
 const WEB = path.dirname(fileURLToPath(import.meta.url));
+const RUNTIME = JSON.parse(fs.readFileSync(path.join(WEB, 'board-runtime.json'), 'utf8'));
+const prunedSpec = (fqbn) => RUNTIME.boards.find((b) => b.fqbn === fqbn)
+  ?.packs.find((p) => p.kind === 'pruned') ?? null;
 const freePort = () => new Promise((resolve, reject) => {
   const s = net.createServer();
   s.on('error', reject);
@@ -25,6 +28,16 @@ const EXPECT_WASM_SHA = '7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b2
 const EXPECT = {
   classic: { machine: 94, machineName: 'XTENSA', packBytes: 25273382 },
   c3: { machine: 243, machineName: 'RISC-V', packBytes: 27451665 },
+  s3: { machine: 94, machineName: 'XTENSA', packBytes: 22215358 },
+  c6: { machine: 243, machineName: 'RISC-V', packBytes: 28616979 },
+};
+// Exact ELF hashes for the same esp32-canary sketch built from the FULL core
+// pack (the C3 hash is also recorded in eval/m0/browser-matrix.json). A pruned
+// pack that changes a byte of link output is a regression, not a faster build.
+const CANARY_FULL_ELF = {
+  c3: 'b55b81f5afa133f4c5b98707fd7e58c096791338c40ba313ea92c9758a84f0bc',
+  s3: 'e69f1b844705d3ba99aec8309df17e5658c9198b496451acc0b6646a53a7f5c0',
+  c6: '5fee243047b845c3b4059a331812a712d232afeb43c40cb8ee94a35143b67fb7',
 };
 
 const checks = [];
@@ -101,8 +114,9 @@ try {
   check('honest provenance banner (no L2 / no ready)',
     /NOT our build/.test(banner) && /no L2 verification/i.test(banner), banner.trim().slice(0, 120));
   const options = await page.locator('#fqbn option').evaluateAll(els => els.map(e => e.value));
-  check('ESP32 classic + C3 FQBNs present',
-    options.includes('esp32:esp32:esp32') && options.includes('esp32:esp32:esp32c3'),
+  check('ESP32 classic + C3/S3/C6 FQBNs present',
+    ['esp32:esp32:esp32', 'esp32:esp32:esp32c3', 'esp32:esp32:esp32s3', 'esp32:esp32:esp32c6']
+      .every((f) => options.includes(f)),
     options.filter(o => o.startsWith('esp32:')).join(' | '));
 
   // 1. Cold ESP32 classic build.
@@ -165,29 +179,47 @@ try {
   check('edit + Run issues no clang.wasm request', wasmRequests.length === beforeWarm,
     `${wasmRequests.length} wasm request(s)`);
 
-  // 4. C3: new board, same cached module, real RISC-V ELF.
-  await page.selectOption('#fqbn', 'esp32:esp32:esp32c3');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
-  await page.selectOption('#example', 'esp32-canary');
-  timing.c3Cold = await runBuild(page, 4);
-  const c3 = timing.c3Cold.result;
-  check('ESP32-C3 produces a real RISC-V ELF',
-    c3.ok && c3.artifact?.size > 100000 && c3.artifact?.magic === '7f454c46'
-    && c3.artifact?.machine === EXPECT.c3.machine,
-    `${art(timing.c3Cold)}, ${ms(timing.c3Cold)}`);
-  check('C3 reused the cached clang.wasm module', wasmRequests.length === beforeWarm,
-    `${wasmRequests.length} wasm request(s)`);
-  check('C3 fetched its own core pack exactly once',
-    packRequests.filter(u => u.includes('/packs/main/') && decodeURIComponent(u).includes('esp32-esp32-esp32c3/cb661e')).length === 1,
-    `${packRequests.filter(u => decodeURIComponent(u).includes('esp32-esp32-esp32c3/')).length} request(s)`);
-  check('C3 0xE9 app image + merged.bin produced (bootloader @0x0)',
-    c3.merged?.appBinMagic?.startsWith('e9') && c3.merged?.size === 4 * 1024 * 1024
-    && /^0x0\b/.test(c3.merged?.placed?.[0] ?? ''),
-    `${c3.merged?.size} B merged sha ${c3.merged?.sha256?.slice(0, 16)}… · ${c3.merged?.placed?.join(', ')}`);
+  // 4. C3/S3/C6: new boards, same cached module, real ELF. Each board must
+  //    load ONLY its pruned header-only pack (no full-pack fetch, no fallback)
+  //    and produce the exact same ELF as the full pack for the same sketch.
+  const ESP_BOARDS = [
+    { key: 'c3', n: 4, fqbn: 'esp32:esp32:esp32c3', label: 'ESP32-C3', expect: EXPECT.c3 },
+    { key: 's3', n: 5, fqbn: 'esp32:esp32:esp32s3', label: 'ESP32-S3', expect: EXPECT.s3 },
+    { key: 'c6', n: 6, fqbn: 'esp32:esp32:esp32c6', label: 'ESP32-C6', expect: EXPECT.c6 },
+  ];
+  for (const b of ESP_BOARDS) {
+    const chip = b.fqbn.split(':').pop();
+    const prunedKey = `esp32-esp32-${chip}-pruned`;
+    await page.selectOption('#fqbn', b.fqbn);
+    await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
+    await page.waitForFunction(() => [...document.querySelectorAll('#example option')]
+      .some((o) => o.value === 'esp32-canary'), null, { timeout: 30000 });
+    await page.selectOption('#example', 'esp32-canary');
+    const beforePacks = packRequests.length;
+    timing[`${b.key}Cold`] = await runBuild(page, b.n);
+    const r = timing[`${b.key}Cold`].result;
+    const reqs = packRequests.slice(beforePacks).map((u) => decodeURIComponent(u));
+    const prunedHits = reqs.filter((u) => u.includes(prunedKey)).length;
+    const fullHits = reqs.filter((u) => u.includes('/packs/main/') && u.includes(`esp32-esp32-${chip}/cb661e`)).length;
+    check(`${b.label} produces a real ${b.expect.machineName} ELF, byte-identical to the full pack`,
+      r.ok && r.artifact?.size > 100000 && r.artifact?.magic === '7f454c46'
+      && r.artifact?.machine === b.expect.machine
+      && r.artifact?.sha256 === CANARY_FULL_ELF[b.key],
+      `${art(timing[`${b.key}Cold`])}, ${ms(timing[`${b.key}Cold`])}`);
+    check(`${b.label} reused the cached clang.wasm module`, wasmRequests.length === beforeWarm,
+      `${wasmRequests.length} wasm request(s)`);
+    check(`${b.label} loaded its pruned core pack once, no full pack, no fallback`,
+      prunedHits === 1 && fullHits === 0 && !r.fallback,
+      `pruned=${prunedHits} full=${fullHits} fallback=${!!r.fallback}`);
+    check(`${b.label} 0xE9 app image + merged.bin produced (bootloader @0x0)`,
+      r.merged?.appBinMagic?.startsWith('e9') && r.merged?.size === 4 * 1024 * 1024
+      && /^0x0\b/.test(r.merged?.placed?.[0] ?? ''),
+      `${r.merged?.size} B merged sha ${r.merged?.sha256?.slice(0, 16)}… · ${r.merged?.placed?.join(', ')}`);
+  }
 
   // 5. Failed build: exact stderr shown, previous artifact dropped.
   await page.fill('#source', 'this is not valid C++;\n');
-  timing.failed = await runBuild(page, 5);
+  timing.failed = await runBuild(page, 7);
   const f = timing.failed.result;
   const stderrShown = await page.locator('[data-testid="stderr"]').count();
   const artifactVisible = await page.locator('#artifact').evaluate(el => el.classList.contains('show'));
@@ -219,9 +251,9 @@ Dev server spawned by the test; \`/api/health\` confirmed the hash-pinned refere
 
 The toolchain is the **hash-pinned clang-v3 reference** (\`clang.wasm\` sha \`${EXPECT_WASM_SHA}\`),
 **NOT our build**. The core packs are the real CI outputs from main
-\`dist/packs/cores/esp32/3.3.10/{esp32-esp32-esp32,esp32-esp32-esp32c3}/cb661e7bf54c\`.
+\`dist/packs/cores/esp32/3.3.10/{esp32-esp32-esp32,esp32-esp32-esp32c3,esp32-esp32-esp32s3,esp32-esp32-esp32c6}/cb661e7bf54c\`.
 The ELF, 0xE9 app image and 4 MB merged image are **build artifacts only: no engine run,
-no L2 verification, no family-ready claim**. Two auxiliary packs (pinned GCC sysroot headers;
+no L2 verification, no family-ready claim**. Auxiliary packs (pinned GCC sysroot headers;
 lld-friendly copies of one archive and two linker scripts) are deterministic copies/re-packs of
 pinned inputs — no upstream core source was edited.
 
@@ -231,18 +263,22 @@ pinned inputs — no upstream core source was edited.
 |---|---|---|
 | clang.wasm (reference, NOT our build) | 80735841 | \`${EXPECT_WASM_SHA}\` |
 | ${ESP32.classic.pack.name} full core pack | ${ESP32.classic.pack.bytes} | \`${ESP32.classic.pack.sha256}\` |
-| esp32:esp32:esp32 pruned core pack | 9349548 | \`a33005ac09f958eb4d0679015248f3592fece56ecf25645db0aedc1e1a7c1d85\` |
-| ${ESP32.c3.pack.name} core pack | ${ESP32.c3.pack.bytes} | \`${ESP32.c3.pack.sha256}\` |
+| ${ESP32.c3.pack.name} full core pack | ${ESP32.c3.pack.bytes} | \`${ESP32.c3.pack.sha256}\` |
+| ${prunedSpec('esp32:esp32:esp32').key} (classic, archive-thinned) | ${prunedSpec('esp32:esp32:esp32').bytes} | \`${prunedSpec('esp32:esp32:esp32').sha256}\` |
+| ${prunedSpec('esp32:esp32:esp32c3').key} (C3, header-only) | ${prunedSpec('esp32:esp32:esp32c3').bytes} | \`${prunedSpec('esp32:esp32:esp32c3').sha256}\` |
+| ${prunedSpec('esp32:esp32:esp32s3').key} (S3, header-only) | ${prunedSpec('esp32:esp32:esp32s3').bytes} | \`${prunedSpec('esp32:esp32:esp32s3').sha256}\` |
+| ${prunedSpec('esp32:esp32:esp32c6').key} (C6, header-only) | ${prunedSpec('esp32:esp32:esp32c6').bytes} | \`${prunedSpec('esp32:esp32:esp32c6').sha256}\` |
 ${Object.entries(ESP32_ASSETS).map(([k, v]) => `| ${k} (on-wire br) | ${v.bytes} | \`${v.sha256}\` |`).join('\n')}
 
-Core packs: \`dist/packs/cores/esp32/3.3.10/{esp32-esp32-esp32,esp32-esp32-esp32c3}/cb661e7bf54c/pack.tar.br\`;
-classic also publishes a pruned pack at
-\`dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br\` (9,349,548 B).
-The worker loads the pruned pack first and only retries with the full pack when the build
-fails on content the pruner omitted (marked \`fallback:true\`).
-Auxiliary packs are rebuilt deterministically by \`node web/build-esp32-assets.mjs\`; the
-\`cb661e\` pack variant is the family plan whose droppedFlags already remove the four GCC-only
-Xtensa flags, so no ABI flag is added by hand in the browser.
+Core packs: \`dist/packs/cores/esp32/3.3.10/{esp32-esp32-esp32,esp32-esp32-esp32c3,esp32-esp32-esp32s3,esp32-esp32-esp32c6}/cb661e7bf54c/pack.tar.br\`;
+each board also publishes a pruned pack under \`dist/packs/pruned/esp32/3.3.10/\`. Classic
+archive-thins the libraries (proven byte-exact); C3/S3/C6 prune headers only, so every archive
+stays byte-identical to the full pack and the link output cannot change. The worker loads the
+pruned pack first and only retries with the full pack when the build fails on content the pruner
+omitted (marked \`fallback:true\`). Auxiliary packs are rebuilt deterministically by
+\`node web/build-esp32-assets.mjs\`; the \`cb661e\` pack variant is the family plan whose
+droppedFlags already remove the four GCC-only Xtensa flags, so no ABI flag is added by hand in
+the browser.
 
 ## Timings
 
@@ -251,7 +287,9 @@ Xtensa flags, so no ABI flag is added by hand in the browser.
 | ESP32 classic cold (9.3 MB pruned pack + VFS + compile + link) | ${timing.classicCold ? timing.classicCold.result.totalMs : 'n/a'} ms | ${timing.classicCold?.wallMs ?? 'n/a'} ms |
 | ESP32 classic unchanged (0 compiles) | ${timing.classicWarm ? timing.classicWarm.result.totalMs : 'n/a'} ms | ${timing.classicWarm?.wallMs ?? 'n/a'} ms |
 | ESP32 classic edit + Run | ${timing.classicEdit ? timing.classicEdit.result.totalMs : 'n/a'} ms | ${timing.classicEdit?.wallMs ?? 'n/a'} ms |
-| ESP32-C3 cold (27.5 MB pack, module cached) | ${timing.c3Cold ? timing.c3Cold.result.totalMs : 'n/a'} ms | ${timing.c3Cold?.wallMs ?? 'n/a'} ms |
+| ESP32-C3 cold (17.9 MB header-only pruned pack, module cached) | ${timing.c3Cold ? timing.c3Cold.result.totalMs : 'n/a'} ms | ${timing.c3Cold?.wallMs ?? 'n/a'} ms |
+| ESP32-S3 cold (13.8 MB header-only pruned pack, module cached) | ${timing.s3Cold ? timing.s3Cold.result.totalMs : 'n/a'} ms | ${timing.s3Cold?.wallMs ?? 'n/a'} ms |
+| ESP32-C6 cold (18.5 MB header-only pruned pack, module cached) | ${timing.c6Cold ? timing.c6Cold.result.totalMs : 'n/a'} ms | ${timing.c6Cold?.wallMs ?? 'n/a'} ms |
 
 Cold classic breakdown: clang.wasm download ${timing.classicCold?.result?.cache?.moduleDownloadMs ?? 'n/a'} ms,
 \`WebAssembly.compileStreaming\` ${timing.classicCold?.result?.cache?.moduleCompileMs ?? 'n/a'} ms;
@@ -266,6 +304,8 @@ Step times: ${(timing.classicCold?.result?.steps ?? []).map(s => `${s.name} ${s.
 | ESP32 classic (Xtensa LX6) | ${art(timing.classicCold)} | 94 (EM_XTENSA) |
 | ESP32 classic (edited source) | ${art(timing.classicEdit)} | 94 |
 | ESP32-C3 (RISC-V) | ${art(timing.c3Cold)} | 243 (EM_RISCV) |
+| ESP32-S3 (Xtensa LX7) | ${art(timing.s3Cold)} | 94 (EM_XTENSA) |
+| ESP32-C6 (RISC-V) | ${art(timing.c6Cold)} | 243 (EM_RISCV) |
 
 ## Assertions
 
@@ -275,7 +315,7 @@ ${rows}
 
 Total: **${pass}/${checks.length} passed, ${failed} failed**.
 Console errors: ${consoleErrors.length}; page errors: ${pageErrors.length}.
-clang.wasm network requests: ${wasmRequests.length} (1 cold, 0 warm/edit/C3).
+clang.wasm network requests: ${wasmRequests.length} (1 cold, 0 warm/edit/C3/S3/C6).
 Pack requests: ${packRequests.length}.
 
 ## Packaging parity

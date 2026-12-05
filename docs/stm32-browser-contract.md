@@ -5,7 +5,7 @@ pack**. It is not a browser build result. It makes no L1/L2 claim and flips no
 `ready` flag. The blocker recorded in main `web/BIGFIRMWARE.md` (plan with no
 `steps[]` and absolute host includes) is resolved by the pack at
 `dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br`
-(sha `189bf4252a98e491e3a29f55c0020de6c34b4c9a963efd1ae84f4f0727bf9741`,
+(sha `8ed7121555716d366c58aaf44d4ebe19044aa05d8814fb90438f0fc21e0a5422`,
 flagsHash `5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377`).
 
 ## 1. Mount the pack into the WASI VFS

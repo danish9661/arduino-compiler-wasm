@@ -216,8 +216,9 @@ function omissionEvidence(failure, meta) {
  * compiled objects from their unmodified source files.
  */
 async function planBuild(ctx, state, cfg, corePacks, libPacks) {
-  const pruned = cfg.packs.find((p) => p.kind === 'pruned');
-  const plan = (pruned && corePacks[1]) ? corePacks[1].plan : corePacks[0].plan;
+  // A pruned pack is a byte-identical copy of the full pack's plan.json, so the
+  // plan comes from whichever core pack this attempt loaded (pruned or full).
+  const plan = corePacks[0].plan;
   if (!Array.isArray(plan.steps) || plan.steps.length === 0) {
     throw new Error(`${cfg.fqbn}: plan has no steps[]; refusing to invent argv`);
   }
@@ -380,14 +381,15 @@ export function makeFullBuilder(ctx) {
       return;
     }
 
-    // ESP32 ships a pruned core pack next to the full one. Load ONLY the pruned
-    // pack first: fetching both keeps both decompressed tars resident and
-    // defeats the RAM reduction. A sketch that needs content the pruner omitted
-    // fails loudly by name; this then retries ONCE with the full pack and marks
-    // fallback:true. WASI preview1 is synchronous, so a lazy mid-compile fetch
-    // is impossible: fallback is a whole-build retry, never a silent build.
+    // Every family that ships a pruned core pack next to the full one loads
+    // ONLY the pruned pack first: fetching both keeps both decompressed tars
+    // resident and defeats the RAM reduction. A sketch that needs content the
+    // pruner omitted fails loudly by name; this then retries ONCE with the full
+    // pack and marks fallback:true. WASI preview1 is synchronous, so a lazy
+    // mid-compile fetch is impossible: fallback is a whole-build retry, never a
+    // silent build.
     const allSpecs = cfg.packs;
-    const prunedSpecs = cfg.family === 'esp32' ? allSpecs.filter((p) => p.kind === 'pruned') : [];
+    const prunedSpecs = allSpecs.filter((p) => p.kind === 'pruned');
     const fullSpecs = allSpecs.filter((p) => p.kind !== 'pruned');
     const attempts = prunedSpecs.length ? [prunedSpecs, fullSpecs] : [allSpecs];
 
@@ -415,11 +417,10 @@ export function makeFullBuilder(ctx) {
         ctx.module = module;
         const { files: vfs, meta: fsMeta } = fsResult;
         state.files = new Map(vfs);
-        // The pruned core pack is only a faster first fetch; the full core pack
-        // is mounted LAST so its superset of real pico-sdk archives (e.g. the
-        // i2c objects in libpico.a) wins instead of being shadowed by the pruned
-        // copy. Both packs carry byte-identical plan.json.
-        for (const p of [...corePacks].reverse()) mount(state, p);
+        // A pruned attempt loads only the pruned pack; a full attempt loads only
+        // the full pack. Mount library packs afterwards so their objects/headers
+        // win over the core pack, exactly like the full-pack path.
+        for (const p of corePacks) mount(state, p);
         for (const p of libPacks) mount(state, p);
         // Servo's upstream header asks for avr/ServoTimers.h while the pack is flat.
         if (state.files.has('/include/Servo/ServoTimers.h')) {
@@ -553,7 +554,7 @@ export function makeFullBuilder(ctx) {
         prunedBytes: pruned?.stats?.compressedBytes ?? null,
       };
       ctx.progress(id, 'fallback',
-        `pruned ESP32 pack omitted ${evidence.hits[0] ?? 'content'}; retrying with the full core pack`, 50);
+        `pruned ${cfg.family} pack omitted ${evidence.hits[0] ?? 'content'}; retrying with the full core pack`, 50);
     }
 
     const result = outcome.result;

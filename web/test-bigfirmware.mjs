@@ -146,7 +146,9 @@ try {
     !failed.result.ok && stderrCount > 0 && !artifactVisible,
     (failed.result.error?.stderr ?? '').trim().slice(0, 110).replace(/\n/g, ' | '));
 
-  // RP2040 Pico: real full + pruned core packs, core-only blink.
+  // RP2040 Pico: pruned core pack first, core-only blink. The pruned pack is
+  // header-only (archives byte-identical), so the ELF below is the same one the
+  // full pack produced before pruned-first shipping.
   await page.selectOption('#fqbn', 'rp2040:rp2040:rpipico');
   await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
   await page.selectOption('#example', 'rp2040-blink');
@@ -159,12 +161,15 @@ try {
   const beforeRpWasm = wasmRequests.length, beforeRpPacks = packRequests.length;
   r = await runBuild(page, 5);
   timing.rpCold = r;
-  check('RP2040 Pico blink built from real core packs',
+  check('RP2040 Pico blink built from real pruned core pack',
     r.result.ok && r.result.artifact?.size > 100000 && r.result.artifact.magic === '7f454c46'
-    && r.result.packs?.length === 2,
-    `${r.result.artifact?.size} B · sha ${r.result.artifact?.sha256?.slice(0, 12)}… · ${r.result.totalMs} ms worker / ${r.wallMs} ms wall`);
-  check('RP2040 uses cached module and fetches 2 new packs',
-    wasmRequests.length === beforeRpWasm && packRequests.length === beforeRpPacks + 2,
+    && r.result.artifact?.sha256 === '978b05dff5caf4d4866e5f5d137d2428ee760941255dde41c429d73758b2001d'
+    && r.result.packs?.length === 1
+    && r.result.packs[0]?.compressedBytes === 9956478
+    && !r.result.fallback,
+    `${r.result.artifact?.size} B · sha ${r.result.artifact?.sha256?.slice(0, 12)}… · pruned pack ${r.result.packs?.[0]?.compressedBytes} B · fallback=${!!r.result.fallback} · ${r.result.totalMs} ms worker / ${r.wallMs} ms wall`);
+  check('RP2040 uses cached module and fetches 1 new pruned pack (no full pack)',
+    wasmRequests.length === beforeRpWasm && packRequests.length === beforeRpPacks + 1,
     `wasm=${wasmRequests.length} packs=${packRequests.length}`);
   check('RP2040 compile + link via plan argv',
     r.result.steps.some(s => s.tool === 'clang' && s.exit === 0)
@@ -175,7 +180,7 @@ try {
   timing.rpWarm = r;
   check('RP2040 warm run = 0 compile steps, 0 requests',
     (await page.textContent('#cache-steps')).trim() === '0'
-    && wasmRequests.length === beforeRpWasm && packRequests.length === beforeRpPacks + 2,
+    && wasmRequests.length === beforeRpWasm && packRequests.length === beforeRpPacks + 1,
     `${r.result.totalMs} ms worker / ${r.wallMs} ms wall`);
 
   await page.fill('#source', rpSource.replace('delay(20);', 'delay(25);'));
@@ -252,17 +257,20 @@ ${rows}
 Total: **${pass}/${checks.length} passed, ${fail} failed**. Screenshots: \`${SHOT}\` (AVR),
 \`/tmp/opencode/frontend-rp2040.png\` (RP2040).
 Console errors: ${consoleErrors.length}; page errors: ${pageErrors.length}.
-clang.wasm requests: ${wasmRequests.length} (1 cold, 0 warm/edit); pack requests: ${packRequests.length} (9 AVR + 2 RP2040, 0 on any warm/edit).
+clang.wasm requests: ${wasmRequests.length} (1 cold, 0 warm/edit); pack requests: ${packRequests.length} (9 AVR + 1 RP2040 pruned, 0 on any warm/edit).
 
 ## Other families
 
-- **RP2040 Pico — built in browser.** Real full pack (15,024,583 B, headers) + pruned pack
-  (2,033,897 B, transformed linker script + plan) from main dist/packs; the plan's own includes,
-  defines, directObjects and libraries drove clang/lld. Core-only blink: the main lane has no
-  RP2040 library packs, so no 6-library claim. No boot2/UF2 packaging, no engine run, no L2/ready.
+- **RP2040 Pico — built in browser from its pruned pack.** The header-only pruned pack
+  (9,956,478 B; archives byte-identical to the 15,760,329 B full pack) loaded alone with no
+  full-pack request and no fallback; the blink ELF
+  \`978b05dff5caf4d4866e5f5d137d2428ee760941255dde41c429d73758b2001d\` is the same artifact the
+  full pack produced. The plan's own includes, defines, directObjects and libraries drove
+  clang/lld. Core-only blink: the main lane has no RP2040 library packs, so no 6-library claim.
+  No boot2/UF2 packaging, no engine run, no L2/ready.
 - **STM32 F1 (Blue Pill) — RESOLVED by the STM32 lane and built in browser.**
   The earlier blocker (plan with no steps[] and absolute host includes) is gone in the regenerated
-  pack (3,373,789 B, sha 189bf425…, flagsHash 5509950b…). See STM32-BROWSER.md for the measured
+  pack (3,373,834 B, sha 8ed71215…, flagsHash 5509950b…). See STM32-BROWSER.md for the measured
   F1 canary ELF, cold/warm/edit timings, exact plan-steps argv and the honest objcopy warning.
   No engine run, L2 or ready claim.
 `;

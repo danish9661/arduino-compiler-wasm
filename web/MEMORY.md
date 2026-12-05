@@ -52,6 +52,34 @@ Every run produced the same firmware bytes: ELF `13,006,844 B`
 console errors. The fallback path keeps both packs resident for one retry; that
 worst case is not measured here.
 
+## Pruned packs for every board
+
+Every FQBN with a core pack now ships a pruned pack next to it and loads the
+pruned pack **first**. AVR, STM32, RP2040 and ESP32 C3/S3/C6 prune headers only
+(every archive stays byte-identical); the ESP32 classic pack additionally thins
+archives, which was proven byte-exact for that pack only.
+
+| Board | Full pack | Pruned pack | Saved |
+|---|---:|---:|---:|
+| AVR Uno | 950,205 | 209,336 | 78.0% |
+| AVR Nano | 951,384 | 210,245 | 77.9% |
+| AVR Mega | 960,675 | 218,811 | 77.2% |
+| AVR Leonardo | 968,415 | 227,373 | 76.5% |
+| STM32 GenF1 | 3,373,834 | 2,263,519 | 32.9% |
+| RP2040 Pico | 15,760,329 | 9,956,478 | 36.8% |
+| RP2040 Pico W | 15,896,094 | 9,991,608 | 37.1% |
+| RP2040 Pico 2 | 15,981,844 | 10,035,518 | 37.2% |
+| ESP32 classic | 25,273,382 | 9,349,548 | 63.0% |
+| ESP32-C3 | 27,451,665 | 17,884,320 | 34.9% |
+| ESP32-S3 | 22,215,358 | 13,809,008 | 37.8% |
+| ESP32-C6 | 28,616,979 | 18,547,552 | 35.2% |
+
+Exactness was proven per family: `packs/pack-build.mjs` compares full vs pruned
+object, ELF and packaged bytes offline for AVR/STM32/RP2040, and
+`web/test-esp32-browser.mjs` proves C3/S3/C6 produce the full pack's exact ELF
+(`b55b81f5…`, `e69f1b84…`, `5fee2430…`) while fetching only the pruned pack.
+AVR and STM32 are also built from the pruned pack in the browser suites.
+
 ## What was holding the memory
 
 Instrumenting the WASI host on the baseline build showed:
@@ -106,10 +134,10 @@ measurable memory win.
 
 | Suite | Result |
 |---|---|
-| ESP32 browser (classic + C3) | 21/21 |
+| ESP32 browser (classic + C3/S3/C6) | 29/29 |
 | Full firmware UI | 71/71 |
-| Browser UI | 20/20 |
-| STM32 browser | 13/13 |
+| Browser UI (AVR pruned) | 20/20 |
+| STM32 browser (pruned-first) | 13/13 |
 | Multifile | 14/14 |
 | Big firmware | 20/20 |
 

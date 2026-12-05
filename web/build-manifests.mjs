@@ -91,14 +91,19 @@ function addPack(file, kind, key, fqbnOverride) {
 }
 
 // AVR / RP2040 / STM32 core packs: plan.fqbn is authoritative.
+function coreKeyForDir(dir) {
+  if (dir.startsWith('STMicroelectronics')) return 'stm32-f1';
+  if (dir.startsWith('arduino-avr-')) {
+    return `avr-${dir.slice('arduino-avr-'.length).replace(/-cpu-.*$/, '')}`;
+  }
+  if (dir.startsWith('esp32-esp32-')) return dir;
+  return dir.replace(/^rp2040-rp2040-/, 'rp2040-');
+}
 for (const f of coreFiles) {
   if (f.includes('/esp32/')) continue;
   const parts = rel(f).split('/');
   const dir = parts[parts.length - 3];
-  const key = dir.startsWith('STMicroelectronics') ? 'stm32-f1'
-    : dir.startsWith('arduino-avr-') ? `avr-${dir.slice('arduino-avr-'.length).replace(/-cpu-.*$/, '').replace('leonardo', 'leonardo')}`
-      : dir.replace(/^rp2040-rp2040-/, 'rp2040-');
-  addPack(f, 'core', key);
+  addPack(f, 'core', coreKeyForDir(dir));
 }
 // ESP32 core packs: fqbn comes from the directory name (the pack plan carries a
 // targets[] map, not a single fqbn). The cb661e flagsHash is the one the worker
@@ -117,8 +122,7 @@ for (const f of coreFiles.filter((f) => f.includes('/esp32/'))) {
 for (const f of prunedFiles) {
   const parts = rel(f).split('/');
   const dir = parts[parts.length - 3];
-  const key = `${dir.replace(/^rp2040-rp2040-/, 'rp2040-')}-pruned`;
-  addPack(f, 'pruned', key);
+  addPack(f, 'pruned', `${coreKeyForDir(dir)}-pruned`);
 }
 
 // ---- real library packs ----------------------------------------------------
