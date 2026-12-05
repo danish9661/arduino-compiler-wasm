@@ -7,8 +7,10 @@ simulator evidence.
 ## 1. FQBN registry (14 boards)
 
 Source: `data/fqbns.json` (`fqbnCount: 14`, `canonicalLibraryCount: 100`,
-`totalLibraryRows: 1400`, `totalPackedRows: 983`). Each FQBN has a 100-row library
-manifest; the "packed" column counts rows with a real hash-pinned library pack.
+`totalLibraryRows: 1400`, `totalPackedRows: 983`, `totalExtensionRows: 8`). Each FQBN has a
+100-row library manifest; the "packed" column counts rows with a real hash-pinned library
+pack. The four ESP32 boards additionally carry 2 extension rows each (NimBLE-Arduino,
+ESP32 HID Keyboard), kept outside `rows` so the canonical 100-row counts stay exact.
 
 | # | FQBN | Family / board | Core version | Core pack bytes | Library rows (packed / installable / n-a) |
 |---:|---|---|---|---:|---|

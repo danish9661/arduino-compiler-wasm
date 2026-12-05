@@ -32,8 +32,27 @@ L2 or `ready` evidence.
   status, never silently dropped);
 - `not-applicable-to-family` — the library does not apply to this board family.
 
-Totals from the registry: **1,400 rows** (14 × 100) and **983 packed rows**. The browser UI
+Totals from the registry: **1,400 canonical rows** (14 × 100), **983 canonical packed rows**,
+plus **8 ESP32 extension rows** (2 libraries × 4 boards) described below. The browser UI
 shows these rows; selecting a library mounts that library's pinned pack into the build.
+
+### Family extensions (ESP32 BLE / HID)
+
+The canonical list stays exactly 100 names. Two libraries that the ESP32 family needs but
+the canonical list cannot express are carried in an optional `extensions` array on the four
+ESP32 per-FQBN manifests, after the canonical rows:
+
+- **NimBLE-Arduino 2.6.0** — lightweight BLE stack; also provides BLE HID through
+  `NimBLEHIDDevice.h`;
+- **ESP32 HID Keyboard 1.0.1** — standalone BLE HID keyboard via `BleKeyboard.h`.
+
+`extensions` rows carry `"extension": true` and ranks 101–102; `rows`, `count` and `counts`
+still describe the canonical 100, so every existing 100-row invariant keeps its meaning.
+`extensionCount`/`extensionCounts` describe the additions, and `data/fqbns.json` records
+`libraryManifestExtensionCounts`, `libraryManifestTotalRows` and `totalExtensionRows`.
+`packs/esp32-extensions.mjs --check` re-opens every extension pack, re-verifies size/sha256
+and the embedded `meta`/plan before anything is claimed.
+
 
 ### Core libraries are built in
 
@@ -65,8 +84,9 @@ upload a ZIP. The runner receives the result as `cfg.libs` (manifest-backed pack
 ### Generated catalog and engine API
 
 `packs/build-library-index.mjs` turns the real per-FQBN manifests into
-`libraries/index.json`: **983 packed entries, 983 unique libraries, 983 verified pack
-files, 14 FQBNs / 1,400 rows**. The generator re-opens every pack file, recomputes its size
+`libraries/index.json`: **991 packed entries, 991 unique libraries, 991 verified pack
+files, 14 FQBNs / 1,400 canonical rows + 8 extension rows** (`counts.extensionRows`). The
+generator re-opens every pack file, recomputes its size
 and sha256, and refuses to write an index if any packed row is missing or changed;
 `node packs/build-library-index.mjs --check` fails when the committed file is stale. The
 Pages workflow runs `--check` and publishes the catalog at `/libraries/index.json`, the
@@ -75,8 +95,8 @@ policy at `/data/core-libraries.json`, and the engine modules at `/src/engine/*.
 covers every packed manifest row exactly once.
 
 The UI passes this catalog to `createEngine()`. The ZIP manifest's catalog tier resolves
-`Name@version` only from the current board's catalog rows (80/80 packed rows on Uno, 75/75
-on each ESP32, 77/77 on each RP2040). It deliberately does **not** read the legacy
+`Name@version` only from the current board's catalog rows (80/80 packed rows on Uno,
+75–77 on ESP32 including its 2 extensions, 77/77 on each RP2040). It deliberately does **not** read the legacy
 family-level `web/libraries.json`: that file is a version-pin document for the pack
 builders and lags the per-FQBN manifests, so using it for resolution made real packed
 libraries refuse with `E_CATALOG_MISS` (0/75 on ESP32). A missing catalog is a named

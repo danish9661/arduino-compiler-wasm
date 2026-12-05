@@ -230,6 +230,7 @@ test('libraries/index.json covers every packed manifest row exactly once', () =>
   assert.equal(index.schema, 1);
   assert.equal(index.counts.fqbns, 14);
   assert.equal(index.counts.rows, 1400);
+  assert.equal(index.counts.extensionRows, 8);
   assert.equal(index.entries.length, index.counts.packed);
 
   const byId = new Map(index.entries.map((e) => [e.id, e]));
@@ -237,7 +238,7 @@ test('libraries/index.json covers every packed manifest row exactly once', () =>
   for (const board of registry.fqbns) {
     const manifest = readJSON(board.libraryManifest);
     assert.equal(manifest.count, 100);
-    for (const row of manifest.rows) {
+    for (const row of [...manifest.rows, ...(manifest.extensions ?? [])]) {
       if (row.status !== 'packed') continue;
       packed++;
       const entry = byId.get(`${board.fqbn}/${row.name}@${row.pack.version ?? ''}`);

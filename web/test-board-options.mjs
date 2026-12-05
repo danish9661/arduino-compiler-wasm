@@ -141,7 +141,7 @@ try {
 
   // --- ESP32 flash size changes argv, image metadata and cache key -----------
   await page.selectOption('#fqbn', 'esp32:esp32:esp32');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
+  await page.waitForFunction(() => window.__fullLibraryRows?.length === 102);
   await page.selectOption('#example', 'esp32-canary');
   let before = await page.evaluate(() => window.__fullBuildCount || 0);
   await page.click('#build-firmware');

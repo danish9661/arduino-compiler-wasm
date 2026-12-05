@@ -422,9 +422,11 @@ function renderOptions() {
 
 // ---- library manager ---------------------------------------------------------
 
-/** Load the board's canonical 100-row manifest from read-only main. No row is
- *  invented, reordered or padded: the manifest is evaluation data, not a
- *  download queue. Only `packed` rows are selectable for the build. */
+/** Load the board's canonical 100-row manifest from read-only main, plus the
+ *  optional family-specific `extensions` array (real packed libraries that are
+ *  not part of the canonical 100). No row is invented, reordered or padded: the
+ *  manifest is evaluation data, not a download queue. Only `packed` rows are
+ *  selectable for the build. */
 async function loadLibraryManifest(nextBoard) {
   const res = await fetch(assetUrl(nextBoard.libraryManifest));
   if (!res.ok) throw new Error(`library manifest fetch failed: ${nextBoard.libraryManifest}`);
@@ -432,11 +434,21 @@ async function loadLibraryManifest(nextBoard) {
   if (manifest.fqbn !== nextBoard.fqbn || manifest.count !== 100 || manifest.rows?.length !== 100) {
     throw new Error(`invalid 100-row manifest for ${nextBoard.fqbn}`);
   }
+  const extensions = manifest.extensions ?? [];
+  if (!Array.isArray(extensions)
+    || (manifest.extensionCount !== undefined && manifest.extensionCount !== extensions.length)
+    || extensions.some((r) => r?.extension !== true)) {
+    throw new Error(`invalid extension rows for ${nextBoard.fqbn}`);
+  }
   // Core-library policy is data (data/core-libraries.json). The pure engine
   // resolver normalises each row and decides `builtin`; the UI only renders.
-  libraryRows = manifest.rows.map((r) => normalizeLibraryRow(r, corePolicy));
-  libraryCounts = manifest.counts;
+  libraryRows = [...manifest.rows, ...extensions].map((r) => normalizeLibraryRow(r, corePolicy));
+  libraryCounts = { ...manifest.counts };
+  for (const row of extensions) {
+    libraryCounts[row.status] = (libraryCounts[row.status] ?? 0) + 1;
+  }
   window.__fullLibraryRows = libraryRows;
+  window.__fullLibraryExtensions = extensions;
   window.__fullLibraryCounts = libraryCounts;
   window.__fullLibraryManifestPath = nextBoard.libraryManifest;
   window.__fullBuiltinLibs = libraryRows.filter((r) => r.builtin).map(libKey);

@@ -24,19 +24,19 @@ const SHOT = '/tmp/opencode/pruned-fallback.png';
 
 const BOARDS = [
   {
-    fqbn: 'arduino:avr:uno', family: 'avr', machine: 83,
+    fqbn: 'arduino:avr:uno', family: 'avr', machine: 83, libraryRows: 100,
     header: 'Client.h', omitted: 'include/core/Client.h', prunedKey: 'avr-uno-pruned',
   },
   {
-    fqbn: 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8', family: 'stm32', machine: 40,
+    fqbn: 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8', family: 'stm32', machine: 40, libraryRows: 100,
     header: 'dtostrf.h', omitted: 'include/1/dtostrf.h', prunedKey: 'stm32-f1-pruned',
   },
   {
-    fqbn: 'rp2040:rp2040:rpipico', family: 'rp2040', machine: 40,
+    fqbn: 'rp2040:rp2040:rpipico', family: 'rp2040', machine: 40, libraryRows: 100,
     header: 'Updater_Signing.h', omitted: 'include/build-core/Updater_Signing.h', prunedKey: 'rp2040-rpipico-pruned',
   },
   {
-    fqbn: 'esp32:esp32:esp32', family: 'esp32', machine: 94,
+    fqbn: 'esp32:esp32:esp32', family: 'esp32', machine: 94, libraryRows: 102,
     header: 'esp_app_trace.h', omitted: 'inc/idf/app_trace/include/esp_app_trace.h', prunedKey: 'esp32-esp32-esp32-pruned',
   },
 ].filter((b) => !process.env.ONLY || b.family === process.env.ONLY);
@@ -114,7 +114,7 @@ try {
   for (const b of BOARDS) {
     console.log(`\n## ${b.fqbn}`);
     await page.selectOption('#fqbn', b.fqbn);
-    await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
+    await page.waitForFunction((n) => window.__fullLibraryRows?.length === n, b.libraryRows);
     // A fresh source that needs one header the pruned pack omitted.
     await page.evaluate(({ header }) => window.__fullSetTabs([
       { name: 'sketch.ino', source: `#include <${header}>\nvoid setup() {}\nvoid loop() {}\n` },

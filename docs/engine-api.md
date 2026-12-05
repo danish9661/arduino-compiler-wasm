@@ -15,8 +15,8 @@ never fabricates an artifact, a pack, a hash or a `ready` state.
 | `data/fqbns.json` | 14-FQBN registry: core pack (repoPath/bytes/sha256/flagsHash), library manifest, limits. |
 | `web/board-runtime.json` | Runtime overlay: label, mode, demo, pruned packs, aux packs, limits, note. |
 | `data/core-libraries.json` | Built-in policy: EEPROM/SPI/Wire/SoftwareSerial, `onInclude`, auto-add list, `defaultMode: "auto"`. |
-| `data/fqbns/<slug>/libraries.json` | Exactly 100 honest rows per FQBN; the source of truth. |
-| `libraries/index.json` | Generated catalog of the 983 packed rows. `node packs/build-library-index.mjs --check` fails when stale. |
+| `data/fqbns/<slug>/libraries.json` | Exactly 100 canonical rows per FQBN, plus optional ESP32 `extensions` (rank 101+). The source of truth. |
+| `libraries/index.json` | Generated catalog of the 991 packed rows (983 canonical + 8 ESP32 extension entries). `node packs/build-library-index.mjs --check` fails when stale. |
 
 The catalog generator re-opens every packed pack file and re-checks its size and sha256
 before writing. It does not invent a row for `installable-not-packed` or
@@ -128,10 +128,10 @@ npm run test:engine
 ```
 
 36 checks: policy/catalog (`engine-libraries`), boards/request/compile boundary
-(`engine-api`), and the real 14-board registry + 983-entry catalog
+(`engine-api`), and the real 14-board registry + 991-entry catalog
 (`engine-real-data`). The full UI suite (`node web/test-full-ui.mjs`) exercises the same
 engine through the browser — `engine.boards()`, `engine.resolve()` and
-`engine.compile()` — and was 70/70 when this API landed.
+`engine.compile()` — and was 71/71 when this API landed.
 
 ## License
 

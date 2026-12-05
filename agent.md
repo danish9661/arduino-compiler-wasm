@@ -187,7 +187,7 @@ A slice is done only when the report contains:
 | Plan | v1 written (2026-11-02); final SSD1306 browser evidence in `plan.md` Appendix D |
 | `clang.wasm` | hash-pinned reference toolchain (NOT our build) served from static cache |
 | Core packs | 14 FQBNs; RP2040/STM32/ESP32 real immutable packs with provenance |
-| Library packs | 983 verified rows across 14 FQBN manifests; 100 rows per FQBN |
+| Library packs | 991 verified rows (983 canonical + 8 ESP32 extensions) across 14 FQBN manifests; 100 canonical rows per FQBN |
 | Runtime (`src/compile/`) | TypeScript host glue + browser worker; no Rust |
 | Eval harness | `node eval/m0/verify-all.mjs` — **58/58 suites passed** (`eval/m0/VERIFY.md`) |
 | Backend compile route | no runtime compile server; all toolchain/packs are hash-pinned static assets |

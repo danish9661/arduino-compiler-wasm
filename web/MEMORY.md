@@ -80,6 +80,18 @@ object, ELF and packaged bytes offline for AVR/STM32/RP2040, and
 (`b55b81f5…`, `e69f1b84…`, `5fee2430…`) while fetching only the pruned pack.
 AVR and STM32 are also built from the pruned pack in the browser suites.
 
+## ESP32 library extensions
+
+The four ESP32 manifests carry two family-specific extension libraries after the
+canonical 100 rows: **NimBLE-Arduino 2.6.0** (1,339,929 B classic / 1,332,050 B S3 /
+1,577,321 B C3 / 1,549,838 B C6) and **ESP32 HID Keyboard 1.0.1** (18,354 / 18,143 /
+22,541 / 22,594 B). They are ordinary library packs, mounted only when selected, so
+they do not change the core-pack memory measurements above; `libraries/index.json`
+now lists **991 packed entries** (983 canonical + 8 extension entries) and
+`counts.extensionRows = 8`. `packs/esp32-extensions.mjs --check` re-opens every
+extension pack and re-verifies size/sha256 and embedded flagsHash.
+
+
 ## What was holding the memory
 
 Instrumenting the WASI host on the baseline build showed:

@@ -65,9 +65,19 @@ fs.writeFileSync('/tmp/opencode/full-ui-valid.zip', fixtures.valid.bytes);
 // The per-FQBN manifest is the source of truth for counts; data/fqbns.json's
 // cached libraryManifestCounts and docs/fqbn-library-matrix.md are stale for
 // 10 boards (upstream regenerated manifests at 08:36 without updating them).
+// The UI also renders the optional family `extensions` after the canonical 100,
+// so the expected row/count totals include them.
+const expectedManifests = Object.fromEntries(
+  registry.fqbns.map((b) => {
+    const manifest = JSON.parse(fs.readFileSync(path.join(MAIN, b.libraryManifest), 'utf8'));
+    const extensions = manifest.extensions ?? [];
+    const counts = { ...manifest.counts };
+    for (const row of extensions) counts[row.status] = (counts[row.status] ?? 0) + 1;
+    return [b.fqbn, { counts, rows: manifest.rows.length + extensions.length }];
+  }),
+);
 const expectedManifestCounts = Object.fromEntries(
-  registry.fqbns.map((b) => [b.fqbn,
-    JSON.parse(fs.readFileSync(path.join(MAIN, b.libraryManifest), 'utf8')).counts]),
+  Object.entries(expectedManifests).map(([fqbn, m]) => [fqbn, m.counts]),
 );
 const demoNeedles = {
   'arduino:avr:uno': '#include <EEPROM.h>',
@@ -156,14 +166,15 @@ try {
       && unoPacked.every((r) => zipCatalog.versions[r.name] === r.pack.version),
     `${zipCatalog.source?.entries}/${unoPacked.length} rows · Servo ${zipCatalog.versions.Servo} · FastLED ${zipCatalog.versions.FastLED}`);
 
-  // --- every board: demo load + exactly 100 rows + honest status counts ---
+  // --- every board: demo load + canonical 100 (+ extensions) + honest counts ---
   for (const b of registry.fqbns) {
+    const wantRows = expectedManifests[b.fqbn].rows;
     await page.selectOption('#fqbn', b.fqbn);
     await page.waitForFunction((want) => window.__fullSelectedFqbn === want.fqbn
-      && window.__fullLibraryRows?.length === 100
+      && window.__fullLibraryRows?.length === want.rows
       && window.__fullLibraryManifestPath === want.manifest
-      && document.querySelectorAll('[data-testid="lib-row"]').length === 100,
-    { fqbn: b.fqbn, manifest: b.libraryManifest }, { timeout: 30000 });
+      && document.querySelectorAll('[data-testid="lib-row"]').length === want.rows,
+    { fqbn: b.fqbn, manifest: b.libraryManifest, rows: wantRows }, { timeout: 30000 });
     const state = await page.evaluate(() => ({
       rows: window.__fullLibraryRows,
       counts: window.__fullLibraryCounts,
@@ -181,10 +192,10 @@ try {
     const wantCounts = expectedManifestCounts[b.fqbn];
     const countsOk = ['packed', 'installable-not-packed', 'not-applicable-to-family']
       .every((k) => state.counts?.[k] === wantCounts[k]);
-    const statusOk = state.statuses.length === 100
+    const statusOk = state.statuses.length === wantRows
       && Object.entries(wantCounts).every(([k, n]) => state.statuses.filter((s) => s === k).length === n);
-    const rowsOk = state.rows.length === 100 && state.domRows === 100
-      && state.rows[0].rank === 1 && state.rows[99].rank === 100
+    const rowsOk = state.rows.length === wantRows && state.domRows === wantRows
+      && state.rows[0].rank === 1 && state.rows[wantRows - 1].rank === wantRows
       && state.rows[0].name === manifest.rows[0].name
       && state.rows[99].name === manifest.rows[99].name
       && state.manifestPath === b.libraryManifest;
@@ -193,7 +204,7 @@ try {
       && state.flags === b.corePack.flagsHash && state.bytes.includes(b.corePack.bytes.toLocaleString()));
     perFqbn.push({ fqbn: b.fqbn, rows: state.rows.length, domRows: state.domRows,
       counts: state.counts, demo: state.example });
-    check(`${b.fqbn}: 100 rows, canonical order & status counts`,
+    check(`${b.fqbn}: canonical 100 + extensions, canonical order & status counts`,
       rowsOk && countsOk && statusOk,
       `${state.domRows} rows · packed ${state.counts?.packed} · not-packed ${state.counts?.['installable-not-packed']} · not-applicable ${state.counts?.['not-applicable-to-family']}`);
     check(`${b.fqbn}: demo sketch loaded + core pack detail`, demoOk && packOk,
@@ -212,8 +223,8 @@ try {
       const builtinsChecked = await page.locator(
         '[data-testid="lib-row"][data-builtin="true"] input[type=checkbox]').evaluateAll(
         (els) => els.filter((e) => e.checked && e.disabled).length);
-      check(`${b.fqbn}: all 100 rows visible, built-ins locked, other disabled rows cannot be selected`,
-        nDisabled === 100 - state.counts.packed
+      check(`${b.fqbn}: all rows visible, built-ins locked, other disabled rows cannot be selected`,
+        nDisabled === wantRows - state.counts.packed
           && builtinCount > 0 && builtinsChecked === builtinCount && stillOff,
         `${state.domRows} rows · ${builtinCount} built-in locked · ${nDisabled} other disabled · packed ${state.counts.packed}`);
     }

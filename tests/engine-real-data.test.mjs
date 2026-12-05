@@ -36,14 +36,14 @@ test('real data: 14 boards with unique FQBNs and honest pack status', () => {
   }
 });
 
-test('real data: catalog exposes 983 packed rows in rank order', () => {
+test('real data: catalog exposes 991 packed rows in rank order', () => {
   const engine = createEngine({ registry, overlay, policy, catalog });
-  assert.equal(engine.libraries.stats().entries, 983);
-  assert.equal(engine.libraries.list().length, 983);
+  assert.equal(engine.libraries.stats().entries, 991);
+  assert.equal(engine.libraries.list().length, 991);
   for (const board of engine.boards()) {
     const rows = engine.libraries.rowsFor(board.fqbn);
     const manifest = readJSON(board.libraryManifest);
-    const packed = manifest.rows.filter((r) => r.status === 'packed');
+    const packed = [...manifest.rows, ...(manifest.extensions ?? [])].filter((r) => r.status === 'packed');
     assert.equal(rows.length, packed.length, `${board.fqbn} packed rows`);
     assert.deepEqual(rows.map((r) => r.rank), packed.map((r) => r.rank).sort((a, b) => a - b));
     assert.equal(rows.every((r) => r.status === 'packed' && r.sha256.length === 64), true);

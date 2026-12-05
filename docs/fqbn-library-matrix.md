@@ -12,6 +12,10 @@ Evaluation data, generated from **real artifacts in read-only main** (`data/top-
   `data/top-100-libraries.json` names **in the same order**. Ranks 1–50 are the old top-50 list.
 - The first 14 FQBN rows are not padded: an absent pack is reported as an honest status, never
   as a fabricated pack, and never as a missing row.
+- The four ESP32 manifests additionally carry an optional `extensions` array (ranks 101–102:
+  NimBLE-Arduino and ESP32 HID Keyboard). It is real packed data kept **outside** `rows`, so
+  `count`/`counts` and every 100-row invariant below are unchanged; see
+  `packs/esp32-extensions.mjs --check`.
 
 ## Status vocabulary
 

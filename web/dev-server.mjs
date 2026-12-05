@@ -131,7 +131,7 @@ for (const b of FQBN_REGISTRY.fqbns) {
   const manifestPath = path.join(MAIN, b.libraryManifest);
   if (fs.existsSync(manifestPath)) {
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-    for (const row of manifest.rows ?? []) {
+    for (const row of [...(manifest.rows ?? []), ...(manifest.extensions ?? [])]) {
       const repoPath = row.pack?.repoPath ?? row.pack?.path;
       if (row.status === 'packed' && repoPath) {
         MAIN_PACKS.set(repoPath, {

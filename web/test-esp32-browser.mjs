@@ -121,7 +121,7 @@ try {
 
   // 1. Cold ESP32 classic build.
   await page.selectOption('#fqbn', 'esp32:esp32:esp32');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
+  await page.waitForFunction(() => window.__fullLibraryRows?.length === 102);
   await page.selectOption('#example', 'esp32-canary');
   timing.classicCold = await runBuild(page, 1);
   const cc = timing.classicCold.result;
@@ -191,7 +191,7 @@ try {
     const chip = b.fqbn.split(':').pop();
     const prunedKey = `esp32-esp32-${chip}-pruned`;
     await page.selectOption('#fqbn', b.fqbn);
-    await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
+    await page.waitForFunction(() => window.__fullLibraryRows?.length === 102);
     await page.waitForFunction(() => [...document.querySelectorAll('#example option')]
       .some((o) => o.value === 'esp32-canary'), null, { timeout: 30000 });
     await page.selectOption('#example', 'esp32-canary');
