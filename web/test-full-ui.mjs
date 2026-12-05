@@ -384,7 +384,7 @@ const failed = checks.length - pass;
 const rows = checks.map((c) => `| ${c.ok ? 'PASS' : 'FAIL'} | ${c.name} | ${c.detail.replace(/\|/g, '\\|').replace(/\n/g, ' ')} |`).join('\n');
 const boardRows = perFqbn.map((r) => `| \`${r.fqbn}\` | ${r.rows} | ${r.counts?.packed} | ${r.counts?.['installable-not-packed']} | ${r.counts?.['not-applicable-to-family']} | ${r.demo} |`).join('\n');
 const report = `# Full firmware UI — Playwright acceptance\n\nGenerated ${new Date().toISOString()} · \`node web/test-full-ui.mjs\` · Chrome \`${CHROME}\`.\n\n`
-  + `Registry: read-only main \`data/fqbns.json\` (14 FQBNs, 1400 rows, 64 packed). Each board's library table is its own 100-row \`data/fqbns/<slug>/libraries.json\`.\n\n`
+  + `Registry: read-only main \`data/fqbns.json\` (14 FQBNs, 1400 canonical rows + 8 ESP32 extension rows). Each board's library table is its own 100-row \`data/fqbns/<slug>/libraries.json\`; the four ESP32 manifests add 2 extension rows.\n\n`
   + `Provenance: reference clang.wasm, NOT our build. Compile artifacts only: **no engine run, no L2, no family-ready claim**.\n\n`
   + `## Per-FQBN rows\n\n| FQBN | rows | packed | installable-not-packed | not-applicable-to-family | demo |\n|---|---:|---:|---:|---:|---|\n${boardRows}\n\n`
   + `## Checks\n\n| Result | Check | Detail |\n|---|---|---|\n${rows}\n\n`
