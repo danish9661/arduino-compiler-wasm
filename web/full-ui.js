@@ -101,6 +101,13 @@ window.__fullReused = false;
 window.__fullUploads = null;
 window.__fullDataFiles = null;
 window.__fullSelectedLibs = null;
+// The pruned core pack is always tried first. The full-pack retry is a safety
+// net for genuinely unsupported sketches and stays ON by default; an embedded
+// integration that must never fetch the full pack can turn it off with
+// `?strictPacks=1` (or window.__fullSetAllowFullFallback(false)) and then gets a
+// loud, by-name failure instead of a silent full-pack build.
+window.__fullAllowFullFallback = !location.search.includes('strictPacks=1');
+window.__fullSetAllowFullFallback = (v) => { window.__fullAllowFullFallback = v !== false; };
 window.__zipLastResult = null;
 window.__zipLastResolution = null;
 window.__zipLastError = null;
@@ -680,6 +687,9 @@ async function buildConfig() {
     libs: libSpecs, zips: zipSpecs, gccFallbacks,
     options, optionTokens, imageConfig, optionLimits, fsImage,
     note: board.note, limits: { ...(board.limits ?? {}), ...optionLimits },
+    // true = pruned-then-full retry (UI default safety net); false = strict
+    // pruned-only, where omitted content fails the build by name.
+    allowFullFallback: window.__fullAllowFullFallback !== false,
   };
 }
 
@@ -721,6 +731,7 @@ async function resultKey(source, cfg) {
     options: cfg.options, limits: cfg.limits,
     tabs: cfg.tabs, tus: cfg.tus,
     fsImage: cfg.fsImage ? { ...cfg.fsImage } : null,
+    allowFullFallback: cfg.allowFullFallback !== false,
     tabs: cfg.tabs, tus: cfg.tus, preprocessed: cfg.preprocessed,
   });
   return store.sha256Hex(enc.encode(`${cfg.fqbn}\n${source}\n${argv}`));

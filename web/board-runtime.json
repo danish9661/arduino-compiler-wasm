@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-28T06:03:30.902Z",
+  "generatedAt": "2026-12-05T02:51:45.466Z",
   "provenance": "Generated from main dist/packs, dist/library-store, data/top-50-libraries*.json, eval/m0 reference logs and the installed real cores. No invented FQBN, pack, version or hash.",
   "honesty": "Compile artifacts only. No engine run, no L2 verification, no family-ready claim.",
   "boards": [
@@ -53,7 +53,7 @@
         "dist/packs/cores/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
         "dist/packs/pruned/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br"
       ],
-      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
     },
     {
       "fqbn": "arduino:avr:nano:cpu=atmega328old",
@@ -104,7 +104,7 @@
         "dist/packs/cores/avr/1.8.8/arduino-avr-nano-cpu-atmega328old/7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8/pack.tar.br",
         "dist/packs/pruned/avr/1.8.8/arduino-avr-nano-cpu-atmega328old/7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8/pack.tar.br"
       ],
-      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
     },
     {
       "fqbn": "arduino:avr:mega:cpu=atmega2560",
@@ -155,7 +155,7 @@
         "dist/packs/cores/avr/1.8.8/arduino-avr-mega-cpu-atmega2560/1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "dist/packs/pruned/avr/1.8.8/arduino-avr-mega-cpu-atmega2560/1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br"
       ],
-      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
     },
     {
       "fqbn": "arduino:avr:leonardo",
@@ -206,7 +206,7 @@
         "dist/packs/cores/avr/1.8.8/arduino-avr-leonardo/5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284/pack.tar.br",
         "dist/packs/pruned/avr/1.8.8/arduino-avr-leonardo/5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284/pack.tar.br"
       ],
-      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
     },
     {
       "fqbn": "rp2040:rp2040:rpipico",
@@ -257,7 +257,7 @@
         "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br",
         "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br"
       ],
-      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
     },
     {
       "fqbn": "rp2040:rp2040:rpipicow",
@@ -308,7 +308,7 @@
         "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br",
         "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br"
       ],
-      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
     },
     {
       "fqbn": "rp2040:rp2040:rpipico2",
@@ -359,7 +359,7 @@
         "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br",
         "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br"
       ],
-      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
     },
     {
       "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
@@ -369,16 +369,48 @@
       "mode": "generic-rp2040",
       "demo": "rp2040-blink",
       "status": "pack",
-      "packs": [],
+      "packs": [
+        {
+          "key": "rp2040-rpipico2-riscv",
+          "kind": "core",
+          "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+          "family": "rp2040-rv32",
+          "path": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2-arch-riscv/4eb5501e/pack.tar.br",
+          "bytes": 48806932,
+          "sha256": "d87ec4ed4d9d28f0ce651249c5f58c3c5686c2c51c13de734c1f9335f2802709",
+          "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
+          "target": "riscv32-unknown-elf",
+          "mcu": null,
+          "url": "/packs/core/rp2040-rpipico2-riscv/pack.tar.br",
+          "coreVersion": "6.0.0"
+        },
+        {
+          "key": "rp2040-rpipico2-riscv-pruned",
+          "kind": "pruned",
+          "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+          "family": "rp2040-rv32",
+          "path": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico2-arch-riscv/4eb5501e/pack.tar.br",
+          "bytes": 30425968,
+          "sha256": "28ab0f659c41cda2e7ed387cef6f0f065427e90a151556309bf91e7752ec84bc",
+          "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
+          "target": "riscv32-unknown-elf",
+          "mcu": null,
+          "url": "/packs/core/rp2040-rpipico2-riscv-pruned/pack.tar.br",
+          "coreVersion": "6.0.0"
+        }
+      ],
       "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
-      "libraryFlagsHash": null,
+      "libraryFlagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
       "limits": {
         "flash": 4186112,
         "ram": null,
         "source": "../../.arduino15/packages/rp2040/hardware/rp2040/6.0.0/boards.txt"
       },
-      "evidence": [],
-      "note": "Real RISC-V core pack; Wokwi simulator runs ARM only, so L2 is not claimed."
+      "evidence": [
+        "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2-arch-riscv/4eb5501e/pack.tar.br",
+        "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico2-arch-riscv/4eb5501e/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. Wokwi simulates ARM only, so no L2 claim."
     },
     {
       "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
@@ -429,7 +461,7 @@
         "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br",
         "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br"
       ],
-      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim."
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
     },
     {
       "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
@@ -439,7 +471,36 @@
       "mode": "stm32",
       "demo": "stm32-canary",
       "status": "pack",
-      "packs": [],
+      "packs": [
+        {
+          "key": "stm32-f411",
+          "kind": "core",
+          "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+          "family": "stm32",
+          "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F411RE/7cea09935768/pack.tar.br",
+          "bytes": 5175892,
+          "sha256": "d0df3218f4e5985d2c25585545d7910d138d37c4c44ed65c5fe8f07696f7356f",
+          "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+          "target": "cortex-m4",
+          "mcu": null,
+          "url": "/packs/core/stm32-f411/pack.tar.br",
+          "coreVersion": "2.12.0"
+        },
+        {
+          "key": "stm32-f411-pruned",
+          "kind": "pruned",
+          "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+          "family": "stm32",
+          "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F411RE/7cea09935768/pack.tar.br",
+          "bytes": 2482822,
+          "sha256": "0e201dbfe721b7abb9c5ff5b58c0cb145e9db27aa17d81acee6e17017fa36f98",
+          "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+          "target": "cortex-m4",
+          "mcu": null,
+          "url": "/packs/core/stm32-f411-pruned/pack.tar.br",
+          "coreVersion": "2.12.0"
+        }
+      ],
       "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
       "libraryFlagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
       "limits": {
@@ -447,8 +508,11 @@
         "ram": 131072,
         "source": "eval/m0/stm32/bigfirmware/build/harvest/reference-compile.log"
       },
-      "evidence": [],
-      "note": "Real immutable CI core pack; compile artifact only \u2014 no engine run, no L2, no ready claim."
+      "evidence": [
+        "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F411RE/7cea09935768/pack.tar.br",
+        "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F411RE/7cea09935768/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
     },
     {
       "fqbn": "esp32:esp32:esp32",
@@ -499,7 +563,7 @@
         "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br",
         "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br"
       ],
-      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim.",
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
       "auxPacks": [
         {
           "key": "x32-sysroot",
@@ -576,7 +640,7 @@
         "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c3/cb661e7bf54c/pack.tar.br",
         "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32c3/cb661e7bf54c/pack.tar.br"
       ],
-      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim.",
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.",
       "auxPacks": [
         {
           "key": "rv32-sysroot",
@@ -653,7 +717,7 @@
         "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32s3/cb661e7bf54c/pack.tar.br",
         "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32s3/cb661e7bf54c/pack.tar.br"
       ],
-      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
       "auxPacks": [
         {
           "key": "x32-sysroot",
@@ -730,7 +794,7 @@
         "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br",
         "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br"
       ],
-      "note": "Real immutable CI core pack from main dist/packs; compile artifact only \u2014 no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
       "auxPacks": [
         {
           "key": "rv32-sysroot",

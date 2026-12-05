@@ -6,7 +6,9 @@
 // omitted. The first build therefore fails loudly by name, the worker retries
 // once with the full core pack and marks fallback:true. The test then removes
 // the pruned pack from the board config and rebuilds the SAME sketch from the
-// full pack only, and requires the two ELFs to be byte-identical.
+// full pack only, and requires the two ELFs to be byte-identical. Finally it
+// switches to strict pruned-only (`allowFullFallback:false`) and requires the
+// same sketch to fail by name while requesting the full core pack zero times.
 //
 //   node web/test-pruned-fallback.mjs
 //
@@ -14,6 +16,7 @@
 
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
+import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +24,14 @@ import { fileURLToPath } from 'node:url';
 const WEB = path.dirname(fileURLToPath(import.meta.url));
 const CHROME = '/usr/bin/google-chrome';
 const SHOT = '/tmp/opencode/pruned-fallback.png';
+const RUNTIME = JSON.parse(fs.readFileSync(path.join(WEB, 'board-runtime.json'), 'utf8'));
+
+/** Count requests for one exact pack, whether the UI used the pack route or the
+ *  dist path mirrored under /packs/main/. */
+function hitsFor(list, pack) {
+  const pathHit = pack.path.replace(/\.tar\.(br|gz)$/, '');
+  return list.filter((u) => u.includes(`/packs/core/${pack.key}/`) || u.includes(pathHit)).length;
+}
 
 const BOARDS = [
   {
@@ -130,12 +141,15 @@ try {
     const r1 = await runBuild(page, 1);
     const res1 = r1.result;
     const req1 = coreRequests.slice(beforeFallback);
-    const prunedHits = req1.filter((u) => u.includes(b.prunedKey)).length;
-    const fullHits = req1.filter((u) => u.includes('/packs/main/')).length;
+    const rt = RUNTIME.boards.find((x) => x.fqbn === b.fqbn);
+    const corePack = rt.packs.find((p) => p.kind !== 'pruned');
+    const prunedPack = rt.packs.find((p) => p.kind === 'pruned');
+    const prunedHits = hitsFor(req1, prunedPack);
+    const fullHits = hitsFor(req1, corePack);
     check(`${b.family}: omitted header fails the pruned pack and retries the full pack`,
       res1.ok && !!res1.fallback && res1.fallback.from === 'pruned' && res1.fallback.to === 'full'
       && prunedHits === 1 && fullHits === 1,
-      `fallback=${JSON.stringify(res1.fallback?.omitted)} · pruned=${prunedHits} full=${fullHits}`);
+      `fallback=${JSON.stringify(res1.fallback?.omitted)} · pruned=${prunedHits} full=${fullHits} · ${req1.map((u) => u.replace(BASE, '')).join(', ')}`);
     check(`${b.family}: fallback names the omitted content`,
       (res1.fallback?.named ?? []).includes(b.omitted)
       || (res1.fallback?.reason ?? '').includes(b.header)
@@ -173,6 +187,26 @@ try {
       res1.artifact?.sha256 === res2.artifact?.sha256
       && res1.artifact?.size === res2.artifact?.size,
       `${res1.artifact?.sha256?.slice(0, 16)}… vs ${res2.artifact?.sha256?.slice(0, 16)}…`);
+
+    // 3. Strict pruned-only: an integration that forbids the fallback must get a
+    // loud, by-name failure and zero full-core requests. The same omitted-header
+    // sketch is reused, so only the policy changes.
+    await page.evaluate(() => window.__fullSetAllowFullFallback(false));
+    const beforeStrict = coreRequests.length;
+    const r3 = await runBuild(page, 3);
+    const res3 = r3.result;
+    const req3 = coreRequests.slice(beforeStrict);
+    const strictFullHits = hitsFor(req3, corePack);
+    check(`${b.family}: strict pruned-only fails and never fetches the full core pack`,
+      res3.ok === false && res3.strictPacks === true && !res3.fallback
+      && strictFullHits === 0 && !res3.artifact,
+      `fullCore=${strictFullHits} · fallback=${!!res3.fallback} · ${(res3.error?.message ?? '').slice(0, 110)}`);
+    check(`${b.family}: strict failure names the omitted header`,
+      `${res3.error?.message ?? ''} ${res3.error?.stderr ?? ''} ${res3.targetNote ?? ''}`.includes(b.header)
+      || (res3.targetNote ?? '').includes(b.omitted),
+      (res3.targetNote ?? res3.error?.message ?? '').slice(0, 160));
+    await page.evaluate(() => window.__fullSetAllowFullFallback(true));
+    await page.waitForTimeout(100);
   }
 
   await page.screenshot({ path: SHOT, fullPage: true });

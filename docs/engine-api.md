@@ -69,6 +69,11 @@ only when the registry carries a real core pack; otherwise it is `firmware-only`
 }
 ```
 
+The full-UI build config carries `cfg.allowFullFallback` (default `true`). Setting
+it to `false` (the UI's `?strictPacks=1`) makes the pruned core pack the only core
+pack the worker may fetch: content the pruner omitted fails the build by name,
+with `strictPacks: true`, instead of retrying from the full pack.
+
 Resolution rules:
 
 - a built-in is materialised only when a sketch includes `<Name.h>`, or when another

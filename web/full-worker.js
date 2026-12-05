@@ -343,6 +343,7 @@ export function makeFullBuilder(ctx) {
       JSON.stringify(cfg.imageConfig ?? {}),
       cfg.fsImage?.sha256 ?? '',
       String(cfg.fsImage?.offset ?? ''),
+      `allowFullFallback:${cfg.allowFullFallback !== false}`,
     ].join('\n');
     const signature = await ctx.sha256Hex(ctx.enc.encode(sigInput));
     if (cache.signature === signature && cache.result?.ok && cache.result?.artifact
@@ -391,7 +392,10 @@ export function makeFullBuilder(ctx) {
     const allSpecs = cfg.packs;
     const prunedSpecs = allSpecs.filter((p) => p.kind === 'pruned');
     const fullSpecs = allSpecs.filter((p) => p.kind !== 'pruned');
-    const attempts = prunedSpecs.length ? [prunedSpecs, fullSpecs] : [allSpecs];
+    const strictPacks = cfg.allowFullFallback === false && prunedSpecs.length > 0;
+    const attempts = strictPacks
+      ? [prunedSpecs]
+      : prunedSpecs.length ? [prunedSpecs, fullSpecs] : [allSpecs];
 
     const runAttempt = async (packSpecs) => {
       const state = { id, steps: [], failure: null, files: null, plan: null };
@@ -558,6 +562,21 @@ export function makeFullBuilder(ctx) {
     }
 
     const result = outcome.result;
+    if (strictPacks) {
+      // The integration target must never fetch the full core pack. Keep the
+      // pruned-only failure exactly as the compiler reported it (loud, by name)
+      // and label the policy so a caller cannot mistake it for a transient error.
+      result.strictPacks = true;
+      const pruned = outcome.corePacks.find((p) => p.meta?.prunedFromSha256);
+      const evidence = omissionEvidence(outcome.state?.failure ?? outcome.result.error, pruned?.meta);
+      if (!result.ok && evidence.hasOmissions && (evidence.hits.length || evidence.generic)) {
+        result.targetNote = `${result.targetNote} · strict pruned packs (allowFullFallback:false): the full core pack was NOT fetched; omitted content must be added to the pruned pack (${evidence.hits[0] ?? 'see step log'})`;
+        result.steps = [{
+          name: 'strict pruned packs: full-pack fallback disabled', tool: 'pack', exit: null,
+          trapped: false, stderr: `omitted ${evidence.hits[0] ?? 'content'}`, bytes: null, ms: 0, fatal: false,
+        }, ...(result.steps ?? [])];
+      }
+    }
     if (fallback && result.ok) {
       result.fallback = fallback;
       result.steps = [{

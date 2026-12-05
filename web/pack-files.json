@@ -2,6 +2,12 @@
   "schema": 1,
   "note": "Immutable bytes verified by size + sha256 before every fetch. Paths are relative to main.",
   "files": {
+    "ATTinyCore-avr-attinyx5-chip=85,clock=8internal,LTO=disable": {
+      "file": "dist/packs/cores/avr/1.5.2/ATTinyCore-avr-attinyx5-chip=85,clock=8internal,LTO=disable/ab6c9c651262/pack.tar.br",
+      "bytes": 186257,
+      "sha256": "7e01510963d702aa0862ab3abeddbfca6ec171943623086893c2077146787549",
+      "name": "ATTinyCore:avr:attinyx5:chip=85,clock=8internal,LTO=disable"
+    },
     "avr-leonardo": {
       "file": "dist/packs/cores/avr/1.8.8/arduino-avr-leonardo/5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284/pack.tar.br",
       "bytes": 968415,
@@ -38,6 +44,12 @@
       "sha256": "5e437dd70098c628c4c9637435a6e20c4217040129772b99a998475de8fe0a66",
       "name": "rp2040:rp2040:rpipico2"
     },
+    "rp2040-rpipico2-riscv": {
+      "file": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2-arch-riscv/4eb5501e/pack.tar.br",
+      "bytes": 48806932,
+      "sha256": "d87ec4ed4d9d28f0ce651249c5f58c3c5686c2c51c13de734c1f9335f2802709",
+      "name": "rp2040:rp2040:rpipico2:arch=riscv"
+    },
     "rp2040-rpipicow": {
       "file": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br",
       "bytes": 15896094,
@@ -50,16 +62,28 @@
       "sha256": "8ed7121555716d366c58aaf44d4ebe19044aa05d8814fb90438f0fc21e0a5422",
       "name": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8"
     },
+    "stm32-f429zi": {
+      "file": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI/815cf0e8cd58/pack.tar.br",
+      "bytes": 5203310,
+      "sha256": "9d3ad3e5f6a5dd542fec0635bdbec3212dca61c39dde16eb7371b621a3f65491",
+      "name": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI"
+    },
+    "stm32-f401re": {
+      "file": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F401RE/76f1d1c5f585/pack.tar.br",
+      "bytes": 5183569,
+      "sha256": "56243250994f55ab2ad48566cda26f0ac0dea5e42d3344abd09e6c7183dcc72e",
+      "name": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE"
+    },
+    "stm32-f411": {
+      "file": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F411RE/7cea09935768/pack.tar.br",
+      "bytes": 5175892,
+      "sha256": "d0df3218f4e5985d2c25585545d7910d138d37c4c44ed65c5fe8f07696f7356f",
+      "name": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE"
+    },
     "esp32-esp32": {
       "file": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br",
       "bytes": 25273382,
       "sha256": "66188874b1b39cd223777f0c3ab286509fb96efdc33152ac8d02c45603e322e5",
-      "name": "esp32:esp32:esp32"
-    },
-    "esp32-esp32-esp32-pruned": {
-      "file": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br",
-      "bytes": 9349548,
-      "sha256": "a33005ac09f958eb4d0679015248f3592fece56ecf25645db0aedc1e1a7c1d85",
       "name": "esp32:esp32:esp32"
     },
     "esp32-esp32c3": {
@@ -80,6 +104,54 @@
       "sha256": "05f7b3cb392575baa196d79e060d6add3f1dba8ce1eae2c76c90412ab1e7a30f",
       "name": "esp32:esp32:esp32s3"
     },
+    "avr-leonardo-pruned": {
+      "file": "dist/packs/pruned/avr/1.8.8/arduino-avr-leonardo/5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284/pack.tar.br",
+      "bytes": 227373,
+      "sha256": "c080d47160e9f2dc61c97c2db5e4349cf76dfacfb7ae753646a3ce14466413e4",
+      "name": "arduino:avr:leonardo"
+    },
+    "avr-mega-pruned": {
+      "file": "dist/packs/pruned/avr/1.8.8/arduino-avr-mega-cpu-atmega2560/1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+      "bytes": 218811,
+      "sha256": "07476985b9764ba04b7508773bd8d8c0640342e34bab61627a7ab9fcf15fa1d0",
+      "name": "arduino:avr:mega:cpu=atmega2560"
+    },
+    "avr-nano-pruned": {
+      "file": "dist/packs/pruned/avr/1.8.8/arduino-avr-nano-cpu-atmega328old/7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8/pack.tar.br",
+      "bytes": 210245,
+      "sha256": "2ed2dd730b03d6b6bdd214d99c41ba50e34053433bbff99a75b1e22ee60a0877",
+      "name": "arduino:avr:nano:cpu=atmega328old"
+    },
+    "avr-uno-pruned": {
+      "file": "dist/packs/pruned/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "bytes": 209336,
+      "sha256": "47706a9c12fe517cf0e73c6dd856a0aaea922b72eb7c79117da46365b0851da2",
+      "name": "arduino:avr:uno"
+    },
+    "esp32-esp32-esp32-pruned": {
+      "file": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br",
+      "bytes": 9349548,
+      "sha256": "a33005ac09f958eb4d0679015248f3592fece56ecf25645db0aedc1e1a7c1d85",
+      "name": "esp32:esp32:esp32"
+    },
+    "esp32-esp32-esp32c3-pruned": {
+      "file": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32c3/cb661e7bf54c/pack.tar.br",
+      "bytes": 17884320,
+      "sha256": "8ba4845fe3baa47868f60ab92be4091a5184db324ecffa125408a53b3e6b3b7f",
+      "name": "esp32:esp32:esp32c3"
+    },
+    "esp32-esp32-esp32c6-pruned": {
+      "file": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br",
+      "bytes": 18547552,
+      "sha256": "aa09785210d27b7fddb4d8110ab125da58e5a905e40de4af7b9a27ac40493b44",
+      "name": "esp32:esp32:esp32c6"
+    },
+    "esp32-esp32-esp32s3-pruned": {
+      "file": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32s3/cb661e7bf54c/pack.tar.br",
+      "bytes": 13809008,
+      "sha256": "20c3c93133e66d16c8aef7c842ed77d6c8da4c9e927b731718401980ef3d6d5b",
+      "name": "esp32:esp32:esp32s3"
+    },
     "rp2040-rpipico-pruned": {
       "file": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br",
       "bytes": 9956478,
@@ -92,11 +164,29 @@
       "sha256": "3441ed74653d8360a2a9fce015f99e1976f629c767e96cb0d243579d6e4bbf07",
       "name": "rp2040:rp2040:rpipico2"
     },
+    "rp2040-rpipico2-riscv-pruned": {
+      "file": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico2-arch-riscv/4eb5501e/pack.tar.br",
+      "bytes": 30425968,
+      "sha256": "28ab0f659c41cda2e7ed387cef6f0f065427e90a151556309bf91e7752ec84bc",
+      "name": "rp2040:rp2040:rpipico2:arch=riscv"
+    },
     "rp2040-rpipicow-pruned": {
       "file": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br",
       "bytes": 9991608,
       "sha256": "8f13e98ad7628245199d6011ccc914423a767e76990d146df17ba617f00a30fc",
       "name": "rp2040:rp2040:rpipicow"
+    },
+    "stm32-f1-pruned": {
+      "file": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br",
+      "bytes": 2263519,
+      "sha256": "cec7dc43f7ac6e9c309c18ed4cfb0ded7eec15e9f36d2cbf8fa7b430410c41ff",
+      "name": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8"
+    },
+    "stm32-f411-pruned": {
+      "file": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F411RE/7cea09935768/pack.tar.br",
+      "bytes": 2482822,
+      "sha256": "0e201dbfe721b7abb9c5ff5b58c0cb145e9db27aa17d81acee6e17017fa36f98",
+      "name": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE"
     },
     "EEPROM@2.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03": {
       "file": "dist/library-store/EEPROM@2.0@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
@@ -362,6 +452,12 @@
       "sha256": "4ff1d5e8a2c294f0502c7cd6b77e651883f9602b453ab64aa18e6f3951b9e8de",
       "name": "Adafruit NeoPixel"
     },
+    "Adafruit SSD1306@2.5.17@rp2040@608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035": {
+      "file": "dist/library-store/rp2040/Adafruit SSD1306/2.5.17/608479fd/pack.tar.br",
+      "bytes": 38753,
+      "sha256": "cc9200543c542794ed162b7fd6382c74c77370a6ad4ba92c99fc9508cf124328",
+      "name": "Adafruit SSD1306"
+    },
     "OneWire@2.3.8@rp2040@608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035": {
       "file": "dist/library-store/rp2040/OneWire/2.3.8/608479fd/pack.tar.br",
       "bytes": 29154,
@@ -519,7 +615,7 @@
       "name": "wire"
     },
     "x32-sysroot": {
-      "file": "../wasm-worktrees/web-ui/assets/esp32/x32-sysroot.tar.br",
+      "file": "web/assets/esp32/x32-sysroot.tar.br",
       "bytes": 1404110,
       "sha256": "2568fa7adff2fb507b6b34aed933c9587bb71966cba253d6ebb0f28ccd766161",
       "name": "x32-sysroot"
@@ -531,64 +627,22 @@
       "name": "classic-overlay"
     },
     "rv32-sysroot": {
-      "file": "../wasm-worktrees/web-ui/assets/esp32/rv32-sysroot.tar.br",
+      "file": "web/assets/esp32/rv32-sysroot.tar.br",
       "bytes": 1407166,
       "sha256": "746d0ca227068aa735d6f1f70dd6d428f7e8efd2141c5db0dbb667be6637831d",
       "name": "rv32-sysroot"
     },
     "c3-overlay": {
-      "file": "../wasm-worktrees/web-ui/assets/esp32/c3-overlay.tar.br",
+      "file": "web/assets/esp32/c3-overlay.tar.br",
       "bytes": 11414,
       "sha256": "13f1400e5ddc136d61443814a04ba8e42ad644ee05dac5d414e8c61c8031a2fb",
       "name": "c3-overlay"
     },
-    "avr-leonardo-pruned": {
-      "file": "dist/packs/pruned/avr/1.8.8/arduino-avr-leonardo/5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284/pack.tar.br",
-      "bytes": 227373,
-      "sha256": "c080d47160e9f2dc61c97c2db5e4349cf76dfacfb7ae753646a3ce14466413e4",
-      "name": "arduino:avr:leonardo"
-    },
-    "avr-mega-pruned": {
-      "file": "dist/packs/pruned/avr/1.8.8/arduino-avr-mega-cpu-atmega2560/1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-      "bytes": 218811,
-      "sha256": "07476985b9764ba04b7508773bd8d8c0640342e34bab61627a7ab9fcf15fa1d0",
-      "name": "arduino:avr:mega:cpu=atmega2560"
-    },
-    "avr-nano-pruned": {
-      "file": "dist/packs/pruned/avr/1.8.8/arduino-avr-nano-cpu-atmega328old/7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8/pack.tar.br",
-      "bytes": 210245,
-      "sha256": "2ed2dd730b03d6b6bdd214d99c41ba50e34053433bbff99a75b1e22ee60a0877",
-      "name": "arduino:avr:nano:cpu=atmega328old"
-    },
-    "avr-uno-pruned": {
-      "file": "dist/packs/pruned/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
-      "bytes": 209336,
-      "sha256": "47706a9c12fe517cf0e73c6dd856a0aaea922b72eb7c79117da46365b0851da2",
-      "name": "arduino:avr:uno"
-    },
-    "stm32-f1-pruned": {
-      "file": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br",
-      "bytes": 2263519,
-      "sha256": "cec7dc43f7ac6e9c309c18ed4cfb0ded7eec15e9f36d2cbf8fa7b430410c41ff",
-      "name": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8"
-    },
-    "esp32-esp32-esp32c3-pruned": {
-      "file": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32c3/cb661e7bf54c/pack.tar.br",
-      "bytes": 17884320,
-      "sha256": "8ba4845fe3baa47868f60ab92be4091a5184db324ecffa125408a53b3e6b3b7f",
-      "name": "esp32:esp32:esp32c3"
-    },
-    "esp32-esp32-esp32c6-pruned": {
-      "file": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br",
-      "bytes": 18547552,
-      "sha256": "aa09785210d27b7fddb4d8110ab125da58e5a905e40de4af7b9a27ac40493b44",
-      "name": "esp32:esp32:esp32c6"
-    },
-    "esp32-esp32-esp32s3-pruned": {
-      "file": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32s3/cb661e7bf54c/pack.tar.br",
-      "bytes": 13809008,
-      "sha256": "20c3c93133e66d16c8aef7c842ed77d6c8da4c9e927b731718401980ef3d6d5b",
-      "name": "esp32:esp32:esp32s3"
+    "s3-overlay": {
+      "file": "web/assets/esp32/s3-overlay.tar.br",
+      "bytes": 11722,
+      "sha256": "f84bd1aa39168249d67b47100bb5389d9fab3156dc6dd199abbecad72901bbc2",
+      "name": "s3-overlay"
     }
   }
 }

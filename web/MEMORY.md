@@ -54,11 +54,9 @@ worst case is not measured here.
 
 ## Pruned packs across the boards
 
-Twelve of the fourteen FQBNs ship a pruned pack and load it **first**: AVR,
-STM32 GenF1, RP2040 (Pico, Pico W, Pico 2 ARM) and all four ESP32 boards. The
-two without a pruned pack — `rp2040:rp2040:rpipico2:arch=riscv` and the STM32
-Nucleo-64 F411RE — keep loading their full core pack (no fallback path, no
-pruning win). AVR, STM32, RP2040 and ESP32 C3/S3/C6 prune headers only
+All fourteen FQBNs ship a pruned pack and load it **first**: AVR, STM32 (GenF1
+and Nucleo-64 F411RE), RP2040 (Pico, Pico W, Pico 2 ARM, Pico 2 RISC-V) and all
+four ESP32 boards. AVR, STM32, RP2040 and ESP32 C3/S3/C6 prune headers only
 (every archive stays byte-identical); the ESP32 classic pack additionally thins
 archives, which was proven byte-exact for that pack only.
 
@@ -69,9 +67,11 @@ archives, which was proven byte-exact for that pack only.
 | AVR Mega | 960,675 | 218,811 | 77.2% |
 | AVR Leonardo | 968,415 | 227,373 | 76.5% |
 | STM32 GenF1 | 3,373,834 | 2,263,519 | 32.9% |
+| STM32 Nucleo-64 F411RE | 5,175,892 | 2,482,822 | 52.0% |
 | RP2040 Pico | 15,760,329 | 9,956,478 | 36.8% |
 | RP2040 Pico W | 15,896,094 | 9,991,608 | 37.1% |
 | RP2040 Pico 2 | 15,981,844 | 10,035,518 | 37.2% |
+| RP2040 Pico 2 RISC-V | 48,806,932 | 30,425,968 | 37.7% |
 | ESP32 classic | 25,273,382 | 9,349,548 | 63.0% |
 | ESP32-C3 | 27,451,665 | 17,884,320 | 34.9% |
 | ESP32-S3 | 22,215,358 | 13,809,008 | 37.8% |
@@ -81,7 +81,47 @@ Exactness was proven per family: `packs/pack-build.mjs` compares full vs pruned
 object, ELF and packaged bytes offline for AVR/STM32/RP2040, and
 `web/test-esp32-browser.mjs` proves C3/S3/C6 produce the full pack's exact ELF
 (`b55b81f5…`, `e69f1b84…`, `5fee2430…`) while fetching only the pruned pack.
-AVR and STM32 are also built from the pruned pack in the browser suites.
+The two new packs were checked the same way before wiring: F411RE ELF
+`39a2b56d…` and packaged `7d851ecf…`; Pico 2 RISC-V object `f230d3b5…`, ELF
+`51c6c308…` and UF2 `a13b917f…` are identical from the pruned and full packs.
+
+Coverage and the no-fallback requirement are enforced, not implied:
+
+- `packs/test-pruned-coverage.mjs` is registry-driven and has **no exclusions**:
+  every FQBN with a core pack must publish exactly one pruned pack whose
+  `prunedFromSha256` equals that core's sha256, whose recorded bytes are
+  smaller, and whose `pack-files.json` route agrees. It passes **187/187**.
+- `web/test-pruned-only-all.mjs` builds the shipped demo on **all 14 boards**
+  in strict mode (`?strictPacks=1`) with the pruned pack only and requires
+  `fallback` to be absent, `strictPacks: true`, exactly one request for that
+  board's pruned pack, zero requests for that board's full core pack, the
+  loaded core stats to be the pruned bytes, and a real ELF for the family.
+  **ALL PASS**, with F411RE ELF `39a2b56d…` and Pico 2 RISC-V UF2
+  `a13b917f…` matching the offline full-vs-pruned proof exactly.
+- `web/test-pruned-fallback.mjs` still proves the safety net itself (forced
+  omitted header → one full-pack retry, `fallback: true`, byte-identical ELF).
+  The fallback exists for genuinely unsupported sketches; it is not reachable
+  for any shipped board demo, which is what `test-pruned-only-all` asserts.
+
+Strict mode for integrations that must never fetch the full pack:
+`cfg.allowFullFallback: false` (UI: `?strictPacks=1` or
+`window.__fullSetAllowFullFallback(false)`) removes the second attempt. The
+pruned pack still loads alone, and an omitted header now fails the build by
+name with `strictPacks: true`, a `strict pruned packs: full-pack fallback
+disabled` step and zero full-core requests. The UI default stays `true`, so the
+safety net is intact. `web/test-pruned-fallback.mjs` covers both policies per
+family: fallback works, strict fails loudly without the full pack, and both
+produce the same bytes when content is present.
+
+Regeneration is no longer a trap: `web/build-manifests.mjs` now keys each STM32
+board uniquely (`stm32-f1`, `stm32-f411`, …), gives the RISC-V Pico 2 its own
+`rp2040-rpipico2-riscv` key, enables the real `stm32` / `generic-rp2040` build
+modes, uses each board's own core hash for `libraryFlagsHash`, and preserves the
+per-board lld and LEDC auxiliary packs. Re-running it reproduces this 14/14
+overlay, so the coverage guard is checking generated truth rather than a manual
+patch that the next regeneration would erase. `npm run test:packs` runs both the
+record checks and the coverage guard; `npm run test:pruned-only` runs the
+all-board proof.
 
 ## ESP32 library extensions
 
