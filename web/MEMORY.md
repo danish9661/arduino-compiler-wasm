@@ -52,10 +52,13 @@ Every run produced the same firmware bytes: ELF `13,006,844 B`
 console errors. The fallback path keeps both packs resident for one retry; that
 worst case is not measured here.
 
-## Pruned packs for every board
+## Pruned packs across the boards
 
-Every FQBN with a core pack now ships a pruned pack next to it and loads the
-pruned pack **first**. AVR, STM32, RP2040 and ESP32 C3/S3/C6 prune headers only
+Twelve of the fourteen FQBNs ship a pruned pack and load it **first**: AVR,
+STM32 GenF1, RP2040 (Pico, Pico W, Pico 2 ARM) and all four ESP32 boards. The
+two without a pruned pack — `rp2040:rp2040:rpipico2:arch=riscv` and the STM32
+Nucleo-64 F411RE — keep loading their full core pack (no fallback path, no
+pruning win). AVR, STM32, RP2040 and ESP32 C3/S3/C6 prune headers only
 (every archive stays byte-identical); the ESP32 classic pack additionally thins
 archives, which was proven byte-exact for that pack only.
 
