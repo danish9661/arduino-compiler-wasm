@@ -172,6 +172,21 @@ for (const f of walk(path.join(DIST, 'stm32-libs'), (f) => f.endsWith('pack.tar.
   const { meta } = readPack(f);
   addLibraryPack(f, 'stm32', meta.flagsHash ?? stmFlags, name, version, 'stm32-libs');
 }
+// Ensure every packed row in data/fqbns.json manifests (including rebuilt RP2040
+// flagsHashes like 390fb53f / a3dbce9e and extension packs) is indexed.
+const fqbnRegForLibs = JSON.parse(fs.readFileSync(path.join(DATA, 'fqbns.json'), 'utf8'));
+for (const b of fqbnRegForLibs.fqbns ?? []) {
+  const mfPath = path.join(MAIN, b.libraryManifest);
+  if (!fs.existsSync(mfPath)) continue;
+  const mf = JSON.parse(fs.readFileSync(mfPath, 'utf8'));
+  for (const row of [...(mf.rows ?? []), ...(mf.extensions ?? [])]) {
+    if (row.status !== 'packed' || !row.pack?.path || !row.pack?.flagsHash) continue;
+    const key = `${row.name}@${row.pack.version}@${b.family}@${row.pack.flagsHash}`;
+    if (!libraryEntries.has(key)) {
+      addLibraryPack(path.join(MAIN, row.pack.path), b.family, row.pack.flagsHash, row.name, row.pack.version, 'fqbn-manifest');
+    }
+  }
+}
 
 // ---- top-50 catalog names (evidence of "known library", never a fake pack) --
 const catalogNames = new Set();
@@ -241,6 +256,7 @@ const RP = [
   ['rp2040:rp2040:rpipico', 'Raspberry Pi Pico', 'pico', 'rp2040', 'rp2040-blink'],
   ['rp2040:rp2040:rpipicow', 'Raspberry Pi Pico W', 'picow', 'generic-rp2040', 'rp2040-blink'],
   ['rp2040:rp2040:rpipico2', 'Raspberry Pi Pico 2 (Arm)', 'pico2', 'generic-rp2040', 'rp2040-blink'],
+  ['rp2040:rp2040:rpipico2w', 'Raspberry Pi Pico 2 W', 'pico2w', 'generic-rp2040', 'rp2040-blink'],
   ['rp2040:rp2040:rpipico2:arch=riscv', 'Raspberry Pi Pico 2 (RISC-V)', 'pico2-riscv', 'generic-rp2040', 'rp2040-blink'],
 ];
 const STM = [
@@ -391,7 +407,21 @@ const manifest = {
 // UI-only overlay (mode/demo/limits/aux packs/pack keys). The authoritative
 // board list, core-pack hashes and 100-row library manifests come from main
 // data/fqbns.json, served by dev-server.mjs at /fqbns.json.
-fs.writeFileSync(path.join(WEB, 'board-runtime.json'), JSON.stringify(manifest, null, 2) + '\n');
+/** Write a generated JSON file without churning its timestamp when only the
+ *  timestamp would change. A second run with identical inputs must be a no-op,
+ *  so `generatedAt` describes the last real content change, not the last run. */
+function writeStampedJson(file, value) {
+  const next = { ...value, generatedAt: new Date().toISOString() };
+  if (fs.existsSync(file)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(file, 'utf8'));
+      const strip = (o) => { const c = { ...o }; delete c.generatedAt; return JSON.stringify(c); };
+      if (strip(prev) === strip(next)) next.generatedAt = prev.generatedAt;
+    } catch { /* unreadable previous file: write fresh */ }
+  }
+  fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
+}
+writeStampedJson(path.join(WEB, 'board-runtime.json'), manifest);
 fs.writeFileSync(path.join(WEB, 'libraries.json'), JSON.stringify({
   schema: 1,
   provenance: manifest.provenance,

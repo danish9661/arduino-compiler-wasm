@@ -16,7 +16,7 @@ never fabricates an artifact, a pack, a hash or a `ready` state.
 | `web/board-runtime.json` | Runtime overlay: label, mode, demo, pruned packs, aux packs, limits, note. |
 | `data/core-libraries.json` | Built-in policy: EEPROM/SPI/Wire/SoftwareSerial, `onInclude`, auto-add list, `defaultMode: "auto"`. |
 | `data/fqbns/<slug>/libraries.json` | Exactly 100 canonical rows per FQBN, plus optional ESP32 `extensions` (rank 101+). The source of truth. |
-| `libraries/index.json` | Generated catalog of the 991 packed rows (983 canonical + 8 ESP32 extension entries). `node packs/build-library-index.mjs --check` fails when stale. |
+| `libraries/index.json` | Generated catalog of the 995 packed rows (983 canonical + 12 ESP32 extension entries). `node packs/build-library-index.mjs --check` fails when stale. |
 
 The catalog generator re-opens every packed pack file and re-checks its size and sha256
 before writing. It does not invent a row for `installable-not-packed` or
@@ -70,9 +70,46 @@ only when the registry carries a real core pack; otherwise it is `firmware-only`
 ```
 
 The full-UI build config carries `cfg.allowFullFallback` (default `true`). Setting
-it to `false` (the UI's `?strictPacks=1`) makes the pruned core pack the only core
-pack the worker may fetch: content the pruner omitted fails the build by name,
-with `strictPacks: true`, instead of retrying from the full pack.
+it to `false` (the UI's `#strict-packs` toggle or `?strictPacks=1`) makes the
+pruned core pack the only core pack the worker may fetch: content the pruner
+omitted fails the build by name with `strictPacks: true`, instead of retrying
+from the full pack. A strict refusal also carries an actionable object:
+
+```js
+omission: {
+  code: 'E_PRUNED_OMISSION',
+  headers: ['include/core/Client.h', '…'],   // named by the compiler + pack metadata
+  prunedPack: 'avr-uno-pruned',
+  prunedBytes: 209336,
+  fullCorePack: 'arduino-avr-uno',           // present so a caller can explain it
+  fullCoreBytes: 950205,
+  omitted: { headers: 353, objects: 0, archiveMembers: 0 },
+  message: 'avr-uno-pruned deliberately omits …; allowFullFallback:false forbids …',
+}
+```
+
+The compiler's own error (`clang exited 1`, verbatim stderr) is unchanged; the
+omission object is additive and is what the UI renders as a named refusal.
+
+### Pack availability on size-limited deployments
+
+The UI reads an optional `GET /pack-availability.json` before the first build:
+
+```json
+{ "schema": 1, "reason": "…",
+  "unpublished": [{ "key": "rp2040-rpipico2-riscv",
+                    "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+                    "bytes": 48806932, "sha256": "…", "reason": "…" }] }
+```
+
+An omitted full core pack is marked `published: false`, its board is pinned to
+strict (`cfg.allowFullFallback:false`, even if the user's toggle is on) and the
+UI reports `strict · full pack not published here`. An unpublished pack is never
+sent to the worker, so a fallback attempt cannot become a 404. A missing file
+means every referenced pack is published, which is the local dev-server case.
+The Pages deployment generates the file from `web/pages-unpublished.json`; it
+never removes a pruned pack, and at least one full pack stays published so the
+fallback path remains demonstrable.
 
 Resolution rules:
 

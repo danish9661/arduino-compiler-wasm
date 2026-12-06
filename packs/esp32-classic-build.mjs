@@ -97,6 +97,23 @@ void loop() {
   delay(1000);
 }`;
 
+export const CLASSIC_BLE_LIBS = [
+  ['BLE', 'dist/packs/libs/esp32/esp32-esp32-esp32/BLE/3.3.10/cb661e7bf54c/pack.tar.br'],
+];
+
+export const CLASSIC_BLE_SKETCH = `#include <BLEDevice.h>
+#include <BLEServer.h>
+#include <BLEUtils.h>
+#include <BLE2902.h>
+void setup() {
+  BLEDevice::init("wasm-ble");
+  BLEServer* server = BLEDevice::createServer();
+  BLEAdvertising* adv = BLEDevice::getAdvertising();
+  adv->start();
+  (void)server;
+}
+void loop() {}`;
+
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const enc = new TextEncoder();
 
@@ -172,7 +189,7 @@ const DRIVER_ONLY = new Set([
  * @param {boolean} [opts.writeArtifacts]
  */
 export async function runClassicBuild({ corePack = CLASSIC.fullPack, outDir = null,
-  writeArtifacts = false, sketch = CLASSIC_SKETCH } = {}) {
+  writeArtifacts = false, sketch = CLASSIC_SKETCH, libs = CLASSIC.libs } = {}) {
   const wasm = fs.readFileSync(CLASSIC.wasm);
   if (sha256(wasm) !== CLASSIC.wasmSha256) throw new Error('clang.wasm hash mismatch');
   const module = await WebAssembly.compile(wasm);
@@ -187,7 +204,7 @@ export async function runClassicBuild({ corePack = CLASSIC.fullPack, outDir = nu
   for (const [p, b] of core) files.set('/' + p, b);
   const libObjects = [];
   const libDirs = [];
-  for (const [, rel] of CLASSIC.libs) {
+  for (const [, rel] of libs) {
     const pack = readBrotliPack(path.join(ROOT, rel));
     for (const [p, b] of pack) {
       files.set('/' + p, b);
@@ -239,11 +256,9 @@ export async function runClassicBuild({ corePack = CLASSIC.fullPack, outDir = nu
   const c = runTool(module, files, 'clang', argv, '/build/sketch.o');
   if (c.exit !== 0 || c.trapped) throw new Error(`compile failed (${c.exit}): ${c.stderr.slice(-4000)}`);
 
-  const libs = [];
-  for (const t of target.libs) {
-    const p = `/lnk/lib${t.slice(2)}.a`;
-    if (files.has(p) && !libs.includes(p)) libs.push(p);
-  }
+  const linkLibs = target.libs
+    .map((t) => `/lnk/lib${t.slice(2)}.a`)
+    .filter((p) => files.has(p));
   const la = target.link.argv;
   const linkArgv = [];
   for (let i = 0; i < la.length; i++) {
@@ -252,14 +267,25 @@ export async function runClassicBuild({ corePack = CLASSIC.fullPack, outDir = nu
       || tok === '-o' || tok.startsWith('-march=')) continue;
     if (tok === '-T') { linkArgv.push('-T', '/lnk/' + la[++i]); continue; }
     if (tok === '{{OBJS}}') { linkArgv.push('/build/sketch.o', '/obj/core.a', ...libObjects); continue; }
-    if (tok === '{{LIBS}}') { linkArgv.push(...libs); continue; }
+    if (tok === '{{LIBS}}') { linkArgv.push(...linkLibs); continue; }
     if (tok === '{{OUT}}') { linkArgv.push('-o', '/build/app.elf'); continue; }
     linkArgv.push(tok);
   }
   linkArgv.push('-Map=/build/app.map', '--why-extract=/build/why.txt');
 
   const l = runTool(module, files, 'ld.lld', linkArgv, '/build/app.elf');
-  if (l.exit !== 0 || l.trapped) throw new Error(`link failed (${l.exit}): ${l.stderr.slice(-6000)}`);
+  if (l.exit !== 0 || l.trapped) {
+    // Keep the real map/why/deps for diagnostics even when the link fails;
+    // an overflow is only actionable with the section attribution.
+    if (writeArtifacts && outDir) {
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(path.join(outDir, 'app.map.failed'), files.get('/build/app.map') ?? Buffer.alloc(0));
+      fs.writeFileSync(path.join(outDir, 'why.failed.txt'), files.get('/build/why.txt') ?? Buffer.alloc(0));
+      fs.writeFileSync(path.join(outDir, 'sketch.failed.d'), files.get('/build/sketch.d') ?? Buffer.alloc(0));
+      fs.writeFileSync(path.join(outDir, 'link.failed.txt'), linkArgv.join('\n') + '\n');
+    }
+    throw new Error(`link failed (${l.exit}): ${l.stderr.slice(-6000)}`);
+  }
 
   const elf = l.bytes;
   const obj = c.bytes;

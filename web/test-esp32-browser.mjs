@@ -26,7 +26,7 @@ const BASE = `http://127.0.0.1:${PORT}/`;
 const CHROME = '/usr/bin/google-chrome';
 const EXPECT_WASM_SHA = '7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5';
 const EXPECT = {
-  classic: { machine: 94, machineName: 'XTENSA', packBytes: 25273382 },
+  classic: { machine: 94, machineName: 'XTENSA', packBytes: 25568431 },
   c3: { machine: 243, machineName: 'RISC-V', packBytes: 27451665 },
   s3: { machine: 94, machineName: 'XTENSA', packBytes: 22215358 },
   c6: { machine: 243, machineName: 'RISC-V', packBytes: 28616979 },
@@ -121,7 +121,7 @@ try {
 
   // 1. Cold ESP32 classic build.
   await page.selectOption('#fqbn', 'esp32:esp32:esp32');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 102);
+  await page.waitForFunction(() => window.__fullLibraryRows?.length === 103);
   await page.selectOption('#example', 'esp32-canary');
   timing.classicCold = await runBuild(page, 1);
   const cc = timing.classicCold.result;
@@ -191,7 +191,7 @@ try {
     const chip = b.fqbn.split(':').pop();
     const prunedKey = `esp32-esp32-${chip}-pruned`;
     await page.selectOption('#fqbn', b.fqbn);
-    await page.waitForFunction(() => window.__fullLibraryRows?.length === 102);
+    await page.waitForFunction(() => window.__fullLibraryRows?.length === 103);
     await page.waitForFunction(() => [...document.querySelectorAll('#example option')]
       .some((o) => o.value === 'esp32-canary'), null, { timeout: 30000 });
     await page.selectOption('#example', 'esp32-canary');
@@ -284,12 +284,12 @@ the browser.
 
 | Run | Worker time | Wall time (incl. UI round-trip) |
 |---|---|---|
-| ESP32 classic cold (9.3 MB pruned pack + VFS + compile + link) | ${timing.classicCold ? timing.classicCold.result.totalMs : 'n/a'} ms | ${timing.classicCold?.wallMs ?? 'n/a'} ms |
+| ESP32 classic cold (${(prunedSpec('esp32:esp32:esp32')?.bytes / 1e6).toFixed(1)} MB pruned pack + VFS + compile + link) | ${timing.classicCold ? timing.classicCold.result.totalMs : 'n/a'} ms | ${timing.classicCold?.wallMs ?? 'n/a'} ms |
 | ESP32 classic unchanged (0 compiles) | ${timing.classicWarm ? timing.classicWarm.result.totalMs : 'n/a'} ms | ${timing.classicWarm?.wallMs ?? 'n/a'} ms |
 | ESP32 classic edit + Run | ${timing.classicEdit ? timing.classicEdit.result.totalMs : 'n/a'} ms | ${timing.classicEdit?.wallMs ?? 'n/a'} ms |
-| ESP32-C3 cold (17.9 MB header-only pruned pack, module cached) | ${timing.c3Cold ? timing.c3Cold.result.totalMs : 'n/a'} ms | ${timing.c3Cold?.wallMs ?? 'n/a'} ms |
-| ESP32-S3 cold (13.8 MB header-only pruned pack, module cached) | ${timing.s3Cold ? timing.s3Cold.result.totalMs : 'n/a'} ms | ${timing.s3Cold?.wallMs ?? 'n/a'} ms |
-| ESP32-C6 cold (18.5 MB header-only pruned pack, module cached) | ${timing.c6Cold ? timing.c6Cold.result.totalMs : 'n/a'} ms | ${timing.c6Cold?.wallMs ?? 'n/a'} ms |
+| ESP32-C3 cold (${(prunedSpec('esp32:esp32:esp32c3')?.bytes / 1e6).toFixed(1)} MB header-only pruned pack, module cached) | ${timing.c3Cold ? timing.c3Cold.result.totalMs : 'n/a'} ms | ${timing.c3Cold?.wallMs ?? 'n/a'} ms |
+| ESP32-S3 cold (${(prunedSpec('esp32:esp32:esp32s3')?.bytes / 1e6).toFixed(1)} MB header-only pruned pack, module cached) | ${timing.s3Cold ? timing.s3Cold.result.totalMs : 'n/a'} ms | ${timing.s3Cold?.wallMs ?? 'n/a'} ms |
+| ESP32-C6 cold (${(prunedSpec('esp32:esp32:esp32c6')?.bytes / 1e6).toFixed(1)} MB header-only pruned pack, module cached) | ${timing.c6Cold ? timing.c6Cold.result.totalMs : 'n/a'} ms | ${timing.c6Cold?.wallMs ?? 'n/a'} ms |
 
 Cold classic breakdown: clang.wasm download ${timing.classicCold?.result?.cache?.moduleDownloadMs ?? 'n/a'} ms,
 \`WebAssembly.compileStreaming\` ${timing.classicCold?.result?.cache?.moduleCompileMs ?? 'n/a'} ms;

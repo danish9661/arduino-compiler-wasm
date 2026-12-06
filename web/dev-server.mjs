@@ -100,8 +100,8 @@ const PACKS = {
   },
   'esp32-classic': {
     file: path.join(MAIN, 'dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br'),
-    bytes: 25273382,
-    sha256: '66188874b1b39cd223777f0c3ab286509fb96efdc33152ac8d02c45603e322e5',
+    bytes: 25568431,
+    sha256: 'd50a923843df3d13a58c52bf035f13727f3f41dc73da214e605cebd54071cf27',
     name: 'esp32:esp32:esp32 (real CI core pack)',
   },
   'esp32-c3': {
@@ -222,6 +222,25 @@ const server = http.createServer((req, res) => {
   }
 
   if (pathname === '/favicon.ico') { res.writeHead(204); res.end(); return; }
+
+  // The local dev server publishes every pack, so the deployment availability
+  // file is an explicit empty list rather than a 404. The UI then keeps full
+  // fallback enabled locally (the Pages deployment uses the real file).
+  if (pathname === '/pack-availability.json') {
+    const body = Buffer.from(JSON.stringify({
+      schema: 1,
+      source: 'web/dev-server.mjs',
+      note: 'local dev server: every referenced pack is published, full-pack fallback stays available',
+      unpublished: [],
+    }, null, 2) + '\n');
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Content-Length': String(body.length),
+      'Cache-Control': 'no-cache',
+    });
+    res.end(body);
+    return;
+  }
 
   // Verified FQBN registry and the 100-row manifest for a selected board.
   // Both are pure read-only main data; nothing is regenerated at request time.

@@ -47,7 +47,7 @@ const BOARDS = [
     header: 'Updater_Signing.h', omitted: 'include/build-core/Updater_Signing.h', prunedKey: 'rp2040-rpipico-pruned',
   },
   {
-    fqbn: 'esp32:esp32:esp32', family: 'esp32', machine: 94, libraryRows: 102,
+    fqbn: 'esp32:esp32:esp32', family: 'esp32', machine: 94, libraryRows: 103,
     header: 'esp_app_trace.h', omitted: 'inc/idf/app_trace/include/esp_app_trace.h', prunedKey: 'esp32-esp32-esp32-pruned',
   },
 ].filter((b) => !process.env.ONLY || b.family === process.env.ONLY);
@@ -190,8 +190,10 @@ try {
 
     // 3. Strict pruned-only: an integration that forbids the fallback must get a
     // loud, by-name failure and zero full-core requests. The same omitted-header
-    // sketch is reused, so only the policy changes.
-    await page.evaluate(() => window.__fullSetAllowFullFallback(false));
+    // sketch is reused, so only the policy changes. Use the real UI toggle, not
+    // a private test hook: this is the contract the integration pins.
+    await page.check('#strict-packs');
+    await page.waitForTimeout(100);
     const beforeStrict = coreRequests.length;
     const r3 = await runBuild(page, 3);
     const res3 = r3.result;
@@ -205,9 +207,52 @@ try {
       `${res3.error?.message ?? ''} ${res3.error?.stderr ?? ''} ${res3.targetNote ?? ''}`.includes(b.header)
       || (res3.targetNote ?? '').includes(b.omitted),
       (res3.targetNote ?? res3.error?.message ?? '').slice(0, 160));
-    await page.evaluate(() => window.__fullSetAllowFullFallback(true));
+    // The first-class contract: the toggle drove the build, the result carries
+    // an actionable omission object, and the UI shows it by name and in the
+    // policy badge.
+    const policy = await page.evaluate(() => window.__fullPackPolicy);
+    check(`${b.family}: strict toggle drove the build policy`,
+      policy?.allowFullFallback === false && res3.strictPacks === true,
+      `allowFullFallback=${policy?.allowFullFallback} · label=${policy?.label}`);
+    check(`${b.family}: strict result carries an actionable E_PRUNED_OMISSION`,
+      res3.omission?.code === 'E_PRUNED_OMISSION'
+      && JSON.stringify(res3.omission.headers ?? []).includes(b.omitted)
+      && /Add the named header/.test(res3.omission.message ?? '')
+      && !!res3.omission.prunedPack && !!res3.omission.fullCorePack,
+      `${res3.omission?.prunedPack} · ${res3.omission?.headers?.join(', ')} · full=${res3.omission?.fullCorePack}`);
+    const omissionBox = await page.evaluate(() => ({
+      hidden: document.getElementById('named-error').hidden,
+      code: document.getElementById('named-error').dataset.code,
+      text: document.getElementById('named-error').textContent,
+      badge: document.getElementById('pack-policy').textContent,
+    }));
+    check(`${b.family}: UI shows the omission by name and the policy badge`,
+      omissionBox.hidden === false && omissionBox.code === 'E_PRUNED_OMISSION'
+      && omissionBox.text.includes('E_PRUNED_OMISSION') && omissionBox.text.includes(b.header)
+      && /strict/.test(omissionBox.badge),
+      `${omissionBox.code} · badge=${omissionBox.badge}`);
+    await page.uncheck('#strict-packs');
     await page.waitForTimeout(100);
   }
+
+  // The toggle is persisted like the board choice, so an integration or user
+  // that pins strict mode keeps it after a reload.
+  await page.check('#strict-packs');
+  await page.waitForTimeout(200);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullSelectedLibs !== null
+    && window.__fullSelectedFqbn, null, { timeout: 60000 });
+  const persisted = {
+    checked: await page.isChecked('#strict-packs'),
+    allow: await page.evaluate(() => window.__fullAllowFullFallback),
+    badge: await page.textContent('#pack-policy'),
+  };
+  check('strict policy toggle survives a reload',
+    persisted.checked === true && persisted.allow === false,
+    `checked=${persisted.checked} allow=${persisted.allow}`);
+  check('policy badge shows strict before any build',
+    /strict/.test(persisted.badge), persisted.badge);
 
   await page.screenshot({ path: SHOT, fullPage: true });
   check('no browser console or page errors',

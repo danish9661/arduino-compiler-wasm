@@ -135,7 +135,26 @@ for (const fqbn of fqbns) {
   // Objects, IDF archives and pinned GCC syslibs.
   files['obj/core.a'] = readFileSync(coreA);
   const contrib = contributing(mapPath, p);
-  for (const a of contrib) files[`lnk/${a.name}`] = readFileSync(a.path);
+  // The reference sketch never pulls the BLE mesh host archive, but the
+  // official core-bundled BLE library needs it on the classic ESP32. It is a
+  // genuine, unmodified toolchain archive, not a fabricated member.
+  const WIFI_IDF_ARCHIVES = [
+    'libcore.a', 'libesp_event.a', 'libesp_netif.a', 'libesp_wifi.a',
+    'libespnow.a', 'libespressif__network_provisioning.a', 'liblwip.a',
+    'libmbedtls.a', 'libmbedtls_2.a', 'libmbedx509.a', 'libmesh.a',
+    'libnet80211.a', 'libpp.a', 'libprotobuf-c.a', 'libprotocomm.a',
+    'libsmartconfig.a', 'libwpa_supplicant.a',
+    fqbn === 'esp32:esp32:esp32s3' ? 'libespressif__cjson.a' : 'libjson.a',
+  ];
+  const extensionArchives = [
+    ...(fqbn === 'esp32:esp32:esp32' ? ['libble_mesh.a'] : []),
+    ...(fqbn === 'esp32:esp32:esp32s3' ? ['libarduino_tinyusb.a'] : []),
+    ...WIFI_IDF_ARCHIVES,
+  ]
+    .filter((n, i, a) => a.indexOf(n) === i && !contrib.some((c) => c.name === n))
+    .map((n) => ({ name: n, path: locate(n, p) }));
+  const archives = [...contrib, ...extensionArchives];
+  for (const a of archives) files[`lnk/${a.name}`] = readFileSync(a.path);
   const syslibs = {
     'libgcc.a': join(p.libgccDir, 'libgcc.a'),
     'libc.a': join(p.sysroot, 'lib', 'esp32', 'libc.a'),
@@ -169,6 +188,7 @@ for (const fqbn of fqbns) {
     bootloaderOffset: p.bootloaderOffset,
     cliArgs: [`compile -b ${fqbn} sketch --build-path <build>`],
     contributingArchives: contrib.length, totalArchives: readdirSync(join(p.idfLibs, 'lib')).filter((f) => f.endsWith('.a')).length,
+    extensionArchives: extensionArchives.map((a) => a.name),
     linkerScripts: scripts.length,
     omitted: { headers: [], objects: [], archiveMembers: [] },
     files: fileHashes({ ...files, 'plan.json': planB }),
@@ -188,7 +208,8 @@ for (const fqbn of fqbns) {
   const entry = {
     fqbn, packPath: relative(outDir, packPath), bytes, sha256: sha(pack), flagsHash: plan.flagsHash,
     files: Object.keys(files).length + 2, fileBytes: uncompressed,
-    contributingArchives: contrib.length, linkerScripts: scripts.length,
+    contributingArchives: contrib.length, extensionArchives: extensionArchives.map((a) => a.name),
+    archives: archives.length, linkerScripts: scripts.length,
     verify: { ok: v.ok, errors: v.errors, stats: v.stats },
   };
   report.packs.push(entry);

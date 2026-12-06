@@ -10,7 +10,7 @@ artifact. Execution evidence is a separate, later step.
 ## 1. FQBN registry → board selection
 
 `data/fqbns.json` is an **evaluation registry**, not a download manifest. It lists
-**14 FQBNs** and maps each one to:
+**15 FQBNs** and maps each one to:
 
 - the family (`avr`, `rp2040`, `stm32`, `esp32`), board label and core version;
 - a hash-pinned core pack (`repoPath`, `bytes`, `sha256`, `flagsHash`);
@@ -32,21 +32,29 @@ L2 or `ready` evidence.
   status, never silently dropped);
 - `not-applicable-to-family` — the library does not apply to this board family.
 
-Totals from the registry: **1,400 canonical rows** (14 × 100), **983 canonical packed rows**,
-plus **8 ESP32 extension rows** (2 libraries × 4 boards) described below. The browser UI
-shows these rows; selecting a library mounts that library's pinned pack into the build.
+Totals from the registry: **1,500 canonical rows** (15 × 100), plus **526 extension rows**
+across ESP32, RP2040, and STM32 (**1,513 total packed entries** in `libraries/index.json`).
+The browser UI shows these rows; selecting a library mounts that library's pinned pack into the build.
 
-### Family extensions (ESP32 BLE / HID)
+### Family extensions (Core-bundled & Wireless / HID)
 
-The canonical list stays exactly 100 names. Two libraries that the ESP32 family needs but
-the canonical list cannot express are carried in an optional `extensions` array on the four
-ESP32 per-FQBN manifests, after the canonical rows:
+The canonical list stays exactly 100 names. Core-bundled SDK libraries and family-specific
+wireless/HID libraries that the canonical list cannot express are carried in an `extensions`
+array on each board's per-FQBN manifest, after the canonical rows:
 
-- **NimBLE-Arduino 2.6.0** — lightweight BLE stack; also provides BLE HID through
-  `NimBLEHIDDevice.h`;
-- **ESP32 HID Keyboard 1.0.1** — standalone BLE HID keyboard via `BleKeyboard.h`.
+- **ESP32 (`3.3.10`)**: `BLE` (`BLEDevice.h`), `WiFi` (`WiFi.h`, with `Network`), `USB` (ESP32-S3
+  native USB HID), `NimBLE-Arduino 2.6.0`, `ESP32 HID Keyboard 1.0.1`, plus all remaining
+  core-bundled libraries that compile cleanly (`AsyncUDP`, `BluetoothSerial`, `DNSServer`,
+  `ESP_I2S`, `ESP_NOW`, `ESPmDNS`, `FFat`, `FS`, `HTTPClient`, `LittleFS`, `Network`,
+  `Preferences`, `SD_MMC`, `SPIFFS`, `Ticker`, `Update`, `WebServer`, `WiFiProv`, etc.).
+- **RP2040 (`6.0.0`)**: `rpipicow` and `rpipico2w` are built with `ipbtstack=ipv4btcble` and
+  ship official `WiFi`, `BLE`, `KeyboardBLE`, `MouseBLE`, `Keyboard`, `Mouse`, plus the
+  remaining core-bundled libraries (`WebServer`, `HTTPClient`, `LittleFS`, `FatFS`, `I2S`,
+  `PWMAudio`, `BTstackLib`, `SerialBT`, `KeyboardBT`, `MouseBT`, `lwIP_*`, etc.).
+- **STM32 (`2.12.0`)**: `CMSIS_DSP`, `IWatchdog`, `RGB_LED_TLC59731`, `SrcWrapper`,
+  `USBDevice`, and `VirtIO`.
 
-`extensions` rows carry `"extension": true` and ranks 101–102; `rows`, `count` and `counts`
+`extensions` rows carry `"extension": true` and ranks 101–103; `rows`, `count` and `counts`
 still describe the canonical 100, so every existing 100-row invariant keeps its meaning.
 `extensionCount`/`extensionCounts` describe the additions, and `data/fqbns.json` records
 `libraryManifestExtensionCounts`, `libraryManifestTotalRows` and `totalExtensionRows`.
@@ -84,8 +92,8 @@ upload a ZIP. The runner receives the result as `cfg.libs` (manifest-backed pack
 ### Generated catalog and engine API
 
 `packs/build-library-index.mjs` turns the real per-FQBN manifests into
-`libraries/index.json`: **991 packed entries, 991 unique libraries, 991 verified pack
-files, 14 FQBNs / 1,400 canonical rows + 8 extension rows** (`counts.extensionRows`). The
+`libraries/index.json`: **995 packed entries, 995 unique libraries, 995 verified pack
+files, 14 FQBNs / 1,400 canonical rows + 12 extension rows** (`counts.extensionRows`). The
 generator re-opens every pack file, recomputes its size
 and sha256, and refuses to write an index if any packed row is missing or changed;
 `node packs/build-library-index.mjs --check` fails when the committed file is stale. The

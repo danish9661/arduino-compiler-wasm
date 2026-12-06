@@ -570,6 +570,26 @@ export function makeFullBuilder(ctx) {
       const pruned = outcome.corePacks.find((p) => p.meta?.prunedFromSha256);
       const evidence = omissionEvidence(outcome.state?.failure ?? outcome.result.error, pruned?.meta);
       if (!result.ok && evidence.hasOmissions && (evidence.hits.length || evidence.generic)) {
+        const headers = evidence.hits.slice(0, 12);
+        const prunedName = pruned?.stats?.name ?? prunedSpecs[0]?.key ?? 'pruned core pack';
+        const full = fullSpecs[0] ?? null;
+        result.omission = {
+          code: 'E_PRUNED_OMISSION',
+          headers,
+          omitted: {
+            headers: pruned?.meta?.omitted?.headerCount ?? pruned?.meta?.omitted?.headers?.length ?? 0,
+            objects: pruned?.meta?.omitted?.objectCount ?? pruned?.meta?.omitted?.objects?.length ?? 0,
+            archiveMembers: pruned?.meta?.omitted?.archiveMemberCount
+              ?? pruned?.meta?.omitted?.archiveMembers?.length ?? 0,
+          },
+          prunedPack: prunedName,
+          prunedBytes: pruned?.stats?.compressedBytes ?? null,
+          fullCorePack: full?.key ?? null,
+          fullCoreBytes: full?.bytes ?? null,
+          message: `${prunedName} deliberately omits ${headers.join(', ') || 'content the sketch needs'}; `
+            + `allowFullFallback:false forbids fetching the full core pack${full ? ` (${full.key})` : ''}. `
+            + 'Add the named header(s) to the pruned pack, or build with the full pack where that is allowed.',
+        };
         result.targetNote = `${result.targetNote} · strict pruned packs (allowFullFallback:false): the full core pack was NOT fetched; omitted content must be added to the pruned pack (${evidence.hits[0] ?? 'see step log'})`;
         result.steps = [{
           name: 'strict pruned packs: full-pack fallback disabled', tool: 'pack', exit: null,

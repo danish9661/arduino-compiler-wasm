@@ -166,6 +166,11 @@ try {
     check(`${b.board}: strict pruned-only build succeeds with no fallback`,
       res.ok === true && !res.fallback && res.strictPacks === true,
       `strict=${res.strictPacks} · fallback=${JSON.stringify(res.fallback ?? null)} · error=${res.error?.message?.slice(0, 80) ?? 'none'}`);
+    check(`${b.board}: strict toggle and policy badge agree with the build`,
+      (await page.isChecked('#strict-packs')) === true
+      && (await page.evaluate(() => window.__fullPackPolicy?.label)) === 'strict · pruned only'
+      && (await page.evaluate(() => window.__fullPackPolicy?.allowFullFallback)) === false,
+      `checked=${await page.isChecked('#strict-packs')} · badge=${await page.evaluate(() => window.__fullPackPolicy?.label)}`);
     check(`${b.board}: pruned core pack requested exactly once, full core never`,
       prunedHits === 1 && fullHits === 0,
       `pruned=${prunedHits} fullCore=${fullHits} totalPacks=${reqs.length}`);

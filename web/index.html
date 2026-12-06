@@ -163,6 +163,13 @@ void loop() {
         <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
         <div class="progress-meta"><span id="progress-detail">ready</span><span id="progress-percent">0%</span></div>
       </div>
+      <div class="lib-tools" style="margin-top:6px">
+        <label class="subtle" style="display:flex;gap:6px;align-items:center;margin:0"
+          title="Strict mode loads only the pruned core pack. Sketch content the pruner omitted fails the build by name instead of retrying from the full core pack.">
+          <input type="checkbox" id="strict-packs"> Strict pruned packs — never fetch the full core pack
+        </label>
+        <span class="pill" id="pack-policy" data-testid="pack-policy">pruned → full allowed</span>
+      </div>
       <div id="board-options" class="board-options"></div>
       <dl class="kv-compact" id="fqbn-details">
         <dt>family</dt><dd id="d-family">—</dd>

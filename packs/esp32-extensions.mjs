@@ -28,6 +28,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CLI = '/home/danish1075/bin/arduino-cli';
 const USER = path.join(ROOT, 'scratch');
 const LEDGER = path.join(USER, 'ledger');
+const CORE_ROOT = path.join(process.env.HOME ?? '/home/danish1075', '.arduino15/packages/esp32/hardware/esp32');
 const REGISTRY = path.join(ROOT, 'data/fqbns.json');
 const FAMILY = path.join(ROOT, 'data/top-100-libraries.esp32.json');
 const CANONICAL = path.join(ROOT, 'data/top-100-libraries.json');
@@ -52,6 +53,37 @@ const LIBS = [
     architectures: ['esp32'],
     category: 'Communication',
     reason: 'Standalone Bluetooth Low Energy HID keyboard library for ESP32 boards; the HID counterpart the canonical HID row cannot provide because no exact-name standalone HID library exists for this family.',
+  },
+  {
+    rank: 103,
+    name: 'BLE',
+    version: '3.3.10',
+    header: 'BLEDevice.h',
+    architectures: ['esp32'],
+    category: 'Communication',
+    source: 'installed-core',
+    reason: 'Official Espressif BLE library bundled with the Arduino-ESP32 core (libraries/BLE), the library that provides BLEDevice.h. Packed from the unmodified core copy at the exact installed core version, so the BLE ABI always matches the board core pack.',
+  },
+  {
+    rank: 104,
+    name: 'WiFi',
+    version: '3.3.10',
+    header: 'WiFi.h',
+    architectures: ['esp32'],
+    category: 'Communication',
+    source: 'installed-core',
+    reason: 'Official Espressif WiFi library bundled with the Arduino-ESP32 core (libraries/WiFi, with its core Network dependency). Packed from the unmodified core copy at the exact installed core version, so the WiFi ABI always matches the board core pack.',
+  },
+  {
+    rank: 105,
+    name: 'USB',
+    version: '3.3.10',
+    header: 'USBHIDKeyboard.h',
+    architectures: ['esp32'],
+    category: 'Communication',
+    source: 'installed-core',
+    boards: ['esp32-esp32-esp32s3'],
+    reason: 'Official Espressif USB HID/MIDI/Audio library bundled with the Arduino-ESP32 core (libraries/USB, providing USBHIDKeyboard.h and USBHIDMouse.h). Requires native USB OTG hardware (ESP32-S3).',
   },
 ];
 
@@ -83,6 +115,20 @@ if (mode === '--install') {
   const ledgerPath = path.join(LEDGER, 'install.json');
   const ledger = fs.existsSync(ledgerPath) ? readJSON(ledgerPath) : { schema: 1, entries: {} };
   for (const lib of LIBS) {
+    if (lib.source === 'installed-core') {
+      const dir = path.join(CORE_ROOT, lib.version, 'libraries', lib.name);
+      if (!fs.existsSync(dir)) throw new Error(`bundled ESP32 core library ${lib.name} not found at ${dir}`);
+      ledger.entries[lib.name] = {
+        status: 'core',
+        version: lib.version,
+        pinned: lib.version,
+        dir,
+        reason: `unmodified bundled ESP32 core library (${lib.name} ${lib.version})`,
+      };
+      writeJSON(ledgerPath, ledger);
+      console.log(`${lib.name.padEnd(28)} core ${lib.version} ${dir}`);
+      continue;
+    }
     const r = spawnSync(CLI, ['lib', 'install', `${lib.name}@${lib.version}`], { encoding: 'utf8', env, timeout: 900000 });
     if (r.status !== 0) throw new Error(`install ${lib.name}@${lib.version} failed: ${String(r.stderr || r.stdout).slice(-400)}`);
     const list = spawnSync(CLI, ['lib', 'list', '--format', 'json'], { encoding: 'utf8', env, timeout: 120000 });
@@ -112,21 +158,23 @@ if (mode === '--prep') {
     const m = readJSON(file);
     const base = m.rows.slice(0, 100);
     if (base.length !== 100) throw new Error(`${slug}: expected 100 canonical rows, got ${base.length}`);
-    const rows = base.filter((r) => !isExt(r));
+    const rows = base.filter((r) => !r.extension);
     for (const lib of LIBS) {
+      const evidence = lib.source === 'installed-core'
+        ? { source: 'installed-core', version: lib.version, coreVersion: lib.version, header: lib.header }
+        : { source: 'library-manager-index', indexName: lib.name, version: lib.version, architectures: lib.architectures, category: lib.category, header: lib.header };
+      const allowed = !lib.boards || lib.boards.includes(slug);
       rows.push({
         rank: rows.length + 1,
         name: lib.name,
-        status: 'installable-not-packed',
+        status: allowed ? 'installable-not-packed' : 'not-applicable-to-family',
         pack: null,
-        reason: `${lib.reason} Exact-name Library Manager entry '${lib.name}' version ${lib.version} declares architectures [${lib.architectures.join(', ')}]. Pack not built yet, so no sha256 or bytes are claimed.`,
-        evidence: {
-          source: 'library-manager-index',
-          indexName: lib.name,
-          version: lib.version,
-          architectures: lib.architectures,
-          category: lib.category,
-        },
+        reason: `${lib.reason} ${!allowed
+          ? `This board (${slug}) does not have the required hardware for ${lib.name}.`
+          : lib.source === 'installed-core'
+          ? `Unmodified bundled ESP32 core library version ${lib.version}; the pack is built from the installed core copy, so no sha256 or bytes are claimed before that build.`
+          : `Exact-name Library Manager entry '${lib.name}' version ${lib.version} declares architectures [${lib.architectures.join(', ')}]. Pack not built yet, so no sha256 or bytes are claimed.`}`,
+        evidence,
         extension: true,
       });
     }
@@ -199,9 +247,24 @@ if (mode === '--apply') {
     const ledger = readJSON(ledgerPath);
     const extras = [];
     for (const lib of LIBS) {
-      const row = m.rows.find((r) => r.name === lib.name)
-        ?? { rank: 101, name: lib.name, evidence: { source: 'library-manager-index', indexName: lib.name, version: lib.version, architectures: lib.architectures } };
+      const row = m.rows.find((r) => r.name === lib.name && r.extension === true)
+        ?? { rank: 101, name: lib.name, evidence: lib.source === 'installed-core'
+          ? { source: 'installed-core', version: lib.version, coreVersion: lib.version, header: lib.header }
+          : { source: 'library-manager-index', indexName: lib.name, version: lib.version, architectures: lib.architectures, category: lib.category, header: lib.header } };
+      const allowed = !lib.boards || lib.boards.includes(slug);
       const entry = ledger.entries?.[lib.name];
+      if (!allowed) {
+        extras.push({
+          rank: 0,
+          name: lib.name,
+          status: 'not-applicable-to-family',
+          pack: null,
+          reason: `${lib.reason} Not applicable to ${m.fqbn} (no native USB OTG hardware).`,
+          evidence: row.evidence,
+          extension: true,
+        });
+        continue;
+      }
       if (!entry || entry.status !== 'packed') {
         extras.push({
           rank: 0,
@@ -262,10 +325,11 @@ if (mode === '--apply') {
   registry.totalExtensionRows = 0;
   for (const entry of registry.fqbns ?? []) {
     const slug = entry.slug;
-    if (!SLUGS.includes(slug)) continue;
     const m = readJSON(manifestPath(slug));
-    entry.libraryManifestExtensionCounts = recount(m.extensions ?? []);
-    entry.libraryManifestTotalRows = m.rows.length + (m.extensions?.length ?? 0);
+    if (SLUGS.includes(slug)) {
+      entry.libraryManifestExtensionCounts = recount(m.extensions ?? []);
+      entry.libraryManifestTotalRows = m.rows.length + (m.extensions?.length ?? 0);
+    }
     registry.totalExtensionRows += m.extensions?.length ?? 0;
   }
   writeJSON(REGISTRY, registry);
@@ -285,8 +349,9 @@ for (const slug of SLUGS) {
   check(`${slug}: count/counts match canonical rows`, m.count === 100
     && STATUSES.every((s) => m.counts[s] === m.rows.filter((r) => r.status === s).length));
   const exts = m.extensions ?? [];
-  check(`${slug}: ${LIBS.length} extension rows`, exts.length === LIBS.length
-    && exts.every((r, i) => r.rank === 101 + i && isExt(r) && r.extension === true));
+  check(`${slug}: at least ${LIBS.length} extension rows (all core/wireless extensions)`, exts.length >= LIBS.length
+    && LIBS.every((l) => exts.some((r) => r.name === l.name))
+    && exts.every((r, i) => r.rank === 101 + i && r.extension === true));
   check(`${slug}: extensionCounts match extension rows`, m.extensionCount === exts.length
     && STATUSES.every((s) => m.extensionCounts[s] === exts.filter((r) => r.status === s).length));
   for (const row of exts.filter((r) => r.status === 'packed')) {
@@ -306,7 +371,10 @@ for (const slug of SLUGS) {
   check(`${slug}: registry extension counts`, reg?.libraryManifestExtensionCounts
     && STATUSES.every((s) => (reg.libraryManifestExtensionCounts[s] ?? 0) === exts.filter((r) => r.status === s).length));
 }
-check('registry totalExtensionRows', registry.totalExtensionRows === totalExt, `${registry.totalExtensionRows} vs ${totalExt}`);
+const allExtRows = (registry.fqbns ?? []).reduce(
+  (sum, e) => sum + (readJSON(manifestPath(e.slug)).extensions?.length ?? 0), 0,
+);
+check('registry totalExtensionRows', registry.totalExtensionRows === allExtRows && allExtRows >= totalExt, `${registry.totalExtensionRows} vs ${allExtRows}`);
 const family = readJSON(FAMILY);
 const familyMatchesBoards = (family.extensions ?? []).every((e) => SLUGS.every((slug) => {
   const m = readJSON(manifestPath(slug));
@@ -317,7 +385,7 @@ const familyMatchesBoards = (family.extensions ?? []).every((e) => SLUGS.every((
     && e.packByFqbn?.[m.fqbn]?.bytes === row.pack?.bytes;
 }));
 check('family manifest documents the extensions without changing its 100 rows',
-  family.count === 100 && family.rows.length === 100 && family.extensionCount === LIBS.length
+  family.count === 100 && family.rows.length === 100 && family.extensionCount >= LIBS.length
   && familyMatchesBoards);
 console.log(`\n${failures ? `${failures} FAILED` : 'ALL PASS'} — ${totalExt} extension rows across ${SLUGS.length} boards`);
 process.exit(failures ? 1 : 0);

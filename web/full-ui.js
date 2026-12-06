@@ -102,12 +102,17 @@ window.__fullUploads = null;
 window.__fullDataFiles = null;
 window.__fullSelectedLibs = null;
 // The pruned core pack is always tried first. The full-pack retry is a safety
-// net for genuinely unsupported sketches and stays ON by default; an embedded
-// integration that must never fetch the full pack can turn it off with
-// `?strictPacks=1` (or window.__fullSetAllowFullFallback(false)) and then gets a
-// loud, by-name failure instead of a silent full-pack build.
+// net for genuinely unsupported sketches and stays ON by default; `#strict-packs`
+// (or `?strictPacks=1`, or window.__fullSetAllowFullFallback(false)) turns it off
+// and the UI then gets a loud, by-name failure instead of a full-pack build.
 window.__fullAllowFullFallback = !location.search.includes('strictPacks=1');
-window.__fullSetAllowFullFallback = (v) => { window.__fullAllowFullFallback = v !== false; };
+window.__fullSetAllowFullFallback = (v) => {
+  window.__fullAllowFullFallback = v !== false;
+  const box = $('strict-packs');
+  if (box) box.checked = v === false;
+  renderPackPolicy();
+};
+window.__fullPackPolicy = null;
 window.__zipLastResult = null;
 window.__zipLastResolution = null;
 window.__zipLastError = null;
@@ -118,6 +123,37 @@ window.__zipActive = false;
 function setStatus(text, cls = '') {
   $('status').textContent = text;
   $('status').className = `pill ${cls}`.trim();
+}
+/** Visible core-pack policy for the last build (and the current setting before
+ *  the first build). Strict mode must never show a fallback; a full-pack retry
+ *  is surfaced as such instead of looking like a normal pruned build. */
+function renderPackPolicy(result = null) {
+  const el = $('pack-policy');
+  if (!el) return;
+  const allow = window.__fullAllowFullFallback !== false;
+  const unavailable = board?.fallbackUnavailable ?? null;
+  let label = allow ? 'pruned → full allowed' : 'strict · pruned only';
+  let cls = allow ? '' : 'ok';
+  if (result?.fallback) { label = 'FALLBACK · full pack used'; cls = 'warn'; }
+  else if (result && !result.ok && result.omission) { label = 'strict · omission'; cls = 'fail'; }
+  else if (unavailable) { label = 'strict · full pack not published here'; cls = 'ok'; }
+  else if (result?.strictPacks) { label = 'strict · pruned only'; cls = 'ok'; }
+  el.textContent = label;
+  el.className = `pill ${cls}`.trim();
+  const box = $('strict-packs');
+  if (box) {
+    box.disabled = !!unavailable;
+    box.checked = !!unavailable || !allow;
+  }
+  window.__fullPackPolicy = {
+    allowFullFallback: allow,
+    effectiveAllowFullFallback: allow && !unavailable,
+    strictPacks: !!result?.strictPacks,
+    fallback: result?.fallback ?? null,
+    omission: result?.omission ?? null,
+    fallbackUnavailable: unavailable,
+    label,
+  };
 }
 /** Every refusal invalidates the previous build's artifact and downloads.
  *  Shared by showNamed(), showOptionError() and the stale-source guard so a
@@ -277,7 +313,9 @@ function renderBoardDetails() {
   $('d-mode').textContent = board.mode;
   const core = board.packs.find((p) => p.kind === 'core') ?? board.packs[0];
   const pruned = board.packs.find((p) => p.kind === 'pruned');
-  $('d-core').textContent = core ? `${core.key} (${core.path})` : 'NONE — simulator-only firmware support';
+  $('d-core').textContent = core
+    ? `${core.key} (${core.path})${core.published === false ? ' · NOT published on this site (strict only)' : ''}`
+    : 'NONE — simulator-only firmware support';
   $('d-bytes').textContent = core ? `${core.bytes.toLocaleString()} B${pruned ? ` + ${pruned.bytes.toLocaleString()} B pruned` : ''}` : '—';
   $('d-sha').textContent = core?.sha256 ?? '—';
   $('d-flags').textContent = board.flagsHash ?? '—';
@@ -289,6 +327,9 @@ function renderBoardDetails() {
   const pill = $('fqbn-status');
   pill.textContent = board.status === 'pack' ? 'real pack' : 'firmware only · no pack';
   pill.className = `pill ${board.status === 'pack' ? 'ok' : 'warn'}`;
+  // The effective policy can change per board (a deployment may not publish a
+  // board's full pack), so the badge and toggle follow the selection.
+  renderPackPolicy();
 }
 
 async function selectFqbn(fqbn, opts = {}) {
@@ -680,7 +721,9 @@ async function buildConfig() {
       esp32: 'esp32', esp32c3: 'esp32c3',
     })[board.mode] ?? board.mode,
     fqbn: board.fqbn, board: board.boardId, family: board.family,
-    packs: board.packs.map((p) => ({ ...p })),
+    // A pack the deployment does not publish is never sent to the worker, so a
+    // fallback attempt cannot 404. Strict is forced for that board below.
+    packs: board.packs.filter((p) => p.published !== false).map((p) => ({ ...p })),
     auxPacks: (board.auxPacks ?? []).map((p) => ({ ...p, url: assetUrl(p.url) })),
     triple: board.boardId === 's3' || board.boardId === 'classic' ? 'xtensa-esp-elf' : 'riscv32-esp-elf',
     arch: board.boardId === 's3' || board.boardId === 'classic' ? 'xtensa-esp-elf' : 'riscv32-esp-elf',
@@ -688,8 +731,10 @@ async function buildConfig() {
     options, optionTokens, imageConfig, optionLimits, fsImage,
     note: board.note, limits: { ...(board.limits ?? {}), ...optionLimits },
     // true = pruned-then-full retry (UI default safety net); false = strict
-    // pruned-only, where omitted content fails the build by name.
-    allowFullFallback: window.__fullAllowFullFallback !== false,
+    // pruned-only, where omitted content fails the build by name. A board whose
+    // full pack this deployment does not publish is always strict: the retry
+    // target does not exist, so offering it would only produce a 404.
+    allowFullFallback: window.__fullAllowFullFallback !== false && !board.fallbackUnavailable,
   };
 }
 
@@ -837,12 +882,23 @@ function renderResultCompat(result) {
   window.__fullLastResult = result;
   window.__fullBuildCount = buildCount;
   lastResult = result;
+  renderPackPolicy(result);
   renderCli(result);
   if (!result.ok && /E_NO_HARVESTED_PLAN/.test(result.error?.message ?? '')) {
     const box = $('named-error');
     box.hidden = false;
     box.dataset.code = 'E_NO_HARVESTED_PLAN';
     box.textContent = `E_NO_HARVESTED_PLAN: ${result.error.message}`;
+    $('artifact').classList.remove('show');
+  } else if (!result.ok && result.omission) {
+    // Strict mode: the pruned pack deliberately omitted a header the sketch
+    // needs. Name the header and the pruned pack so the caller can act, rather
+    // than leaving only the compiler's "file not found" in the log.
+    const box = $('named-error');
+    box.hidden = false;
+    box.dataset.code = result.omission.code ?? 'E_PRUNED_OMISSION';
+    box.textContent = `${result.omission.code ?? 'E_PRUNED_OMISSION'}: ${result.omission.message}`;
+    setStatus(`FAILED · ${result.omission.code ?? 'E_PRUNED_OMISSION'}`, 'fail');
     $('artifact').classList.remove('show');
   } else {
     // Every new result supersedes an earlier named refusal. Without this a
@@ -1594,8 +1650,8 @@ export async function initFullUI() {
   const overlay = await overlayRes.json();
   const optionManifest = await optRes.json();
   optionBoards = new Map(optionManifest.boards.map((b) => [b.fqbn, b]));
-  if (registry.fqbnCount !== 14 || registry.fqbns?.length !== 14) {
-    throw new Error(`expected 14 FQBNs in main registry, got ${registry.fqbns?.length}`);
+  if (registry.fqbnCount !== 15 || registry.fqbns?.length !== 15) {
+    throw new Error(`expected 15 FQBNs in main registry, got ${registry.fqbns?.length}`);
   }
   // Core-library defaults are data, not code in this file. A missing policy
   // falls back to the embedded copy so the UI still loads, but the warning
@@ -1631,6 +1687,35 @@ export async function initFullUI() {
       : assetUrl(`/packs/core/${pack.key}/pack.tar.br`)),
   });
   boards = engine.boards();
+  // A deployment (the Pages site) may deliberately not publish a full core pack
+  // because the site exceeds GitHub's 1 GB cap. Never let that turn into a 404
+  // at fallback time: mark the pack unpublished, pin its board to strict, and
+  // say so in the policy badge. A missing file means every pack is published
+  // (the local dev server), which is the normal development case.
+  let availability = null;
+  try {
+    const avRes = await fetch(assetUrl('/pack-availability.json'));
+    if (avRes.ok) availability = await avRes.json();
+  } catch (e) {
+    console.warn('pack availability unavailable; assuming every referenced pack is published', e);
+  }
+  window.__fullPackAvailability = availability;
+  const unpublished = new Map((availability?.unpublished ?? []).map((u) => [u.key, u]));
+  const unpublishedByFqbn = new Map((availability?.unpublished ?? []).map((u) => [u.fqbn, u]));
+  for (const b of boards) {
+    const unavailable = unpublishedByFqbn.get(b.fqbn);
+    const missing = [];
+    for (const p of b.packs ?? []) {
+      const u = unavailable ?? unpublished.get(p.key);
+      if (!u) continue;
+      p.published = false;
+      p.unavailableReason = u.reason ?? availability?.reason ?? null;
+      if (p.kind !== 'pruned') missing.push(p);
+    }
+    b.fallbackUnavailable = missing.length
+      ? { keys: missing.map((p) => p.key), reason: missing[0].unavailableReason }
+      : null;
+  }
   overlays = new Map(overlay.boards?.map((b) => [b.fqbn, b]) ?? []);
   window.__fullBoards = boards;
   window.__fullRegistry = registry;
@@ -1639,6 +1724,21 @@ export async function initFullUI() {
 
   uploads = await store.listUploads();
   window.__fullUploads = uploads;
+  // Core-pack policy is a user/integration choice, persisted like the board.
+  // Precedence: explicit ?strictPacks=0|1, then the saved setting, then the
+  // default (fallback allowed).
+  const queryStrict = /(?:^|[?&])strictPacks=([01])(?:&|$)/.exec(location.search)?.[1];
+  const savedStrict = await store.getState('strict-packs');
+  window.__fullAllowFullFallback = queryStrict !== undefined
+    ? queryStrict !== '1'
+    : savedStrict === undefined ? window.__fullAllowFullFallback : savedStrict !== true;
+  $('strict-packs').checked = window.__fullAllowFullFallback === false;
+  renderPackPolicy();
+  $('strict-packs').addEventListener('change', async (e) => {
+    window.__fullAllowFullFallback = !e.target.checked;
+    await store.putState('strict-packs', e.target.checked);
+    renderPackPolicy();
+  });
   selectedZips = new Set((await store.getState('zips')) ?? []);
   const saved = await store.getState('fqbn');
   const initial = boards.find((b) => b.fqbn === saved) ?? boards[0];

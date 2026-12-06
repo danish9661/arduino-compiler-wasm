@@ -144,7 +144,7 @@ function mapDepToPack(abs, gcc, profile, variant) {
 
 export function pruneEsp32Pack({ fqbn = 'esp32:esp32:esp32c3', inPack, outPack, plan,
   sketch, gnuMap, lldMap, signature = 'm0-esp32-canary',
-  headersOnly = false, reachableDeps = null } = {}) {
+  headersOnly = false, reachableDeps = null, forceKeep = [] } = {}) {
   const profile = PROFILES[fqbn];
   if (!profile) throw new Error(`no prune profile for ${fqbn}`);
   const original = fs.readFileSync(inPack);
@@ -169,7 +169,10 @@ export function pruneEsp32Pack({ fqbn = 'esp32:esp32:esp32c3', inPack, outPack, 
     }
     const publicHeaders = Object.keys(work).filter((k) =>
       k.startsWith('inc/core/') || k.startsWith('inc/variant/') || k.startsWith('inc/qio/'));
-    const keepHeaders = new Set([...reachable, ...publicHeaders]);
+    // forceKeep carries headers already shipped in the current pruned pack (or
+    // a second reachability closure, e.g. the official BLE library) so a
+    // rebuild can only ADD headers, never regress an existing sketch.
+    const keepHeaders = new Set([...reachable, ...publicHeaders, ...forceKeep]);
 
     const pulled = headersOnly ? {} : pulledFromMaps([fs.readFileSync(gnuMap, 'utf8'), fs.readFileSync(lldMap, 'utf8')]);
     const AR = `${profile.gcc}/bin/${profile.arch}-ar`;

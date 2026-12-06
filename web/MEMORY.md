@@ -32,8 +32,8 @@ both hashes identical, no console errors.
 ## Pruned classic pack (follow-up)
 
 The classic ESP32 worker now loads **only the pruned core pack first**:
-`esp32-esp32-esp32-pruned` is 9,349,548 B on the wire / 50,113,024 B unpacked,
-instead of the full 25,273,382 B / 131,643,392 B pack. The full pack is fetched
+`esp32-esp32-esp32-pruned` is 10,483,380 B on the wire / 56,394,240 B unpacked,
+instead of the full 25,568,431 B / 132,929,536 B pack. The full pack is fetched
 only when a build fails on content the pruner omitted (`fallback: true`).
 
 Four fresh runs of `web/mem-profile.mjs` on the same fixture:
@@ -72,10 +72,10 @@ archives, which was proven byte-exact for that pack only.
 | RP2040 Pico W | 15,896,094 | 9,991,608 | 37.1% |
 | RP2040 Pico 2 | 15,981,844 | 10,035,518 | 37.2% |
 | RP2040 Pico 2 RISC-V | 48,806,932 | 30,425,968 | 37.7% |
-| ESP32 classic | 25,273,382 | 9,349,548 | 63.0% |
-| ESP32-C3 | 27,451,665 | 17,884,320 | 34.9% |
-| ESP32-S3 | 22,215,358 | 13,809,008 | 37.8% |
-| ESP32-C6 | 28,616,979 | 18,547,552 | 35.2% |
+| ESP32 classic | 25,568,431 | 10,483,380 | 59.0% |
+| ESP32-C3 | 27,451,665 | 18,210,979 | 33.7% |
+| ESP32-S3 | 22,215,358 | 14,337,397 | 35.5% |
+| ESP32-C6 | 28,616,979 | 18,976,318 | 33.7% |
 
 Exactness was proven per family: `packs/pack-build.mjs` compares full vs pruned
 object, ELF and packaged bytes offline for AVR/STM32/RP2040, and
@@ -125,14 +125,21 @@ all-board proof.
 
 ## ESP32 library extensions
 
-The four ESP32 manifests carry two family-specific extension libraries after the
-canonical 100 rows: **NimBLE-Arduino 2.6.0** (1,339,929 B classic / 1,332,050 B S3 /
+The four ESP32 manifests carry three family-specific extension libraries after the
+canonical 100 rows: the official **BLE 3.3.10** (317,592 B classic / 306,344 B S3 /
+466,493 B C3 / 466,312 B C6; the classic pack bundles its `Preferences` dependency),
+**NimBLE-Arduino 2.6.0** (1,339,929 B classic / 1,332,050 B S3 /
 1,577,321 B C3 / 1,549,838 B C6) and **ESP32 HID Keyboard 1.0.1** (18,354 / 18,143 /
 22,541 / 22,594 B). They are ordinary library packs, mounted only when selected, so
 they do not change the core-pack memory measurements above; `libraries/index.json`
-now lists **991 packed entries** (983 canonical + 8 extension entries) and
-`counts.extensionRows = 8`. `packs/esp32-extensions.mjs --check` re-opens every
+now lists **995 packed entries** (983 canonical + 12 extension entries) and
+`counts.extensionRows = 12`. `packs/esp32-extensions.mjs --check` re-opens every
 extension pack and re-verifies size/sha256 and embedded flagsHash.
+
+The official BLE sketch builds in strict pruned mode on C3/C6 (real ELF). On the
+Xtensa boards the pack is complete but ld.lld cannot link it: classic overflows
+IRAM by 2,595 B, S3 hits `R_XTENSA_SLOT0_OP out of range`. The full pack fails the
+same way, so this is a toolchain limit, not an omission.
 
 
 ## What was holding the memory

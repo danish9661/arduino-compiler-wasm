@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "source": "web/board-runtime.json",
+  "reason": "GitHub Pages caps a published site at 1 GB, and static Pages republishes every .tar.br as a larger .tar.gz. These full core packs are the largest single files on the site; the pruned strict packs are proven to build every shipped demo without them. The Pages deployment therefore omits these full packs, marks the boards strict-only in the UI, and publishes no route that could 404. The full packs stay in git and on the dev server, so the fallback path remains available in every deployment that hosts them.",
+  "keys": [
+    "rp2040-rpipico2-riscv",
+    "esp32-esp32",
+    "esp32-esp32c3",
+    "esp32-esp32s3",
+    "esp32-esp32c6"
+  ]
+}

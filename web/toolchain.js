@@ -116,8 +116,8 @@ export const ESP32 = Object.freeze({
     pack: {
       name: 'esp32-classic (esp32:esp32@3.3.10)',
       url: assetUrl('/packs/core/esp32-classic/pack.tar.gz'),
-      bytes: 25273382,
-      sha256: '66188874b1b39cd223777f0c3ab286509fb96efdc33152ac8d02c45603e322e5',
+      bytes: 25568431,
+      sha256: 'd50a923843df3d13a58c52bf035f13727f3f41dc73da214e605cebd54071cf27',
     },
     sysroot: ESP32_ASSETS['x32-sysroot'],
     overlay: ESP32_ASSETS['classic-overlay'],

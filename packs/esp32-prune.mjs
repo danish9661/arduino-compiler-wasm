@@ -89,7 +89,11 @@ export function parseDepHeaders(depText) {
   const text = toText(depText, 'deps').replace(/\\\r?\n/g, ' ');
   for (const token of text.split(/\s+/)) {
     if (!token.startsWith('/inc/')) continue;
-    out.add(token.replace(/^\/+/, '').replace(/\\/g, '/'));
+    // `clang -M` records includes exactly as spelled: a header reached through
+    // `#include "../../../controller/esp32/x.h"` appears with `..` segments.
+    // Normalize so it matches the pack's canonical relative path, otherwise the
+    // reachable header is treated as unreachable and dropped.
+    out.add(path.posix.normalize(token).replace(/^\/+/, ''));
   }
   return out;
 }
@@ -213,7 +217,8 @@ function thinArchive({ archivePath, wanted, tmp, slug, ar }) {
  * @param {string} [opts.fqbn]          default esp32:esp32:esp32
  */
 export function pruneEsp32ClassicPack({ inPack, map, deps, ar = DEFAULT_AR,
-  fqbn = ESP32_CLASSIC_FQBN, canary = 'sketch.ino', signature = 'm0-esp32-classic-ssd1306' } = {}) {
+  fqbn = ESP32_CLASSIC_FQBN, canary = 'sketch.ino', signature = 'm0-esp32-classic-ssd1306',
+  extraMap = [], extraDeps = [], forceKeep = [], forceKeepMembers = [] } = {}) {
   if (!inPack) throw new Error('pruneEsp32ClassicPack: inPack is required');
   if (!map) throw new Error('pruneEsp32ClassicPack: map is required');
   if (!deps) throw new Error('pruneEsp32ClassicPack: deps is required');
@@ -227,7 +232,22 @@ export function pruneEsp32ClassicPack({ inPack, map, deps, ar = DEFAULT_AR,
   if (!plan?.targets?.[fqbn]) throw new Error(`pack plan has no targets[${fqbn}]`);
 
   const pulled = parseMapMembers(mapText);
+  // A second genuine build (e.g. the official BLE library) contributes its own
+  // pulled archive members. Union the sets; nothing is invented.
+  for (const extra of extraMap) {
+    for (const [archive, members] of parseMapMembers(toText(extra, 'extraMap'))) {
+      if (!pulled.has(archive)) pulled.set(archive, new Set());
+      for (const member of members) pulled.get(archive).add(member);
+    }
+  }
   const reachable = parseDepHeaders(depText);
+  for (const extra of extraDeps) for (const header of parseDepHeaders(toText(extra, 'extraDeps'))) reachable.add(header);
+  for (const header of forceKeep) reachable.add(header);
+  const forcedMembers = new Map();
+  for (const e of forceKeepMembers) {
+    if (!forcedMembers.has(e.archive)) forcedMembers.set(e.archive, new Set());
+    forcedMembers.get(e.archive).add(e.member);
+  }
   const work = payloadFiles(unpacked);
   const provides = parseProvideSymbols(work);
   const pruned = { ...work };
@@ -248,6 +268,7 @@ export function pruneEsp32ClassicPack({ inPack, map, deps, ar = DEFAULT_AR,
       .sort();
     for (const rel of archives) {
       const wanted = new Set(pulled.get(path.basename(rel)) || []);
+      for (const member of forcedMembers.get(rel) || []) wanted.add(member);
       // A PROVIDE symbol defined by an archive member must keep that member's
       // index entry: lld materialises the absolute PROVIDE symbol only while
       // the symbol still looks archive-defined. Dropping the member silently
@@ -289,7 +310,9 @@ export function pruneEsp32ClassicPack({ inPack, map, deps, ar = DEFAULT_AR,
     prunedFromSha256: createHash('sha256').update(original).digest('hex'),
     prunedFqbn: fqbn,
     omitted: {
-      policy: 'headers: all inc/core/** + inc/variant/**, plus inc/idf/** and inc/qio/** reachable from the reference sketch; archives: thin-split to the members the real ld.lld map pulled, keeping every occurrence of a pulled member name',
+      policy: 'headers: all inc/core/** + inc/variant/**, plus inc/idf/** and inc/qio/** reachable from the reference sketch'
+        + (extraMap.length || extraDeps.length ? ' and from the official BLE library build' : '')
+        + '; archives: thin-split to the union of the members the real ld.lld map(s) pulled, keeping every occurrence of a pulled member name',
       canary,
       referenceMap: 'ld.lld -Map',
       headers: omittedHeaders.sort(),

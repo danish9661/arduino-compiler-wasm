@@ -4,31 +4,33 @@ Every number in this file is read from the cited evidence file. Anything not in 
 **not** claimed. There is **no hardware L3** and **no `ready` board** here; all L2 rows are
 simulator evidence.
 
-## 1. FQBN registry (14 boards)
+## 1. FQBN registry (15 boards)
 
-Source: `data/fqbns.json` (`fqbnCount: 14`, `canonicalLibraryCount: 100`,
-`totalLibraryRows: 1400`, `totalPackedRows: 983`, `totalExtensionRows: 8`). Each FQBN has a
-100-row library manifest; the "packed" column counts rows with a real hash-pinned library
-pack. The four ESP32 boards additionally carry 2 extension rows each (NimBLE-Arduino,
-ESP32 HID Keyboard), kept outside `rows` so the canonical 100-row counts stay exact.
+Source: `data/fqbns.json` (`fqbnCount: 15`, `canonicalLibraryCount: 100`,
+`totalLibraryRows: 1500`, `totalExtensionRows: 526`, `libraries/index.json`: `1,513` packed entries).
+Each FQBN has a 100-row canonical library manifest (`rows`); the "packed" column counts
+canonical rows with a real hash-pinned library pack. Family- and board-specific core-bundled
+libraries (plus ESP32 `NimBLE-Arduino` and `ESP32 HID Keyboard`) live in each board's
+`extensions` array outside `rows`, so the canonical 100-row counts stay exact.
 
-| # | FQBN | Family / board | Core version | Core pack bytes | Library rows (packed / installable / n-a) |
-|---:|---|---|---|---:|---|
-| 1 | `arduino:avr:uno` | avr / uno | 1.8.8 | 950,205 | 80 / 11 / 9 |
-| 2 | `arduino:avr:nano:cpu=atmega328old` | avr / nano (ATmega328 old bootloader) | 1.8.8 | 951,384 | 80 / 11 / 9 |
-| 3 | `arduino:avr:mega:cpu=atmega2560` | avr / mega (ATmega2560) | 1.8.8 | 960,675 | 82 / 9 / 9 |
-| 4 | `arduino:avr:leonardo` | avr / leonardo | 1.8.8 | 968,415 | 81 / 10 / 9 |
-| 5 | `rp2040:rp2040:rpipico` | rp2040 / Raspberry Pi Pico | 6.0.0 | 15,760,329 | 77 / 0 / 23 |
-| 6 | `rp2040:rp2040:rpipicow` | rp2040 / Raspberry Pi Pico W | 6.0.0 | 15,896,094 | 77 / 0 / 23 |
-| 7 | `rp2040:rp2040:rpipico2` | rp2040 / Raspberry Pi Pico 2 (ARM) | 6.0.0 | 15,981,844 | 77 / 0 / 23 |
-| 8 | `rp2040:rp2040:rpipico2:arch=riscv` | rp2040 / Pico 2 (RISC-V Hazard3) | 6.0.0 | 48,806,932 | 0 / 77 / 23 |
-| 9 | `STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8` | stm32 / Blue Pill F103C8 (GenF1) | 2.12.0 | 3,373,834 | 66 / 16 / 18 |
-| 10 | `STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE` | stm32 / NUCLEO_F411RE (Nucleo_64) | 2.12.0 | 5,175,892 | 66 / 16 / 18 |
-| 11 | `esp32:esp32:esp32` | esp32 / ESP32 (Xtensa, "classic") | 3.3.10 | 25,273,382 | 75 / 8 / 17 |
-| 12 | `esp32:esp32:esp32s3` | esp32 / ESP32-S3 (Xtensa) | 3.3.10 | 22,215,358 | 75 / 8 / 17 |
-| 13 | `esp32:esp32:esp32c3` | esp32 / ESP32-C3 (RISC-V) | 3.3.10 | 27,451,665 | 75 / 8 / 17 |
-| 14 | `esp32:esp32:esp32c6` | esp32 / ESP32-C6 (RISC-V) | 3.3.10 | 28,616,979 | 72 / 11 / 17 |
-| | | | | **14 × 100 =** | **1,400 rows, 983 packed** |
+| # | FQBN | Family / board | Core version | Core pack bytes | Library rows (packed / installable / n-a) | Extensions (packed / total) |
+|---:|---|---|---|---:|---|---|
+| 1 | `arduino:avr:uno` | avr / uno | 1.8.8 | 950,205 | 80 / 11 / 9 | — |
+| 2 | `arduino:avr:nano:cpu=atmega328old` | avr / nano (ATmega328 old bootloader) | 1.8.8 | 951,384 | 80 / 11 / 9 | — |
+| 3 | `arduino:avr:mega:cpu=atmega2560` | avr / mega (ATmega2560) | 1.8.8 | 960,675 | 82 / 9 / 9 | — |
+| 4 | `arduino:avr:leonardo` | avr / leonardo | 1.8.8 | 968,415 | 81 / 10 / 9 | — |
+| 5 | `rp2040:rp2040:rpipico` | rp2040 / Raspberry Pi Pico | 6.0.0 | 15,760,329 | 77 / 0 / 23 | 55 / 68 |
+| 6 | `rp2040:rp2040:rpipicow` | rp2040 / Raspberry Pi Pico W (`ipv4btcble`) | 6.0.0 | 17,721,397 | 77 / 0 / 23 | 67 / 68 |
+| 7 | `rp2040:rp2040:rpipico2` | rp2040 / Raspberry Pi Pico 2 (ARM) | 6.0.0 | 15,981,844 | 77 / 0 / 23 | 55 / 68 |
+| 8 | `rp2040:rp2040:rpipico2w` | rp2040 / Raspberry Pi Pico 2 W (`ipv4btcble`) | 6.0.0 | 17,938,470 | 77 / 0 / 23 | 67 / 68 |
+| 9 | `rp2040:rp2040:rpipico2:arch=riscv` | rp2040 / Pico 2 (RISC-V Hazard3) | 6.0.0 | 48,806,932 | 0 / 77 / 23 | 60 / 76 |
+| 10 | `STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8` | stm32 / Blue Pill F103C8 (GenF1) | 2.12.0 | 3,373,834 | 66 / 16 / 18 | 6 / 9 |
+| 11 | `STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE` | stm32 / NUCLEO_F411RE (Nucleo_64) | 2.12.0 | 5,175,892 | 66 / 16 / 18 | 6 / 9 |
+| 12 | `esp32:esp32:esp32` | esp32 / ESP32 (Xtensa, "classic") | 3.3.10 | 26,302,556 | 75 / 8 / 17 | 37 / 39 |
+| 13 | `esp32:esp32:esp32s3` | esp32 / ESP32-S3 (Xtensa) | 3.3.10 | 27,239,158 | 75 / 8 / 17 | 36 / 39 |
+| 14 | `esp32:esp32:esp32c3` | esp32 / ESP32-C3 (RISC-V) | 3.3.10 | 33,240,471 | 75 / 8 / 17 | 36 / 39 |
+| 15 | `esp32:esp32:esp32c6` | esp32 / ESP32-C6 (RISC-V) | 3.3.10 | 34,379,287 | 72 / 11 / 17 | 36 / 39 |
+| | | | | **15 × 100 =** | **1,500 canonical rows** | **526 extension rows (1,513 total packed)** |
 
 Support flags that matter for execution claims, from the same file:
 
