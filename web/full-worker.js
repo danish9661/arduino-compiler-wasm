@@ -486,7 +486,11 @@ async function planBuild(ctx, state, cfg, corePacks, libPacks) {
   const script = isRp
     ? '/link/memmap_default.ld'
     : '/' + String(plan.artifacts?.script ?? plan.linkerScript ?? '').replace(/^\/+/, '');
-  const libs = (isRp ? plan.libraries : plan.artifacts?.libs ?? []).map((p) => '/' + String(p).replace(/^\/+/, ''));
+  // SDK mode: exclude the Arduino core archive — its main.cpp.o defines
+  // main() (duplicate with the user's SDK entrypoint) and bare-SDK code
+  // links the pico-sdk archives directly. Arduino mode keeps it verbatim.
+  const libs = (isRp ? plan.libraries : plan.artifacts?.libs ?? []).map((p) => '/' + String(p).replace(/^\/+/, ''))
+    .filter((p) => !(isRp && cfg.framework === 'sdk' && /(?:^|\/)core\.a$/.test(p)));
   const compileValues = {
     '{{INCLUDES}}': includeTokens,
     '{{DEFINES}}': plan.defines ?? [],
@@ -1232,7 +1236,10 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     '-mdisable-hardware-atomics', '-mfix-esp32-psram-cache-issue',
     '-mfix-esp32-psram-cache-strategy=memw',
   ]);
-  const libs = target.libs.map((t) => `/lnk/lib${t.slice(2)}.a`).filter((p) => state.files.has(p));
+  // SDK mode: exclude -lcore (Arduino main.cpp.o defines app_main and would
+  // duplicate the user's ESP-IDF entrypoint); IDF archives link standalone.
+  const espLibTokens = cfg.framework === 'sdk' ? target.libs.filter((t) => t !== '-lcore') : target.libs;
+  const libs = espLibTokens.map((t) => `/lnk/lib${t.slice(2)}.a`).filter((p) => state.files.has(p));
   state.resolvedLibs = libs.length;
   state.libTokens = target.libs.length;
   const la = target.link.argv;
