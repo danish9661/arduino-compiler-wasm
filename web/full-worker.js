@@ -287,6 +287,89 @@ export function cTuArgv(argv, srcPath) {
 
 const isCTab = (name) => /\.c$/i.test(String(name));
 
+// ---- optional precompiled Arduino.h (cfg.usePch, default off) --------------
+// Measured with the pinned clang.wasm (Node WASI spike): sketch TU ~3.5x
+// faster steady-state, emitted code identical, DWARF smaller/different — so
+// PCH artifacts are NOT byte-identical to a non-PCH host reference. Opt-in
+// only; the PCH is built with the exact plan argv (source swapped to the
+// pack's Arduino.h) and cached in Cache API under a key covering the full
+// argv + attempt pack specs, so any flag/define/header change invalidates.
+const PCH_CACHE = 'openhw-pch-v1';
+const PCH_PATH = '/build/Arduino.h.pch';
+
+function withPchArgv(argv, srcPath) {
+  const out = [];
+  let inserted = false;
+  for (const tok of argv) {
+    if (tok === srcPath && !inserted) { out.push('-include-pch', PCH_PATH); inserted = true; }
+    out.push(tok);
+  }
+  return inserted ? out : argv;
+}
+
+async function ensurePch(ctx, state, cfg, compileArgv) {
+  try {
+    if ((cfg.tabs ?? []).some((t) => /(?:^|\/)Arduino\.h$/i.test(t.name))) return null;
+    const keyTokens = compileArgv.filter((t) => t !== SRC && t !== OBJ && t !== ELF);
+    const key = await ctx.sha256Hex(ctx.enc.encode(
+      ['pch-v1', packKeyPrefix(state, cfg), ...keyTokens].join('\u0000')));
+    try {
+      const cache = await globalThis.caches?.open(PCH_CACHE);
+      const hit = cache ? await cache.match(`/pch/${key}`) : null;
+      if (hit) {
+        const bytes = new Uint8Array(await hit.arrayBuffer());
+        if (bytes.byteLength && await ctx.sha256Hex(bytes) === hit.headers.get('X-Pch-Sha256')) {
+          state.files.set(PCH_PATH, bytes);
+          state.steps.push({
+            name: 'pch (Arduino.h) cache hit', tool: 'clang', argv: [], exit: 0,
+            trapped: false, thrown: null, stdout: '', stderr: '',
+            bytes: bytes.byteLength, ms: 0, fatal: false,
+            sha256: await ctx.sha256Hex(bytes), cached: true,
+          });
+          return PCH_PATH;
+        }
+      }
+    } catch { /* cache unavailable: build below */ }
+
+    const candidates = [...state.files.keys()]
+      .filter((p) => p.endsWith('/Arduino.h'))
+      .sort((a, b) => a.length - b.length || a.localeCompare(b));
+    if (!candidates.length) return null;
+    const arduinoH = candidates[0];
+
+    const argv = [];
+    let sawSource = false;
+    for (let i = 0; i < compileArgv.length; i++) {
+      const t = compileArgv[i];
+      if (t === SRC) { argv.push('-x', 'c++-header', arduinoH); sawSource = true; continue; }
+      if (t === OBJ || t === ELF || t === '-o') continue;
+      if (t === '-MMD' || t === '-MD') continue;
+      if (t === '-MF' || t === '-MT' || t === '-MQ') { i++; continue; }
+      if (t === '-x' && i + 1 < compileArgv.length) { argv.push('-x', 'c++-header'); i++; continue; }
+      argv.push(t);
+    }
+    if (!sawSource) return null;
+    argv.push('-emit-ast', '-o', PCH_PATH);
+    const r = await step(ctx, state, 'pch (Arduino.h) build', 'clang', argv, PCH_PATH, false);
+    if (r.exit !== 0 || r.trapped) return null;
+    const bytes = state.files.get(PCH_PATH);
+    if (!bytes?.byteLength) return null;
+    try {
+      const cache = await globalThis.caches.open(PCH_CACHE);
+      await cache.put(`/pch/${key}`, new Response(bytes, {
+        headers: {
+          'Content-Type': 'application/octet-stream',
+          'X-Pch-Sha256': await ctx.sha256Hex(bytes),
+          'Cache-Control': 'public, max-age=31536000, immutable',
+        },
+      }));
+    } catch { /* best effort */ }
+    return PCH_PATH;
+  } catch {
+    return null;
+  }
+}
+
 async function compileUserTabs(ctx, state, cfg, compileArgv, srcTok, outTok, headerSig) {
   const tuObjects = [];
   for (let i = 0; i < (cfg.tus ?? []).length; i++) {
@@ -297,6 +380,7 @@ async function compileUserTabs(ctx, state, cfg, compileArgv, srcTok, outTok, hea
     const out = `/build/tab${i}.o`;
     let argv = compileArgv.map((tok) => (tok === srcTok ? tuPath : tok === outTok ? out : tok));
     if (isCTab(name)) argv = cTuArgv(argv, tuPath);
+    else if (cfg.usePch && state.pchPath) argv = withPchArgv(argv, tuPath);
     await cachedCompileStep(ctx, state, `clang (${name}) → tab${i}.o`, 'clang', argv, tuPath, out, headerSig, true, packKeyPrefix(state, cfg));
     tuObjects.push(out);
   }
@@ -512,8 +596,10 @@ async function planBuild(ctx, state, cfg, corePacks, libPacks) {
   compileArgv.push(...tabIncludeFlags(cfg), ...(cfg.optionTokens ?? []));
   const headerSig = headerSigFor(cfg);
   const hasSketch = !!String(state.files.get(SRC) ? new TextDecoder().decode(state.files.get(SRC)) : '').trim();
+  if (cfg.usePch) state.pchPath = await ensurePch(ctx, state, cfg, compileArgv);
+  const sketchArgv = state.pchPath ? withPchArgv(compileArgv, SRC) : compileArgv;
   const c = hasSketch
-    ? await cachedCompileStep(ctx, state, 'clang (plan.json) → sketch.o', compile.tool, compileArgv, SRC, OBJ, headerSig, true, packKeyPrefix(state, cfg))
+    ? await cachedCompileStep(ctx, state, 'clang (plan.json) → sketch.o', compile.tool, sketchArgv, SRC, OBJ, headerSig, true, packKeyPrefix(state, cfg))
     : { exit: 0, bytesBuffer: true };
 
   // Extra .cpp/.c/.S/.s tabs are independent translation units. Headers are mounted
@@ -591,6 +677,7 @@ export function makeFullBuilder(ctx) {
       cfg.fsImage?.sha256 ?? '',
       String(cfg.fsImage?.offset ?? ''),
       `allowFullFallback:${cfg.allowFullFallback !== false}`,
+      `usePch:${cfg.usePch === true}`,
     ].join('\n');
     const signature = await ctx.sha256Hex(ctx.enc.encode(sigInput));
     if (cache.signature === signature && cache.result?.ok && cache.result?.artifact
@@ -1389,8 +1476,10 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
   compileArgv.push(...(cfg.optionTokens ?? []));
   const headerSig = headerSigFor(cfg);
   const hasSketch = !!String(state.files.get(SRC) ? new TextDecoder().decode(state.files.get(SRC)) : '').trim();
+  if (cfg.usePch) state.pchPath = await ensurePch(ctx, state, cfg, compileArgv);
+  const espSketchArgv = state.pchPath ? withPchArgv(compileArgv, SRC) : compileArgv;
   const c = hasSketch
-    ? await cachedCompileStep(ctx, state, 'clang (ESP32 plan) → sketch.o', 'clang', compileArgv, SRC, OBJ, headerSig, true, packKeyPrefix(state, cfg))
+    ? await cachedCompileStep(ctx, state, 'clang (ESP32 plan) → sketch.o', 'clang', espSketchArgv, SRC, OBJ, headerSig, true, packKeyPrefix(state, cfg))
     : { exit: 0, bytesBuffer: true };
   if (state.failure || (!c.bytesBuffer && !cfg.tus?.length)) return;
   const tuObjects = await compileUserTabs(ctx, state, cfg, compileArgv, SRC, OBJ, headerSig);

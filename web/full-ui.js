@@ -762,6 +762,7 @@ async function buildConfig() {
     arch: board.boardId === 's3' || board.boardId === 'classic' ? 'xtensa-esp-elf' : 'riscv32-esp-elf',
     libs: libSpecs, zips: zipSpecs, gccFallbacks,
     options, optionTokens: [...optionTokens, ...pioOptionTokens], imageConfig, optionLimits, fsImage,
+    usePch: $('use-pch')?.checked ?? false,
     note: board.note, limits: { ...(board.limits ?? {}), ...optionLimits },
     // true = pruned-then-full retry (UI default safety net); false = strict
     // pruned-only, where omitted content fails the build by name. A board whose
@@ -810,6 +811,7 @@ async function resultKey(source, cfg) {
     tabs: cfg.tabs, tus: cfg.tus,
     fsImage: cfg.fsImage ? { ...cfg.fsImage } : null,
     allowFullFallback: cfg.allowFullFallback !== false,
+    usePch: cfg.usePch === true,
     tabs: cfg.tabs, tus: cfg.tus, preprocessed: cfg.preprocessed,
   });
   return store.sha256Hex(enc.encode(`${cfg.fqbn}\n${source}\n${argv}`));

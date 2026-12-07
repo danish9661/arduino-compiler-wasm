@@ -167,6 +167,7 @@ void loop() {
         <label class="subtle" style="display:flex;gap:6px;align-items:center;margin:0"
           title="Strict mode loads only the pruned core pack. Sketch content the pruner omitted fails the build by name instead of retrying from the full core pack.">
           <input type="checkbox" id="strict-packs"> Strict pruned packs — never fetch the full core pack
+          <input type="checkbox" id="use-pch"> Precompiled Arduino.h (faster repeat edits; DWARF differs from host-reference)
         </label>
         <span class="pill" id="pack-policy" data-testid="pack-policy">pruned → full allowed</span>
       </div>
