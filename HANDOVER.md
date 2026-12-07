@@ -1,9 +1,6 @@
 # HANDOVER — arduino-compiler-wasm
 
-Date: 2026-12-02. Working directory on this machine:
-`/home/danish1075/Pictures/wasm-compiler`. Local branch `main`, tracking
-`origin/main`. Remote:
-`git@github.com:danish9661/arduino-compiler-wasm.git`. Published site:
+Repository: `danish9661/arduino-compiler-wasm` (`main`). Published site:
 https://danish9661.github.io/arduino-compiler-wasm/ .
 
 This document describes what exists, how to run it, what has been measured, and
@@ -15,14 +12,12 @@ picking the project up without the conversation history.
 ## 1. What this project is
 
 A browser-only Arduino firmware compiler. It compiles real Arduino sketches
-against real, unmodified cores and libraries for 14 FQBNs, entirely in the
+against real, unmodified cores and libraries for 15 FQBNs, entirely in the
 browser. There is no runtime compile server: the compiler, core packs and
 library packs are hash-pinned static assets that the browser fetches and caches.
 
 The name is `arduino-compiler-wasm` (npm package name in `package.json`, GitHub
-repo name, UI heading and README all agree). The local directory is still called
-`wasm-compiler` because several scripts pin that absolute path; renaming the
-directory would require updating those script constants.
+repo name, UI heading and README all agree).
 
 ### Honest claim boundary
 
@@ -41,13 +36,12 @@ the exact tool stderr. No hash, size, L1/L2 value or artifact is fabricated.
    linker scripts, archive names, image offsets) are harvested from
    `compile_commands.json`, `plan.json`, `boards.txt`, `platform.txt`, GNU link
    maps or pinned esptool outputs. None are guessed.
-3. No runtime compile server. The reference `clang.wasm` is an external
-   hash-pinned artifact (`clang-v3`, sha `7546c54c07c3…`), not built in this
-   repo. It is served from our own Pages mirror together with `include.tgz`;
-   the reference set no longer includes `bundle.json`. `toolchain/` contains
-   the CI-only recipe for a future own build.
-4. Every FQBN shows exactly 100 library rows with honest statuses: `packed`,
-   `installable-not-packed`, `not-applicable-to-family`.
+3. No runtime compile server. `clang.wasm` (`clang-v3`, sha `7546c54c07c3…`) and
+   `include.tgz` are served from our GitHub Pages mirror. `toolchain/` contains
+   the CI-only recipe for rebuilding the toolchain from source.
+4. Every FQBN shows 100 canonical library rows (`packed`,
+   `installable-not-packed`, `not-applicable-to-family`) plus core-bundled
+   `extensions`.
 5. `ready` requires L1+L2 gates; an L2 simulator pass is not L3 and does not by
    itself set `ready`.
 
@@ -69,15 +63,15 @@ Top level:
   `./engine/libraries`, `./data/core-libraries.json` and
   `./libraries/index.json`; not yet published to npm.
 - `.github/workflows/pages.yml` — GitHub Pages deploy workflow. It assembles a
-  `site/` tree with the same routes as `web/dev-server.mjs`, fetches the two
-  pinned reference files (`clang.wasm`, `include.tgz`) from `urlBase` in
-  `toolchain/reference-cache.json` (our Pages mirror), refuses any
-  `bundle.json`, copies the license/attribution files beside the bytes, and
-  verifies every pinned hash, transcodes `.tar.br` packs to raw `.tar.gz` (GitHub Pages
-  sends no `Content-Encoding`; Chrome cannot decode `DecompressionStream('br')`
-  but handles gzip), trims non-published build/test packs, refuses a site over
-  1000 MB, then uploads and deploys. The worker decodes with native gzip or the
-  vendored `fflate.gunzipSync` and still verifies decompressed bytes. Measured
+  `site/` tree with the same routes as `web/dev-server.mjs`, fetches
+  `clang.wasm` and `include.tgz` from `urlBase` in
+  `toolchain/reference-cache.json`, copies the license/attribution files beside
+  the bytes, and verifies every pinned hash, transcodes `.tar.br` packs to raw
+  `.tar.gz` (GitHub Pages sends no `Content-Encoding`; Chrome cannot decode
+  `DecompressionStream('br')` but handles gzip), trims non-published
+  build/test packs, refuses a site over 1000 MB, then uploads and deploys. The
+  worker decodes with native gzip or the vendored `fflate.gunzipSync` and still
+  verifies decompressed bytes. Measured
   site: 957 MB (997,730,571 B of file data, 2,286 files). All manifest-referenced
   library packs are published — including the 231 RP2040 rows that use `pack.path`
   under `dist/pack100` — plus the GCC fallback catalog/pack and ESP32 FS
@@ -301,7 +295,6 @@ server; 0 broken.
 Run locally:
 
 ```bash
-cd /home/danish1075/Pictures/wasm-compiler
 node web/dev-server.mjs                 # http://127.0.0.1:8791/
 node eval/m0/verify-all.mjs             # full gate -> eval/m0/VERIFY.md
 node eval/m0/browser-matrix.mjs         # 40 builds
@@ -462,8 +455,8 @@ These are honest, not bugs to paper over:
 - **Toolchain:** no Xtensa-capable `ld.lld` locally; browser links Xtensa via
   documented, proven shims.
 - **Artifact provenance:** `clang.wasm` is an unmodified third-party build
-  (Apache-2.0 WITH LLVM-exception) served from our mirror, not our build. The
-  own-build path remains deferred: it needs ≥80 GiB disk and ≥16 GiB RAM.
+  (Apache-2.0 WITH LLVM-exception) served from our mirror. Building from source
+  remains CI-only (requires ≥80 GiB disk and ≥16 GiB RAM).
 - **Pages headroom:** the published tree is 957 MB against a 1000 MB guard;
   a new large pack could trip it. The workflow trims only verified-unfetched
   assets. Playwright caught (and the workflow now fixes) the missing
@@ -475,24 +468,7 @@ These are honest, not bugs to paper over:
 
 ---
 
-## 9. Commit and release state
-
-The repository was recreated on 2026-12-02 as a fresh one-commit history. The
-previous repository (and its Pages mirror) was deleted, and the old history was
-~928 MB and still contained removed branding mentions. The old `.git` is kept
-only as a local backup outside the new repository.
-
-The initial commit contains the verified tree: the engine API, library
-catalog/policy, durable ZIP cache, 58/58 gate, 39/40 browser matrix, license
-boundary and the two pinned toolchain files vendored under
-`toolchain/clang-v3/` solely to bootstrap Pages. Push only when explicitly
-asked.
-
-Earlier history includes the rename commit, hash-gate commits, same-toolchain
-reference commits, and the history rewrites that set all author/committer
-identities to `danish9661 <9661346164h@gmail.com>` and dropped the 402 MB
-`eval/m0/stm32/bigfirmware/build/candidate/app.bin` blob from pushed history.
-That file still exists locally but is ignored.
+## 9. Release state
 
 Before publishing to npm:
 
@@ -502,16 +478,12 @@ Before publishing to npm:
   test-only `node_modules`, test scripts and captured reference binaries stay
   out. The two-file reference toolchain (80,735,841 B `clang.wasm` +
   1,111,224 B `include.tgz`) is a runtime fetch from our mirror, not bundled.
-- Verified 2026-12-02 after the engine extraction: `npm pack` → 435 files,
-  10.3 MB tarball / 21.8 MB unpacked; `src/engine/*`, `data/core-libraries.json`
-  and `libraries/index.json` are included, tests are not. A clean install in
-  `/tmp/opencode/npm-engine-test` imports `createEngine` from
-  `arduino-compiler-wasm`, reports 14 boards / 983 catalog rows, resolves
-  Servo+Wire+SPI and refuses compile with `E_NO_COMPILE_HOST`.
-- Verified 2026-11-30: `npm pack --dry-run` → 398 files, 10.0 MB tarball /
-  20.0 MB unpacked (was 593 files / 32.1 MB). A clean install in
-  `/tmp/opencode/npm-clean` starts `web/dev-server.mjs` and `/api/health` is
-  OK with the pinned toolchain hashes.
+- `npm pack` check: `src/engine/*`, `data/core-libraries.json` and
+  `libraries/index.json` are included, tests are not; a clean install imports
+  `createEngine` from `arduino-compiler-wasm`, resolves libraries, and refuses
+  compile with `E_NO_COMPILE_HOST` when no host is attached.
+- A clean install starts `web/dev-server.mjs` and `/api/health` is OK with the
+  pinned toolchain hashes.
 - The Pages deploy is protected and only allowed from `main`; CI rebuilds the
   site on each push to `main` and on manual dispatch. CI runs #14–#23 failed
   at "Refuse oversized site" after packs began being decompressed (site grew

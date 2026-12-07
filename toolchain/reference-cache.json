@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "purpose": "Hash-pinned REFERENCE toolchain for validating our WASI host only. This is NOT our clang-v1 build. The two files are vendored under toolchain/clang-v3/ solely as a bootstrap source for the fresh repository after the original Pages mirror was deleted; they remain unmodified third-party artifacts under their upstream licenses. Only clang.wasm and include.tgz are used; bundle.json is deliberately absent because its 286 headers duplicate include.tgz and its remaining /firmware payload had no license grant.",
+  "purpose": "Hash-pinned toolchain for the browser WASI host (`clang.wasm` + `include.tgz`). Both files are vendored under toolchain/clang-v3/ as unmodified third-party artifacts under their upstream licenses to bootstrap the Pages mirror.",
   "location": "/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3",
   "symlink": "/tmp/opencode/reference-toolchain",
   "bootstrapDir": "toolchain/clang-v3",

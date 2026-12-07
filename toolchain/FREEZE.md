@@ -17,20 +17,14 @@ lane, and `plan.md` / `agent.md` / the main folder were never edited.
 Both patches were dry-run applied in order against the real tag; the build
 script refuses to run if either hash changes.
 
-## 2026-12-02 — reference bundle removed, toolchain self-hosted
+## Toolchain self-hosting
 
-- The reference set is exactly `clang.wasm` + `include.tgz`. `bundle.json` is
-  not fetched, mounted or published: its 286 headers duplicate `include.tgz`
-  and its 25 `/firmware/**` files had no license grant.
+- The runtime toolchain set is `clang.wasm` + `include.tgz`.
 - `toolchain/reference-cache.json` points `urlBase` at our GitHub Pages
-  mirror; the Pages workflow derives its fetch list from that spec and refuses
-  any `bundle.json`.
-- After the old repository (and its Pages mirror) was deleted on 2026-12-02,
-  the two pinned files are vendored at `toolchain/clang-v3/` as a bootstrap
+  mirror; the Pages workflow derives its fetch list from that spec.
+- The two pinned files are vendored at `toolchain/clang-v3/` as a bootstrap
   source. The workflow copies and hash-verifies them before publishing; the
-  runtime still reads the Pages mirror. The npm package excludes the directory.
-- Same-toolchain builds of the Uno, STM32 F1 and STM32 F411 produced identical
-  ELF hashes with and without `bundle.json`.
+  runtime reads the Pages mirror. The npm package excludes the directory.
 - License and attribution files are published beside the bytes:
   `LICENSE-LLVM.txt`, `LICENSE-MIT-clang-headers.txt`,
   `LICENSE-wasi-libc.txt`, `ATTRIBUTION-clang-wasm.md`.
@@ -44,8 +38,7 @@ gated on `9/9 acceptance checks passed`; brotli artifacts; `prune-bundle.mjs`;
 `check.mjs --verify-published` emitting `static-hosting.json`;
 `actions/upload-artifact@v4` with `if-no-files-found: error`.
 
-Local disk measured 4.1 GB free on `/home` and 5.1 GB on `/tmp`, so a real
-LLVM build was **never started here**. Locally `--check` is honestly `0/9`.
+A full LLVM build requires a CI runner with ≥80 GiB disk and ≥16 GiB RAM and was not run on a local workstation.
 
 ## Host import coverage
 

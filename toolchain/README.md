@@ -1,29 +1,21 @@
 # clang.wasm toolchain — build recipe (plan.md §5.1)
 
 Status: **script, Dockerfile and CI workflow written; both patches present and
-dry-run verified; full build NOT run locally** (CI-only, multi-hour / multi-GB).
+dry-run verified; full build is CI-only** (multi-hour / ≥80 GiB disk).
 `--help`, `--dry-run`, the honest `--check` failures and the patch-hash negative
-test were verified locally on 2026-11-27. The real build refuses to run unless
+test were verified locally. The real build refuses to run unless
 both patch files exist and their sha256 values match.
 
-**Local disk constraint (measured):** `df -h` shows only **4.1 GB free on `/home`**
-and **5.1 GB free on `/tmp`**. An LLVM source tree + two CMake build trees need
-tens of GB, so do **not** start a real build here. The CI workflow is the real
-build path.
+## Bootstrap vendoring
 
-## Bootstrap vendoring (2026-12-02)
-
-The original Pages mirror was deleted with the old repository, so the two
-pinned reference files are now vendored at
+The two pinned toolchain files are vendored at
 `toolchain/clang-v3/{clang.wasm,include.tgz}`. They are unmodified third-party
 artifacts under their upstream licenses; see `THIRD_PARTY_NOTICES.md` and the
-license files in this directory. The vendored copy exists **only** to bootstrap
-a fresh repository: the Pages workflow copies it, verifies the pinned
-size/sha256, and publishes it to `urlBase`. Runtime and deploy still read the
-Pages mirror, so the vendored copy is not a second source of truth.
-`toolchain/fetch-reference.mjs` prefers the vendored bytes for local setup and
-falls back to the mirror. The directory is excluded from the npm package via
-`package.json` `files` (`!toolchain/clang-v3/`).
+license files in this directory. The Pages workflow copies them, verifies the
+pinned size/sha256, and publishes them to `urlBase`. Runtime and deploy read
+from the Pages mirror, and `toolchain/fetch-reference.mjs` prefers the vendored
+bytes for local setup and falls back to the mirror. The directory is excluded
+from the npm package via `package.json` `files` (`!toolchain/clang-v3/`).
 
 ## Files
 
@@ -238,7 +230,6 @@ CI is `.github/workflows/toolchain.yml`: self-hosted `wasm-toolchain` runner,
 tag and wasi-sdk sha256, `git apply` of both patches in order, ninja build,
 `--check` piped through `grep '9/9 acceptance checks passed'`, brotli artifacts,
 `sha256sum -c`, and `actions/upload-artifact@v4` (`if-no-files-found: error`).
-Nothing in this workflow depends on the low-disk local machine.
 
 wasi-sdk pin (from the release API digest, not memory):
 `wasi-sdk-34.0-x86_64-linux.tar.gz`, 192,383,077 B,

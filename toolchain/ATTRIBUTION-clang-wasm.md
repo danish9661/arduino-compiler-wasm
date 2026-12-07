@@ -59,20 +59,6 @@ The notices and full texts are in
 No zlib or libxml2 is linked: the binary itself reports
 `LLVM was not built with LLVM_ENABLE_ZLIB` and `no libxml2`.
 
-## `bundle.json` — removed
-
-The reference set previously included `bundle.json`
-(SHA-256 `1e44a685e60a73119c9ee33b4b547f7216877470485ac8cc47e93be1ef905bbd`).
-It is no longer fetched, mounted or published:
-
-- its 286 `/usr/include` headers are byte-identical to `include.tgz`;
-- its 25 `/firmware/**` files (`crt0.S`, `link.ld`, …) carry no
-  license grant and are not referenced by any plan, pack or worker;
-- its sketches and prebuilt RISC-V ELF are unused.
-
-Removing it changes no compiler output. The same reference builds of the Uno,
-STM32 F1 and STM32 F411 produced identical ELF hashes with and without it.
-
 ## Verifying the published bytes
 
 ```bash

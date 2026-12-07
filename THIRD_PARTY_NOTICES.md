@@ -17,16 +17,11 @@ assets keep their upstream licenses and are used unmodified.
 | QEMU 10.1.5 | used only for negative/blocked STM32 evidence | GPL (separate binary, not distributed here) |
 
 The reference toolchain contains exactly `clang.wasm` and `include.tgz`.
-`bundle.json` is **not** fetched, mounted or published: its 286 headers are
-byte-identical to `include.tgz`, and its 25 `/firmware/**` files had no license
-grant. Removing it changes no compiler output.
 
-For the fresh repository, the two pinned files are also vendored under
-`toolchain/clang-v3/` solely to bootstrap the Pages mirror after the original
-mirror was deleted. They remain unmodified third-party artifacts under the
-licenses above; vendoring does not relicense them. The Pages workflow verifies
-their pinned size/sha256 before publishing, and the npm package excludes the
-directory.
+The two pinned files are vendored under `toolchain/clang-v3/` to feed the Pages
+mirror. They remain unmodified third-party artifacts under the licenses above;
+vendoring does not relicense them. The Pages workflow verifies their pinned
+size/sha256 before publishing, and the npm package excludes the directory.
 
 The web app serves only the hash-pinned artifacts it fetches at runtime; no
 runtime compile server is included. The toolchain is executed locally in the
