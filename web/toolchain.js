@@ -1,4 +1,4 @@
-import { assetUrl } from './base-url.js';
+import { assetUrl, localAssetUrl } from './base-url.js';
 import * as fflate from './vendor/fflate.js';
 // Reference clang-v3 loader: compileStreaming + Cache API + in-memory VFS.
 //
@@ -20,9 +20,19 @@ function packUrl(url) {
 }
 const ESP32_ASSETS = Object.fromEntries(Object.entries(RAW_ESP32_ASSETS).map(([k, v]) => [k, { ...v, url: packUrl(assetUrl(v.url)) }]));
 
+function resolveToolchainBase() {
+  const override = globalThis.__TOOLCHAIN_BASE__
+    ?? (typeof location === 'object' ? new URLSearchParams(location.search).get('toolchainBase') : null);
+  if (override && /^https?:\/\//i.test(String(override))) {
+    return String(override).replace(/\/+$/, '') + '/';
+  }
+  return assetUrl('/toolchain/clang-v3/');
+}
+
 export const TOOLCHAIN = Object.freeze({
   version: 'clang-v3',
-  base: assetUrl('/toolchain/clang-v3/'),
+  base: resolveToolchainBase(),
+  fallbackBase: localAssetUrl('/toolchain/clang-v3/'),
   wasm: 'clang.wasm',
   includes: 'include.tgz',
   bytes: 80735841,
@@ -33,6 +43,8 @@ export const TOOLCHAIN = Object.freeze({
 const URLS = {
   wasm: TOOLCHAIN.base + TOOLCHAIN.wasm,
   includes: TOOLCHAIN.base + TOOLCHAIN.includes,
+  fallbackWasm: TOOLCHAIN.fallbackBase + TOOLCHAIN.wasm,
+  fallbackIncludes: TOOLCHAIN.fallbackBase + TOOLCHAIN.includes,
 };
 
 // Hash-pinned real CI packs from main dist/. Eight AVR Uno library packs give
@@ -171,8 +183,16 @@ async function obtainWasmResponse(onProgress) {
   }
 
   onProgress({ phase: 'fetch', detail: 'clang.wasm: cache miss, fetching reference bytes', percent: 4 });
-  const response = await fetch(URLS.wasm);
-  if (!response.ok) throw new Error(`GET ${URLS.wasm} -> HTTP ${response.status}`);
+  let response;
+  try {
+    response = await fetch(URLS.wasm);
+    if (!response.ok) throw new Error(`GET ${URLS.wasm} -> HTTP ${response.status}`);
+  } catch (err) {
+    if (URLS.fallbackWasm === URLS.wasm) throw err;
+    onProgress({ phase: 'fetch', detail: 'clang.wasm: CDN unavailable, falling back to mirror', percent: 4 });
+    response = await fetch(URLS.fallbackWasm);
+    if (!response.ok) throw new Error(`GET ${URLS.fallbackWasm} -> HTTP ${response.status}`);
+  }
   const serverHash = response.headers.get('X-Toolchain-SHA256');
   if (serverHash && serverHash !== TOOLCHAIN.sha256) {
     throw new Error(`toolchain hash mismatch: server=${serverHash} expected=${TOOLCHAIN.sha256}`);
@@ -213,7 +233,28 @@ export function getModule(onProgress = () => {}) {
     // plus a drain loop kept a second copy of the 80 MB wasm alive whenever
     // compilation lagged behind the download; compileStreaming already applies
     // backpressure, so the counter branch only cost peak memory.
-    const module = await WebAssembly.compileStreaming(new Response(response.body, {
+    const totalBytes = Number(response.headers.get('Content-Length')) || TOOLCHAIN.bytes;
+    let body = response.body;
+    if (state === 'cache-miss' && body && typeof TransformStream === 'function') {
+      let received = 0;
+      let lastReport = 0;
+      body = body.pipeThrough(new TransformStream({
+        transform(chunk, controller) {
+          received += chunk.byteLength ?? chunk.length ?? 0;
+          if (received - lastReport >= 524288 || received >= totalBytes) {
+            lastReport = received;
+            const frac = Math.min(1, received / totalBytes);
+            onProgress({
+              phase: 'fetch',
+              detail: `clang.wasm: ${(received / 1e6).toFixed(1)} / ${(totalBytes / 1e6).toFixed(1)} MB`,
+              percent: 4 + Math.round(frac * 18),
+            });
+          }
+          controller.enqueue(chunk);
+        },
+      }));
+    }
+    const module = await WebAssembly.compileStreaming(new Response(body, {
       headers: { 'Content-Type': 'application/wasm' },
     }));
     moduleMeta = {

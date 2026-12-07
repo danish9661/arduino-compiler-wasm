@@ -29,7 +29,7 @@ test('toolchain key is versioned and make() runs only on a miss', async () => {
   assert.deepEqual(Array.from(a), [1, 2, 3]);
   assert.deepEqual(Array.from(b), [1, 2, 3]);
   assert.equal(made, 1, 'cache hit compiled/staged nothing');
-  assert.equal(CACHE_KEYS.bundle('clang-v1').includes('clang-v1'), true);
+  assert.equal(CACHE_KEYS.includes('clang-v3').includes('include.tgz'), true);
 });
 
 test('pack key includes the full tuple, including flagsHash', () => {

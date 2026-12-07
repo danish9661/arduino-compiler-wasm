@@ -63,7 +63,7 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', (e) => pageErrors.push(e.message));
   await page.goto(BASE);
-  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
   await page.selectOption('#fqbn', 'arduino:avr:uno');
   await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
   await page.selectOption('#example', 'custom');
@@ -135,7 +135,7 @@ try {
 
   // Persistence across reload.
   await page.reload();
-  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
   await page.waitForFunction(() => window.__fullTabs?.length === 3);
   check('tabs persist across reload (IndexedDB)',
     (await page.locator('[data-testid="sketch-tab"]').allTextContents()).join(',') === 'main.ino,util.h,util.cpp',

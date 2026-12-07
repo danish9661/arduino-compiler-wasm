@@ -97,6 +97,7 @@ python3 eval/m0/l2-matrix.py     # terminal 2; needs Playwright + Google Chrome
 - [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) — end-to-end pipeline and honesty rules.
 - [docs/engine-api.md](docs/engine-api.md) — `createEngine()`, catalog/resolution API and the compile-host boundary.
 - [docs/DEVICE-MATRIX.md](docs/DEVICE-MATRIX.md) — FQBNs, build/L2 coverage tables, blockers.
+- [docs/HOSTING-AND-FILES.md](docs/HOSTING-AND-FILES.md) — where every file lives, npm vs CDN/self-hosting, and required HTTP headers.
 - [docs/INDEX.md](docs/INDEX.md) — index of all existing design/evidence documents.
 
 All evidence was read from real files; no number in these docs was invented or rounded up.

@@ -8,7 +8,7 @@ export type { FileSignatureInput };
 
 export const CACHE_KEYS = {
   toolchain: (version: string) => `/toolchain/${version}/clang.wasm`,
-  bundle: (version: string) => `/toolchain/${version}/bundle.json`,
+  includes: (version: string) => `/toolchain/${version}/include.tgz`,
   corePack: (family: string, fqbn: string, coreVersion: string, flagsHash: string) =>
     `/cores/${family}/${coreVersion}/${fqbn}/${flagsHash}/pack.tar.br`,
   libPack: (lib: string, version: string, family: string, flagsHash: string) =>

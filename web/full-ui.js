@@ -713,6 +713,7 @@ async function buildConfig() {
   return {
     tabs: JSON.parse(JSON.stringify(tabs)),
     tus: pre.tus,
+    asmTus: pre.asmTus,
     preprocessed: pre,
     // Legacy suite modes are mapped to the generic full-UI build path so that
     // every build here uses the selected FQBN, libraries and ZIPs.
@@ -871,6 +872,35 @@ async function runFullBuild() {
   }
 }
 
+function jumpToDiagnostic(d) {
+  if (!d) return;
+  if (d.tab && tabs.some((t) => t.name === d.tab) && activeTab !== d.tab) {
+    const cur = tabs.find((t) => t.name === activeTab);
+    if (cur) cur.source = $('source').value;
+    activeTab = d.tab;
+    $('source').value = tabs.find((t) => t.name === activeTab)?.source ?? '';
+    renderTabs();
+  }
+  const ta = $('source');
+  if (!ta) return;
+  const text = ta.value;
+  const targetLine = Math.max(1, Number(d.line) || 1);
+  const targetCol = Math.max(1, Number(d.col) || 1);
+  let pos = 0;
+  let line = 1;
+  while (line < targetLine && pos < text.length) {
+    const nl = text.indexOf('\n', pos);
+    if (nl < 0) { pos = text.length; break; }
+    pos = nl + 1;
+    line++;
+  }
+  const lineEnd = text.indexOf('\n', pos);
+  const maxCol = (lineEnd < 0 ? text.length : lineEnd) - pos;
+  const offset = pos + Math.min(targetCol - 1, Math.max(0, maxCol));
+  ta.focus();
+  ta.setSelectionRange(offset, offset);
+}
+
 // app.js renders the shared log/artifact; this hook adds CLI lines, persistence
 // and the download button, and exposes the full-UI globals.
 function renderResultCompat(result) {
@@ -882,6 +912,25 @@ function renderResultCompat(result) {
   window.__fullLastResult = result;
   window.__fullBuildCount = buildCount;
   lastResult = result;
+  const buildLog = $('build-log');
+  if (buildLog && Array.isArray(result.diagnostics) && result.diagnostics.length) {
+    const existing = buildLog.querySelector('[data-testid="diagnostics"]');
+    if (existing) existing.remove();
+    const diagBox = document.createElement('div');
+    diagBox.className = 'diag-list';
+    diagBox.dataset.testid = 'diagnostics';
+    for (const d of result.diagnostics) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `diag-item diag-${String(d.severity ?? 'note').replace(/\s+/g, '-')}`;
+      btn.dataset.testid = 'diag-item';
+      const loc = d.tab ? `${d.tab}:${d.line ?? 1}:${d.col ?? 1}` : (d.file ? `${d.file}:${d.line ?? ''}` : 'linker');
+      btn.textContent = `[${d.severity}] ${loc} — ${d.message}`;
+      btn.addEventListener('click', () => jumpToDiagnostic(d));
+      diagBox.append(btn);
+    }
+    buildLog.prepend(diagBox);
+  }
   renderPackPolicy(result);
   renderCli(result);
   if (!result.ok && /E_NO_HARVESTED_PLAN/.test(result.error?.message ?? '')) {

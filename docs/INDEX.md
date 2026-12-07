@@ -12,6 +12,7 @@ Start with [README.md](../README.md) for the claim boundary and commands, then
 | [HOW-IT-WORKS.md](HOW-IT-WORKS.md) | End-to-end path: FQBN registry → 100-row manifests + extensions → engine library policy/catalog → hash-pinned packs → `clang.wasm`/`lld` worker → ELF/image output. |
 | [engine-api.md](engine-api.md) | `createEngine()` options and methods, intent/resolved request shapes, compile-host contract, and named errors. |
 | [DEVICE-MATRIX.md](DEVICE-MATRIX.md) | 15-FQBN registry table, browser build matrix, L2 simulator table, and board/family notes. |
+| [HOSTING-AND-FILES.md](HOSTING-AND-FILES.md) | Where every required file lives, what ships in npm vs CDN/self-hosting, and required HTTP headers. |
 | [packaging.md](packaging.md) | Deterministic `pack.tar.br` layout, harvested `plan.json` steps, and `flagsHash` recipe. |
 | [gcc-only-libraries.md](gcc-only-libraries.md) | Libraries that require GCC-specific constructs and use the precompiled GCC fallback tier. |
 | [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) | Upstream licenses and attribution for `clang.wasm`, `include.tgz`, Arduino cores, and libraries. |

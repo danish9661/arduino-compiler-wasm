@@ -86,6 +86,7 @@ const demoNeedles = {
   'arduino:avr:leonardo': 'AVR-M0-CANARY',
   'rp2040:rp2040:rpipico': 'LED_BUILTIN',
   'rp2040:rp2040:rpipicow': 'LED_BUILTIN',
+  'rp2040:rp2040:rpipico2w': 'LED_BUILTIN',
   'rp2040:rp2040:rpipico2': 'LED_BUILTIN',
   'rp2040:rp2040:rpipico2:arch=riscv': 'LED_BUILTIN',
   'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8': 'F1SWEEP_TICK',
@@ -114,7 +115,7 @@ try {
   check('dev server healthy with reference toolchain', health.ok, `clang-v3 sha=${health.toolchain.files['clang.wasm'].sha256.slice(0, 12)}…`);
 
   const served = await (await fetch(BASE + 'fqbns.json')).json();
-  check('registry served from read-only main', served.fqbnCount === 14 && served.totalLibraryRows === 1400
+  check('registry served from read-only main', served.fqbnCount === 15 && served.totalLibraryRows === 1400
     && served.fqbns.length === registry.fqbns.length,
     `${served.fqbnCount} FQBNs · ${served.totalLibraryRows} library rows · ${served.totalPackedRows} packed`);
 
@@ -125,11 +126,11 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', (e) => pageErrors.push(e.message));
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
 
   const options = await page.locator('#fqbn option').allTextContents();
   const values = await page.locator('#fqbn option').evaluateAll((els) => els.map((e) => e.value));
-  check('FQBN dropdown has all 14 verified FQBNs', options.length === 14
+  check('FQBN dropdown has all 15 verified FQBNs', options.length === 15
     && values.join('|') === registry.fqbns.map((b) => b.fqbn).join('|'),
     `${values.length} options, no invented FQBN`);
   check('honesty banner present (no L2 / no ready)',
@@ -345,7 +346,7 @@ try {
     `sha ${fixtures.valid.sha256.slice(0, 12)}… · IndexedDB uploads ${await page.evaluate(() => window.__fullUploads.length)}`);
 
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
   await page.waitForFunction((sha) => window.__fullUploads?.some((u) => u.sha256 === sha),
     fixtures.valid.sha256, { timeout: 30000 });
   check('uploaded ZIP survives page reload (IndexedDB, not memory)',

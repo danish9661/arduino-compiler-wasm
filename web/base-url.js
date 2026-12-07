@@ -11,6 +11,24 @@ const self = new URL(import.meta.url);
 // URLs unchanged there so host-side code can still reason about them.
 const basePath = self.protocol === 'file:' ? '/' : new URL('.', self).pathname;
 
-export function assetUrl(p) {
+function resolveCdnBase() {
+  const raw = globalThis.__ASSET_BASE__
+    ?? (typeof location === 'object' ? new URLSearchParams(location.search).get('assetBase') : null);
+  if (raw && /^https?:\/\//i.test(String(raw))) {
+    return String(raw).replace(/\/+$/, '') + '/';
+  }
+  return null;
+}
+
+const HEAVY_ASSET_PREFIX = /^(?:packs|pack100|toolchain|gcc-fallback|stm32-sysroot)/;
+
+export function localAssetUrl(p) {
   return basePath + String(p).replace(/^\/+/, '');
+}
+
+export function assetUrl(p) {
+  const rel = String(p).replace(/^\/+/, '');
+  const cdn = resolveCdnBase();
+  if (cdn && HEAVY_ASSET_PREFIX.test(rel)) return cdn + rel;
+  return basePath + rel;
 }

@@ -1,4 +1,6 @@
 import { packageELF } from './elf-package.js';
+import { parseDiagnostics } from './diagnostics.js';
+import { checkAvrAssemblyTabs } from './asm-check.js';
 
 const SHT_NOBITS = 8;
 const SHF_ALLOC = 2;
@@ -116,6 +118,161 @@ function expand(argv, values) {
 
 function shaOrNull(bytes, sha256Hex) {
   return bytes ? sha256Hex(bytes) : null;
+}
+
+const OBJECT_CACHE_MAX = 64;
+const USER_OBJ_CACHE = 'openhw-user-obj-v1';
+const objectCache = new Map();
+
+function tabIncludeFlags(cfg) {
+  const dirs = new Set();
+  for (const t of cfg.tabs ?? []) {
+    if (!/\.h$/i.test(t.name)) continue;
+    dirs.add('/build');
+    const parts = String(t.name).split('/');
+    for (let i = 1; i < parts.length; i++) {
+      dirs.add('/build/' + parts.slice(0, i).join('/'));
+    }
+  }
+  return [...dirs].map((d) => `-I${d}`);
+}
+
+async function readPersistentObj(key) {
+  try {
+    if (!globalThis.caches) return null;
+    const c = await globalThis.caches.open(USER_OBJ_CACHE);
+    const resp = await c.match(`/user-obj/${key}`);
+    if (!resp) return null;
+    const bytes = new Uint8Array(await resp.arrayBuffer());
+    const sha256 = resp.headers.get('X-Obj-SHA256') ?? '';
+    const stderr = decodeURIComponent(resp.headers.get('X-Obj-Stderr') ?? '');
+    return { bytes, sha256, stderr };
+  } catch { return null; }
+}
+
+async function writePersistentObj(key, entry) {
+  try {
+    if (!globalThis.caches) return;
+    const c = await globalThis.caches.open(USER_OBJ_CACHE);
+    await c.put(`/user-obj/${key}`, new Response(entry.bytes, {
+      headers: {
+        'Content-Type': 'application/octet-stream',
+        'X-Obj-SHA256': entry.sha256,
+        'X-Obj-Stderr': encodeURIComponent((entry.stderr ?? '').slice(0, 2048)),
+      },
+    }));
+  } catch { /* ignore quota / private mode */ }
+}
+
+function headerSigFor(cfg) {
+  const hdrs = (cfg.tabs ?? [])
+    .filter((t) => /\.h$/i.test(t.name))
+    .map((t) => `${t.name}:${t.source ?? ''}`)
+    .sort();
+  return hdrs.join('\u0000');
+}
+
+async function cachedCompileStep(ctx, state, name, tool, args, srcPath, outPath, headerSig, fatal) {
+  const srcBytes = state.files.get(srcPath);
+  if (srcBytes) {
+    const keyBytes = ctx.enc.encode(`${tool}\u0000${headerSig}\u0000${args.join('\u0000')}\u0000`);
+    const combined = new Uint8Array(keyBytes.length + srcBytes.length);
+    combined.set(keyBytes, 0);
+    combined.set(srcBytes, keyBytes.length);
+    const key = await ctx.sha256Hex(combined);
+    let hit = objectCache.get(key);
+    if (!hit) {
+      hit = await readPersistentObj(key);
+      if (hit) objectCache.set(key, hit);
+    }
+    if (hit) {
+      const copy = hit.bytes.slice(0);
+      state.files.set(outPath, copy);
+      state.steps.push({
+        name: `${name} (cached)`, tool, argv: [...args], exit: 0, trapped: false, thrown: null,
+        stdout: '', stderr: hit.stderr, bytes: copy.length, sha256: hit.sha256, ms: 0, fatal, cached: true,
+      });
+      ctx.progress(state.id, 'step', `${name}: cached (0 ms)`, 52 + state.steps.length * 12);
+      return { exit: 0, trapped: false, thrown: null, stdout: '', stderr: hit.stderr, bytes: copy.length, bytesBuffer: copy.buffer };
+    }
+    const r = await step(ctx, state, name, tool, args, outPath, fatal);
+    if (r.exit === 0 && !r.trapped && r.bytesBuffer) {
+      if (objectCache.size >= OBJECT_CACHE_MAX) {
+        const oldest = objectCache.keys().next().value;
+        if (oldest !== undefined) objectCache.delete(oldest);
+      }
+      const bytes = new Uint8Array(r.bytesBuffer.slice(0));
+      const sha256 = await ctx.sha256Hex(bytes);
+      const entry = { bytes, stderr: r.stderr, sha256 };
+      objectCache.set(key, entry);
+      await writePersistentObj(key, entry);
+    }
+    return r;
+  }
+  return step(ctx, state, name, tool, args, outPath, fatal);
+}
+
+function asmFlagsFromCompileArgv(compileArgv, srcTok, outTok) {
+  const out = [];
+  for (let i = 0; i < compileArgv.length; i++) {
+    const a = compileArgv[i];
+    if (a === srcTok || a === outTok || a === '-c' || a === '-x') {
+      if (a === '-x') i++;
+      continue;
+    }
+    if (/^-std=|^-(?:fno-rtti|fno-exceptions|fpermissive|fexceptions|fuse-cxa-atexit)$/.test(a)) continue;
+    out.push(a);
+  }
+  return out;
+}
+
+async function compileUserTabs(ctx, state, cfg, compileArgv, srcTok, outTok, headerSig) {
+  const tuObjects = [];
+  for (let i = 0; i < (cfg.tus ?? []).length; i++) {
+    if (state.failure) break;
+    const name = cfg.tus[i];
+    const tuPath = `/build/${name}`;
+    state.files.set(tuPath, ctx.enc.encode(`#line 1 "${name}"\n${String(cfg.tabs?.find((t) => t.name === name)?.source ?? '')}`));
+    const out = `/build/tab${i}.o`;
+    const argv = compileArgv.map((tok) => (tok === srcTok ? tuPath : tok === outTok ? out : tok));
+    await cachedCompileStep(ctx, state, `clang (${name}) → tab${i}.o`, 'clang', argv, tuPath, out, headerSig, true);
+    tuObjects.push(out);
+  }
+  const asmTus = cfg.asmTus ?? [];
+  if (!state.failure && asmTus.length) {
+    if (cfg.family === 'avr') {
+      const chk = checkAvrAssemblyTabs(cfg.tabs);
+      if (!chk.ok) {
+        state.steps.push({
+          name: 'asm-check (AVR operands)', tool: 'asm-check', argv: [], exit: 1,
+          trapped: false, thrown: null, stdout: '', stderr: chk.stderr, bytes: null, ms: 0, fatal: true,
+        });
+        state.failure = { step: 'asm-check', exit: 1, message: 'AVR assembly operand check failed', stderr: chk.stderr };
+        return tuObjects;
+      }
+    }
+    const baseAsmFlags = asmFlagsFromCompileArgv(compileArgv, srcTok, outTok);
+    for (let i = 0; i < asmTus.length; i++) {
+      if (state.failure) break;
+      const name = asmTus[i];
+      const src = String(cfg.tabs?.find((t) => t.name === name)?.source ?? '');
+      const rawPath = `/build/asm${i}.${name.endsWith('.S') ? 'S' : 's'}`;
+      state.files.set(rawPath, ctx.enc.encode(src));
+      const out = `/build/asm${i}.o`;
+      let asmInput = rawPath;
+      if (name.endsWith('.S')) {
+        const ppPath = `/build/asm${i}.pp.s`;
+        const ppArgv = [...baseAsmFlags, '-E', '-x', 'assembler-with-cpp', rawPath, '-o', ppPath];
+        await step(ctx, state, `clang -E (${name})`, 'clang', ppArgv, ppPath, true);
+        if (state.failure) break;
+        asmInput = ppPath;
+      }
+      const asArgv = [...baseAsmFlags, '-c', '-x', 'assembler', '-g', '-gdwarf-4', asmInput, '-o', out];
+      await cachedCompileStep(ctx, state, `clang -as (${name}) → asm${i}.o`, 'clang', asArgv, asmInput, out, headerSig, true);
+      tuObjects.push(out);
+    }
+  }
+  return tuObjects;
 }
 
 /** Shared step runner: keeps exact argv, exit, ms and verbatim stderr. */
@@ -275,27 +432,14 @@ async function planBuild(ctx, state, cfg, corePacks, libPacks) {
   const link = plan.steps.find((s) => s.id === 'link' || s.tool === 'ld.lld');
   if (!compile || !link) throw new Error(`${cfg.fqbn}: plan has no sketch/link step`);
   const compileArgv = [...expand(compile.argv, compileValues)];
-  if (cfg.tabs?.some((t) => /\.h$/i.test(t.name))) compileArgv.push('-I/build');
-  compileArgv.push(...(cfg.optionTokens ?? []));
-  const c = await step(ctx, state, 'clang (plan.json) → sketch.o', compile.tool,
-    compileArgv, OBJ, true);
+  compileArgv.push(...tabIncludeFlags(cfg), ...(cfg.optionTokens ?? []));
+  const headerSig = headerSigFor(cfg);
+  const c = await cachedCompileStep(ctx, state, 'clang (plan.json) → sketch.o', compile.tool,
+    compileArgv, SRC, OBJ, headerSig, true);
 
-  // Extra .cpp/.c tabs are independent translation units. Headers are mounted
+  // Extra .cpp/.c/.S/.s tabs are independent translation units. Headers are mounted
   // in the VFS by full-ui.js so #include "name.h" resolves without a fake pack.
-  const tuObjects = [];
-  for (let i = 0; i < (cfg.tus ?? []).length; i++) {
-    if (state.failure) break;
-    const name = cfg.tus[i];
-    const safe = name.replace(/[^A-Za-z0-9_]/g, '_');
-    const path = `/build/tab${i}.cpp`;
-    state.files.set(path, ctx.enc.encode(`#line 1 "${name}"\n${String(cfg.tabs?.find((t) => t.name === name)?.source ?? '')}`));
-    const out = `/build/tab${i}.o`;
-    const tuArgv = [...expand(compile.argv, { ...compileValues, '{{IN}}': [path], '{{OUT}}': [out] })];
-    if (cfg.tabs?.some((t) => /\.h$/i.test(t.name))) tuArgv.push('-I/build');
-    tuArgv.push(...(cfg.optionTokens ?? []));
-    await step(ctx, state, `clang (${name}) → tab${i}.o`, compile.tool, tuArgv, out, true);
-    tuObjects.push(out);
-  }
+  const tuObjects = await compileUserTabs(ctx, state, cfg, compileArgv, SRC, OBJ, headerSig);
 
   // ZIP libraries contribute unmodified source TUs. Each is compiled with the
   // SAME plan argv (only {{IN}}/{{OUT}} change) and linked as a real object.
@@ -433,6 +577,13 @@ export function makeFullBuilder(ctx) {
         state.files.set(SRC, ctx.enc.encode(String(source)));
         for (const tab of cfg.tabs ?? []) {
           if (/\.h$/i.test(tab.name)) state.files.set(`/build/${tab.name}`, ctx.enc.encode(String(tab.source ?? '')));
+        }
+        // Provide minimal default config shims only when user selects config-heavy
+        // libraries (e.g. lvgl) and has not supplied their own header tab.
+        const libNames = new Set((cfg.libs ?? []).map((l) => String(l.name ?? '').toLowerCase()));
+        const hasTab = (name) => (cfg.tabs ?? []).some((t) => String(t.name).toLowerCase() === name.toLowerCase());
+        if ((libNames.has('lvgl') || /#\s*include\s*[<"]lvgl\.h[>"]/i.test(source)) && !hasTab('lv_conf.h') && !state.files.has('/build/lv_conf.h')) {
+          state.files.set('/build/lv_conf.h', ctx.enc.encode('#ifndef LV_CONF_H\n#define LV_CONF_H\n#define LV_COLOR_DEPTH 16\n#define LV_USE_LOG 0\n#endif\n'));
         }
 
         if (cfg.mode === 'generic-avr' || cfg.mode === 'generic-rp2040') {
@@ -606,6 +757,12 @@ export function makeFullBuilder(ctx) {
       result.targetNote = `${result.targetNote} · pruned pack omitted content (${fallback.named[0] ?? 'see step log'}); rebuilt from the full core pack (fallback)`;
     }
     // Never cache a failed build: a retry must compile again, not report a stale 0 B reuse.
+    const tabNames = (cfg.tabs ?? []).map((t) => t.name);
+    const allStderr = [
+      ...(result.steps ?? []).map((s) => s.stderr ?? ''),
+      result.error?.stderr ?? '',
+    ].filter(Boolean).join('\n');
+    result.diagnostics = parseDiagnostics(allStderr, tabNames);
     if (result.ok && result.artifact) { cache.signature = signature; cache.result = result; }
     else { cache.signature = null; cache.result = null; }
     ctx.progress(id, 'done', result.ok
@@ -699,22 +856,10 @@ async function stmBuild(ctx, state, cfg, corePacks, libPacks, source) {
     '{{LIBS}}': plan.libraries ?? [],
   };
   const sketchStep = plan.steps.find((s) => s.id === 'sketch');
-  // Extra .cpp/.c tabs are independent translation units. The plan's sketch
-  // argv is reused verbatim; only {{IN}}/{{OUT}} change, which is exactly how
-  // planBuild() handles the AVR/RP2040 families.
-  const tuObjects = [];
-  for (let i = 0; i < (cfg.tus ?? []).length; i++) {
-    if (state.failure) break;
-    const name = cfg.tus[i];
-    const tuPath = `/build/tab${i}.cpp`;
-    state.files.set(tuPath, ctx.enc.encode(`#line 1 "${name}"\n${String(cfg.tabs?.find((t) => t.name === name)?.source ?? '')}`));
-    const out = `/build/tab${i}.o`;
-    const argv = expand(sketchStep.argv, { ...values, '{{IN}}': [tuPath], '{{OUT}}': [out] });
-    if (cfg.tabs?.some((t) => /\.h$/i.test(t.name))) argv.push('-I/build');
-    argv.push(...(cfg.optionTokens ?? []));
-    await step(ctx, state, `clang (${name}) → tab${i}.o`, sketchStep.tool, argv, out, true);
-    tuObjects.push(out);
-  }
+  const headerSig = headerSigFor(cfg);
+  const baseSketchArgv = expand(sketchStep.argv, { ...values, '{{IN}}': [SRC], '{{OUT}}': [OBJ] });
+  baseSketchArgv.push(...tabIncludeFlags(cfg), ...(cfg.optionTokens ?? []));
+  const tuObjects = await compileUserTabs(ctx, state, cfg, baseSketchArgv, SRC, OBJ, headerSig);
   for (const planStep of plan.steps) {
     if (state.failure) break;
     if (planStep.tool === 'llvm-objcopy') continue; // replaced by web/elf-package.js
@@ -830,26 +975,10 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
   compileArgv.push(...libIncludes.map((d) => '-I' + d));
   compileArgv.push(...(cfg.zips ?? []).map((z) => '/inc/zip/' + z.name));
   compileArgv.push(...(cfg.optionTokens ?? []));
-  const c = await step(ctx, state, 'clang (ESP32 plan) → sketch.o', 'clang', compileArgv, OBJ, true);
+  const headerSig = headerSigFor(cfg);
+  const c = await cachedCompileStep(ctx, state, 'clang (ESP32 plan) → sketch.o', 'clang', compileArgv, SRC, OBJ, headerSig, true);
   if (state.failure || !c.bytesBuffer) return;
-  // Extra .cpp/.c tabs are independent translation units (same harvested
-  // compile argv, only {{IN}}/{{OUT}} substituted) and must be linked too.
-  const tuObjects = [];
-  for (let i = 0; i < (cfg.tus ?? []).length; i++) {
-    if (state.failure) break;
-    const name = cfg.tus[i];
-    const tuPath = `/build/tab${i}.cpp`;
-    state.files.set(tuPath, ctx.enc.encode(`#line 1 "${name}"\n${String(cfg.tabs?.find((t) => t.name === name)?.source ?? '')}`));
-    const out = `/build/tab${i}.o`;
-    const argv = [];
-    for (const tok of compileArgv) {
-      if (tok === SRC) argv.push(tuPath);
-      else if (tok === OBJ) argv.push(out);
-      else argv.push(tok);
-    }
-    await step(ctx, state, `clang (${name}) → tab${i}.o`, 'clang', argv, out, true);
-    tuObjects.push(out);
-  }
+  const tuObjects = await compileUserTabs(ctx, state, cfg, compileArgv, SRC, OBJ, headerSig);
   for (let i = 0; i < zipTus.length; i++) {
     if (state.failure) break;
     const out = `/build/zip${i}.o`;
