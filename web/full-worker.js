@@ -556,7 +556,11 @@ export function makeFullBuilder(ctx) {
   return async function buildFqbn(id, source, cfg) {
     const t0 = performance.now();
     const hasInoTab = !(cfg.tabs?.length) || cfg.tabs.some((t) => /\.ino$/i.test(t.name));
-    const isSdkMode = cfg.framework === 'sdk' || (!hasInoTab && cfg.tabs.some((t) => /\.(c|cpp)$/i.test(t.name)));
+    // An explicit framework from preprocess() wins: PlatformIO Arduino
+    // projects (src/main.cpp, no .ino) must not be forced into SDK mode by
+    // the no-.ino heuristic. The heuristic only applies when cfg has none.
+    const isSdkMode = cfg.framework ? cfg.framework === 'sdk'
+      : (!hasInoTab && (cfg.tabs ?? []).some((t) => /\.(c|cpp)$/i.test(t.name)));
     const allCode = [source, ...(cfg.tabs ?? []).map((t) => t.source ?? '')].join('\n');
     if (isSdkMode) {
       const hasEntry = cfg.family === 'esp32'
@@ -1253,7 +1257,7 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     if (DRIVER_ONLY.has(tok) || tok.startsWith('-fno-builtin-') || tok.startsWith('-L')
       || tok === '-o' || tok.startsWith('-march=')) continue;
     if (tok === '-T') { linkArgv.push('-T', '/lnk/' + la[++i]); continue; }
-    if (tok === '{{OBJS}}') { linkArgv.push(...(hasSketch ? [OBJ] : []), ...tuObjects, '/obj/core.a', ...libObjects, ...zipTus.map((_, i) => `/build/zip${i}.o`)); continue; }
+    if (tok === '{{OBJS}}') { linkArgv.push(...(hasSketch ? [OBJ] : []), ...tuObjects, ...(cfg.framework === 'sdk' ? [] : ['/obj/core.a']), ...libObjects, ...zipTus.map((_, i) => `/build/zip${i}.o`)); continue; }
     if (tok === '{{LIBS}}') { linkArgv.push(...libs); continue; }
     if (tok === '{{OUT}}') { linkArgv.push('-o', ELF); continue; }
     linkArgv.push(tok);
