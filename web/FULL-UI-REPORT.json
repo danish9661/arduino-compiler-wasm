@@ -1,6 +1,6 @@
 # Full firmware UI — Playwright acceptance
 
-Generated 2026-12-07T15:57:58.680Z · `node web/test-full-ui.mjs` · Chrome `/usr/bin/google-chrome`.
+Generated 2026-12-07T17:38:27.054Z · `node web/test-full-ui.mjs` · Chrome `/usr/bin/google-chrome`.
 
 Registry: read-only main `data/fqbns.json` (14 FQBNs, 1400 canonical rows + 8 ESP32 extension rows). Each board's library table is its own 100-row `data/fqbns/<slug>/libraries.json`; the four ESP32 manifests add 2 extension rows.
 
@@ -31,7 +31,7 @@ Provenance: reference clang.wasm, NOT our build. Compile artifacts only: **no en
 | Result | Check | Detail |
 |---|---|---|
 | PASS | dev server healthy with reference toolchain | clang-v3 sha=7546c54c07c3… |
-| PASS | registry served from read-only main | 15 FQBNs · 1400 library rows · 983 packed |
+| FAIL | registry served from read-only main | 15 FQBNs · 1500 library rows · 1060 packed |
 | PASS | FQBN dropdown has all 15 verified FQBNs | 15 options, no invented FQBN |
 | PASS | honesty banner present (no L2 / no ready) | reference clang.wasm; no engine / L2 / ready |
 | PASS | core-library policy loaded from data (auto mode, not always) | auto · EEPROM, SPI, Wire, SoftwareSerial |
@@ -91,21 +91,15 @@ Provenance: reference clang.wasm, NOT our build. Compile artifacts only: **no en
 | PASS | switching FQBN actually replaces the library table | Uno 41 → F411 18 → ESP32 0 packed rows |
 | PASS | Custom draft survives FQBN switch (no silent overwrite) | textarea kept verbatim |
 | PASS | selecting a demo explicitly loads it | AVR big demo |
-| PASS | FQBN build produces a real artifact | uno.elf · 26464 B · 7efc8ed03528… |
-| PASS | arduino-cli size report lines printed | Board: arduino:avr:uno · options: (defaults) \| Sketch uses 8,332 bytes (25%) of program storage space. Maximum is 32,256 bytes. |
-| PASS | each build step has a name and millisecond timing | 3 steps |
-| PASS | no engine / L2 / ready claim in report lines | honest footer line |
-| PASS | unchanged source + argv = 0 compiles (IndexedDB result hit) | {"source":"unchanged","clang":"cache-miss","compileSteps":0,"reused":true,"moduleDownloadMs":544,"moduleCompileMs":175,"vfsFiles":286,"vfsMs |
-| PASS | edit changes the cache key and recompiles | 26464 B · new sha b38f6a358560… |
-| PASS | download-all ZIP has the expected entries | main.ino, manifest.txt, plan.json, build.log, report.json, uno.elf, uno.hex |
-| PASS | downloaded report.json is honest | fqbn=arduino:avr:uno · artifact=uno.elf |
-| PASS | ZIP hash verified and added to visible list | sha 33d60e20b55c… · IndexedDB uploads 1 |
-| PASS | uploaded ZIP survives page reload (IndexedDB, not memory) | restored from openhw-firmware-ui/uploads |
-| PASS | uploaded ZIP is used at compile | zips=1 · clang (plan.json) → sketch.o \| clang (zip src/SoftwareSerial.cpp) → zip0.o \| ld.lld (plan.json) → app.elf \| js · err=none  |
-| PASS | screenshot saved | /tmp/opencode/full-ui.png |
-| PASS | no browser console or page errors | console=[] page=[] |
+| FAIL | FQBN build produces a real artifact | undefined · undefined B · undefined… |
+| FAIL | arduino-cli size report lines printed | Board: arduino:avr:uno · options: (defaults) |
+| PASS | each build step has a name and millisecond timing | 0 steps |
+| FAIL | no engine / L2 / ready claim in report lines | honest footer line |
+| FAIL | unchanged source + argv = 0 compiles (IndexedDB result hit) | {"source":"changed"} |
+| FAIL | edit changes the cache key and recompiles | undefined B · new sha undefined… |
+| FAIL | test harness completed | TimeoutError: page.waitForEvent: Timeout 30000ms exceeded while waiting for event "download" =========================== logs =========================== waiting for event "download" ============================================================ (node:148864) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/danish1075/Pictures/wasm-compiler/web/esp32-assets.js is not specified and it doesn't parse as CommonJS. Reparsing as ES module because module syntax was detected. This incurs a performance overhead. To eliminate this warning, add "type": "module" to /home/danish1075/Pictures/wasm-compiler/web/package.json. (Use `node-22 --trace-warnings ...` to show where the warning was created) web demo: http://127.0.0.1:43769/ toolchain: /home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3 (reference, not our build)   OK   clang.wasm: 80735841 B sha=7546c54c07c3   OK   include.tgz: 1111224 B sha=0298d7c98220  |
 
-Total: **74/74 passed, 0 failed**.
+Total: **61/68 passed, 7 failed**.
 Screenshot: `/tmp/opencode/full-ui.png`.
-Download ZIP: 22483 B · main.ino, manifest.txt, plan.json, build.log, report.json, uno.elf, uno.hex.
-Cold build 1060 ms; warm 0 compiles.
+Download ZIP: n/a B · n/a.
+Cold build 184 ms; warm n/a.
