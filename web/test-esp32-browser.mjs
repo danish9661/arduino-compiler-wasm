@@ -41,7 +41,9 @@ const EXPECT = {
 // never copy a pruned sha into this table without the full-pack build.
 const CANARY_FULL_ELF = {
   c3: '47a9a4f72c61aba2f57735733339da6114c9f1be822946dd1ab480f37c39c034',
-  s3: '46e31925f0de5459da38b41a81eaa1040df1f6a3b73280d7984a31b2090a0d41',
+  // s3 re-measured after the _iram_start/.vector_literals sections.ld patch
+  // was extended to S3 (full == pruned == this sha with the patch applied).
+  s3: '103d002cd4ae522a7bb967cd3676d1d1298243b4e655f7d673b7cf3f3cd19960',
   c6: '03815df752ac3069cde1beeaf1bbf9940425b9cba830ba591e9c4fb96d13588b',
 };
 

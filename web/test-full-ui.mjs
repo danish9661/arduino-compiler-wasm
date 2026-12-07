@@ -115,7 +115,8 @@ try {
   check('dev server healthy with reference toolchain', health.ok, `clang-v3 sha=${health.toolchain.files['clang.wasm'].sha256.slice(0, 12)}…`);
 
   const served = await (await fetch(BASE + 'fqbns.json')).json();
-  check('registry served from read-only main', served.fqbnCount === 15 && served.totalLibraryRows === 1400
+  check('registry served from read-only main', served.fqbnCount === 15 && served.totalLibraryRows === 1500
+    && served.totalPackedRows === 1060
     && served.fqbns.length === registry.fqbns.length,
     `${served.fqbnCount} FQBNs · ${served.totalLibraryRows} library rows · ${served.totalPackedRows} packed`);
 

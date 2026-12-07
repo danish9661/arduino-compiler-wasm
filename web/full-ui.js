@@ -1999,6 +1999,7 @@ export async function initFullUI() {
   $('lib-filter').addEventListener('input', renderLibraries);
   $('lib-applicable-only').addEventListener('change', renderLibraries);
   $('zip-file').addEventListener('change', async (e) => {
+    schedulePrewarm(libraryWorker);
     const file = e.target.files?.[0];
     clearNamed();
     currentZip = null;
@@ -2077,8 +2078,9 @@ export async function initFullUI() {
       box.textContent = `Decode failed: ${e.code ? `${e.code}: ` : ''}${e.message}`;
     }
   });
-  // Pre-compile clang.wasm in the ZIP/library worker during idle time too.
-  schedulePrewarm(libraryWorker);
+  // NOTE: the ZIP/library worker is deliberately NOT pre-warmed at page
+  // load — a second compiled clang.wasm costs ~200 MB RAM for a rare path.
+  // It is warmed lazily on first ZIP file selection (below).
 }
 
 if (typeof window !== 'undefined' && location.search.includes('mode=check')) {

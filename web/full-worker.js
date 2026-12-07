@@ -192,10 +192,23 @@ function headerSigFor(cfg) {
   return hdrs.join('\u0000');
 }
 
-async function cachedCompileStep(ctx, state, name, tool, args, srcPath, outPath, headerSig, fatal) {
+/** Cache-key prefix binding an object to the exact pack set it was compiled
+ *  against. argv alone is not enough: pruned and full packs share include
+ *  path strings but differ in header CONTENT (e.g. an omitted header), so a
+ *  full-pack object must never satisfy a strict pruned-pack build. */
+function packKeyPrefix(cfg) {
+  return [
+    cfg?.fqbn ?? '',
+    ...(cfg?.packs ?? []).map((p) => p.sha256 ?? p.key ?? ''),
+    ...(cfg?.libs ?? []).map((l) => l.key ?? l.name ?? ''),
+    ...(cfg?.zips ?? []).map((z) => z.sha256 ?? ''),
+  ].join('|');
+}
+
+async function cachedCompileStep(ctx, state, name, tool, args, srcPath, outPath, headerSig, fatal, keyPrefix = '') {
   const srcBytes = state.files.get(srcPath);
   if (srcBytes) {
-    const keyBytes = ctx.enc.encode(`${tool}\u0000${headerSig}\u0000${args.join('\u0000')}\u0000`);
+    const keyBytes = ctx.enc.encode(`${keyPrefix}\u0000${tool}\u0000${headerSig}\u0000${args.join('\u0000')}\u0000`);
     const combined = new Uint8Array(keyBytes.length + srcBytes.length);
     combined.set(keyBytes, 0);
     combined.set(srcBytes, keyBytes.length);
@@ -282,7 +295,7 @@ async function compileUserTabs(ctx, state, cfg, compileArgv, srcTok, outTok, hea
     const out = `/build/tab${i}.o`;
     let argv = compileArgv.map((tok) => (tok === srcTok ? tuPath : tok === outTok ? out : tok));
     if (isCTab(name)) argv = cTuArgv(argv, tuPath);
-    await cachedCompileStep(ctx, state, `clang (${name}) → tab${i}.o`, 'clang', argv, tuPath, out, headerSig, true);
+    await cachedCompileStep(ctx, state, `clang (${name}) → tab${i}.o`, 'clang', argv, tuPath, out, headerSig, true, packKeyPrefix(cfg));
     tuObjects.push(out);
   }
   const asmTus = cfg.asmTus ?? [];
@@ -315,7 +328,7 @@ async function compileUserTabs(ctx, state, cfg, compileArgv, srcTok, outTok, hea
         asmInput = ppPath;
       }
       const asArgv = [...baseAsmFlags, '-c', '-x', 'assembler', '-g', '-gdwarf-4', asmInput, '-o', out];
-      await cachedCompileStep(ctx, state, `clang -as (${name}) → asm${i}.o`, 'clang', asArgv, asmInput, out, headerSig, true);
+      await cachedCompileStep(ctx, state, `clang -as (${name}) → asm${i}.o`, 'clang', asArgv, asmInput, out, headerSig, true, packKeyPrefix(cfg));
       tuObjects.push(out);
     }
   }
@@ -495,7 +508,7 @@ async function planBuild(ctx, state, cfg, corePacks, libPacks) {
   const headerSig = headerSigFor(cfg);
   const hasSketch = !!String(state.files.get(SRC) ? new TextDecoder().decode(state.files.get(SRC)) : '').trim();
   const c = hasSketch
-    ? await cachedCompileStep(ctx, state, 'clang (plan.json) → sketch.o', compile.tool, compileArgv, SRC, OBJ, headerSig, true)
+    ? await cachedCompileStep(ctx, state, 'clang (plan.json) → sketch.o', compile.tool, compileArgv, SRC, OBJ, headerSig, true, packKeyPrefix(cfg))
     : { exit: 0, bytesBuffer: true };
 
   // Extra .cpp/.c/.S/.s tabs are independent translation units. Headers are mounted
@@ -1194,7 +1207,7 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
   const headerSig = headerSigFor(cfg);
   const hasSketch = !!String(state.files.get(SRC) ? new TextDecoder().decode(state.files.get(SRC)) : '').trim();
   const c = hasSketch
-    ? await cachedCompileStep(ctx, state, 'clang (ESP32 plan) → sketch.o', 'clang', compileArgv, SRC, OBJ, headerSig, true)
+    ? await cachedCompileStep(ctx, state, 'clang (ESP32 plan) → sketch.o', 'clang', compileArgv, SRC, OBJ, headerSig, true, packKeyPrefix(cfg))
     : { exit: 0, bytesBuffer: true };
   if (state.failure || (!c.bytesBuffer && !cfg.tus?.length)) return;
   const tuObjects = await compileUserTabs(ctx, state, cfg, compileArgv, SRC, OBJ, headerSig);
