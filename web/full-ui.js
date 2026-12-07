@@ -855,7 +855,7 @@ function showOptionError(message) {
 async function runFullBuild() {
   syncActiveTab();
   let pre;
-  try { pre = preprocess(tabs); }
+  try { pre = preprocess(tabs, pioFramework ? { framework: pioFramework } : {}); }
   catch (e) {
     // Unsupported tab types (e.g. .S) must surface as a named refusal in the
     // UI, never as an unhandled promise rejection that leaves status idle.

@@ -486,11 +486,10 @@ async function planBuild(ctx, state, cfg, corePacks, libPacks) {
   const script = isRp
     ? '/link/memmap_default.ld'
     : '/' + String(plan.artifacts?.script ?? plan.linkerScript ?? '').replace(/^\/+/, '');
-  // SDK mode: exclude the Arduino core archive — its main.cpp.o defines
-  // main() (duplicate with the user's SDK entrypoint) and bare-SDK code
-  // links the pico-sdk archives directly. Arduino mode keeps it verbatim.
-  const libs = (isRp ? plan.libraries : plan.artifacts?.libs ?? []).map((p) => '/' + String(p).replace(/^\/+/, ''))
-    .filter((p) => !(isRp && cfg.framework === 'sdk' && /(?:^|\/)core\.a$/.test(p)));
+  // NOTE: RP2040 core.a's main() is WEAK, so a bare-SDK user main() wins
+  // without duplicate-symbol errors and core.a stays on the link line in
+  // both modes (it also provides _exit and other runtime symbols).
+  const libs = (isRp ? plan.libraries : plan.artifacts?.libs ?? []).map((p) => '/' + String(p).replace(/^\/+/, ''));
   const compileValues = {
     '{{INCLUDES}}': includeTokens,
     '{{DEFINES}}': plan.defines ?? [],
@@ -1135,6 +1134,180 @@ function normalizeXtensaInputs(files, linkArgv) {
   }
 }
 
+/** Defined global/weak symbol names of an ELF object (for ar index rebuild). */
+function elfDefinedSymbols(bytes) {
+  const out = new Set();
+  try {
+    if (bytes.length < 52 || bytes[0] !== 0x7f || bytes[1] !== 0x45) return out;
+    const is64 = bytes[4] === 2;
+    const little = bytes[5] !== 2;
+    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const u16 = (o) => dv.getUint16(o, little);
+    const u32 = (o) => dv.getUint32(o, little);
+    const u64 = (o) => Number(dv.getBigUint64(o, little));
+    const shoff = is64 ? u64(40) : u32(32);
+    const shentsize = is64 ? u16(58) : u16(46);
+    let shnum = is64 ? u16(60) : u16(48);
+    if (!shoff || !shentsize) return out;
+    const sec = (i) => {
+      const o = shoff + i * shentsize;
+      return is64
+        ? { type: u32(o + 4), link: u32(o + 40), off: u64(o + 24), size: u64(o + 32), entsize: u64(o + 56) }
+        : { type: u32(o + 4), link: u32(o + 24), off: u32(o + 16), size: u32(o + 20), entsize: u32(o + 36) };
+    };
+    if (!shnum) shnum = sec(0).size;
+    for (let i = 0; i < shnum; i++) {
+      const s = sec(i);
+      if ((s.type !== 2 && s.type !== 11) || !s.entsize) continue; // SHT_SYMTAB / SHT_DYNSYM
+      const str = sec(s.link);
+      const count = Math.floor(s.size / s.entsize);
+      for (let j = 0; j < count; j++) {
+        const o = s.off + j * s.entsize;
+        const nameOff = u32(o);
+        const info = is64 ? bytes[o + 4] : bytes[o + 12];
+        const shndx = is64 ? u16(o + 6) : u16(o + 14);
+        if (shndx === 0 || (info >> 4) === 0 || !nameOff) continue; // undefined or LOCAL
+        const strOff = str.off + nameOff;
+        let end = strOff;
+        while (end < str.off + str.size && bytes[end] !== 0) end++;
+        out.add(new TextDecoder().decode(bytes.subarray(strOff, end)));
+      }
+    }
+  } catch { /* not an ELF object: no symbols */ }
+  return out;
+}
+
+/** Parse a regular GNU/BSD ar archive. Returns [{name, data}] or null. */
+function parseAr(bytes) {
+  const dec = new TextDecoder('latin1');
+  const head = dec.decode(bytes.subarray(0, 8));
+  if (head !== '!<arch>\n') return null; // thin archives unsupported
+  const members = [];
+  let longTable = null;
+  let off = 8;
+  while (off + 60 <= bytes.length) {
+    const hdr = bytes.subarray(off, off + 60);
+    const rawName = dec.decode(hdr.subarray(0, 16));
+    const size = parseInt(dec.decode(hdr.subarray(48, 58)).trim(), 10) || 0;
+    const dataStart = off + 60;
+    if (dataStart + size > bytes.length) return null;
+    let data = bytes.subarray(dataStart, dataStart + size);
+    const name = rawName.trim();
+    if (name === '/') {
+      // symbol index: regenerated on rebuild
+    } else if (name === '/SYM64/') {
+      // 64-bit index: regenerated on rebuild
+    } else if (name === '//') {
+      longTable = data;
+    } else if (name.startsWith('#1/')) {
+      const nlen = parseInt(name.slice(3), 10) || 0;
+      members.push({ name: dec.decode(data.subarray(0, nlen)), data: data.subarray(nlen) });
+    } else if (name.startsWith('/') && longTable) {
+      const start = parseInt(name.slice(1), 10) || 0;
+      let end = start;
+      while (end < longTable.length && longTable[end] !== 0x2f && longTable[end] !== 0x0a) end++;
+      members.push({ name: dec.decode(longTable.subarray(start, end)), data });
+    } else {
+      members.push({ name: name.endsWith('/') ? name.slice(0, -1) : name, data });
+    }
+    off = dataStart + size + (size & 1);
+  }
+  return members;
+}
+
+/**
+ * Rewrite an ar archive without the members `shouldDrop(name, data, definedSymbols)`
+ * rejects, regenerating the GNU symbol index. Returns the original bytes
+ * unchanged when nothing was dropped or the archive cannot be parsed.
+ * Used in ESP32 SDK mode to remove Arduino's app_main-defining member from
+ * libcore.a/obj/core.a while keeping every other symbol (e.g. the panic
+ * handler wrapper) linkable.
+ */
+export function stripArchiveMembers(bytes, shouldDrop) {
+  const members = parseAr(bytes);
+  if (!members) return bytes;
+  const kept = [];
+  let dropped = false;
+  for (const m of members) {
+    const syms = elfDefinedSymbols(m.data);
+    if (shouldDrop(m.name, m.data, syms)) { dropped = true; continue; }
+    kept.push({ name: m.name, data: m.data, symbols: [...syms] });
+  }
+  if (!dropped) return bytes;
+
+  const enc = new TextEncoder();
+  const header = (nameField, size) => {
+    const h = new Uint8Array(60).fill(0x20);
+    h.set(enc.encode(nameField.slice(0, 16)), 0);
+    h.set(enc.encode('0'), 16);
+    h.set(enc.encode('0'), 24);
+    h.set(enc.encode('0'), 30);
+    h.set(enc.encode('100644'), 36);
+    h.set(enc.encode(String(size)), 48);
+    h.set([0x60, 0x0a], 58);
+    return h;
+  };
+  const memberBytes = (nameField, data) => {
+    const parts = [header(nameField, data.length), data];
+    if (data.length & 1) parts.push(new Uint8Array([0x0a]));
+    return parts;
+  };
+
+  // Long-name table for names that do not fit the 16-byte field (with '/').
+  let longTable = new Uint8Array(0);
+  const nameFieldFor = (name) => {
+    if (name.length <= 15 && !name.includes(' ')) return name + '/';
+    const off = longTable.length;
+    const entry = enc.encode(name + '/\n');
+    const merged = new Uint8Array(off + entry.length);
+    merged.set(longTable, 0);
+    merged.set(entry, off);
+    longTable = merged;
+    return '/' + off;
+  };
+  const memberFields = kept.map((m) => nameFieldFor(m.name));
+
+  // GNU symbol index: BE32 count, BE32 member offsets, NUL-terminated names.
+  // Member offsets depend on the index+table sizes, so lay out first.
+  const indexSymbols = [];
+  const seenSyms = new Set();
+  for (const m of kept) {
+    for (const s of m.symbols) {
+      if (!seenSyms.has(s)) { seenSyms.add(s); indexSymbols.push(s); }
+    }
+  }
+  const indexDataLen = 4 + indexSymbols.length * 4 + indexSymbols.reduce((n, s) => n + enc.encode(s).length + 1, 0);
+  const indexTotal = 60 + indexDataLen + (indexDataLen & 1);
+  const tableTotal = longTable.length ? 60 + longTable.length + (longTable.length & 1) : 0;
+  let cursor = 8 + indexTotal + tableTotal;
+  const memberOffsets = new Map();
+  kept.forEach((m, i) => {
+    memberOffsets.set(i, cursor);
+    cursor += 60 + m.data.length + (m.data.length & 1);
+  });
+  const symbolOwnerOffset = new Map();
+  kept.forEach((m, i) => {
+    for (const s of m.symbols) if (!symbolOwnerOffset.has(s)) symbolOwnerOffset.set(s, memberOffsets.get(i));
+  });
+  const indexData = new Uint8Array(indexDataLen);
+  const idv = new DataView(indexData.buffer);
+  idv.setUint32(0, indexSymbols.length, false);
+  indexSymbols.forEach((s, i) => idv.setUint32(4 + i * 4, symbolOwnerOffset.get(s), false));
+  let strOff = 4 + indexSymbols.length * 4;
+  for (const s of indexSymbols) {
+    indexData.set(enc.encode(s), strOff);
+    strOff += enc.encode(s).length + 1;
+  }
+
+  const parts = [enc.encode('!<arch>\n'), ...memberBytes('/', indexData)];
+  if (longTable.length) parts.push(...memberBytes('//', longTable));
+  kept.forEach((m, i) => parts.push(...memberBytes(memberFields[i], m.data)));
+  const out = new Uint8Array(cursor);
+  let pos = 0;
+  for (const part of parts) { out.set(part, pos); pos += part.length; }
+  return out;
+}
+
 /** ESP32 S3/C6: same plan-driven path as classic/C3, with cfg-supplied packs. */
 async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPromise = null) {
   const core = corePacks[0];
@@ -1240,12 +1413,20 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     '-mdisable-hardware-atomics', '-mfix-esp32-psram-cache-issue',
     '-mfix-esp32-psram-cache-strategy=memw',
   ]);
-  // SDK mode: exclude -lcore (Arduino main.cpp.o defines app_main and would
-  // duplicate the user's ESP-IDF entrypoint); IDF archives link standalone.
-  const espLibTokens = cfg.framework === 'sdk' ? target.libs.filter((t) => t !== '-lcore') : target.libs;
-  const libs = espLibTokens.map((t) => `/lnk/lib${t.slice(2)}.a`).filter((p) => state.files.has(p));
+  const libs = target.libs.map((t) => `/lnk/lib${t.slice(2)}.a`).filter((p) => state.files.has(p));
   state.resolvedLibs = libs.length;
   state.libTokens = target.libs.length;
+  if (cfg.framework === 'sdk') {
+    // Bare ESP-IDF: the user's app_main must be the only definition. Strip
+    // the app_main-defining member from both Arduino core archives in the
+    // overlay (other members/symbols, e.g. __wrap_esp_panic_handler, stay).
+    for (const p of ['/obj/core.a', '/lnk/libcore.a']) {
+      const orig = state.files.get(p);
+      if (!orig) continue;
+      const stripped = stripArchiveMembers(orig, (name, data, syms) => syms.has('app_main'));
+      if (stripped !== orig) state.files.set(p, stripped);
+    }
+  }
   const la = target.link.argv;
   const linkArgv = [];
   for (let i = 0; i < la.length; i++) {
@@ -1257,7 +1438,7 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     if (DRIVER_ONLY.has(tok) || tok.startsWith('-fno-builtin-') || tok.startsWith('-L')
       || tok === '-o' || tok.startsWith('-march=')) continue;
     if (tok === '-T') { linkArgv.push('-T', '/lnk/' + la[++i]); continue; }
-    if (tok === '{{OBJS}}') { linkArgv.push(...(hasSketch ? [OBJ] : []), ...tuObjects, ...(cfg.framework === 'sdk' ? [] : ['/obj/core.a']), ...libObjects, ...zipTus.map((_, i) => `/build/zip${i}.o`)); continue; }
+    if (tok === '{{OBJS}}') { linkArgv.push(...(hasSketch ? [OBJ] : []), ...tuObjects, '/obj/core.a', ...libObjects, ...zipTus.map((_, i) => `/build/zip${i}.o`)); continue; }
     if (tok === '{{LIBS}}') { linkArgv.push(...libs); continue; }
     if (tok === '{{OUT}}') { linkArgv.push('-o', ELF); continue; }
     linkArgv.push(tok);
