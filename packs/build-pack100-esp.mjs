@@ -24,6 +24,15 @@ const LIB_DIR = path.join(USER_DIR, 'libraries');
 const LEDGER_DIR = path.join(USER_DIR, 'ledger');
 const CORE_ROOT = '/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10';
 const SLUGS = ['esp32-esp32-esp32', 'esp32-esp32-esp32s3', 'esp32-esp32-esp32c3', 'esp32-esp32-esp32c6'];
+// Core-bundled library dependency closure per board/library. Only the classic
+// Bluedroid BLE build compiles Preferences (NVS persistence in BLE2902.cpp);
+// the NimBLE boards do not, so they carry no extra dependency.
+const BUNDLED_DEPS = {
+  'esp32-esp32-esp32': { BLE: ['Preferences'], WiFi: ['Network'] },
+  'esp32-esp32-esp32s3': { WiFi: ['Network'] },
+  'esp32-esp32-esp32c3': { WiFi: ['Network'] },
+  'esp32-esp32-esp32c6': { WiFi: ['Network'] },
+};
 const CLICK_ENV = { ...process.env, ARDUINO_DIRECTORIES_USER: USER_DIR };
 
 const pf = await import(pathToFileURL(path.join(MAIN_ROOT, 'packs/pack-format.mjs')).href);
@@ -179,6 +188,7 @@ for (const row of rows) {
   const sourceDir = fs.existsSync(path.join(dir, 'src')) ? path.join(dir, 'src') : dir;
   const lib = installedLibraries().get(name);
   const headerCandidates = [...new Set([
+    ...(row.evidence?.header ? [row.evidence.header] : []),
     ...(lib?.provides_includes || []).filter((h) => /\.h(pp|xx)?$/i.test(h)),
     ...fs.readdirSync(sourceDir, { withFileTypes: true }).filter((e) => e.isFile() && /\.h(pp|xx)?$/i.test(e.name)).map((e) => e.name),
     `${name.replace(/[^A-Za-z0-9]/g, '')}.h`,
@@ -209,9 +219,23 @@ for (const row of rows) {
   }
 
   // Copy library source verbatim; collect only this library's real GCC objects.
+  // Some bundled core libraries depend on another bundled core library that the
+  // browser does not load on its own (the official BLE library needs
+  // Preferences for NVS descriptor persistence on classic ESP32). Bundle that
+  // dependency's unmodified sources and real canary objects into the same pack.
+  const bundledDeps = BUNDLED_DEPS[slug]?.[name] ?? [];
   const files = allFiles(sourceDir, `include/${name}`);
+  for (const dep of bundledDeps) {
+    const depDir = path.join(CORE_ROOT, 'libraries', dep);
+    if (!fs.existsSync(depDir)) throw new Error(`[${name}] bundled dependency ${dep} missing at ${depDir}`);
+    const depSrc = fs.existsSync(path.join(depDir, 'src')) ? path.join(depDir, 'src') : depDir;
+    Object.assign(files, allFiles(depSrc, `include/${dep}`));
+    if (fs.existsSync(path.join(depDir, 'library.properties'))) {
+      files[`include/${dep}/library.properties`] = fs.readFileSync(path.join(depDir, 'library.properties'));
+    }
+  }
   if (fs.existsSync(path.join(dir, 'library.properties'))) files['library.properties'] = fs.readFileSync(path.join(dir, 'library.properties'));
-  const srcKeys = Object.keys(files).filter((k) => k.startsWith(`include/${name}/`)).sort();
+  const srcKeys = Object.keys(files).filter((k) => k.startsWith('include/')).sort();
   const sourceHashes = Object.fromEntries(srcKeys.map((k) => [k, sha256(files[k])]));
   const sourceSha256 = sha256(canonicalJSON(sourceHashes));
   const objRootGuess = path.join(built.workDir, 'libraries', path.basename(dir));
@@ -225,7 +249,9 @@ for (const row of rows) {
     }
   }
   const objects = [];
-  if (objRoot && fs.existsSync(objRoot)) {
+  const collectObjects = (root, objPrefix) => {
+    if (!root || !fs.existsSync(root)) return 0;
+    let count = 0;
     const collect = (d) => {
       for (const e of fs.readdirSync(d, { withFileTypes: true })) {
         const p = path.join(d, e.name);
@@ -234,23 +260,36 @@ for (const row of rows) {
           const stripped = path.join(USER_DIR, 'build', slug, libSlug + '.stripped.o');
           const s = spawnSync(OBJCOPY, ['--strip-debug', p, stripped], { encoding: 'utf8', timeout: 120000 });
           if (s.status !== 0) throw new Error(`[${name}] llvm-objcopy --strip-debug failed for ${p}: ${tail(s)}`);
-          const rel = path.relative(objRoot, p).replaceAll(path.sep, '/');
-          const dst = `obj/${libSlug}/${rel}`;
+          const rel = path.relative(root, p).replaceAll(path.sep, '/');
+          const dst = `obj/${objPrefix}/${rel}`;
           files[dst] = fs.readFileSync(stripped);
           objects.push(dst);
+          count++;
         }
       }
     };
-    collect(objRoot);
+    collect(root);
+    return count;
+  };
+  collectObjects(objRoot, libSlug);
+  for (const dep of bundledDeps) {
+    const depRoot = path.join(built.workDir, 'libraries', dep);
+    const depSlug = dep.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    const count = collectObjects(depRoot, depSlug);
+    if (!count) throw new Error(`[${name}] bundled dependency ${dep} produced no canary objects for ${mf.fqbn}`);
   }
   files['canary.json'] = JSON.stringify({
     schema: 1, fqbn: mf.fqbn, slug, header: built.header,
     sketch: path.relative(ROOT, built.sketch), gccBuildExit: 0, objectCount: objects.length,
     sourceSha256, sourceFiles: sourceHashes, objects,
+    ...(bundledDeps.length ? { bundledLibraries: bundledDeps } : {}),
   }, null, 2) + '\n';
   files['NOTICE'] = [
     `Library pack ${name} ${version} for esp32:esp32@3.3.10 / ${mf.fqbn}.`,
     'Sources/headers copied byte-for-byte from the arduino-cli installed library; no upstream source edit.',
+    ...(bundledDeps.length
+      ? [`Bundled core libraries (unmodified, same core version): ${bundledDeps.join(', ')}.`]
+      : []),
     `Objects: real arduino-cli GCC canary build for ${mf.fqbn}, debug stripped with llvm-objcopy.`,
     `flagsHash inherited unchanged from the ${mf.fqbn} core pack: ${flagsHash}.`,
     '',
@@ -259,13 +298,17 @@ for (const row of rows) {
     schema: PACK_SCHEMA, kind: 'lib', family: 'esp32', fqbn: mf.fqbn, coreVersion: mf.coreVersion,
     name, version, flagsHash,
     abiFlags: core.plan.abiFlags, defines: core.plan.defines, abiDefines: core.plan.abiDefines,
-    includeDirs: [`include/${name}`],
-    artifacts: { headers: `include/${name}`, objects, canary: 'canary.json' },
+    includeDirs: [`include/${name}`, ...bundledDeps.map((d) => `include/${d}`)],
+    artifacts: {
+      headers: `include/${name}`, objects, canary: 'canary.json',
+      ...(bundledDeps.length ? { bundledLibraries: bundledDeps } : {}),
+    },
     steps: [
       { id: 'canary', tool: 'clang', argv: ['-c', '{{IN}}', '-o', '{{OUT}}', ...core.plan.abiFlags, '{{DEFINES}}', '{{INCLUDES}}'] },
     ],
     notes: [
       'Unmodified upstream library sources copied byte-for-byte from the arduino-cli install.',
+      ...(bundledDeps.length ? [`Dependency closure bundled unmodified from the core: ${bundledDeps.join(', ')}.`] : []),
       `flagsHash inherited from the real ESP32 core pack (${flagsHash}); no hand-added ABI flags.`,
       'Link recipe and ABI flags come from the core pack plan; objects are appended before obj/core.a.',
     ],
@@ -274,6 +317,7 @@ for (const row of rows) {
     schema: PACK_SCHEMA, kind: 'lib', name, version, family: 'esp32', fqbn: mf.fqbn,
     coreVersion: mf.coreVersion, flagsHash, arduinoCliVersion: cliVersion,
     builtAt: new Date(0).toISOString(), libraryProperties: props, sourceSha256,
+    ...(bundledDeps.length ? { bundledLibraries: bundledDeps } : {}),
     files: { ...fileHashes(files), 'plan.json': sha256(planBytes(plan)) },
   };
   const buf = serializePack({ meta, plan, files });

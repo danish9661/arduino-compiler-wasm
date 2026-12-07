@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Engine memory profiler: drives one classic ESP32 build (the SSD1306 fixture
-// from test-full-ui) in a real Chrome and samples the Chrome process-tree PSS.
+// Engine memory profiler: drives one real build in a real Chrome and samples
+// the Chrome process-tree PSS. The default fixture is the classic ESP32 SSD1306
+// build from test-full-ui, so the historical numbers stay reproducible.
 //   node web/mem-profile.mjs            # JSON on stdout
 //   OUT=/tmp/mem.json node web/mem-profile.mjs
 //
@@ -9,6 +10,10 @@
 //   PORT     dev server port          (default 8795)
 //   CDP      remote debugging port    (default 9333)
 //   BASE     use an already-running site instead of spawning the dev server
+//   FQBN     board to build           (default esp32:esp32:esp32)
+//   DEMO     build this shipped demo instead of the SSD1306 fixture
+//   STRICT   1 = strict pruned packs (never fetch the full core pack)
+//   SKETCH   path to a sketch to build instead of the fixture/demo
 //
 // PSS (proportional set size) is used rather than RSS because Chrome's renderer
 // and GPU processes share pages; summing PSS across the process tree counts a
@@ -30,7 +35,11 @@ const PORT = Number(process.env.PORT ?? 8795);
 const CDP = Number(process.env.CDP ?? (9300 + (process.pid % 500)));
 const CHROME = process.env.CHROME ?? '/usr/bin/google-chrome';
 const BASE = process.env.BASE ?? `http://127.0.0.1:${PORT}/`;
-const FQBN = 'esp32:esp32:esp32';
+const FQBN = process.env.FQBN ?? 'esp32:esp32:esp32';
+const DEMO = process.env.DEMO ?? '';
+const SKETCH = process.env.SKETCH ? fs.readFileSync(process.env.SKETCH, 'utf8') : null;
+const STRICT = process.env.STRICT === '1';
+const FIXTURE = !DEMO && !SKETCH && FQBN === 'esp32:esp32:esp32';
 const LIBS = ['4. SPI@', '5. Wire@', '12. Adafruit GFX', '13. Adafruit SSD1306', '14. Adafruit BusIO'];
 const SSD1306 = `#include <Wire.h>
 #include <Adafruit_GFX.h>
@@ -135,38 +144,63 @@ const context = browser.contexts()[0] ?? await browser.newContext();
 const page = context.pages()[0] ?? await context.newPage();
 const consoleErrors = [];
 page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
+// Which packs the worker actually fetched during this build. Strict mode's
+// claim is that the full core pack is never requested, so this is measured,
+// not inferred from the result object.
+const packRequests = [];
+page.on('request', (req) => {
+  const url = req.url();
+  if (url.includes('/packs/core/') || url.includes('/packs/main/')) packRequests.push(decodeURIComponent(url));
+});
 
-await page.goto(BASE, { waitUntil: 'networkidle', timeout: 120000 });
+await page.goto(BASE + (STRICT ? '?strictPacks=1' : ''), { waitUntil: 'networkidle', timeout: 120000 });
 await page.selectOption('#fqbn', FQBN);
 // The board switch loads the registry, its library manifest and the saved
-// selection asynchronously. A row from the previous board also contains
-// "Adafruit SSD1306" (the AVR pin), so wait for the ESP32 manifest itself and
-// give the post-load render a beat to settle. Checking rows earlier races
-// renderLibraries() and loses the checks.
+// selection asynchronously. Checking rows earlier races renderLibraries() and
+// loses the selection, so wait for the board's own manifest first.
 await page.waitForFunction((fqbn) => window.__fullSelectedFqbn === fqbn
-  && String(window.__fullLibraryManifestPath ?? '').includes('esp32-esp32-esp32')
-  && Array.isArray(window.__fullLibraryRows) && window.__fullLibraryRows.length > 0,
+  && Array.isArray(window.__fullLibraryRows) && window.__fullLibraryRows.length > 0
+  && window.__fullSelectedLibs !== null,
 FQBN, { timeout: 60000 });
-await sleep(1000);
-
-const rows = page.locator('[data-testid="lib-row"][data-status="packed"]');
-const rowCount = await rows.count();
-for (const prefix of LIBS) {
-  for (let i = 0; i < rowCount; i++) {
-    const text = (await rows.nth(i).innerText()).split('\n')[0];
-    if (text.startsWith(prefix)) { await rows.nth(i).locator('input').check(); break; }
-  }
+if (DEMO) {
+  await page.waitForFunction((demo) => document.getElementById('example').value === demo,
+    DEMO, { timeout: 60000 });
 }
-await page.evaluate(async (tabs) => window.__fullSetTabs(tabs, tabs[0].name), [{ name: 'sketch.ino', source: SSD1306 }]);
 await sleep(1000);
 
-// Fail loudly rather than profile a build that silently lost the libraries.
-const chosen = await page.evaluate(() => [...document.querySelectorAll('[data-testid="lib-row"]')]
-  .filter((r) => r.querySelector('input')?.checked)
-  .map((r) => r.innerText.split('\n')[0]));
-for (const want of ['Adafruit GFX Library', 'Adafruit SSD1306']) {
-  if (!chosen.some((t) => t.includes(want))) {
-    throw new Error(`library not selected: ${want} (checked: ${chosen.join(', ')})`);
+if (FIXTURE) {
+  const rows = page.locator('[data-testid="lib-row"][data-status="packed"]');
+  const rowCount = await rows.count();
+  for (const prefix of LIBS) {
+    for (let i = 0; i < rowCount; i++) {
+      const text = (await rows.nth(i).innerText()).split('\n')[0];
+      if (text.startsWith(prefix)) { await rows.nth(i).locator('input').check(); break; }
+    }
+  }
+  await page.evaluate(async (tabs) => window.__fullSetTabs(tabs, tabs[0].name), [{ name: 'sketch.ino', source: SSD1306 }]);
+  await sleep(1000);
+
+  // Fail loudly rather than profile a build that silently lost the libraries.
+  const chosen = await page.evaluate(() => [...document.querySelectorAll('[data-testid="lib-row"]')]
+    .filter((r) => r.querySelector('input')?.checked)
+    .map((r) => r.innerText.split('\n')[0]));
+  for (const want of ['Adafruit GFX Library', 'Adafruit SSD1306']) {
+    if (!chosen.some((t) => t.includes(want))) {
+      throw new Error(`library not selected: ${want} (checked: ${chosen.join(', ')})`);
+    }
+  }
+} else if (SKETCH) {
+  await page.evaluate(async (source) => window.__fullSetTabs([{ name: 'sketch.ino', source }], 'sketch.ino'), SKETCH);
+  await sleep(500);
+}
+
+if (STRICT) {
+  const strictState = await page.evaluate(() => ({
+    checked: document.getElementById('strict-packs').checked,
+    allow: window.__fullAllowFullFallback,
+  }));
+  if (!strictState.checked || strictState.allow !== false) {
+    throw new Error(`strictPacks=1 did not enable the UI toggle: ${JSON.stringify(strictState)}`);
   }
 }
 
@@ -199,6 +233,9 @@ const result = await page.evaluate(() => {
     cache: r.cache ?? {},
     steps: (r.steps ?? []).map((s) => ({ name: s.name, ms: s.ms })),
     packs: (r.packs ?? []).map((p) => ({ name: p.name, bytes: p.bytes, ms: p.ms })),
+    fallback: r.fallback ?? null,
+    strictPacks: r.strictPacks ?? null,
+    omission: r.omission ?? null,
     resolvedLibs: r.resolvedLibs,
     libTokens: r.libTokens,
   };
@@ -210,12 +247,19 @@ const idleAfter = { maxKb: Math.max(...finalSamples), lastKb: finalSamples.at(-1
 const peakKb = Math.max(...samples.map((s) => s.kb));
 
 const mb = (kb) => Math.round(kb / 1024);
+if (STRICT && result.fallback) {
+  throw new Error(`strict build fell back to the full pack: ${JSON.stringify(result.fallback)}`);
+}
 const report = {
+  fqbn: FQBN,
+  demo: DEMO || null,
+  strict: STRICT,
   wallMs,
   idleBeforeMB: { max: mb(idleBefore.maxKb), last: mb(idleBefore.lastKb) },
   peakMB: mb(peakKb),
   idleAfterMB: { max: mb(idleAfter.maxKb), last: mb(idleAfter.lastKb) },
   consoleErrors,
+  packRequests,
   result,
   seriesMB: samples.filter((_, i) => i % 5 === 0).map((s) => mb(s.kb)),
 };

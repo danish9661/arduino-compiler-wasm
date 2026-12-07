@@ -41,16 +41,24 @@ const rp2040 = {
   fqbnProfiles: {
     'rp2040:rp2040:rpipico': { chip: 'rp2040', target: 'thumbv6m-none-eabi' },
     'rp2040:rp2040:rpipicow': { chip: 'rp2040', target: 'thumbv6m-none-eabi' },
+    'rp2040:rp2040:rpipicow:ipbtstack=ipv4btcble': { chip: 'rp2040', target: 'thumbv6m-none-eabi' },
     'rp2040:rp2040:rpipico2': { chip: 'rp2350', target: 'thumbv8m-none-eabi' },
+    'rp2040:rp2040:rpipico2w:ipbtstack=ipv4btcble': { chip: 'rp2350', target: 'thumbv8m-none-eabi' },
   },
-  unimplementedFqbns: {
-    'rp2040:rp2040:rpipico2w': 'RP2350 + CYW43 combination (pico2 W) is not implemented: no verified boot2/OTA harvest profile',
-  },
+  unimplementedFqbns: {},
   // pico 2 (Cortex-M33, softfp) needs a PACK-LOCAL linker-script copy: GNU ld
   // understands the colon form `*libgcc.a:` in EXCLUDE_FILE, ld.lld does not,
   // so libgcc's .text* stays in FLASH instead of being routed to .data.
   fqbnHooks: {
     'rp2040:rp2040:rpipico2': {
+      linkerScriptTransform: 'pack-local EXCLUDE_FILE(*libgcc.a:) -> *libgcc.a* (lld matches the archive member string, not the colon form)',
+      transformLinkerScript({ name, bytes }) {
+        const text = bytes.toString('utf8');
+        const out = text.replace(/\*libgcc\.a:/g, '*libgcc.a*');
+        return { name, bytes: Buffer.from(out, 'utf8') };
+      },
+    },
+    'rp2040:rp2040:rpipico2w:ipbtstack=ipv4btcble': {
       linkerScriptTransform: 'pack-local EXCLUDE_FILE(*libgcc.a:) -> *libgcc.a* (lld matches the archive member string, not the colon form)',
       transformLinkerScript({ name, bytes }) {
         const text = bytes.toString('utf8');

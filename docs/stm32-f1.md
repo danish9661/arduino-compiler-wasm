@@ -60,8 +60,8 @@ Verifier: `packs/verify.mjs`, verbatim copy of main's verifier
 | Field | Value |
 |---|---|
 | Pack | `dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br` |
-| **bytes** | **3373789** |
-| **sha256** | `189bf4252a98e491e3a29f55c0020de6c34b4c9a963efd1ae84f4f0727bf9741` |
+| **bytes** | **3373834** |
+| **sha256** | `8ed7121555716d366c58aaf44d4ebe19044aa05d8814fb90438f0fc21e0a5422` |
 | **flagsHash** | `5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377` (unchanged — ABI flags/defines unchanged) |
 | files | 1554 (1346 headers + 1 core.a + 191 direct objects + 11 syslibs + 3 scripts + meta/plan) |
 | builtAt | `1970-01-01T00:00:00.000Z` (`SOURCE_DATE_EPOCH=0`, fixed tar mtimes/modes) |

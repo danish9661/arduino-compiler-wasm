@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-05T15:12:22.890Z",
+  "test": "web/verify-published-packs.mjs",
+  "routeModel": {
+    "pruned": "site/packs/core/<key>/pack.tar.gz (UI: /packs/core/<key>/pack.tar.gz)",
+    "core": "site/packs/main/<dist path> (UI: /packs/main/<repoPath>)"
+  },
+  "pagesUnpublished": {
+    "source": "web/pages-unpublished.json",
+    "reason": "GitHub Pages caps a published site at 1 GB, and static Pages republishes every .tar.br as a larger .tar.gz. These full core packs are the largest single files on the site; the pruned strict packs are proven to build every shipped demo without them. The Pages deployment therefore omits these full packs, marks the boards strict-only in the UI, and publishes no route that could 404. The full packs stay in git and on the dev server, so the fallback path remains available in every deployment that hosts them.",
+    "keys": [
+      "rp2040-rpipico2-riscv",
+      "esp32-esp32",
+      "esp32-esp32c3",
+      "esp32-esp32s3",
+      "esp32-esp32c6"
+    ]
+  },
+  "checks": 114,
+  "failures": 0,
+  "packs": [
+    {
+      "fqbn": "arduino:avr:uno",
+      "kind": "core",
+      "key": "avr-uno",
+      "path": "dist/packs/cores/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "bytes": 950205,
+      "sha256": "c4c2bd78accec627fb0082d5b1fc318448e7c33d0d5888e29b05492fa73ad224"
+    },
+    {
+      "fqbn": "arduino:avr:uno",
+      "kind": "pruned",
+      "key": "avr-uno-pruned",
+      "path": "dist/packs/pruned/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "bytes": 209336,
+      "sha256": "47706a9c12fe517cf0e73c6dd856a0aaea922b72eb7c79117da46365b0851da2"
+    },
+    {
+      "fqbn": "arduino:avr:nano:cpu=atmega328old",
+      "kind": "core",
+      "key": "avr-nano",
+      "path": "dist/packs/cores/avr/1.8.8/arduino-avr-nano-cpu-atmega328old/7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8/pack.tar.br",
+      "bytes": 951384,
+      "sha256": "384ec62a3c9eb36e14a51bb917b312049a7a29aaa3436c4e9294463a5649be72"
+    },
+    {
+      "fqbn": "arduino:avr:nano:cpu=atmega328old",
+      "kind": "pruned",
+      "key": "avr-nano-pruned",
+      "path": "dist/packs/pruned/avr/1.8.8/arduino-avr-nano-cpu-atmega328old/7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8/pack.tar.br",
+      "bytes": 210245,
+      "sha256": "2ed2dd730b03d6b6bdd214d99c41ba50e34053433bbff99a75b1e22ee60a0877"
+    },
+    {
+      "fqbn": "arduino:avr:mega:cpu=atmega2560",
+      "kind": "core",
+      "key": "avr-mega",
+      "path": "dist/packs/cores/avr/1.8.8/arduino-avr-mega-cpu-atmega2560/1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+      "bytes": 960675,
+      "sha256": "f09e455fc01c5535c51e12d0ec0f56c4f8fddf013e2fc99f7c85f676b074eceb"
+    },
+    {
+      "fqbn": "arduino:avr:mega:cpu=atmega2560",
+      "kind": "pruned",
+      "key": "avr-mega-pruned",
+      "path": "dist/packs/pruned/avr/1.8.8/arduino-avr-mega-cpu-atmega2560/1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+      "bytes": 218811,
+      "sha256": "07476985b9764ba04b7508773bd8d8c0640342e34bab61627a7ab9fcf15fa1d0"
+    },
+    {
+      "fqbn": "arduino:avr:leonardo",
+      "kind": "core",
+      "key": "avr-leonardo",
+      "path": "dist/packs/cores/avr/1.8.8/arduino-avr-leonardo/5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284/pack.tar.br",
+      "bytes": 968415,
+      "sha256": "68c53f0bceac9007db3c49ae3e41b78a1b441163bf764f1097e2774b36617eb3"
+    },
+    {
+      "fqbn": "arduino:avr:leonardo",
+      "kind": "pruned",
+      "key": "avr-leonardo-pruned",
+      "path": "dist/packs/pruned/avr/1.8.8/arduino-avr-leonardo/5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284/pack.tar.br",
+      "bytes": 227373,
+      "sha256": "c080d47160e9f2dc61c97c2db5e4349cf76dfacfb7ae753646a3ce14466413e4"
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico",
+      "kind": "core",
+      "key": "rp2040-rpipico",
+      "path": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br",
+      "bytes": 15760329,
+      "sha256": "f7348fdfe73e788bf781e5b0803111441bfba4b6de85e9b566d0ccc4f61482db"
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico",
+      "kind": "pruned",
+      "key": "rp2040-rpipico-pruned",
+      "path": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br",
+      "bytes": 9956478,
+      "sha256": "1defcafa8c15270b5de3106d5f444f78d16b3a90f1a0e1c0faacf66f6217c9aa"
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipicow",
+      "kind": "core",
+      "key": "rp2040-rpipicow",
+      "path": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br",
+      "bytes": 15896094,
+      "sha256": "ebdb26e3f2210e67502b03aff3343491d074e2b5d2873bc0a501d2b4264018b3"
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipicow",
+      "kind": "pruned",
+      "key": "rp2040-rpipicow-pruned",
+      "path": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br",
+      "bytes": 9991608,
+      "sha256": "8f13e98ad7628245199d6011ccc914423a767e76990d146df17ba617f00a30fc"
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico2",
+      "kind": "core",
+      "key": "rp2040-rpipico2",
+      "path": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br",
+      "bytes": 15981844,
+      "sha256": "5e437dd70098c628c4c9637435a6e20c4217040129772b99a998475de8fe0a66"
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico2",
+      "kind": "pruned",
+      "key": "rp2040-rpipico2-pruned",
+      "path": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br",
+      "bytes": 10035518,
+      "sha256": "3441ed74653d8360a2a9fce015f99e1976f629c767e96cb0d243579d6e4bbf07"
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+      "kind": "core",
+      "key": "rp2040-rpipico2-riscv",
+      "path": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2-arch-riscv/4eb5501e/pack.tar.br",
+      "bytes": 48806932,
+      "sha256": "d87ec4ed4d9d28f0ce651249c5f58c3c5686c2c51c13de734c1f9335f2802709"
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+      "kind": "pruned",
+      "key": "rp2040-rpipico2-riscv-pruned",
+      "path": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico2-arch-riscv/4eb5501e/pack.tar.br",
+      "bytes": 30425968,
+      "sha256": "28ab0f659c41cda2e7ed387cef6f0f065427e90a151556309bf91e7752ec84bc"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+      "kind": "core",
+      "key": "stm32-f1",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br",
+      "bytes": 3373834,
+      "sha256": "8ed7121555716d366c58aaf44d4ebe19044aa05d8814fb90438f0fc21e0a5422"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+      "kind": "pruned",
+      "key": "stm32-f1-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br",
+      "bytes": 2263519,
+      "sha256": "cec7dc43f7ac6e9c309c18ed4cfb0ded7eec15e9f36d2cbf8fa7b430410c41ff"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "kind": "core",
+      "key": "stm32-f411",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F411RE/7cea09935768/pack.tar.br",
+      "bytes": 5175892,
+      "sha256": "d0df3218f4e5985d2c25585545d7910d138d37c4c44ed65c5fe8f07696f7356f"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "kind": "pruned",
+      "key": "stm32-f411-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F411RE/7cea09935768/pack.tar.br",
+      "bytes": 2482822,
+      "sha256": "0e201dbfe721b7abb9c5ff5b58c0cb145e9db27aa17d81acee6e17017fa36f98"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "kind": "core",
+      "key": "esp32-esp32",
+      "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br",
+      "bytes": 26302556,
+      "sha256": "e2a78b2bf1c004c45d8e11432fa8812eb6d7d2db68cf7906611a35a5815f7b94"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "kind": "pruned",
+      "key": "esp32-esp32-esp32-pruned",
+      "path": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br",
+      "bytes": 11135127,
+      "sha256": "c1689029e190385b419ea95eca3a0477804bb1069ebc2eb61dee138e878a6126"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "kind": "core",
+      "key": "esp32-esp32c3",
+      "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c3/cb661e7bf54c/pack.tar.br",
+      "bytes": 33240471,
+      "sha256": "8b62a5adfb67db78746c44b1f82bcdec62a92f26ac5b48aaadd4665a1bd4ac59"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "kind": "pruned",
+      "key": "esp32-esp32-esp32c3-pruned",
+      "path": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32c3/cb661e7bf54c/pack.tar.br",
+      "bytes": 22878436,
+      "sha256": "6899282890812d293ec5432f78e3f0b741098304e82d526797f7eee71f75b01e"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "kind": "core",
+      "key": "esp32-esp32s3",
+      "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32s3/cb661e7bf54c/pack.tar.br",
+      "bytes": 26662753,
+      "sha256": "11e7803ec39389253005e50df1a5cbc751c3e008c18abff7b2b1f9830b72af0b"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "kind": "pruned",
+      "key": "esp32-esp32-esp32s3-pruned",
+      "path": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32s3/cb661e7bf54c/pack.tar.br",
+      "bytes": 18139211,
+      "sha256": "3ddd544c6a6daf3a06224c4d961a12d64646a7587e72fcdcbd8cb417a7d15902"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "kind": "core",
+      "key": "esp32-esp32c6",
+      "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br",
+      "bytes": 34379287,
+      "sha256": "b57f53c0439cc1f4fa1a8a1c1d65080cf35438de48fd9a5176c8d88a149cb80e"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "kind": "pruned",
+      "key": "esp32-esp32-esp32c6-pruned",
+      "path": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br",
+      "bytes": 23611635,
+      "sha256": "f8db91086b9e76978098d6d81df8b49d1bd8dc15162f34bd2fc65ae285a21e54"
+    }
+  ]
+}

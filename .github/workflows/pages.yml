@@ -148,6 +148,40 @@ jobs:
           NODE
           echo '::endgroup::'
 
+          echo '::group::apply the Pages pack-size policy'
+          # GitHub Pages caps a published site at 1 GB and republishes every
+          # .tar.br as a larger .tar.gz. web/pages-unpublished.json names the
+          # full core packs the site does not publish (strict pruned packs stay).
+          # Delete exactly those files and publish pack-availability.json so the
+          # UI pins their boards to strict instead of attempting a 404.
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const policy = JSON.parse(fs.readFileSync('web/pages-unpublished.json', 'utf8'));
+          const runtime = JSON.parse(fs.readFileSync('web/board-runtime.json', 'utf8'));
+          const byKey = new Map();
+          for (const b of runtime.boards ?? []) for (const p of b.packs ?? []) byKey.set(p.key, p);
+          const unpublished = [];
+          for (const key of policy.keys ?? []) {
+            const p = byKey.get(key);
+            if (!p) throw new Error(`pages-unpublished: ${key} is not in board-runtime.json`);
+            if (p.kind === 'pruned') throw new Error(`pages-unpublished: refusing to drop pruned pack ${key}`);
+            const dest = path.join('site/packs/main', p.path);
+            if (!fs.existsSync(dest)) throw new Error(`pages-unpublished: expected ${dest}`);
+            fs.rmSync(dest);
+            unpublished.push({ key: p.key, fqbn: p.fqbn, bytes: p.bytes, sha256: p.sha256, reason: policy.reason });
+          }
+          fs.writeFileSync('site/pack-availability.json', JSON.stringify({
+            schema: 1,
+            generatedAt: new Date().toISOString(),
+            source: 'web/pages-unpublished.json',
+            reason: policy.reason,
+            unpublished,
+          }, null, 2) + '\n');
+          console.log(`pack-availability: ${unpublished.length} full core pack(s) not published`);
+          NODE
+          echo '::endgroup::'
+
       - name: Serve packs as gzip (static hosts send no Content-Encoding)
         shell: bash
         run: |

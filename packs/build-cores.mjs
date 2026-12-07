@@ -341,7 +341,9 @@ function harvestCorePack({ family, fqbn, coreVersion, out, verifyAgainst }) {
     'link/platform_wrap.txt': path.join(link, 'platform_wrap.txt'),
     'link/core_wrap.txt': path.join(coreDir, 'lib/core_wrap.txt'),
     'link/libpico.a': path.join(link, 'libpico.a'),
-    'link/liblwip.a': path.join(link, 'liblwip.a'),
+    ...(fqbn.includes('btcble')
+      ? { 'link/liblwip-bt.a': path.join(link, 'liblwip-bt.a') }
+      : { 'link/liblwip.a': path.join(link, 'liblwip.a') }),
     'link/libbearssl.a': path.join(link, 'libbearssl.a'),
   };
   for (const [dest, src] of Object.entries(linkFiles)) {

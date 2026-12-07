@@ -1,11 +1,11 @@
 # STM32F1 Blue Pill in the browser
 
-Generated 2026-12-04T12:22:11.555Z · `node test-stm32-browser.mjs` · Chrome `/usr/bin/google-chrome` + playwright-core.
+Generated 2026-12-05T00:41:28.178Z · `node test-stm32-browser.mjs` · Chrome `/usr/bin/google-chrome` + playwright-core.
 
 ## Banner / provenance
 
 **clang.wasm is the hash-pinned clang-v3 REFERENCE artifact (sha `7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5`), NOT our build.**
-The core pack (3,373,789 B, sha `189bf4252a98e491e3a29f55c0020de6c34b4c9a963efd1ae84f4f0727bf9741`) is real main-lane CI output, also not our build.
+The core pack (3,373,789 B, sha `8ed7121555716d366c58aaf44d4ebe19044aa05d8814fb90438f0fc21e0a5422`) is real main-lane CI output, also not our build.
 The C/C++ header overlay is a hash-pinned tar of the **pinned xpack-arm-none-eabi-gcc 14.2.1**
 newlib + libstdc++ headers (assembled by `build-stm32-sysroot.mjs`; no header is authored or edited).
 Three C++ wrappers (`cstdlib`, `cmath`, `bits/std_abs.h`) come from same-version ESP 14.2.0
@@ -23,9 +23,9 @@ contract was enforced in the worker (absolute host paths refuse the build).
 
 | Run | Worker time | Wall time |
 |---|---|---|
-| cold (1 clang.wasm fetch + 1 pack + header overlay, compile + link) | 2174 ms | 2268 ms |
-| warm (unchanged → 0 compile steps) | 2174 ms | 252 ms |
-| edit (`BLINK_INTERVAL_MS` 250 → 260) | 887 ms | 1097 ms |
+| cold (1 clang.wasm fetch + 1 pack + header overlay, compile + link) | 2730 ms | 2896 ms |
+| warm (unchanged → 0 compile steps) | 2730 ms | 270 ms |
+| edit (`BLINK_INTERVAL_MS` 250 → 260) | 1120 ms | 1315 ms |
 
 Cold ELF: **159084 bytes**, sha256
 `7170d24c1429dc6584c1098ae9f5cbb127fab1c98c4c08b1dd58d93ffd659647`, magic `7f454c46`.
@@ -39,16 +39,16 @@ warning; the ELF is kept and **no .bin is claimed**.
 
 | Result | Check | Detail |
 |---|---|---|
-| PASS | health verifies reference toolchain + F1 pack | F1 sha 189bf4252a98… |
+| PASS | health verifies reference toolchain + F1 pack | F1 sha 8ed712155571… |
 | PASS | honest banner |  |
 | PASS | F1 canary sketch loaded |  |
-| PASS | STM32F1 ELF built in browser from real pack | 159084 B · sha 7170d24c1429… · 2174 ms worker / 2268 ms wall |
-| PASS | one clang.wasm fetch, one F1 pack, one sysroot on cold | wasm=1 pack=1 sysroot=1 |
-| PASS | plan steps ran verbatim via argv[0] dispatch | sketch (plan.json):0 795ms \| link (plan.json):0 61ms \| js packager → f1.bin:0 0ms |
+| PASS | STM32F1 ELF built in browser from real pack | 159084 B · sha 7170d24c1429… · 2730 ms worker / 2896 ms wall |
+| PASS | one clang.wasm fetch, one F1 core pack (pruned-first), one sysroot on cold | wasm=1 pack=1 sysroot=1 |
+| PASS | plan steps ran verbatim via argv[0] dispatch | sketch (plan.json):0 1181ms \| link (plan.json):0 89ms \| js packager → f1.bin:0 1ms |
 | PASS | no invented ABI flags (plan argv only) |  |
 | PASS | wasm llvm-objcopy replaced by JS section-scoped binary writer | js packager → f1.bin · 12920 B sha 33c08b3c1ea8… |
-| PASS | unchanged F1 firmware = 0 compile steps, 0 requests | 2174 ms worker / 252 ms wall |
-| PASS | edit + Run recompiles with new ELF | 887 ms worker / 1097 ms wall · sha 5fd401aa2b2f… |
+| PASS | unchanged F1 firmware = 0 compile steps, 0 requests | 2730 ms worker / 270 ms wall |
+| PASS | edit + Run recompiles with new ELF | 1120 ms worker / 1315 ms wall · sha 5fd401aa2b2f… |
 | PASS | screenshot saved | /tmp/opencode/frontend-stm32.png |
 | PASS | failed build shows exact stderr and drops old artifact | In file included from <built-in>:472: \| <command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-r |
 | PASS | no browser console or page errors | console=[] page=[] |

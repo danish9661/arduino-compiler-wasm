@@ -63,7 +63,7 @@ try {
   await page.goto(BASE);
   await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
   await page.selectOption('#fqbn', 'esp32:esp32:esp32');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
+  await page.waitForFunction(() => window.__fullLibraryRows?.length === 103);
   // The FQBN handler is async; wait for the demo option itself instead of
   // relying on the library table render to imply the example select is ready.
   await page.waitForFunction(() => [...document.querySelectorAll('#example option')]
@@ -112,7 +112,7 @@ try {
   await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
   await page.waitForFunction(() => window.__fullDataFiles?.some((f) => f.name === 'unknown.txt'));
   await page.selectOption('#fqbn', 'esp32:esp32:esp32');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
+  await page.waitForFunction(() => window.__fullLibraryRows?.length === 103);
   // The FQBN handler is async; wait for the demo option itself instead of
   // relying on the library table render to imply the example select is ready.
   await page.waitForFunction(() => [...document.querySelectorAll('#example option')]

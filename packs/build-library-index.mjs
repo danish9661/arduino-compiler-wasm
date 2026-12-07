@@ -47,7 +47,7 @@ function verifyPack(repoPath, wantSha, wantBytes, label) {
 
 const entries = [];
 const unique = new Map();
-const counts = { fqbns: 0, rows: 0, packed: 0, entries: 0, uniqueLibraries: 0, uniquePacks: 0 };
+const counts = { fqbns: 0, rows: 0, extensionRows: 0, packed: 0, entries: 0, uniqueLibraries: 0, uniquePacks: 0 };
 const familyCounts = {};
 
 for (const board of registry.fqbns) {
@@ -57,12 +57,19 @@ for (const board of registry.fqbns) {
   if (manifest.count !== 100 || manifest.rows?.length !== 100) {
     throw new Error(`${manifestPath}: expected exactly 100 rows`);
   }
+  const extensions = manifest.extensions ?? [];
+  if (!Array.isArray(extensions)
+    || (manifest.extensionCount !== undefined && manifest.extensionCount !== extensions.length)
+    || extensions.some((r) => r?.extension !== true)) {
+    throw new Error(`${manifestPath}: invalid extension rows`);
+  }
   counts.fqbns++;
   counts.rows += manifest.rows.length;
+  counts.extensionRows += extensions.length;
   familyCounts[board.family] ??= { fqbns: 0, packed: 0 };
   familyCounts[board.family].fqbns++;
 
-  for (const row of manifest.rows) {
+  for (const row of [...manifest.rows, ...extensions]) {
     if (row.status !== 'packed') continue;
     const pack = row.pack ?? {};
     const repoPath = pack.repoPath ?? pack.path;
@@ -92,6 +99,7 @@ for (const board of registry.fqbns) {
       sourceSha256: pack.sourceSha256 ?? null,
       canaryHeader: pack.canaryHeader ?? pack.header ?? null,
       objectCount: pack.objectCount ?? pack.objects ?? null,
+      extension: row.extension === true,
     };
     entries.push(entry);
     counts.entries++;
@@ -112,6 +120,7 @@ for (const board of registry.fqbns) {
         bytes: verifiedPack.bytes,
         sourceSha256: entry.sourceSha256,
         canaryHeader: entry.canaryHeader,
+        extension: row.extension === true,
         fqbns: [],
         packPaths: [],
       };

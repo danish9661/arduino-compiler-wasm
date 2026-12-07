@@ -82,26 +82,26 @@ const PACKS = {
   },
   'rp2040-pico-full': {
     file: path.join(MAIN, 'dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br'),
-    bytes: 15024583,
-    sha256: '016846cd0dad482e78a8769e779f141ae86d35dcd5ddaba962acabf6559e0e20',
+    bytes: 15760329,
+    sha256: 'f7348fdfe73e788bf781e5b0803111441bfba4b6de85e9b566d0ccc4f61482db',
     name: 'rp2040:rp2040:rpipico (full headers)',
   },
   'rp2040-pico-pruned': {
     file: path.join(MAIN, 'dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br'),
-    bytes: 2033897,
-    sha256: '7418c18ec5e04c506ee68abb7d18e0adbbaf88d09aca63c90403b2ab3f1ca72e',
-    name: 'rp2040:rp2040:rpipico (pruned objects + plan)',
+    bytes: 9956478,
+    sha256: '1defcafa8c15270b5de3106d5f444f78d16b3a90f1a0e1c0faacf66f6217c9aa',
+    name: 'rp2040:rp2040:rpipico (pruned headers + archive + plan)',
   },
   'stm32-f1': {
     file: path.join(MAIN, 'dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br'),
-    bytes: 3373789,
-    sha256: '189bf4252a98e491e3a29f55c0020de6c34b4c9a963efd1ae84f4f0727bf9741',
+    bytes: 3373834,
+    sha256: '8ed7121555716d366c58aaf44d4ebe19044aa05d8814fb90438f0fc21e0a5422',
     name: 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8',
   },
   'esp32-classic': {
     file: path.join(MAIN, 'dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br'),
-    bytes: 25273382,
-    sha256: '66188874b1b39cd223777f0c3ab286509fb96efdc33152ac8d02c45603e322e5',
+    bytes: 25568431,
+    sha256: 'd50a923843df3d13a58c52bf035f13727f3f41dc73da214e605cebd54071cf27',
     name: 'esp32:esp32:esp32 (real CI core pack)',
   },
   'esp32-c3': {
@@ -131,7 +131,7 @@ for (const b of FQBN_REGISTRY.fqbns) {
   const manifestPath = path.join(MAIN, b.libraryManifest);
   if (fs.existsSync(manifestPath)) {
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-    for (const row of manifest.rows ?? []) {
+    for (const row of [...(manifest.rows ?? []), ...(manifest.extensions ?? [])]) {
       const repoPath = row.pack?.repoPath ?? row.pack?.path;
       if (row.status === 'packed' && repoPath) {
         MAIN_PACKS.set(repoPath, {
@@ -212,8 +212,8 @@ const server = http.createServer((req, res) => {
       web: WEB,
       packs: {
         main: MAIN,
-        core: 'avr-uno (950205 B, sha c4c2bd78…); rp2040-pico full+pruned; stm32-f1 (sha 189bf425…); esp32-classic + esp32-c3 real CI packs',
-        stm32F1: '189bf4252a98e491e3a29f55c0020de6c34b4c9a963efd1ae84f4f0727bf9741',
+        core: 'avr-uno (950205 B, sha c4c2bd78…); rp2040-pico full+pruned; stm32-f1 (sha 8ed71215…); esp32-classic + esp32-c3 real CI packs',
+        stm32F1: '8ed7121555716d366c58aaf44d4ebe19044aa05d8814fb90438f0fc21e0a5422',
         esp32Aux: Object.fromEntries(Object.entries(ESP32_ASSETS).map(([k, v]) => [k, `${v.bytes} B sha=${v.sha256.slice(0, 12)}`])),
         libraryStore: path.join(STORE, 'store.json'),
       },
@@ -222,6 +222,25 @@ const server = http.createServer((req, res) => {
   }
 
   if (pathname === '/favicon.ico') { res.writeHead(204); res.end(); return; }
+
+  // The local dev server publishes every pack, so the deployment availability
+  // file is an explicit empty list rather than a 404. The UI then keeps full
+  // fallback enabled locally (the Pages deployment uses the real file).
+  if (pathname === '/pack-availability.json') {
+    const body = Buffer.from(JSON.stringify({
+      schema: 1,
+      source: 'web/dev-server.mjs',
+      note: 'local dev server: every referenced pack is published, full-pack fallback stays available',
+      unpublished: [],
+    }, null, 2) + '\n');
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Content-Length': String(body.length),
+      'Cache-Control': 'no-cache',
+    });
+    res.end(body);
+    return;
+  }
 
   // Verified FQBN registry and the 100-row manifest for a selected board.
   // Both are pure read-only main data; nothing is regenerated at request time.

@@ -20,7 +20,7 @@ const BASE = `http://127.0.0.1:${PORT}/`;
 const CHROME = '/usr/bin/google-chrome';
 const SHOT = '/tmp/opencode/frontend-stm32.png';
 const WASM_SHA = '7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5';
-const F1_SHA = '189bf4252a98e491e3a29f55c0020de6c34b4c9a963efd1ae84f4f0727bf9741';
+const F1_SHA = '8ed7121555716d366c58aaf44d4ebe19044aa05d8814fb90438f0fc21e0a5422';
 
 const checks = [];
 function check(name, ok, detail = '') {
@@ -81,7 +81,8 @@ try {
   page.on('request', req => {
     const url = req.url();
     if (url.includes('/toolchain/clang-v3/clang.wasm')) wasmRequests.push(url);
-    if (url.includes('/packs/main/') && url.includes('BLUEPILL_F103C8')) packRequests.push(url);
+    if ((url.includes('/packs/main/') && url.includes('BLUEPILL_F103C8'))
+      || url.includes('/packs/core/stm32-f1-pruned/')) packRequests.push(url);
     if (/\/stm32-sysroot\.tar\.(br|gz)/.test(url)) sysrootRequests.push(url);
   });
   page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text()); });
@@ -106,9 +107,10 @@ try {
   timing.cold = r;
   const a = r.result.artifact;
   check('STM32F1 ELF built in browser from real pack',
-    r.result.ok && a?.size > 100000 && a.magic === '7f454c46',
+    r.result.ok && a?.size > 100000 && a.magic === '7f454c46'
+      && a?.sha256 === '7170d24c1429dc6584c1098ae9f5cbb127fab1c98c4c08b1dd58d93ffd659647',
     `${a?.size ?? 'n/a'} B · sha ${a?.sha256?.slice(0, 12) ?? 'n/a'}… · ${r.result.totalMs} ms worker / ${r.wallMs} ms wall`);
-  check('one clang.wasm fetch, one F1 pack, one sysroot on cold',
+  check('one clang.wasm fetch, one F1 core pack (pruned-first), one sysroot on cold',
     wasmRequests.length === 1 && packRequests.length === 1 && sysrootRequests.length === 1,
     `wasm=${wasmRequests.length} pack=${packRequests.length} sysroot=${sysrootRequests.length}`);
   check('plan steps ran verbatim via argv[0] dispatch',

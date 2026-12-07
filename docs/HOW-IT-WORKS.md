@@ -10,7 +10,7 @@ artifact. Execution evidence is a separate, later step.
 ## 1. FQBN registry → board selection
 
 `data/fqbns.json` is an **evaluation registry**, not a download manifest. It lists
-**14 FQBNs** and maps each one to:
+**15 FQBNs** and maps each one to:
 
 - the family (`avr`, `rp2040`, `stm32`, `esp32`), board label and core version;
 - a hash-pinned core pack (`repoPath`, `bytes`, `sha256`, `flagsHash`);
@@ -32,8 +32,35 @@ L2 or `ready` evidence.
   status, never silently dropped);
 - `not-applicable-to-family` — the library does not apply to this board family.
 
-Totals from the registry: **1,400 rows** (14 × 100) and **983 packed rows**. The browser UI
-shows these rows; selecting a library mounts that library's pinned pack into the build.
+Totals from the registry: **1,500 canonical rows** (15 × 100), plus **526 extension rows**
+across ESP32, RP2040, and STM32 (**1,513 total packed entries** in `libraries/index.json`).
+The browser UI shows these rows; selecting a library mounts that library's pinned pack into the build.
+
+### Family extensions (Core-bundled & Wireless / HID)
+
+The canonical list stays exactly 100 names. Core-bundled SDK libraries and family-specific
+wireless/HID libraries that the canonical list cannot express are carried in an `extensions`
+array on each board's per-FQBN manifest, after the canonical rows:
+
+- **ESP32 (`3.3.10`)**: `BLE` (`BLEDevice.h`), `WiFi` (`WiFi.h`, with `Network`), `USB` (ESP32-S3
+  native USB HID), `NimBLE-Arduino 2.6.0`, `ESP32 HID Keyboard 1.0.1`, plus all remaining
+  core-bundled libraries that compile cleanly (`AsyncUDP`, `BluetoothSerial`, `DNSServer`,
+  `ESP_I2S`, `ESP_NOW`, `ESPmDNS`, `FFat`, `FS`, `HTTPClient`, `LittleFS`, `Network`,
+  `Preferences`, `SD_MMC`, `SPIFFS`, `Ticker`, `Update`, `WebServer`, `WiFiProv`, etc.).
+- **RP2040 (`6.0.0`)**: `rpipicow` and `rpipico2w` are built with `ipbtstack=ipv4btcble` and
+  ship official `WiFi`, `BLE`, `KeyboardBLE`, `MouseBLE`, `Keyboard`, `Mouse`, plus the
+  remaining core-bundled libraries (`WebServer`, `HTTPClient`, `LittleFS`, `FatFS`, `I2S`,
+  `PWMAudio`, `BTstackLib`, `SerialBT`, `KeyboardBT`, `MouseBT`, `lwIP_*`, etc.).
+- **STM32 (`2.12.0`)**: `CMSIS_DSP`, `IWatchdog`, `RGB_LED_TLC59731`, `SrcWrapper`,
+  `USBDevice`, and `VirtIO`.
+
+`extensions` rows carry `"extension": true` and ranks 101–103; `rows`, `count` and `counts`
+still describe the canonical 100, so every existing 100-row invariant keeps its meaning.
+`extensionCount`/`extensionCounts` describe the additions, and `data/fqbns.json` records
+`libraryManifestExtensionCounts`, `libraryManifestTotalRows` and `totalExtensionRows`.
+`packs/esp32-extensions.mjs --check` re-opens every extension pack, re-verifies size/sha256
+and the embedded `meta`/plan before anything is claimed.
+
 
 ### Core libraries are built in
 
@@ -65,8 +92,9 @@ upload a ZIP. The runner receives the result as `cfg.libs` (manifest-backed pack
 ### Generated catalog and engine API
 
 `packs/build-library-index.mjs` turns the real per-FQBN manifests into
-`libraries/index.json`: **983 packed entries, 983 unique libraries, 983 verified pack
-files, 14 FQBNs / 1,400 rows**. The generator re-opens every pack file, recomputes its size
+`libraries/index.json`: **995 packed entries, 995 unique libraries, 995 verified pack
+files, 14 FQBNs / 1,400 canonical rows + 12 extension rows** (`counts.extensionRows`). The
+generator re-opens every pack file, recomputes its size
 and sha256, and refuses to write an index if any packed row is missing or changed;
 `node packs/build-library-index.mjs --check` fails when the committed file is stale. The
 Pages workflow runs `--check` and publishes the catalog at `/libraries/index.json`, the
@@ -75,8 +103,8 @@ policy at `/data/core-libraries.json`, and the engine modules at `/src/engine/*.
 covers every packed manifest row exactly once.
 
 The UI passes this catalog to `createEngine()`. The ZIP manifest's catalog tier resolves
-`Name@version` only from the current board's catalog rows (80/80 packed rows on Uno, 75/75
-on each ESP32, 77/77 on each RP2040). It deliberately does **not** read the legacy
+`Name@version` only from the current board's catalog rows (80/80 packed rows on Uno,
+75–77 on ESP32 including its 2 extensions, 77/77 on each RP2040). It deliberately does **not** read the legacy
 family-level `web/libraries.json`: that file is a version-pin document for the pack
 builders and lags the per-FQBN manifests, so using it for resolution made real packed
 libraries refuse with `E_CATALOG_MISS` (0/75 on ESP32). A missing catalog is a named

@@ -31,11 +31,25 @@ const LLD = `${HOME}/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linu
 const PROFILES = {
   'esp32:esp32:esp32c3': {
     build: 'build/c3', variant: 'esp32c3', arch: 'riscv32-esp-elf',
+    triple: 'riscv32-unknown-elf', libsDir: 'esp32c3-libs',
     gcc: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601`,
     lldMap: 'link-lld/c3-proposed.map',
   },
+  'esp32:esp32:esp32c6': {
+    build: 'build/c6', variant: 'esp32c6', arch: 'riscv32-esp-elf',
+    triple: 'riscv32-unknown-elf', libsDir: 'esp32c6-libs',
+    gcc: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601`,
+    lldMap: null,
+  },
+  'esp32:esp32:esp32s3': {
+    build: 'build/s3', variant: 'esp32s3', arch: 'xtensa-esp-elf',
+    triple: 'xtensa-esp-elf', libsDir: 'esp32s3-libs',
+    gcc: `${HOME}/.arduino15/packages/esp32/tools/esp-x32/2601`,
+    lldMap: null,
+  },
   'esp32:esp32:esp32': {
     build: 'build/reference', variant: 'esp32', arch: 'xtensa-esp-elf',
+    triple: 'xtensa-esp-elf', libsDir: 'esp32-libs',
     gcc: `${HOME}/.arduino15/packages/esp32/tools/esp-x32/2601`,
     lldMap: 'link-lld/esp32-probe.map',
   },
@@ -98,22 +112,23 @@ function pulledFromMaps(texts) {
   return out;
 }
 function compileArgvForReach(plan, fqbn, source, depFile) {
+  const profile = PROFILES[fqbn];
   const t = plan.targets[fqbn];
-  const argv = ['-target', 'riscv32-unknown-elf', '-c'];
+  const argv = ['-target', profile.triple, '-c'];
   for (const tok of t.compile.argv) {
     if (['-c', '{{IN}}', '{{OUT}}', '{{INCLUDES}}'].includes(tok)) continue;
     argv.push(tok);
   }
-  const rvSys = `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601/riscv32-esp-elf`;
-  argv.push(`--sysroot=${rvSys}`,
-    '-isystem', `${rvSys}/include/c++/14.2.0`,
-    '-isystem', `${rvSys}/include/c++/14.2.0/riscv32-esp-elf`,
+  const sys = `${profile.gcc}/${profile.arch}`;
+  argv.push(`--sysroot=${sys}`,
+    '-isystem', `${sys}/include/c++/14.2.0`,
+    '-isystem', `${sys}/include/c++/14.2.0/${profile.arch}`,
     ...t.includes, '-M', '-MF', depFile, source);
   return argv;
 }
 function mapDepToPack(abs, gcc, profile, variant) {
   const core = `${HOME}/.arduino15/packages/esp32/hardware/esp32/3.3.10`;
-  const idf = `${HOME}/.arduino15/packages/esp32/tools/${profile.variant === 'esp32c3' ? 'esp32c3-libs' : 'esp32-libs'}/3.3.10`;
+  const idf = `${HOME}/.arduino15/packages/esp32/tools/${profile.libsDir}/3.3.10`;
   const map = [
     [path.join(gcc) + path.sep, 'inc/gcc/'],
     [path.join(core, 'cores/esp32') + path.sep, 'inc/core/'],
@@ -128,7 +143,8 @@ function mapDepToPack(abs, gcc, profile, variant) {
 }
 
 export function pruneEsp32Pack({ fqbn = 'esp32:esp32:esp32c3', inPack, outPack, plan,
-  sketch, gnuMap, lldMap, signature = 'm0-esp32-canary' } = {}) {
+  sketch, gnuMap, lldMap, signature = 'm0-esp32-canary',
+  headersOnly = false, reachableDeps = null, forceKeep = [] } = {}) {
   const profile = PROFILES[fqbn];
   if (!profile) throw new Error(`no prune profile for ${fqbn}`);
   const original = fs.readFileSync(inPack);
@@ -140,24 +156,42 @@ export function pruneEsp32Pack({ fqbn = 'esp32:esp32:esp32c3', inPack, outPack, 
   const tmp = fs.mkdtempSync('/tmp/opencode/esp32-prune-graph-');
   try {
     materialize(work, tmp);
-    const depFile = path.join(tmp, 'canary.d');
-    run([CLANGXX, ...compileArgvForReach(plan, fqbn, sketch, depFile)], { cwd: tmp });
-    const deps = fs.readFileSync(depFile, 'utf8').replace(/\\\r?\n/g, ' ').split(/\s+/);
-    const reachable = new Set(deps.map((a) => mapDepToPack(a, profile.gcc, profile, profile.variant)).filter(Boolean));
+    let reachable;
+    if (Array.isArray(reachableDeps)) {
+      // A real compiler dependency file (.d) from the board's own build is the
+      // most accurate reachability source and needs no host target support.
+      reachable = new Set(reachableDeps.map((a) => mapDepToPack(a, profile.gcc, profile, profile.variant)).filter(Boolean));
+    } else {
+      const depFile = path.join(tmp, 'canary.d');
+      run([CLANGXX, ...compileArgvForReach(plan, fqbn, sketch, depFile)], { cwd: tmp });
+      const deps = fs.readFileSync(depFile, 'utf8').replace(/\\\r?\n/g, ' ').split(/\s+/);
+      reachable = new Set(deps.map((a) => mapDepToPack(a, profile.gcc, profile, profile.variant)).filter(Boolean));
+    }
     const publicHeaders = Object.keys(work).filter((k) =>
-      k.startsWith('inc/core/') || k.startsWith('inc/variant/'));
-    const keepHeaders = new Set([...reachable, ...publicHeaders]);
+      k.startsWith('inc/core/') || k.startsWith('inc/variant/') || k.startsWith('inc/qio/'));
+    // forceKeep carries headers already shipped in the current pruned pack (or
+    // a second reachability closure, e.g. the official BLE library) so a
+    // rebuild can only ADD headers, never regress an existing sketch.
+    const keepHeaders = new Set([...reachable, ...publicHeaders, ...forceKeep]);
 
-    const pulled = pulledFromMaps([fs.readFileSync(gnuMap, 'utf8'), fs.readFileSync(lldMap, 'utf8')]);
+    const pulled = headersOnly ? {} : pulledFromMaps([fs.readFileSync(gnuMap, 'utf8'), fs.readFileSync(lldMap, 'utf8')]);
     const AR = `${profile.gcc}/bin/${profile.arch}-ar`;
     const pruned = { ...work };
     const omittedHeaders = [];
     const omittedObjects = [];
     const omittedMembers = [];
     for (const k of Object.keys(pruned)) {
+      if (k.startsWith('inc/gcc/')) continue;
       if (k.startsWith('inc/') && !keepHeaders.has(k)) { omittedHeaders.push(k); delete pruned[k]; }
     }
-    for (const a of Object.keys(work).filter((k) => k.endsWith('.a') && (k.startsWith('lnk/') || k === 'obj/core.a'))) {
+    // inc/gcc/** exists only to let the HOST compiler resolve the pinned GCC
+    // sysroot while computing reachability. The browser mounts its own
+    // /sysroot/<arch> aux pack, so these extra copies would be dead weight in
+    // the core pack (the full pack does not contain them either).
+    for (const k of Object.keys(pruned)) {
+      if (k.startsWith('inc/gcc/')) delete pruned[k];
+    }
+    if (!headersOnly) for (const a of Object.keys(work).filter((k) => k.endsWith('.a') && (k.startsWith('lnk/') || k === 'obj/core.a'))) {
       const wanted = pulled[path.basename(a)] || new Set();
       if (!wanted.size) { omittedObjects.push(a); delete pruned[a]; continue; }
       const here = path.join(tmp, a);
@@ -198,16 +232,23 @@ export function pruneEsp32Pack({ fqbn = 'esp32:esp32:esp32c3', inPack, outPack, 
       prunedFromSha256: createHash('sha256').update(original).digest('hex'),
       prunedFqbn: fqbn,
       omitted: {
-        policy: 'clang -M reachability from the canary include graph + all inc/core/** and inc/variant/**; archives thin-split to the union of GNU ld and ld.lld maps',
+        policy: headersOnly
+          ? 'header-only: clang -M reachability from the canary include graph + all inc/core/** and inc/variant/**; every archive stays byte-identical to the full pack'
+          : 'clang -M reachability from the canary include graph + all inc/core/** and inc/variant/**; archives thin-split to the union of GNU ld and ld.lld maps',
         canary: path.basename(sketch),
-        referenceMaps: [path.basename(gnuMap), path.basename(lldMap)],
+        reachability: Array.isArray(reachableDeps) ? 'compiler .d dependency file from the board build' : 'host clang -M',
+        referenceMaps: headersOnly ? [] : [path.basename(gnuMap), path.basename(lldMap)].filter(Boolean),
         headers: omittedHeaders.sort(), headerCount: omittedHeaders.length,
         objects: omittedObjects.sort(), objectCount: omittedObjects.length,
         archiveMembers: omittedMembers.sort((a, b) => (a.archive + ':' + a.member).localeCompare(b.archive + ':' + b.member)),
         archiveMemberCount: omittedMembers.length,
         warning: 'A sketch needing an omitted header/object must FAIL LOUDLY with its name (OmittedPackFileError in packs/pack-format.mjs); never build silently.',
       },
-      counts: { ...(oldMeta.counts || {}), headers: Object.keys(pruned).filter((k) => k.startsWith('inc/')).length },
+      counts: {
+        ...(oldMeta.counts || {}),
+        headers: Object.keys(pruned).filter((k) => k.startsWith('inc/')).length,
+        archives: Object.keys(pruned).filter((k) => k.endsWith('.a')).length,
+      },
     };
     meta.files = fileHashes({ ...pruned, 'plan.json': planBytes(plan) });
     const epoch = process.env.SOURCE_DATE_EPOCH ?? '0';
@@ -235,6 +276,8 @@ export function pruneEsp32Pack({ fqbn = 'esp32:esp32:esp32c3', inPack, outPack, 
 
 export function proveEsp32Pack({ packBuf, workDir, fqbn = 'esp32:esp32:esp32c3', plan,
   sketch, scriptsDir }) {
+  const profile = PROFILES[fqbn];
+  if (!profile) throw new Error(`no prune profile for ${fqbn}`);
   const { files } = deserializePack(packBuf);
   const payload = payloadFiles({ files });
   fs.mkdirSync(workDir, { recursive: true });
@@ -243,10 +286,10 @@ export function proveEsp32Pack({ packBuf, workDir, fqbn = 'esp32:esp32:esp32c3',
   fs.copyFileSync(sketch, cpp);
   const obj = path.join(workDir, 'canary.o');
   const t = plan.targets[fqbn];
-  const compile = ['-target', 'riscv32-unknown-elf', '-c'];
-  const rvSys = `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601/riscv32-esp-elf`;
-  compile.push(`--sysroot=${rvSys}`, '-isystem', `${rvSys}/include/c++/14.2.0`,
-    '-isystem', `${rvSys}/include/c++/14.2.0/riscv32-esp-elf`,
+  const compile = ['-target', profile.triple, '-c'];
+  const sys = `${profile.gcc}/${profile.arch}`;
+  compile.push(`--sysroot=${sys}`, '-isystem', `${sys}/include/c++/14.2.0`,
+    '-isystem', `${sys}/include/c++/14.2.0/${profile.arch}`,
     ...t.compile.argv.filter((x) => !['-c', '{{IN}}', '{{OUT}}', '{{INCLUDES}}'].includes(x)),
     ...t.includes, cpp, '-o', obj);
   run([CLANGXX, ...compile], { cwd: workDir });
@@ -278,17 +321,30 @@ export function proveEsp32Pack({ packBuf, workDir, fqbn = 'esp32:esp32:esp32c3',
 
 function cli() {
   const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? d : process.argv[i + 1]; };
+  const flag = (n) => process.argv.includes(`--${n}`);
   const fqbn = arg('fqbn', 'esp32:esp32:esp32c3');
   const inPack = arg('in', null);
   const outPack = arg('out', null);
   if (!inPack || !outPack) throw new Error('need --in <pack.tar.br> --out <pruned.tar.br>');
   const profile = PROFILES[fqbn];
+  if (!profile) throw new Error(`no prune profile for ${fqbn}`);
   const plan = JSON.parse(fs.readFileSync(path.join(EVAL, 'plan.json'), 'utf8'));
+  const headersOnly = flag('headers-only');
+  // A real compiler .d file (one dependency path per line, backslash-joined)
+  // gives exact reachability for targets the host clang cannot compile, e.g.
+  // xtensa-esp-elf S3.
+  const depsFile = arg('deps', null);
+  let reachableDeps = null;
+  if (depsFile) {
+    reachableDeps = fs.readFileSync(path.resolve(depsFile), 'utf8')
+      .replace(/\\\r?\n/g, ' ').split(/\s+/).filter(Boolean);
+  }
+  const sketch = path.resolve(arg('sketch', path.join(EVAL, profile.build, 'sketch/sketch.ino.cpp')));
+  const gnuMap = path.resolve(arg('gnu-map', path.join(EVAL, profile.build, 'sketch.ino.map')));
+  const lldMap = headersOnly ? null : path.resolve(arg('lld-map', path.join(EVAL, profile.lldMap)));
   const r = pruneEsp32Pack({
     fqbn, inPack: path.resolve(inPack), outPack: path.resolve(outPack), plan,
-    sketch: path.join(EVAL, 'build', fqbn.endsWith('c3') ? 'c3' : 'reference', 'sketch/sketch.ino.cpp'),
-    gnuMap: path.join(EVAL, profile.build, 'sketch.ino.map'),
-    lldMap: path.join(EVAL, profile.lldMap),
+    sketch, gnuMap, lldMap, headersOnly, reachableDeps,
   });
   fs.mkdirSync(path.dirname(path.resolve(outPack)), { recursive: true });
   fs.writeFileSync(path.resolve(outPack), r.buf);

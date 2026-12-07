@@ -1,6 +1,6 @@
 # Browser test — FQBN firmware UI
 
-Generated 2026-12-04T12:22:05.796Z · `node web/test-browser.mjs` · Chrome `/usr/bin/google-chrome` via playwright-core.
+Generated 2026-12-05T00:41:49.723Z · `node web/test-browser.mjs` · Chrome `/usr/bin/google-chrome` via playwright-core.
 
 ## Provenance
 
@@ -11,9 +11,9 @@ Compile artifacts only: **no L2 verification, no board/family ready claim**. The
 
 | Run | Worker time | Wall time |
 |---|---|---|
-| cold (Uno big firmware) | 1080 ms worker / 1266 ms wall |
-| warm (unchanged source → 0 compiles) | 1080 ms worker / 245 ms wall |
-| edit (new source → recompile) | 731 ms worker / 862 ms wall |
+| cold (Uno big firmware) | 1323 ms worker / 1474 ms wall |
+| warm (unchanged source → 0 compiles) | 1323 ms worker / 249 ms wall |
+| edit (new source → recompile) | 832 ms worker / 1081 ms wall |
 
 ## Artifacts
 
@@ -34,14 +34,14 @@ Compile artifacts only: **no L2 verification, no board/family ready claim**. The
 | PASS | legacy Build mode / Target triple controls removed | no legacy controls in DOM |
 | PASS | FQBN dropdown lists all 14 verified boards | 14 options |
 | PASS | Uno example sketch loaded from real eval/m0 canary | AVR big-firmware demo |
-| PASS | AVR Run produces ELF bytes | 26332 B, sha 26086483ebed…, 1080 ms worker / 1266 ms wall |
+| PASS | AVR Run produces ELF bytes | 26332 B, sha 26086483ebed…, 1323 ms worker / 1474 ms wall |
 | PASS | cold build fetched clang.wasm exactly once | 1 request(s) |
 | PASS | browser never requests bundle.json | 0 request(s) |
-| PASS | build steps report exact ms timings | clang (plan.json) → sketch.o:338ms ld.lld (plan.json) → app.elf:37ms js packager → uno.hex:2ms |
+| PASS | build steps report exact ms timings | clang (plan.json) → sketch.o:550ms ld.lld (plan.json) → app.elf:47ms js packager → uno.hex:2ms |
 | PASS | arduino-cli style flash/RAM report printed | Sketch uses 8,332 bytes (25%) of program storage space. Maximum is 32,256 bytes. \| Global variables use 8,751 bytes (427%) of dynamic memory, leaving -6,703 bytes for local variables. Maximum is 2,048 bytes. |
 | PASS | unchanged source = 0 compile steps | steps=0, source=unchanged |
 | PASS | warm Run issues no clang.wasm request | 1 total request(s) |
-| PASS | edit then Run recompiles with a new artifact | 731 ms, new sha 78d76b3b4298… |
+| PASS | edit then Run recompiles with a new artifact | 832 ms, new sha 78d76b3b4298… |
 | PASS | edit Run reuses cached clang.wasm (no request) | 1 total request(s) |
 | PASS | Cache API reported a hit or worker-cached module | cache-hit |
 | PASS | failed build shows exact stderr and drops the old artifact |  |

@@ -64,6 +64,18 @@ function addPack(file, kind, key, fqbnOverride) {
   const { meta, plan } = readPack(file);
   const fqbn = fqbnOverride ?? plan.fqbn ?? meta.fqbn;
   if (!fqbn) return null; // e.g. the older 5f781b ESP32 plan has no fqbn: skip it
+  // A pruned pack is only valid for the exact full pack it was derived from.
+  // Refuse to publish a stale pruned pack after a core rebuild instead of
+  // silently serving members from an older toolchain.
+  if (kind === 'pruned' && meta.prunedFromSha256) {
+    const core = packsByFqbn.get(fqbn)?.core;
+    if (!core) {
+      fail(`${rel(file)}: pruned pack for ${fqbn} has no core pack to prune from`);
+    }
+    if (meta.prunedFromSha256 !== core.sha256) {
+      fail(`${rel(file)}: prunedFromSha256 ${meta.prunedFromSha256} != core ${core.key} sha256 ${core.sha256}; re-run the pruner`);
+    }
+  }
   const spec = {
     key, kind, fqbn, family: plan.family ?? meta.family,
     path: rel(file), bytes: raw.length, sha256: sha256(raw),
@@ -78,15 +90,26 @@ function addPack(file, kind, key, fqbnOverride) {
   return spec;
 }
 
-// AVR / RP2040 / STM32 core packs: plan.fqbn is authoritative.
+// AVR / RP2040 / STM32 core packs: plan.fqbn is authoritative. Every STM32
+// board needs its own key (the old single `stm32-f1` key silently collided for
+// Nucleo-64/144 packs and made the pruned pack land on the wrong board).
+function coreKeyForDir(dir) {
+  if (dir.startsWith('STMicroelectronics-stm32-GenF1')) return 'stm32-f1';
+  if (dir.endsWith('NUCLEO_F411RE')) return 'stm32-f411';
+  if (dir.endsWith('NUCLEO_F401RE')) return 'stm32-f401re';
+  if (dir.endsWith('NUCLEO_F429ZI')) return 'stm32-f429zi';
+  if (dir.startsWith('arduino-avr-')) {
+    return `avr-${dir.slice('arduino-avr-'.length).replace(/-cpu-.*$/, '')}`;
+  }
+  if (dir.startsWith('esp32-esp32-')) return dir;
+  return dir.replace(/^rp2040-rp2040-rpipico2-arch-riscv$/, 'rp2040-rpipico2-riscv')
+    .replace(/^rp2040-rp2040-/, 'rp2040-');
+}
 for (const f of coreFiles) {
   if (f.includes('/esp32/')) continue;
   const parts = rel(f).split('/');
   const dir = parts[parts.length - 3];
-  const key = dir.startsWith('STMicroelectronics') ? 'stm32-f1'
-    : dir.startsWith('arduino-avr-') ? `avr-${dir.slice('arduino-avr-'.length).replace(/-cpu-.*$/, '').replace('leonardo', 'leonardo')}`
-      : dir.replace(/^rp2040-rp2040-/, 'rp2040-');
-  addPack(f, 'core', key);
+  addPack(f, 'core', coreKeyForDir(dir));
 }
 // ESP32 core packs: fqbn comes from the directory name (the pack plan carries a
 // targets[] map, not a single fqbn). The cb661e flagsHash is the one the worker
@@ -105,8 +128,7 @@ for (const f of coreFiles.filter((f) => f.includes('/esp32/'))) {
 for (const f of prunedFiles) {
   const parts = rel(f).split('/');
   const dir = parts[parts.length - 3];
-  const key = `${dir.replace(/^rp2040-rp2040-/, 'rp2040-')}-pruned`;
-  addPack(f, 'pruned', key);
+  addPack(f, 'pruned', `${coreKeyForDir(dir)}-pruned`);
 }
 
 // ---- real library packs ----------------------------------------------------
@@ -149,6 +171,21 @@ for (const f of walk(path.join(DIST, 'stm32-libs'), (f) => f.endsWith('pack.tar.
   const version = p[p.length - 3];
   const { meta } = readPack(f);
   addLibraryPack(f, 'stm32', meta.flagsHash ?? stmFlags, name, version, 'stm32-libs');
+}
+// Ensure every packed row in data/fqbns.json manifests (including rebuilt RP2040
+// flagsHashes like 390fb53f / a3dbce9e and extension packs) is indexed.
+const fqbnRegForLibs = JSON.parse(fs.readFileSync(path.join(DATA, 'fqbns.json'), 'utf8'));
+for (const b of fqbnRegForLibs.fqbns ?? []) {
+  const mfPath = path.join(MAIN, b.libraryManifest);
+  if (!fs.existsSync(mfPath)) continue;
+  const mf = JSON.parse(fs.readFileSync(mfPath, 'utf8'));
+  for (const row of [...(mf.rows ?? []), ...(mf.extensions ?? [])]) {
+    if (row.status !== 'packed' || !row.pack?.path || !row.pack?.flagsHash) continue;
+    const key = `${row.name}@${row.pack.version}@${b.family}@${row.pack.flagsHash}`;
+    if (!libraryEntries.has(key)) {
+      addLibraryPack(path.join(MAIN, row.pack.path), b.family, row.pack.flagsHash, row.name, row.pack.version, 'fqbn-manifest');
+    }
+  }
 }
 
 // ---- top-50 catalog names (evidence of "known library", never a fake pack) --
@@ -219,11 +256,12 @@ const RP = [
   ['rp2040:rp2040:rpipico', 'Raspberry Pi Pico', 'pico', 'rp2040', 'rp2040-blink'],
   ['rp2040:rp2040:rpipicow', 'Raspberry Pi Pico W', 'picow', 'generic-rp2040', 'rp2040-blink'],
   ['rp2040:rp2040:rpipico2', 'Raspberry Pi Pico 2 (Arm)', 'pico2', 'generic-rp2040', 'rp2040-blink'],
-  ['rp2040:rp2040:rpipico2:arch=riscv', 'Raspberry Pi Pico 2 (RISC-V)', 'pico2-riscv', 'firmware-only', 'rp2040-blink'],
+  ['rp2040:rp2040:rpipico2w', 'Raspberry Pi Pico 2 W', 'pico2w', 'generic-rp2040', 'rp2040-blink'],
+  ['rp2040:rp2040:rpipico2:arch=riscv', 'Raspberry Pi Pico 2 (RISC-V)', 'pico2-riscv', 'generic-rp2040', 'rp2040-blink'],
 ];
 const STM = [
   ['STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8', 'STM32F1 Blue Pill', 'f1', 'stm32', 'stm32-f1'],
-  ['STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE', 'STM32F411 Nucleo-64', 'f411', 'firmware-only', 'stm32-canary'],
+  ['STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE', 'STM32F411 Nucleo-64', 'f411', 'stm32', 'stm32-canary'],
 ];
 const ESP = [
   ['esp32:esp32:esp32', 'ESP32 (Xtensa classic)', 'classic', 'esp32', 'esp32-canary'],
@@ -236,13 +274,23 @@ const ESP_ASSETS = (() => {
   const src = fs.readFileSync(path.join(WEB, 'esp32-assets.js'), 'utf8');
   const m = /export const ESP32_ASSETS = Object\.freeze\((\{[\s\S]*\})\);/.exec(src);
   if (!m) fail('cannot read esp32-assets.js');
-  return JSON.parse(m[1]);
+  // The generated file wraps each URL in assetUrl("..."); the manifest needs the
+  // literal route, so unwrap it before parsing the object as JSON.
+  return JSON.parse(m[1].replace(/assetUrl\("([^"]*)"\)/g, '"$1"'));
 })();
 function espAssets(board) {
   const riscv = board === 'c3' || board === 'c6';
   const out = [{ key: riscv ? 'rv32-sysroot' : 'x32-sysroot', ...ESP_ASSETS[riscv ? 'rv32-sysroot' : 'x32-sysroot'] }];
-  const overlayKey = board === 'classic' ? 'classic-overlay' : board === 'c3' ? 'c3-overlay' : null;
-  if (overlayKey) out.push({ key: overlayKey, ...ESP_ASSETS[overlayKey] });
+  // Board-specific lld overlays and the LEDC (PWM) overlay are part of the
+  // shipped building blocks; a regenerated overlay must keep them or PWM builds
+  // silently lose their patched archives.
+  const lldOverlay = { classic: 'classic-overlay', c3: 'c3-overlay', s3: 's3-overlay' }[board];
+  if (lldOverlay) out.push({ key: lldOverlay, ...ESP_ASSETS[lldOverlay] });
+  const ledcOverlay = {
+    classic: 'esp32-ledc-overlay', c3: 'esp32c3-ledc-overlay',
+    s3: 'esp32s3-ledc-overlay', c6: 'esp32c6-ledc-overlay',
+  }[board];
+  if (ledcOverlay) out.push({ key: 'ledc-overlay', ...ESP_ASSETS[ledcOverlay] });
   return out;
 }
 
@@ -262,13 +310,14 @@ for (const [fqbn, label, board, mode, demo] of [...AVR, ...RP, ...STM, ...ESP]) 
     fqbn, label, board, family, mode, demo, status,
     packs: [core, pruned].filter(Boolean),
     flagsHash: (core ?? pruned)?.flagsHash ?? null,
-    libraryFlagsHash: family === 'stm32'
-      ? (board === 'f1' ? '5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377' : stmFlags)
-      : (core ?? pruned)?.flagsHash ?? null,
+    // A board's libraries are compiled with that board's own core plan, so the
+    // library flags hash is the core plan's hash for every family (including
+    // each distinct STM32 board, which no longer shares GenF1's hash).
+    libraryFlagsHash: (core ?? pruned)?.flagsHash ?? null,
     limits: limitEvidence[fqbn] ?? null,
     evidence,
     note: core
-      ? 'Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.'
+      ? `Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim.${board === 'pico2-riscv' ? ' Wokwi simulates ARM only, so no L2 claim.' : ''}`
       : (fqbn.endsWith('arch=riscv')
         ? 'Real firmware board (rp2040 core boards.txt menu.arch.riscv), but NO core pack was built for the RISC-V toolchain: simulator-only; compile is refused, no artifact.'
         : 'Real firmware board with eval/m0 reference evidence, but NO core pack was built: simulator-only; compile is refused, no artifact.'),
@@ -358,7 +407,21 @@ const manifest = {
 // UI-only overlay (mode/demo/limits/aux packs/pack keys). The authoritative
 // board list, core-pack hashes and 100-row library manifests come from main
 // data/fqbns.json, served by dev-server.mjs at /fqbns.json.
-fs.writeFileSync(path.join(WEB, 'board-runtime.json'), JSON.stringify(manifest, null, 2) + '\n');
+/** Write a generated JSON file without churning its timestamp when only the
+ *  timestamp would change. A second run with identical inputs must be a no-op,
+ *  so `generatedAt` describes the last real content change, not the last run. */
+function writeStampedJson(file, value) {
+  const next = { ...value, generatedAt: new Date().toISOString() };
+  if (fs.existsSync(file)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(file, 'utf8'));
+      const strip = (o) => { const c = { ...o }; delete c.generatedAt; return JSON.stringify(c); };
+      if (strip(prev) === strip(next)) next.generatedAt = prev.generatedAt;
+    } catch { /* unreadable previous file: write fresh */ }
+  }
+  fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
+}
+writeStampedJson(path.join(WEB, 'board-runtime.json'), manifest);
 fs.writeFileSync(path.join(WEB, 'libraries.json'), JSON.stringify({
   schema: 1,
   provenance: manifest.provenance,
@@ -419,7 +482,7 @@ const demoText = `// GENERATED by web/build-manifests.mjs — real canary/biglib
   + `export const DEMOS = ${JSON.stringify(DEMOS, null, 2)};\n`
   + `export const CUSTOM_DEMO = {\n`
   + `  label: 'Custom · editable sketch',\n`
-  + `  source: '// Write your own sketch.\\n#include <Arduino.h>\\n\\nvoid setup() {\\n  pinMode(LED_BUILTIN, OUTPUT);\\n}\\n\\nvoid loop() {\\n  digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN));\\n  delay(500);\\n}\\n',\n`
+  + `  source: '// The setup function runs once when you press reset or power the board\\nvoid setup() {\\n  // Initialize the built-in LED pin as an output\\n  pinMode(LED_BUILTIN, OUTPUT);\\n}\\n\\n// The loop function runs over and over again forever\\nvoid loop() {\\n  digitalWrite(LED_BUILTIN, HIGH);  // Turn the LED on\\n  delay(1000);                      // Wait for 1000 milliseconds (1 second)\\n  digitalWrite(LED_BUILTIN, LOW);   // Turn the LED off\\n  delay(1000);                      // Wait for 1 second\\n}\\n',\n`
   + `  from: 'user input',\n};\n`;
 fs.writeFileSync(path.join(WEB, 'demos.js'), demoText);
 

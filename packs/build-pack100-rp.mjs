@@ -45,8 +45,9 @@ const EPOCH = '1970-01-01T00:00:00.000Z';
 
 const FQBNS = [
   { slug: 'rp2040-rp2040-rpipico', fqbn: 'rp2040:rp2040:rpipico', short: '608479fd', variant: 'rpipico' },
-  { slug: 'rp2040-rp2040-rpipicow', fqbn: 'rp2040:rp2040:rpipicow', short: 'eda4c591', variant: 'rpipicow' },
+  { slug: 'rp2040-rp2040-rpipicow', fqbn: 'rp2040:rp2040:rpipicow', cliFqbn: 'rp2040:rp2040:rpipicow:ipbtstack=ipv4btcble', short: '390fb53f', variant: 'rpipicow' },
   { slug: 'rp2040-rp2040-rpipico2', fqbn: 'rp2040:rp2040:rpipico2', short: 'b29d7277', variant: 'rpipico2' },
+  { slug: 'rp2040-rp2040-rpipico2w', fqbn: 'rp2040:rp2040:rpipico2w', cliFqbn: 'rp2040:rp2040:rpipico2w:ipbtstack=ipv4btcble', short: 'a3dbce9e', variant: 'rpipico2w' },
   { slug: 'rp2040-rp2040-rpipico2-arch-riscv', fqbn: 'rp2040:rp2040:rpipico2:arch=riscv', short: null, variant: null },
 ];
 const RISCV_BLOCKER = 'No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.';
@@ -140,7 +141,9 @@ async function cliList() {
 
 const sourceCache = new Map(); // name@version -> {dir, version, props, kind}
 if (fs.existsSync(SOURCES_FILE)) {
-  for (const [k, v] of Object.entries(readJson(SOURCES_FILE).sources || {})) sourceCache.set(k, v);
+  for (const [k, v] of Object.entries(readJson(SOURCES_FILE).sources || {})) {
+    if (v?.dir && fs.existsSync(v.dir)) sourceCache.set(k, v);
+  }
 }
 function saveSources() {
   fs.mkdirSync(STORE, { recursive: true });
@@ -236,7 +239,7 @@ async function canaryCompile(spec, src) {
     const buildDir = path.join(BUILDS, spec.variant, slugOf(src.name), `try${i}`);
     fs.rmSync(buildDir, { recursive: true, force: true });
     fs.mkdirSync(buildDir, { recursive: true });
-    const r = await run([CLI, '--config-dir', CONFIG_DIR, 'compile', '-b', spec.fqbn, sketchDir,
+    const r = await run([CLI, '--config-dir', CONFIG_DIR, 'compile', '-b', spec.cliFqbn ?? spec.fqbn, sketchDir,
       '--build-path', buildDir, '--warnings', 'none',
       '--build-property', `compiler.cpp.extra_flags=${depIncludes.map(d => `-I${d}`).join(' ')}`,
       '--build-property', `compiler.c.extra_flags=${depIncludes.map(d => `-I${d}`).join(' ')}`], { timeout: 900000 });
@@ -411,7 +414,7 @@ async function main() {
         throw new Error(`${spec.slug}: core pack flagsHash disagreement`);
       if (sha256(coreBuf) !== core.sha256 || coreBuf.length !== core.bytes)
         throw new Error(`${spec.slug}: core pack bytes/sha changed in main`);
-      index = { flagsHash: fh, coreVersion: core.coreVersion, corePlan: unpacked.plan };
+      index = { flagsHash: fh, coreVersion: core.coreVersion ?? entry.coreVersion ?? '6.0.0', corePlan: unpacked.plan };
     }
     console.log(`[${spec.slug}] core ${index ? index.flagsHash.slice(0, 12) : 'NONE (riscv blocker)'} rows=${manifest.rows.length}`);
 

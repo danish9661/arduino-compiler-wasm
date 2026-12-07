@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-05T15:16:13.963Z",
+  "test": "web/site-size.mjs",
+  "ceilingMB": 1000,
+  "fileBytes": 1028923762,
+  "files": 2340,
+  "directories": 2680,
+  "duEstimateMB": 998,
+  "packBytes": {
+    "brotli": 653949755,
+    "gzip": 919850878,
+    "packs": 1120
+  },
+  "unpublished": {
+    "source": "web/pages-unpublished.json",
+    "reason": "GitHub Pages caps a published site at 1 GB, and static Pages republishes every .tar.br as a larger .tar.gz. These full core packs are the largest single files on the site; the pruned strict packs are proven to build every shipped demo without them. The Pages deployment therefore omits these full packs, marks the boards strict-only in the UI, and publishes no route that could 404. The full packs stay in git and on the dev server, so the fallback path remains available in every deployment that hosts them.",
+    "packs": [
+      {
+        "key": "rp2040-rpipico2-riscv",
+        "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+        "bytes": 48806932,
+        "gzip": 67650103
+      },
+      {
+        "key": "esp32-esp32",
+        "fqbn": "esp32:esp32:esp32",
+        "bytes": 26302556,
+        "gzip": 33277732
+      },
+      {
+        "key": "esp32-esp32c3",
+        "fqbn": "esp32:esp32:esp32c3",
+        "bytes": 33240471,
+        "gzip": 43694307
+      },
+      {
+        "key": "esp32-esp32s3",
+        "fqbn": "esp32:esp32:esp32s3",
+        "bytes": 26662753,
+        "gzip": 33921086
+      },
+      {
+        "key": "esp32-esp32c6",
+        "fqbn": "esp32:esp32:esp32c6",
+        "bytes": 34379287,
+        "gzip": 45144368
+      }
+    ],
+    "gzipBytes": 223687596
+  },
+  "overByMB": 0,
+  "largestPacks": [
+    {
+      "dest": "packs/core/rp2040-rpipico2-riscv-pruned/pack.tar.br",
+      "brotli": 30425968,
+      "gzip": 64556263
+    },
+    {
+      "dest": "packs/core/esp32-esp32-esp32c6-pruned/pack.tar.br",
+      "brotli": 23611635,
+      "gzip": 39654596
+    },
+    {
+      "dest": "packs/core/esp32-esp32-esp32c3-pruned/pack.tar.br",
+      "brotli": 22878436,
+      "gzip": 38435313
+    },
+    {
+      "dest": "packs/core/esp32-esp32-esp32s3-pruned/pack.tar.br",
+      "brotli": 18139211,
+      "gzip": 28133306
+    },
+    {
+      "dest": "packs/main/dist/packs/libs/esp32/esp32-esp32-esp32c6/U8g2/2.36.19/cb661e7bf54c/pack.tar.br",
+      "brotli": 17897327,
+      "gzip": 23107333
+    },
+    {
+      "dest": "packs/main/dist/packs/libs/esp32/esp32-esp32-esp32c3/U8g2/2.36.19/cb661e7bf54c/pack.tar.br",
+      "brotli": 17897635,
+      "gzip": 23106962
+    },
+    {
+      "dest": "packs/main/dist/packs/libs/esp32/esp32-esp32-esp32/U8g2/2.36.19/cb661e7bf54c/pack.tar.br",
+      "brotli": 17761888,
+      "gzip": 22924742
+    },
+    {
+      "dest": "packs/main/dist/packs/libs/esp32/esp32-esp32-esp32s3/U8g2/2.36.19/cb661e7bf54c/pack.tar.br",
+      "brotli": 17760831,
+      "gzip": 22922476
+    },
+    {
+      "dest": "packs/main/dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br",
+      "brotli": 15981844,
+      "gzip": 20577219
+    },
+    {
+      "dest": "packs/main/dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br",
+      "brotli": 15896094,
+      "gzip": 20441886
+    },
+    {
+      "dest": "packs/main/dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br",
+      "brotli": 15760329,
+      "gzip": 20271740
+    },
+    {
+      "dest": "packs/core/rp2040-rpipicow-pruned/pack.tar.br",
+      "brotli": 9991608,
+      "gzip": 17563879
+    }
+  ],
+  "failures": 0
+}
