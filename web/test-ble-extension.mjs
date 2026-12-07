@@ -199,7 +199,7 @@ try {
     watchPage(p);
     p.on('pageerror', (e) => pageErrors.push(e.message));
     await p.goto(`${BASE}?strictPacks=1`, { waitUntil: 'domcontentloaded' });
-    await p.waitForFunction(() => window.__fullBoards?.length === 14 && window.__fullSelectedLibs !== null,
+    await p.waitForFunction(() => window.__fullBoards?.length === 15 && window.__fullSelectedLibs !== null,
       null, { timeout: 60000 });
     await p.selectOption('#fqbn', b.fqbn);
     await p.waitForFunction((f) => window.__fullSelectedFqbn === f, b.fqbn, { timeout: 60000 });
@@ -285,7 +285,7 @@ try {
 
   // BLE is an ESP32-only extension: a non-ESP32 board must not advertise it.
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 14 && window.__fullSelectedLibs !== null,
+  await page.waitForFunction(() => window.__fullBoards?.length === 15 && window.__fullSelectedLibs !== null,
     null, { timeout: 60000 });
   await page.selectOption('#fqbn', 'arduino:avr:uno');
   await page.waitForFunction(() => window.__fullSelectedFqbn === 'arduino:avr:uno', null, { timeout: 60000 });

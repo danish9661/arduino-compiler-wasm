@@ -197,7 +197,7 @@ try {
     for (const name of await caches.keys()) await caches.delete(name);
   });
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 14
+  await page.waitForFunction(() => window.__fullBoards?.length === 15
     && window.__fullSelectedFqbn && window.__fullLibraryRows?.length === 100,
   null, { timeout: 60000 });
   await setManifest(`zip:sha256:${fixtures.valid.sha256}\n`);

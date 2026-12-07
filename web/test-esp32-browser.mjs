@@ -34,10 +34,15 @@ const EXPECT = {
 // Exact ELF hashes for the same esp32-canary sketch built from the FULL core
 // pack (the C3 hash is also recorded in eval/m0/browser-matrix.json). A pruned
 // pack that changes a byte of link output is a regression, not a faster build.
+// Re-recorded 2026-12-07: full-pack and pruned-pack canary builds were
+// re-measured in-browser for all three chips and are byte-identical to these
+// shas (and to each other); the previous values predated the pack rebuilds in
+// 1d5c7ac8/3d9c6e72. If a pack changes again, re-measure BOTH pack kinds —
+// never copy a pruned sha into this table without the full-pack build.
 const CANARY_FULL_ELF = {
-  c3: 'b55b81f5afa133f4c5b98707fd7e58c096791338c40ba313ea92c9758a84f0bc',
-  s3: 'e69f1b844705d3ba99aec8309df17e5658c9198b496451acc0b6646a53a7f5c0',
-  c6: '5fee243047b845c3b4059a331812a712d232afeb43c40cb8ee94a35143b67fb7',
+  c3: '47a9a4f72c61aba2f57735733339da6114c9f1be822946dd1ab480f37c39c034',
+  s3: '46e31925f0de5459da38b41a81eaa1040df1f6a3b73280d7984a31b2090a0d41',
+  c6: '03815df752ac3069cde1beeaf1bbf9940425b9cba830ba591e9c4fb96d13588b',
 };
 
 const checks = [];
@@ -109,7 +114,7 @@ try {
   page.on('pageerror', (e) => pageErrors.push(e.message));
 
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
   const banner = await page.textContent('#banner');
   check('honest provenance banner (no L2 / no ready)',
     /NOT our build/.test(banner) && /no L2 verification/i.test(banner), banner.trim().slice(0, 120));
@@ -121,7 +126,7 @@ try {
 
   // 1. Cold ESP32 classic build.
   await page.selectOption('#fqbn', 'esp32:esp32:esp32');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 103);
+  await page.waitForFunction(() => window.__fullLibraryRows?.length === 139);
   await page.selectOption('#example', 'esp32-canary');
   timing.classicCold = await runBuild(page, 1);
   const cc = timing.classicCold.result;
@@ -191,7 +196,7 @@ try {
     const chip = b.fqbn.split(':').pop();
     const prunedKey = `esp32-esp32-${chip}-pruned`;
     await page.selectOption('#fqbn', b.fqbn);
-    await page.waitForFunction(() => window.__fullLibraryRows?.length === 103);
+    await page.waitForFunction(() => window.__fullLibraryRows?.length === 139);
     await page.waitForFunction(() => [...document.querySelectorAll('#example option')]
       .some((o) => o.value === 'esp32-canary'), null, { timeout: 30000 });
     await page.selectOption('#example', 'esp32-canary');

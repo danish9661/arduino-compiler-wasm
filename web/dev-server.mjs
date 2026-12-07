@@ -15,8 +15,16 @@ import { fileURLToPath } from 'node:url';
 import { ESP32_ASSETS } from './esp32-assets.js';
 
 const WEB = path.dirname(fileURLToPath(import.meta.url));
-const TOOLCHAIN = '/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3';
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const TOOLCHAIN = process.env.TOOLCHAIN_DIR || '/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3';
+// Repo root derived from this file's location (web/..), overridable for
+// worktree layouts. Pack paths are repo-relative (`dist/...`); older registry
+// snapshots recorded absolute host paths — relPackPath() normalises both.
+const MAIN = process.env.MAIN_ROOT || path.resolve(WEB, '..');
+const relPackPath = (p) => {
+  const s = String(p ?? '');
+  const i = s.indexOf('dist/');
+  return (i >= 0 ? s.slice(i) : s).replace(/^\/+/, '');
+};
 const STORE = path.join(MAIN, 'dist/library-store');
 
 // Dev-only transcode of the pinned .tar.br sources into the .tar.gz bytes the
@@ -126,7 +134,7 @@ const MAIN_PACKS = new Map();
 
 for (const b of FQBN_REGISTRY.fqbns) {
   if (b.corePack?.repoPath) {
-    MAIN_PACKS.set(b.corePack.repoPath, { bytes: b.corePack.bytes, sha256: b.corePack.sha256, name: b.fqbn });
+    MAIN_PACKS.set(relPackPath(b.corePack.repoPath), { bytes: b.corePack.bytes, sha256: b.corePack.sha256, name: b.fqbn });
   }
   const manifestPath = path.join(MAIN, b.libraryManifest);
   if (fs.existsSync(manifestPath)) {
@@ -134,7 +142,7 @@ for (const b of FQBN_REGISTRY.fqbns) {
     for (const row of [...(manifest.rows ?? []), ...(manifest.extensions ?? [])]) {
       const repoPath = row.pack?.repoPath ?? row.pack?.path;
       if (row.status === 'packed' && repoPath) {
-        MAIN_PACKS.set(repoPath, {
+        MAIN_PACKS.set(relPackPath(repoPath), {
           bytes: row.pack.bytes, sha256: row.pack.sha256,
           name: `${row.name}@${row.pack.version}`,
         });
@@ -379,7 +387,7 @@ const server = http.createServer((req, res) => {
   // Immutable packs referenced by the registry/100-row manifests. A path is
   // served only if it is listed there, and its exact size + sha256 are checked.
   if (pathname.startsWith('/packs/main/')) {
-    const repoPath = pathname.slice('/packs/main/'.length);
+    const repoPath = relPackPath(decodeURIComponent(pathname.slice('/packs/main/'.length)));
     const sourcePath = repoPath.replace(/\.tar\.gz$/, '.tar.br');
     const spec = MAIN_PACKS.get(sourcePath);
     if (!spec || sourcePath.includes('..') || !/pack\.tar\.(br|gz)$/.test(repoPath)) {

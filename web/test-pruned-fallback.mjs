@@ -120,7 +120,7 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', (e) => pageErrors.push(e.message));
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
 
   for (const b of BOARDS) {
     console.log(`\n## ${b.fqbn}`);
@@ -240,7 +240,7 @@ try {
   await page.check('#strict-packs');
   await page.waitForTimeout(200);
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
   await page.waitForFunction(() => window.__fullSelectedLibs !== null
     && window.__fullSelectedFqbn, null, { timeout: 60000 });
   const persisted = {

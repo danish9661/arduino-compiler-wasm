@@ -82,7 +82,7 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', (e) => pageErrors.push(e.message));
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
   const banner = await page.textContent('#banner');
   check('honest provenance banner',
     /NOT our build/.test(banner) && /no engine run/.test(banner) && /no L2/.test(banner));
@@ -150,7 +150,7 @@ try {
   // header-only (archives byte-identical), so the ELF below is the same one the
   // full pack produced before pruned-first shipping.
   await page.selectOption('#fqbn', 'rp2040:rp2040:rpipico');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
+  await page.waitForFunction(() => window.__fullLibraryRows?.length === 169);
   await page.selectOption('#example', 'rp2040-blink');
   // Core-only Pico build: clear any library defaults left from the AVR demo.
   await page.locator('[data-testid="lib-row"] input:checked').evaluateAll(els => els.forEach(e => {

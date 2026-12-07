@@ -39,6 +39,7 @@ const BOARD_KEYS = {
   'rp2040:rp2040:rpipico': 'rpipico',
   'rp2040:rp2040:rpipicow': 'rpipicow',
   'rp2040:rp2040:rpipico2': 'rpipico2',
+  'rp2040:rp2040:rpipico2w': 'rpipico2w',
   'rp2040:rp2040:rpipico2:arch=riscv': 'rpipico2',
   'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8': 'GenF1',
   'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE': 'Nucleo_64',

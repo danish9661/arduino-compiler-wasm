@@ -10,7 +10,7 @@ import {
   releaseToolchainCaches,
 } from './toolchain.js';
 import { makeEspImage, mergeEspImage } from './esp32-image.js';
-import { makeFullBuilder } from './full-worker.js';
+import { makeFullBuilder, cTuArgv } from './full-worker.js';
 
 const enc = new TextEncoder();
 const PREOPENS = [
@@ -932,10 +932,11 @@ async function buildLibrary(msg) {
   for (let i = 0; i < requested.length; i++) {
     const tu = requested[i];
     const objectPath = tu.objectPath ?? `/build/zip${i}.o`;
-    const argv = tu.argv ?? planCompileArgv(packs[0]?.plan, {
+    let argv = tu.argv ?? planCompileArgv(packs[0]?.plan, {
       inPath: tu.path, outPath: objectPath,
       zipDirs: msg.zipDirs ?? [], family: msg.family,
     });
+    if (argv && /\.c$/i.test(String(tu.path ?? ''))) argv = cTuArgv(argv, tu.path);
     if (!argv) {
       failure = {
         step: 'plan', exit: null,
@@ -995,6 +996,21 @@ self.onmessage = async (event) => {
     } finally {
       // A library build also mounts packs; release them once its result is out.
       releaseToolchainCaches();
+    }
+    return;
+  }
+  if (msg.type === 'prewarm') {
+    // Idle pre-warm: compile clang.wasm and mount include.tgz in this worker
+    // before the first build click (saves the 0.7-1.5 s compileStreaming +
+    // VFS mount from the first-build critical path). Errors are reported but
+    // never fatal — the first real build retries through the normal path.
+    // Caches are intentionally retained here (unlike the post-build release).
+    try {
+      await getModule(() => {});
+      await getFs(() => {});
+      self.postMessage({ type: 'prewarmed', ok: true });
+    } catch (e) {
+      self.postMessage({ type: 'prewarmed', ok: false, error: `${e.name}: ${e.message}` });
     }
     return;
   }

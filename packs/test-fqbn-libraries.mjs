@@ -34,6 +34,7 @@ const EXPECTED_FQBNS = [
   'rp2040:rp2040:rpipico',
   'rp2040:rp2040:rpipicow',
   'rp2040:rp2040:rpipico2',
+  'rp2040:rp2040:rpipico2w',
   'rp2040:rp2040:rpipico2:arch=riscv',
   'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8',
   'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE',
@@ -43,7 +44,7 @@ const EXPECTED_FQBNS = [
   'esp32:esp32:esp32c6',
 ];
 const EXPECTED_ROWS_PER_FQBN = 100;
-const EXPECTED_PACKED = 983;
+const EXPECTED_PACKED = 1060;
 
 /** Read meta.json / plan.json from a real brotli tar pack. */
 function packDocs(p) {
@@ -130,7 +131,7 @@ check(canonical.count === 100 && canonicalNames.length === 100, 'canonical manif
 check(top50.length === 50, 'top-50 manifest is not 50 rows');
 check(registry.fqbnCount === EXPECTED_FQBNS.length, `registry fqbnCount ${registry.fqbnCount} != ${EXPECTED_FQBNS.length}`);
 check(Array.isArray(registry.fqbns) && registry.fqbns.length === EXPECTED_FQBNS.length, 'registry fqbns array length mismatch');
-check(registry.totalLibraryRows === EXPECTED_FQBNS.length * EXPECTED_ROWS_PER_FQBN, `registry totalLibraryRows ${registry.totalLibraryRows} != 1400`);
+check(registry.totalLibraryRows === EXPECTED_FQBNS.length * EXPECTED_ROWS_PER_FQBN, `registry totalLibraryRows ${registry.totalLibraryRows} != ${EXPECTED_FQBNS.length * EXPECTED_ROWS_PER_FQBN}`);
 check(registry.totalPackedRows === EXPECTED_PACKED, `registry totalPackedRows ${registry.totalPackedRows} != ${EXPECTED_PACKED}`);
 
 const registryFqbns = registry.fqbns.map((f) => f.fqbn);
@@ -269,7 +270,7 @@ for (const entry of registry.fqbns) {
   });
 }
 
-check(totalRows === EXPECTED_FQBNS.length * EXPECTED_ROWS_PER_FQBN, `total rows ${totalRows} != 1400`);
+check(totalRows === EXPECTED_FQBNS.length * EXPECTED_ROWS_PER_FQBN, `total rows ${totalRows} != ${EXPECTED_FQBNS.length * EXPECTED_ROWS_PER_FQBN}`);
 check(totalPacked === EXPECTED_PACKED, `total packed ${totalPacked} != ${EXPECTED_PACKED}`);
 check(totalPacked === registry.totalPackedRows, `total packed ${totalPacked} != registry ${registry.totalPackedRows}`);
 

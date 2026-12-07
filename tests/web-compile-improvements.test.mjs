@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 import { preprocess } from '../web/preprocess.js';
 import { checkAvrAssemblyTabs } from '../web/asm-check.js';
 import { parseDiagnostics } from '../web/diagnostics.js';
@@ -168,6 +170,48 @@ test('buildLittleFsImage produces valid LittleFS v2.1 superblock and file entrie
   assert.ok(block1.includes('littlefs'));
   // Large file written to block 2
   assert.equal(img[2 * 4096], 0xab);
+});
+
+test('buildLittleFsImage output mounts in a real littlefs reader and reads back byte-identical', (t) => {
+  // Oracle: python `littlefs` (C library) when available. Magic-string checks
+  // alone previously passed while a real reader rejected the image with
+  // LFS_ERR_CORRUPT (wrong tag endianness/XOR chain, CRC, CTZ layout).
+  const { execFileSync, spawnSync } = require('node:child_process');
+  const probe = spawnSync('python3', ['-c', 'import littlefs'], { encoding: 'utf8' });
+  if (probe.status !== 0) {
+    t.skip('python littlefs module not available');
+    return;
+  }
+  const big = new Uint8Array(5000);
+  for (let i = 0; i < big.length; i++) big[i] = (i * 31 + 7) % 256;
+  const huge = new Uint8Array(40000);
+  for (let i = 0; i < huge.length; i++) huge[i] = (i * 17 + 3) % 256;
+  const img = buildLittleFsImage([
+    { name: 'small.txt', bytes: new TextEncoder().encode('hello littlefs\n') },
+    { name: 'big.bin', bytes: big },
+    { name: 'huge.bin', bytes: huge },
+    { name: 'empty', bytes: new Uint8Array(0) },
+  ], { size: 0x40000, blockSize: 4096, pageSize: 256 });
+  const script = `
+import sys, hashlib
+from littlefs import LittleFS
+data = sys.stdin.buffer.read()
+fs = LittleFS(block_size=4096, block_count=len(data)//4096, read_size=256, prog_size=256, mount=False)
+fs.context.buffer = bytearray(data)
+fs.mount()
+names = sorted(fs.listdir('/'))
+assert names == ['big.bin', 'empty', 'huge.bin', 'small.txt'], names
+def rd(p):
+    with fs.open(p, 'rb') as f:
+        return f.read()
+assert rd('small.txt') == b'hello littlefs\\n'
+assert rd('big.bin') == bytes((i*31+7)%256 for i in range(5000))
+assert rd('huge.bin') == bytes((i*17+3)%256 for i in range(40000))
+assert rd('empty') == b''
+print('oracle-ok')
+`;
+  const out = execFileSync('python3', ['-c', script], { input: Buffer.from(img), encoding: 'utf8' });
+  assert.match(out, /oracle-ok/);
 });
 
 test('parseIntelHex decodes AVR Intel HEX records', () => {

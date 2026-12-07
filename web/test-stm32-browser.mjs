@@ -88,11 +88,11 @@ try {
   page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', e => pageErrors.push(e.message));
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
   const banner = await page.textContent('#banner');
   check('honest banner', /NOT our build/.test(banner) && /no engine run/.test(banner) && /no L2/.test(banner));
   await page.selectOption('#fqbn', 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
+  await page.waitForFunction(() => window.__fullLibraryRows?.length === 109);
   // Wait for the async FQBN handler to populate the demo option (gate flake
   // when suites run back-to-back).
   await page.waitForFunction(() => [...document.querySelectorAll('#example option')]
@@ -100,7 +100,7 @@ try {
   await page.selectOption('#example', 'stm32-f1');
   const sketch = await page.inputValue('#source');
   check('F1 canary sketch loaded', /F1SWEEP_TICK/.test(sketch)
-    && (await page.locator('[data-testid="lib-row"]').count()) === 100);
+    && (await page.locator('[data-testid="lib-row"]').count()) === 109);
 
   // cold
   let r = await runBuild(page, 1);

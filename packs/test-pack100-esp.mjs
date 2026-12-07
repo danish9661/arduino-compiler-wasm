@@ -22,7 +22,7 @@ const canonical = JSON.parse(fs.readFileSync(path.join(MAIN_ROOT, 'data/top-100-
 const totals = { boards: 0, rows: 0, packed: 0, notPacked: 0, na: 0, bytes: 0, packsVerified: 0, failures: 0 };
 for (const slug of SLUGS) {
   const reg = JSON.parse(fs.readFileSync(path.join(MAIN_ROOT, 'data/fqbns.json'), 'utf8')).fqbnCount;
-  assert.equal(reg, 14, 'main FQBN registry count must stay unchanged');
+  assert.equal(reg, 15, 'main FQBN registry count must stay unchanged');
   const mf = JSON.parse(fs.readFileSync(path.join(DATA_ROOT, 'data/fqbns', slug, 'libraries.json'), 'utf8'));
   const report = JSON.parse(fs.readFileSync(path.join(DATA_ROOT, 'eval/pack100', `${slug}.json`), 'utf8'));
   assert.equal(mf.count, 100, `${slug}: manifest count`);

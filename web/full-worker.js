@@ -1,4 +1,6 @@
-import { packageELF } from './elf-package.js';
+import { packageELF, parseELF } from './elf-package.js';
+import { uf2ImageWithFs } from './elf-analysis.js';
+import { LayeredVfs } from './vfs.js';
 import { parseDiagnostics } from './diagnostics.js';
 import { checkAvrAssemblyTabs } from './asm-check.js';
 
@@ -226,6 +228,36 @@ function asmFlagsFromCompileArgv(compileArgv, srcTok, outTok) {
   return out;
 }
 
+/**
+ * Adapt a harvested C++ sketch argv for a plain C translation unit. clang
+ * rejects `-std=gnu++*` for C inputs ("invalid argument '-std=gnu++23' not
+ * allowed with 'C'"), so map the C++ dialect to a C dialect (gnu++11 -> gnu11,
+ * newer -> gnu17, matching the families' harvested c_flags) and force `-x c`.
+ * All other tokens (target, defines, includes, warnings) pass through verbatim.
+ */
+export function cTuArgv(argv, srcPath) {
+  const out = [];
+  let hasX = false;
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '-x' && i + 1 < argv.length) {
+      hasX = true;
+      out.push('-x', 'c');
+      i++;
+      continue;
+    }
+    if (/^-std=/.test(a) && a.includes('++')) {
+      out.push(a.includes('++11') ? a.replace('++11', '11') : a.replace(/\+\+.*$/, '17'));
+      continue;
+    }
+    if (a === srcPath && !hasX) out.push('-x', 'c');
+    out.push(a);
+  }
+  return out;
+}
+
+const isCTab = (name) => /\.c$/i.test(String(name));
+
 async function compileUserTabs(ctx, state, cfg, compileArgv, srcTok, outTok, headerSig) {
   const tuObjects = [];
   for (let i = 0; i < (cfg.tus ?? []).length; i++) {
@@ -234,7 +266,8 @@ async function compileUserTabs(ctx, state, cfg, compileArgv, srcTok, outTok, hea
     const tuPath = `/build/${name}`;
     state.files.set(tuPath, ctx.enc.encode(`#line 1 "${name}"\n${String(cfg.tabs?.find((t) => t.name === name)?.source ?? '')}`));
     const out = `/build/tab${i}.o`;
-    const argv = compileArgv.map((tok) => (tok === srcTok ? tuPath : tok === outTok ? out : tok));
+    let argv = compileArgv.map((tok) => (tok === srcTok ? tuPath : tok === outTok ? out : tok));
+    if (isCTab(name)) argv = cTuArgv(argv, tuPath);
     await cachedCompileStep(ctx, state, `clang (${name}) → tab${i}.o`, 'clang', argv, tuPath, out, headerSig, true);
     tuObjects.push(out);
   }
@@ -333,10 +366,22 @@ function libIncludeDirs(libPacks) {
   return dirs;
 }
 
-function mount(state, pack) {
-  for (const [p, bytes] of pack.files) {
-    state.files.set('/' + p.replace(/^\/+/, ''), bytes);
+// Pack files maps are immutable after getPack verification, so the
+// '/'-prefixed layer for a pack is built once and reused across builds
+// (WeakMap keyed by the pack's own Map). Mount order = layer order.
+const prefixedLayers = new WeakMap();
+function prefixedLayer(files) {
+  let layer = prefixedLayers.get(files);
+  if (!layer) {
+    layer = new Map();
+    for (const [p, bytes] of files) layer.set('/' + p.replace(/^\/+/, ''), bytes);
+    prefixedLayers.set(files, layer);
   }
+  return layer;
+}
+
+function mount(state, pack) {
+  state.files.addLayer(prefixedLayer(pack.files));
 }
 
 /**
@@ -449,8 +494,10 @@ async function planBuild(ctx, state, cfg, corePacks, libPacks) {
     for (let i = 0; i < zipTus.length; i++) {
       const tu = zipTus[i];
       const out = `/build/zip${i}.o`;
+      let zipArgv = [...expand(compile.argv, { ...compileValues, '{{IN}}': [tu.path], '{{OUT}}': [out] })];
+      if (isCTab(tu.name)) zipArgv = cTuArgv(zipArgv, tu.path);
       await step(ctx, state, `clang (zip ${tu.name}) → zip${i}.o`, compile.tool,
-        [...expand(compile.argv, { ...compileValues, '{{IN}}': [tu.path], '{{OUT}}': [out] }),
+        [...zipArgv,
           // Uploaded ZIP sources are arbitrary user C++/C. The AVR board plan
           // has no C++ ABI runtime archive (no libstdc++.a), so compile ZIP TUs
           // without RTTI — the standard embedded choice — to avoid emitting
@@ -599,7 +646,7 @@ export function makeFullBuilder(ctx) {
         const { module, meta: moduleInfo, fromMemory } = mod;
         ctx.module = module;
         const { files: vfs, meta: fsMeta } = fsResult;
-        state.files = new Map(vfs);
+        state.files = new LayeredVfs([vfs]);
         // A pruned attempt loads only the pruned pack; a full attempt loads only
         // the full pack. Mount library packs afterwards so their objects/headers
         // win over the core pack, exactly like the full-pack path.
@@ -665,13 +712,43 @@ export function makeFullBuilder(ctx) {
             if (cfg.family === 'avr' || cfg.family === 'stm32' || cfg.family === 'rp2040') {
               const t0 = performance.now();
               try {
-                const pkg = packageELF(elfBytes, cfg.family, {
-                  boot2: state.files.get('/boot2.bin') ?? state.files.get('/lnk/boot2.bin') ?? null,
-                });
+                let pkg;
+                if (cfg.family === 'rp2040' && cfg.fsImage?.imageBytes) {
+                  // RP2040 LittleFS: append the FS image to the UF2 right
+                  // after the firmware span (4 KiB aligned). The chosen
+                  // address is reported in the result — firmware must mount
+                  // LittleFS at exactly that offset.
+                  const fsBytes = new Uint8Array(cfg.fsImage.imageBytes);
+                  if (await ctx.sha256Hex(fsBytes) !== cfg.fsImage.sha256) {
+                    throw new Error('E_FS_IMAGE_HASH_MISMATCH: RP2040 LittleFS image hash mismatch');
+                  }
+                  const elf = parseELF(elfBytes);
+                  let fwEnd = 0x10000000;
+                  for (const seg of elf.segments) {
+                    if (seg.type === 1 && seg.filesz && seg.paddr >= 0x10000000 && seg.paddr < 0x20000000) {
+                      fwEnd = Math.max(fwEnd, seg.paddr + seg.filesz);
+                    }
+                  }
+                  const fsAddress = Math.ceil(fwEnd / 4096) * 4096;
+                  const flashLimit = Number(cfg.limits?.maximum_size ?? 0x400000);
+                  if (fsAddress + fsBytes.length > 0x10000000 + flashLimit) {
+                    throw new Error(`E_FS_TOO_LARGE: LittleFS image (${fsBytes.length} B at 0x${fsAddress.toString(16)}) exceeds the board flash limit (${flashLimit} B)`);
+                  }
+                  pkg = uf2ImageWithFs(elfBytes, {
+                    fsBytes, fsAddress,
+                    boot2: state.files.get('/boot2.bin') ?? state.files.get('/lnk/boot2.bin') ?? null,
+                  });
+                  pkg.kind = 'uf2';
+                } else {
+                  pkg = packageELF(elfBytes, cfg.family, {
+                    boot2: state.files.get('/boot2.bin') ?? state.files.get('/lnk/boot2.bin') ?? null,
+                  });
+                }
                 packaged = {
                   kind: pkg.kind, name: `${cfg.board}.${pkg.kind}`,
                   size: pkg.bytes.byteLength, sha256: await ctx.sha256Hex(pkg.bytes),
                   baseAddress: pkg.baseAddress, blocks: pkg.blocks, lines: pkg.lines,
+                  fsAddress: pkg.fsAddress ?? null, fsBlocks: pkg.fsBlocks ?? 0,
                   bytes: pkg.bytes.buffer,
                 };
                 state.steps.push({
@@ -709,8 +786,16 @@ export function makeFullBuilder(ctx) {
           },
           totalMs: Math.round(performance.now() - t0),
         };
+        // VFS GC: artifact/packaged/merged bytes are already copied out of
+        // the build VFS into the result, so drop every mounted file now
+        // instead of holding the whole core+library trees until the worker
+        // releases its toolchain caches after posting. Peak RAM after link
+        // drops immediately on low-memory machines.
+        if (state.files) state.files.clear();
+        result.cache.vfsCleared = true;
         return { result, state, corePacks };
       } catch (e) {
+        try { state.files?.clear(); } catch { /* already gone */ }
         return {
           result: {
             ...base, ok: false,
@@ -839,7 +924,7 @@ async function stmBuild(ctx, state, cfg, corePacks, libPacks, source) {
   const builtins = new Map([...state.files].filter(([p]) => p.startsWith('/usr/include/__')
     || /^\/usr\/include\/arm_(acle|neon)/.test(p)));
   const sysroot = await ctx.getStm32Sysroot();
-  for (const [p, bytes] of sysroot.files) state.files.set(p, bytes);
+  state.files.addLayer(sysroot.files);
   for (const [p, bytes] of builtins) state.files.set(p, bytes);
   for (const p of corePacks) mount(state, p);
   for (const p of libPacks) mount(state, p);
@@ -913,8 +998,9 @@ async function stmBuild(ctx, state, cfg, corePacks, libPacks, source) {
       argv, v['{{OUT}}'][0], fatal);
     if (planStep.id === 'sketch' && sketchStep && !state.failure) {
       for (let i = 0; i < zipTus.length; i++) {
-        await step(ctx, state, `clang (zip ${zipTus[i].name})`, sketchStep.tool,
-          expand(sketchStep.argv, { ...values, '{{IN}}': [zipTus[i].path], '{{OUT}}': [`/build/zip${i}.o`] }),
+        let zargv = expand(sketchStep.argv, { ...values, '{{IN}}': [zipTus[i].path], '{{OUT}}': [`/build/zip${i}.o`] });
+        if (isCTab(zipTus[i].name)) zargv = cTuArgv(zargv, zipTus[i].path);
+        await step(ctx, state, `clang (zip ${zipTus[i].name})`, sketchStep.tool, zargv,
           `/build/zip${i}.o`, true);
       }
     }
@@ -1024,7 +1110,7 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
   for (const r of auxResults) {
     aux.push(r);
     state.auxStats.push(r.stats);
-    for (const [p, bytes] of r.files) state.files.set('/' + p.replace(/^\/+/, ''), bytes);
+    state.files.addLayer(prefixedLayer(r.files));
   }
   const ipIdx = target.includes.indexOf('-iprefix');
   const idfPrefix = ipIdx >= 0 ? target.includes[ipIdx + 1] : null;
@@ -1097,7 +1183,8 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     }
     // Replace only the sketch source input with this ZIP TU.
     for (let j = 0; j < argv.length; j++) if (argv[j] === SRC) argv[j] = zipTus[i].path;
-    await step(ctx, state, `clang (zip ${zipTus[i].name}) → zip${i}.o`, 'clang', argv, out, true);
+    const finalArgv = isCTab(zipTus[i].name) ? cTuArgv(argv, zipTus[i].path) : argv;
+    await step(ctx, state, `clang (zip ${zipTus[i].name}) → zip${i}.o`, 'clang', finalArgv, out, true);
   }
   if (state.failure) return;
   const DRIVER_ONLY = new Set([

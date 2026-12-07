@@ -257,6 +257,16 @@ void loop() {
         <dt>app.bin</dt><dd id="merged-app">—</dd>
       </dl>
     </div>
+    <div class="card artifact" id="elf-analysis-card">
+      <h2>Flash / RAM breakdown · symbol sizes</h2>
+      <p class="subtle" id="elf-analysis-summary">Build a firmware to analyze its .symtab.</p>
+      <div id="elf-analysis-list"></div>
+      <h2 style="margin-top:14px">ESP32 backtrace decoder</h2>
+      <p class="subtle">Paste a crash backtrace from the serial monitor; addresses resolve against this build's DWARF line program.</p>
+      <textarea id="backtrace-input" rows="4" style="width:100%" placeholder="Backtrace: 0x400d1234:0x3fce9abc 0x400d5678:0x3fce9a2c"></textarea>
+      <div class="lib-tools"><button type="button" class="btn2" id="backtrace-decode">Decode backtrace</button></div>
+      <div id="backtrace-result"></div>
+    </div>
     <div class="card" id="fs-card">
       <h2>ESP32 data / filesystem files</h2>
       <div class="lib-tools">

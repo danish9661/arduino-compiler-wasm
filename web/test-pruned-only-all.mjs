@@ -120,7 +120,7 @@ try {
   page.on('pageerror', (e) => pageErrors.push(e.message));
   // Strict mode: the worker may not retry with the full core pack at all.
   await page.goto(`${BASE}?strictPacks=1`, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
   // The first load selects a board with preserveSource:true asynchronously. Let
   // it settle before dispatching our own change, otherwise the two selections
   // race and the demo stays 'custom' instead of the board's shipped demo.

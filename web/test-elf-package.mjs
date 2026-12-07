@@ -24,7 +24,9 @@ function check(name, ok, detail = '') {
 }
 async function build(page, fqbn, example, edit = null) {
   await page.selectOption('#fqbn', fqbn);
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
+  await page.waitForFunction(
+    (f) => window.__fullSelectedFqbn === f && (window.__fullLibraryRows?.length ?? 0) > 0,
+    fqbn, { timeout: 60000 });
   await page.selectOption('#example', example);
   if (edit) await page.fill('#source', edit);
   const before = await page.evaluate(() => window.__fullBuildCount || 0);
@@ -57,7 +59,7 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', (e) => pageErrors.push(e.message));
   await page.goto(BASE);
-  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
 
   const avr = await build(page, 'arduino:avr:uno', 'avr-big');
   check('AVR build produces real Intel HEX bytes + sha256',

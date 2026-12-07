@@ -438,6 +438,38 @@ async function cachedPack(url, sha256) {
   } catch { /* Cache API unavailable: fetch normally */ }
   return null;
 }
+// Decompressed-tar cache: reloading the page (or the post-build cache
+// release) previously re-ran gunzip + a sha256 over every pack member.
+// The decompressed USTAR is stored under the same URL keyed by the pinned
+// compressed sha256, plus the whole-tar sha256 computed at store time
+// (only stored AFTER the full per-file verification below passed). A hit
+// is accepted only when one sha256 over the whole tar still matches, which
+// replaces the per-member verification for that entry.
+const TAR_CACHE_NAME = 'openhw-compile-packs-tar-v1';
+async function cachedTarPack(url, sha256) {
+  if (!sha256) return null;
+  try {
+    const cache = await globalThis.caches.open(TAR_CACHE_NAME);
+    const hit = await cache.match(url);
+    if (hit?.ok && hit.headers.get('X-Pack-SHA256') === sha256 && hit.headers.get('X-Tar-SHA256')) return hit;
+  } catch { /* Cache API unavailable: fetch normally */ }
+  return null;
+}
+async function rememberTarPack(url, tarBytes, sha256, name, tarSha256) {
+  try {
+    const cache = await globalThis.caches.open(TAR_CACHE_NAME);
+    await cache.put(url, new Response(tarBytes, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/x-tar',
+        'X-Pack-SHA256': sha256,
+        'X-Tar-SHA256': tarSha256 ?? await sha256Hex(tarBytes),
+        'X-Pack-Name': name ?? '',
+        'Cache-Control': 'public, max-age=31536000, immutable',
+      },
+    }));
+  } catch { /* caching is best effort; verification still happens */ }
+}
 async function rememberPack(url, bytes, sha256, name) {
   try {
     const cache = await globalThis.caches.open(PACK_CACHE_NAME);
@@ -495,17 +527,36 @@ export function getPack(spec, onProgress = () => {}) {
   }
   const promise = (async () => {
     const t0 = performance.now();
-    let response = await cachedPack(url, spec.sha256);
+    let response = null;
     let raw = null;
     let fetchMs = 0;
     let decodeMs = 0;
     let storeMs = 0;
-    if (response) {
+    let tarBytes = null;
+    let tarCacheHit = false;
+    // Decompressed-tar cache first: one whole-tar sha256 replaces gunzip +
+    // per-member verification on reloads/rebuilds (see cachedTarPack).
+    const tarHit = await cachedTarPack(url, spec.sha256);
+    if (tarHit) {
+      const tf = performance.now();
+      const maybe = new Uint8Array(await tarHit.arrayBuffer());
+      if (await sha256Hex(maybe) === tarHit.headers.get('X-Tar-SHA256')) {
+        tarBytes = maybe;
+        tarCacheHit = true;
+        response = tarHit;
+        fetchMs = performance.now() - tf;
+        onProgress({ phase: 'pack-cache', detail: `${spec.name ?? spec.key}: decompressed tar cache hit`, percent: 40 });
+      }
+    }
+    if (!tarBytes) {
+      response = await cachedPack(url, spec.sha256);
+    }
+    if (!tarBytes && response) {
       const tf = performance.now();
       onProgress({ phase: 'pack-cache', detail: `${spec.name ?? spec.key}: Cache API hit`, percent: 40 });
       raw = new Uint8Array(await response.arrayBuffer());
       fetchMs = performance.now() - tf;
-    } else {
+    } else if (!tarBytes) {
       const tf = performance.now();
       response = await fetch(url, { cache: 'force-cache' });
       if (!response.ok) {
@@ -534,9 +585,11 @@ export function getPack(spec, onProgress = () => {}) {
     }
     // A cache entry may be the compressed source (new) or an old decompressed
     // USTAR; decodePackBytes accepts both, so existing caches keep working.
-    const td = performance.now();
-    const tarBytes = await decodePackBytes(raw, spec.name ?? spec.key ?? url);
-    decodeMs = performance.now() - td;
+    if (!tarBytes) {
+      const td = performance.now();
+      tarBytes = await decodePackBytes(raw, spec.name ?? spec.key ?? url);
+      decodeMs = performance.now() - td;
+    }
     const tp = performance.now();
     const tar = parsePackTar(tarBytes);
     const meta = JSON.parse(dec.decode(tar.get('meta.json')));
@@ -555,15 +608,20 @@ export function getPack(spec, onProgress = () => {}) {
     const flags = await sha256Hex(enc.encode(canonicalJSON({ defines: plan.defines, flags: plan.abiFlags })));
     if (flags !== meta.flagsHash) throw new Error(`pack flagsHash recompute failed: ${spec.name ?? spec.key}`);
     const tv = performance.now();
-    await verifyPackFiles(tar, meta.files, spec.name ?? spec.key);
+    // On a decompressed-tar cache hit the whole-tar sha256 already matched
+    // the value recorded after full verification at store time.
+    if (!tarCacheHit) await verifyPackFiles(tar, meta.files, spec.name ?? spec.key);
     const verifyMs = performance.now() - tv;
+    if (!tarCacheHit) {
+      rememberTarPack(url, tarBytes, spec.sha256, spec.name ?? spec.key).catch(() => {});
+    }
     const verified = {
       meta, plan, files: tar,
       stats: {
         name: spec.name ?? meta.name ?? spec.key.split('@')[0],
         compressedBytes: spec.bytes,
         tarBytes: tarBytes.byteLength,
-        cacheState: response.headers.get('X-Pack-SHA256') === spec.sha256 ? 'hash-pinned' : 'static-verified',
+        cacheState: tarCacheHit ? 'tar-cache' : (response.headers.get('X-Pack-SHA256') === spec.sha256 ? 'hash-pinned' : 'static-verified'),
         files: tar.size,
         bytes: [...tar.values()].reduce((n, b) => n + b.byteLength, 0),
         flagsHash: meta.flagsHash,

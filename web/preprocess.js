@@ -103,6 +103,13 @@ function extractInoPrototypesAndRewrite(inoTabs) {
   const protos = [];
   const declared = new Set();
   const rewritten = new Map();
+  // Unconditional object-like #defines are ALSO hoisted above the generated
+  // prototypes: a proto wrapped in `#ifdef USE_X` is preprocessed out when it
+  // is emitted before the sketch body that defines USE_X. The originals stay
+  // in place (identical redefinition is legal). Function-like macros and
+  // defines inside conditionals are never hoisted.
+  const hoistedDefines = [];
+  const seenDefines = new Set();
 
   for (const tab of inoTabs) {
     const raw = String(tab.source ?? '');
@@ -121,6 +128,12 @@ function extractInoPrototypesAndRewrite(inoTabs) {
     for (let idx = 0; idx < lines.length; idx++) {
       const line = lines[idx];
       const trimmed = line.trim();
+
+      if (braceDepth === 0 && ifStack.length === 0 && /^#\s*define\s+[A-Za-z_]\w*(?![\w(])/.test(trimmed)
+        && !seenDefines.has(trimmed)) {
+        seenDefines.add(trimmed);
+        hoistedDefines.push(trimmed);
+      }
 
       // Track #if / #ifdef / #ifndef / #elif / #else / #endif at top level
       if (braceDepth === 0 && /^#\s*(if|ifdef|ifndef|elif|else|endif)\b/.test(trimmed)) {
@@ -207,16 +220,25 @@ function extractInoPrototypesAndRewrite(inoTabs) {
     protoLines.push(p.sig);
     for (let i = 0; i < p.guards.length; i++) protoLines.push('#endif');
   }
-  return { protoLines, rewritten };
+  return { protoLines, rewritten, hoistedDefines };
 }
 
-/** Returns { source, order, headers, tus, asmTus, gaps }. */
-export function preprocess(tabs) {
+/** Returns { source, order, headers, tus, asmTus, gaps }.
+ *  `opts.framework === 'arduino'` (PlatformIO Arduino projects) treats the
+ *  main .cpp/.c tab as the sketch: Arduino.h + prototypes are injected and
+ *  the Arduino entrypoint rules apply, instead of bare-SDK mode. */
+export function preprocess(tabs, opts = {}) {
   const list = validateTabs(tabs);
   const main = list.find((t) => /\.(ino)$/i.test(t.name)) ?? list[0];
   const rest = list.filter((t) => t !== main).slice().sort((a, b) => a.name.localeCompare(b.name));
   const ordered = [main, ...rest];
-  const inoTabs = ordered.filter((t) => /\.ino$/i.test(t.name));
+  let inoTabs = ordered.filter((t) => /\.ino$/i.test(t.name));
+  let sketchMain = null;
+  if (!inoTabs.length && opts.framework === 'arduino') {
+    const cppTabs = ordered.filter((t) => /\.(cpp|c)$/i.test(t.name));
+    sketchMain = cppTabs.find((t) => /(?:^|\/)main\.(cpp|c)$/i.test(t.name)) ?? cppTabs[0] ?? null;
+    if (sketchMain) inoTabs = [sketchMain];
+  }
   if (!inoTabs.length) {
     const headerNames = ordered.filter((t) => /\.h$/i.test(t.name)).map((t) => t.name);
     return {
@@ -229,9 +251,10 @@ export function preprocess(tabs) {
       gaps: [...PREPROCESS_GAPS],
     };
   }
-  const { protoLines, rewritten } = extractInoPrototypesAndRewrite(inoTabs);
+  const { protoLines, rewritten, hoistedDefines } = extractInoPrototypesAndRewrite(inoTabs);
 
   const blocks = ['#include <Arduino.h>'];
+  if (hoistedDefines?.length) blocks.push(...hoistedDefines);
   if (protoLines.length) blocks.push(...protoLines);
 
   const headerNames = ordered.filter((t) => /\.h$/i.test(t.name)).map((t) => t.name);
@@ -250,7 +273,7 @@ export function preprocess(tabs) {
     source: blocks.join('\n') + '\n',
     order: ordered.map((t) => t.name),
     headers: headerNames,
-    tus: ordered.filter((t) => /\.(cpp|c)$/i.test(t.name)).map((t) => t.name),
+    tus: ordered.filter((t) => /\.(cpp|c)$/i.test(t.name) && t !== sketchMain).map((t) => t.name),
     asmTus: ordered.filter((t) => /\.(S|s)$/.test(t.name)).map((t) => t.name),
     gaps: [...PREPROCESS_GAPS],
   };

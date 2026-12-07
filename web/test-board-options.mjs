@@ -117,7 +117,7 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', (e) => pageErrors.push(e.message));
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
 
   // --- UI dropdowns per family ------------------------------------------------
   for (const [fqbn, count] of [
@@ -141,7 +141,7 @@ try {
 
   // --- ESP32 flash size changes argv, image metadata and cache key -----------
   await page.selectOption('#fqbn', 'esp32:esp32:esp32');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 103);
+  await page.waitForFunction(() => window.__fullLibraryRows?.length === 139);
   await page.selectOption('#example', 'esp32-canary');
   let before = await page.evaluate(() => window.__fullBuildCount || 0);
   await page.click('#build-firmware');
@@ -187,13 +187,13 @@ try {
 
   // --- RP2040 flash size alters harvested argv tokens ------------------------
   await page.selectOption('#fqbn', 'rp2040:rp2040:rpipico');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 100
+  await page.waitForFunction(() => window.__fullLibraryRows?.length === 169
     && document.getElementById('fqbn').value === 'rp2040:rp2040:rpipico');
   await page.selectOption('#example', 'rp2040-blink');
   // Let the async FQBN/example state settle before starting the next build;
   // after a named refusal the result panel can still be finishing its render.
   await page.waitForFunction(() => !document.getElementById('build-firmware').disabled
-    && window.__fullBoards?.length === 14, null, { timeout: 30000 });
+    && window.__fullBoards?.length === 15, null, { timeout: 30000 });
   await sleep(400);
   const flashMenu = menu('rp2040:rp2040:rpipico', 'flash');
   const other = flashMenu.options.find((o) => o.value !== '2097152_0' && o.planInputs.length > 0);

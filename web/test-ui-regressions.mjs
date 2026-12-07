@@ -73,7 +73,7 @@ async function newPage() {
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', (e) => pageErrors.push(e.message));
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 14
+  await page.waitForFunction(() => window.__fullBoards?.length === 15
     && typeof window.__fullSetTabs === 'function' && typeof window.__fullSetDataFiles === 'function',
   null, { timeout: 60000 });
   await page.evaluate((src) => window.__fullSetTabs([{ name: 'main.ino', source: src }]), TINY);

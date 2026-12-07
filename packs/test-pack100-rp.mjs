@@ -3,7 +3,7 @@
 //
 //   node packs/test-pack100-rp.mjs
 //
-// Checks, for each of the four RP2040 FQBN manifests in THIS worktree:
+// Checks, for each of the five RP2040 FQBN manifests in THIS worktree:
 //   * exactly 100 rows in the canonical data/top-100-libraries.json order;
 //   * counts agree with the rows;
 //   * every `packed` row points at a real file whose bytes + sha256 are
@@ -11,7 +11,7 @@
 //     core-pack flagsHash (verified with the canonical pack-format verifier);
 //   * no fabricated hash/byte count/flagsHash is accepted;
 //   * non-packed rows carry a named, non-empty reason;
-//   * the RISC-V FQBN has no core pack and therefore zero packed rows.
+//   * the RISC-V FQBN has a core pack but zero packed library rows.
 // No network, no browser, no L2/ready claim.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,7 +26,7 @@ const validSha = (s) => /^[0-9a-f]{64}$/.test(s || '');
 const canonicalNames = readJson(path.join(MAIN, 'data/top-100-libraries.json')).libraries.map(r => r.name);
 const registry = readJson(path.join(MAIN, 'data/fqbns.json'));
 const slugs = registry.fqbns.filter(f => f.family === 'rp2040').map(f => f.slug);
-if (slugs.length !== 4) throw new Error(`expected four RP2040 FQBNs, got ${slugs.length}`);
+if (slugs.length !== 5) throw new Error(`expected five RP2040 FQBNs, got ${slugs.length}`);
 const errors = [];
 const check = (ok, msg) => { if (!ok) errors.push(msg); return ok; };
 const reports = [];

@@ -89,7 +89,7 @@ try {
   page.on('pageerror', (e) => pageErrors.push(e.message));
 
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
   const banner = await page.textContent('#banner');
   check('UI loads with honest provenance banner',
     /NOT our build/.test(banner) && /no L2 verification/i.test(banner),
@@ -101,8 +101,8 @@ try {
   check('legacy Build mode / Target triple controls removed',
     await page.locator('#mode').count() === 0 && await page.locator('#target').count() === 0
     && await page.locator('#run').count() === 0, 'no legacy controls in DOM');
-  check('FQBN dropdown lists all 14 verified boards',
-    await page.locator('#fqbn option').count() === 14, '14 options');
+  check('FQBN dropdown lists all 15 verified boards',
+    await page.locator('#fqbn option').count() === 15, '15 options');
 
   await page.selectOption('#fqbn', 'arduino:avr:uno');
   await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);

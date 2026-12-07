@@ -80,6 +80,9 @@ function renderResult(result) {
   window.__lastResult = result;
   window.__buildCount++;
   pending = null;
+  // Render the step log FIRST: result hooks (full-ui clickable diagnostics)
+  // append into #build-log, and renderLog's replaceChildren() would wipe them.
+  renderLog(result);
   for (const fn of resultHooks) {
     try { fn(result); } catch (e) { console.error('result hook', e); }
   }
@@ -96,8 +99,6 @@ function renderResult(result) {
   $('cache-packs').textContent = c.packs ?? '—';
   $('cache-sysroot').textContent = c.sysroot ?? '—';
   $('cache-wasi').textContent = c.imports ?? '—';
-
-  renderLog(result);
   if (result.ok && result.artifact) {
     const a = result.artifact;
     $('artifact').classList.add('show');
@@ -147,8 +148,24 @@ export function postBuild(msg) {
   return id;
 }
 
+/** Ask a build worker to compile clang.wasm + mount the include VFS during
+ *  idle time after page load, so the first Build click does not pay the
+ *  ~0.7-1.5 s compileStreaming cost. Best effort: failures are silent here
+ *  (the first real build retries and reports through the normal path). */
+export function schedulePrewarm(w) {
+  const run = () => {
+    try { w.postMessage({ type: 'prewarm' }); } catch { /* worker gone */ }
+  };
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(run, { timeout: 3000 });
+  else setTimeout(run, 1000);
+}
+
 worker.onmessage = (event) => {
   const msg = event.data;
+  if (msg.type === 'prewarmed') {
+    window.__prewarmed = msg;
+    return;
+  }
   if (!pending || msg.id !== pending) return;
   if (msg.type === 'progress') {
     setProgress(msg.percent, msg.detail);
@@ -177,6 +194,8 @@ worker.onerror = (event) => {
   clearArtifact();
   if (typeof event?.preventDefault === 'function') event.preventDefault();
 };
+
+schedulePrewarm(worker);
 
 // Full firmware UI (FQBN, board options, demos, library manager, ZIP persistence,
 // downloads). It is the only public compile path.

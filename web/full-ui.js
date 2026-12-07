@@ -21,10 +21,12 @@ import {
 import { createEngine } from './src/engine/index.js';
 import { maybeResolveGCCFallback } from './gcc-fallback.js';
 import { resolveFSImage, FSImageError } from './esp32-fs.js';
+import { buildLittleFsImage } from './littlefs-writer.js';
+import { analyzeElfSizes, parseDebugLine, decodeBacktrace } from './elf-analysis.js';
 import { preprocess, PREPROCESS_GAPS } from './preprocess.js';
 import { resolvePlatformioProject } from './platformio.js';
 import { flashResultViaWebSerial } from './flasher.js';
-import { postBuild, onResult } from './app.js';
+import { postBuild, onResult, schedulePrewarm } from './app.js';
 import * as store from './full-storage.js';
 import {
   zipObjectKey, saveZipObject, loadZipObject, touchZipObject,
@@ -628,6 +630,15 @@ function renderLibraries() {
   $('lib-count').textContent = `${libraryRows.length} canonical rows · packed ${c.packed ?? 0} · installable-not-packed ${c['installable-not-packed'] ?? 0} · not-applicable-to-family ${c['not-applicable-to-family'] ?? 0}${shown !== libraryRows.length ? ` · showing ${shown}` : ''}`;
 }
 
+/** Repo-relative pack path for /packs/main/ URLs. Older registry snapshots
+ *  recorded absolute host paths (`/home/.../dist/...`); normalise to the
+ *  `dist/...` suffix so the URL is valid on any host/checkout. */
+function relRepoPath(p) {
+  const s = String(p ?? '');
+  const i = s.indexOf('dist/');
+  return (i >= 0 ? s.slice(i) : s).replace(/^\/+/, '');
+}
+
 async function buildConfig() {
   // Only an exactly-matching real pack row is selectable. Everything else
   // stays an honest status row and is never silently substituted. Manifests
@@ -639,7 +650,7 @@ async function buildConfig() {
     const sha256 = e.sha256 ?? e.pack?.sha256;
     return {
       name: e.name, key: `${e.name}@${e.version}@${board.slug}`,
-      url: assetUrl(`/packs/main/${String(repoPath).split('/').map(encodeURIComponent).join('/')}`),
+      url: assetUrl(`/packs/main/${relRepoPath(repoPath).split('/').map(encodeURIComponent).join('/')}`),
       bytes: e.bytes ?? e.pack?.bytes, sha256, flagsHash: e.flagsHash ?? e.pack?.flagsHash,
     };
   });
@@ -670,11 +681,23 @@ async function buildConfig() {
   // Data files are not silently ignored on families without an FS image
   // writer. Refuse by name before any build is attempted, so the UI cannot
   // claim success while the uploaded bytes were dropped on the floor.
-  if (dataFiles.length && board.family !== 'esp32') {
+  if (dataFiles.length && board.family !== 'esp32' && board.family !== 'rp2040') {
     const e = new FSImageError('E_NO_FS_WRITER',
-      `${board.fqbn}: filesystem images are only supported on ESP32 boards; ${dataFiles.length} data file(s) were ignored — no build was attempted`);
+      `${board.fqbn}: filesystem images are supported on ESP32 and RP2040 boards; ${dataFiles.length} data file(s) were ignored — no build was attempted`);
     showNamed(e);
     throw e;
+  }
+  if (board.family === 'rp2040' && dataFiles.length) {
+    // RP2040: build a real LittleFS image in-browser; the worker packs it
+    // into the UF2 right after the firmware span (address reported back).
+    const img = buildLittleFsImage(
+      dataFiles.map((f) => ({ name: f.name, bytes: f.bytes instanceof Uint8Array ? f.bytes : new Uint8Array(f.bytes) })),
+      { size: 0x100000, blockSize: 4096, pageSize: 256 });
+    fsImage = {
+      tool: 'littlefs-js', family: 'rp2040',
+      bytes: img.byteLength, size: img.byteLength,
+      sha256: await store.sha256Hex(img), imageBytes: img.buffer,
+    };
   }
   if (board.family === 'esp32' && dataFiles.length) {
     const scheme = selectedOptions.PartitionScheme ?? 'default';
@@ -711,7 +734,7 @@ async function buildConfig() {
     }));
     zipSpecs.push({ name: u.name, version: u.version, sha256: u.sha256, bytes: u.zipBytes, files });
   }
-  const pre = preprocess(tabs);
+  const pre = preprocess(tabs, pioFramework ? { framework: pioFramework } : {});
   return {
     tabs: JSON.parse(JSON.stringify(tabs)),
     framework: pre.framework,
@@ -766,7 +789,7 @@ function renderDataFiles() {
   }
   window.__fullDataFiles = dataFiles;
   $('fs-status').textContent = dataFiles.length
-    ? `${dataFiles.length} data file(s). An exact harvested image is required at build time; unknown sets give E_NO_FS_WRITER.`
+    ? `${dataFiles.length} data file(s). ESP32: harvested or in-browser LittleFS image. RP2040: in-browser LittleFS packed into the UF2.`
     : 'No data files.';
 }
 
@@ -876,6 +899,7 @@ async function runFullBuild() {
 }
 
 let pioOptionTokens = [];
+let pioFramework = null;
 
 $('pio-file')?.addEventListener('change', () => {
   if ($('pio-import')) $('pio-import').disabled = !$('pio-file').files?.length;
@@ -906,9 +930,10 @@ $('pio-import')?.addEventListener('click', async () => {
     }
     const proj = resolvePlatformioProject({ iniText, files: projFiles });
     pioOptionTokens = proj.optionTokens ?? [];
+    pioFramework = proj.framework ?? null;
     if ($('fqbn') && boards.some((b) => b.fqbn === proj.fqbn)) {
       $('fqbn').value = proj.fqbn;
-      await selectBoard(proj.fqbn);
+      await selectFqbn(proj.fqbn);
     }
     if (proj.tabs.length) {
       tabs = proj.tabs;
@@ -919,12 +944,20 @@ $('pio-import')?.addEventListener('click', async () => {
     }
     if (proj.libNames.length) {
       selectedLibs.clear();
-      for (const name of proj.libNames) selectedLibs.add(name);
+      const unmatched = [];
+      for (const name of proj.libNames) {
+        const row = libraryRows.find((r) => r.name.toLowerCase() === name.toLowerCase());
+        if (row) selectedLibs.add(libKey(row));
+        else unmatched.push(name);
+      }
       renderLibraries();
+      if (unmatched.length) proj.warnings.push(`libraries not in this board's catalog (ignored): ${unmatched.join(', ')}`);
     }
     if (proj.filesystem?.dataFiles?.length) {
-      fsFiles = proj.filesystem.dataFiles;
-      renderFsFiles();
+      dataFiles = proj.filesystem.dataFiles;
+      window.__fullDataFiles = dataFiles;
+      await store.putState('data-files', dataFiles);
+      renderDataFiles();
     }
     const warn = proj.warnings.length ? ` (${proj.warnings.join('; ')})` : '';
     setStatus(`Imported PlatformIO [${proj.env}] → ${proj.fqbn}${warn}`, 'ok');
@@ -964,6 +997,54 @@ function jumpToDiagnostic(d) {
 
 // app.js renders the shared log/artifact; this hook adds CLI lines, persistence
 // and the download button, and exposes the full-UI globals.
+/** Flash/RAM symbol-size breakdown (nm --size-sort equivalent) + card show/hide. */
+function renderElfAnalysis(result) {
+  const card = $('elf-analysis-card');
+  if (!card) return;
+  const list = $('elf-analysis-list');
+  if (!result?.ok || !result.artifact?.bytes) {
+    card.classList.remove('show');
+    list?.replaceChildren();
+    return;
+  }
+  try {
+    const a = analyzeElfSizes(new Uint8Array(result.artifact.bytes));
+    card.classList.add('show');
+    list.replaceChildren();
+    if (!a.symbolCount) {
+      $('elf-analysis-summary').textContent = 'No sized symbols in .symtab (stripped ELF?) — nothing to break down.';
+      return;
+    }
+    $('elf-analysis-summary').textContent =
+      `${a.symbolCount} sized symbols · Flash ${a.totalFlash.toLocaleString()} B · RAM ${a.totalRam.toLocaleString()} B (from .symtab)`;
+    const mk = (title, syms) => {
+      if (!syms.length) return;
+      const h = document.createElement('div');
+      h.className = 'subtle';
+      h.style.marginTop = '8px';
+      h.textContent = title;
+      list.append(h);
+      for (const s of syms) {
+        const row = document.createElement('div');
+        row.className = 'lib-row';
+        const nm = document.createElement('span');
+        nm.className = 'nm';
+        nm.textContent = s.name.length > 72 ? s.name.slice(0, 69) + '…' : s.name;
+        const meta = document.createElement('span');
+        meta.className = 'meta';
+        meta.textContent = `${s.size.toLocaleString()} B · ${s.sectionName}`;
+        row.append(nm, meta);
+        list.append(row);
+      }
+    };
+    mk('Largest in Flash', (a.topFlash ?? []).slice(0, 10));
+    mk('Largest in RAM', (a.topRam ?? []).slice(0, 10));
+  } catch (e) {
+    card.classList.add('show');
+    $('elf-analysis-summary').textContent = `ELF analysis unavailable: ${e.message}`;
+  }
+}
+
 function renderResultCompat(result) {
   const snapped = pendingSources.get(result.id);
   if (snapped) { compiledSnapshot = snapped; pendingSources.delete(result.id); }
@@ -994,6 +1075,7 @@ function renderResultCompat(result) {
   }
   renderPackPolicy(result);
   renderCli(result);
+  renderElfAnalysis(result);
   if (!result.ok && /E_NO_HARVESTED_PLAN/.test(result.error?.message ?? '')) {
     const box = $('named-error');
     box.hidden = false;
@@ -1794,7 +1876,7 @@ export async function initFullUI() {
   engine = createEngine({
     registry, overlay, catalog, policy: corePolicy, host: compileHost,
     urlFor: (pack) => (pack.kind === 'core'
-      ? assetUrl(`/packs/main/${String(pack.repoPath).split('/').map(encodeURIComponent).join('/')}`)
+      ? assetUrl(`/packs/main/${relRepoPath(pack.repoPath).split('/').map(encodeURIComponent).join('/')}`)
       : assetUrl(`/packs/core/${pack.key}/pack.tar.br`)),
   });
   boards = engine.boards();
@@ -1961,6 +2043,42 @@ export async function initFullUI() {
       btn.disabled = !lastResult?.ok;
     }
   });
+  $('backtrace-decode')?.addEventListener('click', () => {
+    const box = $('backtrace-result');
+    if (!box) return;
+    box.replaceChildren();
+    if (!lastResult?.ok || !lastResult.artifact?.bytes) {
+      box.textContent = 'Build a firmware first.';
+      return;
+    }
+    try {
+      const rows = parseDebugLine(new Uint8Array(lastResult.artifact.bytes), { allowPartial: true });
+      const decoded = decodeBacktrace($('backtrace-input')?.value ?? '', rows);
+      if (!decoded.length) {
+        box.textContent = 'No 0x… addresses found in the pasted text.';
+        return;
+      }
+      for (const d of decoded) {
+        const row = document.createElement('div');
+        row.className = 'lib-row';
+        const nm = document.createElement('span');
+        nm.className = 'nm';
+        nm.textContent = `${d.pc} → ${d.file ? `${d.file}:${d.line}` : '(unresolved)'}`;
+        row.append(nm);
+        box.append(row);
+      }
+      if (rows.skippedUnits) {
+        const note = document.createElement('p');
+        note.className = 'subtle';
+        note.textContent = `${rows.skippedUnits} DWARF v5 line-program units were skipped (partial coverage; v2–v4 units decoded).`;
+        box.append(note);
+      }
+    } catch (e) {
+      box.textContent = `Decode failed: ${e.code ? `${e.code}: ` : ''}${e.message}`;
+    }
+  });
+  // Pre-compile clang.wasm in the ZIP/library worker during idle time too.
+  schedulePrewarm(libraryWorker);
 }
 
 if (typeof window !== 'undefined' && location.search.includes('mode=check')) {

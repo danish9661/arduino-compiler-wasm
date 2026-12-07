@@ -88,7 +88,7 @@ try {
     status: 200, contentType: 'application/json', body: JSON.stringify(availability),
   }));
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 14
+  await page.waitForFunction(() => window.__fullBoards?.length === 15
     && window.__fullSelectedLibs !== null, null, { timeout: 60000 });
 
   check('availability file is applied to the board list',
@@ -147,14 +147,17 @@ try {
   // ---- no availability file: every pack is assumed published ----------------
   const page2 = await (await browser.newContext({ viewport: { width: 1360, height: 960 } })).newPage();
   await page2.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page2.waitForFunction(() => window.__fullBoards?.length === 14
+  await page2.waitForFunction(() => window.__fullBoards?.length === 15
     && window.__fullSelectedLibs !== null, null, { timeout: 60000 });
   const none = await page2.evaluate(() => ({
     availability: window.__fullPackAvailability,
     unavailable: window.__fullBoards.filter((b) => b.fallbackUnavailable).length,
   }));
-  check('missing availability file means every referenced pack is published',
-    none.availability === null && none.unavailable === 0,
+  // The dev server serves an explicit empty unpublished list (not a 404);
+  // a missing file (null) means the same. Either way nothing may be pinned.
+  check('missing/empty availability means every referenced pack is published',
+    (none.availability === null || (none.availability.unpublished?.length ?? 0) === 0)
+      && none.unavailable === 0,
     `boards pinned: ${none.unavailable}`);
 
   await page.screenshot({ path: SHOT, fullPage: true });
