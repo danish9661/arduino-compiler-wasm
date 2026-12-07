@@ -434,8 +434,10 @@ async function planBuild(ctx, state, cfg, corePacks, libPacks) {
   const compileArgv = [...expand(compile.argv, compileValues)];
   compileArgv.push(...tabIncludeFlags(cfg), ...(cfg.optionTokens ?? []));
   const headerSig = headerSigFor(cfg);
-  const c = await cachedCompileStep(ctx, state, 'clang (plan.json) → sketch.o', compile.tool,
-    compileArgv, SRC, OBJ, headerSig, true);
+  const hasSketch = !!String(state.files.get(SRC) ? new TextDecoder().decode(state.files.get(SRC)) : '').trim();
+  const c = hasSketch
+    ? await cachedCompileStep(ctx, state, 'clang (plan.json) → sketch.o', compile.tool, compileArgv, SRC, OBJ, headerSig, true)
+    : { exit: 0, bytesBuffer: true };
 
   // Extra .cpp/.c/.S/.s tabs are independent translation units. Headers are mounted
   // in the VFS by full-ui.js so #include "name.h" resolves without a fake pack.
@@ -459,18 +461,36 @@ async function planBuild(ctx, state, cfg, corePacks, libPacks) {
     }
   }
   const zipObjects = zipTus.map((_, i) => `/build/zip${i}.o`);
-  if (!state.failure && c.bytesBuffer) {
+  const baseObjects = objects.filter((o) => {
+    if (!hasSketch && o === OBJ) return false;
+    if (cfg.framework === 'sdk' && /(?:^|\/)main\.cpp\.o$/.test(o)) return false;
+    return true;
+  });
+  if (!state.failure && (c.bytesBuffer || tuObjects.length)) {
     await step(ctx, state, 'ld.lld (plan.json) → app.elf', link.tool,
-      expand(link.argv, { ...linkValues, '{{OBJS}}': [...objects, ...tuObjects, ...zipObjects] }), ELF, true);
+      expand(link.argv, { ...linkValues, '{{OBJS}}': [...baseObjects, ...tuObjects, ...zipObjects] }), ELF, true);
   }
 }
 
 export function makeFullBuilder(ctx) {
   return async function buildFqbn(id, source, cfg) {
     const t0 = performance.now();
-    // Arduino-core families require the sketch entrypoints. A freestanding C function such as
-    // `int add()` is only valid in the minimal smoke-test mode, never in an FQBN build.
-    if (!/\bvoid\s+setup\s*\(/.test(source) || !/\bvoid\s+loop\s*\(/.test(source)) {
+    const hasInoTab = !(cfg.tabs?.length) || cfg.tabs.some((t) => /\.ino$/i.test(t.name));
+    const isSdkMode = cfg.framework === 'sdk' || (!hasInoTab && cfg.tabs.some((t) => /\.(c|cpp)$/i.test(t.name)));
+    const allCode = [source, ...(cfg.tabs ?? []).map((t) => t.source ?? '')].join('\n');
+    if (isSdkMode) {
+      const hasEntry = cfg.family === 'esp32'
+        ? /\bapp_main\s*\(/.test(allCode)
+        : /\bmain\s*\(/.test(allCode);
+      if (!hasEntry) {
+        const expected = cfg.family === 'esp32' ? 'void app_main(void)' : 'int main(void)';
+        const message = `E_MISSING_SDK_ENTRYPOINT: ${cfg.family} SDK build needs ${expected} in a .c/.cpp tab.`;
+        ctx.progress(id, 'error', message, 100);
+        ctx.post({ type: 'result', id, ok: false, mode: cfg.mode, target: cfg.fqbn, fqbn: cfg.fqbn,
+          artifact: null, steps: [], error: { step: 'preflight', exit: null, message }, totalMs: 0 });
+        return;
+      }
+    } else if (!/\bvoid\s+setup\s*\(/.test(source) || !/\bvoid\s+loop\s*\(/.test(source)) {
       const message = 'E_MISSING_ARDUINO_ENTRYPOINTS: this board firmware needs void setup() and void loop() in the sketch. Use an example, or add both functions (a freestanding C function is only valid in the minimal compiler-bench mode).';
       ctx.progress(id, 'error', message, 100);
       ctx.post({ type: 'result', id, ok: false, mode: cfg.mode, target: cfg.fqbn, fqbn: cfg.fqbn,
@@ -493,8 +513,24 @@ export function makeFullBuilder(ctx) {
     if (cache.signature === signature && cache.result?.ok && cache.result?.artifact
         && cache.result.fqbn === cfg.fqbn && cache.result.family === cfg.family) {
       ctx.progress(id, 'reuse', `${cfg.fqbn}: source + argv unchanged: 0 compile steps`, 100);
-      const reuse = { ...cache.result, artifact: cache.result.artifact
-        ? { ...cache.result.artifact, bytes: cache.result.artifact.bytes.slice(0) } : null };
+      const reuse = {
+        ...cache.result,
+        artifact: cache.result.artifact
+          ? { ...cache.result.artifact, bytes: cache.result.artifact.bytes.slice(0) }
+          : null,
+        packaged: cache.result.packaged
+          ? { ...cache.result.packaged, bytes: cache.result.packaged.bytes?.slice(0) }
+          : null,
+        merged: cache.result.merged
+          ? {
+              ...cache.result.merged,
+              bytes: cache.result.merged.bytes?.slice(0),
+              fs: cache.result.merged.fs
+                ? { ...cache.result.merged.fs, bytesBuffer: cache.result.merged.fs.bytesBuffer?.slice(0) }
+                : null,
+            }
+          : null,
+      };
       reuse.cache = { ...reuse.cache, source: 'unchanged', compileSteps: 0, reused: true };
       reuse.totalMs = Math.round(performance.now() - t0);
       ctx.post({ ...reuse, type: 'result', id });
@@ -521,7 +557,6 @@ export function makeFullBuilder(ctx) {
       };
       base.targetNote = 'Firmware-supported board with NO immutable core pack in main dist/packs. No compile, no artifact, no ready claim.';
       base.totalMs = Math.round(performance.now() - t0);
-      cache.signature = signature; cache.result = base;
       ctx.post(base);
       return;
     }
@@ -901,6 +936,77 @@ async function stmBuild(ctx, state, cfg, corePacks, libPacks, source) {
     }
   }
 }
+/**
+ * Espressif's GNU as encodes R_XTENSA_32 (type 1) addends implicitly in the
+ * target section word while leaving Elf32_Rela.r_addend = 0. LLVM ld.lld
+ * treats .rela.* strictly as explicit-addend RELA and discards the section
+ * word, zeroing struct/string member offsets (e.g. s_config + 0x38).
+ * Promote any implicit non-zero R_XTENSA_32 addend into r_addend in-place.
+ */
+function normalizeXtensaElfRela(buf, off, len) {
+  if (len < 52 || buf[off] !== 0x7f || buf[off + 1] !== 0x45 || buf[off + 2] !== 0x4c || buf[off + 3] !== 0x46) {
+    return false;
+  }
+  const dv = new DataView(buf.buffer, buf.byteOffset + off, len);
+  if (dv.getUint16(16, true) !== 1 || dv.getUint16(18, true) !== 0x5e) return false; // ET_REL, EM_XTENSA
+  const shoff = dv.getUint32(32, true);
+  const shent = dv.getUint16(46, true);
+  const shnum = dv.getUint16(48, true);
+  if (!shoff || shent < 40 || shoff + shnum * shent > len) return false;
+  let changed = false;
+  for (let i = 0; i < shnum; i++) {
+    const so = shoff + i * shent;
+    if (dv.getUint32(so + 4, true) !== 4) continue; // SHT_RELA
+    const relaOff = dv.getUint32(so + 16, true);
+    const relaSize = dv.getUint32(so + 20, true);
+    const targetIdx = dv.getUint32(so + 28, true);
+    if (targetIdx >= shnum) continue;
+    const to = shoff + targetIdx * shent;
+    if (dv.getUint32(to + 4, true) === 8) continue; // SHT_NOBITS
+    const tOff = dv.getUint32(to + 16, true);
+    const tSize = dv.getUint32(to + 20, true);
+    for (let r = relaOff; r + 12 <= relaOff + relaSize && r + 12 <= len; r += 12) {
+      if ((dv.getUint32(r + 4, true) & 0xff) !== 1) continue; // R_XTENSA_32
+      if (dv.getInt32(r + 8, true) !== 0) continue;
+      const rOff = dv.getUint32(r, true);
+      if (rOff + 4 > tSize || tOff + rOff + 4 > len) continue;
+      const implicit = dv.getInt32(tOff + rOff, true);
+      if (implicit !== 0) {
+        dv.setInt32(r + 8, implicit, true);
+        changed = true;
+      }
+    }
+  }
+  return changed;
+}
+
+function normalizeXtensaInputs(files, linkArgv) {
+  const seen = new Set();
+  for (const tok of linkArgv) {
+    if (!tok || tok.startsWith('-') || seen.has(tok)) continue;
+    seen.add(tok);
+    const orig = files.get(tok);
+    if (!orig || orig.byteLength < 64) continue;
+    const copy = orig.slice();
+    let changed = false;
+    if (copy[0] === 0x21 && copy[1] === 0x3c && copy[2] === 0x61 && copy[3] === 0x72) {
+      let pos = 8;
+      while (pos + 60 <= copy.length) {
+        let sizeStr = '';
+        for (let k = 48; k < 58; k++) sizeStr += String.fromCharCode(copy[pos + k]);
+        const mSize = parseInt(sizeStr.trim(), 10) || 0;
+        const mStart = pos + 60;
+        if (mStart + mSize > copy.length) break;
+        if (normalizeXtensaElfRela(copy, mStart, mSize)) changed = true;
+        pos = mStart + mSize + (mSize % 2);
+      }
+    } else {
+      changed = normalizeXtensaElfRela(copy, 0, copy.length);
+    }
+    if (changed) files.set(tok, copy);
+  }
+}
+
 /** ESP32 S3/C6: same plan-driven path as classic/C3, with cfg-supplied packs. */
 async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPromise = null) {
   const core = corePacks[0];
@@ -976,8 +1082,11 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
   compileArgv.push(...(cfg.zips ?? []).map((z) => '/inc/zip/' + z.name));
   compileArgv.push(...(cfg.optionTokens ?? []));
   const headerSig = headerSigFor(cfg);
-  const c = await cachedCompileStep(ctx, state, 'clang (ESP32 plan) → sketch.o', 'clang', compileArgv, SRC, OBJ, headerSig, true);
-  if (state.failure || !c.bytesBuffer) return;
+  const hasSketch = !!String(state.files.get(SRC) ? new TextDecoder().decode(state.files.get(SRC)) : '').trim();
+  const c = hasSketch
+    ? await cachedCompileStep(ctx, state, 'clang (ESP32 plan) → sketch.o', 'clang', compileArgv, SRC, OBJ, headerSig, true)
+    : { exit: 0, bytesBuffer: true };
+  if (state.failure || (!c.bytesBuffer && !cfg.tus?.length)) return;
   const tuObjects = await compileUserTabs(ctx, state, cfg, compileArgv, SRC, OBJ, headerSig);
   for (let i = 0; i < zipTus.length; i++) {
     if (state.failure) break;
@@ -1011,7 +1120,7 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     if (DRIVER_ONLY.has(tok) || tok.startsWith('-fno-builtin-') || tok.startsWith('-L')
       || tok === '-o' || tok.startsWith('-march=')) continue;
     if (tok === '-T') { linkArgv.push('-T', '/lnk/' + la[++i]); continue; }
-    if (tok === '{{OBJS}}') { linkArgv.push(OBJ, '/obj/core.a', ...libObjects, ...tuObjects, ...zipTus.map((_, i) => `/build/zip${i}.o`)); continue; }
+    if (tok === '{{OBJS}}') { linkArgv.push(...(hasSketch ? [OBJ] : []), ...tuObjects, '/obj/core.a', ...libObjects, ...zipTus.map((_, i) => `/build/zip${i}.o`)); continue; }
     if (tok === '{{LIBS}}') { linkArgv.push(...libs); continue; }
     if (tok === '{{OUT}}') { linkArgv.push('-o', ELF); continue; }
     linkArgv.push(tok);
@@ -1043,6 +1152,34 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     // This is a real lld option, not an invented ABI flag; proven in
     // packs/test-pack100-esp-fini.mjs.
     linkArgv.push('--no-check-sections');
+  }
+  if (cfg.board === 'classic') {
+    const secBytes = state.files.get('/lnk/sections.ld');
+    if (secBytes) {
+      const secText = new TextDecoder().decode(secBytes);
+      // classic-overlay places .vector_literals at 0x40080000 before
+      // .iram0.vectors (0x40080400), leaving _iram_start = 0x40080400. That
+      // causes heap_caps_init to treat 0x40080000..0x40080400 as free IRAM
+      // heap and overwrite .vector_literals. Anchor _iram_start at the start
+      // of .vector_literals (0x40080000) and keep vector offsets relative to
+      // _vector_table (0x40080400).
+      const patched = secText.replace(
+        /(\.vector_literals\s*:\s*\{)([\s\S]*?)(\.iram0\.vectors\s*:\s*\{[\s\S]*?\}\s*>\s*iram0_0_seg)/,
+        (_, litOpen, litBody, vecBlock) => {
+          const newLit = litOpen + '\n    _iram_start = ABSOLUTE(.);' + litBody;
+          const newVec = vecBlock
+            .replace(/\s*_iram_start\s*=\s*ABSOLUTE\(\.\);/, '')
+            .replace(/\b_iram_start\b/g, '_vector_table');
+          return newLit + newVec;
+        }
+      );
+      if (patched !== secText) {
+        state.files.set('/lnk/sections.ld', new TextEncoder().encode(patched));
+      }
+    }
+  }
+  if (cfg.arch === 'xtensa-esp-elf') {
+    normalizeXtensaInputs(state.files, linkArgv);
   }
   await step(ctx, state, 'ld.lld (ESP32 plan) → app.elf', 'ld.lld', linkArgv, ELF, true);
   if (state.failure) return;
