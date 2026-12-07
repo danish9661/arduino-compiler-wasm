@@ -986,6 +986,19 @@ async function buildLibrary(msg) {
   });
 }
 
+/** Keep the compiled clang module between builds only when the device
+ *  reports >= 4 GiB (deviceMemory is clamped to powers of two; browsers
+ *  without the API are treated as capable desktops). Low-memory devices
+ *  release the module after each build to protect other processes. */
+function keepModuleWarm() {
+  try {
+    const dm = navigator?.deviceMemory;
+    return dm === undefined || dm >= 4;
+  } catch {
+    return false;
+  }
+}
+
 self.onmessage = async (event) => {
   const msg = event.data ?? {};
   if (msg.type === 'build-library') {
@@ -995,8 +1008,9 @@ self.onmessage = async (event) => {
         object: null, error: { step: 'worker', exit: null, message: `${e.name}: ${e.message}`, stderr: '' } });
     } finally {
       // A library build also mounts packs; release them once its result is
-      // out, but keep the compiled clang module + include VFS warm.
-      releaseToolchainCaches({ keepModule: true });
+      // out. Keep the compiled module only on machines that report enough
+      // RAM (see keepModuleWarm) — it is the single largest retained buffer.
+      releaseToolchainCaches({ keepModule: keepModuleWarm() });
     }
     return;
   }
@@ -1033,11 +1047,12 @@ self.onmessage = async (event) => {
     progress(msg.id, 'error', `${e.name}: ${e.message}`, 100);
   } finally {
     // The build is over; drop the 130 MB+ pack tars (re-verified cheaply via
-    // the decompressed-tar cache next build) but KEEP the compiled clang
-    // module + include VFS warm — recompiling clang.wasm costs ~1 s per
-    // build and the idle pre-warm would otherwise only help the first build.
+    // the decompressed-tar cache next build). Keep the compiled clang module
+    // + include VFS warm only when the device reports enough RAM
+    // (keepModuleWarm) — recompiling clang.wasm costs ~1 s per build, but
+    // retaining it on a low-memory machine evicts other processes.
     // Unchanged-source reuse still answers from the result cache above.
     fullCtx.module = null;
-    releaseToolchainCaches({ keepModule: true });
+    releaseToolchainCaches({ keepModule: keepModuleWarm() });
   }
 };

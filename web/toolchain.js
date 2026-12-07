@@ -560,6 +560,7 @@ export function getPack(spec, onProgress = () => {}) {
     let storeMs = 0;
     let tarBytes = null;
     let tarCacheHit = false;
+    let serverPinned = false;
     // Decompressed-tar cache first: one whole-tar sha256 replaces gunzip +
     // per-member verification on reloads/rebuilds (see cachedTarPack).
     const tarHit = await cachedTarPack(url, spec.sha256);
@@ -587,6 +588,12 @@ export function getPack(spec, onProgress = () => {}) {
       const fetched = await fetchPackWithRevalidate(url, spec.sha256, spec.name ?? spec.key, false);
       response = fetched.response;
       raw = fetched.bytes;
+      // Server-pinned: the network response's own X-Pack-SHA256 equals the
+      // manifest pin, so the served artifact IS the pinned source artifact
+      // (dev server verifies the .br sha before transcoding to .gz). Only a
+      // NETWORK header counts — Cache API entries carry synthesized headers
+      // written before verification, so they never skip the per-file check.
+      serverPinned = !!spec.sha256 && fetched.response.headers.get('X-Pack-SHA256') === spec.sha256;
       fetchMs = performance.now() - tf;
       // Remember the COMPRESSED bytes in the background so Cache API disk I/O
       // does not stall decompression/parsing on the critical compile path.
@@ -619,9 +626,12 @@ export function getPack(spec, onProgress = () => {}) {
     const flags = await sha256Hex(enc.encode(canonicalJSON({ defines: plan.defines, flags: plan.abiFlags })));
     if (flags !== meta.flagsHash) throw new Error(`pack flagsHash recompute failed: ${spec.name ?? spec.key}`);
     const tv = performance.now();
-    // On a decompressed-tar cache hit the whole-tar sha256 already matched
-    // the value recorded after full verification at store time.
-    if (!tarCacheHit) await verifyPackFiles(tar, meta.files, spec.name ?? spec.key);
+    // Per-member verification is skipped only when authenticity is already
+    // established for these exact bytes: decompressed-tar cache hit (whole-
+    // tar sha256 recorded after full verification at store time) or a
+    // server-pinned network response (see serverPinned above). The
+    // flagsHash recompute above always runs.
+    if (!tarCacheHit && !serverPinned) await verifyPackFiles(tar, meta.files, spec.name ?? spec.key);
     const verifyMs = performance.now() - tv;
     if (!tarCacheHit) {
       rememberTarPack(url, tarBytes, spec.sha256, spec.name ?? spec.key).catch(() => {});

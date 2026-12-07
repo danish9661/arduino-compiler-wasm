@@ -123,8 +123,26 @@ function shaOrNull(bytes, sha256Hex) {
 }
 
 const OBJECT_CACHE_MAX = 64;
+const OBJECT_CACHE_MAX_BYTES = 64 * 1024 * 1024;
 const USER_OBJ_CACHE = 'openhw-user-obj-v1';
 const objectCache = new Map();
+let objectCacheBytes = 0;
+
+function cacheObject(key, entry) {
+  const prev = objectCache.get(key);
+  if (prev) objectCacheBytes -= prev.bytes.byteLength;
+  if (prev) objectCache.delete(key);
+  objectCache.set(key, entry);
+  objectCacheBytes += entry.bytes.byteLength;
+  // Evict oldest until both caps hold (ESP32 objects can be megabytes each;
+  // a count-only cap could still retain ~100 MB in this worker).
+  while (objectCache.size > OBJECT_CACHE_MAX || objectCacheBytes > OBJECT_CACHE_MAX_BYTES) {
+    const oldestKey = objectCache.keys().next().value;
+    if (oldestKey === undefined) break;
+    objectCacheBytes -= objectCache.get(oldestKey).bytes.byteLength;
+    objectCache.delete(oldestKey);
+  }
+}
 
 function tabIncludeFlags(cfg) {
   const dirs = new Set();
@@ -185,7 +203,7 @@ async function cachedCompileStep(ctx, state, name, tool, args, srcPath, outPath,
     let hit = objectCache.get(key);
     if (!hit) {
       hit = await readPersistentObj(key);
-      if (hit) objectCache.set(key, hit);
+      if (hit) cacheObject(key, hit);
     }
     if (hit) {
       const copy = hit.bytes.slice(0);
@@ -199,14 +217,10 @@ async function cachedCompileStep(ctx, state, name, tool, args, srcPath, outPath,
     }
     const r = await step(ctx, state, name, tool, args, outPath, fatal);
     if (r.exit === 0 && !r.trapped && r.bytesBuffer) {
-      if (objectCache.size >= OBJECT_CACHE_MAX) {
-        const oldest = objectCache.keys().next().value;
-        if (oldest !== undefined) objectCache.delete(oldest);
-      }
       const bytes = new Uint8Array(r.bytesBuffer.slice(0));
       const sha256 = await ctx.sha256Hex(bytes);
       const entry = { bytes, stderr: r.stderr, sha256 };
-      objectCache.set(key, entry);
+      cacheObject(key, entry);
       await writePersistentObj(key, entry);
     }
     return r;
@@ -830,6 +844,11 @@ export function makeFullBuilder(ctx) {
       };
       ctx.progress(id, 'fallback',
         `pruned ${cfg.family} pack omitted ${evidence.hits[0] ?? 'content'}; retrying with the full core pack`, 50);
+      // Free the pruned attempt's pack tar buffers BEFORE the full pack
+      // loads — holding both decompressed trees at once doubles peak RAM
+      // on ESP32 (122 MB tar). fallback/evidence values are already copied.
+      outcome.corePacks = [];
+      outcome.state = null;
     }
 
     const result = outcome.result;
