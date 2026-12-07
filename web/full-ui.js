@@ -665,14 +665,20 @@ async function buildConfig() {
     const value = selectedOptions[menu.id];
     const opt = menu.options.find((o) => o.value === value);
     if (!opt) continue;
+    // A planInput harvested for an EMPTY boards.txt property value carries no
+    // evidence: the generator matched it with `token.includes('')`, which
+    // matches every token in the global pool — including other families'
+    // linker flags (--defsym/--end-group/--gc-sections) that clang rejects as
+    // unknown compile arguments. Drop those before they reach any compile argv.
+    const planInputs = (opt.planInputs ?? []).filter((p) => String(p.value ?? '').trim() !== '');
     options.push({
       id: menu.id, label: menu.label, value: opt.value, optionLabel: opt.label,
       default: !!opt.default, informational: !!menu.informational,
       harvested: !!opt.harvested,
-      tokens: (opt.planInputs ?? []).map((p) => p.token),
+      tokens: planInputs.map((p) => p.token),
       properties: opt.properties ?? {},
     });
-    optionTokens.push(...(opt.planInputs ?? []).map((p) => p.token));
+    optionTokens.push(...planInputs.map((p) => p.token));
     Object.assign(imageConfig, opt.imageConfig ?? {});
     Object.assign(optionLimits, opt.limits ?? {});
   }
