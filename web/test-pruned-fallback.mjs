@@ -43,11 +43,11 @@ const BOARDS = [
     header: 'dtostrf.h', omitted: 'include/1/dtostrf.h', prunedKey: 'stm32-f1-pruned',
   },
   {
-    fqbn: 'rp2040:rp2040:rpipico', family: 'rp2040', machine: 40, libraryRows: 100,
+    fqbn: 'rp2040:rp2040:rpipico', family: 'rp2040', machine: 40, libraryRows: 169,
     header: 'Updater_Signing.h', omitted: 'include/build-core/Updater_Signing.h', prunedKey: 'rp2040-rpipico-pruned',
   },
   {
-    fqbn: 'esp32:esp32:esp32', family: 'esp32', machine: 94, libraryRows: 103,
+    fqbn: 'esp32:esp32:esp32', family: 'esp32', machine: 94, libraryRows: 139,
     header: 'esp_app_trace.h', omitted: 'inc/idf/app_trace/include/esp_app_trace.h', prunedKey: 'esp32-esp32-esp32-pruned',
   },
 ].filter((b) => !process.env.ONLY || b.family === process.env.ONLY);

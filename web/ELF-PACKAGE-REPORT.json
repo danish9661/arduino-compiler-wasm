@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "pass": 6,
-  "failed": 1,
+  "pass": 10,
+  "failed": 0,
   "checks": [
     {
       "name": "AVR build produces real Intel HEX bytes + sha256",
@@ -34,9 +34,24 @@
       "detail": "block0 family=0xe48bff56 blocks=278 endings=true monotonic=true"
     },
     {
-      "name": "test harness completed",
-      "ok": false,
-      "detail": "TimeoutError: page.waitForFunction: Timeout 30000ms exceeded.\npage.waitForFunction: Timeout 30000ms exceeded.\n    at build (/home/danish1075/Pictures/wasm-compiler/web/test-elf-package.mjs:27:14)\n    at async file:///home/danish1075/Pictures/wasm-compiler/web/test-elf-package.mjs:124:15\n(node:90120) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/danish1075/Pictures/wasm-compiler/web/esp32-assets.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /home/danish1075/Pictures/wasm-compiler/web/package.json.\n(Use `node-22 --trace-warnings ...` to show where the warning was created)\nweb demo: http://127.0.0.1:44705/\ntoolchain: /home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3 (reference, not our build)\n  OK   clang.wasm: 80735841 B sha=7546c54c07c3\n  OK   include.tgz: 1111224 B sha=0298d7c98220\n"
+      "name": "STM32 build produces section-scoped binary",
+      "ok": true,
+      "detail": "f1.bin · 12920 B @ 0x8000000"
+    },
+    {
+      "name": "packaged step advertises its own sha256 and ms",
+      "ok": true,
+      "detail": "0ms"
+    },
+    {
+      "name": "failed build drops firmware AND packaged artifacts",
+      "ok": true,
+      "detail": "E_MISSING_ARDUINO_ENTRYPOINTS: this board firmware needs void setup() and void loop() in the sketch. Use an example, or add both functions (a freestanding C function is only valid in the minimal compiler-bench mode)."
+    },
+    {
+      "name": "no console/page errors",
+      "ok": true,
+      "detail": "console=[] page=[]"
     }
   ],
   "honesty": "Compile artifacts only. No engine run, no L2, no ready claim."
