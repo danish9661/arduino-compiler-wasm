@@ -73,8 +73,8 @@ export class LayeredVfs {
     this._invalidate();
   }
 
-  keys() {
-    if (this._keysCache) return this._keysCache[Symbol.iterator]();
+  _keyArray() {
+    if (this._keysCache) return this._keysCache;
     const seen = new Map();
     for (const layer of this.layers) {
       for (const k of layer.keys()) seen.set(k, true);
@@ -84,7 +84,11 @@ export class LayeredVfs {
       else seen.set(k, true);
     }
     this._keysCache = [...seen.keys()];
-    return this._keysCache[Symbol.iterator]();
+    return this._keysCache;
+  }
+
+  keys() {
+    return this._keyArray()[Symbol.iterator]();
   }
 
   values() {
@@ -104,7 +108,7 @@ export class LayeredVfs {
   }
 
   get size() {
-    return this.keys().length;
+    return this._keyArray().length;
   }
 
   forEach(cb, thisArg = undefined) {

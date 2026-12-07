@@ -994,8 +994,9 @@ self.onmessage = async (event) => {
       self.postMessage({ type: 'result', id: msg.id, ok: false, kind: 'library', steps: [],
         object: null, error: { step: 'worker', exit: null, message: `${e.name}: ${e.message}`, stderr: '' } });
     } finally {
-      // A library build also mounts packs; release them once its result is out.
-      releaseToolchainCaches();
+      // A library build also mounts packs; release them once its result is
+      // out, but keep the compiled clang module + include VFS warm.
+      releaseToolchainCaches({ keepModule: true });
     }
     return;
   }
@@ -1031,10 +1032,12 @@ self.onmessage = async (event) => {
     });
     progress(msg.id, 'error', `${e.name}: ${e.message}`, 100);
   } finally {
-    // The build is over; drop the 130 MB+ pack tars and the compiled module.
-    // The next build reloads and re-verifies them (slower by design), while
-    // unchanged-source reuse still answers from the result cache above.
+    // The build is over; drop the 130 MB+ pack tars (re-verified cheaply via
+    // the decompressed-tar cache next build) but KEEP the compiled clang
+    // module + include VFS warm — recompiling clang.wasm costs ~1 s per
+    // build and the idle pre-warm would otherwise only help the first build.
+    // Unchanged-source reuse still answers from the result cache above.
     fullCtx.module = null;
-    releaseToolchainCaches();
+    releaseToolchainCaches({ keepModule: true });
   }
 };

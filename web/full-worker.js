@@ -1136,10 +1136,15 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
   // Uploaded ZIP libraries: mount real headers and compile source TUs with
   // the same plan argv (exactly like planBuild/stmBuild).
   const zipTus = [];
+  const zipIncludes = [];
   for (const zip of cfg.zips ?? []) {
     for (const f of zip.files ?? []) {
       const at = '/inc/zip/' + zip.name + '/' + String(f.name).replace(/^\/+/, '');
       state.files.set(at, new Uint8Array(f.bytes));
+      if (/\.(h|hpp|hh|hxx)$/i.test(f.name)) {
+        const dir = at.slice(0, at.lastIndexOf('/'));
+        if (!zipIncludes.includes(dir)) zipIncludes.push(dir);
+      }
       if (/\.(c|cc|cpp|cxx)$/i.test(f.name)) zipTus.push({ name: f.name, path: at });
     }
   }
@@ -1165,7 +1170,7 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     }
   }
   compileArgv.push(...libIncludes.map((d) => '-I' + d));
-  compileArgv.push(...(cfg.zips ?? []).map((z) => '/inc/zip/' + z.name));
+  compileArgv.push(...zipIncludes.map((d) => '-I' + d));
   compileArgv.push(...(cfg.optionTokens ?? []));
   const headerSig = headerSigFor(cfg);
   const hasSketch = !!String(state.files.get(SRC) ? new TextDecoder().decode(state.files.get(SRC)) : '').trim();
@@ -1240,7 +1245,7 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     // packs/test-pack100-esp-fini.mjs.
     linkArgv.push('--no-check-sections');
   }
-  if (cfg.board === 'classic') {
+  if (cfg.board === 'classic' || cfg.board === 's3') {
     const secBytes = state.files.get('/lnk/sections.ld');
     if (secBytes) {
       const secText = new TextDecoder().decode(secBytes);
