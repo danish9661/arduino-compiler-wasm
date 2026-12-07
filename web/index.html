@@ -205,6 +205,11 @@ void loop() {
         <button type="button" class="btn2" id="resolve" disabled>Verify &amp; add ZIP</button>
         <button type="button" class="btn2" id="zip-run" disabled>Build ZIP library TU</button>
       </div>
+      <h2 style="margin-top:14px">Import PlatformIO (.ini / .zip)</h2>
+      <div class="lib-tools">
+        <input type="file" id="pio-file" accept=".ini,.zip">
+        <button type="button" class="btn2" id="pio-import" disabled>Import PlatformIO project</button>
+      </div>
       <div id="named-error" hidden></div>
       <dl class="kv-compact">
         <dt>zip sha</dt><dd id="zip-hash">—</dd>
@@ -275,6 +280,7 @@ void loop() {
         <button type="button" class="btn2" id="download-elf" disabled>Download .elf</button>
         <button type="button" class="btn2" id="download-merged" disabled>Download merged.bin</button>
         <button type="button" class="btn2" id="download-fs" disabled hidden>Download filesystem</button>
+        <button type="button" class="btn2" id="flash-serial" disabled>Flash via Web Serial</button>
         <span class="pill" id="download-status">no artifact</span>
       </div>
       <p class="subtle">Report lines use the board limits measured in real arduino-cli reference logs

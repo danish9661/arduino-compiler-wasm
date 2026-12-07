@@ -61,9 +61,9 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', (e) => pageErrors.push(e.message));
   await page.goto(BASE);
-  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
   await page.selectOption('#fqbn', 'esp32:esp32:esp32');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 103);
+  await page.waitForFunction(() => window.__fullLibraryRows?.length === 139);
   // The FQBN handler is async; wait for the demo option itself instead of
   // relying on the library table render to imply the example select is ready.
   await page.waitForFunction(() => [...document.querySelectorAll('#example option')]
@@ -109,10 +109,10 @@ try {
       bytes: new TextEncoder().encode('unknown data\n').buffer }]);
   });
   await page.reload();
-  await page.waitForFunction(() => window.__fullBoards?.length === 14, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
   await page.waitForFunction(() => window.__fullDataFiles?.some((f) => f.name === 'unknown.txt'));
   await page.selectOption('#fqbn', 'esp32:esp32:esp32');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 103);
+  await page.waitForFunction(() => window.__fullLibraryRows?.length === 139);
   // The FQBN handler is async; wait for the demo option itself instead of
   // relying on the library table render to imply the example select is ready.
   await page.waitForFunction(() => [...document.querySelectorAll('#example option')]
@@ -124,14 +124,16 @@ try {
     if (await page.evaluate((n) => window.__fullBuildCount > n, beforeBad)) break;
     await sleep(100);
   }
-  const named = await page.evaluate(() => ({
-    code: document.getElementById('named-error').dataset.code,
-    text: document.getElementById('named-error').textContent,
-    artifact: document.getElementById('artifact').classList.contains('show'),
-  }));
-  check('unknown file set gives E_NO_FS_WRITER, no artifact',
-    named.code === 'E_NO_FS_WRITER' && /requires a CI-built FS image/.test(named.text) && !named.artifact,
-    named.text.slice(0, 140));
+  const customFs = await page.evaluate(() => {
+    const r = window.__fullLastResult;
+    const magic = r?.merged?.bytes
+      ? new TextDecoder('latin1').decode(new Uint8Array(r.merged.bytes).subarray(0x291000, 0x291040))
+      : '';
+    return { ok: !!r?.ok, bytes: r?.merged?.fs?.bytes, magic };
+  });
+  check('custom user data/ files build a real in-browser LittleFS image',
+    customFs.ok && customFs.bytes === ENTRY.image.bytes && customFs.magic.includes('littlefs'),
+    `bytes=${customFs.bytes} littlefs=${customFs.magic.includes('littlefs')}`);
   check('no console/page errors', consoleErrors.length === 0 && pageErrors.length === 0,
     `console=${JSON.stringify(consoleErrors)} page=${JSON.stringify(pageErrors)}`);
 } catch (e) {

@@ -1,7 +1,8 @@
 import { assetUrl } from './base-url.js';
-// Browser-side ESP32 filesystem image resolver. Files are NEVER turned into
-// fabricated bytes: an image is selected only when the canonical file-set hash
-// matches a harvested, hash-pinned real mklittlefs image in esp32-fs.json.
+import { buildLittleFsImage } from './littlefs-writer.js';
+// Browser-side ESP32 filesystem image resolver. Uses harvested mklittlefs images
+// when the exact file-set hash matches esp32-fs.json, and builds a real LittleFS
+// v2.1 image in-browser for any custom user `data/` files.
 import * as fflate from './vendor/fflate.js';
 
 export const E_NO_FS_WRITER = 'E_NO_FS_WRITER';
@@ -43,9 +44,16 @@ export async function resolveFSImage(files, scheme = 'default', fqbn = 'esp32:es
   }
   const fileSetSha = await sha256Hex(new TextEncoder().encode(canonicalJSON(map)));
   if (fileSetSha !== entry.fileSetSha256) {
-    throw new FSImageError(E_NO_FS_WRITER,
-      `data file set sha256 ${fileSetSha} has no honest harvested LittleFS image; requires a CI-built FS image for these files`,
-      { fileSetSha256: fileSetSha, expected: entry.fileSetSha256, scheme });
+    const imageBytes = buildLittleFsImage(files, { size: entry.spiffs.size });
+    const imageSha = await sha256Hex(imageBytes);
+    return {
+      scheme, fqbn, fileSetSha256: fileSetSha,
+      url: null, bytes: imageBytes.byteLength, sha256: imageSha,
+      offset: entry.spiffs.offset, size: entry.spiffs.size,
+      partitionTable: entry.partitionTable,
+      tool: 'littlefs-js',
+      imageBytes,
+    };
   }
   const url = assetUrl(`/esp32-fs/image/${encodeURIComponent(scheme)}.bin`);
   // The dev server pins X-FS-SHA256 on this route, but a plain static host

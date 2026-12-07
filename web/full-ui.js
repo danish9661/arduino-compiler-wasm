@@ -22,6 +22,8 @@ import { createEngine } from './src/engine/index.js';
 import { maybeResolveGCCFallback } from './gcc-fallback.js';
 import { resolveFSImage, FSImageError } from './esp32-fs.js';
 import { preprocess, PREPROCESS_GAPS } from './preprocess.js';
+import { resolvePlatformioProject } from './platformio.js';
+import { flashResultViaWebSerial } from './flasher.js';
 import { postBuild, onResult } from './app.js';
 import * as store from './full-storage.js';
 import {
@@ -712,6 +714,7 @@ async function buildConfig() {
   const pre = preprocess(tabs);
   return {
     tabs: JSON.parse(JSON.stringify(tabs)),
+    framework: pre.framework,
     tus: pre.tus,
     asmTus: pre.asmTus,
     preprocessed: pre,
@@ -729,7 +732,7 @@ async function buildConfig() {
     triple: board.boardId === 's3' || board.boardId === 'classic' ? 'xtensa-esp-elf' : 'riscv32-esp-elf',
     arch: board.boardId === 's3' || board.boardId === 'classic' ? 'xtensa-esp-elf' : 'riscv32-esp-elf',
     libs: libSpecs, zips: zipSpecs, gccFallbacks,
-    options, optionTokens, imageConfig, optionLimits, fsImage,
+    options, optionTokens: [...optionTokens, ...pioOptionTokens], imageConfig, optionLimits, fsImage,
     note: board.note, limits: { ...(board.limits ?? {}), ...optionLimits },
     // true = pruned-then-full retry (UI default safety net); false = strict
     // pruned-only, where omitted content fails the build by name. A board whose
@@ -872,6 +875,64 @@ async function runFullBuild() {
   }
 }
 
+let pioOptionTokens = [];
+
+$('pio-file')?.addEventListener('change', () => {
+  if ($('pio-import')) $('pio-import').disabled = !$('pio-file').files?.length;
+});
+
+$('pio-import')?.addEventListener('click', async () => {
+  const file = $('pio-file')?.files?.[0];
+  if (!file) return;
+  try {
+    let iniText = '';
+    const projFiles = [];
+    if (/\.zip$/i.test(file.name)) {
+      const unzipped = fflate.unzipSync(new Uint8Array(await file.arrayBuffer()));
+      const entries = Object.entries(unzipped);
+      const iniEntry = entries.find(([k]) => /(^|\/)platformio\.ini$/i.test(k));
+      if (!iniEntry) throw new Error('ZIP does not contain platformio.ini');
+      const prefix = iniEntry[0].slice(0, iniEntry[0].length - 'platformio.ini'.length);
+      iniText = dec.decode(iniEntry[1]);
+      for (const [k, bytes] of entries) {
+        if (!bytes.length) continue;
+        const rel = prefix && k.startsWith(prefix) ? k.slice(prefix.length) : k;
+        if (rel === 'platformio.ini') continue;
+        if (/^data\//i.test(rel)) projFiles.push({ name: rel, bytes });
+        else if (/\.(ino|cpp|c|h|S|s)$/.test(rel)) projFiles.push({ name: rel, source: dec.decode(bytes) });
+      }
+    } else {
+      iniText = await file.text();
+    }
+    const proj = resolvePlatformioProject({ iniText, files: projFiles });
+    pioOptionTokens = proj.optionTokens ?? [];
+    if ($('fqbn') && boards.some((b) => b.fqbn === proj.fqbn)) {
+      $('fqbn').value = proj.fqbn;
+      await selectBoard(proj.fqbn);
+    }
+    if (proj.tabs.length) {
+      tabs = proj.tabs;
+      activeTab = tabs[0].name;
+      $('source').value = tabs[0].source;
+      renderTabs();
+      await store.putState(`tabs:${board?.fqbn ?? 'default'}`, { tabs, activeTab });
+    }
+    if (proj.libNames.length) {
+      selectedLibs.clear();
+      for (const name of proj.libNames) selectedLibs.add(name);
+      renderLibraries();
+    }
+    if (proj.filesystem?.dataFiles?.length) {
+      fsFiles = proj.filesystem.dataFiles;
+      renderFsFiles();
+    }
+    const warn = proj.warnings.length ? ` (${proj.warnings.join('; ')})` : '';
+    setStatus(`Imported PlatformIO [${proj.env}] → ${proj.fqbn}${warn}`, 'ok');
+  } catch (e) {
+    showNamed({ code: e.code ?? 'E_PIO_IMPORT', message: e.message });
+  }
+});
+
 function jumpToDiagnostic(d) {
   if (!d) return;
   if (d.tab && tabs.some((t) => t.name === d.tab) && activeTab !== d.tab) {
@@ -972,6 +1033,7 @@ function renderResultCompat(result) {
   const fsBytes = result.merged?.fs?.bytesBuffer;
   $('download-fs').disabled = !hasResult || !fsBytes;
   $('download-fs').hidden = !fsBytes;
+  if ($('flash-serial')) $('flash-serial').disabled = !hasResult;
   $('download-status').textContent = hasResult
     ? `${result.artifact.name} · ${result.artifact.size} B${result.packaged ? ` + ${result.packaged.name}` : ''}` : 'no artifact';
 }
@@ -1883,6 +1945,22 @@ export async function initFullUI() {
   $('download-elf').addEventListener('click', () => downloadSingle('elf'));
   $('download-merged').addEventListener('click', () => downloadSingle('merged'));
   $('download-fs').addEventListener('click', () => downloadSingle('fs'));
+  $('flash-serial')?.addEventListener('click', async () => {
+    if (!lastResult?.ok) return;
+    const btn = $('flash-serial');
+    btn.disabled = true;
+    try {
+      setStatus('Connecting to board via Web Serial…', 'busy');
+      const info = await flashResultViaWebSerial(lastResult, (pct, msg) => {
+        setStatus(`${msg} (${pct}%)`, 'busy');
+      });
+      setStatus(`Flashed ${info.bytes} B (${info.family}) via Web Serial`, 'ok');
+    } catch (e) {
+      showNamed({ code: 'E_WEB_SERIAL', message: e.message });
+    } finally {
+      btn.disabled = !lastResult?.ok;
+    }
+  });
 }
 
 if (typeof window !== 'undefined' && location.search.includes('mode=check')) {

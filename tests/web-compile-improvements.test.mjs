@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { preprocess } from '../web/preprocess.js';
 import { checkAvrAssemblyTabs } from '../web/asm-check.js';
 import { parseDiagnostics } from '../web/diagnostics.js';
+import { resolvePlatformioProject } from '../web/platformio.js';
+import { buildLittleFsImage } from '../web/littlefs-writer.js';
+import { parseIntelHex } from '../web/flasher.js';
 
 test('preprocess accepts .S and .s assembly tabs alongside .ino/.cpp/.c/.h', () => {
   const res = preprocess([
@@ -43,6 +46,134 @@ test('preprocess handles multi-line signatures, default arguments, #if guards, a
   assert.ok(res.source.includes('int addScaled(int a, int scale) {'), 'definition strips default arg');
   assert.throws(() => preprocess([{ name: '../bad.ino', source: '' }]), /invalid tab name/);
   assert.throws(() => preprocess([{ name: '/abs.ino', source: '' }]), /invalid tab name/);
+});
+
+test('preprocess switches to sdk framework when only .c/.cpp/.h tabs are present', () => {
+  const picoSdk = preprocess([
+    { name: 'main.c', source: '#include "pico/stdlib.h"\nint main(void) { return 0; }\n' },
+  ]);
+  assert.equal(picoSdk.framework, 'sdk');
+  assert.equal(picoSdk.source, '');
+  assert.deepEqual(picoSdk.tus, ['main.c']);
+
+  const espIdf = preprocess([
+    { name: 'main/main.c', source: '#include "freertos/FreeRTOS.h"\nvoid app_main(void) {}\n' },
+  ]);
+  assert.equal(espIdf.framework, 'sdk');
+  assert.equal(espIdf.source, '');
+  assert.deepEqual(espIdf.tus, ['main/main.c']);
+});
+
+test('resolvePlatformioProject maps Arduino, ESP-IDF, Pico-SDK, and rejects unsupported frameworks', () => {
+  const ini = [
+    '[platformio]',
+    'default_envs = esp32_arduino',
+    '[env:esp32_arduino]',
+    'platform = espressif32',
+    'board = esp32dev',
+    'framework = arduino',
+    'build_flags = -DDEBUG=1 -Os',
+    'lib_deps =',
+    '  adafruit/Adafruit SSD1306@^2.5.7',
+    '  ArduinoJson',
+    '[env:pico_sdk]',
+    'board = pico2w',
+    'framework = picosdk',
+    'extra_scripts = pre:gen.py',
+    '[env:bad_fw]',
+    'board = uno',
+    'framework = zephyr',
+  ].join('\n');
+
+  const ard = resolvePlatformioProject({
+    iniText: ini,
+    files: [{ name: 'src/main.cpp', source: 'void setup(){}\nvoid loop(){}\n' }],
+  });
+  assert.equal(ard.fqbn, 'esp32:esp32:esp32');
+  assert.equal(ard.framework, 'arduino');
+  assert.deepEqual(ard.optionTokens, ['-DDEBUG=1', '-Os']);
+  assert.deepEqual(ard.libNames, ['Adafruit SSD1306', 'ArduinoJson']);
+  assert.deepEqual(ard.warnings, []);
+
+  const pico = resolvePlatformioProject({
+    iniText: ini,
+    env: 'pico_sdk',
+    files: [{ name: 'src/main.c', source: 'int main(void){return 0;}\n' }],
+  });
+  assert.equal(pico.fqbn, 'rp2040:rp2040:rpipico2w');
+  assert.equal(pico.framework, 'sdk');
+  assert.equal(pico.warnings.length, 1);
+  assert.ok(pico.warnings[0].includes('extra_scripts'));
+
+  assert.throws(
+    () => resolvePlatformioProject({ iniText: ini, env: 'bad_fw', files: [] }),
+    /E_PIO_UNSUPPORTED_FRAMEWORK/,
+  );
+
+  const fsIni = [
+    '[env]',
+    'monitor_speed = 115200',
+    '[env:esp32_fs]',
+    'board = esp32-s3-devkitc-1',
+    'framework = espidf',
+    'board_build.filesystem = littlefs',
+    'board_build.partitions = default_8MB.csv',
+    'board_build.f_cpu = 240000000L',
+    'board_build.flash_mode = qio',
+    'board_build.f_flash = 80000000L',
+    'board_upload.flash_size = 8MB',
+    'upload_speed = 921600',
+    'build_flags = -DENABLE_WIFI -Os',
+    'build_unflags = -Os',
+    'lib_deps = ArduinoJson, FastLED',
+    'lib_ignore = FastLED',
+  ].join('\n');
+
+  const fsProj = resolvePlatformioProject({
+    iniText: fsIni,
+    files: [
+      { name: 'src/main.c', source: 'void app_main(void){}\n' },
+      { name: 'data/index.html', source: '<h1>Hello</h1>' },
+    ],
+  });
+  assert.equal(fsProj.fqbn, 'esp32:esp32:esp32s3');
+  assert.equal(fsProj.framework, 'sdk');
+  assert.deepEqual(fsProj.optionTokens, ['-DENABLE_WIFI']);
+  assert.deepEqual(fsProj.libNames, ['ArduinoJson']);
+  assert.equal(fsProj.monitorSpeed, 115200);
+  assert.equal(fsProj.uploadSpeed, 921600);
+  assert.deepEqual(fsProj.boardOptions, {
+    PartitionScheme: 'default_8MB',
+    CPUFreq: '240',
+    FlashMode: 'qio',
+    FlashFreq: '80',
+    FlashSize: '8MB',
+  });
+  assert.equal(fsProj.filesystem.type, 'littlefs');
+  assert.equal(fsProj.filesystem.scheme, 'default_8MB');
+  assert.equal(fsProj.filesystem.dataFiles.length, 1);
+  assert.equal(fsProj.filesystem.dataFiles[0].name, 'index.html');
+});
+
+test('buildLittleFsImage produces valid LittleFS v2.1 superblock and file entries', () => {
+  const img = buildLittleFsImage([
+    { name: 'config.json', bytes: new TextEncoder().encode('{"ok":true}') },
+    { name: 'big.bin', bytes: new Uint8Array(2048).fill(0xab) },
+  ], { size: 0x10000, blockSize: 4096 });
+  assert.equal(img.length, 0x10000);
+  // Superblock magic "littlefs" appears in block 0 and block 1
+  const block0 = new TextDecoder('latin1').decode(img.subarray(0, 64));
+  const block1 = new TextDecoder('latin1').decode(img.subarray(4096, 4096 + 64));
+  assert.ok(block0.includes('littlefs'));
+  assert.ok(block1.includes('littlefs'));
+  // Large file written to block 2
+  assert.equal(img[2 * 4096], 0xab);
+});
+
+test('parseIntelHex decodes AVR Intel HEX records', () => {
+  const hex = ':040000000C94340044\n:00000001FF\n';
+  const bin = parseIntelHex(hex);
+  assert.deepEqual(Array.from(bin), [0x0c, 0x94, 0x34, 0x00]);
 });
 
 test('checkAvrAssemblyTabs catches out-of-range AVR operands and accepts valid ones', () => {

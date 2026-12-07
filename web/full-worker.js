@@ -1172,10 +1172,16 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
             .replace(/\b_iram_start\b/g, '_vector_table');
           return newLit + newVec;
         }
+      ).replace(
+        'KEEP (*(EXCLUDE_FILE (*crtend.* *crtbegin.*) .init_array))',
+        'KEEP (*(EXCLUDE_FILE (*crtend.* *crtbegin.*) .init_array SORT(.init_array.*)))',
       );
       if (patched !== secText) {
         state.files.set('/lnk/sections.ld', new TextEncoder().encode(patched));
       }
+      const finiDiscard = new TextEncoder().encode('SECTIONS { /DISCARD/ : { *(.fini_array .fini_array.*) } }\n');
+      state.files.set('/lnk/classic-fini-discard.ld', finiDiscard);
+      linkArgv.push('-T', '/lnk/classic-fini-discard.ld');
     }
   }
   if (cfg.arch === 'xtensa-esp-elf') {
@@ -1219,9 +1225,14 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
   const extra = [];
   let fsInfo = null;
   if (cfg.fsImage) {
-    const resp = await fetch(cfg.fsImage.url);
-    if (!resp.ok) throw new Error(`E_NO_FS_WRITER: FS image fetch failed HTTP ${resp.status}`);
-    const fsBytes = new Uint8Array(await resp.arrayBuffer());
+    let fsBytes;
+    if (cfg.fsImage.imageBytes) {
+      fsBytes = new Uint8Array(cfg.fsImage.imageBytes);
+    } else {
+      const resp = await fetch(cfg.fsImage.url);
+      if (!resp.ok) throw new Error(`E_NO_FS_WRITER: FS image fetch failed HTTP ${resp.status}`);
+      fsBytes = new Uint8Array(await resp.arrayBuffer());
+    }
     if (await ctx.sha256Hex(fsBytes) !== cfg.fsImage.sha256 || fsBytes.length !== cfg.fsImage.bytes) {
       throw new Error('E_NO_FS_WRITER: harvested FS image hash/size mismatch');
     }

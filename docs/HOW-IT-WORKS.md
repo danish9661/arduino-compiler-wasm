@@ -279,6 +279,17 @@ buttons' artifacts and recomputes their size/SHA-256. Every downloaded artifact 
 to a real successful build — there is no prebuilt fallback silently substituted for a
 failed compile.
 
+## 11. Bare-SDK Mode (`pico-sdk` / `ESP-IDF`), Nested Tabs & Caching
+
+- **Bare-SDK mode (`framework: 'sdk'`):** When a project has only `.c`/`.cpp`/`.h`/`.S`/`.s` tabs (no `.ino` tab), `web/preprocess.js` skips `#include <Arduino.h>` injection and `web/full-worker.js` compiles directly against the vendor SDK and its own built-in libraries already packed inside the core pack:
+  - **RP2040 / RP2350 (`pico-sdk`):** Accepts `int main(void)` and omits Arduino's `main.cpp.o`, giving direct access to `pico-sdk`'s own libraries (`pico/stdlib.h`, `hardware/gpio.h`, `hardware/i2c.h`, `hardware/spi.h`, `hardware/pwm.h`, `pico/cyw43_arch.h`, `lwip/*`, `btstack/*`).
+  - **ESP32 (`ESP-IDF`):** Accepts `void app_main(void)` ahead of `/obj/core.a`, giving direct access to ESP-IDF's own component libraries (`freertos/*`, `driver/*`, `esp_wifi.h`, `esp_http_client.h`, `nvs_flash.h`, `esp_log.h`, `mbedtls/*`, `lwip/*`).
+  - **STM32 (`CMSIS / HAL`):** Accepts `int main(void)` directly against ST CMSIS / STM32Cube HAL inside the STM32 core pack.
+  - Packed `dist/pack100/` libraries and uploaded `.zip` libraries can still be linked in SDK mode.
+- **PlatformIO (`platformio.ini`) support:** `web/platformio.js` (`parsePlatformioIni`, `resolvePlatformioProject`) maps `[env]` / `[env:*]` settings (`extends`, `board`, `framework = arduino | espidf | picosdk | stm32cube`, `build_flags`, `build_unflags`, `lib_deps`, `lib_ignore`, `board_build.filesystem`, `board_build.partitions`, `board_build.f_cpu`, `board_build.flash_mode`, `board_build.f_flash`, `board_upload.flash_size`, `monitor_speed`, `upload_speed`), `data/` filesystem firmware files, and nested `src/` / `include/` files to our 15 FQBNs, Arduino/SDK mode, board options, and packed library names. Custom Python `extra_scripts` are skipped with a warning, and non-packed frameworks (`zephyr`, `mbed`) are refused with `E_PIO_UNSUPPORTED_FRAMEWORK`.
+- **`.ino` preprocessor parity & nested paths:** `web/preprocess.js` supports multi-line function signatures, default arguments, `#if`/`#ifdef`/`#endif`-guarded prototypes, `.S`/`.s` assembly tabs (with AVR operand pre-checks in `web/asm-check.js`), and relative subdirectory tab paths (e.g. `src/motor.cpp`, `src/motor.h`).
+- **Per-file `.o` caching & clickable diagnostics:** `web/full-worker.js` persists compiled user `.o` objects across reloads in the browser Cache API (`openhw-user-obj-v1`) and attaches structured `diagnostics` (`web/diagnostics.js`) so the UI can jump directly to `file:line:col`.
+
 ## Honesty rules
 
 These rules are enforced in code and gates, not just prose:

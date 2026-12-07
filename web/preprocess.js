@@ -217,6 +217,18 @@ export function preprocess(tabs) {
   const rest = list.filter((t) => t !== main).slice().sort((a, b) => a.name.localeCompare(b.name));
   const ordered = [main, ...rest];
   const inoTabs = ordered.filter((t) => /\.ino$/i.test(t.name));
+  if (!inoTabs.length) {
+    const headerNames = ordered.filter((t) => /\.h$/i.test(t.name)).map((t) => t.name);
+    return {
+      framework: 'sdk',
+      source: '',
+      order: ordered.map((t) => t.name),
+      headers: headerNames,
+      tus: ordered.filter((t) => /\.(cpp|c)$/i.test(t.name)).map((t) => t.name),
+      asmTus: ordered.filter((t) => /\.(S|s)$/.test(t.name)).map((t) => t.name),
+      gaps: [...PREPROCESS_GAPS],
+    };
+  }
   const { protoLines, rewritten } = extractInoPrototypesAndRewrite(inoTabs);
 
   const blocks = ['#include <Arduino.h>'];
@@ -234,6 +246,7 @@ export function preprocess(tabs) {
     blocks.push(text);
   }
   return {
+    framework: 'arduino',
     source: blocks.join('\n') + '\n',
     order: ordered.map((t) => t.name),
     headers: headerNames,
