@@ -6,7 +6,7 @@ Family `avr`, FQBN `arduino:avr:uno`, core `arduino:avr@1.8.8`. All commands in 
 
 ## What worked
 
-1. Real GCC core rebuilt with `-fno-lto` via `--build-property` only: reference `core.a` 347852 B (LTO IR), no-LTO `core.a` 485448 B (plain objects).
+1. Real GCC core rebuilt with `-fno-lto` via `--build-property` only: reference `core.a` 347868 B (LTO IR), no-LTO `core.a` 485448 B (plain objects).
 2. Sketch compiled by **clang version 21.1.8** with `-target avr -mmcu=atmega328p` from harvested flags; 0 errors. Object: 5388 B (sha256 `146a6852ceb38176b96e117c3646a16ae79f7d4d37473a6032fafbf22634f8a2`).
 3. **LLD 23.1.1** linked the clang object with GCC `core.a` + GCC `libgcc/libc/libm/libatmega328p`; 0 strong unresolved symbols (the one weak `serialEvent()` is also present in the GCC reference); `llvm-objcopy -O ihex` produced a valid Intel hex. Needed: LLD-compatible copy of `avr5.xn` and debug-stripped pack copies.
 4. Independent cross-check: the same clang object also links through **avr-gcc** with the no-LTO core; text sizes match LLD exactly (2688 B).

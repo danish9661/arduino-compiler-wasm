@@ -1,6 +1,6 @@
 # ESP32 in-browser compile — web/ static bench
 
-Generated 2026-12-07T18:22:28.807Z · `node web/test-esp32-browser.mjs` · Chrome `/usr/bin/google-chrome` via playwright-core.
+Generated 2026-12-08T06:41:07.728Z · `node web/test-esp32-browser.mjs` · Chrome `/usr/bin/google-chrome` via playwright-core.
 Dev server spawned by the test; `/api/health` confirmed the hash-pinned reference files.
 
 ## Honesty banner
@@ -48,18 +48,18 @@ the browser.
 
 | Run | Worker time | Wall time (incl. UI round-trip) |
 |---|---|---|
-| ESP32 classic cold (11.1 MB pruned pack + VFS + compile + link) | 3695 ms | 4285 ms |
-| ESP32 classic unchanged (0 compiles) | 3695 ms | 930 ms |
-| ESP32 classic edit + Run | 1469 ms | 1980 ms |
-| ESP32-C3 cold (22.9 MB header-only pruned pack, module cached) | 6188 ms | 6783 ms |
-| ESP32-S3 cold (18.6 MB header-only pruned pack, module cached) | 4343 ms | 4957 ms |
-| ESP32-C6 cold (23.6 MB header-only pruned pack, module cached) | 6129 ms | 6669 ms |
+| ESP32 classic cold (11.1 MB pruned pack + VFS + compile + link) | 3454 ms | 4058 ms |
+| ESP32 classic unchanged (0 compiles) | 3454 ms | 901 ms |
+| ESP32 classic edit + Run | 1467 ms | 2489 ms |
+| ESP32-C3 cold (22.9 MB header-only pruned pack, module cached) | 4995 ms | 5985 ms |
+| ESP32-S3 cold (18.6 MB header-only pruned pack, module cached) | 3767 ms | 4605 ms |
+| ESP32-C6 cold (23.6 MB header-only pruned pack, module cached) | 5131 ms | 5947 ms |
 
-Cold classic breakdown: clang.wasm download 447 ms,
-`WebAssembly.compileStreaming` 152 ms;
-VFS 286 files in 90 ms.
-Pack verification: esp32-esp32-esp32-pruned 1861 ms · x32-sysroot 411 ms · classic-overlay 359 ms · esp32-ledc-overlay 129 ms.
-Step times: clang (ESP32 plan) → sketch.o 960 ms · ld.lld (ESP32 plan) → app.elf 649 ms · esp-image: 0xE9 app + merged (selected options) 0 ms.
+Cold classic breakdown: clang.wasm download 345 ms,
+`WebAssembly.compileStreaming` 156 ms;
+VFS 286 files in 118 ms.
+Pack verification: esp32-esp32-esp32-pruned 1567 ms · x32-sysroot 386 ms · classic-overlay 321 ms · esp32-ledc-overlay 319 ms.
+Step times: clang (ESP32 plan) → sketch.o 1012 ms · ld.lld (ESP32 plan) → app.elf 650 ms · esp-image: 0xE9 app + merged (selected options) 0 ms.
 
 ## Artifacts
 
@@ -80,26 +80,26 @@ Step times: clang (ESP32 plan) → sketch.o 960 ms · ld.lld (ESP32 plan) → ap
 | PASS | honest provenance banner (no L2 / no ready) | Reference artifact: clang.wasm sha 7546c54c07c3… served from our hash-pinned clang-v3 mirror —
     NOT our build; LLVM/C |
 | PASS | ESP32 classic + C3/S3/C6 FQBNs present | esp32:esp32:esp32 \| esp32:esp32:esp32s3 \| esp32:esp32:esp32c3 \| esp32:esp32:esp32c6 |
-| PASS | ESP32 classic produces a real Xtensa ELF | 12691716 B · `dfc8629a2cabef1577084a905f69924c9841f55424eaa0083b597a41d5337d7f` · machine 94<br>merged 4194304 B · `c7ca3cb6760eb859854b9ed42d2f6faaee20a855717a15e1fcd9638d60342fcb` · app.bin `00c761b844c4c9fb0ccbd85021ff568a1e7e63d6688e4780ef1357e8be4d44cc`, 3695 ms worker / 4285 ms wall |
+| PASS | ESP32 classic produces a real Xtensa ELF | 12691716 B · `dfc8629a2cabef1577084a905f69924c9841f55424eaa0083b597a41d5337d7f` · machine 94<br>merged 4194304 B · `c7ca3cb6760eb859854b9ed42d2f6faaee20a855717a15e1fcd9638d60342fcb` · app.bin `00c761b844c4c9fb0ccbd85021ff568a1e7e63d6688e4780ef1357e8be4d44cc`, 3454 ms worker / 4058 ms wall |
 | PASS | cold build fetched clang.wasm exactly once | 1 request(s) |
 | PASS | cold build fetched the pruned classic core pack once, no full pack | pruned=1 full=0 fallback=false |
-| PASS | compile + link steps both exited 0 with exact argv | clang (ESP32 plan) → sketch.o: exit 0 (960 ms) · ld.lld (ESP32 plan) → app.elf: exit 0 (649 ms) · esp-image: 0xE9 app + merged (selected options): exit 0 (0 ms) |
+| PASS | compile + link steps both exited 0 with exact argv | clang (ESP32 plan) → sketch.o: exit 0 (1012 ms) · ld.lld (ESP32 plan) → app.elf: exit 0 (650 ms) · esp-image: 0xE9 app + merged (selected options): exit 0 (0 ms) |
 | PASS | classic ELF is the real core-pack link (297 resolved archives) | resolved 323/588 archives · 382+1157+2+1 files |
 | PASS | honest provenance note (real packs; no engine / L2 / ready) | Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. |
 | PASS | classic 0xE9 app image + 4 MB merged.bin produced from pack blobs | 4194304 B merged sha c7ca3cb6760eb859… · app.bin 305408 B sha 00c761b844c4c9fb… · 0x1000 25024 B, 0x8000 3072 B, 0xe000 8192 B, 0x10000 305408 B |
-| PASS | unchanged ESP32 source = 0 compile steps | 3695 ms worker / 930 ms wall |
+| PASS | unchanged ESP32 source = 0 compile steps | 3454 ms worker / 901 ms wall |
 | PASS | warm ESP32 run fetches no wasm or packs | wasm=1 packs=4 |
-| PASS | edit + Run recompiles to a new ELF | 1469 ms worker / 1980 ms wall · new sha d8518bc715bf… |
+| PASS | edit + Run recompiles to a new ELF | 1467 ms worker / 2489 ms wall · new sha d8518bc715bf… |
 | PASS | edit + Run issues no clang.wasm request | 1 wasm request(s) |
-| PASS | ESP32-C3 produces a real RISC-V ELF, byte-identical to the full pack | 10940368 B · `47a9a4f72c61aba2f57735733339da6114c9f1be822946dd1ab480f37c39c034` · machine 243<br>merged 4194304 B · `a0e00bd33891bec910f9c460e4d5c71d67807a29cdc5638185c9d7116296431a` · app.bin `1905a7dd0210751617e9c6c012bbd4cc486137636e33d140b0a21f6dffdbc5d0`, 6188 ms worker / 6783 ms wall |
+| PASS | ESP32-C3 produces a real RISC-V ELF, byte-identical to the full pack | 10940368 B · `47a9a4f72c61aba2f57735733339da6114c9f1be822946dd1ab480f37c39c034` · machine 243<br>merged 4194304 B · `a0e00bd33891bec910f9c460e4d5c71d67807a29cdc5638185c9d7116296431a` · app.bin `1905a7dd0210751617e9c6c012bbd4cc486137636e33d140b0a21f6dffdbc5d0`, 4995 ms worker / 5985 ms wall |
 | PASS | ESP32-C3 reused the cached clang.wasm module | 1 wasm request(s) |
 | PASS | ESP32-C3 loaded its pruned core pack once, no full pack, no fallback | pruned=1 full=0 fallback=false |
 | PASS | ESP32-C3 0xE9 app image + merged.bin produced (bootloader @0x0) | 4194304 B merged sha a0e00bd33891bec9… · 0x0 19520 B, 0x8000 3072 B, 0xe000 8192 B, 0x10000 341776 B |
-| PASS | ESP32-S3 produces a real XTENSA ELF, byte-identical to the full pack | 8480188 B · `103d002cd4ae522a7bb967cd3676d1d1298243b4e655f7d673b7cf3f3cd19960` · machine 94<br>merged 4194304 B · `0f9565299e09d515e25070e6948702d9ff84f4896ac55d501561e3b863deec4a` · app.bin `505140b6c6bf43ae502311503f99f5ef19ab697fb995cf99f530d94876b3d21b`, 4343 ms worker / 4957 ms wall |
+| PASS | ESP32-S3 produces a real XTENSA ELF, byte-identical to the full pack | 8480188 B · `103d002cd4ae522a7bb967cd3676d1d1298243b4e655f7d673b7cf3f3cd19960` · machine 94<br>merged 4194304 B · `0f9565299e09d515e25070e6948702d9ff84f4896ac55d501561e3b863deec4a` · app.bin `505140b6c6bf43ae502311503f99f5ef19ab697fb995cf99f530d94876b3d21b`, 3767 ms worker / 4605 ms wall |
 | PASS | ESP32-S3 reused the cached clang.wasm module | 1 wasm request(s) |
 | PASS | ESP32-S3 loaded its pruned core pack once, no full pack, no fallback | pruned=1 full=0 fallback=false |
 | PASS | ESP32-S3 0xE9 app image + merged.bin produced (bootloader @0x0) | 4194304 B merged sha 0f9565299e09d515… · 0x0 19984 B, 0x8000 3072 B, 0xe000 8192 B, 0x10000 334256 B |
-| PASS | ESP32-C6 produces a real RISC-V ELF, byte-identical to the full pack | 11145936 B · `03815df752ac3069cde1beeaf1bbf9940425b9cba830ba591e9c4fb96d13588b` · machine 243<br>merged 4194304 B · `86f7da02e06a5bf101e63930a1dcad2ea4eb7e21d84cc18f1b26a10fb055e377` · app.bin `0f3510b530eb2641cdf3980920019ef371683f8941319ea6807b57d6abc788a6`, 6129 ms worker / 6669 ms wall |
+| PASS | ESP32-C6 produces a real RISC-V ELF, byte-identical to the full pack | 11145936 B · `03815df752ac3069cde1beeaf1bbf9940425b9cba830ba591e9c4fb96d13588b` · machine 243<br>merged 4194304 B · `86f7da02e06a5bf101e63930a1dcad2ea4eb7e21d84cc18f1b26a10fb055e377` · app.bin `0f3510b530eb2641cdf3980920019ef371683f8941319ea6807b57d6abc788a6`, 5131 ms worker / 5947 ms wall |
 | PASS | ESP32-C6 reused the cached clang.wasm module | 1 wasm request(s) |
 | PASS | ESP32-C6 loaded its pruned core pack once, no full pack, no fallback | pruned=1 full=0 fallback=false |
 | PASS | ESP32-C6 0xE9 app image + merged.bin produced (bootloader @0x0) | 4194304 B merged sha 86f7da02e06a5bf1… · 0x0 20976 B, 0x8000 3072 B, 0xe000 8192 B, 0x10000 320128 B |

@@ -1,6 +1,6 @@
 # GCC-only fallback UI acceptance
 
-Generated 2026-12-07T16:07:17.541Z.
+Generated 2026-12-08T06:41:48.147Z.
 
 Real FastLED@3.10.10 source from read-only main; CI GCC pack `dist/gcc-fallback/FastLED@3.10.10@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br` (9,233,067 B, sha `f6e75dea357c7b292e90bd2b600293896336465a010134c1e5cb086843e3b7f3`).
 No GCC-in-browser, no L2, no ready claim.

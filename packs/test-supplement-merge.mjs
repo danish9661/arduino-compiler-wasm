@@ -29,8 +29,12 @@ function sh(argv) {
 }
 
 const packs = findPacks(path.join(ROOT, 'dist/packs'));
-const basePath = packs.find(p => p.includes('/pruned/') && !p.includes('/supplement/'));
 const deltaPath = packs.find(p => p.includes('/supplement/') && p.includes('/delta/'));
+// Base = the pruned pack the delta was built against (by recorded sha), not
+// the first pruned pack in discovery order (other families sort earlier now).
+const deltaMeta0 = deltaPath ? deserializePack(fs.readFileSync(deltaPath)).meta : null;
+const basePath = packs.find(p => p.includes('/pruned/') && !p.includes('/supplement/')
+  && (!deltaMeta0?.basePackSha256 || sha256(fs.readFileSync(p)) === deltaMeta0.basePackSha256));
 if (!basePath || !deltaPath) { console.error('collected base/delta packs missing'); process.exit(2); }
 const baseBuf = fs.readFileSync(basePath), deltaBuf = fs.readFileSync(deltaPath);
 const base = deserializePack(baseBuf), delta = deserializePack(deltaBuf);

@@ -4,6 +4,14 @@ export class BoardError extends Error {
   constructor(code: string, message: string, detail?: Record<string, unknown>);
 }
 
+export interface PackLayerDescriptor {
+  role: string;
+  key: string | null;
+  repoPath: string | null;
+  bytes: number | null;
+  sha256: string | null;
+}
+
 export interface CorePackDescriptor {
   kind: 'core' | 'pruned';
   key: string;
@@ -15,6 +23,8 @@ export interface CorePackDescriptor {
   sha256: string | null;
   flagsHash: string | null;
   coreVersion: string | null;
+  /** Shared family layers this (delta) pack mounts beneath itself; [] when unlayered. */
+  layers: PackLayerDescriptor[];
 }
 
 export interface BoardDescriptor {

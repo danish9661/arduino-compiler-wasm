@@ -1,6 +1,6 @@
 # STM32F1 Blue Pill in the browser
 
-Generated 2026-12-07T17:48:30.961Z · `node test-stm32-browser.mjs` · Chrome `/usr/bin/google-chrome` + playwright-core.
+Generated 2026-12-08T06:40:24.965Z · `node test-stm32-browser.mjs` · Chrome `/usr/bin/google-chrome` + playwright-core.
 
 ## Banner / provenance
 
@@ -23,9 +23,9 @@ contract was enforced in the worker (absolute host paths refuse the build).
 
 | Run | Worker time | Wall time |
 |---|---|---|
-| cold (1 clang.wasm fetch + 1 pack + header overlay, compile + link) | 2155 ms | 2286 ms |
-| warm (unchanged → 0 compile steps) | 2155 ms | 281 ms |
-| edit (`BLINK_INTERVAL_MS` 250 → 260) | 613 ms | 704 ms |
+| cold (1 clang.wasm fetch + 1 pack + header overlay, compile + link) | 1913 ms | 2072 ms |
+| warm (unchanged → 0 compile steps) | 1913 ms | 260 ms |
+| edit (`BLINK_INTERVAL_MS` 250 → 260) | 517 ms | 671 ms |
 
 Cold ELF: **159084 bytes**, sha256
 `7170d24c1429dc6584c1098ae9f5cbb127fab1c98c4c08b1dd58d93ffd659647`, magic `7f454c46`.
@@ -42,13 +42,13 @@ warning; the ELF is kept and **no .bin is claimed**.
 | PASS | health verifies reference toolchain + F1 pack | F1 sha 8ed712155571… |
 | PASS | honest banner |  |
 | PASS | F1 canary sketch loaded |  |
-| PASS | STM32F1 ELF built in browser from real pack | 159084 B · sha 7170d24c1429… · 2155 ms worker / 2286 ms wall |
+| PASS | STM32F1 ELF built in browser from real pack | 159084 B · sha 7170d24c1429… · 1913 ms worker / 2072 ms wall |
 | PASS | one clang.wasm fetch, one F1 core pack (pruned-first), one sysroot on cold | wasm=1 pack=1 sysroot=1 |
-| PASS | plan steps ran verbatim via argv[0] dispatch | sketch (plan.json):0 767ms \| link (plan.json):0 61ms \| js packager → f1.bin:0 0ms |
+| PASS | plan steps ran verbatim via argv[0] dispatch | sketch (plan.json):0 736ms \| link (plan.json):0 53ms \| js packager → f1.bin:0 0ms |
 | PASS | no invented ABI flags (plan argv only) |  |
 | PASS | wasm llvm-objcopy replaced by JS section-scoped binary writer | js packager → f1.bin · 12920 B sha 33c08b3c1ea8… |
-| PASS | unchanged F1 firmware = 0 compile steps, 0 requests | 2155 ms worker / 281 ms wall |
-| PASS | edit + Run recompiles with new ELF | 613 ms worker / 704 ms wall · sha 5fd401aa2b2f… |
+| PASS | unchanged F1 firmware = 0 compile steps, 0 requests | 1913 ms worker / 260 ms wall |
+| PASS | edit + Run recompiles with new ELF | 517 ms worker / 671 ms wall · sha 5fd401aa2b2f… |
 | PASS | screenshot saved | /tmp/opencode/frontend-stm32.png |
 | PASS | failed build shows exact stderr and drops old artifact | In file included from <built-in>:472: \| <command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-r |
 | PASS | no browser console or page errors | console=[] page=[] |

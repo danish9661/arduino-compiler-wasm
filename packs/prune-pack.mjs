@@ -22,7 +22,7 @@ import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
-  deserializePack, serializePack, verifyPackBuffer, fileHashes, planBytes, canonicalJSON,
+  deserializePack, loadLayeredPackFile, serializePack, verifyPackBuffer, fileHashes, planBytes, canonicalJSON,
   sha256 as sha256Hex,
 } from './pack-format.mjs';
 
@@ -62,7 +62,7 @@ export function augmentSysroot(files, headerSourcePack = DEFAULT_IN) {
   // header/archive sourcing for one signature; only reachability-kept files
   // are shipped. No silent fallback to shipping the full pack itself.
   if (headerSourcePack && fs.existsSync(headerSourcePack)) {
-    const src = payloadFiles(deserializePack(fs.readFileSync(headerSourcePack)));
+    const src = payloadFiles(loadLayeredPackFile(headerSourcePack));
     for (const [k, v] of Object.entries(src)) {
       if (k.startsWith('include/') && !out[k]) { out[k] = v; added.push(k); }
       else if (k.endsWith('.a')) out[k] = v; // full archive -> trimmed by reachability below
@@ -191,7 +191,7 @@ export function prunePack({ inPack = DEFAULT_IN, sketch = DEFAULT_SKETCH, map = 
   carryOmitted = true, extraFiles = {}, headerSourcePack = DEFAULT_IN, extraMaps = [],
   forceExclude = [], forceInclude = {} } = {}) {
   const original = fs.readFileSync(inPack);
-  const unpacked = deserializePack(original);
+  const unpacked = loadLayeredPackFile(inPack);
   const { meta: oldMeta } = unpacked;
   const plan = planOverride || unpacked.plan;
   const files = payloadFiles(unpacked);
@@ -326,7 +326,7 @@ export function prunePack({ inPack = DEFAULT_IN, sketch = DEFAULT_SKETCH, map = 
         prunedBytes: buf.length,
         savedBytes: original.length - buf.length,
         savedPct: +(((original.length - buf.length) / original.length) * 100).toFixed(2),
-        rawOriginal: deserializePack(original).files,
+        rawOriginal: unpacked.files,
         reachableHeaders: reachable.size,
         keptHeaders: meta.counts.headers,
         pulledCoreMembers: coreWanted.size,
@@ -348,7 +348,7 @@ export function provePack({ packBuf, filesOverride, planOverride, workDir, sketc
   materialize(files, workDir);
   // Tar carries no empty directories; recreate every -I/-isystem root from
   // the plan so the in-memory VFS matches the browser layout.
-  for (const inc of plan.includes) {
+  for (const inc of [...(plan.includes ?? []), ...(plan.includeDirs ?? [])]) {
     const rel = inc.startsWith('-I/') ? inc.slice(3) : inc.startsWith('/') ? inc : null;
     if (rel) fs.mkdirSync(path.join(workDir, rel), { recursive: true });
   }
@@ -535,7 +535,7 @@ export function pruneForSketch({ sketchFile, basePack = DEFAULT_OUT, mode = 'del
     const libObjs = compileLibraryObjects(found.resolved, tmp);
     Object.assign(extraFiles, libObjs.extraFiles);
     const baseBuf = fs.readFileSync(basePack);
-    const baseUnpacked = deserializePack(baseBuf);
+    const baseUnpacked = loadLayeredPackFile(basePack);
     const plan = {
       ...baseUnpacked.plan,
       includes: [...baseUnpacked.plan.includes, ...extraIncludes],
@@ -545,7 +545,7 @@ export function pruneForSketch({ sketchFile, basePack = DEFAULT_OUT, mode = 'del
     // Build ONE sketch-specific link map against the accepted full pack so the
     // archive split knows which extra members this sketch needs. This is a
     // build input only: the full pack is never shipped as the supplement.
-    const fullUnpacked = deserializePack(fs.readFileSync(DEFAULT_IN));
+    const fullUnpacked = loadLayeredPackFile(DEFAULT_IN);
     const fullProofPlan = {
       ...fullUnpacked.plan,
       includes: [...fullUnpacked.plan.includes, ...extraIncludes],

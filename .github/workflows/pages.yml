@@ -166,6 +166,10 @@ jobs:
             const p = byKey.get(key);
             if (!p) throw new Error(`pages-unpublished: ${key} is not in board-runtime.json`);
             if (p.kind === 'pruned') throw new Error(`pages-unpublished: refusing to drop pruned pack ${key}`);
+            // p.path is the board DELTA path for layered packs; family layers
+            // under packs/family/ may be referenced by published boards and
+            // must never be deleted by this policy step.
+            if (p.path.includes('packs/family/')) throw new Error(`pages-unpublished: refusing to drop family layer ${key}`);
             const dest = path.join('site/packs/main', p.path);
             if (!fs.existsSync(dest)) throw new Error(`pages-unpublished: expected ${dest}`);
             fs.rmSync(dest);

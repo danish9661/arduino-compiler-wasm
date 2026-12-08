@@ -175,9 +175,14 @@ export function verifyPackBuffer(buf, { expectedFlagsHash } = {}) {
   catch (e) { return { ok: false, errors: ['unpack: ' + e.message] }; }
   const { meta, plan, files } = unpacked;
 
-  if (meta.schema !== PACK_SCHEMA) errors.push(`meta.schema ${meta.schema} != ${PACK_SCHEMA}`);
+  // Layered board packs (family-header dedup): meta.schema 2 + meta.layers[],
+  // plan stays schema 1. Layer packs themselves are ordinary schema-1 packs
+  // with kind "family"/"subfamily" and a non-executable empty plan.
+  if (!(meta.schema === PACK_SCHEMA || (meta.schema === 2 && Array.isArray(meta.layers)))) {
+    errors.push(`meta.schema ${meta.schema} != ${PACK_SCHEMA}`);
+  }
   if (plan.schema !== PACK_SCHEMA) errors.push(`plan.schema ${plan.schema} != ${PACK_SCHEMA}`);
-  if (meta.kind !== 'core' && meta.kind !== 'lib') errors.push(`meta.kind invalid: ${meta.kind}`);
+  if (!['core', 'lib', 'family', 'subfamily'].includes(meta.kind)) errors.push(`meta.kind invalid: ${meta.kind}`);
   if (!meta.files || typeof meta.files !== 'object') errors.push('meta.files missing');
 
   // 1. Recompute every sha256. meta.json is self-referential, so its hash is
@@ -243,6 +248,93 @@ export function assertAvailableArchiveMember(meta, archive, member) {
     throw new OmittedPackFileError(`${archive}(${member})`, 'archive member');
   }
   return true;
+}
+
+/**
+ * Verify a layered board pack set (family-header dedup): the delta and every
+ * layer must verify standalone, layer path sets must be pairwise disjoint
+ * (meta.json excluded), and — when `sourceFiles` (the pre-dedup pack's files
+ * map) is given — the mounted union must be member-for-member identical:
+ * same path set, same sha256 per path. This is the migration proof.
+ */
+export function verifyLayeredPack(deltaBuf, layerBufs = [], { sourceFiles } = {}) {
+  const errors = [];
+  const dv = verifyPackBuffer(deltaBuf);
+  if (!dv.ok) errors.push(...dv.errors.map((e) => `delta: ${e}`));
+  const seen = new Map(); // path -> {label, bytes}
+  const claim = (buf, label) => {
+    let files;
+    try { files = deserializePack(buf).files; }
+    catch (e) { errors.push(`${label}: unpack: ${e.message}`); return; }
+    for (const [p, bytes] of Object.entries(files)) {
+      if (p === 'meta.json') continue;
+      // Every physical pack carries its own plan.json: the delta's is the
+      // mounted view's plan, layer plans are empty placeholders. Exempt
+      // layer plan.json from disjointness (the delta claim comes first).
+      if (p === 'plan.json' && label !== 'delta') continue;
+      if (seen.has(p)) errors.push(`layer overlap: ${p} in ${seen.get(p).label} and ${label}`);
+      else seen.set(p, { label, bytes });
+    }
+  };
+  claim(deltaBuf, 'delta');
+  layerBufs.forEach((b, i) => {
+    const lv = verifyPackBuffer(b);
+    if (!lv.ok) errors.push(...lv.errors.map((e) => `layer[${i}]: ${e}`));
+    claim(b, `layer[${i}]`);
+  });
+  if (sourceFiles) {
+    const want = Object.keys(sourceFiles).filter((p) => p !== 'meta.json').sort();
+    const got = [...seen.keys()].sort();
+    if (JSON.stringify(want) !== JSON.stringify(got)) {
+      errors.push(`mounted union path set differs from source pack (missing=${want.filter((p) => !seen.has(p)).slice(0, 3).join(',')} extra=${got.filter((p) => !(p in sourceFiles)).slice(0, 3).join(',')})`);
+    } else {
+      for (const p of want) {
+        if (sha256(seen.get(p).bytes) !== sha256(sourceFiles[p])) errors.push(`mounted union bytes differ: ${p}`);
+      }
+    }
+  }
+  return { ok: errors.length === 0, errors, files: seen.size };
+}
+
+/**
+ * Mount a layered pack set from already-deserialized parts: layer files in
+ * `meta.layers` order, then the delta's (delta wins for plan.json; every
+ * other path must be disjoint — an overlap is a hard error, not a shadow).
+ * `resolveLayerBuf(repoPath)` returns the layer pack's bytes.
+ */
+export function mountLayeredFiles(deserialized, resolveLayerBuf) {
+  const { meta, files } = deserialized;
+  if (!Array.isArray(meta?.layers) || !meta.layers.length) return files;
+  const merged = {};
+  const claim = (partial, label) => {
+    for (const [p, bytes] of Object.entries(partial)) {
+      if (p === 'meta.json') continue;
+      if (p === 'plan.json' && label !== 'delta') continue;
+      if (Object.hasOwn(merged, p)) throw new Error(`layered mount: ${p} in both ${label} and an earlier layer`);
+      merged[p] = bytes;
+    }
+  };
+  for (const layer of meta.layers) {
+    const buf = resolveLayerBuf(layer.repoPath);
+    if (!buf) throw new Error(`layered mount: cannot resolve layer ${layer.repoPath}`);
+    claim(deserializePack(buf).files, layer.key ?? layer.repoPath);
+  }
+  claim(files, 'delta');
+  return merged;
+}
+
+/** Load a pack file and, for layered (meta.schema 2) packs, its mounted view. */
+export function loadLayeredPackFile(filePath) {
+  const buf = fs.readFileSync(filePath);
+  const unpacked = deserializePack(buf);
+  if (!Array.isArray(unpacked.meta?.layers) || !unpacked.meta.layers.length) return { ...unpacked, buf };
+  const distIdx = filePath.indexOf(`${path.sep}dist${path.sep}`);
+  const repoRoot = distIdx >= 0 ? filePath.slice(0, distIdx) : path.dirname(filePath);
+  const files = mountLayeredFiles(unpacked, (repoPath) => {
+    const p = path.join(repoRoot, repoPath);
+    return fs.existsSync(p) ? fs.readFileSync(p) : null;
+  });
+  return { meta: unpacked.meta, plan: unpacked.plan, files, buf };
 }
 
 /** Find packs under a directory (recursive), no network. */

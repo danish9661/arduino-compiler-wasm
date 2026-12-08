@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-08T06:42:06.074Z",
+  "pass": 9,
+  "total": 10,
+  "results": [
+    {
+      "name": "web-bigfirmware",
+      "command": "cd web && node test-bigfirmware.mjs",
+      "exit": 0,
+      "tail": "PASS  RP2040 edit + Run recompiles — 597 ms worker / 877 ms wall · new sha 961e238cab4a…\nPASS  no browser console or page errors — console=[] page=[]\n\n20/20 passed; BIGFIRMWARE.md written; screenshot /tmp/opencode/frontend-big.png"
+    },
+    {
+      "name": "web-stm32-browser",
+      "command": "cd web && node test-stm32-browser.mjs",
+      "exit": 0,
+      "tail": "PASS  failed build shows exact stderr and drops old artifact — In file included from <built-in>:472: | <command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-r\nPASS  no browser console or page errors — console=[] page=[]\n\n13/13 passed; STM32-BROWSER.md written; screenshot /tmp/opencode/frontend-stm32.png"
+    },
+    {
+      "name": "web-board-options",
+      "command": "cd web && node test-board-options.mjs",
+      "exit": 0,
+      "tail": "PASS  RP2040 Flash Size token appears in harvested argv — value=2097152_65536 token=-DPICO_FLASH_SIZE_BYTES=2097152\nPASS  no console or page errors — console=[] page=[]\n\n33/33 passed; report /home/danish1075/Pictures/wasm-compiler/web/BOARD-OPTIONS-REPORT.json"
+    },
+    {
+      "name": "web-full-ui",
+      "command": "cd web && node test-full-ui.mjs",
+      "exit": 0,
+      "tail": "(node:47986) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/danish1075/Pictures/wasm-compiler/web/vendor/fflate.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /home/danish1075/Pictures/wasm-compiler/web/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "web-esp32-browser",
+      "command": "cd web && node test-esp32-browser.mjs",
+      "exit": 0,
+      "tail": "(node:48230) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/danish1075/Pictures/wasm-compiler/web/toolchain.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /home/danish1075/Pictures/wasm-compiler/web/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "web-zip-tier",
+      "command": "cd web && node test-zip-upload.mjs",
+      "exit": 1,
+      "tail": "  OK   include.tgz: 1111224 B sha=0298d7c98220\n\n\n2/3 passed; report /home/danish1075/Pictures/wasm-compiler/web/zip-tier-report.json"
+    },
+    {
+      "name": "web-gcc-fallback-ui",
+      "command": "cd web && node test-gcc-fallback-ui.mjs",
+      "exit": 0,
+      "tail": "PASS  exact catalog clang stderr rendered verbatim, no artifact — 67356 B stderr · status FAILED · GCC_SOURCE_MISMATCH\nPASS  no console or page errors — console=[] page=[]\n\n8/8 passed"
+    },
+    {
+      "name": "web-elf-package",
+      "command": "cd web && node test-elf-package.mjs",
+      "exit": 0,
+      "tail": "PASS  failed build drops firmware AND packaged artifacts — E_MISSING_ARDUINO_ENTRYPOINTS: this board firmware needs void setup() and void loop() in the sketch. Use an example, or add both functions (a freestanding C function is only valid in the minimal compiler-bench mode).\nPASS  no console/page errors — console=[] page=[]\n\n10/10 passed; report /home/danish1075/Pictures/wasm-compiler/web/ELF-PACKAGE-REPORT.json"
+    },
+    {
+      "name": "web-multifile",
+      "command": "cd web && node test-multifile.mjs",
+      "exit": 0,
+      "tail": "(node:49478) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/danish1075/Pictures/wasm-compiler/web/vendor/fflate.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /home/danish1075/Pictures/wasm-compiler/web/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "web-esp32-fs",
+      "command": "cd web && node test-esp32-fs.mjs",
+      "exit": 0,
+      "tail": "PASS  custom user data/ files build a real in-browser LittleFS image — bytes=1503232 littlefs=true\nPASS  no console/page errors — console=[] page=[]\n\n8/8 passed; report /home/danish1075/Pictures/wasm-compiler/web/ESP32-FS-REPORT.json"
+    }
+  ]
+}

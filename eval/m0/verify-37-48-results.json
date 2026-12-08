@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-08T06:40:12.627Z",
+  "pass": 12,
+  "total": 12,
+  "results": [
+    {
+      "name": "esp32-plan",
+      "command": "node packs/test-esp32-plan.mjs",
+      "exit": 0,
+      "tail": "PASS clang compile using plan argv — exit=0\nPASS plan defines reproduce GCC core symbol — _ZN14HardwareSerial5beginEmmaabmh == _ZN14HardwareSerial5beginEmmaabmh\n\nALL PASS — plan: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/plan.json"
+    },
+    {
+      "name": "esp32-family-hook",
+      "command": "node packs/test-esp32-family-hook.mjs",
+      "exit": 0,
+      "tail": "PASS verify pack esp32:esp32:esp32c6 — 3998 files, 34379287 B\nPASS pack esp32:esp32:esp32c6 contains transformed script + boot + syslibs\n\nALL PASS — esp32 family hook (no L1/L2 claim)"
+    },
+    {
+      "name": "esp32-golden",
+      "command": "node packs/test-esp32-golden.mjs",
+      "exit": 0,
+      "tail": "PASS esp32c3: rejects fake L2 evidence — none\nPASS esp32c3: all artifact hashes recomputed OK\n\nALL PASS — golden identity vectors (worktree path fix, no L1/L2 claim)"
+    },
+    {
+      "name": "esp32-fallback",
+      "command": "node packs/test-esp32-fallback.mjs",
+      "exit": 0,
+      "tail": "PASS no prebuilt fails loudly with the key — NO_PREBUILT\nPASS FAKE_PASS guard works\n\nALL PASS — fallback reference (no L1/L2 claim)"
+    },
+    {
+      "name": "esp32-linker-scripts",
+      "command": "node packs/test-esp32-linker-scripts.mjs",
+      "exit": 0,
+      "tail": "  - The gap between .eh_frame and .flash.tdata must not exist to produce the final bin image.\n  - The gap between .flash.tdata and .flash.tbss must not exist to produce the final bin image.\n\nALL PASS — syntax-level script checks only. No full link or L1/L2 claim."
+    },
+    {
+      "name": "esp32-image",
+      "command": "node packs/test-esp-image.mjs /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/build/reference /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/image",
+      "exit": 0,
+      "tail": "PASS negative: missing provenance hash refused (exit=1)\nPASS valid artifacts unchanged after negative tests\n\nALL PASS — outputs in /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/image"
+    },
+    {
+      "name": "esp32-aggregate",
+      "command": "node packs/test-esp32-all.mjs",
+      "exit": 0,
+      "tail": "PASS c6-seam: exit=0 duration=1.6s\nPASS final-decision: exit=0 duration=0.1s (SKIP)\n\n13/13 suites PASS — report: /home/danish1075/Pictures/wasm-compiler/eval/m0/esp32/all-tests-worktree.json"
+    },
+    {
+      "name": "runtime-prototype",
+      "command": "node --test --experimental-strip-types src/compile/test-plan.mjs src/compile/test-pack.mjs src/compile/test-cache.mjs src/compile/test-diagnostics.mjs",
+      "exit": 0,
+      "tail": "# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 410.68666"
+    },
+    {
+      "name": "toolchain-host",
+      "command": "node --test eval/wasi-host/test.mjs eval/wasi-host/test-errno.mjs toolchain/test-prune-bundle.mjs toolchain/test-verify-published.mjs",
+      "exit": 0,
+      "tail": "# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 458.619949"
+    },
+    {
+      "name": "l2-harness-gate",
+      "command": "node eval/run.mjs --self-test",
+      "exit": 0,
+      "tail": "PASS  all pending sketches have a stated reason\nPASS  ADC override is scoped to stm32; avr/adc stays pending\n\nself-test: all checks passed (synthetic fixtures; no L2 claim)"
+    },
+    {
+      "name": "bench-protocol-dry-run",
+      "command": "node eval/bench-first-run.mjs --dry-run",
+      "exit": 0,
+      "tail": "  - no OpenHW-studio-frontend repo in this worktree (no app to serve)\n  - engine adapter is a stub (ADAPTER_PRESENT=false): no runner to execute artifacts\nstructure complete: 9/9 protocol markers present\nno timing numbers, no sha256, and no benchmark verdict are emitted in this mode"
+    },
+    {
+      "name": "web-browser",
+      "command": "cd web && node test-browser.mjs",
+      "exit": 0,
+      "tail": "PASS  failed build shows exact stderr and drops the old artifact\nPASS  no browser console or page errors — console=[] page=[]\n\n20/20 passed; TEST.md written; screenshot /tmp/opencode/frontend.png"
+    }
+  ]
+}

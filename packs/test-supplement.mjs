@@ -24,8 +24,13 @@ function test(name, fn) {
 }
 
 const packs = findPacks(path.join(ROOT, 'dist/packs'));
-const basePath = packs.find(p => p.includes('/pruned/') && !p.includes('/supplement/'));
 const supp = packs.filter(p => p.includes('/supplement/'));
+// The base is whichever pruned pack the supplements were built against —
+// match by the recorded basePackSha256, not by discovery order (other
+// families' pruned packs now sort earlier alphabetically).
+const suppMeta = supp.length ? deserializePack(fs.readFileSync(supp[0])).meta : null;
+const basePath = packs.find(p => p.includes('/pruned/') && !p.includes('/supplement/')
+  && (!suppMeta?.basePackSha256 || sha256(fs.readFileSync(p)) === suppMeta.basePackSha256));
 const fullPath = supp.find(p => p.includes('/full/'));
 const deltaPath = supp.find(p => p.includes('/delta/'));
 if (!basePath || !fullPath || !deltaPath) {

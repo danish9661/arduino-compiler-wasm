@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-08T06:34:54.413Z",
+  "pass": 9,
+  "total": 12,
+  "results": [
+    {
+      "name": "avr-library-store",
+      "command": "node packs/test-library-store.mjs",
+      "exit": 0,
+      "tail": "PASS CLI verify exits 0\nPASS CLI get prints a pack path\n\n14/14 cases passed; wrote eval/m0/avr/library-store-test.json"
+    },
+    {
+      "name": "avr-top50-store",
+      "command": "node packs/test-top50-store.mjs",
+      "exit": 0,
+      "tail": "PASS CLI verify exits 0\nPASS CLI list prints the top50 ledger\n\n18/18 cases passed; statuses {\"packed\":41,\"installable-not-packed\":8,\"not-applicable-to-family\":1}"
+    },
+    {
+      "name": "stm32-library-store",
+      "command": "node --test packs/test-stm32-library-store.mjs",
+      "exit": 0,
+      "tail": "# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 164.467951"
+    },
+    {
+      "name": "avr-aggregate",
+      "command": "node packs/test-avr-all.mjs",
+      "exit": 0,
+      "tail": "PASS release-gate-cli   exit=0 1/1 marker\n\n10/10 suites passed; 77/77 checks; 799 packs verified\nwrote eval/m0/avr/all-tests.json"
+    },
+    {
+      "name": "rp2040-prune",
+      "command": "node packs/test-prune-pack.mjs",
+      "exit": 0,
+      "tail": "PASS  omitted object produces a named error\nPASS  pruned pack verifies offline with the shared verifier\n\n7 tests passed"
+    },
+    {
+      "name": "rp2040-supplement",
+      "command": "node packs/test-supplement.mjs",
+      "exit": 1,
+      "tail": "    at file:///home/danish1075/Pictures/wasm-compiler/packs/test-supplement.mjs:92:1\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)"
+    },
+    {
+      "name": "rp2040-supplement-merge",
+      "command": "node packs/test-supplement-merge.mjs",
+      "exit": 1,
+      "tail": "    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\n\nNode.js v22.22.2"
+    },
+    {
+      "name": "rp2040-family-all",
+      "command": "node packs/test-family-all.mjs",
+      "exit": 1,
+      "tail": "+ actual - expected\n\n+ '9d6d01cea431377b63c7ea21c688d2d2e77506dccf4c6b7a9b349972b972375c'\n- '3441ed74653d8360a2a9fce015f99e1976f629c767e96cb0d243579d6e4bbf07'"
+    },
+    {
+      "name": "rp2040-library-store",
+      "command": "node packs/test-rp2040-library-store.mjs",
+      "exit": 0,
+      "tail": "PASS  tampered stored pack is refused, not silently used\nPASS  prewarm refuses a non-library / corrupt pack\n\n7 tests passed (offline store; no runtime server)"
+    },
+    {
+      "name": "rp2040-top50-store",
+      "command": "node packs/test-top50-store-rp2040.mjs",
+      "exit": 0,
+      "tail": "PASS  offline store verify passes and prewarmed entries match packed rows\nPASS  committed report matches a fresh derivation\n\n6 tests passed; top50=/home/danish1075/Pictures/wasm-compiler/data/top-50-libraries.rp2040.json; counts={\"packed\":4,\"installable-not-packed\":34,\"not-applicable-to-family\":12} (no L2, no fabricated packs)"
+    },
+    {
+      "name": "rp2040-deterministic",
+      "command": "node packs/test-rp2040-deterministic.mjs",
+      "exit": 0,
+      "tail": "      sketch.ino.uf2     5a12acef99184168a77c3f595c6f2d1b6adee2b268967b501903940bdf170b5f  (660480 B)\nPASS  pico-w: DWARF no longer contains the absolute build path\n\n8 tests passed, 0 failed (native arduino-cli; no WASM/engine/L2)"
+    },
+    {
+      "name": "esp32-deterministic",
+      "command": "node packs/test-esp32-deterministic.mjs",
+      "exit": 0,
+      "tail": "PASS no fake level claim in report\nPASS ready stays false by omission (no ready:true anywhere)\n\n27/27 checks PASS"
+    }
+  ]
+}

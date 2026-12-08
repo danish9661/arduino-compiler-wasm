@@ -654,9 +654,37 @@ export function getPack(spec, onProgress = () => {}) {
         verifyMs: Math.round(verifyMs),
       },
     };
+    // Layered packs (family-header dedup): fetch each layer through this same
+    // verified pipeline (own packCache entry per layer URL), then merge into
+    // one mounted view. Path sets must be disjoint — a collision is a hard
+    // error naming both layers, never a silent shadow.
+    if (Array.isArray(spec.layers) && spec.layers.length) {
+      const layerResults = await Promise.all(spec.layers.map((layer) => getPack({
+        name: layer.key, key: layer.key, sha256: layer.sha256, bytes: layer.bytes,
+        url: layer.url ?? assetUrl(`/packs/main/${String(layer.repoPath).split('/').map(encodeURIComponent).join('/')}`),
+      }, onProgress)));
+      const merged = new Map();
+      const claim = (files, label) => {
+        for (const [p, bytes] of files) {
+          if (p === 'meta.json' && label !== 'delta') continue;
+          if (p === 'plan.json' && label !== 'delta') continue;
+          if (merged.has(p)) throw new Error(`layered pack overlap: ${p} in ${label} and an earlier layer (${spec.name ?? spec.key})`);
+          merged.set(p, bytes);
+        }
+      };
+      layerResults.forEach((lr, i) => claim(lr.files, spec.layers[i].key ?? `layer[${i}]`));
+      claim(verified.files, 'delta');
+      verified.files = merged;
+      verified.stats.files = merged.size;
+      verified.stats.bytes = [...merged.values()].reduce((n, b) => n + b.byteLength, 0);
+      verified.stats.layers = layerResults.map((lr, i) => ({
+        key: spec.layers[i].key, files: lr.stats.files, bytes: lr.stats.bytes, sha256: spec.layers[i].sha256,
+      }));
+      verified.stats.ms = Math.round(performance.now() - t0);
+    }
     onProgress({
       phase: 'pack',
-      detail: `${verified.stats.name}: ${tar.size} files verified in ${verified.stats.ms} ms`,
+      detail: `${verified.stats.name}: ${verified.stats.files} files verified in ${verified.stats.ms} ms`,
       percent: 40,
     });
     return verified;

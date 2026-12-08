@@ -99,6 +99,9 @@ try {
   page.on('pageerror', e => pageErrors.push(e.message));
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#zip-file');
+  // initFullUI binds the ZIP change handler near the end of its async init;
+  // using the file input before boards load loses the change event (race).
+  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
   check('UI loads with honest provenance banner',
     /NOT our build/.test(await page.textContent('#banner')) && /no L2 verification/i.test(await page.textContent('#banner')),
     'no L2 / no ready claim');

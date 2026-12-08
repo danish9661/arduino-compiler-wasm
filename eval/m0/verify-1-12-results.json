@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-08T06:31:41.444Z",
+  "pass": 12,
+  "total": 12,
+  "results": [
+    {
+      "name": "pack-format",
+      "command": "node packs/test-pack-format.mjs",
+      "exit": 0,
+      "tail": "PASS  plan object declarations must match real obj members\nPASS  verify.mjs CLI exit codes\n\n12 tests passed"
+    },
+    {
+      "name": "families",
+      "command": "node packs/test-families.mjs",
+      "exit": 0,
+      "tail": "PASS  unsupported pico2 W is named, not silently harvested\nPASS  build-cores.mjs refuses an unimplemented family without writing a pack\n\n7 tests passed"
+    },
+    {
+      "name": "packs-verify",
+      "command": "node packs/verify.mjs dist/packs",
+      "exit": 0,
+      "tail": "PASS dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipicow/390fb53f/pack.tar.br  files=877 bytes=11435546 flagsHash=390fb53ff0fc…\nPASS dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br  files=981 bytes=2263519 flagsHash=5509950b606e…\nPASS dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F411RE/7cea09935768/pack.tar.br  files=1008 bytes=2482822 flagsHash=7cea09935768…\nverify: 799/799 packs OK"
+    },
+    {
+      "name": "avr-progmemo",
+      "command": "node packs/test-avr-progmemo.mjs",
+      "exit": 0,
+      "tail": "PASS upstream still unchanged after recompile\ntemp artifacts: /tmp/opencode/avr-progmemo-test-qHgL4y\n\n12/12 checks passed"
+    },
+    {
+      "name": "avr-linker-script",
+      "command": "node packs/test-avr-linker-script.mjs",
+      "exit": 0,
+      "tail": "PASS report keeps L2 pending\ntemp artifacts: /tmp/opencode/avr-ldscript-test-zp4HKg\n\n15/15 checks passed"
+    },
+    {
+      "name": "avr-family-hook",
+      "command": "node packs/test-avr-family-hook.mjs",
+      "exit": 0,
+      "tail": "PASS upstream avr5.xn unchanged\npack: ../../../../tmp/opencode/avr-family-hook-test-UQaauy/cores/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br (950205 B, sha c4c2bd78accec627…)\n\n17/17 checks passed"
+    },
+    {
+      "name": "avr-pack-determinism",
+      "command": "node packs/test-avr-pack-determinism.mjs",
+      "exit": 0,
+      "tail": "PASS upstream avr5.xn unchanged\ncanonical pack sha256: c4c2bd78accec627fb0082d5b1fc318448e7c33d0d5888e29b05492fa73ad224 (950205 B)\n\n14/14 checks passed"
+    },
+    {
+      "name": "avr-catalog",
+      "command": "node packs/test-catalog.mjs",
+      "exit": 0,
+      "tail": "PASS unknown library is SKIPped with a named reason — SKIP DefinitelyNotAnInstalledLibrary: not installed in arduino:avr@1.8.8 (no src/ tree at ../../.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/DefinitelyNotAnInstalledLibrary/src); no pack written and no flags guessed\nPASS skip path wrote no fake pack\n\n41/41 checks passed"
+    },
+    {
+      "name": "avr-library-resolve",
+      "command": "node packs/test-library-resolve.mjs",
+      "exit": 0,
+      "tail": "PASS github tier not silently skipped — library tier not implemented: github:owner/repo@deadbeef (GitHub-SHA tier is a named stub)\nPASS zip tier not silently skipped — library tier not implemented: zip:sha256:abc (zip-upload tier is a named stub)\n\n14/14 cases passed; wrote eval/m0/avr/library-resolve.json"
+    },
+    {
+      "name": "avr-golden",
+      "command": "node packs/test-golden-avr.mjs",
+      "exit": 0,
+      "tail": "PASS uno/lib-wire: RAM/flash recomputed\nPASS uno/lib-wire: hex bytes match sha256.json\n\n146/146 checks passed; wrote eval/m0/avr/golden-test.json"
+    },
+    {
+      "name": "avr-evidence-check",
+      "command": "node packs/test-avr-evidence-check.mjs",
+      "exit": 0,
+      "tail": "PASS invalid telemetry named, no verdict\nPASS empty-needle fixture has no needle assertions\n\n10/10 cases passed; wrote eval/m0/avr/evidence-check.json"
+    },
+    {
+      "name": "avr-release-gate",
+      "command": "node packs/test-avr-release-gate.mjs",
+      "exit": 0,
+      "tail": "PASS forged audit still reports ready:false\nPASS second forged-ready run still refused\n\n9/9 cases passed; wrote eval/m0/avr/release-gate-test.json"
+    }
+  ]
+}

@@ -5,6 +5,8 @@
   "family": "rp2040",
   "level": "L1",
   "l2Claimed": false,
+  "lldVersion": "LLD 19.0.1 (compatible with GNU linkers)",
+  "linkerScriptTransform": "none",
   "target": "thumbv6m-none-eabi",
   "abiFlags": [
     "-march=armv6-m",
@@ -18,21 +20,21 @@
     "-Os"
   ],
   "source": {
-    "corePack": "/tmp/opencode/wasm-m0/rp2040/dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br",
-    "corePackBytes": 15158388,
-    "corePackSha256": "ebdb26e3f2210e67502b03aff3343491d074e2b5d2873bc0a501d2b4264018b3",
-    "flagsHash": "eda4c5910afee1ddd1bd2058b213206f681b70f4b0f556cd8531c0ef140bfba7",
-    "prunedPack": "/tmp/opencode/wasm-m0/rp2040/dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br",
-    "prunedPackBytes": 2086198,
-    "prunedPackSha256": "ce67141f33adee6b45cb5bcfd62b1710792fda68c7593539d83f6e44b5e3faa0",
-    "referenceElf": "/tmp/opencode/wasm-m0/rp2040/dist/packs/.work/rp2040-rp2040-rpipicow/build/canary.ino.elf",
-    "referenceMap": "/tmp/opencode/wasm-m0/rp2040/dist/packs/.work/rp2040-rp2040-rpipicow/build/canary.ino.map",
-    "referenceSketch": "/tmp/opencode/wasm-m0/rp2040/dist/packs/.work/rp2040-rp2040-rpipicow/build/sketch/canary.ino.cpp"
+    "corePack": "/home/danish1075/Pictures/wasm-compiler/dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipicow/390fb53f/pack.tar.br",
+    "corePackBytes": 17721397,
+    "corePackSha256": "5a14e1f0e860e10cdc5f375c649e7c72e81317efcc542156cfa21fed60f6891e",
+    "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
+    "prunedPack": "/home/danish1075/Pictures/wasm-compiler/dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipicow/390fb53f/pack.tar.br",
+    "prunedPackBytes": 11435546,
+    "prunedPackSha256": "6569f11bbf738aa66b7fddbc3165b8638136f507a9516f41944b37e8d6c177a8",
+    "referenceElf": "/home/danish1075/Pictures/wasm-compiler/dist/packs/.work/rp2040-rp2040-rpipicow/build/canary.ino.elf",
+    "referenceMap": "/home/danish1075/Pictures/wasm-compiler/dist/packs/.work/rp2040-rp2040-rpipicow/build/canary.ino.map",
+    "referenceSketch": "/home/danish1075/Pictures/wasm-compiler/dist/packs/.work/rp2040-rp2040-rpipicow/build/sketch/canary.ino.cpp"
   },
   "candidate": {
-    "elf": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/boards/pico-w/candidate/app.elf",
-    "sha256": "538aec27380ae90876a3668714a21496a28e3e086c0cb977402108a33318a63e",
-    "map": "/tmp/opencode/wasm-m0/rp2040/eval/m0/rp2040/boards/pico-w/candidate/app.map",
+    "elf": "/home/danish1075/Pictures/wasm-compiler/eval/m0/rp2040/boards/pico-w/candidate/app.elf",
+    "sha256": "7e4bcc278fbed66e7a4ad4d512d685f8ba003ad804ab4ad7f3a39a8c3a1ce043",
+    "map": "/home/danish1075/Pictures/wasm-compiler/eval/m0/rp2040/boards/pico-w/candidate/app.map",
     "arm": true,
     "softFloat": true
   },
@@ -46,19 +48,19 @@
       "ram": 69596
     },
     "candidate": {
-      "text": 82340,
-      "data": 4896,
-      "bss": 64344,
-      "rodata": 230336,
-      "flash": 312948,
-      "ram": 69432
+      "text": 113684,
+      "data": 5168,
+      "bss": 80756,
+      "rodata": 265176,
+      "flash": 379132,
+      "ram": 86116
     },
     "deltasPct": {
-      "text": -0.0437,
-      "data": -2.7027,
-      "bss": -0.0435,
-      "flash": -0.0256,
-      "ram": -0.2356
+      "text": 38.0062,
+      "data": 2.7027,
+      "bss": 25.4521,
+      "flash": 21.1176,
+      "ram": 23.737
     }
   },
   "unresolved": {
@@ -67,12 +69,12 @@
   },
   "gate": {
     "unresolvedZero": true,
-    "textWithinMinus10Plus25": true,
-    "ramWithinPlusMinus10": true,
+    "textWithinMinus10Plus25": false,
+    "ramWithinPlusMinus10": false,
     "elfValid": true
   },
   "notes": [
     "L1 build seam only; no serial/telemetry was captured, so L2 is UNVERIFIED."
   ],
-  "l1VerifiedLocally": true
+  "l1VerifiedLocally": false
 }

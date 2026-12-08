@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "family": "avr",
-  "ranAt": "2026-12-02T12:56:14.165Z",
+  "ranAt": "2026-12-08T06:32:51.758Z",
   "overall": "pass",
   "suites": 10,
   "suitesPassed": 10,
   "totals": {
     "checks": 77,
     "checksPossible": 77,
-    "packsVerified": 330
+    "packsVerified": 799
   },
   "l2": "not_claimed (fixtures only, no engine in this lane)",
   "results": [
@@ -23,7 +23,7 @@
       "evidence": [
         "PASS report verdict reflects verified fix — L1 pass + progmem fix verified",
         "PASS upstream still unchanged after recompile",
-        "temp artifacts: /tmp/opencode/avr-progmemo-test-gei8Ne",
+        "temp artifacts: /tmp/opencode/avr-progmemo-test-ULf1Ad",
         "12/12 checks passed"
       ]
     },
@@ -38,7 +38,7 @@
       "evidence": [
         "PASS report marks B2 fixed in pack-local script copy",
         "PASS report keeps L2 pending",
-        "temp artifacts: /tmp/opencode/avr-ldscript-test-Z2Fjuo",
+        "temp artifacts: /tmp/opencode/avr-ldscript-test-vfvSUh",
         "15/15 checks passed"
       ]
     },
@@ -53,7 +53,7 @@
       "evidence": [
         "PASS upstream pgmspace.h unchanged",
         "PASS upstream avr5.xn unchanged",
-        "pack: ../../../../tmp/opencode/avr-family-hook-test-sDuYAy/cores/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br (950205 B, sha c4c2bd78accec627…)",
+        "pack: ../../../../tmp/opencode/avr-family-hook-test-6f9AYx/cores/avr/1.8.8/arduino-avr-uno/c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br (950205 B, sha c4c2bd78accec627…)",
         "17/17 checks passed"
       ]
     },
@@ -76,15 +76,15 @@
       "name": "pack-verify",
       "command": "node packs/verify.mjs dist/packs",
       "exitCode": 0,
-      "passed": 330,
-      "total": 330,
+      "passed": 799,
+      "total": 799,
       "kind": "packs",
       "ok": true,
       "evidence": [
-        "PASS dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/supplement/rp2040/608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035/7ce963048446/full/pack.tar.br  files=1113 bytes=2907069 flagsHash=608479fd51c4…",
-        "PASS dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br  files=1114 bytes=2962688 flagsHash=b29d72771a85…",
-        "PASS dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br  files=1112 bytes=3002336 flagsHash=eda4c5910afe…",
-        "verify: 330/330 packs OK"
+        "PASS dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipicow/390fb53f/pack.tar.br  files=877 bytes=11435546 flagsHash=390fb53ff0fc…",
+        "PASS dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br  files=981 bytes=2263519 flagsHash=5509950b606e…",
+        "PASS dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F411RE/7cea09935768/pack.tar.br  files=1008 bytes=2482822 flagsHash=7cea09935768…",
+        "verify: 799/799 packs OK"
       ]
     },
     {
@@ -141,7 +141,7 @@
       "kind": "checks",
       "ok": true,
       "evidence": [
-        "PASS forged ready refused with named reason — REFUSE: ready=true found without L1+L2 serial/needle reports: ../../../../tmp/opencode/avr-ready-forgery-hONlcN/ready.json",
+        "PASS forged ready refused with named reason — REFUSE: ready=true found without L1+L2 serial/needle reports: ../../../../tmp/opencode/avr-ready-forgery-44q8U9/ready.json",
         "PASS forged audit still reports ready:false",
         "PASS second forged-ready run still refused",
         "9/9 cases passed; wrote eval/m0/avr/release-gate-test.json"

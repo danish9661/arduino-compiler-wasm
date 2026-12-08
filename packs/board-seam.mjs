@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { deserializePack, findPacks, sha256 } from './pack-format.mjs';
+import { deserializePack, loadLayeredPackFile, findPacks, sha256 } from './pack-format.mjs';
 import { augmentSysroot, payloadFiles, provePack } from './prune-pack.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -143,7 +143,7 @@ if (!fs.existsSync(refElf) || !fs.existsSync(sketchCpp)) {
   process.exit(2);
 }
 const fullBuf = fs.readFileSync(fullPath), prunedBuf = fs.readFileSync(prunedPath);
-const unpacked = deserializePack(prunedBuf);
+const unpacked = loadLayeredPackFile(prunedPath);
 const files = augmentSysroot(payloadFiles(unpacked), null).files; // no full-pack archive fallback
 const tmp = fs.mkdtempSync(path.join('/tmp/opencode', `seam-${board}-`));
 const label = argvOpts.label || 'lld19';

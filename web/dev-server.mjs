@@ -136,6 +136,13 @@ for (const b of FQBN_REGISTRY.fqbns) {
   if (b.corePack?.repoPath) {
     MAIN_PACKS.set(relPackPath(b.corePack.repoPath), { bytes: b.corePack.bytes, sha256: b.corePack.sha256, name: b.fqbn });
   }
+  // Family-header dedup layers (corePack.layers + board-runtime pruned packs'
+  // layers) are served through the same /packs/main/ route with hash checks.
+  for (const layer of b.corePack?.layers ?? []) {
+    if (layer?.repoPath) {
+      MAIN_PACKS.set(relPackPath(layer.repoPath), { bytes: layer.bytes, sha256: layer.sha256, name: layer.key ?? b.fqbn });
+    }
+  }
   const manifestPath = path.join(MAIN, b.libraryManifest);
   if (fs.existsSync(manifestPath)) {
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
@@ -150,6 +157,18 @@ for (const b of FQBN_REGISTRY.fqbns) {
     }
   }
 }
+try {
+  const runtime = JSON.parse(fs.readFileSync(path.join(WEB, 'board-runtime.json'), 'utf8'));
+  for (const b of runtime.boards ?? []) {
+    for (const p of b.packs ?? []) {
+      for (const layer of p.layers ?? []) {
+        if (layer?.repoPath) {
+          MAIN_PACKS.set(relPackPath(layer.repoPath), { bytes: layer.bytes, sha256: layer.sha256, name: layer.key ?? p.key });
+        }
+      }
+    }
+  }
+} catch { /* board-runtime is optional for layer registration */ }
 let storeIndex = null;
 function packEntry(key) {
   if (!storeIndex) {

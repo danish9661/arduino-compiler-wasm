@@ -4,7 +4,7 @@
   "measured": true,
   "level": "L1",
   "l2Claimed": false,
-  "referenceLog": "/tmp/opencode/wasm-m0/rp2040/dist/packs/.work/rp2040-rp2040-rpipicow/arduino-cli.log",
+  "referenceLog": "/home/danish1075/Pictures/wasm-compiler/dist/packs/.work/rp2040-rp2040-rpipicow/arduino-cli.log",
   "referenceRoots": {
     "u": [
       "__pre_init_first_per_core_initializer",
@@ -570,7 +570,7 @@
       "libbearssl.a",
       "libc.a",
       "libgcc.a",
-      "liblwip.a",
+      "liblwip-bt.a",
       "libm.a",
       "libpico.a",
       "libstdc++.a"
@@ -580,11 +580,13 @@
     "u": [],
     "wrap": [],
     "directObjects": [],
-    "archives": []
+    "archives": [
+      "liblwip.a"
+    ]
   },
   "pulledSectionDiff": {
     "onlyInReference": {
-      "count": 97,
+      "count": 98,
       "names": [
         ".ARM.attributes",
         ".boot2",
@@ -614,9 +616,18 @@
       ]
     },
     "onlyInCandidate": {
-      "count": 138,
+      "count": 603,
       "names": [
         "_GLOBAL__sub_D_rp2040",
+        "_ZL15__bluetooth_tlv",
+        "_ZL20pico_flash_bank_readPvimPhm",
+        "_ZL21pico_flash_bank_erasePvi",
+        "_ZL21pico_flash_bank_writePvimPKhm",
+        "_ZL24pico_flash_bank_get_sizePv",
+        "_ZL28pico_flash_bank_instance_obj",
+        "_ZL29pico_flash_bank_get_alignmentPv",
+        "_ZN6_MFIFO13idleOtherCoreEv",
+        "_ZN6_MFIFO15resumeOtherCoreEv",
         "_ZN7arduino6StringD1Ev",
         "_ZN7arduino6StringD2Ev",
         "__Thumbv6MABSLongThunk___gnu_thumb1_case_uqi",
@@ -627,20 +638,11 @@
         "__Thumbv6MABSLongThunk_e15_is_bulkin_ep",
         "__Thumbv6MABSLongThunk_e15_is_critical_frame_period",
         "__Thumbv6MABSLongThunk_flash_do_cmd_cs",
+        "__Thumbv6MABSLongThunk_flash_range_erase",
+        "__Thumbv6MABSLongThunk_flash_range_program",
+        "__Thumbv6MABSLongThunk_hard_assertion_failure",
         "__Thumbv6MABSLongThunk_hw_endpoint_start_next_buffer",
-        "__Thumbv6MABSLongThunk_interrupts",
-        "__Thumbv6MABSLongThunk_multicore_fifo_pop_blocking",
-        "__Thumbv6MABSLongThunk_mutex_enter_blocking",
-        "__Thumbv6MABSLongThunk_mutex_enter_timeout_ms",
-        "__Thumbv6MABSLongThunk_mutex_exit",
-        "__Thumbv6MABSLongThunk_mutex_try_enter",
-        "__Thumbv6MABSLongThunk_noInterrupts",
-        "__Thumbv6MABSLongThunk_panic",
-        "__Thumbv6MABSLongThunk_recursive_mutex_enter_blocking",
-        "__Thumbv6MABSLongThunk_recursive_mutex_exit",
-        "__Thumbv6MABSLongThunk_recursive_mutex_try_enter",
-        "__Thumbv6MABSLongThunk_reset_non_control_endpoints",
-        "__Thumbv6MABSLongThunk_rp2040_chip_version"
+        "__Thumbv6MABSLongThunk_interrupts"
       ]
     },
     "relocated": {
