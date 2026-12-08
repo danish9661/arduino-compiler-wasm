@@ -4,18 +4,16 @@
 // clang.wasm here is the hash-pinned REFERENCE toolchain, NOT our build.
 // No L2 verdict, no family-ready claim: an ELF is a compile artifact only.
 import { WASIHost, createWasiImports, WasiExitError } from './wasi.js';
+import { runTool, PREOPENS } from './run-tool.js';
 import {
   TOOLCHAIN, BIG_AVR, BIG_RP2040, STM32_F1, ESP32,
   getModule, getFs, getPack, getStm32Sysroot, getAuxPack, sha256Hex,
   releaseToolchainCaches,
 } from './toolchain.js';
 import { makeEspImage, mergeEspImage } from './esp32-image.js';
-import { makeFullBuilder, cTuArgv } from './full-worker.js';
+import { makeFullBuilder, cTuArgv, compileTabsInPool } from './full-worker.js';
 
 const enc = new TextEncoder();
-const PREOPENS = [
-  '/', '/usr', '/usr/include', '/project', '/build', '/inc', '/sysroot', '/lnk', '/obj',
-];
 const SOURCE = '/project/sketch.c';
 const OBJ = '/build/sketch.o';
 const ELF = '/build/sketch.elf';
@@ -56,42 +54,6 @@ function targetFlags(name) {
   if (t.cpu) flags.push('-target-cpu', t.cpu);
   for (const f of t.features ?? []) flags.push('-target-feature', f);
   return flags;
-}
-
-/** argv[0] dispatch inside the same module: all three reference tools. */
-function runTool(module, files, tool, args, outputPath) {
-  const t0 = performance.now();
-  const host = new WASIHost({
-    args: [tool, ...args],
-    env: {},
-    files, // shared Map: clang's object is visible to lld and objcopy
-    preopens: PREOPENS,
-  });
-  const instance = new WebAssembly.Instance(module, createWasiImports(host));
-  host.attach(instance);
-  let exit = 0;
-  let trapped = false;
-  let thrown = null;
-  try {
-    if (typeof instance.exports._start !== 'function') throw new Error('guest has no _start export');
-    instance.exports._start();
-  } catch (e) {
-    if (e instanceof WasiExitError) exit = e.code;
-    else { trapped = true; thrown = `${e.name}: ${e.message}`; }
-  }
-  const out = outputPath ? (files.get(outputPath) ?? null) : null;
-  return {
-    tool,
-    argv: [tool, ...args],
-    exit,
-    trapped,
-    thrown,
-    stdout: host.output.stdout,
-    stderr: host.output.stderr, // exact, never paraphrased
-    bytes: out?.byteLength ?? null,
-    bytesBuffer: out ? out.slice().buffer : null,
-    ms: Math.round(performance.now() - t0),
-  };
 }
 
 function artifactFrom(bytes) {
@@ -929,14 +891,34 @@ async function buildLibrary(msg) {
   const objects = [];
   let totalMs = 0;
   let failure = null;
-  for (let i = 0; i < requested.length; i++) {
-    const tu = requested[i];
+  // Pool eligible ZIP builds (>=5 TUs, >=64 KiB sources): precompute argv for
+  // every TU, then dispatch misses to the TU pool; per-TU sequential compile
+  // below remains the fallback for pool errors (docs/multiworker-tu-plan.md §7).
+  const poolItems = requested.map((tu, i) => {
     const objectPath = tu.objectPath ?? `/build/zip${i}.o`;
     let argv = tu.argv ?? planCompileArgv(packs[0]?.plan, {
       inPath: tu.path, outPath: objectPath,
       zipDirs: msg.zipDirs ?? [], family: msg.family,
     });
     if (argv && /\.c$/i.test(String(tu.path ?? ''))) argv = cTuArgv(argv, tu.path);
+    return { tu, objectPath, argv, tuPath: tu.path, out: objectPath };
+  });
+  let pooled = null;
+  let poolState = null;
+  const poolBytes = poolItems.reduce((n, it) => n + (files.get(it.tuPath)?.byteLength ?? 0), 0);
+  if (poolItems.length >= 5 && poolItems.every((it) => it.argv) && poolBytes >= 64 * 1024) {
+    poolState = { id: msg.id, files, steps: [], failure: null, packSpecs: msg.packs ?? [] };
+    pooled = await compileTabsInPool({ module }, poolState, {
+      family: msg.family, tuPool: msg.tuPool ?? globalThis.__tuPoolSize,
+      auxPacks: msg.auxPacks ?? [], tabs: [],
+      zipFiles: (msg.files ?? []).map((e) => ({ path: e.path, bytes: e.bytes })),
+    }, poolItems);
+  }
+  for (let i = 0; i < requested.length; i++) {
+    const tu = requested[i];
+    const objectPath = tu.objectPath ?? `/build/zip${i}.o`;
+    const item = poolItems[i];
+    const argv = item.argv;
     if (!argv) {
       failure = {
         step: 'plan', exit: null,
@@ -945,7 +927,11 @@ async function buildLibrary(msg) {
       };
       break;
     }
-    const r = runTool(module, files, 'clang', argv, objectPath);
+    const pr = pooled?.get(objectPath);
+    const r = (pr && !pr.poolError)
+      ? { exit: pr.exit, trapped: pr.trapped, thrown: pr.thrown, stdout: pr.stdout ?? '', stderr: pr.stderr ?? '', ms: pr.ms ?? 0, bytes: pr.bytes ?? null, argv: pr.argv ?? ['clang', ...argv] }
+      : runTool(module, files, 'clang', argv, objectPath);
+    if (pr?.object) files.set(objectPath, new Uint8Array(pr.object));
     totalMs += r.ms;
     const obj = files.get(objectPath);
     const ok = r.exit === 0 && !r.trapped && !!obj?.byteLength;
@@ -953,6 +939,7 @@ async function buildLibrary(msg) {
       name: `clang (ZIP ${tu.name ?? tu.path})`, tool: 'clang', argv: r.argv, exit: r.exit,
       trapped: r.trapped, thrown: r.thrown, stdout: r.stdout, stderr: r.stderr,
       bytes: r.bytes, ms: r.ms, fatal: true,
+      ...(pr && !pr.poolError ? { pool: true, sha256: pr.sha256 ?? undefined } : {}),
     };
     objects.push({
       tu: tu.name ?? tu.path, path: tu.path, objectPath, argv, steps: [step],
@@ -962,25 +949,30 @@ async function buildLibrary(msg) {
       } : null,
     });
     if (!ok) {
-      failure = {
-        step: `clang (ZIP ${tu.name ?? tu.path})`, exit: r.exit,
-        message: r.trapped ? `compiler trapped: ${r.thrown}` : `clang exited ${r.exit}`,
-        stderr: r.stderr,
-      };
-      break;
+      if (!failure) {
+        failure = {
+          step: `clang (ZIP ${tu.name ?? tu.path})`, exit: r.exit,
+          message: r.trapped ? `compiler trapped: ${r.thrown}` : `clang exited ${r.exit}`,
+          stderr: r.stderr,
+        };
+      }
+      if (!pooled) break;
     }
   }
 
   const primary = objects.find((o) => o.object) ?? objects[0] ?? null;
   self.postMessage({
     type: 'result', id: msg.id, ok: !failure, kind: 'library',
-    steps: objects.flatMap((o) => o.steps),
+    // Pool fallback notes (init failure, kill hook) stay visible, never silent.
+    steps: [...(poolState?.steps ?? []), ...objects.flatMap((o) => o.steps)],
+    poolFallback: poolState?.poolFallback ?? false,
     object: primary?.object ?? null,
     objects,
     error: failure,
     cache: {
       vfsFiles: files.size,
       packs: packs.map((p) => p.stats),
+      tuPool: poolState?.poolTelemetry ?? null,
     },
     totalMs,
   });

@@ -33,7 +33,7 @@ L2 or `ready` evidence.
 - `not-applicable-to-family` — the library does not apply to this board family.
 
 Totals from the registry: **1,500 canonical rows** (15 × 100), plus **526 extension rows**
-across ESP32, RP2040, and STM32 (**1,513 total packed entries** in `libraries/index.json`).
+across ESP32, RP2040, and STM32 (**1,573 total packed entries** in `libraries/index.json`).
 The browser UI shows these rows; selecting a library mounts that library's pinned pack into the build.
 
 ### Family extensions (Core-bundled & Wireless / HID)

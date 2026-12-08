@@ -1,11 +1,11 @@
 # Main-lane verification
 
-2026-12-08T12:58:41.277Z
+2026-12-08T14:32:20.172Z
 
 **58/58 suites passed.** This is build/evidence verification only:
 no suite here runs the engine, so **no L1→L2 upgrade and no ready flag** is implied.
 
-Suites were executed in 34 bounded chunks (verify-packs-verify-results.json, verify-zip-library-tier-results.json, verify-toolchain-host-results.json, verify-gcc-library-fallback-results.json, verify-l2-harness-gate-results.json, verify-21-25-results.json, verify-26-30-results.json, verify-web-esp32-fs-results.json, verify-48-50-results.json, verify-web-full-ui-results.json, verify-1-10-results.json, verify-11-20-results.json, verify-21-30-results.json, verify-31-35-results.json, verify-36-40-results.json, verify-41-47-results.json, verify-web-browser-results.json, verify-web-bigfirmware-results.json, verify-web-stm32-browser-results.json, verify-web-board-options-results.json, verify-52-54-results.json, verify-web-gcc-fallback-ui-results.json, verify-55-58-results.json, verify-1-12-results.json, verify-13-24-results.json, verify-25-36-results.json, verify-37-48-results.json, verify-49-58-results.json, verify-rp2040-supplement-results.json, verify-rp2040-supplement-merge-results.json, verify-rp2040-family-all-results.json, verify-pack100-avr-results.json, verify-web-zip-tier-results.json, verify-rp2040-prune-results.json)
+Suites were executed in 35 bounded chunks (verify-packs-verify-results.json, verify-zip-library-tier-results.json, verify-toolchain-host-results.json, verify-gcc-library-fallback-results.json, verify-l2-harness-gate-results.json, verify-21-25-results.json, verify-26-30-results.json, verify-web-esp32-fs-results.json, verify-48-50-results.json, verify-1-10-results.json, verify-11-20-results.json, verify-21-30-results.json, verify-31-35-results.json, verify-36-40-results.json, verify-41-47-results.json, verify-web-browser-results.json, verify-web-stm32-browser-results.json, verify-web-board-options-results.json, verify-52-54-results.json, verify-web-gcc-fallback-ui-results.json, verify-55-58-results.json, verify-1-12-results.json, verify-13-24-results.json, verify-25-36-results.json, verify-37-48-results.json, verify-49-58-results.json, verify-rp2040-supplement-results.json, verify-rp2040-supplement-merge-results.json, verify-rp2040-family-all-results.json, verify-pack100-avr-results.json, verify-web-zip-tier-results.json, verify-rp2040-prune-results.json, verify-fqbn-library-matrix-results.json, verify-web-full-ui-results.json, verify-web-bigfirmware-results.json)
 because the agent harness terminates long-lived processes at each turn boundary.
 Each suite contributes one real exit code (the latest run; a corrected rerun supersedes an earlier one).
 

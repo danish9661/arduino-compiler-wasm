@@ -5853,7 +5853,7 @@
       "name": "ESPAsyncWebServer",
       "status": "installable-not-packed",
       "pack": null,
-      "reason": "installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32 (AsyncEventSource.h, AsyncJson.h, AsyncWebSocket.h, AsyncWebSynchronization.h, ESPAsyncWebServer.h, StringArray.h, WebAuthentication.h, WebHandlerImpl.h):   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA_-_Adafruit_Fork |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFi | Error during build: exit status 1",
+      "reason": "Installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32 with the board's real flags (ESPAsyncWebServer.h): scratch/libraries/ESPAsyncWebServer/src/WebAuthentication.cpp:74:3: error: 'mbedtls_md5_starts_ret' was not declared in this scope; did you mean 'mbedtls_md5_starts'?",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "ESPAsyncWebServer",
@@ -5986,7 +5986,7 @@
       "name": "Blynk",
       "status": "installable-not-packed",
       "pack": null,
-      "reason": "installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32 (Blynk.h, BlynkApiArduino.h, BlynkApiMbed.h, BlynkApiParticle.h, BlynkEdgentNCP.h, BlynkMultiClient.h, BlynkSimpleArduinoNanoBLE.h, BlynkSimpleBLEPeripheral.h):     4 | #include <BLEPeripheral.h> |       |          ^~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1",
+      "reason": "Installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Blynk",
@@ -9601,7 +9601,7 @@
         "header": "Zigbee.h"
       },
       "extension": true,
-      "reason": "Core library Zigbee (3.3.10) did not compile for esp32:esp32:esp32: /home/danish1075/.arduino15/packages/esp32/tools/esp-x32/2601/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/bin/ld: /home/danish1075/Pictures/wasm-compiler/scratch/core-lib-build/esp32-esp32-esp32/Zigbee/libraries/Zigbee/ZigbeeCore.cpp.o: in function `_ZN10ZigbeeCoreC2Ev': | /home/",
+      "reason": "Core library Zigbee (3.3.10) did not compile for esp32:esp32:esp32: libraries/Zigbee/src/ZigbeeCore.cpp:39: undefined reference to 'esp_zb_ep_list_create' (collect2: error: ld returned 1 exit status)",
       "rank": 139
     }
   ],

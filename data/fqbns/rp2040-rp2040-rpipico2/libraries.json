@@ -5147,7 +5147,7 @@
         "header": "tusb-msc.h"
       },
       "extension": true,
-      "reason": "Core library tusb-msc (1.0.0) did not compile for rp2040:rp2040:rpipico2: /home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/../lib/gcc/arm-none-eabi/16.1.0/../../../../arm-none-eabi/bin/ld: /home/danish1075/Pictures/wasm-compiler/scratch/core-lib-build/rp2040-rp2040-rpipico2/tusb_msc/libraries/tusb-msc/msc_device.c.o: in function `mscd_xfer_cb': ",
+      "reason": "Core library tusb-msc (1.0.0) did not compile for rp2040:rp2040:rpipico2: pico-sdk/lib/tinyusb/src/class/msc/msc_device.c:768: undefined reference to 'tud_msc_read10_cb' (also 'tud_msc_scsi_cb' and 'tud_msc_test_unit_ready_cb'; a header-only canary provides no user MSC callbacks)",
       "rank": 164
     },
     {
@@ -5161,7 +5161,7 @@
         "header": "tusb-ncm.h"
       },
       "extension": true,
-      "reason": "Core library tusb-ncm (1.0.0) did not compile for rp2040:rp2040:rpipico2: /home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/../lib/gcc/arm-none-eabi/16.1.0/../../../../arm-none-eabi/bin/ld: /home/danish1075/Pictures/wasm-compiler/scratch/core-lib-build/rp2040-rp2040-rpipico2/tusb_ncm/libraries/tusb-ncm/ncm_device.c.o: in function `recv_transfer_d",
+      "reason": "Core library tusb-ncm (1.0.0) did not compile for rp2040:rp2040:rpipico2: pico-sdk/lib/tinyusb/src/class/net/ncm_device.c:645: undefined reference to 'tud_network_recv_cb' (collect2: error: ld returned 1 exit status; a header-only canary provides no user network callback)",
       "rank": 165
     },
     {

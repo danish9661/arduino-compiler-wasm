@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "pass": 13,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "sequential 6-TU build ok",
+      "ok": true,
+      "detail": "62399f1cd61a"
+    },
+    {
+      "name": "pool build ok with pool-flagged TU steps",
+      "ok": true,
+      "detail": "ok=true poolSteps=6 err="
+    },
+    {
+      "name": "per-TU object hashes equal by TU (pool vs sequential)",
+      "ok": true,
+      "detail": "6 vs 6 TU steps"
+    },
+    {
+      "name": "hash-gate: pool ELF byte-identical to sequential ELF",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "identical rebuild replays result cache, spawns no pool",
+      "ok": true,
+      "detail": "ok=true reused=true compileSteps=0"
+    },
+    {
+      "name": "sketch-tweaked rebuild hits TU object cache, spawns no pool",
+      "ok": true,
+      "detail": "ok=true poolSteps=0 cachedTabs=6"
+    },
+    {
+      "name": "failure fixture: error names lowest failing TU, no link ran",
+      "ok": true,
+      "detail": "error.step=clang (src/part2.cpp) → tab2.o"
+    },
+    {
+      "name": "failure fixture: steps in canonical order (all TUs recorded)",
+      "ok": true,
+      "detail": "clang (src/part0.cpp) → tab0.o | clang (src/part1.cpp) → tab1.o | clang (src/part2.cpp) → tab2.o | clang (src/part3.cpp) → tab3.o | clang (src/part4.cpp) → tab4.o | clang (src/part5.cpp) → tab5.o"
+    },
+    {
+      "name": "pool-kill falls back sequentially and completes",
+      "ok": true,
+      "detail": "ok=true err="
+    },
+    {
+      "name": "poolFallback is surfaced (never silent)",
+      "ok": true,
+      "detail": "poolFallback=true"
+    },
+    {
+      "name": "pool-kill ELF identical to sequential",
+      "ok": true,
+      "detail": "62399f1cd61a vs 62399f1cd61a"
+    },
+    {
+      "name": "ZIP library (8 TUs) compiles via pool",
+      "ok": true,
+      "detail": "ok=true poolSteps=8 err="
+    },
+    {
+      "name": "no browser console/page errors",
+      "ok": true,
+      "detail": "console=0 page=0"
+    }
+  ]
+}

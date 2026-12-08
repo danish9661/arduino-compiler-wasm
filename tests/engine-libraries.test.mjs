@@ -238,8 +238,18 @@ test('libraries/index.json covers every packed manifest row exactly once', () =>
   for (const board of registry.fqbns) {
     const manifest = readJSON(board.libraryManifest);
     assert.equal(manifest.count, 100);
+    const seenIds = new Set();
     for (const row of [...manifest.rows, ...(manifest.extensions ?? [])]) {
       if (row.status !== 'packed') continue;
+      // Generator dedupes an extension row whose id already appeared as a
+      // canonical packed row on this board (riscv EEPROM/SPI/Wire/Servo):
+      // canonical wins, the extension duplicate is not catalogued again.
+      const entryId = `${board.fqbn}/${row.name}@${row.pack.version ?? ''}`;
+      if (seenIds.has(entryId)) {
+        assert.equal(row.extension, true, `duplicate packed canonical row ${entryId}`);
+        continue;
+      }
+      seenIds.add(entryId);
       packed++;
       const entry = byId.get(`${board.fqbn}/${row.name}@${row.pack.version ?? ''}`);
       assert.ok(entry, `missing index entry for ${board.fqbn}/${row.name}`);

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "banner": "Named pack100 failures: exact per-FQBN rows, real fixes and honest inherent reasons. No L1/L2/ready claim.",
-  "generatedAt": "2026-11-28T10:25:54.822Z",
+  "generatedAt": "2026-12-08T00:00:00.000Z",
   "totals": {
     "namedFailures": 203,
     "fixable": 18,
@@ -181,10 +181,10 @@
       "name": "ArduinoBLE",
       "version": "2.1.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "installed ArduinoBLE@2.1.1 but no canary header compiled for arduino:avr:leonardo with the core pack flags (ArduinoBLE.h, ATT.h, bitDescriptions.h, BLEAdvertisingData.h, BLECharacteristic.h, BLEDescriptor.h): /home/danish1075/Pictures/wasm-worktrees/pack100-avr/scratch/pack100/sketches/arduino-avr-leonardo/ArduinoBLE/ArduinoBLE.ino:1:10: fatal error: ArduinoSpiNINA.h: No such file or directory | Error during build: exit status 1 | Error during build: exit status 1 | Used platform Version Path | arduino:avr   1.8.8   /home/danish1075/.arduino15/packages/arduino/h",
+      "originalReason": "Installed ArduinoBLE@2.1.1 (with Arduino_SpiNINA dependency) but no canary header compiled for arduino:avr:leonardo with the core pack flags (ArduinoBLE.h): scratch/libraries/ArduinoBLE/src/utility/HCI.cpp:122: undefined reference to 'HCITransport' (collect2: error: ld returned 1 exit status)",
       "classification": "INHERENT",
       "subtype": "gcc-only-compile-failure",
-      "reason": "installed ArduinoBLE@2.1.1 but no canary header compiled for arduino:avr:leonardo with the core pack flags (ArduinoBLE.h, ATT.h, bitDescriptions.h, BLEAdvertisingData.h, BLECharacteristic.h, BLEDescriptor.h): /home/danish1075/Pictures/wasm-worktrees/pack100-avr/scratch/pack100/sketches/arduino-avr-leonardo/ArduinoBLE/ArduinoBLE.ino:1:10: fatal error: ArduinoSpiNINA.h: No such file or directory | Error during build: exit status 1 | Error during build: exit status 1 | Used platform Version Path | arduino:avr   1.8.8   /home/danish1075/.arduino15/packages/arduino/h",
+      "reason": "Installed ArduinoBLE@2.1.1 (with Arduino_SpiNINA dependency) but no canary header compiled for arduino:avr:leonardo with the core pack flags (ArduinoBLE.h): scratch/libraries/ArduinoBLE/src/utility/HCI.cpp:122: undefined reference to 'HCITransport' (collect2: error: ld returned 1 exit status)",
       "fix": null
     },
     {
@@ -402,10 +402,10 @@
       "name": "ArduinoBLE",
       "version": "2.1.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "installed ArduinoBLE@2.1.1 but no canary header compiled for arduino:avr:mega:cpu=atmega2560 with the core pack flags (ArduinoBLE.h, ATT.h, bitDescriptions.h, BLEAdvertisingData.h, BLECharacteristic.h, BLEDescriptor.h): /home/danish1075/Pictures/wasm-worktrees/pack100-avr/scratch/pack100/sketches/arduino-avr-mega-cpu-atmega2560/ArduinoBLE/ArduinoBLE.ino:1:10: fatal error: ArduinoSpiNINA.h: No such file or directory | Error during build: exit status 1 | Error during build: exit status 1 | Used platform Version Path | arduino:avr   1.8.8   /home/danish1075/.arduino15/package",
+      "originalReason": "Installed ArduinoBLE@2.1.1 (with Arduino_SpiNINA dependency) but no canary header compiled for arduino:avr:mega:cpu=atmega2560 with the core pack flags (ArduinoBLE.h): scratch/libraries/ArduinoBLE/src/utility/HCI.cpp:122: undefined reference to 'HCITransport' (collect2: error: ld returned 1 exit status)",
       "classification": "INHERENT",
       "subtype": "gcc-only-compile-failure",
-      "reason": "installed ArduinoBLE@2.1.1 but no canary header compiled for arduino:avr:mega:cpu=atmega2560 with the core pack flags (ArduinoBLE.h, ATT.h, bitDescriptions.h, BLEAdvertisingData.h, BLECharacteristic.h, BLEDescriptor.h): /home/danish1075/Pictures/wasm-worktrees/pack100-avr/scratch/pack100/sketches/arduino-avr-mega-cpu-atmega2560/ArduinoBLE/ArduinoBLE.ino:1:10: fatal error: ArduinoSpiNINA.h: No such file or directory | Error during build: exit status 1 | Error during build: exit status 1 | Used platform Version Path | arduino:avr   1.8.8   /home/danish1075/.arduino15/package",
+      "reason": "Installed ArduinoBLE@2.1.1 (with Arduino_SpiNINA dependency) but no canary header compiled for arduino:avr:mega:cpu=atmega2560 with the core pack flags (ArduinoBLE.h): scratch/libraries/ArduinoBLE/src/utility/HCI.cpp:122: undefined reference to 'HCITransport' (collect2: error: ld returned 1 exit status)",
       "fix": null
     },
     {
@@ -623,10 +623,10 @@
       "name": "ArduinoBLE",
       "version": "2.1.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "installed ArduinoBLE@2.1.1 but no canary header compiled for arduino:avr:nano:cpu=atmega328old with the core pack flags (ArduinoBLE.h, ATT.h, bitDescriptions.h, BLEAdvertisingData.h, BLECharacteristic.h, BLEDescriptor.h): /home/danish1075/Pictures/wasm-worktrees/pack100-avr/scratch/pack100/sketches/arduino-avr-nano-cpu-atmega328old/ArduinoBLE/ArduinoBLE.ino:1:10: fatal error: ArduinoSpiNINA.h: No such file or directory | Error during build: exit status 1 | Error during build: exit status 1 | Used platform Version Path | arduino:avr   1.8.8   /home/danish1075/.arduino15/packa",
+      "originalReason": "Installed ArduinoBLE@2.1.1 (with Arduino_SpiNINA dependency) but no canary header compiled for arduino:avr:nano:cpu=atmega328old with the core pack flags (ArduinoBLE.h): scratch/libraries/ArduinoBLE/src/utility/HCI.cpp:122: undefined reference to 'HCITransport' (collect2: error: ld returned 1 exit status)",
       "classification": "INHERENT",
       "subtype": "gcc-only-compile-failure",
-      "reason": "installed ArduinoBLE@2.1.1 but no canary header compiled for arduino:avr:nano:cpu=atmega328old with the core pack flags (ArduinoBLE.h, ATT.h, bitDescriptions.h, BLEAdvertisingData.h, BLECharacteristic.h, BLEDescriptor.h): /home/danish1075/Pictures/wasm-worktrees/pack100-avr/scratch/pack100/sketches/arduino-avr-nano-cpu-atmega328old/ArduinoBLE/ArduinoBLE.ino:1:10: fatal error: ArduinoSpiNINA.h: No such file or directory | Error during build: exit status 1 | Error during build: exit status 1 | Used platform Version Path | arduino:avr   1.8.8   /home/danish1075/.arduino15/packa",
+      "reason": "Installed ArduinoBLE@2.1.1 (with Arduino_SpiNINA dependency) but no canary header compiled for arduino:avr:nano:cpu=atmega328old with the core pack flags (ArduinoBLE.h): scratch/libraries/ArduinoBLE/src/utility/HCI.cpp:122: undefined reference to 'HCITransport' (collect2: error: ld returned 1 exit status)",
       "fix": null
     },
     {
@@ -858,10 +858,10 @@
       "name": "ArduinoBLE",
       "version": "2.1.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "installed ArduinoBLE@2.1.1 but no canary header compiled for arduino:avr:uno with the core pack flags (ArduinoBLE.h, ATT.h, bitDescriptions.h, BLEAdvertisingData.h, BLECharacteristic.h, BLEDescriptor.h): /home/danish1075/Pictures/wasm-worktrees/pack100-avr/scratch/pack100/sketches/arduino-avr-uno/ArduinoBLE/ArduinoBLE.ino:1:10: fatal error: ArduinoSpiNINA.h: No such file or directory | Error during build: exit status 1 | Error during build: exit status 1 | Used platform Version Path | arduino:avr   1.8.8   /home/danish1075/.arduino15/packages/arduino/hardwa",
+      "originalReason": "Installed ArduinoBLE@2.1.1 (with Arduino_SpiNINA dependency) but no canary header compiled for arduino:avr:uno with the core pack flags (ArduinoBLE.h): scratch/libraries/ArduinoBLE/src/utility/HCI.cpp:122: undefined reference to 'HCITransport' (collect2: error: ld returned 1 exit status)",
       "classification": "INHERENT",
       "subtype": "gcc-only-compile-failure",
-      "reason": "installed ArduinoBLE@2.1.1 but no canary header compiled for arduino:avr:uno with the core pack flags (ArduinoBLE.h, ATT.h, bitDescriptions.h, BLEAdvertisingData.h, BLECharacteristic.h, BLEDescriptor.h): /home/danish1075/Pictures/wasm-worktrees/pack100-avr/scratch/pack100/sketches/arduino-avr-uno/ArduinoBLE/ArduinoBLE.ino:1:10: fatal error: ArduinoSpiNINA.h: No such file or directory | Error during build: exit status 1 | Error during build: exit status 1 | Used platform Version Path | arduino:avr   1.8.8   /home/danish1075/.arduino15/packages/arduino/hardwa",
+      "reason": "Installed ArduinoBLE@2.1.1 (with Arduino_SpiNINA dependency) but no canary header compiled for arduino:avr:uno with the core pack flags (ArduinoBLE.h): scratch/libraries/ArduinoBLE/src/utility/HCI.cpp:122: undefined reference to 'HCITransport' (collect2: error: ld returned 1 exit status)",
       "fix": null
     },
     {
@@ -1010,10 +1010,10 @@
       "name": "ESPAsyncWebServer",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32 (AsyncEventSource.h, AsyncJson.h, AsyncWebSocket.h, AsyncWebSynchronization.h, ESPAsyncWebServer.h, StringArray.h, WebAuthentication.h, WebHandlerImpl.h):   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA_-_Adafruit_Fork |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFi | Error during build: exit status 1",
+      "originalReason": "Installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32 with the board's real flags (ESPAsyncWebServer.h): scratch/libraries/ESPAsyncWebServer/src/WebAuthentication.cpp:74:3: error: 'mbedtls_md5_starts_ret' was not declared in this scope; did you mean 'mbedtls_md5_starts'?",
       "classification": "INHERENT",
       "subtype": "gcc-only-compile-failure",
-      "reason": "installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32 (AsyncEventSource.h, AsyncJson.h, AsyncWebSocket.h, AsyncWebSynchronization.h, ESPAsyncWebServer.h, StringArray.h, WebAuthentication.h, WebHandlerImpl.h):   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA_-_Adafruit_Fork |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFi | Error during build: exit status 1",
+      "reason": "Installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32 with the board's real flags (ESPAsyncWebServer.h): scratch/libraries/ESPAsyncWebServer/src/WebAuthentication.cpp:74:3: error: 'mbedtls_md5_starts_ret' was not declared in this scope; did you mean 'mbedtls_md5_starts'?",
       "fix": null
     },
     {
@@ -1024,10 +1024,10 @@
       "name": "Blynk",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32 (Blynk.h, BlynkApiArduino.h, BlynkApiMbed.h, BlynkApiParticle.h, BlynkEdgentNCP.h, BlynkMultiClient.h, BlynkSimpleArduinoNanoBLE.h, BlynkSimpleBLEPeripheral.h):     4 | #include <BLEPeripheral.h> |       |          ^~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1",
+      "originalReason": "Installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
       "classification": "INHERENT",
       "subtype": "requires-user-secret-or-lv-conf",
-      "reason": "installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32 (Blynk.h, BlynkApiArduino.h, BlynkApiMbed.h, BlynkApiParticle.h, BlynkEdgentNCP.h, BlynkMultiClient.h, BlynkSimpleArduinoNanoBLE.h, BlynkSimpleBLEPeripheral.h):     4 | #include <BLEPeripheral.h> |       |          ^~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1",
+      "reason": "Installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
       "fix": null
     },
     {
@@ -1122,10 +1122,10 @@
       "name": "ESPAsyncWebServer",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32c3 (AsyncEventSource.h, AsyncJson.h, AsyncWebSocket.h, AsyncWebSynchronization.h, ESPAsyncWebServer.h, StringArray.h, WebAuthentication.h, WebHandlerImpl.h):   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFi |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA_-_Adafruit_Fork |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA | Error during build: exit status 1",
+      "originalReason": "Installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32c3 with the board's real flags (ESPAsyncWebServer.h): scratch/libraries/ESPAsyncWebServer/src/WebAuthentication.cpp:74:3: error: 'mbedtls_md5_starts_ret' was not declared in this scope; did you mean 'mbedtls_md5_starts'?",
       "classification": "INHERENT",
       "subtype": "gcc-only-compile-failure",
-      "reason": "installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32c3 (AsyncEventSource.h, AsyncJson.h, AsyncWebSocket.h, AsyncWebSynchronization.h, ESPAsyncWebServer.h, StringArray.h, WebAuthentication.h, WebHandlerImpl.h):   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFi |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA_-_Adafruit_Fork |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA | Error during build: exit status 1",
+      "reason": "Installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32c3 with the board's real flags (ESPAsyncWebServer.h): scratch/libraries/ESPAsyncWebServer/src/WebAuthentication.cpp:74:3: error: 'mbedtls_md5_starts_ret' was not declared in this scope; did you mean 'mbedtls_md5_starts'?",
       "fix": null
     },
     {
@@ -1136,10 +1136,10 @@
       "name": "Blynk",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32c3 (Blynk.h, BlynkApiArduino.h, BlynkApiMbed.h, BlynkApiParticle.h, BlynkEdgentNCP.h, BlynkMultiClient.h, BlynkSimpleArduinoNanoBLE.h, BlynkSimpleBLEPeripheral.h):     4 | #include <BLEPeripheral.h> |       |          ^~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1",
+      "originalReason": "Installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32c3 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
       "classification": "INHERENT",
       "subtype": "requires-user-secret-or-lv-conf",
-      "reason": "installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32c3 (Blynk.h, BlynkApiArduino.h, BlynkApiMbed.h, BlynkApiParticle.h, BlynkEdgentNCP.h, BlynkMultiClient.h, BlynkSimpleArduinoNanoBLE.h, BlynkSimpleBLEPeripheral.h):     4 | #include <BLEPeripheral.h> |       |          ^~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1",
+      "reason": "Installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32c3 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
       "fix": null
     },
     {
@@ -1220,10 +1220,10 @@
       "name": "OneWire",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "installed OneWire@2.3.8 but no canary header compiled for esp32:esp32:esp32c6 (OneWire.h): /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/soc/esp32c6/register/soc/gpio_struct.h:146:3: note:   no known conversion for argument 1 from 'uint32_t' {aka 'long unsigned int'} to 'const gpio_enable_w1ts_reg_t&' | /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/soc/esp32c6/register/soc/gpio_struct.h:146:3: note: candidate: 'constexpr gpio",
+      "originalReason": "Installed OneWire@2.3.8 but no canary header compiled for esp32:esp32:esp32c6 with the board's real flags (OneWire.h): scratch/libraries/OneWire/util/OneWire_direct_gpio.h:174:25: error: no match for 'operator>>' (operand types are 'volatile gpio_in_reg_t' and 'uint32_t')",
       "classification": "INHERENT",
       "subtype": "gcc-only-compile-failure",
-      "reason": "installed OneWire@2.3.8 but no canary header compiled for esp32:esp32:esp32c6 (OneWire.h): /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/soc/esp32c6/register/soc/gpio_struct.h:146:3: note:   no known conversion for argument 1 from 'uint32_t' {aka 'long unsigned int'} to 'const gpio_enable_w1ts_reg_t&' | /home/danish1075/.arduino15/packages/esp32/tools/esp32c6-libs/3.3.10/include/soc/esp32c6/register/soc/gpio_struct.h:146:3: note: candidate: 'constexpr gpio",
+      "reason": "Installed OneWire@2.3.8 but no canary header compiled for esp32:esp32:esp32c6 with the board's real flags (OneWire.h): scratch/libraries/OneWire/util/OneWire_direct_gpio.h:174:25: error: no match for 'operator>>' (operand types are 'volatile gpio_in_reg_t' and 'uint32_t')",
       "fix": null
     },
     {
@@ -1262,10 +1262,10 @@
       "name": "ESPAsyncWebServer",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32c6 (AsyncEventSource.h, AsyncJson.h, AsyncWebSocket.h, AsyncWebSynchronization.h, ESPAsyncWebServer.h, StringArray.h, WebAuthentication.h, WebHandlerImpl.h):   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFi |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA_-_Adafruit_Fork |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA | Error during build: exit status 1",
+      "originalReason": "Installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32c6 with the board's real flags (ESPAsyncWebServer.h): scratch/libraries/ESPAsyncWebServer/src/WebAuthentication.cpp:74:3: error: 'mbedtls_md5_starts_ret' was not declared in this scope; did you mean 'mbedtls_md5_starts'?",
       "classification": "INHERENT",
       "subtype": "gcc-only-compile-failure",
-      "reason": "installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32c6 (AsyncEventSource.h, AsyncJson.h, AsyncWebSocket.h, AsyncWebSynchronization.h, ESPAsyncWebServer.h, StringArray.h, WebAuthentication.h, WebHandlerImpl.h):   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFi |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA_-_Adafruit_Fork |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA | Error during build: exit status 1",
+      "reason": "Installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32c6 with the board's real flags (ESPAsyncWebServer.h): scratch/libraries/ESPAsyncWebServer/src/WebAuthentication.cpp:74:3: error: 'mbedtls_md5_starts_ret' was not declared in this scope; did you mean 'mbedtls_md5_starts'?",
       "fix": null
     },
     {
@@ -1276,10 +1276,10 @@
       "name": "Blynk",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32c6 (Blynk.h, BlynkApiArduino.h, BlynkApiMbed.h, BlynkApiParticle.h, BlynkEdgentNCP.h, BlynkMultiClient.h, BlynkSimpleArduinoNanoBLE.h, BlynkSimpleBLEPeripheral.h):     4 | #include <BLEPeripheral.h> |       |          ^~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1",
+      "originalReason": "Installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32c6 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
       "classification": "INHERENT",
       "subtype": "requires-user-secret-or-lv-conf",
-      "reason": "installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32c6 (Blynk.h, BlynkApiArduino.h, BlynkApiMbed.h, BlynkApiParticle.h, BlynkEdgentNCP.h, BlynkMultiClient.h, BlynkSimpleArduinoNanoBLE.h, BlynkSimpleBLEPeripheral.h):     4 | #include <BLEPeripheral.h> |       |          ^~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1",
+      "reason": "Installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32c6 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
       "fix": null
     },
     {
@@ -1290,10 +1290,10 @@
       "name": "TFT_eSPI",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "installed TFT_eSPI@2.5.43 but no canary header compiled for esp32:esp32:esp32c6 (TFT_eSPI.h, TFT_config.h, User_Setup.h, User_Setup_Select.h, TFTeSPI.h):     1 | #include <TFTeSPI.h> |       |          ^~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1",
+      "originalReason": "Installed TFT_eSPI@2.5.43 but no canary header compiled for esp32:esp32:esp32c6 with the board's real flags (TFT_eSPI.h): scratch/libraries/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:17:31: error: 'VSPI' was not declared in this scope; did you mean 'SPI'?",
       "classification": "INHERENT",
       "subtype": "gcc-only-compile-failure",
-      "reason": "installed TFT_eSPI@2.5.43 but no canary header compiled for esp32:esp32:esp32c6 (TFT_eSPI.h, TFT_config.h, User_Setup.h, User_Setup_Select.h, TFTeSPI.h):     1 | #include <TFTeSPI.h> |       |          ^~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1",
+      "reason": "Installed TFT_eSPI@2.5.43 but no canary header compiled for esp32:esp32:esp32c6 with the board's real flags (TFT_eSPI.h): scratch/libraries/TFT_eSPI/Processors/TFT_eSPI_ESP32.c:17:31: error: 'VSPI' was not declared in this scope; did you mean 'SPI'?",
       "fix": null
     },
     {
@@ -1388,10 +1388,10 @@
       "name": "ESPAsyncWebServer",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32s3 (AsyncEventSource.h, AsyncJson.h, AsyncWebSocket.h, AsyncWebSynchronization.h, ESPAsyncWebServer.h, StringArray.h, WebAuthentication.h, WebHandlerImpl.h):   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA_-_Adafruit_Fork |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFi | Error during build: exit status 1",
+      "originalReason": "Installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32s3 with the board's real flags (ESPAsyncWebServer.h): scratch/libraries/ESPAsyncWebServer/src/WebAuthentication.cpp:74:3: error: 'mbedtls_md5_starts_ret' was not declared in this scope; did you mean 'mbedtls_md5_starts'?",
       "classification": "INHERENT",
       "subtype": "gcc-only-compile-failure",
-      "reason": "installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32s3 (AsyncEventSource.h, AsyncJson.h, AsyncWebSocket.h, AsyncWebSynchronization.h, ESPAsyncWebServer.h, StringArray.h, WebAuthentication.h, WebHandlerImpl.h):   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA_-_Adafruit_Fork |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFi | Error during build: exit status 1",
+      "reason": "Installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32s3 with the board's real flags (ESPAsyncWebServer.h): scratch/libraries/ESPAsyncWebServer/src/WebAuthentication.cpp:74:3: error: 'mbedtls_md5_starts_ret' was not declared in this scope; did you mean 'mbedtls_md5_starts'?",
       "fix": null
     },
     {
@@ -1402,10 +1402,10 @@
       "name": "Blynk",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32s3 (Blynk.h, BlynkApiArduino.h, BlynkApiMbed.h, BlynkApiParticle.h, BlynkEdgentNCP.h, BlynkMultiClient.h, BlynkSimpleArduinoNanoBLE.h, BlynkSimpleBLEPeripheral.h):     4 | #include <BLEPeripheral.h> |       |          ^~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1",
+      "originalReason": "Installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32s3 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
       "classification": "INHERENT",
       "subtype": "requires-user-secret-or-lv-conf",
-      "reason": "installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32s3 (Blynk.h, BlynkApiArduino.h, BlynkApiMbed.h, BlynkApiParticle.h, BlynkEdgentNCP.h, BlynkMultiClient.h, BlynkSimpleArduinoNanoBLE.h, BlynkSimpleBLEPeripheral.h):     4 | #include <BLEPeripheral.h> |       |          ^~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1",
+      "reason": "Installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32s3 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
       "fix": null
     },
     {
@@ -1556,10 +1556,10 @@
       "name": "FastLED",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "originalReason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: FastLED.h, FastLED.cpp.hpp, fastled_config.h, fastled_delay.cpp.hpp, fastled_delay.h, fastled_progmem.h, fl/fx/wled/ifastled.h, fl/system/fastled.h, fl/system/fastled_internal.cpp.hpp, platforms/apollo3/fastled_apollo3.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/FastLED/src/platforms/arm/rp/isr_rp.hpp:40: Error: unrecognized opcode `cpsid i'",
       "classification": "INHERENT",
       "subtype": "risc-v-no-core-pack",
-      "reason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: FastLED.h, FastLED.cpp.hpp, fastled_config.h, fastled_delay.cpp.hpp, fastled_delay.h, fastled_progmem.h, fl/fx/wled/ifastled.h, fl/system/fastled.h, fl/system/fastled_internal.cpp.hpp, platforms/apollo3/fastled_apollo3.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/FastLED/src/platforms/arm/rp/isr_rp.hpp:40: Error: unrecognized opcode `cpsid i'",
       "fix": null
     },
     {
@@ -1794,10 +1794,10 @@
       "name": "CapacitiveSensor",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "originalReason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: CapacitiveSensor.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:222:9: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_SET_TYPE'?",
       "classification": "INHERENT",
       "subtype": "risc-v-no-core-pack",
-      "reason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: CapacitiveSensor.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:222:9: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_SET_TYPE'?",
       "fix": null
     },
     {
@@ -1808,10 +1808,10 @@
       "name": "EnableInterrupt",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "originalReason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: EnableInterrupt.h, utility/ei_External1284.h, utility/ei_External2560.h, utility/ei_External328.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform",
       "classification": "INHERENT",
       "subtype": "risc-v-no-core-pack",
-      "reason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: EnableInterrupt.h, utility/ei_External1284.h, utility/ei_External2560.h, utility/ei_External328.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform",
       "fix": null
     },
     {
@@ -1822,10 +1822,10 @@
       "name": "OneWire",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "originalReason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: OneWire.h, util/OneWire_direct_gpio.h, util/OneWire_direct_regtype.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/OneWire/util/OneWire_direct_gpio.h:429:23: error: 'GPIO_INPUT_VAL' was not declared in this scope",
       "classification": "INHERENT",
       "subtype": "risc-v-no-core-pack",
-      "reason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: OneWire.h, util/OneWire_direct_gpio.h, util/OneWire_direct_regtype.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/OneWire/util/OneWire_direct_gpio.h:429:23: error: 'GPIO_INPUT_VAL' was not declared in this scope",
       "fix": null
     },
     {
@@ -1906,10 +1906,10 @@
       "name": "WiFiEsp",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "originalReason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: WiFiEsp.h, WiFiEspClient.h, WiFiEspServer.h, WiFiEspUdp.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp:47:1: error: no return statement in function returning non-void [-Werror=return-type]",
       "classification": "INHERENT",
       "subtype": "risc-v-no-core-pack",
-      "reason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: WiFiEsp.h, WiFiEspClient.h, WiFiEspServer.h, WiFiEspUdp.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp:47:1: error: no return statement in function returning non-void [-Werror=return-type]",
       "fix": null
     },
     {
@@ -1962,10 +1962,10 @@
       "name": "Adafruit VS1053 Library",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "originalReason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: Adafruit_VS1053.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/SD/src/utility/Sd2PinMap.h:527:2: error: #error Architecture or board not supported.",
       "classification": "INHERENT",
       "subtype": "risc-v-no-core-pack",
-      "reason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: Adafruit_VS1053.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/SD/src/utility/Sd2PinMap.h:527:2: error: #error Architecture or board not supported.",
       "fix": null
     },
     {
@@ -2018,10 +2018,10 @@
       "name": "ArduinoBLE",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "originalReason": "Installed ArduinoBLE@2.1.1 but no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (ArduinoBLE.h): scratch/user/libraries/ArduinoBLE/src/utility/HCI.cpp:117: undefined reference to 'HCITransport' (collect2: error: ld returned 1 exit status)",
       "classification": "INHERENT",
       "subtype": "risc-v-no-core-pack",
-      "reason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "reason": "Installed ArduinoBLE@2.1.1 but no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (ArduinoBLE.h): scratch/user/libraries/ArduinoBLE/src/utility/HCI.cpp:117: undefined reference to 'HCITransport' (collect2: error: ld returned 1 exit status)",
       "fix": null
     },
     {
@@ -2088,10 +2088,10 @@
       "name": "WebSockets",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "originalReason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: WebSockets.h, WebSockets4WebServer.h, WebSocketsClient.h, WebSocketsNetworkClient.h, WebSocketsNetworkClientSecure.h, WebSocketsServer.h, WebSocketsVersion.h, SocketIOclient.h): /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/wl_definitions.h:54:20: error: 'WL_NO_SHIELD' conflicts with a previous declaration",
       "classification": "INHERENT",
       "subtype": "risc-v-no-core-pack",
-      "reason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: WebSockets.h, WebSockets4WebServer.h, WebSocketsClient.h, WebSocketsNetworkClient.h, WebSocketsNetworkClientSecure.h, WebSocketsServer.h, WebSocketsVersion.h, SocketIOclient.h): /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/wl_definitions.h:54:20: error: 'WL_NO_SHIELD' conflicts with a previous declaration",
       "fix": null
     },
     {
@@ -2116,10 +2116,10 @@
       "name": "Blynk",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "originalReason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: Blynk.h, Adapters/BlynkArduinoClient.h, Adapters/BlynkArduinoGSM.h, Adapters/BlynkArduinoNB.h, Adapters/BlynkBLEPeripheralSerial.h, Adapters/BlynkCC3000.h, Adapters/BlynkEthernet.h, Adapters/BlynkGsmClient.h, Adapters/BlynkParticle.h, Adapters/BlynkParticleBearSSL.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\"",
       "classification": "INHERENT",
       "subtype": "risc-v-no-core-pack",
-      "reason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: Blynk.h, Adapters/BlynkArduinoClient.h, Adapters/BlynkArduinoGSM.h, Adapters/BlynkArduinoNB.h, Adapters/BlynkBLEPeripheralSerial.h, Adapters/BlynkCC3000.h, Adapters/BlynkEthernet.h, Adapters/BlynkGsmClient.h, Adapters/BlynkParticle.h, Adapters/BlynkParticleBearSSL.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\"",
       "fix": null
     },
     {
@@ -2186,10 +2186,10 @@
       "name": "ArduinoOTA",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "originalReason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: ArduinoOTA.h, InternalStorage.h, InternalStorageAVR.h, InternalStorageESP.h): /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/ArduinoOTA/src/ArduinoOTA.cpp:30:10: fatal error: include/UdpContext.h: No such file or directory",
       "classification": "INHERENT",
       "subtype": "risc-v-no-core-pack",
-      "reason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: ArduinoOTA.h, InternalStorage.h, InternalStorageAVR.h, InternalStorageESP.h): /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/ArduinoOTA/src/ArduinoOTA.cpp:30:10: fatal error: include/UdpContext.h: No such file or directory",
       "fix": null
     },
     {
@@ -2242,10 +2242,10 @@
       "name": "lvgl",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "originalReason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: lvgl.h, lvgl_private.h, lvgl_public.h, core/lv_global.h, core/lv_group.h, core/lv_group_private.h, core/lv_obj.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory",
       "classification": "INHERENT",
       "subtype": "risc-v-no-core-pack",
-      "reason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: lvgl.h, lvgl_private.h, lvgl_public.h, core/lv_global.h, core/lv_group.h, core/lv_group_private.h, core/lv_obj.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory",
       "fix": null
     },
     {
@@ -2256,10 +2256,10 @@
       "name": "MsTimer2",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "originalReason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: MsTimer2.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture",
       "classification": "INHERENT",
       "subtype": "risc-v-no-core-pack",
-      "reason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: MsTimer2.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture",
       "fix": null
     },
     {
@@ -2326,10 +2326,10 @@
       "name": "Encoder",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "originalReason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: Encoder.h, utility/direct_pin_read.h, utility/interrupt_config.h, utility/interrupt_pins.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\"",
       "classification": "INHERENT",
       "subtype": "risc-v-no-core-pack",
-      "reason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: Encoder.h, utility/direct_pin_read.h, utility/interrupt_config.h, utility/interrupt_pins.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\"",
       "fix": null
     },
     {
@@ -2563,10 +2563,10 @@
       "name": "U8glib",
       "version": "1.19.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/sketches/stm32-genf1-bluepill-f103c8/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "originalReason": "Installed U8glib@1.19.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (U8glib.h): scratch/libraries/U8glib/src/clib/u8g_com_arduino_no_en_parallel.c:87:20: error: assignment to 'volatile uint8_t *' from incompatible pointer type 'volatile uint32_t *' [-Wincompatible-pointer-types]",
       "classification": "INHERENT",
       "subtype": "gcc-only-compile-failure",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/sketches/stm32-genf1-bluepill-f103c8/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed U8glib@1.19.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (U8glib.h): scratch/libraries/U8glib/src/clib/u8g_com_arduino_no_en_parallel.c:87:20: error: assignment to 'volatile uint8_t *' from incompatible pointer type 'volatile uint32_t *' [-Wincompatible-pointer-types]",
       "fix": null
     },
     {
@@ -2591,10 +2591,10 @@
       "name": "TimerOne",
       "version": "1.1.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: 100-stm/scratch/sketches/stm32-genf1-bluepill-f103c8/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "originalReason": "Installed TimerOne@1.1.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (TimerOne.h): scratch/libraries/TimerOne/TimerOne.cpp:22:16: error: 'short unsigned int TimerOne::pwmPeriod' is not a static data member of 'class TimerOne'",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: 100-stm/scratch/sketches/stm32-genf1-bluepill-f103c8/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed TimerOne@1.1.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (TimerOne.h): scratch/libraries/TimerOne/TimerOne.cpp:22:16: error: 'short unsigned int TimerOne::pwmPeriod' is not a static data member of 'class TimerOne'",
       "fix": null
     },
     {
@@ -2605,10 +2605,10 @@
       "name": "TimerThree",
       "version": "1.1.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: stm/scratch/sketches/stm32-genf1-bluepill-f103c8/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "originalReason": "Installed TimerThree@1.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (TimerThree.h): scratch/libraries/TimerThree/TimerThree.cpp:21:16: error: 'short unsigned int TimerThree::pwmPeriod' is not a static data member of 'class TimerThree'",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: stm/scratch/sketches/stm32-genf1-bluepill-f103c8/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed TimerThree@1.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (TimerThree.h): scratch/libraries/TimerThree/TimerThree.cpp:21:16: error: 'short unsigned int TimerThree::pwmPeriod' is not a static data member of 'class TimerThree'",
       "fix": null
     },
     {
@@ -2619,10 +2619,10 @@
       "name": "EnableInterrupt",
       "version": "1.1.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: pill-f103c8/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "originalReason": "Installed EnableInterrupt@1.1.0 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (EnableInterrupt.h): scratch/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: pill-f103c8/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed EnableInterrupt@1.1.0 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (EnableInterrupt.h): scratch/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform",
       "fix": null
     },
     {
@@ -2703,10 +2703,10 @@
       "name": "WiFi101",
       "version": "0.16.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h",
+      "originalReason": "Installed WiFi101@0.16.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (WiFi101.h): scratch/libraries/WiFi101/src/bsp/source/nm_bsp_arduino.c:58:9: error: implicit declaration of function 'attachInterrupt' [-Wimplicit-function-declaration]",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h",
+      "reason": "Installed WiFi101@0.16.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (WiFi101.h): scratch/libraries/WiFi101/src/bsp/source/nm_bsp_arduino.c:58:9: error: implicit declaration of function 'attachInterrupt' [-Wimplicit-function-declaration]",
       "fix": null
     },
     {
@@ -2731,10 +2731,10 @@
       "name": "Blynk",
       "version": "1.4.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: rees/pack100-stm/scratch/sketches/stm32-genf1-bluepill-f103c8/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "originalReason": "Installed Blynk@1.4.0 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
       "classification": "INHERENT",
       "subtype": "requires-user-secret-or-lv-conf",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: rees/pack100-stm/scratch/sketches/stm32-genf1-bluepill-f103c8/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed Blynk@1.4.0 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
       "fix": null
     },
     {
@@ -2772,10 +2772,10 @@
       "name": "lvgl",
       "version": "9.6.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ktrees/pack100-stm/scratch/sketches/stm32-genf1-bluepill-f103c8/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header lvgl.h: scratch/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory",
       "classification": "INHERENT",
       "subtype": "requires-user-secret-or-lv-conf",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ktrees/pack100-stm/scratch/sketches/stm32-genf1-bluepill-f103c8/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header lvgl.h: scratch/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory",
       "fix": null
     },
     {
@@ -2800,10 +2800,10 @@
       "name": "Encoder",
       "version": "1.4.4",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: worktrees/pack100-stm/scratch/sketches/stm32-genf1-bluepill-f103c8/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "originalReason": "Installed Encoder@1.4.4 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (Encoder.h): scratch/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\"",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: worktrees/pack100-stm/scratch/sketches/stm32-genf1-bluepill-f103c8/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed Encoder@1.4.4 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (Encoder.h): scratch/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\"",
       "fix": null
     },
     {
@@ -2868,10 +2868,10 @@
       "name": "U8glib",
       "version": "1.19.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "originalReason": "Installed U8glib@1.19.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (U8glib.h): scratch/libraries/U8glib/src/clib/u8g_com_arduino_no_en_parallel.c:87:20: error: assignment to 'volatile uint8_t *' from incompatible pointer type 'volatile uint32_t *' [-Wincompatible-pointer-types]",
       "classification": "INHERENT",
       "subtype": "gcc-only-compile-failure",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed U8glib@1.19.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (U8glib.h): scratch/libraries/U8glib/src/clib/u8g_com_arduino_no_en_parallel.c:87:20: error: assignment to 'volatile uint8_t *' from incompatible pointer type 'volatile uint32_t *' [-Wincompatible-pointer-types]",
       "fix": null
     },
     {
@@ -2896,10 +2896,10 @@
       "name": "TimerOne",
       "version": "1.1.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: 00-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "originalReason": "Installed TimerOne@1.1.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (TimerOne.h): scratch/libraries/TimerOne/TimerOne.cpp:22:16: error: 'short unsigned int TimerOne::pwmPeriod' is not a static data member of 'class TimerOne'",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: 00-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed TimerOne@1.1.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (TimerOne.h): scratch/libraries/TimerOne/TimerOne.cpp:22:16: error: 'short unsigned int TimerOne::pwmPeriod' is not a static data member of 'class TimerOne'",
       "fix": null
     },
     {
@@ -2910,10 +2910,10 @@
       "name": "TimerThree",
       "version": "1.1.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: tm/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "originalReason": "Installed TimerThree@1.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (TimerThree.h): scratch/libraries/TimerThree/TimerThree.cpp:21:16: error: 'short unsigned int TimerThree::pwmPeriod' is not a static data member of 'class TimerThree'",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: tm/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed TimerThree@1.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (TimerThree.h): scratch/libraries/TimerThree/TimerThree.cpp:21:16: error: 'short unsigned int TimerThree::pwmPeriod' is not a static data member of 'class TimerThree'",
       "fix": null
     },
     {
@@ -2924,10 +2924,10 @@
       "name": "EnableInterrupt",
       "version": "1.1.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: cleo-f411re/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "originalReason": "Installed EnableInterrupt@1.1.0 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (EnableInterrupt.h): scratch/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: cleo-f411re/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed EnableInterrupt@1.1.0 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (EnableInterrupt.h): scratch/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform",
       "fix": null
     },
     {
@@ -3008,10 +3008,10 @@
       "name": "WiFi101",
       "version": "0.16.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h",
+      "originalReason": "Installed WiFi101@0.16.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (WiFi101.h): scratch/libraries/WiFi101/src/bsp/source/nm_bsp_arduino.c:58:9: error: implicit declaration of function 'attachInterrupt' [-Wimplicit-function-declaration]",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h",
+      "reason": "Installed WiFi101@0.16.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (WiFi101.h): scratch/libraries/WiFi101/src/bsp/source/nm_bsp_arduino.c:58:9: error: implicit declaration of function 'attachInterrupt' [-Wimplicit-function-declaration]",
       "fix": null
     },
     {
@@ -3036,10 +3036,10 @@
       "name": "Blynk",
       "version": "1.4.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: ees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "originalReason": "Installed Blynk@1.4.0 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
       "classification": "INHERENT",
       "subtype": "requires-user-secret-or-lv-conf",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: ees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed Blynk@1.4.0 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
       "fix": null
     },
     {
@@ -3077,10 +3077,10 @@
       "name": "lvgl",
       "version": "9.6.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: trees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header lvgl.h: scratch/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory",
       "classification": "INHERENT",
       "subtype": "requires-user-secret-or-lv-conf",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: trees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header lvgl.h: scratch/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory",
       "fix": null
     },
     {
@@ -3105,10 +3105,10 @@
       "name": "Encoder",
       "version": "1.4.4",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: orktrees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "originalReason": "Installed Encoder@1.4.4 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (Encoder.h): scratch/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\"",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: orktrees/pack100-stm/scratch/sketches/stm32-nucleo64-nucleo-f411re/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed Encoder@1.4.4 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (Encoder.h): scratch/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\"",
       "fix": null
     },
     {

@@ -190,8 +190,9 @@ try {
   {
     const { context, page } = await newPage();
     try {
-      await selectBoard(page, 'rp2040:rp2040:rpipico');
-      await page.selectOption('#example', 'rp2040-blink');
+      // RP2040 gained a real LittleFS writer, so the no-FS-writer refusal now
+      // applies to AVR (families other than esp32/rp2040) — use Uno here.
+      await selectBoard(page, 'arduino:avr:uno');
       const cardHidden = await page.evaluate(() => document.getElementById('fs-card').hidden);
       await page.evaluate(async () => {
         await window.__fullSetDataFiles([{ name: 'unknown.txt', bytes: new TextEncoder().encode('data\n').buffer }]);

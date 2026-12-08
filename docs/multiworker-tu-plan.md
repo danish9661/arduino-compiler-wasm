@@ -1,9 +1,49 @@
 # Multi-Worker Parallel TU Compilation
 
-**Status: design only. Nothing in this document is implemented.** Line
-references are to the current tree at time of writing; pack sizes are the
-measured values from `docs/family-header-dedup-plan.md` (Doc 1) and
-`data/fqbns.json` / `web/board-runtime.json`.
+**Status: IMPLEMENTED (2026-12-08).** The pool shipped as
+`web/tu-worker.js` + `web/run-tool.js` (shared `runTool` extracted verbatim
+from `web/worker.js`) with the §4.2/§4.3 semantics, gated at ≥5 uncached TUs
+**and** ≥64 KiB of uncached source, pool size
+`min(familyCap, hardwareConcurrency−1, 3)` (ESP32 ≤2), and a
+`navigator.deviceMemory ≥ 8` requirement (forced sizes via `cfg.tuPool` /
+`?tuPool=0|1|2|3` bypass the memory gate only). Implemented deviations from
+the design below, all deliberate:
+
+- **Init (option A+):** workers receive the main worker's already-compiled
+  `WebAssembly.Module` by structured clone (no per-worker recompilation) plus
+  pack specs; ESP32 aux packs, the STM32 sysroot (+ clang-builtin overlay),
+  header tabs, ZIP files, and the PCH (`/build/Arduino.h.pch`) are mounted at
+  init so pooled TUs see the identical VFS. The runner is the extracted
+  shared `runTool` — no duplicated logic in `tu-worker.js`.
+- **ZIP TU loops are pooled** (design §7 "second step", done in the same
+  pass): `planBuild` and `espBuild` ZIP loops and `buildLibrary` in
+  `web/worker.js` dispatch through the same `compileTabsInPool` helper.
+- **Failure semantics:** every dispatched TU records a step (canonical order);
+  `result.error` is the lowest-index fatal TU. Pool/init failure (or the
+  `tuPoolKill` test hook) falls back to the sequential loop with returned
+  objects kept, and surfaces `result.poolFallback === true` plus a visible
+  `TU pool unavailable … sequential fallback` step — never silent.
+- **Telemetry:** `result.cache.tuPool` carries per-worker init ms and
+  `performance.memory` heap snapshots where available.
+- **Cache fixture (§8.4) behaves better than written:** an identical rebuild
+  is answered by the whole-result cache (`cache.reused === true`, 0 compile
+  steps) before the worker runs, so no pool can spawn; pooled objects also
+  enter the TU object cache under the sequential key recipe, proven by the
+  sketch-tweak rebuild in `web/test-tu-pool.mjs` (tabs `(cached)`, 0 pool
+  steps).
+- **Kill hook (§8.5):** `window.__fullTuPoolKill === true` or `?tuPoolKill=1`.
+- **Single-TU ceiling (§9):** the pool is skipped when any one TU exceeds
+  512 KiB of source, until guest-memory-per-instance is measured.
+- **Defaults:** gated default-on now that §8 passes (was "default off until
+  §8 passes" in §7). Still open/deferred by design, not implemented: §3
+  option B verified-bytes transfer, a persistent cross-build pool, and the
+  §8.6/§9 live RAM retuning measurements.
+
+Acceptance is pinned by `web/test-tu-pool.mjs` (§8 fixtures 1–5: 6-TU A/B
+byte-identity incl. `eval/hash-gate/check.mjs`, TU#3 failure naming, cache
+no-spawn, pool-kill fallback, 8-TU ZIP library). Line references below are to
+the pre-implementation tree; pack sizes are from
+`docs/family-header-dedup-plan.md` (Doc 1) and the registry at that time.
 
 ## 1. TL;DR — recommendation
 

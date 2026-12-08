@@ -69,8 +69,19 @@ for (const board of registry.fqbns) {
   familyCounts[board.family] ??= { fqbns: 0, packed: 0 };
   familyCounts[board.family].fqbns++;
 
+  const seenEntryIds = new Set();
   for (const row of [...manifest.rows, ...extensions]) {
     if (row.status !== 'packed') continue;
+    // A library that is BOTH a canonical row and a core-bundled extension on
+    // the same board (riscv EEPROM/SPI/Wire/Servo) emits one catalog entry:
+    // canonical rows are processed first and win; the extension duplicate is
+    // skipped (its pack file stays on disk, just not catalogued twice).
+    const entryId = `${board.fqbn}/${row.name}@${(row.pack?.version ?? '')}`;
+    if (seenEntryIds.has(entryId)) {
+      if (row.extension === true) continue;
+      throw new Error(`${board.fqbn}/${row.name}: duplicate packed canonical row`);
+    }
+    seenEntryIds.add(entryId);
     const pack = row.pack ?? {};
     const repoPath = pack.repoPath ?? pack.path;
     if (!repoPath || !pack.sha256 || !Number.isFinite(pack.bytes)) {

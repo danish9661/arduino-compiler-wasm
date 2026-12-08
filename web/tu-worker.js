@@ -1,74 +1,76 @@
-// Parallel translation-unit worker for multi-file builds.
+// Parallel translation-unit worker for multi-file builds
+// (docs/multiworker-tu-plan.md — implemented).
 //
 // The main build worker posts the ALREADY-COMPILED WebAssembly.Module (a
-// structured clone shares the compiled code, it is not re-downloaded or
-// re-compiled here) plus the attempt's verified pack specs. Each TU worker
-// rebuilds the same immutable VFS through toolchain.js (decompressed-tar cache
-// hits, one whole-tar sha256 per pack) and runs clang exactly as the main
-// worker would. Results come back as transferable object bytes.
-//
-// Failure semantics: a TU that fails reports exit/trapped/stderr verbatim; the
-// main worker decides whether to keep the build, and falls back to sequential
-// compilation if the pool itself errors.
-import { WASIHost, createWasiImports, WasiExitError } from './wasi.js';
-import { getFs, getPack, sha256Hex } from './toolchain.js';
+// structured clone shares the compiled code) plus the attempt's verified pack
+// specs; this worker rebuilds the same immutable VFS through toolchain.js
+// (decompressed-tar cache hits) and runs clang via the shared runTool — each
+// pool worker holds one persistent files Map built at init, exactly like the
+// main worker's per-build Map. Results return as transferable object bytes.
+import { runTool } from './run-tool.js';
+import { getFs, getPack, getAuxPack, getStm32Sysroot, sha256Hex } from './toolchain.js';
 
-const PREOPENS = ['/', '/usr', '/usr/include', '/project', '/build', '/inc', '/sysroot', '/lnk', '/obj'];
 const enc = new TextEncoder();
+const heapMB = () => {
+  try {
+    const m = globalThis.performance?.memory;
+    return m ? Math.round(m.usedJSHeapSize / 1048576) : null;
+  } catch { return null; }
+};
 
 let module = null;
-let packSpecs = [];
-let vfs = null;
+let files = null;
 
 self.onmessage = async (event) => {
   const msg = event.data ?? {};
-  if (msg.type === 'init') {
+  if (msg.type === 'tu-init') {
+    const t0 = performance.now();
     try {
       module = msg.module;
-      packSpecs = msg.packs ?? [];
-      vfs = (await getFs(() => {})).files;
-      self.postMessage({ type: 'ready', id: msg.id });
+      const { files: vfs } = await getFs(() => {});
+      files = new Map(vfs);
+      for (const spec of msg.packs ?? []) {
+        const pack = await getPack(spec);
+        for (const [p, bytes] of pack.files) files.set('/' + p.replace(/^\/+/, ''), bytes);
+      }
+      for (const spec of msg.auxPacks ?? []) {
+        const aux = await getAuxPack(spec);
+        for (const [p, bytes] of aux.files) files.set('/' + p.replace(/^\/+/, ''), bytes);
+      }
+      if (msg.sysroot) {
+        const sysroot = await getStm32Sysroot();
+        for (const [p, bytes] of sysroot.files) files.set(p, bytes);
+      }
+      for (const h of msg.builtins ?? []) files.set(h.path, new Uint8Array(h.bytes));
+      for (const h of msg.headerTabs ?? []) files.set(h.path, enc.encode(String(h.text ?? '')));
+      for (const f of msg.extraFiles ?? []) files.set(f.path, new Uint8Array(f.bytes));
+      if (msg.pchBytes) files.set('/build/Arduino.h.pch', new Uint8Array(msg.pchBytes));
+      self.postMessage({
+        type: 'tu-ready', id: msg.id, initMs: Math.round(performance.now() - t0),
+        heapMB: heapMB(),
+      });
     } catch (e) {
-      self.postMessage({ type: 'init-error', id: msg.id, error: `${e.name}: ${e.message}` });
+      self.postMessage({ type: 'tu-init-error', id: msg.id, error: `${e.name}: ${e.message}` });
     }
     return;
   }
-  if (msg.type !== 'tu') return;
+  if (msg.type !== 'tu-job') return;
   try {
-    const files = new Map(vfs);
-    for (const spec of packSpecs) {
-      const pack = await getPack(spec);
-      for (const [p, bytes] of pack.files) files.set('/' + p.replace(/^\/+/, ''), bytes);
-    }
-    for (const h of msg.headers ?? []) files.set(h.path, enc.encode(String(h.text ?? '')));
-    files.set(msg.srcPath, new Uint8Array(msg.source));
-    const t0 = performance.now();
-    const host = new WASIHost({
-      args: ['clang', ...(msg.argv ?? [])], env: {}, files, preopens: PREOPENS,
-    });
-    const instance = new WebAssembly.Instance(module, createWasiImports(host));
-    host.attach(instance);
-    let exit = 0;
-    let trapped = false;
-    let thrown = null;
-    try {
-      instance.exports._start();
-    } catch (e) {
-      if (e instanceof WasiExitError) exit = e.code;
-      else { trapped = true; thrown = `${e.name}: ${e.message}`; }
-    }
+    files.set(msg.srcPath, new Uint8Array(msg.srcBytes));
+    const r = runTool(module, files, 'clang', msg.argv ?? [], msg.outPath);
     const out = files.get(msg.outPath);
     const object = out?.byteLength ? out.slice().buffer : null;
     self.postMessage({
-      type: 'tu-result', id: msg.id, exit, trapped, thrown,
-      stdout: host.output.stdout, stderr: host.output.stderr,
-      ms: Math.round(performance.now() - t0), bytes: out?.byteLength ?? null,
-      sha256: out?.byteLength ? await sha256Hex(out) : null, object,
+      type: 'tu-result', id: msg.id, exit: r.exit, trapped: r.trapped, thrown: r.thrown,
+      stdout: r.stdout, stderr: r.stderr, argv: r.argv,
+      ms: r.ms, bytes: r.bytes, sha256: out?.byteLength ? await sha256Hex(out) : null,
+      heapMB: heapMB(), object,
     }, object ? [object] : []);
   } catch (e) {
     self.postMessage({
       type: 'tu-result', id: msg.id, exit: null, trapped: false,
-      thrown: `${e.name}: ${e.message}`, stderr: e.stack ?? '', object: null,
+      thrown: `${e.name}: ${e.message}`, stderr: e.stack ?? '', argv: ['clang', ...(msg.argv ?? [])],
+      object: null, heapMB: heapMB(),
     });
   }
 };

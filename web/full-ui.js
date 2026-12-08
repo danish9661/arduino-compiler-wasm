@@ -107,6 +107,14 @@ window.__fullDataFiles = null;
 window.__fullSelectedLibs = null;
 // The pruned core pack is always tried first. The full-pack retry is a safety
 // net for genuinely unsupported sketches and stays ON by default; `#strict-packs`
+// TU-pool A/B switch for tests (docs/multiworker-tu-plan.md §7/§8):
+// ?tuPool=0 disables the pool, ?tuPool=1|2|3 forces that many workers
+// (still capped by family/hardware limits in the worker).
+{
+  const q = /(?:^|[?&])tuPool=([0-3])(?:&|$)/.exec(location.search)?.[1];
+  if (q !== undefined) window.__fullTuPool = Number(q);
+  if (/(?:^|[?&])tuPoolKill=1(?:&|$)/.test(location.search)) window.__fullTuPoolKill = true;
+}
 // (or `?strictPacks=1`, or window.__fullSetAllowFullFallback(false)) turns it off
 // and the UI then gets a loud, by-name failure instead of a full-pack build.
 window.__fullAllowFullFallback = !location.search.includes('strictPacks=1');
@@ -773,6 +781,7 @@ async function buildConfig() {
     options, optionTokens: [...optionTokens, ...pioOptionTokens], imageConfig, optionLimits, fsImage,
     usePch: $('use-pch')?.checked ?? false,
     tuPool: window.__fullTuPool,
+    tuPoolKill: window.__fullTuPoolKill === true,
     note: board.note, limits: { ...(board.limits ?? {}), ...optionLimits },
     // true = pruned-then-full retry (UI default safety net); false = strict
     // pruned-only, where omitted content fails the build by name. A board whose
@@ -1572,6 +1581,7 @@ async function zipRun() {
     })),
     packs: corePack ? [corePack] : [],
     family: board?.family, fqbn: board?.fqbn,
+    tuPool: window.__fullTuPool,
   });
 }
 

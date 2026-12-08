@@ -1,7 +1,7 @@
 # HANDOVER — `arduino-compiler-wasm`
 
-**Date:** 2026-12-07  
-**Branch:** `main` (synced with `origin/main` at `d74ad036`)  
+**Date:** 2026-12-08  
+**Branch:** `main` (includes the Dec-08 consolidation described in §3 below)  
 **Remote:** `git@github.com:danish9661/arduino-compiler-wasm.git`  
 **Published Site:** <https://danish9661.github.io/arduino-compiler-wasm/>
 
@@ -33,11 +33,43 @@ Registry: [data/fqbns.json](data/fqbns.json) | Unified catalog: [libraries/index
 
 - **Canonical library rows:** **1,500** (`15 × 100` in `data/fqbns/<slug>/libraries.json`)
 - **Core-bundled & wireless/HID extension rows:** **526** across ESP32 (including `WiFi`, `BLE`, `USB`, `NimBLE-Arduino`, and all core-bundled IDF libraries), RP2040 (`WiFi`, `BLE`, `KeyboardBLE`, `MouseBLE`, `Keyboard`, `Mouse`, and core-bundled libs), and STM32 (`EEPROM`, `SPI`, `Wire`, `SoftwareSerial`, `IWatchdog`, etc.)
-- **Total packed entries in `libraries/index.json`:** **1,513** (`pack.tar.br` archives with `meta.json`, `plan.json`, `include/**`, `obj/**`)
+- **Total packed entries in `libraries/index.json`:** **1,573** (`pack.tar.br` archives with `meta.json`, `plan.json`, `include/**`, `obj/**`)
 
 ---
 
 ## 3. Recently Added Features & Fixes (Commit `d74ad036` and preceding `main` commits)
+
+### Dec 08, 2026 consolidation (this commit)
+
+- **Library packing completed for RP2040 RISC-V:** +64 packs for
+  `rp2040:rp2040:rpipico2:arch=riscv`; canonical packed rows **1060 → 1124**,
+  catalog entries **1513 → 1573** (canonical-wins dedup in
+  `packs/build-library-index.mjs`, zero duplicate ids). Remaining
+  installable-not-packed rows (188) carry exact inherent reasons in the
+  per-FQBN manifests (user secrets, no exact Library Manager entry,
+  ISA/platform incompatibility, oversized text section).
+- **Family-header dedup:** Phase 1 RP2040 kind-scoped layers (−61.4 % core
+  `.tar.br`) and Phase 2a ESP32 pruned family + Xtensa/RISC-V32 subfamily
+  layers (−21.2 MB gzip published pruned set); browser ELFs byte-identical
+  pre/post on all affected boards. ESP32 full packs remain whole/unpublished.
+  See `docs/family-header-dedup-plan.md`.
+- **Multi-worker TU pool implemented:** `web/tu-worker.js` +
+  `web/run-tool.js`, gated (≥5 uncached TUs, ≥64 KiB uncached source,
+  ≤512 KiB single TU, ESP32 ≤2 workers, others ≤3, deviceMemory ≥ 8 unless
+  forced via `?tuPool=0|1|2|3`), ZIP loops pooled, pooled objects enter the
+  TU object cache, failures fall back sequentially with `poolFallback`
+  surfaced. Pinned by `web/test-tu-pool.mjs` (13/13: A/B byte-identity via
+  `eval/hash-gate/check.mjs`, failure naming, cache no-spawn, pool-kill,
+  8-TU ZIP). See `docs/multiworker-tu-plan.md`.
+- **Named-fixes classification regenerated:** 43 inherent reasons updated to
+  current manifest evidence (Nov-28 wording superseded; 64 riscv rows are
+  now packed and kept historical). `packs/test-named-fixes.mjs` PASS.
+- **Full sweep:** engine 36/36; all web suites pass (full-ui 74/74, esp32
+  29/29, stm32 13/13, pruned-fallback, pruned-only 87, board-options 33/33,
+  multifile 14/14, browser 20/20, bigfirmware 20/20, elf-package 10/10,
+  esp32-fs 8/8, zip-upload 17/17, pack-records 165/165, tu-pool 13/13);
+  all packs suites pass; M0 merged gate 58/58 (55 suites carried from
+  earlier partials, 3 refreshed). Pages size model ~979 MB < 1000 MB ceiling.
 
 ### A. Real In-Browser LittleFS v2.1 Image Builder
 - **Files:** [web/littlefs-writer.js](web/littlefs-writer.js), [web/esp32-fs.js](web/esp32-fs.js), [web/full-worker.js](web/full-worker.js)

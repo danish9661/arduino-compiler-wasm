@@ -36,14 +36,27 @@ test('real data: 15 boards with unique FQBNs and honest pack status', () => {
   }
 });
 
-test('real data: catalog exposes 1513 packed rows in rank order', () => {
+test('real data: catalog exposes 1573 packed rows in rank order', () => {
   const engine = createEngine({ registry, overlay, policy, catalog });
-  assert.equal(engine.libraries.stats().entries, 1513);
-  assert.equal(engine.libraries.list().length, 1513);
+  assert.equal(engine.libraries.stats().entries, 1573);
+  assert.equal(engine.libraries.list().length, 1573);
   for (const board of engine.boards()) {
     const rows = engine.libraries.rowsFor(board.fqbn);
     const manifest = readJSON(board.libraryManifest);
-    const packed = [...manifest.rows, ...(manifest.extensions ?? [])].filter((r) => r.status === 'packed');
+    // Catalog dedupes extension rows duplicating a canonical packed row
+    // (riscv EEPROM/SPI/Wire/Servo, canonical wins) — mirror the generator.
+    const packed = [];
+    const seenIds = new Set();
+    for (const r of [...manifest.rows, ...(manifest.extensions ?? [])]) {
+      if (r.status !== 'packed') continue;
+      const id = `${r.name}@${r.pack.version ?? ''}`;
+      if (seenIds.has(id)) {
+        assert.equal(r.extension, true, `duplicate packed canonical row ${board.fqbn}/${id}`);
+        continue;
+      }
+      seenIds.add(id);
+      packed.push(r);
+    }
     assert.equal(rows.length, packed.length, `${board.fqbn} packed rows`);
     assert.deepEqual(rows.map((r) => r.rank), packed.map((r) => r.rank).sort((a, b) => a - b));
     assert.equal(rows.every((r) => r.status === 'packed' && r.sha256.length === 64), true);

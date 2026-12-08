@@ -165,11 +165,13 @@ try {
     r.result.ok && r.result.artifact?.size > 100000 && r.result.artifact.magic === '7f454c46'
     && r.result.artifact?.sha256 === '978b05dff5caf4d4866e5f5d137d2428ee760941255dde41c429d73758b2001d'
     && r.result.packs?.length === 1
-    && r.result.packs[0]?.compressedBytes === 9956478
+    // Layered pruned pack: board delta spec (2,355,764 B in board-runtime) on
+    // the family-pruned layer, fetched as a second HTTP pack (see below).
+    && r.result.packs[0]?.compressedBytes === 2355764
     && !r.result.fallback,
     `${r.result.artifact?.size} B · sha ${r.result.artifact?.sha256?.slice(0, 12)}… · pruned pack ${r.result.packs?.[0]?.compressedBytes} B · fallback=${!!r.result.fallback} · ${r.result.totalMs} ms worker / ${r.wallMs} ms wall`);
-  check('RP2040 uses cached module and fetches 1 new pruned pack (no full pack)',
-    wasmRequests.length === beforeRpWasm && packRequests.length === beforeRpPacks + 1,
+  check('RP2040 uses cached module and fetches pruned pack + family layer (no full core pack)',
+    wasmRequests.length === beforeRpWasm && packRequests.length === beforeRpPacks + 2,
     `wasm=${wasmRequests.length} packs=${packRequests.length}`);
   check('RP2040 compile + link via plan argv',
     r.result.steps.some(s => s.tool === 'clang' && s.exit === 0)
@@ -180,7 +182,7 @@ try {
   timing.rpWarm = r;
   check('RP2040 warm run = 0 compile steps, 0 requests',
     (await page.textContent('#cache-steps')).trim() === '0'
-    && wasmRequests.length === beforeRpWasm && packRequests.length === beforeRpPacks + 1,
+    && wasmRequests.length === beforeRpWasm && packRequests.length === beforeRpPacks + 2,
     `${r.result.totalMs} ms worker / ${r.wallMs} ms wall`);
 
   await page.fill('#source', rpSource.replace('delay(20);', 'delay(25);'));
@@ -257,13 +259,13 @@ ${rows}
 Total: **${pass}/${checks.length} passed, ${fail} failed**. Screenshots: \`${SHOT}\` (AVR),
 \`/tmp/opencode/frontend-rp2040.png\` (RP2040).
 Console errors: ${consoleErrors.length}; page errors: ${pageErrors.length}.
-clang.wasm requests: ${wasmRequests.length} (1 cold, 0 warm/edit); pack requests: ${packRequests.length} (9 AVR + 1 RP2040 pruned, 0 on any warm/edit).
+clang.wasm requests: ${wasmRequests.length} (1 cold, 0 warm/edit); pack requests: ${packRequests.length} (9 AVR + 2 RP2040 pruned delta/family layer, 0 on any warm/edit).
 
 ## Other families
 
-- **RP2040 Pico — built in browser from its pruned pack.** The header-only pruned pack
-  (9,956,478 B; archives byte-identical to the 15,760,329 B full pack) loaded alone with no
-  full-pack request and no fallback; the blink ELF
+- **RP2040 Pico — built in browser from its pruned pack.** The layered pruned pack
+  (board delta 2,355,764 B on the 7,610,025 B family-pruned layer) loaded with no
+  standalone full-core-pack request and no fallback; the blink ELF
   \`978b05dff5caf4d4866e5f5d137d2428ee760941255dde41c429d73758b2001d\` is the same artifact the
   full pack produced. The plan's own includes, defines, directObjects and libraries drove
   clang/lld. Core-only blink: the main lane has no RP2040 library packs, so no 6-library claim.

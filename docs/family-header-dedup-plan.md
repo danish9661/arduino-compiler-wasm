@@ -1,8 +1,21 @@
 # Deduplicate Shared Family Headers (#5)
 
-**Status: design + measurement only. No pack, code, or manifest was changed to
-produce this document.** Every number below comes from a command run against
-the packs on disk in this worktree (commands shown in §2 and Appendix A).
+**Status: Phase 1 (RP2040) and Phase 2a (ESP32 pruned) IMPLEMENTED
+2026-12-08; Phase 2b/3 open.** Every number below comes from a command run
+against the packs on disk (commands shown in §2 and Appendix A).
+
+- Phase 1: `packs/build-family-layers.mjs` writes kind-scoped family layers
+  (`dist/packs/family/rp2040/6.0.0/rp2040-family-{full,pruned}-<key8>/`) and
+  board deltas at the original paths with `meta.schema: 2` + `meta.layers`;
+  mounted union proven member-identical via `verifyLayeredPack`. RP2040 core
+  `.tar.br` total 110,338,300 → 42,572,484 B (−61.4 %). Browser merges layers
+  inside `web/toolchain.js getPack`; pico ELF/UF2 shas unchanged vs pre-dedup.
+- Phase 2a: ESP32 pruned family + Xtensa/RISC-V32 subfamily layers
+  (`dist/packs/family/esp32/3.3.10/`), pruned deltas at original paths;
+  −21.2 MB gzip on the published pruned set; browser ELFs byte-identical
+  pre/post on all four chips. ESP32 full packs remain whole + unpublished.
+- Open: Phase 2b (RP2040 subfamily pairs, combined scope), Phase 3
+  (library-pack layers, archive-member layers for ESP32 trimmed archives).
 
 ## 1. TL;DR
 

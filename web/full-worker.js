@@ -384,18 +384,32 @@ const TU_POOL_MAX = 3;
 function tuPoolSize(cfg) {
   try {
     const forced = cfg.tuPool ?? globalThis.__tuPoolSize;
-    if (forced !== undefined) return Math.max(0, Math.min(TU_POOL_MAX, Number(forced) || 0));
+    const hwCap = Math.max(0, (globalThis.navigator?.hardwareConcurrency ?? 4) - 1);
+    if (forced !== undefined) return Math.max(0, Math.min(TU_POOL_MAX, hwCap, Number(forced) || 0));
     if (!globalThis.Worker) return 0;
     const mem = globalThis.navigator?.deviceMemory;
     if (mem !== undefined && mem < 8) return 0;
-    const max = cfg.family === 'esp32' ? 2 : TU_POOL_MAX;
-    return max;
+    const familyCap = cfg.family === 'esp32' ? 2 : TU_POOL_MAX;
+    return Math.min(familyCap, hwCap);
   } catch {
     return 0;
   }
 }
 
-async function compileTabsInPool(ctx, state, cfg, items, headerSig) {
+function notePoolFallback(state, detail) {
+  state.poolFallback = true;
+  state.steps.push({
+    name: `TU pool unavailable (${detail}) — sequential fallback`, tool: 'pool', argv: [],
+    exit: 0, trapped: false, thrown: null, stdout: '', stderr: detail,
+    bytes: null, ms: 0, fatal: false,
+  });
+}
+
+export async function compileTabsInPool(ctx, state, cfg, items) {
+  // §9 risk guard: one oversized TU (e.g. a generated parser table) makes
+  // even a 2-worker pool a RAM hazard on small devices — stay sequential.
+  const maxSrc = items.reduce((m, it) => Math.max(m, state.files?.get(it.tuPath)?.byteLength ?? 0), 0);
+  if (maxSrc > 512 * 1024) return null;
   const poolSize = Math.min(tuPoolSize(cfg), items.length);
   if (!ctx.module || poolSize < 2) return null;
   const workers = [];
@@ -406,27 +420,64 @@ async function compileTabsInPool(ctx, state, cfg, items, headerSig) {
     for (let i = 0; i < poolSize; i++) workers.push(new Worker(new URL('./tu-worker.js', import.meta.url), { type: 'module' }));
   } catch {
     for (const w of workers) w.terminate();
+    notePoolFallback(state, 'worker construction failed');
     return null;
   }
+  const terminateAll = () => { for (const w of workers) w.terminate(); };
+  if (cfg.tuPoolKill) {
+    terminateAll();
+    notePoolFallback(state, 'pool killed by test hook tuPoolKill');
+    return null;
+  }
+  // Init payload: specs only (workers fetch+verify themselves from the tar
+  // cache the main worker just warmed), plus the VFS extras a TU compile
+  // needs beyond core+lib packs: ESP32 aux packs, STM32 sysroot (+ clang
+  // builtin headers overlay), header tabs, and the PCH when enabled.
+  const initBuiltins = [];
+  if (cfg.family === 'stm32') {
+    for (const p of state.files.keys()) {
+      if (p.startsWith('/usr/include/__') || /^\/usr\/include\/arm_(acle|neon)/.test(p)) {
+        const b = state.files.get(p);
+        if (b) initBuiltins.push({ path: p, bytes: b.slice().buffer });
+      }
+    }
+  }
+  const initPch = state.pchPath ? state.files.get(PCH_PATH) : null;
+  const initPayload = {
+    type: 'tu-init',
+    module: ctx.module,
+    packs: state.packSpecs ?? [],
+    auxPacks: (cfg.auxPacks ?? []).filter((a) => a?.url).map((a) => ({ ...a, name: a.key })),
+    sysroot: cfg.family === 'stm32',
+    builtins: initBuiltins,
+    headerTabs: (cfg.tabs ?? []).filter((t) => /\.h$/i.test(t.name))
+      .map((t) => ({ path: `/build/${t.name}`, text: String(t.source ?? '') })),
+    extraFiles: cfg.zipFiles ?? [],
+    pchBytes: initPch ? initPch.slice().buffer : null,
+  };
   const initPromise = Promise.all(workers.map((w, i) => new Promise((resolve, reject) => {
     const id = `init-${i}`;
     const timer = setTimeout(() => reject(new Error('TU pool init timeout')), 120000);
     w.onmessage = (ev) => {
       const m = ev.data ?? {};
-      if (m.type === 'ready' && m.id === id) { clearTimeout(timer); resolve(); }
-      else if (m.type === 'init-error' && m.id === id) { clearTimeout(timer); reject(new Error(m.error)); }
+      if (m.type === 'tu-ready' && m.id === id) {
+        clearTimeout(timer);
+        (state.poolTelemetry ??= []).push({ worker: i, initMs: m.initMs ?? null, heapAfterInitMB: m.heapMB ?? null });
+        resolve();
+      } else if (m.type === 'tu-init-error' && m.id === id) {
+        clearTimeout(timer); reject(new Error(m.error));
+      }
     };
     w.onerror = (ev) => { clearTimeout(timer); reject(new Error(String(ev?.message ?? 'TU worker error'))); };
-    w.postMessage({ type: 'init', id, module: ctx.module, packs: state.packSpecs ?? [] });
+    w.postMessage({ ...initPayload, id });
   })));
   try {
     await initPromise;
-  } catch {
-    for (const w of workers) w.terminate();
+  } catch (e) {
+    terminateAll();
+    notePoolFallback(state, String(e?.message ?? e).slice(0, 160));
     return null;
   }
-  const headers = (cfg.tabs ?? []).filter((t) => /\.h$/i.test(t.name))
-    .map((t) => ({ path: `/build/${t.name}`, text: String(t.source ?? '') }));
   for (const w of workers) {
     w.onmessage = (ev) => {
       const m = ev.data ?? {};
@@ -447,15 +498,22 @@ async function compileTabsInPool(ctx, state, cfg, items, headerSig) {
     const source = state.files.get(item.tuPath);
     const copy = source.slice();
     workers[idx % poolSize].postMessage({
-      type: 'tu', id, argv: item.argv, srcPath: item.tuPath, outPath: item.out,
-      source: copy.buffer, headers,
+      type: 'tu-job', id, argv: item.argv, srcPath: item.tuPath, outPath: item.out,
+      srcBytes: copy.buffer,
     }, [copy.buffer]);
   }));
   try {
     const settled = await Promise.allSettled(jobs);
-    settled.forEach((s, i) => results.set(items[i].out, s.status === 'fulfilled' ? s.value : { poolError: s.reason }));
+    settled.forEach((s2, i) => {
+      if (s2.status === 'fulfilled') {
+        results.set(items[i].out, s2.value);
+        if (s2.value.heapMB != null) (state.poolTelemetry ??= []).push({ job: items[i].out, heapAfterJobMB: s2.value.heapMB });
+      } else {
+        results.set(items[i].out, { poolError: s2.reason });
+      }
+    });
   } finally {
-    for (const w of workers) w.terminate();
+    terminateAll();
   }
   return results;
 }
@@ -485,22 +543,41 @@ async function compileUserTabs(ctx, state, cfg, compileArgv, srcTok, outTok, hea
     combined.set(src, keyBytes.length);
     if (!objectCache.has(await ctx.sha256Hex(combined))) uncached.push(item);
   }
+  const uncachedBytes = uncached.reduce((n, it) => n + (state.files.get(it.tuPath)?.byteLength ?? 0), 0);
   let pooled = null;
-  if (uncached.length >= TU_POOL_MIN && uncached.length === prepared.length) {
-    pooled = await compileTabsInPool(ctx, state, cfg, prepared, headerSig);
+  if (uncached.length >= TU_POOL_MIN && uncachedBytes >= 64 * 1024) {
+    pooled = await compileTabsInPool(ctx, state, cfg, uncached);
   }
   for (const item of prepared) {
-    if (state.failure) break;
     const r = pooled?.get(item.out);
     if (r && !r.poolError) {
       state.steps.push({
-        name: `clang (${item.name}) → tab${item.i}.o`, tool: 'clang', argv: item.argv,
+        name: `clang (${item.name}) → tab${item.i}.o`, tool: 'clang', argv: r.argv ?? ['clang', ...item.argv],
         exit: r.exit, trapped: r.trapped, thrown: r.thrown, stdout: r.stdout ?? '',
         stderr: r.stderr ?? '', bytes: r.bytes ?? null, ms: r.ms ?? 0, fatal: true, sha256: r.sha256 ?? undefined,
         pool: true,
       });
       if (r.object) state.files.set(item.out, new Uint8Array(r.object));
-      if (r.exit !== 0 || r.trapped) {
+      // Pooled objects enter the same object cache as sequential compiles
+      // (same key recipe), so an identical rebuild is a cache hit and
+      // spawns no pool (docs/multiworker-tu-plan.md §8 fixture 3).
+      if (r.exit === 0 && !r.trapped && r.object) {
+        const srcBytes = state.files.get(item.tuPath);
+        if (srcBytes) {
+          const keyBytes = ctx.enc.encode(`${packKeyPrefix(state, cfg)}\u0000clang\u0000${headerSig}\u0000${item.argv.join('\u0000')}\u0000`);
+          const combined = new Uint8Array(keyBytes.length + srcBytes.length);
+          combined.set(keyBytes, 0);
+          combined.set(srcBytes, keyBytes.length);
+          const key = await ctx.sha256Hex(combined);
+          const entry = {
+            bytes: new Uint8Array(r.object.slice(0)), stderr: r.stderr ?? '',
+            sha256: r.sha256 ?? await ctx.sha256Hex(new Uint8Array(r.object)),
+          };
+          cacheObject(key, entry);
+          await writePersistentObj(key, entry);
+        }
+      }
+      if ((r.exit !== 0 || r.trapped) && !state.failure) {
         state.failure = {
           step: `clang (${item.name}) → tab${item.i}.o`, exit: r.exit,
           message: r.trapped ? `compiler trapped: ${r.thrown}` : `clang exited ${r.exit}`,
@@ -510,10 +587,11 @@ async function compileUserTabs(ctx, state, cfg, compileArgv, srcTok, outTok, hea
       tuObjects.push(item.out);
       continue;
     }
+    if (state.failure) break;
     await cachedCompileStep(ctx, state, `clang (${item.name}) → tab${item.i}.o`, 'clang', item.argv, item.tuPath, item.out, headerSig, true, packKeyPrefix(state, cfg));
     tuObjects.push(item.out);
   }
-  if (pooled?.size) ctx.progress(state.id, 'step', `TU pool: ${prepared.length} tabs compiled on ${Math.min(tuPoolSize(cfg), prepared.length)} workers`, 60);
+  if (pooled?.size) ctx.progress(state.id, 'step', `TU pool: ${uncached.length} tabs compiled on ${Math.min(tuPoolSize(cfg), uncached.length)} workers`, 60);
   const asmTus = cfg.asmTus ?? [];
   if (!state.failure && asmTus.length) {
     if (cfg.family === 'avr') {
@@ -763,21 +841,48 @@ async function planBuild(ctx, state, cfg, corePacks, libPacks) {
 
   // ZIP libraries contribute unmodified source TUs. Each is compiled with the
   // SAME plan argv (only {{IN}}/{{OUT}} change) and linked as a real object.
-  if (!state.failure) {
-    for (let i = 0; i < zipTus.length; i++) {
-      const tu = zipTus[i];
+  if (!state.failure && zipTus.length) {
+    // Uploaded ZIP sources are arbitrary user C++/C. The AVR board plan
+    // has no C++ ABI runtime archive (no libstdc++.a), so compile ZIP TUs
+    // without RTTI — the standard embedded choice — to avoid emitting
+    // typeinfo/vtable references that cannot be linked here. This is a
+    // real clang flag, not a harvested ABI value or an invented pack.
+    const zipItems = zipTus.map((tu, i) => {
       const out = `/build/zip${i}.o`;
       let zipArgv = [...expand(compile.argv, { ...compileValues, '{{IN}}': [tu.path], '{{OUT}}': [out] })];
       if (isCTab(tu.name)) zipArgv = cTuArgv(zipArgv, tu.path);
-      await step(ctx, state, `clang (zip ${tu.name}) → zip${i}.o`, compile.tool,
-        [...zipArgv,
-          // Uploaded ZIP sources are arbitrary user C++/C. The AVR board plan
-          // has no C++ ABI runtime archive (no libstdc++.a), so compile ZIP TUs
-          // without RTTI — the standard embedded choice — to avoid emitting
-          // typeinfo/vtable references that cannot be linked here. This is a
-          // real clang flag, not a harvested ABI value or an invented pack.
+      return {
+        i, name: tu.name, tuPath: tu.path, out,
+        argv: [...zipArgv,
           ...(cfg.family === 'avr' ? ['-fno-rtti'] : []),
-          ...(cfg.optionTokens ?? [])], out, true);
+          ...(cfg.optionTokens ?? [])],
+      };
+    });
+    const zipBytesTotal = zipItems.reduce((n, it) => n + (state.files.get(it.tuPath)?.byteLength ?? 0), 0);
+    const zipPooled = zipItems.length >= TU_POOL_MIN && zipBytesTotal >= 64 * 1024
+      ? await compileTabsInPool(ctx, state, cfg, zipItems)
+      : null;
+    for (const item of zipItems) {
+      const r = zipPooled?.get(item.out);
+      if (r && !r.poolError) {
+        state.steps.push({
+          name: `clang (zip ${item.name}) → zip${item.i}.o`, tool: compile.tool,
+          argv: r.argv ?? ['clang', ...item.argv], exit: r.exit, trapped: r.trapped,
+          thrown: r.thrown, stdout: r.stdout ?? '', stderr: r.stderr ?? '',
+          bytes: r.bytes ?? null, ms: r.ms ?? 0, fatal: true, sha256: r.sha256 ?? undefined, pool: true,
+        });
+        if (r.object) state.files.set(item.out, new Uint8Array(r.object));
+        if ((r.exit !== 0 || r.trapped) && !state.failure) {
+          state.failure = {
+            step: `clang (zip ${item.name}) → zip${item.i}.o`, exit: r.exit,
+            message: r.trapped ? `compiler trapped: ${r.thrown}` : `clang exited ${r.exit}`,
+            stderr: r.stderr ?? '',
+          };
+        }
+        continue;
+      }
+      if (state.failure) break;
+      await step(ctx, state, `clang (zip ${item.name}) → zip${item.i}.o`, compile.tool, item.argv, item.out, true);
     }
   }
   const zipObjects = zipTus.map((_, i) => `/build/zip${i}.o`);
@@ -1050,11 +1155,13 @@ export function makeFullBuilder(ctx) {
           artifact, steps: state.steps, error: state.failure, packs, merged: state.merged ?? null, packaged,
           targetNote: state.elfOnly ? `${base.targetNote} · ${state.elfOnly}` : base.targetNote,
           resolvedLibs: state.resolvedLibs, libTokens: state.libTokens,
+          poolFallback: state.poolFallback ?? false,
           planSteps: state.plan ? (state.plan.steps ?? []).map((s) => `${s.id}:${s.tool}`) : [],
         tus: cfg.tus ?? [],
           cache: {
             ...base.cache,
             clang: fromMemory ? `module in worker (loaded via ${moduleInfo.cacheState})` : moduleInfo.cacheState,
+            tuPool: state.poolTelemetry ?? null,
             compileSteps: state.steps.filter((s) => s.fatal && s.tool === 'clang').length,
             reused: false,
             moduleDownloadMs: moduleInfo.downloadMs,
@@ -1657,17 +1764,43 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     : { exit: 0, bytesBuffer: true };
   if (state.failure || (!c.bytesBuffer && !cfg.tus?.length)) return;
   const tuObjects = await compileUserTabs(ctx, state, cfg, compileArgv, SRC, OBJ, headerSig);
-  for (let i = 0; i < zipTus.length; i++) {
-    if (state.failure) break;
-    const out = `/build/zip${i}.o`;
-    const argv = [];
-    for (const tok of compileArgv) {
-      if (tok === OBJ) argv.push(out); else argv.push(tok);
+  if (zipTus.length && !state.failure) {
+    const zipItems = zipTus.map((tu, i) => {
+      const out = `/build/zip${i}.o`;
+      const argv = [];
+      for (const tok of compileArgv) {
+        if (tok === OBJ) argv.push(out); else argv.push(tok);
+      }
+      // Replace only the sketch source input with this ZIP TU.
+      for (let j = 0; j < argv.length; j++) if (argv[j] === SRC) argv[j] = tu.path;
+      return { i, name: tu.name, tuPath: tu.path, out, argv: isCTab(tu.name) ? cTuArgv(argv, tu.path) : argv };
+    });
+    const zipBytesTotal = zipItems.reduce((n, it) => n + (state.files.get(it.tuPath)?.byteLength ?? 0), 0);
+    const zipPooled = zipItems.length >= TU_POOL_MIN && zipBytesTotal >= 64 * 1024
+      ? await compileTabsInPool(ctx, state, cfg, zipItems)
+      : null;
+    for (const item of zipItems) {
+      const r = zipPooled?.get(item.out);
+      if (r && !r.poolError) {
+        state.steps.push({
+          name: `clang (zip ${item.name}) → zip${item.i}.o`, tool: 'clang',
+          argv: r.argv ?? ['clang', ...item.argv], exit: r.exit, trapped: r.trapped,
+          thrown: r.thrown, stdout: r.stdout ?? '', stderr: r.stderr ?? '',
+          bytes: r.bytes ?? null, ms: r.ms ?? 0, fatal: true, sha256: r.sha256 ?? undefined, pool: true,
+        });
+        if (r.object) state.files.set(item.out, new Uint8Array(r.object));
+        if ((r.exit !== 0 || r.trapped) && !state.failure) {
+          state.failure = {
+            step: `clang (zip ${item.name}) → zip${item.i}.o`, exit: r.exit,
+            message: r.trapped ? `compiler trapped: ${r.thrown}` : `clang exited ${r.exit}`,
+            stderr: r.stderr ?? '',
+          };
+        }
+        continue;
+      }
+      if (state.failure) break;
+      await step(ctx, state, `clang (zip ${item.name}) → zip${item.i}.o`, 'clang', item.argv, item.out, true);
     }
-    // Replace only the sketch source input with this ZIP TU.
-    for (let j = 0; j < argv.length; j++) if (argv[j] === SRC) argv[j] = zipTus[i].path;
-    const finalArgv = isCTab(zipTus[i].name) ? cTuArgv(argv, zipTus[i].path) : argv;
-    await step(ctx, state, `clang (zip ${zipTus[i].name}) → zip${i}.o`, 'clang', finalArgv, out, true);
   }
   if (state.failure) return;
   const DRIVER_ONLY = new Set([

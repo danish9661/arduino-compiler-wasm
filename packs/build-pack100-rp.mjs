@@ -7,7 +7,10 @@
 //     scratch (or is a verbatim core-bundled library), never patched;
 //   * every pack is serialized with main packs/pack-format.mjs, verified
 //     offline, and carries the flagsHash of that FQBN's real core pack;
-//   * arch=riscv has NO core pack -> named blocker, zero invented flags;
+//   * arch=riscv: a real core pack now exists (data/fqbns.json, 4eb5501e…),
+//     so its rows are packed with that pack's flagsHash like the ARM boards;
+//     a library whose canary does not compile is left installable-not-packed
+//     with the exact first error line (no source-only packs);
 //   * no upstream/plan/agent/main edits, no L2/ready claim.
 //
 // Usage:
@@ -25,6 +28,20 @@ const CLI = '/home/danish1075/bin/arduino-cli';
 const OBJCOPY = '/usr/bin/llvm-objcopy';
 const READELF = '/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-readelf';
 const CONFIG_DIR = path.join(WT, 'scratch/cli');
+// Main-repo adaptation: the old worktree scratch/cli data dir is empty here
+// (no rp2040 platform), so use a config file that points at the real data
+// dir (~/.arduino15, where the platform is installed) while keeping library
+// installs in this worktree's scratch/user (matching USER_LIBS below).
+const CONFIG_FILE = path.join(WT, 'scratch/arduino-cli-rp.yaml');
+fs.mkdirSync(path.dirname(CONFIG_FILE), { recursive: true });
+if (!fs.existsSync(CONFIG_FILE)) {
+  fs.writeFileSync(CONFIG_FILE, [
+    `directories:`,
+    `  data: /home/danish1075/.arduino15`,
+    `  user: ${path.join(WT, 'scratch/user')}`,
+    ``,
+  ].join('\n'));
+}
 const USER_LIBS = path.join(WT, 'scratch/user/libraries');
 const BUILDS = path.join(WT, 'scratch/builds');
 const SKETCHES = path.join(WT, 'scratch/sketches');
@@ -48,7 +65,7 @@ const FQBNS = [
   { slug: 'rp2040-rp2040-rpipicow', fqbn: 'rp2040:rp2040:rpipicow', cliFqbn: 'rp2040:rp2040:rpipicow:ipbtstack=ipv4btcble', short: '390fb53f', variant: 'rpipicow' },
   { slug: 'rp2040-rp2040-rpipico2', fqbn: 'rp2040:rp2040:rpipico2', short: 'b29d7277', variant: 'rpipico2' },
   { slug: 'rp2040-rp2040-rpipico2w', fqbn: 'rp2040:rp2040:rpipico2w', cliFqbn: 'rp2040:rp2040:rpipico2w:ipbtstack=ipv4btcble', short: 'a3dbce9e', variant: 'rpipico2w' },
-  { slug: 'rp2040-rp2040-rpipico2-arch-riscv', fqbn: 'rp2040:rp2040:rpipico2:arch=riscv', short: null, variant: null },
+  { slug: 'rp2040-rp2040-rpipico2-arch-riscv', fqbn: 'rp2040:rp2040:rpipico2:arch=riscv', short: '4eb5501e', variant: 'rpipico2riscv' },
 ];
 const RISCV_BLOCKER = 'No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.';
 
@@ -126,14 +143,14 @@ function resolveFromCache(row) {
 }
 
 
-const cliVersion = (await run([CLI, '--config-dir', CONFIG_DIR, 'version'])).stdout.trim().split('\n')[0];
+const cliVersion = (await run([CLI, '--config-file', CONFIG_FILE, 'version'])).stdout.trim().split('\n')[0];
 function installedIndex() {
   const r = { status: 1, stdout: '' };
   // CLI sometimes emits progress on stderr; --json list is clean on stdout.
   return r;
 }
 async function cliList() {
-  const r = await run([CLI, '--config-dir', CONFIG_DIR, 'lib', 'list', '--format', 'json'], { timeout: 120000 });
+  const r = await run([CLI, '--config-file', CONFIG_FILE, 'lib', 'list', '--format', 'json'], { timeout: 120000 });
   if (r.status !== 0) throw new Error(`arduino-cli lib list failed: ${tail(r.stderr)}`);
   const d = JSON.parse(r.stdout);
   return new Map((d.installed_libraries || []).map(x => [x.library.name, x.library]));
@@ -142,7 +159,14 @@ async function cliList() {
 const sourceCache = new Map(); // name@version -> {dir, version, props, kind}
 if (fs.existsSync(SOURCES_FILE)) {
   for (const [k, v] of Object.entries(readJson(SOURCES_FILE).sources || {})) {
-    if (v?.dir && fs.existsSync(v.dir)) sourceCache.set(k, v);
+    // Only reuse cache entries the compile config can actually see: installs
+    // in this lane's scratch/user, or verbatim rp2040 core-bundled libraries.
+    // (Entries pointing at ~/Arduino/libraries came from the old worktree
+    // config-dir setup and are invisible to the config-file setup above.)
+    const usable = v?.dir && fs.existsSync(v.dir) && (
+      v.dir.startsWith(path.join(WT, 'scratch/user') + path.sep) ||
+      v.dir.startsWith('/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/'));
+    if (usable) sourceCache.set(k, v);
   }
 }
 function saveSources() {
@@ -176,7 +200,7 @@ async function resolveSource(row) {
   const hit = before.get(name);
   let installFailed = null;
   if (!hit || String(hit.version) !== String(version)) {
-    const ins = await run([CLI, '--config-dir', CONFIG_DIR, 'lib', 'install', '--no-deps', `${name}@${version}`], { timeout: 600000 });
+    const ins = await run([CLI, '--config-file', CONFIG_FILE, 'lib', 'install', '--no-deps', `${name}@${version}`], { timeout: 600000 });
     if (ins.status !== 0) installFailed = `arduino-cli lib install ${name}@${version} failed: ${tail(ins.stderr || ins.stdout)}`;
   }
   // Core-bundled libraries (SPI, Wire, EEPROM, Servo, …) may not exist as a
@@ -230,7 +254,7 @@ async function canaryCompile(spec, src) {
       depIncludes.push(inc);
     }
   }
-  let lastError = '';
+  let lastError = '', firstError = '';
   const candidates = headerCandidates(src);
   for (let i = 0; i < candidates.length; i++) {
     const header = candidates[i];
@@ -239,15 +263,19 @@ async function canaryCompile(spec, src) {
     const buildDir = path.join(BUILDS, spec.variant, slugOf(src.name), `try${i}`);
     fs.rmSync(buildDir, { recursive: true, force: true });
     fs.mkdirSync(buildDir, { recursive: true });
-    const r = await run([CLI, '--config-dir', CONFIG_DIR, 'compile', '-b', spec.cliFqbn ?? spec.fqbn, sketchDir,
+    const r = await run([CLI, '--config-file', CONFIG_FILE, 'compile', '-b', spec.cliFqbn ?? spec.fqbn, sketchDir,
       '--build-path', buildDir, '--warnings', 'none',
       '--build-property', `compiler.cpp.extra_flags=${depIncludes.map(d => `-I${d}`).join(' ')}`,
       '--build-property', `compiler.c.extra_flags=${depIncludes.map(d => `-I${d}`).join(' ')}`], { timeout: 900000 });
     if (r.status === 0) return { ok: true, buildDir, header, sketch,
       log: tail(r.stderr || r.stdout, 12), depIncludeCount: depIncludes.length };
     lastError = tail(r.stderr || r.stdout, 12);
+    if (!firstError) {
+      const lines = String(r.stderr || r.stdout || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+      firstError = lines.find(x => /error:|fatal error:/i.test(x)) || lines[0] || '';
+    }
   }
-  return { ok: false, header: null, error: lastError || 'no header canary compiled', candidates };
+  return { ok: false, header: null, error: lastError || 'no header canary compiled', firstError, candidates };
 }
 function collectObjects(buildDir, src) {
   const root = path.join(buildDir, 'libraries');
@@ -304,7 +332,8 @@ function buildPack({ spec, row, src, canary, ledger, index }) {
     const { objects, objRoot } = collectObjects(canary.buildDir, src);
     for (const abs of objects) {
       const eh = spawnSyncReadelf(abs);
-      if (!eh || !/Machine:\s+ARM/.test(eh)) continue;
+      const wantMachine = spec.fqbn.includes('arch=riscv') ? /Machine:\s+RISC-V/ : /Machine:\s+ARM/;
+      if (!eh || !wantMachine.test(eh)) continue;
       const rel = path.relative(objRoot, abs).split(path.sep).join('/');
       const stripped = path.join(CANARY_WORK, spec.variant, slug, rel);
       fs.mkdirSync(path.dirname(stripped), { recursive: true });
@@ -380,7 +409,9 @@ function spawnSyncObjcopy(src, dst) {
 }
 function spawnSyncReadelf(src) {
   const r = require0('child_process').spawnSync(READELF, ['-h', src], { encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
-  return r.status === 0 ? r.stdout : null;
+  if (r.status === 0 && /Machine:/.test(r.stdout || '')) return r.stdout;
+  const fallback = require0('child_process').spawnSync('/usr/bin/llvm-readelf', ['-h', src], { encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
+  return fallback.status === 0 ? fallback.stdout : null;
 }
 function require0(mod) {
   if (mod === 'child_process') return childProcess;
@@ -492,6 +523,17 @@ async function main() {
           }
           try {
             const canary = await canaryCompile(spec, res.src);
+            if (!canary.ok) {
+              const first = (canary.firstError || canary.error || 'no header canary compiled').slice(0, 600);
+              row.status = 'installable-not-packed';
+              row.pack = null;
+              row.reason = `Named build failure: no canary header compiled for ${spec.fqbn} with the board's real flags (headers tried: ${(canary.candidates || []).join(', ')}): ${first}`;
+              row.evidence = { ...(row.evidence || {}), buildFailure: first };
+              ledger.entries[ledKey] = { ok: false, name: row.name, rank: row.rank, error: first };
+              saveLedger(ledger);
+              console.log(`  FAIL ${row.name.padEnd(36)} ${first.slice(0, 200)}`);
+              continue;
+            }
             const built = buildPack({ spec, row, src: res.src, canary, ledger, index });
             row.status = 'packed';
             row.pack = {
@@ -502,7 +544,7 @@ async function main() {
             };
             row.reason = built.objectCount
               ? `Real GCC-built library pack from ${res.src.kind} ${res.src.name}@${built.version}: ${built.objectCount} canary objects, headers verbatim, offline-verified with ${spec.fqbn} core flagsHash.`
-              : `Real source/header pack from ${res.src.kind} ${res.src.name}@${built.version}; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with ${spec.fqbn} core flagsHash; no link/L2 claim.`;
+              : `Real header-only library pack from ${res.src.kind} ${res.src.name}@${built.version}: arduino-cli canary compiled successfully for ${spec.fqbn} but produced no objects (header-only library); headers verbatim, offline-verified with ${spec.fqbn} core flagsHash; no link/L2 claim.`;
             row.evidence = { ...(row.evidence || {}), sourceSha256: built.sourceSha256, sourceKind: res.src.kind, sourcePath: res.src.dir, installedBy: 'arduino-cli', canaryOk: built.canaryOk, objectCount: built.objectCount };
             ledger.entries[ledKey] = { ok: true, name: row.name, rank: row.rank, version: built.version,
               packPath: built.path, bytes: built.bytes, sha256: built.sha256, flagsHash: built.flagsHash,
