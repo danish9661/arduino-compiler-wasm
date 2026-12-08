@@ -336,9 +336,15 @@ function renderBoardDetails() {
   renderPackPolicy();
 }
 
+let fqbnSwitchPromise = null;
+
 async function selectFqbn(fqbn, opts = {}) {
   const next = boards.find((b) => b.fqbn === fqbn);
   if (!next) return;
+  // Track the in-flight switch: runFullBuild awaits it so a Build click
+  // during a board change can never mix the old board's library selection
+  // and rows into the new board's config (cross-family link garbage).
+  const run = (async () => {
   const wasCustom = exampleKey === 'custom';
   const editedSource = $('source').value;
   const shouldLoadDemo = !wasCustom || pristineSource;
@@ -423,6 +429,9 @@ async function selectFqbn(fqbn, opts = {}) {
   renderLibraries();
   await store.putState('fqbn', board.fqbn);
   await store.putState('example', exampleKey);
+  })();
+  fqbnSwitchPromise = run;
+  try { await run; } finally { if (fqbnSwitchPromise === run) fqbnSwitchPromise = null; }
 }
 
 /** Arduino-IDE style board options. Every value comes from the installed core's
@@ -856,6 +865,11 @@ function showOptionError(message) {
 }
 
 async function runFullBuild() {
+  // Never build against a half-switched board (stale rows/selection from the
+  // previous FQBN): wait for any in-flight selectFqbn to finish first.
+  while (fqbnSwitchPromise) {
+    try { await fqbnSwitchPromise; } catch { break; }
+  }
   syncActiveTab();
   let pre;
   try { pre = preprocess(tabs, pioFramework ? { framework: pioFramework } : {}); }
@@ -1908,7 +1922,10 @@ export async function initFullUI() {
     const unavailable = unpublishedByFqbn.get(b.fqbn);
     const missing = [];
     for (const p of b.packs ?? []) {
-      const u = unavailable ?? unpublished.get(p.key);
+      // A by-FQBN unpublished entry names the board's FULL pack only: it
+      // must never unpublish the pruned pack (that left the board with no
+      // core pack at all on Pages). By-key entries apply to their pack.
+      const u = unpublished.get(p.key) ?? (p.kind !== 'pruned' ? unavailable : null);
       if (!u) continue;
       p.published = false;
       p.unavailableReason = u.reason ?? availability?.reason ?? null;
