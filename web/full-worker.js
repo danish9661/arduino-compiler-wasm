@@ -583,6 +583,7 @@ async function loadPacks(ctx, state, specs) {
     bytes: spec.bytes,
     sha256: spec.sha256,
     flagsHash: spec.flagsHash,
+    layers: spec.layers,
     cleanPaths: false,
   }, (p) => ctx.progress(state.id, p.phase, p.detail, p.percent))));
 }

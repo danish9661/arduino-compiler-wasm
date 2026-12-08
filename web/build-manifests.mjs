@@ -83,6 +83,9 @@ function addPack(file, kind, key, fqbnOverride) {
     target: plan.target ?? null, mcu: plan.mcu ?? null,
     url: `/packs/core/${key}/pack.tar.br`,
     coreVersion: plan.coreVersion ?? meta.coreVersion ?? null,
+    // Family-header dedup: layered deltas carry their layers in meta.json;
+    // pass them through so the browser merges family+delta at fetch time.
+    ...(Array.isArray(meta.layers) && meta.layers.length ? { layers: meta.layers } : {}),
   };
   packFiles[key] = { file: rel(file), bytes: raw.length, sha256: spec.sha256, name: fqbn };
   if (!packsByFqbn.has(fqbn)) packsByFqbn.set(fqbn, { core: null, pruned: null });

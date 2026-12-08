@@ -19,6 +19,7 @@ import { createHash } from 'node:crypto';
 import { brotliCompressSync, brotliDecompressSync, constants as zlibConstants } from 'node:zlib';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export const PACK_SCHEMA = 1;
 export const PACK_FILE = 'pack.tar.br';
@@ -327,14 +328,27 @@ export function mountLayeredFiles(deserialized, resolveLayerBuf) {
 export function loadLayeredPackFile(filePath) {
   const buf = fs.readFileSync(filePath);
   const unpacked = deserializePack(buf);
-  if (!Array.isArray(unpacked.meta?.layers) || !unpacked.meta.layers.length) return { ...unpacked, buf };
+  if (!Array.isArray(unpacked.meta?.layers) || !unpacked.meta.layers.length) return { ...unpacked, buf, layerBytes: 0 };
+  // Resolve layer repoPaths against THIS module's repo root (packs/..), so
+  // layered packs staged anywhere (/tmp outputs, relative paths) still mount.
+  const moduleRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const distIdx = filePath.indexOf(`${path.sep}dist${path.sep}`);
-  const repoRoot = distIdx >= 0 ? filePath.slice(0, distIdx) : path.dirname(filePath);
+  const candidates = [moduleRoot];
+  if (distIdx >= 0) candidates.push(filePath.slice(0, distIdx));
+  candidates.push(process.cwd());
+  let layerBytes = 0;
   const files = mountLayeredFiles(unpacked, (repoPath) => {
-    const p = path.join(repoRoot, repoPath);
-    return fs.existsSync(p) ? fs.readFileSync(p) : null;
+    for (const root of candidates) {
+      const p = path.join(root, repoPath);
+      if (fs.existsSync(p)) {
+        const b = fs.readFileSync(p);
+        layerBytes += b.length;
+        return b;
+      }
+    }
+    return null;
   });
-  return { meta: unpacked.meta, plan: unpacked.plan, files, buf };
+  return { meta: unpacked.meta, plan: unpacked.plan, files, buf, layerBytes };
 }
 
 /** Find packs under a directory (recursive), no network. */

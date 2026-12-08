@@ -1,4 +1,8 @@
 {
+  "abiDefines": [
+    "-D__INT32_TYPE__=long int",
+    "-D__UINT32_TYPE__=long unsigned int"
+  ],
   "abiFlags": [
     "-march=armv6-m",
     "-mcpu=cortex-m0plus",
@@ -458,6 +462,8 @@
       "argv": [
         "--target=thumbv6m-none-eabi",
         "-c",
+        "-D__INT32_TYPE__=long int",
+        "-D__UINT32_TYPE__=long unsigned int",
         "-Werror=return-type",
         "-march=armv6-m",
         "-mcpu=cortex-m0plus",
@@ -770,14 +776,6 @@
   ],
   "target": "thumbv6m-none-eabi",
   "extraObjs": [
-    "/obj/lib/Wire/Wire.o",
-    "/obj/extra/libstdcxx.a/del_op.o",
-    "/obj/extra/libstdcxx.a/del_opv.o",
-    "/obj/extra/libstdcxx.a/new_handler.o",
-    "/obj/extra/libstdcxx.a/new_op.o",
-    "/obj/extra/libstdcxx.a/new_opv.o",
-    "/obj/extra/libpico.a/timeout_helper.c.o",
-    "/obj/extra/libpico.a/i2c.c.o",
-    "/obj/extra/core.a/Stream.cpp.o"
+    "/obj/lib/Wire/Wire.o"
   ]
 }

@@ -1,4 +1,8 @@
 {
+  "abiDefines": [
+    "-D__INT32_TYPE__=long int",
+    "-D__UINT32_TYPE__=long unsigned int"
+  ],
   "abiFlags": [
     "-march=armv6-m",
     "-mcpu=cortex-m0plus",
@@ -422,7 +426,7 @@
     "-isystem",
     "/include/gcc/5.0.0-9576866/arm-none-eabi/include",
     "-I/include/lib/Wire",
-    "-I/include/pico-sdk/src/rp2_common/hardware_i2c/include"
+    "-I/../../../../../../../tmp/opencode/supp-argv-pack/include/pico-sdk/src/rp2_common/hardware_i2c/include"
   ],
   "kind": "core",
   "libraries": [
@@ -458,6 +462,8 @@
       "argv": [
         "--target=thumbv6m-none-eabi",
         "-c",
+        "-D__INT32_TYPE__=long int",
+        "-D__UINT32_TYPE__=long unsigned int",
         "-Werror=return-type",
         "-march=armv6-m",
         "-mcpu=cortex-m0plus",

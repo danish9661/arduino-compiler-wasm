@@ -52,7 +52,8 @@ function addTree(srcDir, destPrefix, skip = () => false) {
 }
 
 // ---- web UI -----------------------------------------------------------------
-addTree(path.join(ROOT, 'web'), 'web', (relp) => relp.startsWith('node_modules'));
+// site/assets/esp32 is dropped by the workflow (duplicate of /packs/esp32).
+addTree(path.join(ROOT, 'web'), 'web', (relp) => relp.startsWith('node_modules') || relp.startsWith('assets/esp32'));
 // The workflow also mirrors the ESP32 aux packs under /packs/esp32 (the same
 // bytes as web/assets/esp32, published twice).
 addTree(path.join(WEB, 'assets/esp32'), 'packs/esp32');
@@ -86,6 +87,12 @@ const dropped = [
   'packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI/815cf0e8cd58',
   'packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F401RE/76f1d1c5f585',
   'gcc-fallback',
+  // ESP32 U8g2 library packs omitted on Pages only (1000 MB guard; see
+  // .github/workflows/pages.yml). Dev server + CDN still serve them.
+  'packs/libs/esp32/esp32-esp32-esp32/U8g2/2.36.19/cb661e7bf54c',
+  'packs/libs/esp32/esp32-esp32-esp32s3/U8g2/2.36.19/cb661e7bf54c',
+  'packs/libs/esp32/esp32-esp32-esp32c3/U8g2/2.36.19/cb661e7bf54c',
+  'packs/libs/esp32/esp32-esp32-esp32c6/U8g2/2.36.19/cb661e7bf54c',
 ];
 // Full core packs the Pages deployment deliberately does not publish. This is
 // the same checked-in policy pages.yml applies, so the dry run can never claim
@@ -98,6 +105,7 @@ const unpublishedPacks = (unpubPolicy.keys ?? []).map((key) => {
   const p = runtimeByKey.get(key);
   if (!p) throw new Error(`pages-unpublished: ${key} is not in board-runtime.json`);
   if (p.kind === 'pruned') throw new Error(`pages-unpublished: refusing to drop pruned pack ${key}`);
+  if (p.path?.includes('packs/family/')) throw new Error(`pages-unpublished: refusing to drop family layer ${key}`);
   return p;
 });
 const unpublishedRepoPaths = new Set(unpublishedPacks.map((p) => p.path));

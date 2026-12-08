@@ -11,9 +11,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  deserializePack, assertAvailableHeader, OmittedPackFileError, sha256, findPacks,
+  deserializePack, loadLayeredPackFile, assertAvailableHeader, OmittedPackFileError, sha256, findPacks,
 } from './pack-format.mjs';
-import { provePack, sketchSignature, mergePackFiles } from './prune-pack.mjs';
+import { provePack, sketchSignature, mergeMountedPackFiles, payloadFiles } from './prune-pack.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = fs.mkdtempSync(path.join('/tmp/opencode', 'supp-test-'));
@@ -76,12 +76,16 @@ test('delta is small and never silently ships the full pack or whole archives', 
   assert.ok(deltaBuf.length < baseBuf.length);
   assert.ok(deltaBuf.length < 500000, `delta too large: ${deltaBuf.length}`);
   assert.equal(Object.keys(files).filter(k => k.startsWith('link/') && k.endsWith('.a')).length, 0);
-  assert.ok(Object.keys(files).some(k => k.startsWith('obj/extra/')), 'delta must carry extra objects');
+  // Extra objects arrive as compiled library objects (obj/lib/<lib>/…); archive
+  // members are extracted to obj/extra/ only when base/full archives differ
+  // (RP2040 pruned archives are byte-identical to full, so none are needed).
+  assert.ok(Object.keys(files).some(k => k.startsWith('obj/extra/') || k.startsWith('obj/lib/')), 'delta must carry extra objects');
   console.log(`      base=${baseBuf.length} B  full=${fullBuf.length} B  delta=${deltaBuf.length} B`);
 });
 
 test('canary compiles+links against the base pruned pack', () => {
-  const p = provePack({ packBuf: baseBuf, workDir: path.join(tmp, 'canary'), sketch: canaryCpp });
+  // Base may be a layered delta: prove against its mounted view.
+  const p = provePack({ packBuf: baseBuf, filesOverride: payloadFiles(loadLayeredPackFile(basePath)), workDir: path.join(tmp, 'canary'), sketch: canaryCpp });
   assert.equal(p.undefinedGlobal, 0);
   assert.equal(p.arm, true);
   assert.equal(p.softFloat, true);
@@ -95,7 +99,7 @@ test('second sketch compiles+links against its full per-signature pack', () => {
 });
 
 test('second sketch compiles+links against base + delta merged view', () => {
-  const merged = mergePackFiles(baseBuf, deltaBuf);
+  const merged = mergeMountedPackFiles(basePath, deltaBuf);
   const p = provePack({ packBuf: deltaBuf, filesOverride: merged, workDir: path.join(tmp, 'delta'), sketch: wireCpp });
   assert.equal(p.undefinedGlobal, 0);
   assert.equal(p.arm, true);

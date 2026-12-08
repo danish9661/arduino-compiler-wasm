@@ -76,6 +76,11 @@ jobs:
           #   cores/stm32/*/Nucleo_F429ZI + Nucleo_F401RE - not in the 14-board
           #     registry or runtime (only in unpublished fqbns-extra.json)
           #   gcc-fallback - published once below at /gcc-fallback/, not here
+          #   assets/esp32 (site root copy) - duplicate of /packs/esp32/ below;
+          #     the browser only fetches /packs/esp32/ routes (~7 MB saved)
+          #   libs/esp32 U8g2 x4 boards - omitted on Pages only to stay under
+          #     the 1000 MB guard (~92 MB gzip); dev server and CDN sync still
+          #     serve them, and Pages builds naming U8G2 fail by name.
           rm -rf site/packs/main/dist/.avr-pack-work \
                  site/packs/main/dist/.golden-ref \
                  site/packs/main/dist/packs/pruned \
@@ -84,7 +89,12 @@ jobs:
                  site/packs/main/dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c3/5f781b8360a3 \
                  site/packs/main/dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI/815cf0e8cd58 \
                  site/packs/main/dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F401RE/76f1d1c5f585 \
-                 site/packs/main/dist/gcc-fallback
+                 site/packs/main/dist/gcc-fallback \
+                 site/assets/esp32 \
+                 site/packs/main/dist/packs/libs/esp32/esp32-esp32-esp32/U8g2/2.36.19/cb661e7bf54c \
+                 site/packs/main/dist/packs/libs/esp32/esp32-esp32-esp32s3/U8g2/2.36.19/cb661e7bf54c \
+                 site/packs/main/dist/packs/libs/esp32/esp32-esp32-esp32c3/U8g2/2.36.19/cb661e7bf54c \
+                 site/packs/main/dist/packs/libs/esp32/esp32-esp32-esp32c6/U8g2/2.36.19/cb661e7bf54c
           find site/packs/main/dist/library-store -name '*.tar.br' -delete 2>/dev/null || true
           # 311 manifest rows reference the real GCC library packs under
           # eval/pack100; they were never published, causing 404s on Pages.

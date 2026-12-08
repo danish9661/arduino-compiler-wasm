@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { deserializePack, findPacks, sha256 } from './pack-format.mjs';
+import { deserializePack, loadLayeredPackFile, findPacks, sha256 } from './pack-format.mjs';
 import { mergeSupplementPlans, assertBasePackSha256, SupplementMergeError } from './supplement-merge.mjs';
 import { materialize } from './prune-pack.mjs';
 
@@ -39,9 +39,19 @@ if (!basePath || !deltaPath) { console.error('collected base/delta packs missing
 const baseBuf = fs.readFileSync(basePath), deltaBuf = fs.readFileSync(deltaPath);
 const base = deserializePack(baseBuf), delta = deserializePack(deltaBuf);
 const work = path.join(tmp, 'view');
-const archives = Object.keys(delta.files).concat(Object.keys(base.files))
-  .filter(k => k.endsWith('.a') && (k.startsWith('obj/') || k.startsWith('link/')));
-const libraries = [...new Set(archives)].map(a => '/' + a).sort();
+const baseFiles = loadLayeredPackFile(basePath).files;
+const archives = new Set(Object.keys(delta.files).concat(Object.keys(baseFiles))
+  .filter(k => k.endsWith('.a') && (k.startsWith('obj/') || k.startsWith('link/'))));
+// Link in the BASE PLAN's library order (as the browser does): alphabetical
+// order pulls libpico.a's malloc.c.o before core.a's malloc-lock.cpp.o and
+// duplicates __wrap_malloc/__wrap_calloc/__wrap_realloc/__wrap_free.
+const libraries = (base.plan.libraries ?? [])
+  .map(a => '/' + String(a).replace(/^\/+/, ''))
+  .filter(a => archives.has(a.slice(1)));
+for (const a of [...archives].sort()) {
+  const p = '/' + a;
+  if (!libraries.includes(p)) libraries.push(p);
+}
 const baseObjects = ['/sketch.o', '/link/boot2.o', '/link/ota.o'];
 const out = '/app.elf'; // pack-relative; the merged argv is mapped into the VFS below
 
@@ -105,7 +115,7 @@ test('base hash pin and flagsHash mismatch are stop-the-line errors', () => {
 
 test('the merged argv actually links the second sketch with 0 undefined globals', () => {
   fs.mkdirSync(work, { recursive: true });
-  materialize({ ...base.files, ...delta.files }, work);
+  materialize({ ...baseFiles, ...delta.files }, work);
   // Empty include directories are not represented in the tar; recreate them
   // so -isystem/-I paths from the plan resolve exactly as in the browser VFS.
   for (const inc of merged.includes) {

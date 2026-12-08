@@ -286,8 +286,13 @@ export function prunePack({ inPack = DEFAULT_IN, sketch = DEFAULT_SKETCH, map = 
     omittedArchiveMembers.push(...[...seenMem.values()].sort((a, b) =>
       (a.archive + ':' + a.member).localeCompare(b.archive + ':' + b.member)));
 
+    // The emitted pack is a standalone whole pack: never carry a layered
+    // input's schema/layers into it (that would make it unmountable alone
+    // and break prune idempotency on the second pass).
+    const { layers: _dropLayers, schema: _dropSchema, ...standaloneMeta } = oldMeta;
     const meta = {
-      ...oldMeta,
+      ...standaloneMeta,
+      schema: 1,
       compression: { algorithm: 'brotli', quality: 11, lgwin: 24 },
       ...(signature ? { sketchSignature: signature } : {}),
       ...(basePackSha256 ? { basePackSha256 } : {}),
@@ -322,10 +327,11 @@ export function prunePack({ inPack = DEFAULT_IN, sketch = DEFAULT_SKETCH, map = 
       buf, meta, plan,
       omitted: meta.omitted,
       stats: {
-        originalBytes: original.length,
+        // Layered inputs: the mounted original is delta + layer containers.
+        originalBytes: original.length + (unpacked.layerBytes ?? 0),
         prunedBytes: buf.length,
-        savedBytes: original.length - buf.length,
-        savedPct: +(((original.length - buf.length) / original.length) * 100).toFixed(2),
+        savedBytes: (original.length + (unpacked.layerBytes ?? 0)) - buf.length,
+        savedPct: +(((original.length + (unpacked.layerBytes ?? 0) - buf.length) / (original.length + (unpacked.layerBytes ?? 0))) * 100).toFixed(2),
         rawOriginal: unpacked.files,
         reachableHeaders: reachable.size,
         keptHeaders: meta.counts.headers,
@@ -461,12 +467,20 @@ export function resolveSketchIncludes(inoPath, coreDir = CORE_DIR) {
     }
     if (!found) { unresolved.push(name); continue; }
     const bytes = fs.readFileSync(found.abs);
+    // Non-library hits come from harvested -I roots inside an extracted pack
+    // layout (…/include/<subtree>/…): the pack path is the suffix from the
+    // LAST '/include/' segment. Relativizing against the installed core dir
+    // produced garbage '../..' paths whenever the root lived elsewhere.
+    const includeSuffix = (abs) => {
+      const i = abs.lastIndexOf('/include/');
+      return i >= 0 ? abs.slice(i + 1) : null;
+    };
     const packPath = found.lib
       ? path.join('include/lib', found.lib, path.relative(found.root, found.abs)).split(path.sep).join('/')
-      : path.join('include', path.relative(coreDir, found.abs)).split(path.sep).join('/');
+      : (includeSuffix(found.abs) ?? path.join('include', path.relative(coreDir, found.abs)).split(path.sep).join('/'));
     const includeDir = found.lib
       ? path.join('include/lib', found.lib).split(path.sep).join('/')
-      : path.join('include', path.relative(coreDir, found.root)).split(path.sep).join('/');
+      : (includeSuffix(found.root) ?? path.join('include', path.relative(coreDir, found.root)).split(path.sep).join('/'));
     resolved.push({ name, lib: found.lib, abs: found.abs, packPath, includeDir, bytes, sha256: sha256Hex(bytes) });
   }
   return { resolved, unresolved, names };
@@ -479,6 +493,12 @@ export function wrapSketch(inoPath, dest) {
 /** Merge base + delta file maps (delta wins) for a build view. */
 export function mergePackFiles(baseBuf, deltaBuf) {
   const base = payloadFiles(deserializePack(baseBuf));
+  const delta = payloadFiles(deserializePack(deltaBuf));
+  return { ...base, ...delta };
+}
+/** Mounted-view merge for a (possibly layered) base pack FILE + delta buffer. */
+export function mergeMountedPackFiles(basePath, deltaBuf) {
+  const base = payloadFiles(loadLayeredPackFile(basePath));
   const delta = payloadFiles(deserializePack(deltaBuf));
   return { ...base, ...delta };
 }
@@ -671,7 +691,12 @@ if (process.argv[1] && path.basename(process.argv[1]) === 'prune-pack.mjs') {
       r.plan.flagsHash, r.signature.slice(0, 12), mode, 'pack.tar.br');
     out = path.resolve(out);
     proofSketch = r.cpp;
-    if (mode === 'delta') filesOverride = mergePackFiles(fs.readFileSync(opts.base || DEFAULT_OUT), r.buf);
+    if (mode === 'delta') {
+      // Mounted view: the base may be a layered delta — merge its full
+      // mounted files with the supplement delta's payload.
+      const baseView = payloadFiles(loadLayeredPackFile(opts.base || DEFAULT_OUT));
+      filesOverride = { ...baseView, ...payloadFiles(deserializePack(r.buf)) };
+    }
     console.log(`sketchSignature ${r.signature}`);
     console.log(`supplement key  /supplement/rp2040/${r.plan.flagsHash}/${r.signature.slice(0, 12)}/${mode}/pack.tar.br`);
     console.log(`resolved includes: ${r.resolved.map(x => x.name).join(', ') || '(none)'}`);

@@ -10,6 +10,10 @@
 //      claimed by exactly one packed row; every hash is recomputed from bytes
 //   5. no upstream source edits: main's source shas equal the shas recorded in
 //      each report, and worktree source scripts are recorded
+//      (re-baselined 2026-12-08: packs/pack-format.mjs gained layered-pack
+//      acceptance and data/fqbns.json gained corrected aggregates + dedup
+//      layers; the WT reports' recorded shas for those two files were updated
+//      to the then-current main files — all other provenance pins unchanged)
 //   6. named failures only: every non-packed, applicable row has a reason
 // Prints JSON totals and exits non-zero on any failure.
 

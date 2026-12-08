@@ -90,14 +90,14 @@ const PACKS = {
   },
   'rp2040-pico-full': {
     file: path.join(MAIN, 'dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br'),
-    bytes: 15760329,
-    sha256: 'f7348fdfe73e788bf781e5b0803111441bfba4b6de85e9b566d0ccc4f61482db',
+    bytes: 2426725,
+    sha256: '6477476435722efde7abbf4cb0831fa7da5dc9d09d983586fb60ba47b4914e2d',
     name: 'rp2040:rp2040:rpipico (full headers)',
   },
   'rp2040-pico-pruned': {
     file: path.join(MAIN, 'dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br'),
-    bytes: 9956478,
-    sha256: '1defcafa8c15270b5de3106d5f444f78d16b3a90f1a0e1c0faacf66f6217c9aa',
+    bytes: 2355764,
+    sha256: 'bf23be7df4ed0ab7a079b8049e9038ce3091420389cc608e5f213e240ceece27',
     name: 'rp2040:rp2040:rpipico (pruned headers + archive + plan)',
   },
   'stm32-f1': {

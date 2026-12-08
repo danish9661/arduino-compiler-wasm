@@ -74,18 +74,30 @@ export const BIG_AVR = Object.freeze({
 // hash-pinned real CI packs from main dist/packs (pack.manifest.json).
 export const BIG_RP2040 = Object.freeze({
   board: 'rp2040:rp2040:rpipico',
+  // Layered since family-header dedup Phase 1: these specs are the board
+  // DELTAS; getPack merges the pinned family layer beneath each delta.
   packs: [
     {
       name: 'rp2040-pico-full',
       url: assetUrl('/packs/core/rp2040-pico-full/pack.tar.gz'),
-      bytes: 15760329,
-      sha256: 'f7348fdfe73e788bf781e5b0803111441bfba4b6de85e9b566d0ccc4f61482db',
+      bytes: 2426725,
+      sha256: '6477476435722efde7abbf4cb0831fa7da5dc9d09d983586fb60ba47b4914e2d',
+      layers: [{
+        role: 'family', key: 'rp2040-family-full-08538b98',
+        repoPath: 'dist/packs/family/rp2040/6.0.0/rp2040-family-full-08538b98/pack.tar.br',
+        sha256: '0287f74608278cfc648c01ebb00823fa5457cc6d35cd1338502734d2b141ce8a', bytes: 9381613,
+      }],
     },
     {
       name: 'rp2040-pico-pruned',
       url: assetUrl('/packs/core/rp2040-pico-pruned/pack.tar.gz'),
-      bytes: 9956478,
-      sha256: '1defcafa8c15270b5de3106d5f444f78d16b3a90f1a0e1c0faacf66f6217c9aa',
+      bytes: 2355764,
+      sha256: 'bf23be7df4ed0ab7a079b8049e9038ce3091420389cc608e5f213e240ceece27',
+      layers: [{
+        role: 'family', key: 'rp2040-family-pruned-0234787f',
+        repoPath: 'dist/packs/family/rp2040/6.0.0/rp2040-family-pruned-0234787f/pack.tar.br',
+        sha256: '3c2be8d3cc1764a101ab37c35603e9b25be690e0afcba9922c87f2a4d88ff9b2', bytes: 7610025,
+      }],
     },
   ],
 });

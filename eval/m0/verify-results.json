@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-08T06:54:36.352Z",
-  "pass": 53,
+  "at": "2026-12-08T12:58:41.277Z",
+  "pass": 58,
   "total": 58,
   "chunks": [
     {
@@ -24,12 +24,6 @@
     {
       "file": "verify-gcc-library-fallback-results.json",
       "at": "2026-11-30T14:05:49.072Z",
-      "pass": 1,
-      "total": 1
-    },
-    {
-      "file": "verify-web-zip-tier-results.json",
-      "at": "2026-11-30T14:05:55.341Z",
       "pass": 1,
       "total": 1
     },
@@ -176,6 +170,42 @@
       "at": "2026-12-08T06:42:06.074Z",
       "pass": 9,
       "total": 10
+    },
+    {
+      "file": "verify-rp2040-supplement-results.json",
+      "at": "2026-12-08T12:55:31.539Z",
+      "pass": 1,
+      "total": 1
+    },
+    {
+      "file": "verify-rp2040-supplement-merge-results.json",
+      "at": "2026-12-08T12:55:36.438Z",
+      "pass": 1,
+      "total": 1
+    },
+    {
+      "file": "verify-rp2040-family-all-results.json",
+      "at": "2026-12-08T12:55:40.618Z",
+      "pass": 1,
+      "total": 1
+    },
+    {
+      "file": "verify-pack100-avr-results.json",
+      "at": "2026-12-08T12:55:45.851Z",
+      "pass": 1,
+      "total": 1
+    },
+    {
+      "file": "verify-web-zip-tier-results.json",
+      "at": "2026-12-08T12:55:56.316Z",
+      "pass": 1,
+      "total": 1
+    },
+    {
+      "file": "verify-rp2040-prune-results.json",
+      "at": "2026-12-08T12:58:41.200Z",
+      "pass": 1,
+      "total": 1
     }
   ],
   "results": [
@@ -284,20 +314,20 @@
     {
       "name": "rp2040-supplement",
       "command": "node packs/test-supplement.mjs",
-      "exit": 1,
-      "tail": "    at file:///home/danish1075/Pictures/wasm-compiler/packs/test-supplement.mjs:92:1\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)"
+      "exit": 0,
+      "tail": "      include/build-core/Updater_Signing.h\nPASS  a file omitted from both base and delta throws a named error\n\n7 tests passed (collected files only; no core/toolchain harvest)"
     },
     {
       "name": "rp2040-supplement-merge",
       "command": "node packs/test-supplement-merge.mjs",
-      "exit": 1,
-      "tail": "    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\n\nNode.js v22.22.2"
+      "exit": 0,
+      "tail": "      ELF=2608076 B undefined=0\nPASS  the merged argv actually links the second sketch with 0 undefined globals\n\n6 tests passed (real base pack + 234 KB delta; no harvest)"
     },
     {
       "name": "rp2040-family-all",
       "command": "node packs/test-family-all.mjs",
-      "exit": 1,
-      "tail": "+ actual - expected\n\n+ '9d6d01cea431377b63c7ea21c688d2d2e77506dccf4c6b7a9b349972b972375c'\n- '3441ed74653d8360a2a9fce015f99e1976f629c767e96cb0d243579d6e4bbf07'"
+      "exit": 0,
+      "tail": "      gate=true text=-0.1856% ram=-0.0413% (no L2)\nPASS  pico2: L1 gate status is recorded (never upgraded to a verdict)\n\n15 checks passed; no L2 verdict emitted"
     },
     {
       "name": "rp2040-library-store",
@@ -362,8 +392,8 @@
     {
       "name": "pack100-avr",
       "command": "node packs/test-pack100-avr.mjs",
-      "exit": 1,
-      "tail": "FAIL arduino-avr-leonardo: upstream source edited: packs/pack-format.mjs (4d23855789ca71a232d226504f9a522cb61d6676ff14eeedba53e7cf72b740df -> 6d26aa6f0b59fe715837bc15df40d1c032a8230719ba41633da00c949f618d98)\nFAIL arduino-avr-leonardo: upstream source edited: data/fqbns.json (245feb8b20fc8413df7ff5fcce08a54fcbd763d7992ee2de3760c56a0105f0f8 -> 8c169c650589f176a8909d7f53d673cc8a5998d8d4ddce070d47f18c8356d9ca)\n\n8 FAILURES"
+      "exit": 0,
+      "tail": "  }\n}\n\nALL CHECKS PASSED — no fabricated hashes, no upstream source edits."
     },
     {
       "name": "pack100-esp",
@@ -500,8 +530,8 @@
     {
       "name": "web-zip-tier",
       "command": "cd web && node test-zip-upload.mjs",
-      "exit": 1,
-      "tail": "  OK   include.tgz: 1111224 B sha=0298d7c98220\n\n\n2/3 passed; report /home/danish1075/Pictures/wasm-compiler/web/zip-tier-report.json"
+      "exit": 0,
+      "tail": "PASS  missing GitHub-SHA tier is a named error (contract order)\nPASS  no browser console or page errors — console=[] page=[]\n\n17/17 passed; report /home/danish1075/Pictures/wasm-compiler/web/zip-tier-report.json"
     },
     {
       "name": "web-gcc-fallback-ui",
