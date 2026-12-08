@@ -22,7 +22,7 @@ import { createEngine } from './src/engine/index.js';
 import { maybeResolveGCCFallback } from './gcc-fallback.js';
 import { resolveFSImage, FSImageError } from './esp32-fs.js';
 import { buildLittleFsImage } from './littlefs-writer.js';
-import { analyzeElfSizes, parseDebugLine, decodeBacktrace } from './elf-analysis.js';
+import { analyzeElfSizes, parseDebugLine, decodeBacktrace, parseElfSymbols, decodeBacktraceSymbols } from './elf-analysis.js';
 import { preprocess, PREPROCESS_GAPS } from './preprocess.js';
 import { resolvePlatformioProject } from './platformio.js';
 import { flashResultViaWebSerial } from './flasher.js';
@@ -763,6 +763,7 @@ async function buildConfig() {
     libs: libSpecs, zips: zipSpecs, gccFallbacks,
     options, optionTokens: [...optionTokens, ...pioOptionTokens], imageConfig, optionLimits, fsImage,
     usePch: $('use-pch')?.checked ?? false,
+    tuPool: window.__fullTuPool,
     note: board.note, limits: { ...(board.limits ?? {}), ...optionLimits },
     // true = pruned-then-full retry (UI default safety net); false = strict
     // pruned-only, where omitted content fails the build by name. A board whose
@@ -2060,9 +2061,20 @@ export async function initFullUI() {
       box.textContent = 'Build a firmware first.';
       return;
     }
+    const elfBytes = new Uint8Array(lastResult.artifact.bytes);
+    const input = $('backtrace-input')?.value ?? '';
+    let rows = null;
     try {
-      const rows = parseDebugLine(new Uint8Array(lastResult.artifact.bytes), { allowPartial: true });
-      const decoded = decodeBacktrace($('backtrace-input')?.value ?? '', rows);
+      rows = parseDebugLine(elfBytes, { allowPartial: true });
+    } catch (e) {
+      rows = null;
+      if (e.code !== 'E_NO_DEBUG_LINE') {
+        box.textContent = `Decode failed: ${e.code ? `${e.code}: ` : ''}${e.message}`;
+        return;
+      }
+    }
+    if (rows) {
+      const decoded = decodeBacktrace(input, rows);
       if (!decoded.length) {
         box.textContent = 'No 0x… addresses found in the pasted text.';
         return;
@@ -2082,8 +2094,27 @@ export async function initFullUI() {
         note.textContent = `${rows.skippedUnits} DWARF v5 line-program units were skipped (partial coverage; v2–v4 units decoded).`;
         box.append(note);
       }
-    } catch (e) {
-      box.textContent = `Decode failed: ${e.code ? `${e.code}: ` : ''}${e.message}`;
+      return;
+    }
+    // No DWARF line info (AVR plan ELFs): resolve by symbol table instead of
+    // guessing, and say exactly what was used.
+    const decoded = decodeBacktraceSymbols(input, parseElfSymbols(elfBytes));
+    if (!decoded.length) {
+      box.textContent = 'No 0x… addresses found in the pasted text.';
+      return;
+    }
+    const note = document.createElement('p');
+    note.className = 'subtle';
+    note.textContent = 'This ELF has no .debug_line (no DWARF in the AVR plan build) — resolved from .symtab: function + offset, not file:line.';
+    box.append(note);
+    for (const d of decoded) {
+      const row = document.createElement('div');
+      row.className = 'lib-row';
+      const nm = document.createElement('span');
+      nm.className = 'nm';
+      nm.textContent = `${d.pc} → ${d.symbol ? `${d.symbol}+0x${d.offset.toString(16)}${d.section ? ` (${d.section})` : ''}` : '(unresolved)'}`;
+      row.append(nm);
+      box.append(row);
     }
   });
   // NOTE: the ZIP/library worker is deliberately NOT pre-warmed at page

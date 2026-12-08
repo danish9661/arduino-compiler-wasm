@@ -650,6 +650,42 @@ export function parseDebugLine(bytes, { allowPartial = false } = {}) {
  * latest row, wins. Unresolved addresses get file:null, line:null.
  * @returns {Array<{pc:string,file:string|null,line:number|null}>}
  */
+/**
+ * Symbol-table fallback for ELFs with no usable DWARF line program (AVR plan
+ * ELFs carry none): resolve each pasted address to a function symbol + offset.
+ * A symbol with a size range wins; otherwise the nearest preceding function
+ * is reported with its offset. Thumb addresses (odd pc) are retried masked.
+ * @returns {Array<{pc:string,symbol:string|null,offset:number|null,section:string|null}>}
+ */
+export function decodeBacktraceSymbols(text, symbolsInput) {
+  const symbols = (Array.isArray(symbolsInput) ? symbolsInput : [])
+    .filter((s) => s && typeof s.value === 'number' && s.size !== undefined)
+    .sort((a, b) => a.value - b.value);
+  const str = text == null ? '' : String(text);
+  const found = [...str.matchAll(/0x[0-9a-fA-F]+/g)];
+  return found.map((m) => {
+    const raw = parseInt(m[0], 16);
+    const pc = `0x${raw.toString(16)}`;
+    const attempt = (pcNum) => {
+      let ranged = null;
+      let nearest = null;
+      for (const s of symbols) {
+        if (s.type && s.type !== 'FUNC' && s.type !== 'NOTYPE') continue;
+        if (!s.size) continue;
+        if (pcNum >= s.value && pcNum < s.value + s.size) { ranged = s; break; }
+        if (s.value <= pcNum) nearest = s;
+      }
+      const sym = ranged ?? nearest;
+      return sym
+        ? { pc, symbol: sym.name, offset: pcNum - sym.value, section: sym.sectionName ?? null }
+        : { pc, symbol: null, offset: null, section: null };
+    };
+    let r = attempt(raw);
+    if (!r.symbol && raw > 0) r = attempt(raw & ~1); // Thumb bit
+    return r;
+  });
+}
+
 export function decodeBacktrace(text, rowsInput) {
   const rows = Array.isArray(rowsInput) ? rowsInput : [];
   const str = text == null ? '' : String(text);

@@ -370,20 +370,150 @@ async function ensurePch(ctx, state, cfg, compileArgv) {
   }
 }
 
+// ---- multi-worker TU pool -------------------------------------------------
+// Extra .cpp/.c tabs are independent objects. On machines with enough RAM
+// (navigator.deviceMemory >= 8, never the deciding factor alone) and a
+// multi-file build (>= TU_POOL_MIN uncached tabs), compile them in parallel
+// Web Workers. Each pool worker receives the ALREADY-COMPILED module (shared
+// compiled code via structured clone) and re-derives the immutable VFS from
+// the tar cache. Any pool error falls back to the sequential path, so the
+// feature can only change latency, never the produced bytes.
+const TU_POOL_MIN = 5;
+const TU_POOL_MAX = 3;
+
+function tuPoolSize(cfg) {
+  try {
+    const forced = cfg.tuPool ?? globalThis.__tuPoolSize;
+    if (forced !== undefined) return Math.max(0, Math.min(TU_POOL_MAX, Number(forced) || 0));
+    if (!globalThis.Worker) return 0;
+    const mem = globalThis.navigator?.deviceMemory;
+    if (mem !== undefined && mem < 8) return 0;
+    const max = cfg.family === 'esp32' ? 2 : TU_POOL_MAX;
+    return max;
+  } catch {
+    return 0;
+  }
+}
+
+async function compileTabsInPool(ctx, state, cfg, items, headerSig) {
+  const poolSize = Math.min(tuPoolSize(cfg), items.length);
+  if (!ctx.module || poolSize < 2) return null;
+  const workers = [];
+  const pending = new Map();
+  const results = new Map();
+  let nextId = 0;
+  try {
+    for (let i = 0; i < poolSize; i++) workers.push(new Worker(new URL('./tu-worker.js', import.meta.url), { type: 'module' }));
+  } catch {
+    for (const w of workers) w.terminate();
+    return null;
+  }
+  const initPromise = Promise.all(workers.map((w, i) => new Promise((resolve, reject) => {
+    const id = `init-${i}`;
+    const timer = setTimeout(() => reject(new Error('TU pool init timeout')), 120000);
+    w.onmessage = (ev) => {
+      const m = ev.data ?? {};
+      if (m.type === 'ready' && m.id === id) { clearTimeout(timer); resolve(); }
+      else if (m.type === 'init-error' && m.id === id) { clearTimeout(timer); reject(new Error(m.error)); }
+    };
+    w.onerror = (ev) => { clearTimeout(timer); reject(new Error(String(ev?.message ?? 'TU worker error'))); };
+    w.postMessage({ type: 'init', id, module: ctx.module, packs: state.packSpecs ?? [] });
+  })));
+  try {
+    await initPromise;
+  } catch {
+    for (const w of workers) w.terminate();
+    return null;
+  }
+  const headers = (cfg.tabs ?? []).filter((t) => /\.h$/i.test(t.name))
+    .map((t) => ({ path: `/build/${t.name}`, text: String(t.source ?? '') }));
+  for (const w of workers) {
+    w.onmessage = (ev) => {
+      const m = ev.data ?? {};
+      if (m.type !== 'tu-result') return;
+      const entry = pending.get(m.id);
+      if (!entry) return;
+      pending.delete(m.id);
+      entry.resolve(m);
+    };
+    w.onerror = (ev) => {
+      for (const [, entry] of pending) entry.reject(new Error(String(ev?.message ?? 'TU worker error')));
+      pending.clear();
+    };
+  }
+  const jobs = items.map((item, idx) => new Promise((resolve, reject) => {
+    const id = nextId++;
+    pending.set(id, { resolve, reject });
+    const source = state.files.get(item.tuPath);
+    const copy = source.slice();
+    workers[idx % poolSize].postMessage({
+      type: 'tu', id, argv: item.argv, srcPath: item.tuPath, outPath: item.out,
+      source: copy.buffer, headers,
+    }, [copy.buffer]);
+  }));
+  try {
+    const settled = await Promise.allSettled(jobs);
+    settled.forEach((s, i) => results.set(items[i].out, s.status === 'fulfilled' ? s.value : { poolError: s.reason }));
+  } finally {
+    for (const w of workers) w.terminate();
+  }
+  return results;
+}
+
 async function compileUserTabs(ctx, state, cfg, compileArgv, srcTok, outTok, headerSig) {
   const tuObjects = [];
-  for (let i = 0; i < (cfg.tus ?? []).length; i++) {
-    if (state.failure) break;
-    const name = cfg.tus[i];
+  const tabs = cfg.tus ?? [];
+  const prepared = tabs.map((name, i) => {
     const tuPath = `/build/${name}`;
-    state.files.set(tuPath, ctx.enc.encode(`#line 1 "${name}"\n${String(cfg.tabs?.find((t) => t.name === name)?.source ?? '')}`));
     const out = `/build/tab${i}.o`;
     let argv = compileArgv.map((tok) => (tok === srcTok ? tuPath : tok === outTok ? out : tok));
     if (isCTab(name)) argv = cTuArgv(argv, tuPath);
     else if (cfg.usePch && state.pchPath) argv = withPchArgv(argv, tuPath);
-    await cachedCompileStep(ctx, state, `clang (${name}) → tab${i}.o`, 'clang', argv, tuPath, out, headerSig, true, packKeyPrefix(state, cfg));
-    tuObjects.push(out);
+    return { i, name, tuPath, out, argv };
+  });
+  for (const item of prepared) {
+    state.files.set(item.tuPath,
+      ctx.enc.encode(`#line 1 "${item.name}"\n${String(cfg.tabs?.find((t) => t.name === item.name)?.source ?? '')}`));
   }
+  // Same key recipe as cachedCompileStep: sha256(prefix|tool|headerSig|argv + source).
+  const uncached = [];
+  for (const item of prepared) {
+    const src = state.files.get(item.tuPath);
+    const keyBytes = ctx.enc.encode(`${packKeyPrefix(state, cfg)}\u0000clang\u0000${headerSig}\u0000${item.argv.join('\u0000')}\u0000`);
+    const combined = new Uint8Array(keyBytes.length + src.length);
+    combined.set(keyBytes, 0);
+    combined.set(src, keyBytes.length);
+    if (!objectCache.has(await ctx.sha256Hex(combined))) uncached.push(item);
+  }
+  let pooled = null;
+  if (uncached.length >= TU_POOL_MIN && uncached.length === prepared.length) {
+    pooled = await compileTabsInPool(ctx, state, cfg, prepared, headerSig);
+  }
+  for (const item of prepared) {
+    if (state.failure) break;
+    const r = pooled?.get(item.out);
+    if (r && !r.poolError) {
+      state.steps.push({
+        name: `clang (${item.name}) → tab${item.i}.o`, tool: 'clang', argv: item.argv,
+        exit: r.exit, trapped: r.trapped, thrown: r.thrown, stdout: r.stdout ?? '',
+        stderr: r.stderr ?? '', bytes: r.bytes ?? null, ms: r.ms ?? 0, fatal: true, sha256: r.sha256 ?? undefined,
+        pool: true,
+      });
+      if (r.object) state.files.set(item.out, new Uint8Array(r.object));
+      if (r.exit !== 0 || r.trapped) {
+        state.failure = {
+          step: `clang (${item.name}) → tab${item.i}.o`, exit: r.exit,
+          message: r.trapped ? `compiler trapped: ${r.thrown}` : `clang exited ${r.exit}`,
+          stderr: r.stderr ?? '',
+        };
+      }
+      tuObjects.push(item.out);
+      continue;
+    }
+    await cachedCompileStep(ctx, state, `clang (${item.name}) → tab${item.i}.o`, 'clang', item.argv, item.tuPath, item.out, headerSig, true, packKeyPrefix(state, cfg));
+    tuObjects.push(item.out);
+  }
+  if (pooled?.size) ctx.progress(state.id, 'step', `TU pool: ${prepared.length} tabs compiled on ${Math.min(tuPoolSize(cfg), prepared.length)} workers`, 60);
   const asmTus = cfg.asmTus ?? [];
   if (!state.failure && asmTus.length) {
     if (cfg.family === 'avr') {
@@ -605,6 +735,30 @@ async function planBuild(ctx, state, cfg, corePacks, libPacks) {
   // Extra .cpp/.c/.S/.s tabs are independent translation units. Headers are mounted
   // in the VFS by full-ui.js so #include "name.h" resolves without a fake pack.
   const tuObjects = await compileUserTabs(ctx, state, cfg, compileArgv, SRC, OBJ, headerSig);
+
+  // Bare-SDK RP2040: Arduino's pico core replaces pico-sdk stdio, so
+  // stdio_init_all() is not in any archive. Provide a documented compat shim
+  // that routes it to Arduino Serial (what the Arduino core's own main does)
+  // only when the project references it and does not define it itself.
+  if (cfg.framework === 'sdk' && cfg.family === 'rp2040') {
+    const allSrc = (cfg.tabs ?? []).map((t) => String(t.source ?? '')).join('\n');
+    if (/\bstdio_init_all\s*\(/.test(allSrc) && !/\bvoid\s+stdio_init_all\s*\(/.test(allSrc)) {
+      const shimPath = '/build/sdk_stdio_compat.cpp';
+      const shimOut = '/build/sdk_stdio_compat.o';
+      state.files.set(shimPath, ctx.enc.encode(
+        '// Compat shim: pico-sdk-style stdio_init_all() in an Arduino-pico project.\n'
+        + '// arduino-pico deliberately #defines stdio_init_all to a static_assert\n'
+        + '// (issue #1433); this shim overrides that and routes stdio init to the\n'
+        + '// Arduino Serial port, which is what the core uses instead of pico stdio.\n'
+        + '#include <Arduino.h>\n#undef stdio_init_all\n'
+        + '// pico-sdk declares bool stdio_init_all(void) — match it exactly.\n'
+        + 'extern "C" bool stdio_init_all(void) { Serial.begin(115200); return true; }\n'));
+      const shimArgv = compileArgv.map((t) => (t === SRC ? shimPath : t === OBJ ? shimOut : t));
+      await cachedCompileStep(ctx, state, 'clang (stdio compat shim) → sdk_stdio_compat.o',
+        'clang', shimArgv, shimPath, shimOut, headerSig, true, packKeyPrefix(state, cfg));
+      if (!state.failure) tuObjects.push(shimOut);
+    }
+  }
 
   // ZIP libraries contribute unmodified source TUs. Each is compiled with the
   // SAME plan argv (only {{IN}}/{{OUT}} change) and linked as a real object.
@@ -1066,6 +1220,12 @@ async function stmBuild(ctx, state, cfg, corePacks, libPacks, source) {
     throw new Error(`${cfg.fqbn}: STM32 pack plan has no steps[]; refusing to invent argv`);
   }
   state.plan = plan;
+  if (cfg.framework === 'sdk') {
+    // Bare STM32 SDK (STM32Cube): the user's main() must be the only
+    // definition; the Arduino core archive's main.cpp.o is stripped while the
+    // rest of core.a (runtime, newlib glue) stays linkable.
+    stripEntrypointMember(state, ['/obj/core.a'], 'main');
+  }
   const zipTus = [];
   for (const zip of cfg.zips ?? []) {
     for (const f of zip.files ?? []) {
@@ -1395,6 +1555,19 @@ export function stripArchiveMembers(bytes, shouldDrop) {
   return out;
 }
 
+/** Remove every archive member that DEFINES `symbol` from the mounted
+ *  archive at each path (in place, via the VFS overlay). Used in bare-SDK
+ *  builds so the user's entrypoint (app_main/main) is the only definition,
+ *  while all other archive members stay linkable. */
+function stripEntrypointMember(state, paths, symbol) {
+  for (const p of paths) {
+    const orig = state.files.get(p);
+    if (!orig) continue;
+    const stripped = stripArchiveMembers(orig, (name, data, syms) => syms.has(symbol));
+    if (stripped !== orig) state.files.set(p, stripped);
+  }
+}
+
 /** ESP32 S3/C6: same plan-driven path as classic/C3, with cfg-supplied packs. */
 async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPromise = null) {
   const core = corePacks[0];
@@ -1509,12 +1682,7 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     // Bare ESP-IDF: the user's app_main must be the only definition. Strip
     // the app_main-defining member from both Arduino core archives in the
     // overlay (other members/symbols, e.g. __wrap_esp_panic_handler, stay).
-    for (const p of ['/obj/core.a', '/lnk/libcore.a']) {
-      const orig = state.files.get(p);
-      if (!orig) continue;
-      const stripped = stripArchiveMembers(orig, (name, data, syms) => syms.has('app_main'));
-      if (stripped !== orig) state.files.set(p, stripped);
-    }
+    stripEntrypointMember(state, ['/obj/core.a', '/lnk/libcore.a'], 'app_main');
   }
   const la = target.link.argv;
   const linkArgv = [];
