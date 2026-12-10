@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-09T13:56:22.437Z",
+  "generatedAt": "2026-12-10T12:30:06.318Z",
   "test": "packs/test-fqbn-libraries.mjs",
-  "laneCwd": "/home/danish1075/Pictures/wasm-compiler",
+  "laneCwd": "/home/danish1075/Documents/simulator/worktrees-fix/wasm-compiler",
   "offline": true,
   "browserL2ReadyClaim": false,
   "pass": true,
-  "checks": 17438,
-  "passed": 17438,
+  "checks": 17957,
+  "passed": 17957,
   "failed": 0,
-  "fqbnCount": 15,
+  "fqbnCount": 16,
   "rowsPerFqbn": 100,
-  "totalRows": 1500,
+  "totalRows": 1600,
   "totalPacked": 1070,
   "acceptedAliases": [
     {
@@ -169,6 +169,17 @@
       "noCorePackReason": null
     },
     {
+      "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+      "rows": 100,
+      "packed": 0,
+      "installableNotPacked": 82,
+      "notApplicable": 18,
+      "packedVerifiedOnDisk": 0,
+      "coreFlagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
+      "corePack": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F407VG/887b60aa4981/pack.tar.br",
+      "noCorePackReason": null
+    },
+    {
       "fqbn": "esp32:esp32:esp32",
       "rows": 100,
       "packed": 73,
@@ -214,9 +225,9 @@
     }
   ],
   "evidence": {
-    "registry": "/home/danish1075/Pictures/wasm-compiler/data/fqbns.json",
-    "canonical": "/home/danish1075/Pictures/wasm-compiler/data/top-100-libraries.json",
-    "top50": "/home/danish1075/Pictures/wasm-compiler/data/top-50-libraries.json",
+    "registry": "/home/danish1075/Documents/simulator/worktrees-fix/wasm-compiler/data/fqbns.json",
+    "canonical": "/home/danish1075/Documents/simulator/worktrees-fix/wasm-compiler/data/top-100-libraries.json",
+    "top50": "/home/danish1075/Documents/simulator/worktrees-fix/wasm-compiler/data/top-50-libraries.json",
     "packVerification": "brotli decompress -> tar meta.json/plan.json + fs.stat + sha256 of the real file",
     "claimRule": "only l2Claimed:true / verdict:pass / ready:true / positive L2 pass assertions count; negated mentions and l2Claimed:false do not"
   }

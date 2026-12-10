@@ -5,8 +5,8 @@
   "note": "Evaluation registry only. No L2/ready claim. Browser downloads only the packs selected for the board the user picks; a 100-row manifest is not a 100-pack download.",
   "canonicalLibraryManifest": "data/top-100-libraries.json",
   "canonicalLibraryCount": 100,
-  "fqbnCount": 15,
-  "totalLibraryRows": 1500,
+  "fqbnCount": 16,
+  "totalLibraryRows": 1600,
   "totalPackedRows": 1070,
   "fqbns": [
     {
@@ -403,6 +403,39 @@
       }
     },
     {
+      "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+      "slug": "stm32-disco-disco-f407vg",
+      "family": "stm32",
+      "board": "DISCO_F407VG (Disco)",
+      "coreVersion": "2.12.0",
+      "corePack": {
+        "repoPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F407VG/887b60aa4981/pack.tar.br",
+        "bytes": 5201346,
+        "sha256": "7eff338a372aa2b9dc3df3a0d493527e38b93a89a886e475d8c30682f3dfca2c",
+        "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
+        "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F407VG/887b60aa4981/pack.tar.br"
+      },
+      "noCorePackReason": null,
+      "support": {
+        "firmwareSupported": true,
+        "simulatorSupported": null,
+        "evidence": "packs/build-core-disco407.mjs; packs/disco407-pack-report.json"
+      },
+      "libraryManifest": "data/fqbns/stm32-disco-disco-f407vg/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 0,
+        "installable-not-packed": 82,
+        "not-applicable-to-family": 18
+      },
+      "libraryFlagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
+      "libraryManifestTotalRows": 100,
+      "libraryManifestExtensionCounts": {
+        "packed": 0,
+        "installable-not-packed": 0,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
       "fqbn": "esp32:esp32:esp32",
       "slug": "esp32-esp32-esp32",
       "family": "esp32",
@@ -532,5 +565,5 @@
     }
   ],
   "totalExtensionRows": 526,
-  "count": 15
+  "count": 16
 }

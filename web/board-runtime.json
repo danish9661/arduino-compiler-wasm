@@ -634,6 +634,43 @@
       "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
     },
     {
+      "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+      "label": "STM32F407 Discovery",
+      "board": "f407",
+      "family": "stm32",
+      "mode": "stm32",
+      "demo": "stm32-canary",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "stm32-f407vg",
+          "kind": "core",
+          "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+          "family": "stm32",
+          "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F407VG/887b60aa4981/pack.tar.br",
+          "bytes": 5201346,
+          "sha256": "7eff338a372aa2b9dc3df3a0d493527e38b93a89a886e475d8c30682f3dfca2c",
+          "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
+          "target": "cortex-m4",
+          "mcu": null,
+          "url": "/packs/core/stm32-f407vg/pack.tar.br",
+          "coreVersion": "2.12.0"
+        }
+      ],
+      "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
+      "libraryFlagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
+      "limits": {
+        "flash": 1048576,
+        "ram": 131072,
+        "source": "STM32F4xx core 2.12.0 boards.txt DISCO_F407VG upload.maximum_size/maximum_data_size; harvested --defsym LD_MAX_SIZE/LD_MAX_DATA_SIZE in packs/build-core-disco407.mjs"
+      },
+      "evidence": [
+        "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F407VG/887b60aa4981/pack.tar.br",
+        "packs/disco407-pack-report.json"
+      ],
+      "note": "Real immutable CI core pack from dist/packs (packs/build-core-disco407.mjs); compile artifact only — no engine run, no L2, no ready claim."
+    },
+    {
       "fqbn": "esp32:esp32:esp32",
       "label": "ESP32 (Xtensa classic)",
       "board": "classic",

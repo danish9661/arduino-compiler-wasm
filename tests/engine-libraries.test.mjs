@@ -228,8 +228,8 @@ test('libraries/index.json covers every packed manifest row exactly once', () =>
   const index = readJSON('libraries/index.json');
   const registry = readJSON('data/fqbns.json');
   assert.equal(index.schema, 1);
-  assert.equal(index.counts.fqbns, 15);
-  assert.equal(index.counts.rows, 1500);
+  assert.equal(index.counts.fqbns, 16);
+  assert.equal(index.counts.rows, 1600);
   assert.equal(index.counts.extensionRows, 526);
   assert.equal(index.entries.length, index.counts.packed);
 

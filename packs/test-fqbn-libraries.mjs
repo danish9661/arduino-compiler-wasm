@@ -38,6 +38,7 @@ const EXPECTED_FQBNS = [
   'rp2040:rp2040:rpipico2:arch=riscv',
   'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8',
   'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE',
+  'STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG',
   'esp32:esp32:esp32',
   'esp32:esp32:esp32s3',
   'esp32:esp32:esp32c3',
