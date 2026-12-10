@@ -83,6 +83,11 @@ jobs:
           #     serve them, and Pages builds naming U8G2 fail by name.
           #   AVR U8g2 x4 boards - same Pages-only omission (the Dec-09
           #     relayout restored full nested trees, +~9 MB over the guard).
+          # 311 manifest rows reference the real GCC library packs under
+          # eval/pack100; they were never published, causing 404s on Pages.
+          # Copied BEFORE the trims below so the AVR U8g2 omissions apply.
+          mkdir -p site/packs/main/eval
+          cp -R eval/pack100 site/packs/main/eval/
           rm -rf site/packs/main/dist/.avr-pack-work \
                  site/packs/main/dist/.golden-ref \
                  site/packs/main/dist/packs/pruned \
@@ -102,10 +107,6 @@ jobs:
                  site/packs/main/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/U8g2@2.36.19@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110 \
                  site/packs/main/eval/pack100/packs/arduino-avr-leonardo/U8g2@2.36.19@avr@5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284
           find site/packs/main/dist/library-store -name '*.tar.br' -delete 2>/dev/null || true
-          # 311 manifest rows reference the real GCC library packs under
-          # eval/pack100; they were never published, causing 404s on Pages.
-          mkdir -p site/packs/main/eval
-          cp -R eval/pack100 site/packs/main/eval/
           cp -R web/assets/esp32/. site/packs/esp32/
           echo '::endgroup::'
 
