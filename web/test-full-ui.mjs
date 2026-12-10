@@ -116,7 +116,7 @@ try {
 
   const served = await (await fetch(BASE + 'fqbns.json')).json();
   check('registry served from read-only main', served.fqbnCount === 15 && served.totalLibraryRows === 1500
-    && served.totalPackedRows === 1124 // canonical packed; +64 riscv rows from library-packing lane
+    && served.totalPackedRows === 1070 // canonical packed after PACKSPEC repair dispositions
     && served.fqbns.length === registry.fqbns.length,
     `${served.fqbnCount} FQBNs · ${served.totalLibraryRows} library rows · ${served.totalPackedRows} packed`);
 

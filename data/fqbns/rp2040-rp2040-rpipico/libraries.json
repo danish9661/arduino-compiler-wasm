@@ -16,11 +16,11 @@
     "not-applicable-to-family"
   ],
   "counts": {
-    "packed": 77,
-    "installable-not-packed": 0,
-    "not-applicable-to-family": 23
+    "packed": 67,
+    "installable-not-packed": 9,
+    "not-applicable-to-family": 24
   },
-  "note": "Evaluation manifest only. packed rows are backed by real verified pack files; no runtime/browser/L2/ready claim. Not-applicable is an honest status, not a missing row. pack100-rp: 9 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 15 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 25 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 33 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 41 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 49 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 56 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 63 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 42 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim.",
+  "note": "Evaluation manifest only. packed rows are backed by real verified pack files; no runtime/browser/L2/ready claim. Not-applicable is an honest status, not a missing row. pack100-rp: 9 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 15 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 25 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 33 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 41 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 49 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 56 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 63 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 42 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 69 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 68 packed rows from real offline-verified packs; no browser run, no L2, no ready claim.",
   "rows": [
     {
       "rank": 1,
@@ -527,8 +527,8 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipico/ArduinoJson/7.4.3/608479fd/pack.tar.br",
-        "bytes": 73194,
-        "sha256": "2e6fe60e2aa12525762937fc7e78070a06db993599921cd0cc1dcc77a0f357dc",
+        "bytes": 73132,
+        "sha256": "aff0760aae80e730ac4992ae8c808c4ec64b4e74ca8a0721765c006e8a51f98e",
         "version": "7.4.3",
         "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
         "verified": true,
@@ -537,9 +537,10 @@
         "sourceSha256": "eb67ec5caa9b91a2674e0fca1f498daf3bdbebce00f3e37a5cfd7c6bb25bb9e8",
         "objectCount": 0,
         "canaryHeader": "ArduinoJson.h",
-        "canaryOk": true
+        "canaryOk": true,
+        "headerOnly": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install ArduinoJson@7.4.3; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
+      "reason": "Real header-only library pack from arduino-cli-lib-install ArduinoJson@7.4.3: arduino-cli canary compiled successfully for rp2040:rp2040:rpipico but produced no objects (header-only library); headers verbatim, offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "ArduinoJson",
@@ -551,7 +552,7 @@
         "buildFailure": "no source resolved",
         "sourceSha256": "eb67ec5caa9b91a2674e0fca1f498daf3bdbebce00f3e37a5cfd7c6bb25bb9e8",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/ArduinoJson",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoJson",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 0
@@ -598,8 +599,8 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipico/IRremote/4.7.1/608479fd/pack.tar.br",
-        "bytes": 1038571,
-        "sha256": "30ada260444d7daca0f95278b6cc5e72786c1a3eaec1cb0f0ad647a9b497a947",
+        "bytes": 1038623,
+        "sha256": "6801e543ed5b1cf245a1616bbc7bdfafda974bf3293d22c1ce7a2a86e2404875",
         "version": "4.7.1",
         "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
         "verified": true,
@@ -608,9 +609,10 @@
         "sourceSha256": "fffe91fee74113ced52f2190ccc1aac154fdd0cb486cb8e571d3518e19a6eb34",
         "objectCount": 0,
         "canaryHeader": "IRremote.hpp",
-        "canaryOk": true
+        "canaryOk": true,
+        "headerOnly": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install IRremote@4.7.1; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
+      "reason": "Real header-only library pack from arduino-cli-lib-install IRremote@4.7.1: arduino-cli canary compiled successfully for rp2040:rp2040:rpipico but produced no objects (header-only library); headers verbatim, offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "IRremote",
@@ -621,7 +623,7 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "fffe91fee74113ced52f2190ccc1aac154fdd0cb486cb8e571d3518e19a6eb34",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/IRremote",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/IRremote",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 0,
@@ -925,22 +927,9 @@
     {
       "rank": 30,
       "name": "CapacitiveSensor",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipico/CapacitiveSensor/0.5.1/608479fd/pack.tar.br",
-        "bytes": 6912,
-        "sha256": "e732cf14976deda770656cd45a08245612a71ce74fdfcab8d42f3ecc4c068753",
-        "version": "0.5.1",
-        "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipico",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "dedb79ec22531097202d5d35890c7fd0a0253487e77d9a8810f4c1d0d61aa2d5",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install CapacitiveSensor@0.5.1; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico with the board's real flags (headers tried: CapacitiveSensor.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:222:9: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_GET_TYPE'?",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "CapacitiveSensor",
@@ -955,7 +944,7 @@
         "installedBy": "arduino-cli",
         "canaryOk": false,
         "objectCount": 0,
-        "buildFailure": "no source resolved"
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:222:9: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_GET_TYPE'?"
       }
     },
     {
@@ -999,22 +988,9 @@
     {
       "rank": 33,
       "name": "EnableInterrupt",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipico/EnableInterrupt/1.1.0/608479fd/pack.tar.br",
-        "bytes": 2745767,
-        "sha256": "0804ccb311bba66a6c7fdb048b1c52a67b490c796c66f1cc105a841ef4e610c9",
-        "version": "1.1.0",
-        "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipico",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "ca66b31dbaf04f72696db3139fec7e4785fcfd385951acffd8f119e3ef6268c3",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install EnableInterrupt@1.1.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico with the board's real flags (headers tried: EnableInterrupt.h, utility/ei_External1284.h, utility/ei_External2560.h, utility/ei_External328.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "EnableInterrupt",
@@ -1029,7 +1005,7 @@
         "installedBy": "arduino-cli",
         "canaryOk": false,
         "objectCount": 0,
-        "buildFailure": "no source resolved"
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform"
       }
     },
     {
@@ -1223,22 +1199,9 @@
     {
       "rank": 40,
       "name": "WiFiNINA",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipico/WiFiNINA/2.1.1/608479fd/pack.tar.br",
-        "bytes": 31530,
-        "sha256": "9ab3cbf75da12a635809c99adb44202352a56f5dec29f303951f190b4947c8b5",
-        "version": "2.1.1",
-        "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipico",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "c2e446b0e80f878d7d9d0c50f905bf40aa64e671f3647911846447c57322fd44",
-        "objectCount": 0,
-        "canaryHeader": "WiFi.h",
-        "canaryOk": true
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install WiFiNINA@2.1.1; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: canary header 'WiFi.h' compiled a different library (header collision); no objects for WiFiNINA were produced for rp2040:rp2040:rpipico",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "WiFiNINA",
@@ -1249,32 +1212,19 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "c2e446b0e80f878d7d9d0c50f905bf40aa64e671f3647911846447c57322fd44",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/WiFiNINA",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFiNINA",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 0,
-        "buildFailure": "no source resolved"
+        "buildFailure": "canary header 'WiFi.h' compiled a different library (header collision); no objects for WiFiNINA were produced for rp2040:rp2040:rpipico"
       }
     },
     {
       "rank": 41,
       "name": "WiFiEsp",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipico/WiFiEsp/2.2.2/608479fd/pack.tar.br",
-        "bytes": 28168,
-        "sha256": "eeed829842279f5783a8ef81e5f9d2f9f6aaba835795ff5792460611721d66a4",
-        "version": "2.2.2",
-        "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipico",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "39ab597be76fa95f823020fb86cfe6e61191d678d40714774a1d0366ec55b280",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install WiFiEsp@2.2.2; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico with the board's real flags (headers tried: WiFiEsp.h, WiFiEspClient.h, WiFiEspServer.h, WiFiEspUdp.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp:47:1: error: no return statement in function returning non-void [-Werror=return-type]",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "WiFiEsp",
@@ -1289,7 +1239,7 @@
         "installedBy": "arduino-cli",
         "canaryOk": false,
         "objectCount": 0,
-        "buildFailure": "no source resolved"
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp:47:1: error: no return statement in function returning non-void [-Werror=return-type]"
       }
     },
     {
@@ -1529,22 +1479,9 @@
     {
       "rank": 51,
       "name": "WiFi",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipico/WiFi/1.2.7/608479fd/pack.tar.br",
-        "bytes": 2159113,
-        "sha256": "31c9f126d6ee58c33f76becde923037cf2f0d21f73b7520c3defe46beb222292",
-        "version": "1.2.7",
-        "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipico",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "5f47cffc1076c4e1cad3706ca9acfdfd801dc1726b2d749f6d66008d775e85cc",
-        "objectCount": 11,
-        "canaryHeader": "WiFi.h",
-        "canaryOk": true
-      },
-      "reason": "Real GCC-built library pack from arduino-cli-lib-install WiFi@1.2.7: 11 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipico core flagsHash.",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Canonical WiFi 1.2.7 packs the WiFiNINA SPI-shield driver (name=WiFi, no mode()/WIFI_STA API), not this board's native WiFi. Marked not-applicable-to-family so resolution falls through to <no packed core WiFi on this board>. The WiFiNINA canonical row remains available for SPI-shield boards.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "WiFi",
@@ -1599,22 +1536,9 @@
     {
       "rank": 53,
       "name": "ArduinoBLE",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipico/ArduinoBLE/2.1.1/608479fd/pack.tar.br",
-        "bytes": 65228,
-        "sha256": "b7dc28cff8ae2d9ed1602a9a25be93fb0fdb04e8971273ee1512a1f6c37ff795",
-        "version": "2.1.1",
-        "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipico",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "42a654cbed446c736de2977ef0f133d01d7531da3f4927d132de1db44ad03e45",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install ArduinoBLE@2.1.1; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico with the board's real flags (headers tried: ArduinoBLE.h, BLEAdvertisingData.h, BLECharacteristic.h, BLEDescriptor.h): collect2: error: ld returned 1 exit status",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "ArduinoBLE",
@@ -1629,7 +1553,7 @@
         "installedBy": "arduino-cli",
         "canaryOk": false,
         "objectCount": 0,
-        "buildFailure": "no source resolved"
+        "buildFailure": "collect2: error: ld returned 1 exit status"
       }
     },
     {
@@ -1739,8 +1663,8 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipico/TinyGSM/0.13.0-rc.1/608479fd/pack.tar.br",
-        "bytes": 343135,
-        "sha256": "e1c17ce6b470358f67cfe31f2e6b92653a4316af110ad408abcad414a26b4492",
+        "bytes": 343141,
+        "sha256": "f744cb1e5a79d7988acac32407c6db503d9293db08020d914817450e2808a1c9",
         "version": "0.13.0-rc.1",
         "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
         "verified": true,
@@ -1749,9 +1673,10 @@
         "sourceSha256": "f81cbff72f62e1be82474eeb813b87751d5b46c4c5dd2a0612a5ea94bc561279",
         "objectCount": 0,
         "canaryHeader": "TinyGSM.h",
-        "canaryOk": true
+        "canaryOk": true,
+        "headerOnly": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install TinyGSM@0.13.0-rc.1; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
+      "reason": "Real header-only library pack from arduino-cli-lib-install TinyGSM@0.13.0-rc.1: arduino-cli canary compiled successfully for rp2040:rp2040:rpipico but produced no objects (header-only library); headers verbatim, offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "TinyGSM",
@@ -1762,7 +1687,7 @@
         "category": "Communication",
         "sourceSha256": "f81cbff72f62e1be82474eeb813b87751d5b46c4c5dd2a0612a5ea94bc561279",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/TinyGSM",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/TinyGSM",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 0,
@@ -1986,22 +1911,9 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipico/Blynk/1.4.0/608479fd/pack.tar.br",
-        "bytes": 112047,
-        "sha256": "179a550b330da94a992626022635253b89454bf9f5ceef3fb3c65a5aeef70f91",
-        "version": "1.4.0",
-        "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipico",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "a629c78a4883f4879fdcae59258255a22dc131bb86fcb973ca961f50cd52258d",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install Blynk@1.4.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico with the board's real flags (headers tried: Blynk.h, Adapters/BlynkArduinoClient.h, Adapters/BlynkArduinoGSM.h, Adapters/BlynkArduinoNB.h, Adapters/BlynkBLEPeripheralSerial.h, Adapters/BlynkCC3000.h, Adapters/BlynkEthernet.h, Adapters/BlynkGsmClient.h, Adapters/BlynkParticle.h, Adapters/BlynkParticleBearSSL.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\"",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Blynk",
@@ -2016,7 +1928,7 @@
         "installedBy": "arduino-cli",
         "canaryOk": false,
         "objectCount": 0,
-        "buildFailure": "no source resolved"
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
       }
     },
     {
@@ -2353,22 +2265,9 @@
     {
       "rank": 79,
       "name": "lvgl",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipico/lvgl/9.6.0/608479fd/pack.tar.br",
-        "bytes": 10367363,
-        "sha256": "fb5e586353ba18dbaee29878d727638ad2fa770ff8a3a5b9c5d0f03a59d9f8d9",
-        "version": "9.6.0",
-        "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipico",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "a48dd69dca96f7a012ab9d257f2ababb1e89743b2b1c71e678291574ff852118",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install lvgl@9.6.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico with the board's real flags (headers tried: lvgl.h, lvgl_private.h, lvgl_public.h, core/lv_global.h, core/lv_group.h, core/lv_group_private.h, core/lv_obj.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "lvgl",
@@ -2377,7 +2276,7 @@
           "*"
         ],
         "category": "Display",
-        "buildFailure": "no source resolved",
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory",
         "sourceSha256": "a48dd69dca96f7a012ab9d257f2ababb1e89743b2b1c71e678291574ff852118",
         "sourceKind": "arduino-cli-lib-install",
         "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/lvgl",
@@ -2389,22 +2288,9 @@
     {
       "rank": 80,
       "name": "MsTimer2",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipico/MsTimer2/1.1/608479fd/pack.tar.br",
-        "bytes": 5510,
-        "sha256": "4715200c89b68b90e74371f0a4350c544738081076eaaea2541a382faeef0c8d",
-        "version": "1.1",
-        "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipico",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "1ac0cd02c1218594f1602fd3ae8387bd20776b72f9461d52dd977650b5ca5058",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install MsTimer2@1.1; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico with the board's real flags (headers tried: MsTimer2.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "MsTimer2",
@@ -2419,7 +2305,7 @@
         "installedBy": "arduino-cli",
         "canaryOk": false,
         "objectCount": 0,
-        "buildFailure": "no source resolved"
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture"
       }
     },
     {
@@ -2567,22 +2453,9 @@
     {
       "rank": 85,
       "name": "Encoder",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipico/Encoder/1.4.4/608479fd/pack.tar.br",
-        "bytes": 10050,
-        "sha256": "fc1ef135546edd3629425c7db720660769ae507aa238307ab17c4335d34b2c57",
-        "version": "1.4.4",
-        "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipico",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "789ec4f891ceaef9b3a8f677832c8d2e1b4438bcc21dbf7f607790add179541f",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install Encoder@1.4.4; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico with the board's real flags (headers tried: Encoder.h, utility/direct_pin_read.h, utility/interrupt_config.h, utility/interrupt_pins.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\"",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Encoder",
@@ -2597,7 +2470,7 @@
         "installedBy": "arduino-cli",
         "canaryOk": false,
         "objectCount": 0,
-        "buildFailure": "no source resolved"
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\""
       }
     },
     {
@@ -2726,8 +2599,8 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipico/Streaming/6.3.0/608479fd/pack.tar.br",
-        "bytes": 44502,
-        "sha256": "6c51d821a8b14952509b0947e8c1cc7ff0c52faf447d80f850b32da7a5a865c5",
+        "bytes": 44418,
+        "sha256": "9de188211354098ef58ad9e7b1a899d47f36e96c7c290e25ec7626e719b88ad8",
         "version": "6.3.0",
         "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
         "verified": true,
@@ -2736,9 +2609,10 @@
         "sourceSha256": "f5a39aa609d4ef9044b310bb141fb3b6de2f28acfd7694da39ade6b1a5ab5eec",
         "objectCount": 0,
         "canaryHeader": "Streaming.h",
-        "canaryOk": true
+        "canaryOk": true,
+        "headerOnly": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Streaming@6.3.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
+      "reason": "Real header-only library pack from arduino-cli-lib-install Streaming@6.3.0: arduino-cli canary compiled successfully for rp2040:rp2040:rpipico but produced no objects (header-only library); headers verbatim, offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Streaming",
@@ -2749,7 +2623,7 @@
         "category": "Communication",
         "sourceSha256": "f5a39aa609d4ef9044b310bb141fb3b6de2f28acfd7694da39ade6b1a5ab5eec",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/Streaming",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Streaming",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 0,
@@ -2762,8 +2636,8 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipico/CircularBuffer/1.4.0/608479fd/pack.tar.br",
-        "bytes": 37228,
-        "sha256": "c21858f99e9ea34067647ab263a935fb7c454b0ecdfdf35a8b5a201fd052249c",
+        "bytes": 37231,
+        "sha256": "2a370207314112a829d006b6fec55e094e6f9e3a9c9e6df3d2e4a4bfe3e52bb7",
         "version": "1.4.0",
         "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
         "verified": true,
@@ -2772,9 +2646,10 @@
         "sourceSha256": "3c71e2c81c17dc9140f078a7b6fe1fd89ea4b8a05dd45ea8031a9f9aed78806b",
         "objectCount": 0,
         "canaryHeader": "CircularBuffer.hpp",
-        "canaryOk": true
+        "canaryOk": true,
+        "headerOnly": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install CircularBuffer@1.4.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
+      "reason": "Real header-only library pack from arduino-cli-lib-install CircularBuffer@1.4.0: arduino-cli canary compiled successfully for rp2040:rp2040:rpipico but produced no objects (header-only library); headers verbatim, offline-verified with rp2040:rp2040:rpipico core flagsHash; no link/L2 claim.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "CircularBuffer",
@@ -2785,7 +2660,7 @@
         "category": "Data Storage",
         "sourceSha256": "3c71e2c81c17dc9140f078a7b6fe1fd89ea4b8a05dd45ea8031a9f9aed78806b",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/CircularBuffer",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/CircularBuffer",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 0,
@@ -3119,191 +2994,9 @@
   "extensions": [
     {
       "name": "Adafruit_TinyUSB_Arduino",
-      "status": "packed",
-      "pack": {
-        "path": "dist/packs/libs/rp2040/rp2040-rp2040-rpipico/Adafruit_TinyUSB_Arduino/3.7.7/608479fd51c4/pack.tar.br",
-        "repoPath": "dist/packs/libs/rp2040/rp2040-rp2040-rpipico/Adafruit_TinyUSB_Arduino/3.7.7/608479fd51c4/pack.tar.br",
-        "sha256": "37829508a988cfd5195171f8e9abccb6f80fe5561538197ab147fbac8b2f0ec9",
-        "bytes": 435517,
-        "version": "3.7.7",
-        "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipico",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "bf9e420c9a81aa2bfa9ea4678a276f8a81b2f9fdc186613f14f05fab7f6f7436",
-        "sourceFiles": {
-          "include/Adafruit_TinyUSB_Arduino/Adafruit_TinyUSB.h": "2b0c3830181ec7633f136ea35372f4daf9af0b1344db7e58e6c086552ed9dd20",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_TinyUSB_API.cpp": "2af11cff1192dd23a02e3389d9be13acec0e7b997b060ba84d6b45f13d8d1817",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_TinyUSB_API.h": "de91b415046358b58b94a463a3c5a9147dd257a3bdaed3d49d00955a48d7eaf5",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBD_CDC.cpp": "6178bc5ee374158b9115b230331d8ef2e5978dbea0700194a03d7df9de494c14",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBD_CDC.h": "8556f5f005226de37dbc72781e6afd358c05413279ad05989125c155ed3050f7",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBD_Device.cpp": "bf5b5618c8bc6654b0d139349e7a9a68ba051a2146c0b84f0c52e3b7e3122c4c",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBD_Device.h": "63b7cd70b8428e66057749251b5fe64381301a062b4fe6a378447bd51bdeb468",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBD_Interface.cpp": "e9ae2f33c43a078cfda7097cc4b104da5dc21f048f2d1e99bc616e1c3462a8b6",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBD_Interface.h": "b582d3696c6c6fce084ef3a2d06a04295bb7c044612f61d4227a7b2ecf45acf1",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBH_Host.cpp": "de7aba084442abd290b2ff3e9fee1bdfe333878eeec65fa2c1175354b3103586",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBH_Host.h": "57dfb2e6d9a82a4c604185e0d5c3e8525e7fe5ec91eb6212253552db8b2a9c65",
-          "include/Adafruit_TinyUSB_Arduino/arduino/cdc/Adafruit_USBH_CDC.cpp": "4c364c4b4bf8e250a7da807b96a3bfb941fbd5390f87cb306f3826eb6e26faee",
-          "include/Adafruit_TinyUSB_Arduino/arduino/cdc/Adafruit_USBH_CDC.h": "e9924c72cfa676ae67fc0dae6f626249a2b57cff369e4c60eb5ecd4931c5d5b1",
-          "include/Adafruit_TinyUSB_Arduino/arduino/hid/Adafruit_USBD_HID.cpp": "96584d5b3416d6ab9af879abd3c904f4a3122f5afe9e482f5cc4e62460af924f",
-          "include/Adafruit_TinyUSB_Arduino/arduino/hid/Adafruit_USBD_HID.h": "61d91c69844b93966d7cfa7db052c911a116d1ef91b68a5d008bec88aeedf2a1",
-          "include/Adafruit_TinyUSB_Arduino/arduino/midi/Adafruit_USBD_MIDI.cpp": "ab66c9cfa68adaa16a5aea49846a1a1dddaa76505fe262bf59e458c0f97735af",
-          "include/Adafruit_TinyUSB_Arduino/arduino/midi/Adafruit_USBD_MIDI.h": "3b76eab317efab864c3a873e1df7afd10c2c53adf5854fbf89cb98b30fdfa887",
-          "include/Adafruit_TinyUSB_Arduino/arduino/msc/Adafruit_USBD_MSC.cpp": "fd03a38d78dfd349c4f619608cb8987da7625cf493e23e2489597323d1c98758",
-          "include/Adafruit_TinyUSB_Arduino/arduino/msc/Adafruit_USBD_MSC.h": "7e9cef08859b5328c8c10180b5d46466c16d1792e534118af68896c664453404",
-          "include/Adafruit_TinyUSB_Arduino/arduino/msc/Adafruit_USBH_MSC.cpp": "25f94a0239a52a9dfdd68a1f4793ca8d5079d3f87423ffe04f53048bcc8277c2",
-          "include/Adafruit_TinyUSB_Arduino/arduino/msc/Adafruit_USBH_MSC.h": "292463765bf7ac9177a045dbe6774bf3e14129a5d7166ff03c2cd571b0f6f9e2",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/ch32/Adafruit_TinyUSB_ch32.cpp": "922664ba4e1714c16619c75a9e3620c12e7f73b5cb2c3ae2b95089862048295f",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/ch32/tusb_config_ch32.h": "3bfaeec82a75885f2ea32f0a9f51765a78431b69bbab3597a5636b5e76d8cda2",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/esp32/Adafruit_TinyUSB_esp32.cpp": "34e36a0968495cba6a847eba4367e53d67a2f6ee3c123eb7e02ad3221ff4e04c",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/esp32/tusb_config_esp32.h": "0a216a63339ef307cc9d80adbdd691a4d9f3f0e165e803d270ec3ae6ddb112a7",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/nrf/Adafruit_TinyUSB_nrf.cpp": "c26856b408aa141fc9957571c9a44a1adf79dfb45436f36b50bde594de08b315",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/nrf/tusb_config_nrf.h": "d11512f1a2299f3bcdbbcbd599ad901f41a53d6baf77873424c52064b4f09c68",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/rp2040/Adafruit_TinyUSB_rp2040.cpp": "c464f2d791fc0e6a3b01c6971072eb1a1b0ff0bd2218560ef8c1ec96b46d606d",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/rp2040/tusb_config_rp2040.h": "67d36d89023473351485c8c2fdfc31ac0fd4db31aca324fea775a78cbe276abf",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/samd/Adafruit_TinyUSB_samd.cpp": "60eaf2dc2e85727d1f37468a963caab3e86fcaf45158fb6997450bc792af549e",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/samd/tusb_config_samd.h": "881f66b247a1dac56e9805b8f5dd5838eef163aa16071080a0fa5cdfac337720",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/stm32/Adafruit_TinyUSB_stm32.cpp": "9a743f87d8d27ac9ba075bfaa7095a3fa9c609975337a8b34c059c630abb7dfe",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/stm32/tusb_config_stm32.h": "3fe7f1f348baadfb897f0b1c7ba51dc3e6b3038d24361df67cfc9fae0fa18ace",
-          "include/Adafruit_TinyUSB_Arduino/arduino/video/Adafruit_USBD_Video.cpp": "3c888afabee1072ad2d7591152c323698f101aaa76584bd86dabdbe181574a03",
-          "include/Adafruit_TinyUSB_Arduino/arduino/video/Adafruit_USBD_Video.h": "19308456806ebcf653094ec7435194dfbf72e47a9cb7a6378af2651943318c2e",
-          "include/Adafruit_TinyUSB_Arduino/arduino/webusb/Adafruit_USBD_WebUSB.cpp": "19094a466a322ed14dd49fdc6369c48db7f40e61428a739c32159b4daa563fb4",
-          "include/Adafruit_TinyUSB_Arduino/arduino/webusb/Adafruit_USBD_WebUSB.h": "16eb563097581975205ba0e70e2765e548c5b7582443b799f9a4a2f25a0bd902",
-          "include/Adafruit_TinyUSB_Arduino/class/audio/audio.h": "317506e380123cdb866a4c1a9c4d13e070bedc94f86397a8bcafc86faa583802",
-          "include/Adafruit_TinyUSB_Arduino/class/audio/audio_device.c": "347ac32ce077f8b34b6b21069afb1959f6eb89d8dc32d80c4a672a19ecabc8bc",
-          "include/Adafruit_TinyUSB_Arduino/class/audio/audio_device.h": "01f350443090d96a4503bc01f217758a0a8b396ed0564b5770ff27ac495b53ff",
-          "include/Adafruit_TinyUSB_Arduino/class/bth/bth_device.c": "65aca7352a836d2334a48a7d8552c808088d0e857dea296e0166018f55e33a8e",
-          "include/Adafruit_TinyUSB_Arduino/class/bth/bth_device.h": "41523cc367a90076fbe67ba55772923e68b2430bdb313d8ba1371589e3aabab6",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/cdc.h": "40bfcfda287a7556d31e0a6ea607b9b4340be32436c3af0099b08ece6e853312",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/cdc_device.c": "2ca9f63f5812e6fd58405e52b1bb282aa0752d1110fa577aca6442c1f67f4840",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/cdc_device.h": "1d9b3f42642e668d0bb8f82c494ffe971f387ffda2b03dc4ca78b4a6f09f13cc",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/cdc_host.c": "5c3301c45d13e717af73ddfe867c050fc0de51d34e5c2f8de0aa48388afcca5c",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/cdc_host.h": "d9a8c820b3ec5bd44dd28f28ce818dff72375c716dc4ab0121007220d7b85170",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/cdc_rndis.h": "1fd06f3a798313e1fe2c0fac21f3eb7b59e9a3c4b4ace0e00a260c07dd7b5794",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/serial/ch34x.h": "8ad2382b684b049a1e6a9d24e06537480daf124653be8589fc670cc51996c706",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/serial/cp210x.h": "fe3ed86325c935f5e227ff13a6f78fd4741ada1d5e8320e95dab6a31956d4a54",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/serial/ftdi_sio.h": "a939d209f903ea93f906291c1bf5516de2f63524b3e7be89f9af6feb26219c62",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/serial/pl2303.h": "a7646af1ff9a44a825a4f50a2c44982bef3edefa3db2967cf2252f2996864cd3",
-          "include/Adafruit_TinyUSB_Arduino/class/dfu/dfu.h": "8d1976c7b95e7e0f53edc89bb4ccc90bcc9621187b146c5c2c29f720fd1cbea7",
-          "include/Adafruit_TinyUSB_Arduino/class/dfu/dfu_device.c": "6b1dab2c782e9f2f55486dc7afc56215d85979c5e1c9c0c97205108dec63dbc5",
-          "include/Adafruit_TinyUSB_Arduino/class/dfu/dfu_device.h": "42000c31c9b51a1bb8e3b3f1369bb237c92cd67b2d4d95344c6bea920145f4d1",
-          "include/Adafruit_TinyUSB_Arduino/class/dfu/dfu_rt_device.c": "4f46ec6d3ae5c0bb596a40decf2079c384cdb60a2b252eb85256b8313fe8c763",
-          "include/Adafruit_TinyUSB_Arduino/class/dfu/dfu_rt_device.h": "2b9ac869e2ae4f47fd4728ac46d45280270bb72e906cfc62a35a71e6dd9e6e2c",
-          "include/Adafruit_TinyUSB_Arduino/class/hid/hid.h": "f012fc6b6d5ec864b0104fcccc4d75e530695fc0cd0e741c41f1d7687798d37c",
-          "include/Adafruit_TinyUSB_Arduino/class/hid/hid_device.c": "a168e91cac81135905a52eb7da2a2b113134afb5b32ac04307de486146696132",
-          "include/Adafruit_TinyUSB_Arduino/class/hid/hid_device.h": "6b8d004bb5319a6a76b3afc77d3c8763587c8e8ef869d05077a7886f9629f514",
-          "include/Adafruit_TinyUSB_Arduino/class/hid/hid_host.c": "3bdc96068c50745a9cefa3a486face8c464e94a5d65fde09e99deea8c822342c",
-          "include/Adafruit_TinyUSB_Arduino/class/hid/hid_host.h": "4019ec97f9e98755cb0e317e0c2f6f28068954a60ed9b37a0f5ae3388367bbb7",
-          "include/Adafruit_TinyUSB_Arduino/class/midi/README_midi_host.md": "ffbc4971747810f3e134098a2470d7dd125bdd46d1d763e4b7c45d09846e8034",
-          "include/Adafruit_TinyUSB_Arduino/class/midi/midi.h": "e4692378e382e815b007a163430f5486a14ca06532938086cadce1722d03d5a3",
-          "include/Adafruit_TinyUSB_Arduino/class/midi/midi_device.c": "984504ea06b2a2db554541ab0f4d8c83133171d6d9682b5676fc527d14ce8702",
-          "include/Adafruit_TinyUSB_Arduino/class/midi/midi_device.h": "3f49e3726cc2e32a6878ea465958260fd706c8f3c3909a813cafe5e763b7d23d",
-          "include/Adafruit_TinyUSB_Arduino/class/midi/midi_host.c": "46cde3db833e1a5dae8f1e7af25e41c8494ca76fb0b0b7a00590a7751ed27f8c",
-          "include/Adafruit_TinyUSB_Arduino/class/midi/midi_host.h": "e06d57d422f4e48141c0ec690d5cb817ec2906b18994d1583eccda4dd08ce062",
-          "include/Adafruit_TinyUSB_Arduino/class/msc/msc.h": "53d55797b88f0461372a339a69032a80db0284cb376e27fc4312602660d81700",
-          "include/Adafruit_TinyUSB_Arduino/class/msc/msc_device.c": "88e86791b9f0fdf887fc2cacef2ae470d6ae2b1048abb3ac8ca36d97225b6c09",
-          "include/Adafruit_TinyUSB_Arduino/class/msc/msc_device.h": "c769bfb8782e0a7759fb993014ff86dbebcf4d1410c5e89b95a2874dc98d49ad",
-          "include/Adafruit_TinyUSB_Arduino/class/msc/msc_host.c": "1ff5c70ccb6729a47f395348016e724f05092a276eb0e3b10b294abf4c9f63fc",
-          "include/Adafruit_TinyUSB_Arduino/class/msc/msc_host.h": "a65017fa67146d5fb65ff18ef8e5e32c8fae70e97beb999d67cd2d8c53452646",
-          "include/Adafruit_TinyUSB_Arduino/class/mtp/mtp.h": "6def680ba66ef63cc03b24b994015141f372db248472ae22406c0cbc73dfeab8",
-          "include/Adafruit_TinyUSB_Arduino/class/mtp/mtp_device.c": "288784a498b5c3fa770c2dccb1574e2650807c0923ba7830ddc2fd1089bf3f36",
-          "include/Adafruit_TinyUSB_Arduino/class/mtp/mtp_device.h": "e3a827051160da3093bef174952cab9cf2e0dff353b26f4d1ed262d385918493",
-          "include/Adafruit_TinyUSB_Arduino/class/net/ecm_rndis_device.c": "6b91b6b750fa7724e70d621c282ce1cb0494fe7bbe3096dd4cf80c4f04ccda8f",
-          "include/Adafruit_TinyUSB_Arduino/class/net/ncm.h": "5a0c5298baf6751e042c1d623b7672aa8c676b963ae91c17e3c22dc2cce03c8c",
-          "include/Adafruit_TinyUSB_Arduino/class/net/ncm_device.c": "3573d356b2c7075cd33a64afe8d02b0e1431feb5b24cc0a0a8e15488ba3db595",
-          "include/Adafruit_TinyUSB_Arduino/class/net/net_device.h": "29c980eb52f639ba2361c768c8130667d51ac78c0063e5a2c04b6fa9e34a0f88",
-          "include/Adafruit_TinyUSB_Arduino/class/printer/printer.h": "47668962befdffe56cf0130b7d7a63b9e911f802e3a6100fd5f590678ca8a20e",
-          "include/Adafruit_TinyUSB_Arduino/class/printer/printer_device.c": "61dfaf6e2164ad6e88bf4495ca69833e426793b66c59ba1005b3dbd4bd0c493b",
-          "include/Adafruit_TinyUSB_Arduino/class/printer/printer_device.h": "c164f343e4721b08778e6bd473ea4b6a960778519f98aceac717afc5bbd5276e",
-          "include/Adafruit_TinyUSB_Arduino/class/usbtmc/usbtmc.h": "e51cd8c2757248344c8ec2005bbee9a375fff7d6c24c80b3efe4477d93fe375e",
-          "include/Adafruit_TinyUSB_Arduino/class/usbtmc/usbtmc_device.c": "587fe3cb420f15b5f6b9596475770ef414cfe0a8f4fc9c06d220faf07f9ed583",
-          "include/Adafruit_TinyUSB_Arduino/class/usbtmc/usbtmc_device.h": "ac511c39d8a46d14a744e05fa047d061042f356f8a1b524acc120d5589acb435",
-          "include/Adafruit_TinyUSB_Arduino/class/vendor/vendor_device.c": "a10b802340e3ff47045f1ac62f9ca379c5e04cc9036b66120f8625ab0218bc9f",
-          "include/Adafruit_TinyUSB_Arduino/class/vendor/vendor_device.h": "d0e070853161b4d291793a593baeeaf65c902970ef1c7dad8718a742a28256d5",
-          "include/Adafruit_TinyUSB_Arduino/class/video/video.h": "be68b6ec601477fbd59253fe9e18729bb651709a8fc7e70155f91f5403c4504d",
-          "include/Adafruit_TinyUSB_Arduino/class/video/video_device.c": "b7bf45beccfeb7c2dd5f51a1022bc231e1df64f06274eb00b4b19183557e76b5",
-          "include/Adafruit_TinyUSB_Arduino/class/video/video_device.h": "9483cf9472d983870b19eb33df3c55c13baa9cdb4426f032c8925f76a97941b9",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_common.h": "a664fab5d2c3c635f64eca7a379e76934cb3ba6969b99260064946573e5396b1",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_compiler.h": "7f726abb8a3de111f55d95de60d6f9607d3464eb52b7780f37b1e10dae19ecfc",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_debug.h": "25c5e7f4ca87daa1619b0dc7042de641092a8f5970b6138f31a4d090b47a25be",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_fifo.c": "d87e25d3329244226f3b794882e89898ac5fe20e04568a7750f4aff154f871ac",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_fifo.h": "6d4af6262d85a13a38d7e211419c0491e78bc076e6d7c5bba38613c011bf8166",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_mcu.h": "6e70b86ba045cb2b23c52aeff0259fcdf5795296c2686f084666340b6c3fcd91",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_private.h": "6216aa425618d3c88ff57c0d2d29caace1b59bad1c361627a9a7401e4994fa97",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_types.h": "20fe3495dc905f764151b614ce5fa276d9a1b9acb932633d0ca9614cd56dccd9",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_verify.h": "061205bd8a55fd7134436bef64147100769a4ee4f15cef123f3b513c62b57514",
-          "include/Adafruit_TinyUSB_Arduino/device/dcd.h": "baf785f2d5d8e3f74bd6d6a04559fc606d341983aad35aa08e168b452c2750db",
-          "include/Adafruit_TinyUSB_Arduino/device/usbd.c": "e6c95af113f0e0f653edee6e86074395f249e2e7a52bd47a4ce7bb690ed4bd60",
-          "include/Adafruit_TinyUSB_Arduino/device/usbd.h": "5ea0f415425b04479370749fc6af5d69c0d3046cf444981bfece85f0948d104b",
-          "include/Adafruit_TinyUSB_Arduino/device/usbd_pvt.h": "3d3bae6a54ac6d677a2fdae156665c760a7f22f7651b34cfaa4460a585964db9",
-          "include/Adafruit_TinyUSB_Arduino/host/hcd.h": "0d04a8d75131b4dbdf792dec47e2d28cab089a39b42501b74a79cbfb70c84f51",
-          "include/Adafruit_TinyUSB_Arduino/host/hub.c": "36b4fdf26f819a7882e0d9e76c5189ae3819ca5cb600ad902e27b5aa4a2f74cd",
-          "include/Adafruit_TinyUSB_Arduino/host/hub.h": "3a196fe254acea06429dbf283aeffaca9fcbbaedf7f6bcd57ffe97f6d4fc79ce",
-          "include/Adafruit_TinyUSB_Arduino/host/usbh.c": "ba16de8051431a75f312233bffbfe16d37b440163fe26611476a78244021c712",
-          "include/Adafruit_TinyUSB_Arduino/host/usbh.h": "a962f861e1a022f284bfe46747c25f33891938805e8694254a0abcffacd12aff",
-          "include/Adafruit_TinyUSB_Arduino/host/usbh_pvt.h": "959aa6028452d9c638703fceed702b5abea03243584b7eb894d3316ceef9a1bc",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal.h": "48e7ec3054f60cf50d68ecd39214966982a366dd01426c2d8de26894e581707f",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal_freertos.h": "6e6ebe498595866a79dba193795d48e172455a6a8f02a0a137aef2f5f20f72cd",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal_mynewt.h": "5e91c420c2928c1af806925f109e5f4bb32abf187015c806618a480c7a798992",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal_none.h": "1e4d4348589e614a8986e2643518d1de8b7098b4ec0d0f1f30935ab20beb60cc",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal_pico.h": "141f4d80b7ed474da7a7f92b7c51a01c9c76ea2b2ef37cbffca965a05e020656",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal_rtthread.h": "47fb2e5a4f0941f4a88aade40e891ba08934dd4efff1302f4758dfe73187c97e",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal_rtx4.h": "a6df649f6d2bab2a54c67911871054ca16f38e90a71d33c13fa1fe4c0ef20397",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal_zephyr.h": "5bbbb84848c37e87c225efcdf45b34bf35e90e2c3fc09d781094195c8c53b113",
-          "include/Adafruit_TinyUSB_Arduino/portable/analog/max3421/hcd_max3421.c": "4ba9494e7821ca3f1e1f103c0f1778b3a759fc4934a9b116ca4ab41f55386241",
-          "include/Adafruit_TinyUSB_Arduino/portable/analog/max3421/hcd_max3421.h": "ec7c7b4bc49a825ac3d9b85e3d888c579b3d49383d7ced91ed8276325f065805",
-          "include/Adafruit_TinyUSB_Arduino/portable/microchip/samd/dcd_samd.c": "e186a350cf7c1f2b1993c4e6a5db64a7a40ab00306596379f1c89245fd6fcc02",
-          "include/Adafruit_TinyUSB_Arduino/portable/microchip/samd/hcd_samd.c": "e2da8d3a2919874f83e5d86f533ae0dc99c0730401e361d1457063b530df3125",
-          "include/Adafruit_TinyUSB_Arduino/portable/nordic/nrf5x/dcd_nrf5x.c": "1007517b161c43494506ed1e6d14e2549fbd2a70dd475b43bff457b2210e68ae",
-          "include/Adafruit_TinyUSB_Arduino/portable/raspberrypi/pio_usb/dcd_pio_usb.c": "2617f8c885bbe7cb6a53aa728f10a10c9c297b51b19317aa1b045c90402846a6",
-          "include/Adafruit_TinyUSB_Arduino/portable/raspberrypi/pio_usb/hcd_pio_usb.c": "3a0c2ddbd180d77008203e4d0c91a39719cffc1d2937cbb7e9eee8ccf0b47efb",
-          "include/Adafruit_TinyUSB_Arduino/portable/raspberrypi/rp2040/dcd_rp2040.c": "fea6fb3137072e7fe2ed192b8610cd6c4706d1b3ea6759e20bcc227439c98cb5",
-          "include/Adafruit_TinyUSB_Arduino/portable/raspberrypi/rp2040/hcd_rp2040.c": "0dec77a7821800060ba9c32c3522b23674e5db333bf117f8416e8c89ba74a8a8",
-          "include/Adafruit_TinyUSB_Arduino/portable/raspberrypi/rp2040/rp2040_usb.c": "ec7230e1d4b3c2cba1f0ad5986cae1e63647b456de3e02dd5df7b0a2e5b593af",
-          "include/Adafruit_TinyUSB_Arduino/portable/raspberrypi/rp2040/rp2040_usb.h": "9b3b57a565d2be8552e02ea29b423baa6d61637d82a729a5a7e1f53b133eb880",
-          "include/Adafruit_TinyUSB_Arduino/portable/renesas/rusb2/dcd_rusb2.c": "a58badbd7a9b365d9c341b4fafad19ad9387a90224a070d404f6a83329533073",
-          "include/Adafruit_TinyUSB_Arduino/portable/renesas/rusb2/hcd_rusb2.c": "8b0f6f05d8f7bc3512fe9cc10201eee32eaffcf9f4f8791c6e1bdd59b5cff6ab",
-          "include/Adafruit_TinyUSB_Arduino/portable/renesas/rusb2/rusb2_common.c": "13a6c956535aff752d4228b89c3eaff12f38f7e058a1f27bbff436314f959375",
-          "include/Adafruit_TinyUSB_Arduino/portable/renesas/rusb2/rusb2_common.h": "a6c6b9e80e35a4f3dfd6b93f55ee2b6c2ed27b28a3433b30e58ee35c534763af",
-          "include/Adafruit_TinyUSB_Arduino/portable/renesas/rusb2/rusb2_ra.h": "fb0bd142bca9b9cf5ec2a596f4aca9e6b6d9a7a3139a6a5164b99a46c476bc3c",
-          "include/Adafruit_TinyUSB_Arduino/portable/renesas/rusb2/rusb2_rx.h": "613b58a62bc40ba82a292b05937457bef32602e76200c477efd7e933f727580e",
-          "include/Adafruit_TinyUSB_Arduino/portable/renesas/rusb2/rusb2_type.h": "aa39c263a1da9f5875bcc5ea03381b6492733620b9d2195f37de59ca0d3b1b0e",
-          "include/Adafruit_TinyUSB_Arduino/portable/st/stm32_fsdev/dcd_stm32_fsdev.c": "8398616e20869f9f7d38c27d0c730804494b7da92c886a08322bfb377cb8bc29",
-          "include/Adafruit_TinyUSB_Arduino/portable/st/stm32_fsdev/fsdev_at32.h": "5a0e3d0e8cb89d7bfaac36d9c836953823ecaf08c1cc8686c5e5bab660d917de",
-          "include/Adafruit_TinyUSB_Arduino/portable/st/stm32_fsdev/fsdev_ch32.h": "597f895f10d3599f1f68ed1fbac5cd6c617ce2c4f5a74dadb92139390e0ede1f",
-          "include/Adafruit_TinyUSB_Arduino/portable/st/stm32_fsdev/fsdev_common.c": "6ffeaa1f64fcdeaf0e7db1c932696bcc962cdd546032599ebccc41fe2b7e990f",
-          "include/Adafruit_TinyUSB_Arduino/portable/st/stm32_fsdev/fsdev_common.h": "83bd242c95387e0ba2158d9d4525ffd3bc3304533ea8d3ba3b78186dc57da3cb",
-          "include/Adafruit_TinyUSB_Arduino/portable/st/stm32_fsdev/fsdev_stm32.h": "ae890d6efd0eb614fdfaf9c04a732f0bd18e13be13992328a926687b13b2a903",
-          "include/Adafruit_TinyUSB_Arduino/portable/st/stm32_fsdev/hcd_stm32_fsdev.c": "03c7550a51bcd1921e28e91d142b14c093088e3fb7dea6e077157e3dc8bd34b4",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dcd_dwc2.c": "9b5ac4194d5a5ff438aaac5c21f0cc5ceebe3af9f93e70f9eeda88fdb49660f3",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_at32.h": "60670ffd2a114ac0f0851098add124f835c09124e19f7a294b7811df432f8abb",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_bcm.h": "4fe1e5799e8e35b7f57ae8335205653e9505dea6b890ddbabc781e757a9658fb",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_common.c": "3971bcb1b0fd639dad056dab97a2671aa430a5892347938427a11d864679559b",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_common.h": "1bbfe05848a9de8275fc8650176c847a89f5b5d550556f7f47085e1ce31af637",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_efm32.h": "bd17a7d54053904fd7392fd0cd9bd9bff6ebfc1f1539b873a89f09a9fc795a97",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_esp32.h": "5465d886b354ef9a419931905cc2081bb0c9ef52ced7e4e7434fa420f8d72eec",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_gd32.h": "20f4536dfbd8fcd18f11df6c8e8750ed5c59d5995c81c5c2ea941a1348f0bd45",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_info.md": "b787c8187371332ac613bf569b08e09de45b0ea34cd7ba1e3e30ce0fac1616b4",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_info.py": "71399a44463468b3e532e6e9ee7f2728ff01174a482369854221592c18f48193",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_nrf.h": "1db565c74c11487414a50190c2ab21526edda2f56a0d9af80132c4115c08db57",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_stm32.h": "9c6f7e6e092c514b42885f1b54ec2e2e7504553f02b6b5ba2821203b6e6dd631",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_type.h": "d26e86d39ef2fac05adb7d2ad7c53720b144ec3c32f3501b8d6c3975e62ea567",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_xmc.h": "ba5f698ffcbae9cd1ae6fb4832d67fd9d1aae839365ab6dd2819bb6717021812",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/hcd_dwc2.c": "a2a3a08e53e37d50cc4585ed9443564e0fe1673ce21987e5d68ecbe422909af4",
-          "include/Adafruit_TinyUSB_Arduino/portable/wch/ch32_usbfs_reg.h": "25147f8754f82570f8817ca3aa65424b2ba9422dc6646ff8648528c8c0943a4c",
-          "include/Adafruit_TinyUSB_Arduino/portable/wch/ch32_usbhs_reg.h": "31df490aca59283bba56b41a62d4ed32e674d7e596bb6e30b81dc66ce9c09695",
-          "include/Adafruit_TinyUSB_Arduino/portable/wch/dcd_ch32_usbfs.c": "3ddc89e0969c91ccb0e28a5ebff1f4e735de4fe7060c285da96669dc90e4cefc",
-          "include/Adafruit_TinyUSB_Arduino/portable/wch/dcd_ch32_usbhs.c": "a45fb2c684daccc332b44b87ce3e7622de1556c83d87ee61eab77d5597ce19f1",
-          "include/Adafruit_TinyUSB_Arduino/portable/wch/hcd_ch32_usbfs.c": "732d3b443782f2364c166a42aa5464634838727749729eba57d7ee9e54c2f393",
-          "include/Adafruit_TinyUSB_Arduino/tusb.c": "f39a63401c4e9eeabf79c8ff649914e343cbff78401016f2a3572beb4cb4accf",
-          "include/Adafruit_TinyUSB_Arduino/tusb.h": "4dfc1e1a07760ccaf924236ab6013b02461ae65af1b81e0acc4efe7753c1c38f",
-          "include/Adafruit_TinyUSB_Arduino/tusb_config.h": "fd874ee9da44f0dd10a9d503966eed3504b18739f5d4ca35f94e2153a1815f76",
-          "include/Adafruit_TinyUSB_Arduino/tusb_option.h": "b7bd8e7479b17041af39f0187ca242c1cc1524794ee8420e9c9705de0da58d2f"
-        },
-        "objects": 0,
-        "header": "tusb.h"
-      },
-      "reason": "Official rp2040 core-bundled library (Adafruit_TinyUSB_Arduino 3.7.7, header tusb.h) compiled and verified against rp2040:rp2040:rpipico.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: Adafruit_TinyUSB_Arduino requires the usbstack=tinyusb board option (#error \"TinyUSB is not selected\" under the default stack); the core pack flagsHash is harvested with the default picosdk USB stack, so TinyUSB-option objects would not match the declared ABI flags. The previous pack shipped sources with zero objects.",
       "evidence": {
         "source": "installed-core",
         "version": "3.7.7",
@@ -3889,7 +3582,8 @@
           "include/HTTPUpdateServer/HTTPUpdateServer.h": "28477db8e3594082ee89f3fd4c24d20dff5e7ad4bcb8c39754373d9afb01d6ff"
         },
         "objects": 0,
-        "header": "HTTPUpdateServer.h"
+        "header": "HTTPUpdateServer.h",
+        "headerOnly": true
       },
       "reason": "Official rp2040 core-bundled library (HTTPUpdateServer 1.0, header HTTPUpdateServer.h) compiled and verified against rp2040:rp2040:rpipico.",
       "evidence": {
@@ -4866,7 +4560,8 @@
           "include/rp2040/keywords.txt": "04314e65aaf2748a1e13046fee3cb2e351c73f340bc743a47dd05b085ad37504"
         },
         "objects": 0,
-        "header": "dummy_rp2040.h"
+        "header": "dummy_rp2040.h",
+        "headerOnly": true
       },
       "reason": "Official rp2040 core-bundled library (rp2040 6.0.0, header dummy_rp2040.h) compiled and verified against rp2040:rp2040:rpipico.",
       "evidence": {
@@ -4898,7 +4593,8 @@
           "include/rp2350/keywords.txt": "32b1a8109e0512ea32c909644b591efc15dc5d23278f7c0a6945bd9d3a8d7315"
         },
         "objects": 0,
-        "header": "dummy_rp2350.h"
+        "header": "dummy_rp2350.h",
+        "headerOnly": true
       },
       "reason": "Official rp2040 core-bundled library (rp2350 6.0.0, header dummy_rp2350.h) compiled and verified against rp2040:rp2040:rpipico.",
       "evidence": {
@@ -5327,8 +5023,8 @@
   ],
   "extensionCount": 69,
   "extensionCounts": {
-    "packed": 52,
-    "installable-not-packed": 16,
+    "packed": 51,
+    "installable-not-packed": 17,
     "not-applicable-to-family": 1
   }
 }

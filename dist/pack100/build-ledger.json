@@ -44,23 +44,17 @@
       "rank": 17,
       "version": "7.4.3",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico/ArduinoJson/7.4.3/608479fd/pack.tar.br",
-      "bytes": 73194,
-      "sha256": "2e6fe60e2aa12525762937fc7e78070a06db993599921cd0cc1dcc77a0f357dc",
+      "bytes": 73132,
+      "sha256": "aff0760aae80e730ac4992ae8c808c4ec64b4e74ca8a0721765c006e8a51f98e",
       "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
       "sourceSha256": "eb67ec5caa9b91a2674e0fca1f498daf3bdbebce00f3e37a5cfd7c6bb25bb9e8",
       "note": null
     },
     "rp2040-rp2040-rpipico:79:lvgl": {
-      "ok": true,
+      "ok": false,
       "name": "lvgl",
       "rank": 79,
-      "version": "9.6.0",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico/lvgl/9.6.0/608479fd/pack.tar.br",
-      "bytes": 10367363,
-      "sha256": "fb5e586353ba18dbaee29878d727638ad2fa770ff8a3a5b9c5d0f03a59d9f8d9",
-      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-      "sourceSha256": "a48dd69dca96f7a012ab9d257f2ababb1e89743b2b1c71e678291574ff852118",
-      "note": "source/header-only pack: no GCC objects (/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/sketches/rpipico/lvgl/lvgl.ino:1:10: fatal error: core/lv_obj.h: No such file or directory | 1 | #include <core/lv_obj.h> | |          ^~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory"
     },
     "rp2040-rp2040-rpipico:10:FastLED": {
       "ok": true,
@@ -176,8 +170,8 @@
       "rank": 19,
       "version": "4.7.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico/IRremote/4.7.1/608479fd/pack.tar.br",
-      "bytes": 1038571,
-      "sha256": "30ada260444d7daca0f95278b6cc5e72786c1a3eaec1cb0f0ad647a9b497a947",
+      "bytes": 1038623,
+      "sha256": "6801e543ed5b1cf245a1616bbc7bdfafda974bf3293d22c1ce7a2a86e2404875",
       "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
       "sourceSha256": "fffe91fee74113ced52f2190ccc1aac154fdd0cb486cb8e571d3518e19a6eb34",
       "note": null
@@ -279,16 +273,10 @@
       "note": null
     },
     "rp2040-rp2040-rpipico:30:CapacitiveSensor": {
-      "ok": true,
+      "ok": false,
       "name": "CapacitiveSensor",
       "rank": 30,
-      "version": "0.5.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico/CapacitiveSensor/0.5.1/608479fd/pack.tar.br",
-      "bytes": 6912,
-      "sha256": "e732cf14976deda770656cd45a08245612a71ce74fdfcab8d42f3ecc4c068753",
-      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-      "sourceSha256": "dedb79ec22531097202d5d35890c7fd0a0253487e77d9a8810f4c1d0d61aa2d5",
-      "note": "source/header-only pack: no GCC objects (223 |         volatile IO_REG_TYPE *sReg; | |                  ^~~~~~~~~~~ | |                  IP_GET_TYPE | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:224:9: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_GET_TYPE'? | 224 |         IO_REG_TYPE rBit;    // receive pin's ports and bitmask | |         ^~~~~~~~~~~ | |         IP_GET_TYPE | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_GET_TYPE'? | 225 |         volatile IO_REG_TYPE *rReg; | |                  ^~~~~~~~~~~ | |                  IP_GET_TYPE | Error during build: exit status 1)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:222:9: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_GET_TYPE'?"
     },
     "rp2040-rp2040-rpipico:37:RTClib": {
       "ok": true,
@@ -303,16 +291,10 @@
       "note": null
     },
     "rp2040-rp2040-rpipico:33:EnableInterrupt": {
-      "ok": true,
+      "ok": false,
       "name": "EnableInterrupt",
       "rank": 33,
-      "version": "1.1.0",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico/EnableInterrupt/1.1.0/608479fd/pack.tar.br",
-      "bytes": 2745767,
-      "sha256": "0804ccb311bba66a6c7fdb048b1c52a67b490c796c66f1cc105a841ef4e610c9",
-      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-      "sourceSha256": "ca66b31dbaf04f72696db3139fec7e4785fcfd385951acffd8f119e3ef6268c3",
-      "note": "source/header-only pack: no GCC objects (/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/sketches/rpipico/EnableInterrupt/EnableInterrupt.ino:1:10: fatal error: utility/ei_External328.h: No such file or directory | 1 | #include <utility/ei_External328.h> | |          ^~~~~~~~~~~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform"
     },
     "rp2040-rp2040-rpipico:39:ArduinoHttpClient": {
       "ok": true,
@@ -339,28 +321,16 @@
       "note": null
     },
     "rp2040-rp2040-rpipico:41:WiFiEsp": {
-      "ok": true,
+      "ok": false,
       "name": "WiFiEsp",
       "rank": 41,
-      "version": "2.2.2",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico/WiFiEsp/2.2.2/608479fd/pack.tar.br",
-      "bytes": 28168,
-      "sha256": "eeed829842279f5783a8ef81e5f9d2f9f6aaba835795ff5792460611721d66a4",
-      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-      "sourceSha256": "39ab597be76fa95f823020fb86cfe6e61191d678d40714774a1d0366ec55b280",
-      "note": "source/header-only pack: no GCC objects (|                 WARN | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/WiFiEsp/src/utility/EspDrv.cpp: In static member function 'static void EspDrv::espEmptyBuf(bool)': | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/WiFiEsp/src/utility/EspDrv.cpp:1099:25: error: 'LOGDEBUG0' was not declared in this scope | 1099 |                         LOGDEBUG0(c); | |                         ^~~~~~~~~ | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/WiFiEsp/src/utility/EspDrv.cpp:1104:17: error: 'LOGDEBUG' was not declared in this scope | 1104 |                 LOGDEBUG(F(\"\")); | |                 ^~~~~~~~ | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/WiFiEsp/src/utility/EspDrv.cpp:1105:17: error: 'LOGDEBUG1' was not declared in this scope | 1105 |                 LOGDEBUG1(F(\"Dirty characters in the serial buffer! >\"), i); | |                 ^~~~~~~~~ | Error during build: exit status 1)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp:47:1: error: no return statement in function returning non-void [-Werror=return-type]"
     },
     "rp2040-rp2040-rpipico:40:WiFiNINA": {
-      "ok": true,
+      "ok": false,
       "name": "WiFiNINA",
       "rank": 40,
-      "version": "2.1.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico/WiFiNINA/2.1.1/608479fd/pack.tar.br",
-      "bytes": 31530,
-      "sha256": "9ab3cbf75da12a635809c99adb44202352a56f5dec29f303951f190b4947c8b5",
-      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-      "sourceSha256": "c2e446b0e80f878d7d9d0c50f905bf40aa64e671f3647911846447c57322fd44",
-      "note": null
+      "error": "canary header 'WiFi.h' compiled a different library (header collision); no objects for WiFiNINA were produced for rp2040:rp2040:rpipico"
     },
     "rp2040-rp2040-rpipico:42:Adafruit ILI9341": {
       "ok": true,
@@ -447,16 +417,10 @@
       "note": null
     },
     "rp2040-rp2040-rpipico:53:ArduinoBLE": {
-      "ok": true,
+      "ok": false,
       "name": "ArduinoBLE",
       "rank": 53,
-      "version": "2.1.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico/ArduinoBLE/2.1.1/608479fd/pack.tar.br",
-      "bytes": 65228,
-      "sha256": "b7dc28cff8ae2d9ed1602a9a25be93fb0fdb04e8971273ee1512a1f6c37ff795",
-      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-      "sourceSha256": "42a654cbed446c736de2977ef0f133d01d7531da3f4927d132de1db44ad03e45",
-      "note": "source/header-only pack: no GCC objects (/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/../lib/gcc/arm-none-eabi/16.1.0/../../../../arm-none-eabi/bin/ld: /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/builds/rpipico/ArduinoBLE/try3/libraries/ArduinoBLE/utility/HCI.cpp.o: in function `HCIClass::begin()': | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/ArduinoBLE/src/utility/HCI.cpp:118:(.text._ZN8HCIClass5beginEv+0x14): undefined reference to `HCITransport' | /home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/../lib/gcc/arm-none-eabi/16.1.0/../../../../arm-none-eabi/bin/ld: /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/builds/rpipico/ArduinoBLE/try3/libraries/ArduinoBLE/utility/HCI.cpp.o: in function `HCIClass::end()': | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/ArduinoBLE/src/utility/HCI.cpp:123:(.text._ZN8HCIClass3endEv+0x10): undefined reference to `HCITransport' | /home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/../lib/gcc/arm-none-eabi/16.1.0/../../../../arm-none-eabi/bin/ld: /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/builds/rpipico/ArduinoBLE/try3/libraries/ArduinoBLE/utility/HCI.cpp.o: in function `HCIClass::poll(unsigned long)': | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/ArduinoBLE/src/utility/HCI.cpp:199:(.text._ZN8HCIClass4pollEm+0x130): undefined reference to `HCITransport' | /home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/../lib/gcc/arm-none-eabi/16.1.0/../../../../arm-none-eabi/bin/ld: /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/builds/rpipico/ArduinoBLE/try3/libraries/ArduinoBLE/utility/HCI.cpp.o: in function `HCIClass::sendAclPkt(unsigned short, unsigned char, unsigned char, void*)': | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/ArduinoBLE/src/utility/HCI.cpp:639:(.text._ZN8HCIClass10sendAclPktEthhPv+0xa8): undefined reference to `HCITransport' | /home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/../lib/gcc/arm-none-eabi/16.1.0/../../../../arm-none-eabi/bin/ld: /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/builds/rpipico/ArduinoBLE/try3/libraries/ArduinoBLE/utility/HCI.cpp.o: in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)': | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/ArduinoBLE/src/utility/HCI.cpp:725:(.text._ZN8HCIClass11sendCommandEthPv+0xa0): undefined reference to `HCITransport' | collect2: error: ld returned 1 exit status | Error during build: exit status 1)"
+      "error": "collect2: error: ld returned 1 exit status"
     },
     "rp2040-rp2040-rpipico:54:ArduinoMqttClient": {
       "ok": true,
@@ -476,8 +440,8 @@
       "rank": 58,
       "version": "0.13.0-rc.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico/TinyGSM/0.13.0-rc.1/608479fd/pack.tar.br",
-      "bytes": 343135,
-      "sha256": "e1c17ce6b470358f67cfe31f2e6b92653a4316af110ad408abcad414a26b4492",
+      "bytes": 343141,
+      "sha256": "f744cb1e5a79d7988acac32407c6db503d9293db08020d914817450e2808a1c9",
       "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
       "sourceSha256": "f81cbff72f62e1be82474eeb813b87751d5b46c4c5dd2a0612a5ea94bc561279",
       "note": null
@@ -543,16 +507,10 @@
       "note": null
     },
     "rp2040-rp2040-rpipico:67:Blynk": {
-      "ok": true,
+      "ok": false,
       "name": "Blynk",
       "rank": 67,
-      "version": "1.4.0",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico/Blynk/1.4.0/608479fd/pack.tar.br",
-      "bytes": 112047,
-      "sha256": "179a550b330da94a992626022635253b89454bf9f5ceef3fb3c65a5aeef70f91",
-      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-      "sourceSha256": "a629c78a4883f4879fdcae59258255a22dc131bb86fcb973ca961f50cd52258d",
-      "note": "source/header-only pack: no GCC objects (/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/sketches/rpipico/Blynk/Blynk.ino:1:10: fatal error: Adapters/BlynkParticleBearSSL.h: No such file or directory | 1 | #include <Adapters/BlynkParticleBearSSL.h> | |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
     },
     "rp2040-rp2040-rpipico:71:TinyGPSPlus": {
       "ok": true,
@@ -639,16 +597,10 @@
       "note": null
     },
     "rp2040-rp2040-rpipico:80:MsTimer2": {
-      "ok": true,
+      "ok": false,
       "name": "MsTimer2",
       "rank": 80,
-      "version": "1.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico/MsTimer2/1.1/608479fd/pack.tar.br",
-      "bytes": 5510,
-      "sha256": "4715200c89b68b90e74371f0a4350c544738081076eaaea2541a382faeef0c8d",
-      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-      "sourceSha256": "1ac0cd02c1218594f1602fd3ae8387bd20776b72f9461d52dd977650b5ca5058",
-      "note": "source/header-only pack: no GCC objects (In file included from /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/sketches/rpipico/MsTimer2/MsTimer2.ino:1: | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture | 9 | #error MsTimer2 library only works on AVR architecture | |  ^~~~~ | Error during build: exit status 1)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture"
     },
     "rp2040-rp2040-rpipico:83:Adafruit PWM Servo Driver Library": {
       "ok": true,
@@ -687,16 +639,10 @@
       "note": null
     },
     "rp2040-rp2040-rpipico:85:Encoder": {
-      "ok": true,
+      "ok": false,
       "name": "Encoder",
       "rank": 85,
-      "version": "1.4.4",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico/Encoder/1.4.4/608479fd/pack.tar.br",
-      "bytes": 10050,
-      "sha256": "fc1ef135546edd3629425c7db720660769ae507aa238307ab17c4335d34b2c57",
-      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
-      "sourceSha256": "789ec4f891ceaef9b3a8f677832c8d2e1b4438bcc21dbf7f607790add179541f",
-      "note": "source/header-only pack: no GCC objects (/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/sketches/rpipico/Encoder/Encoder.ino:1:10: fatal error: utility/interrupt_pins.h: No such file or directory | 1 | #include <utility/interrupt_pins.h> | |          ^~~~~~~~~~~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\""
     },
     "rp2040-rp2040-rpipico:86:Bounce2": {
       "ok": true,
@@ -752,8 +698,8 @@
       "rank": 91,
       "version": "1.4.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico/CircularBuffer/1.4.0/608479fd/pack.tar.br",
-      "bytes": 37228,
-      "sha256": "c21858f99e9ea34067647ab263a935fb7c454b0ecdfdf35a8b5a201fd052249c",
+      "bytes": 37231,
+      "sha256": "2a370207314112a829d006b6fec55e094e6f9e3a9c9e6df3d2e4a4bfe3e52bb7",
       "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
       "sourceSha256": "3c71e2c81c17dc9140f078a7b6fe1fd89ea4b8a05dd45ea8031a9f9aed78806b",
       "note": null
@@ -764,8 +710,8 @@
       "rank": 90,
       "version": "6.3.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico/Streaming/6.3.0/608479fd/pack.tar.br",
-      "bytes": 44502,
-      "sha256": "6c51d821a8b14952509b0947e8c1cc7ff0c52faf447d80f850b32da7a5a865c5",
+      "bytes": 44418,
+      "sha256": "9de188211354098ef58ad9e7b1a899d47f36e96c7c290e25ec7626e719b88ad8",
       "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
       "sourceSha256": "f5a39aa609d4ef9044b310bb141fb3b6de2f28acfd7694da39ade6b1a5ab5eec",
       "note": null
@@ -1040,8 +986,8 @@
       "rank": 17,
       "version": "7.4.3",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2/ArduinoJson/7.4.3/b29d7277/pack.tar.br",
-      "bytes": 73176,
-      "sha256": "4e720b5ecf28639b5e873e07123d854e81e9a8fb60032bafae3b86fa829f9a0a",
+      "bytes": 73157,
+      "sha256": "8612cd37f7fa21fff89de00c5dedccd3cf77929504dbb89dd0c87b552488bb5b",
       "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
       "sourceSha256": "eb67ec5caa9b91a2674e0fca1f498daf3bdbebce00f3e37a5cfd7c6bb25bb9e8",
       "note": null
@@ -1064,8 +1010,8 @@
       "rank": 19,
       "version": "4.7.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2/IRremote/4.7.1/b29d7277/pack.tar.br",
-      "bytes": 1037784,
-      "sha256": "bfb6afa7db8af0dea756bf88e9dbfde318371c77fd61da7e1232343dfd26a7b6",
+      "bytes": 1037778,
+      "sha256": "36f4b2b03322a6c03a61ba483cec2bf28a58234e6c774a8b3c8896898f478963",
       "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
       "sourceSha256": "fffe91fee74113ced52f2190ccc1aac154fdd0cb486cb8e571d3518e19a6eb34",
       "note": null
@@ -1143,28 +1089,16 @@
       "note": null
     },
     "rp2040-rp2040-rpipico2:30:CapacitiveSensor": {
-      "ok": true,
+      "ok": false,
       "name": "CapacitiveSensor",
       "rank": 30,
-      "version": "0.5.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2/CapacitiveSensor/0.5.1/b29d7277/pack.tar.br",
-      "bytes": 6959,
-      "sha256": "ddc25bce44f28a181d8ad9c21c5825b5e7708ae7baf0a080507500a88ae2d8a3",
-      "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
-      "sourceSha256": "dedb79ec22531097202d5d35890c7fd0a0253487e77d9a8810f4c1d0d61aa2d5",
-      "note": "source/header-only pack: no GCC objects (223 |         volatile IO_REG_TYPE *sReg; | |                  ^~~~~~~~~~~ | |                  IP_SET_TYPE | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:224:9: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_SET_TYPE'? | 224 |         IO_REG_TYPE rBit;    // receive pin's ports and bitmask | |         ^~~~~~~~~~~ | |         IP_SET_TYPE | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_SET_TYPE'? | 225 |         volatile IO_REG_TYPE *rReg; | |                  ^~~~~~~~~~~ | |                  IP_SET_TYPE | Error during build: exit status 1)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:222:9: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_SET_TYPE'?"
     },
     "rp2040-rp2040-rpipico2:33:EnableInterrupt": {
-      "ok": true,
+      "ok": false,
       "name": "EnableInterrupt",
       "rank": 33,
-      "version": "1.1.0",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2/EnableInterrupt/1.1.0/b29d7277/pack.tar.br",
-      "bytes": 2745202,
-      "sha256": "072761276228f42f8ac2f26bebf0b180ffdf63a0ef478adaba82ba323f82a79e",
-      "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
-      "sourceSha256": "ca66b31dbaf04f72696db3139fec7e4785fcfd385951acffd8f119e3ef6268c3",
-      "note": "source/header-only pack: no GCC objects (/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/sketches/rpipico2/EnableInterrupt/EnableInterrupt.ino:1:10: fatal error: utility/ei_External328.h: No such file or directory | 1 | #include <utility/ei_External328.h> | |          ^~~~~~~~~~~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform"
     },
     "rp2040-rp2040-rpipico2:35:OneWire": {
       "ok": true,
@@ -1239,16 +1173,10 @@
       "note": null
     },
     "rp2040-rp2040-rpipico2:41:WiFiEsp": {
-      "ok": true,
+      "ok": false,
       "name": "WiFiEsp",
       "rank": 41,
-      "version": "2.2.2",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2/WiFiEsp/2.2.2/b29d7277/pack.tar.br",
-      "bytes": 28155,
-      "sha256": "0465db0d0822b2360bef7e54232377d0b59db4b00061b95cf4478ebfeebeccd4",
-      "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
-      "sourceSha256": "39ab597be76fa95f823020fb86cfe6e61191d678d40714774a1d0366ec55b280",
-      "note": "source/header-only pack: no GCC objects (/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp: In member function 'size_t WiFiEspClient::print(const arduino::__FlashStringHelper*)': | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp:47:1: error: no return statement in function returning non-void [-Werror=return-type] | 47 | } | | ^ | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp: In member function 'size_t WiFiEspClient::println(const arduino::__FlashStringHelper*)': | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp:54:1: error: no return statement in function returning non-void [-Werror=return-type] | 54 | } | | ^ | cc1plus: some warnings being treated as errors | Error during build: exit status 1)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp:47:1: error: no return statement in function returning non-void [-Werror=return-type]"
     },
     "rp2040-rp2040-rpipico2:42:Adafruit ILI9341": {
       "ok": true,
@@ -1263,16 +1191,10 @@
       "note": null
     },
     "rp2040-rp2040-rpipico2:40:WiFiNINA": {
-      "ok": true,
+      "ok": false,
       "name": "WiFiNINA",
       "rank": 40,
-      "version": "2.1.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2/WiFiNINA/2.1.1/b29d7277/pack.tar.br",
-      "bytes": 31562,
-      "sha256": "c046029afa560f802f2cfdc2243f752ee9dab48f52be53e1042d3f9a3daaa6a0",
-      "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
-      "sourceSha256": "c2e446b0e80f878d7d9d0c50f905bf40aa64e671f3647911846447c57322fd44",
-      "note": null
+      "error": "canary header 'WiFi.h' compiled a different library (header collision); no objects for WiFiNINA were produced for rp2040:rp2040:rpipico2"
     },
     "rp2040-rp2040-rpipico2:43:Adafruit ST7735 and ST7789 Library": {
       "ok": true,
@@ -1376,8 +1298,8 @@
       "rank": 58,
       "version": "0.13.0-rc.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2/TinyGSM/0.13.0-rc.1/b29d7277/pack.tar.br",
-      "bytes": 343091,
-      "sha256": "45acea945342cec0bb21f78647bffe8dc61a3ab6a846caf2fba9496946848164",
+      "bytes": 343200,
+      "sha256": "abd6680bec65ed8d3cb9ddf7d9b87909422dc9555f072525adfd34b2c4322ed5",
       "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
       "sourceSha256": "f81cbff72f62e1be82474eeb813b87751d5b46c4c5dd2a0612a5ea94bc561279",
       "note": null
@@ -1395,16 +1317,10 @@
       "note": null
     },
     "rp2040-rp2040-rpipico2:53:ArduinoBLE": {
-      "ok": true,
+      "ok": false,
       "name": "ArduinoBLE",
       "rank": 53,
-      "version": "2.1.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2/ArduinoBLE/2.1.1/b29d7277/pack.tar.br",
-      "bytes": 65206,
-      "sha256": "180f1bbe02f4f75f4142f68b4772c5d51bd4f67d0f2f48a7f39d5421d9e50167",
-      "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
-      "sourceSha256": "42a654cbed446c736de2977ef0f133d01d7531da3f4927d132de1db44ad03e45",
-      "note": "source/header-only pack: no GCC objects (/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/../lib/gcc/arm-none-eabi/16.1.0/../../../../arm-none-eabi/bin/ld: /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/builds/rpipico2/ArduinoBLE/try3/libraries/ArduinoBLE/utility/HCI.cpp.o: in function `HCIClass::begin()': | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/ArduinoBLE/src/utility/HCI.cpp:117:(.text._ZN8HCIClass5beginEv+0x10): undefined reference to `HCITransport' | /home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/../lib/gcc/arm-none-eabi/16.1.0/../../../../arm-none-eabi/bin/ld: /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/builds/rpipico2/ArduinoBLE/try3/libraries/ArduinoBLE/utility/HCI.cpp.o: in function `HCIClass::end()': | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/ArduinoBLE/src/utility/HCI.cpp:122:(.text._ZN8HCIClass3endEv+0xc): undefined reference to `HCITransport' | /home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/../lib/gcc/arm-none-eabi/16.1.0/../../../../arm-none-eabi/bin/ld: /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/builds/rpipico2/ArduinoBLE/try3/libraries/ArduinoBLE/utility/HCI.cpp.o: in function `HCIClass::poll(unsigned long)': | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/ArduinoBLE/src/utility/HCI.cpp:199:(.text._ZN8HCIClass4pollEm+0x140): undefined reference to `HCITransport' | /home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/../lib/gcc/arm-none-eabi/16.1.0/../../../../arm-none-eabi/bin/ld: /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/builds/rpipico2/ArduinoBLE/try3/libraries/ArduinoBLE/utility/HCI.cpp.o: in function `HCIClass::sendAclPkt(unsigned short, unsigned char, unsigned char, void*)': | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/ArduinoBLE/src/utility/HCI.cpp:639:(.text._ZN8HCIClass10sendAclPktEthhPv+0x98): undefined reference to `HCITransport' | /home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/../lib/gcc/arm-none-eabi/16.1.0/../../../../arm-none-eabi/bin/ld: /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/builds/rpipico2/ArduinoBLE/try3/libraries/ArduinoBLE/utility/HCI.cpp.o: in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)': | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/ArduinoBLE/src/utility/HCI.cpp:725:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport' | collect2: error: ld returned 1 exit status | Error during build: exit status 1)"
+      "error": "collect2: error: ld returned 1 exit status"
     },
     "rp2040-rp2040-rpipico2:62:WebSockets": {
       "ok": true,
@@ -1443,16 +1359,10 @@
       "note": null
     },
     "rp2040-rp2040-rpipico2:67:Blynk": {
-      "ok": true,
+      "ok": false,
       "name": "Blynk",
       "rank": 67,
-      "version": "1.4.0",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2/Blynk/1.4.0/b29d7277/pack.tar.br",
-      "bytes": 112058,
-      "sha256": "ee8444baaf933856e5acdfc01c1ef3b9af4040b837a3f15e5ebb6a31bd168615",
-      "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
-      "sourceSha256": "a629c78a4883f4879fdcae59258255a22dc131bb86fcb973ca961f50cd52258d",
-      "note": "source/header-only pack: no GCC objects (/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/sketches/rpipico2/Blynk/Blynk.ino:1:10: fatal error: Adapters/BlynkParticleBearSSL.h: No such file or directory | 1 | #include <Adapters/BlynkParticleBearSSL.h> | |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
     },
     "rp2040-rp2040-rpipico2:69:Adafruit FONA Library": {
       "ok": true,
@@ -1527,28 +1437,16 @@
       "note": null
     },
     "rp2040-rp2040-rpipico2:80:MsTimer2": {
-      "ok": true,
+      "ok": false,
       "name": "MsTimer2",
       "rank": 80,
-      "version": "1.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2/MsTimer2/1.1/b29d7277/pack.tar.br",
-      "bytes": 5486,
-      "sha256": "1315417b93347bd111e2cedd14bee8c45f705473cd0911b35f8386c08021b2a6",
-      "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
-      "sourceSha256": "1ac0cd02c1218594f1602fd3ae8387bd20776b72f9461d52dd977650b5ca5058",
-      "note": "source/header-only pack: no GCC objects (In file included from /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/sketches/rpipico2/MsTimer2/MsTimer2.ino:1: | /home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture | 9 | #error MsTimer2 library only works on AVR architecture | |  ^~~~~ | Error during build: exit status 1)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture"
     },
     "rp2040-rp2040-rpipico2:79:lvgl": {
-      "ok": true,
+      "ok": false,
       "name": "lvgl",
       "rank": 79,
-      "version": "9.6.0",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2/lvgl/9.6.0/b29d7277/pack.tar.br",
-      "bytes": 10366385,
-      "sha256": "45182d509d06fba111c7537e4d9cb5666c9680242cd84328088d92eaa61841ae",
-      "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
-      "sourceSha256": "a48dd69dca96f7a012ab9d257f2ababb1e89743b2b1c71e678291574ff852118",
-      "note": "source/header-only pack: no GCC objects (/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/sketches/rpipico2/lvgl/lvgl.ino:1:10: fatal error: core/lv_obj.h: No such file or directory | 1 | #include <core/lv_obj.h> | |          ^~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory"
     },
     "rp2040-rp2040-rpipico2:78:TFT_eSPI": {
       "ok": true,
@@ -1587,16 +1485,10 @@
       "note": null
     },
     "rp2040-rp2040-rpipico2:85:Encoder": {
-      "ok": true,
+      "ok": false,
       "name": "Encoder",
       "rank": 85,
-      "version": "1.4.4",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2/Encoder/1.4.4/b29d7277/pack.tar.br",
-      "bytes": 10053,
-      "sha256": "da8f71f9e2d2c80a91aac18b233ccc95904e0750fa8da9b11b03206b70119212",
-      "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
-      "sourceSha256": "789ec4f891ceaef9b3a8f677832c8d2e1b4438bcc21dbf7f607790add179541f",
-      "note": "source/header-only pack: no GCC objects (/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/sketches/rpipico2/Encoder/Encoder.ino:1:10: fatal error: utility/interrupt_pins.h: No such file or directory | 1 | #include <utility/interrupt_pins.h> | |          ^~~~~~~~~~~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\""
     },
     "rp2040-rp2040-rpipico2:84:Keypad": {
       "ok": true,
@@ -1664,8 +1556,8 @@
       "rank": 90,
       "version": "6.3.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2/Streaming/6.3.0/b29d7277/pack.tar.br",
-      "bytes": 44505,
-      "sha256": "163137131e7f02a7cdcee276656e5ed763839b7948532f2d325583272345eb33",
+      "bytes": 44487,
+      "sha256": "cf5c295f1358217797059595cc9d3c27936efc497d27847774f6a1aebffbd7b2",
       "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
       "sourceSha256": "f5a39aa609d4ef9044b310bb141fb3b6de2f28acfd7694da39ade6b1a5ab5eec",
       "note": null
@@ -1676,8 +1568,8 @@
       "rank": 91,
       "version": "1.4.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2/CircularBuffer/1.4.0/b29d7277/pack.tar.br",
-      "bytes": 37241,
-      "sha256": "fdfbae42b531c8fd91c8e333c5ac41f49fc4ae18222d65b88b6ca5848ebff714",
+      "bytes": 37239,
+      "sha256": "bdf5984f0c44c020fa2ea8608c53dc4b2fe973ad8bcd6045561890a90fcbba67",
       "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
       "sourceSha256": "3c71e2c81c17dc9140f078a7b6fe1fd89ea4b8a05dd45ea8031a9f9aed78806b",
       "note": null
@@ -1856,11 +1748,11 @@
       "rank": 5,
       "version": "1.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Wire/1.0/390fb53f/pack.tar.br",
-      "bytes": 9735,
-      "sha256": "09f7ad2f9f1977f1993a74471c0f8bca2c9918cf7359613fac1b790bcc0c41b3",
+      "bytes": 15062,
+      "sha256": "36f8c110d206ea8e5a1425f46cda6ebb3c419772888b46d47ff413a569e2fbc0",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "4897def02991d1e4e61ba8845ce06680f988946b4e58fbfff3476f712a258630",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:1:EEPROM": {
       "ok": true,
@@ -1868,11 +1760,11 @@
       "rank": 1,
       "version": "1.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/EEPROM/1.0/390fb53f/pack.tar.br",
-      "bytes": 5111,
-      "sha256": "a3288b59735637d3c0c6f0ab07459e277cbba36f7a04301907ce170bc949588f",
+      "bytes": 6341,
+      "sha256": "56965224f9c965b0a1036a8febc463cb532bd3394e4cf399604febbadc6f7021",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "443787c11ccb911bd8b4cfede238ecddcb09ef3494ee2829e9d475d53c55ed87",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:4:SPI": {
       "ok": true,
@@ -1880,11 +1772,11 @@
       "rank": 4,
       "version": "1.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/SPI/1.0/390fb53f/pack.tar.br",
-      "bytes": 10238,
-      "sha256": "f77e16023c93d04de99f6e50613bd751d05c9b269a352e13faea45c7f2f2f70c",
+      "bytes": 15572,
+      "sha256": "706a5ffc83784a8e674584d5bdc30e1f1c1c77d53e5d0ba3ea36071ac397ed2e",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "bf221b97e21b44d36392f6a1cef890d448243581d13d95e77c518758963d8ff5",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:7:LiquidCrystal": {
       "ok": true,
@@ -1892,11 +1784,11 @@
       "rank": 7,
       "version": "1.0.7",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/LiquidCrystal/1.0.7/390fb53f/pack.tar.br",
-      "bytes": 6929,
-      "sha256": "5e919fb4fdc277bb472a0d26ff8b09bc2179fb27863b55048b4f7ccfe21e9af4",
+      "bytes": 9423,
+      "sha256": "82dc108c5750529ee48c0b21631e70947e20fcc0827165cf1b5db9e1b2a7d677",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "d3531f4f87081cd8648fa2dafa6711db5d12a845860ada31e4c382b0b41e00e2",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:8:Stepper": {
       "ok": true,
@@ -1904,11 +1796,11 @@
       "rank": 8,
       "version": "1.1.3",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Stepper/1.1.3/390fb53f/pack.tar.br",
-      "bytes": 6042,
-      "sha256": "3b228196cffb89b8e23910a361fd34033d937ab9d30832bedfb05b34df39fdcb",
+      "bytes": 7280,
+      "sha256": "f90389c66617a98fa8df75be04b0434d425cfe4076b41ee58cfb7ab420605ab5",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "7e30a36d9a55d300e23dd0c0ac4bde5af4b66850f991c8a9943bbbf5d79ed40f",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:6:Servo": {
       "ok": true,
@@ -1916,35 +1808,35 @@
       "rank": 6,
       "version": "1.0.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Servo_rp2040/1.0.0/390fb53f/pack.tar.br",
-      "bytes": 7261,
-      "sha256": "51f758bdfc78ba1a9aa51ab94f63de979923dd16794eec69aba669a5136d2020",
+      "bytes": 9256,
+      "sha256": "2e0dd1bd6d5a8f1cdc9a050c363e17fc48659040041f6395e5a920ce02dfb948",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "cacabb3b260b3aa15b0b570f4de2dce87f9135f7032011bd9ea03d4d85e6a461",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:11:Adafruit NeoPixel": {
       "ok": true,
       "name": "Adafruit NeoPixel",
       "rank": 11,
-      "version": "1.15.5",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_NeoPixel/1.15.5/390fb53f/pack.tar.br",
-      "bytes": 39110,
-      "sha256": "56dccd0656baa45384375493b7a8dffbaeeef456d157e4476fc3a2e071742a16",
+      "version": "1.15.6",
+      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_NeoPixel/1.15.6/390fb53f/pack.tar.br",
+      "bytes": 43514,
+      "sha256": "c32676e5a5eb3453c2325e62a62b88f1e6ff36ed3e9b570da3dbcc9ffda2a48d",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-      "sourceSha256": "7bef76e0c34d492463591cd14d96c075e0d5db44ac2be41009e293ba39dce984",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "sourceSha256": "ad0a227302d6046bd7a18218023a5306f8d3451d596ae2050e03cc0eb5057ff8",
+      "note": null
     },
     "rp2040-rp2040-rpipicow:13:Adafruit SSD1306": {
       "ok": true,
       "name": "Adafruit SSD1306",
       "rank": 13,
-      "version": "2.5.17",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_SSD1306/2.5.17/390fb53f/pack.tar.br",
-      "bytes": 18752,
-      "sha256": "6cca4bf994371a9a2afba5ccbcd67d496dca668389caea97852ef2beb9cd2a63",
+      "version": "2.5.18",
+      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_SSD1306/2.5.18/390fb53f/pack.tar.br",
+      "bytes": 23897,
+      "sha256": "9cfa67c982dff5ddc1ec94b50f6b7e08e0e63eb82f82c825faf76dd06fdfc0dc",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-      "sourceSha256": "2e32405566fe8a89f730b44bdfb6a5f6684036386f920c2bae3c9cc93fc2dd02",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "sourceSha256": "51bcafbdc0ca04aafe59bd5e2d154618b5078fd078f13ce4ac98d967fd81c7bf",
+      "note": null
     },
     "rp2040-rp2040-rpipicow:12:Adafruit GFX Library": {
       "ok": true,
@@ -1952,11 +1844,11 @@
       "rank": 12,
       "version": "2.0.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_GFX_Library/2.0.0/390fb53f/pack.tar.br",
-      "bytes": 259738,
-      "sha256": "ef77477d8d4c391c0a4ab9b68d63f73a570fb3e3b0b103405a6ee5f4f4c74fed",
+      "bytes": 279361,
+      "sha256": "aa7cf34b9cdd8febda50ee9080b469108a1161ccaadff3eb59e2647ada309e14",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "f43568ad025fb5d58188d10f9f70f0d88ee484078b4ade0bb6344459c5037660",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:15:Adafruit Unified Sensor": {
       "ok": true,
@@ -1964,11 +1856,11 @@
       "rank": 15,
       "version": "1.1.15",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_Unified_Sensor/1.1.15/390fb53f/pack.tar.br",
-      "bytes": 12321,
-      "sha256": "e8075f9c6f17a464021ac7abb63c017e7f210382051e9d07a0f727aafc67c6dc",
+      "bytes": 13422,
+      "sha256": "94f6f82d804c468da479e25d592c400404044d5be756645e0f198cc230d4aa28",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "44395d1bef68886d697cc58ca676d2bbffeaf8abedafb2de1b3e416fa2eefb64",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:9:SD": {
       "ok": true,
@@ -1976,11 +1868,11 @@
       "rank": 9,
       "version": "1.3.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/SD/1.3.0/390fb53f/pack.tar.br",
-      "bytes": 49755,
-      "sha256": "fe4f1ff4374b5ff27a97c25c3257715228f7875b95b72dff8733d7ae4429ed16",
+      "bytes": 50184,
+      "sha256": "eda7f23f5983c35e914df70662fd21a4120d6ddbf2f02f8a7f9aa3adda5626a0",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "efee98508e554a3099c3a07106363cad95794180505643642a603d51831cdae8",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:16:DHT sensor library": {
       "ok": true,
@@ -1988,11 +1880,11 @@
       "rank": 16,
       "version": "1.4.7",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/DHT_sensor_library/1.4.7/390fb53f/pack.tar.br",
-      "bytes": 12780,
-      "sha256": "c9842be9a4bea0d5b47db006425a5f94de86b7fd549cc5d8f1700e4ffe138368",
+      "bytes": 16800,
+      "sha256": "51c6c649253dabfb417b2b1621eab559e2f61d712dd4b8d4fedec48504426dff",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "86eb216ab49fe822a01e2590a04e0fc3063157c42559d704be94aec084143a6f",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:14:Adafruit BusIO": {
       "ok": true,
@@ -2000,11 +1892,11 @@
       "rank": 14,
       "version": "1.17.4",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_BusIO/1.17.4/390fb53f/pack.tar.br",
-      "bytes": 14027,
-      "sha256": "b7352beed0c8a316335e322e3a30d25dade5cfb6ae0931e1b6add2ba1a505968",
+      "bytes": 18583,
+      "sha256": "6405bc3a39afd7d096ef4d36b673ac2836a93d2e7e67158235dbae46ce8a5845",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "c639197d28c4cdf7478f5fb161774f95bdc36e88832958167345f5f6f04fdce8",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:18:PubSubClient": {
       "ok": true,
@@ -2012,11 +1904,11 @@
       "rank": 18,
       "version": "2.8",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/PubSubClient/2.8/390fb53f/pack.tar.br",
-      "bytes": 11236,
-      "sha256": "bc0b74b9ba3e93230432161eea8b0554f48e4da4e18bbbb93cb31dc396708d2b",
+      "bytes": 16028,
+      "sha256": "599447b401329ac19af49774d6b01944b412bedf0b3bba7f5cf232da9132efc3",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "754d4fc4dca328d53f5355b5bff8dd340b6ce4b22812899e89573c23b9c4ad4c",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:10:FastLED": {
       "ok": true,
@@ -2024,11 +1916,11 @@
       "rank": 10,
       "version": "3.10.10",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/FastLED/3.10.10/390fb53f/pack.tar.br",
-      "bytes": 4878719,
-      "sha256": "ee242e5ad8c0badb42d7109ff2aa5def0ccb9b8127b631b95e1220837537dc0c",
+      "bytes": 5877699,
+      "sha256": "307bf37cd26e11519d1489ca5ceb3117957b6ddabd5e66c8609e53f5eaf59b88",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "d064b645e7a239de7fe8fba2c9caa328f21270897fce72cd361d11458041872b",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:17:ArduinoJson": {
       "ok": true,
@@ -2036,11 +1928,11 @@
       "rank": 17,
       "version": "7.4.3",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/ArduinoJson/7.4.3/390fb53f/pack.tar.br",
-      "bytes": 73246,
-      "sha256": "44ddab6790c116f62534817f5bcb92c12092f6ed659f6097f05e3ac8e8a9e964",
+      "bytes": 73171,
+      "sha256": "49faa908a2e87f07033f59ab6bb4516a698b1e1175a0eb0bf3125a270b87bd95",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "eb67ec5caa9b91a2674e0fca1f498daf3bdbebce00f3e37a5cfd7c6bb25bb9e8",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:23:Adafruit BME280 Library": {
       "ok": true,
@@ -2048,11 +1940,11 @@
       "rank": 23,
       "version": "2.3.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_BME280_Library/2.3.0/390fb53f/pack.tar.br",
-      "bytes": 445948,
-      "sha256": "d139db61a1ba853488daade0bb73129beb395115253620d98c8aed4c73b3da6b",
+      "bytes": 450066,
+      "sha256": "66d9c1d309771b91519a155c95219ce8e566ff0c9aaf0c9bed67fe99f74bc58a",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "301308b9c531d67ee8d3dc8bab34a1bf14649d3e6ec7a2a18d4199e78cdeb21f",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:24:Adafruit BMP280 Library": {
       "ok": true,
@@ -2060,11 +1952,11 @@
       "rank": 24,
       "version": "3.0.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_BMP280_Library/3.0.0/390fb53f/pack.tar.br",
-      "bytes": 466936,
-      "sha256": "2e8573627be4fca798f33b0032ae327e7a6a5e2eeca58b29313f170d46e27ce7",
+      "bytes": 470485,
+      "sha256": "f5b24914e00f5218f0dc15a0eb61eaed28b543686ab23b6a516c21a59a5b835d",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "e09a74eb2307d3aba941ec29fe32751dc2d1ee97087647ac6a56e722f85e69a3",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:22:NeoPixelBus by Makuna": {
       "ok": true,
@@ -2072,11 +1964,11 @@
       "rank": 22,
       "version": "2.8.4",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/NeoPixelBus_by_Makuna/2.8.4/390fb53f/pack.tar.br",
-      "bytes": 442640,
-      "sha256": "e82bdf1204c6478921fbf7115007856978df27cc0673e1ab1a249350de941e94",
+      "bytes": 461519,
+      "sha256": "800c488e7b7705b2b78f928ee09c5c1bd7f9b9a63c0b26ad06c96c446aa962cd",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "1109cd8e441582cca8b500ebc931859f0fab826fc60a31512d7d649e54e53fd6",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:21:U8g2": {
       "ok": true,
@@ -2084,11 +1976,11 @@
       "rank": 21,
       "version": "2.36.19",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/U8g2/2.36.19/390fb53f/pack.tar.br",
-      "bytes": 323332,
-      "sha256": "f360b59b48883f9be0b800bad9541f1900d43117f8208e0fd399ffe4d90c4093",
+      "bytes": 6768327,
+      "sha256": "3bebc86a29ea194be6654a8325a3d55885786c4ee83953cb879424d3ddafb895",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "76748217e769ee2d19c3a68da60167f33d92f7a70246e141b3c9e60b4722a597",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:25:Adafruit SHT31 Library": {
       "ok": true,
@@ -2096,11 +1988,11 @@
       "rank": 25,
       "version": "2.2.2",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_SHT31_Library/2.2.2/390fb53f/pack.tar.br",
-      "bytes": 435449,
-      "sha256": "7627682ed80def2946e35b6469a4cdc0e2651284165055cbac469eb336620ec3",
+      "bytes": 436649,
+      "sha256": "c07a076f65cb527015ac36889fad54d08c749f23d3831665786796315ab40fe5",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "492648dfc315b6c3af5c5fcaa046f31fdc7402f226d817b13d864ffa941b635f",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:19:IRremote": {
       "ok": true,
@@ -2108,11 +2000,11 @@
       "rank": 19,
       "version": "4.7.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/IRremote/4.7.1/390fb53f/pack.tar.br",
-      "bytes": 1037898,
-      "sha256": "dfc0fa87b75f4fcfaf4b791e8a6379bad471cee23fb49002b060980c8571bea9",
+      "bytes": 1037590,
+      "sha256": "fc0ed53133ba5af67b832adfc65fb64ff6f49d0b93c5cbc9a97fd3b31289dfc6",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "fffe91fee74113ced52f2190ccc1aac154fdd0cb486cb8e571d3518e19a6eb34",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:27:Adafruit ADS1X15": {
       "ok": true,
@@ -2120,11 +2012,11 @@
       "rank": 27,
       "version": "2.6.2",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_ADS1X15/2.6.2/390fb53f/pack.tar.br",
-      "bytes": 8270,
-      "sha256": "27a17fd4a4d6fbdcb716d077710dc53bdfecd187f5b5b7b91a34c36413eefed2",
+      "bytes": 10027,
+      "sha256": "0f8d2a92986b0bcba15d7aae822a9929cb3ac7301656fff0fe7ff032a2b4219b",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "2c0da67444a0774ba653142d95eb1d309861cb77a934a5cd286fa7513323d70d",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:26:Adafruit MCP9808 Library": {
       "ok": true,
@@ -2132,23 +2024,17 @@
       "rank": 26,
       "version": "2.0.2",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_MCP9808_Library/2.0.2/390fb53f/pack.tar.br",
-      "bytes": 141561,
-      "sha256": "aca612ed2ba545a5795037f29d389a36921e92e0a5242f42357e3ded70d5cf0d",
+      "bytes": 143602,
+      "sha256": "dfd82483956a4e2f4b14934b6d088d2694498390e42a63c18b92431d9488aafe",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "c7e49f2bab7859875304559e0003d3648e1f86f552b238dc96a41efde38f1432",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:30:CapacitiveSensor": {
-      "ok": true,
+      "ok": false,
       "name": "CapacitiveSensor",
       "rank": 30,
-      "version": "0.5.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/CapacitiveSensor/0.5.1/390fb53f/pack.tar.br",
-      "bytes": 6922,
-      "sha256": "adaf36df952ffa60b04c017cad120cef4a1c95d074107861601f0082dcd1a8ef",
-      "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-      "sourceSha256": "dedb79ec22531097202d5d35890c7fd0a0253487e77d9a8810f4c1d0d61aa2d5",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:222:9: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_GET_TYPE'?"
     },
     "rp2040-rp2040-rpipicow:36:DallasTemperature": {
       "ok": true,
@@ -2156,11 +2042,11 @@
       "rank": 36,
       "version": "4.0.6",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/DallasTemperature/4.0.6/390fb53f/pack.tar.br",
-      "bytes": 12636,
-      "sha256": "733f0d5267743579f758b2deefbcb4db0c4c7770acdebe516c676f45a26d90b2",
+      "bytes": 17738,
+      "sha256": "84c21be2f61703ac9dc10e3ac57b6e71134a3a2bbec1249f2c4670bc0ba4ed2b",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "de0e327d39e1ce855f6833b8efea422aa6b0c460358713d88aaaf9c951453cdd",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:37:RTClib": {
       "ok": true,
@@ -2168,11 +2054,11 @@
       "rank": 37,
       "version": "2.1.4",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/RTClib/2.1.4/390fb53f/pack.tar.br",
-      "bytes": 21682,
-      "sha256": "9fba2099ada7b3877c50df6de0c7198fe74852700fc15b0cdbd06d5cb4bc7234",
+      "bytes": 29863,
+      "sha256": "27dc334f7dfb9b27fd0f0f8813e08a0b0d2b8f75ea2c41ed7aeced9dfcb49e97",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "d7c6cfe1bf15cd5df5ddb16c0bece0d68d9ef6268ec4d6d985e83e355af5464e",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:35:OneWire": {
       "ok": true,
@@ -2180,11 +2066,11 @@
       "rank": 35,
       "version": "2.3.8",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/OneWire/2.3.8/390fb53f/pack.tar.br",
-      "bytes": 14585,
-      "sha256": "b3abf7e6a90b5a6f3a3ebc22cc700fb7cdc980519a6f1407e4e51b17064a18c9",
+      "bytes": 16654,
+      "sha256": "6484bf37f2b140686fd71976aa2e3646c6e0440f7b01ba945b82fdc55ef37e0a",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "937fef602a88dc64ecece5593bd67bda7b620e0a27c1c2637f7f20b2e4e6e06c",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:38:Time": {
       "ok": true,
@@ -2192,47 +2078,35 @@
       "rank": 38,
       "version": "1.6.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Time/1.6.1/390fb53f/pack.tar.br",
-      "bytes": 11078,
-      "sha256": "8bd60493aa9eb55ffcf9164adea03a11ff4fc058c8da41b287c67ca3be6fe827",
+      "bytes": 14669,
+      "sha256": "d531cb847110b3243ac9f8a7ec9fe43f52d5e1befbc7fa59579fbab5faab5720",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "c4804160dc6dde79f23dd32597833015bfc3948136451df465b4d1c4f15e363d",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:33:EnableInterrupt": {
-      "ok": true,
+      "ok": false,
       "name": "EnableInterrupt",
       "rank": 33,
-      "version": "1.1.0",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/EnableInterrupt/1.1.0/390fb53f/pack.tar.br",
-      "bytes": 2745169,
-      "sha256": "e84eecf8e18ebd72456c1488a14f00f849f4b018bef28096de8b0857b9b10de4",
-      "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-      "sourceSha256": "ca66b31dbaf04f72696db3139fec7e4785fcfd385951acffd8f119e3ef6268c3",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform"
     },
     "rp2040-rp2040-rpipicow:42:Adafruit ILI9341": {
       "ok": true,
       "name": "Adafruit ILI9341",
       "rank": 42,
-      "version": "1.6.4",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_ILI9341/1.6.4/390fb53f/pack.tar.br",
-      "bytes": 8149,
-      "sha256": "23effd4d6324bb00a60808f3bee436845d045795937ccfaa8413c6feb25fcb09",
+      "version": "1.7.1",
+      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_ILI9341/1.7.1/390fb53f/pack.tar.br",
+      "bytes": 10514,
+      "sha256": "65027b02d8a200f23fbe28c3d191d9d5e593716d6396f15871c1a05ba7559e9a",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-      "sourceSha256": "ba0e0748702e55ad52f78f222db645eb511f41c97d67ac38f7e05b27daac29b7",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "sourceSha256": "59dcbc3da97f8ab294ed084104ae40fb9d0bdee921b99aade442aee9034c8e05",
+      "note": null
     },
     "rp2040-rp2040-rpipicow:40:WiFiNINA": {
-      "ok": true,
+      "ok": false,
       "name": "WiFiNINA",
       "rank": 40,
-      "version": "2.1.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/WiFiNINA/2.1.1/390fb53f/pack.tar.br",
-      "bytes": 31544,
-      "sha256": "53fa7e7e2e35aba3473b932ca812fc48d46d65d5338ce29ab51a1cffc2212bd5",
-      "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-      "sourceSha256": "c2e446b0e80f878d7d9d0c50f905bf40aa64e671f3647911846447c57322fd44",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "canary header 'WiFi.h' compiled a different library (header collision); no objects for WiFiNINA were produced for rp2040:rp2040:rpipicow"
     },
     "rp2040-rp2040-rpipicow:39:ArduinoHttpClient": {
       "ok": true,
@@ -2240,23 +2114,17 @@
       "rank": 39,
       "version": "0.6.2",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/ArduinoHttpClient/0.6.2/390fb53f/pack.tar.br",
-      "bytes": 23957,
-      "sha256": "dc332284ac2c6f82630b4236d06705a81950442d7f0713bcb0933ef9fc347994",
+      "bytes": 34328,
+      "sha256": "a17d108295a04446f016e127b9ae3705c57497e50fdaeec03454e3c8d8a5c13f",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "27b338ec572e8c59d42ce2d68fd6531a9008f2ae3d12e1c20adad25e95866e47",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:41:WiFiEsp": {
-      "ok": true,
+      "ok": false,
       "name": "WiFiEsp",
       "rank": 41,
-      "version": "2.2.2",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/WiFiEsp/2.2.2/390fb53f/pack.tar.br",
-      "bytes": 28097,
-      "sha256": "b08fcf89461895a88c01f599043d3bbbee74cb46e646b24e8d6b0c4f7d380a12",
-      "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-      "sourceSha256": "39ab597be76fa95f823020fb86cfe6e61191d678d40714774a1d0366ec55b280",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp:47:1: error: no return statement in function returning non-void [-Werror=return-type]"
     },
     "rp2040-rp2040-rpipicow:46:Adafruit VS1053 Library": {
       "ok": true,
@@ -2264,11 +2132,11 @@
       "rank": 46,
       "version": "1.4.5",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_VS1053_Library/1.4.5/390fb53f/pack.tar.br",
-      "bytes": 11173,
-      "sha256": "8e1655efaa5c313682dffa3a7d5f0950df8b495a6ca2961409fc1b92e0240d9d",
+      "bytes": 16666,
+      "sha256": "19fe44b96717974e76f011dbe325190c4661e764860889e559297df7b03b2b42",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "b2363d761c79287e2a2a1d6d101ab0e9848dc4218ace2012bc31aee85906ea43",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:47:SparkFun BME280": {
       "ok": true,
@@ -2276,11 +2144,11 @@
       "rank": 47,
       "version": "2.0.11",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/SparkFun_BME280/2.0.11/390fb53f/pack.tar.br",
-      "bytes": 13131,
-      "sha256": "ef508bd488ce0500c194aa5a46780340b60d872778d441ff64fa6a7aa09f073c",
+      "bytes": 17487,
+      "sha256": "c5a15ef93ae5e818fcec6157992eaf9b6354660200a7eabf2239ddbe6ba1057a",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "cd80a480ba688ba0fd66c70d37d8f40b16daa67d56e6c2236ee481241a2c2c39",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:44:Adafruit RGB LCD Shield Library": {
       "ok": true,
@@ -2288,23 +2156,23 @@
       "rank": 44,
       "version": "1.2.2",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_RGB_LCD_Shield_Library/1.2.2/390fb53f/pack.tar.br",
-      "bytes": 10297,
-      "sha256": "efa41789be2e291278e40e7ff221dbb638ff5825e3be0b75ccdba483f3400e8c",
+      "bytes": 14128,
+      "sha256": "bdac6f1e52734ff67e74ca3fc1c59d0cee6fb210c357112f24a48768a81b5dda",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "3eb117afb85609f3e709af0ae4078de29bd7a7deecf79e27c509da43c4351d53",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:43:Adafruit ST7735 and ST7789 Library": {
       "ok": true,
       "name": "Adafruit ST7735 and ST7789 Library",
       "rank": 43,
-      "version": "1.11.0",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_ST7735_and_ST7789_Library/1.11.0/390fb53f/pack.tar.br",
-      "bytes": 12188,
-      "sha256": "26b7735f4b7519130a159162b901ffc5b4e577bbb1d45989e0a6b3948aaa98d0",
+      "version": "1.12.0",
+      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_ST7735_and_ST7789_Library/1.12.0/390fb53f/pack.tar.br",
+      "bytes": 17668,
+      "sha256": "f37b19cb1f2b999eadaa55a921e1982d6d7eb951219852aa5316177011063d58",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-      "sourceSha256": "fd3914b26fe2883b2ba4967732a6dba536ea9129c808e31dd6937ca4ef4bc970",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "sourceSha256": "64485e70c1ebfde39905d93730bb9e8a13633fea4ba8f51e2afb2ee5df423bb4",
+      "note": null
     },
     "rp2040-rp2040-rpipicow:54:ArduinoMqttClient": {
       "ok": true,
@@ -2312,35 +2180,23 @@
       "rank": 54,
       "version": "0.1.8",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/ArduinoMqttClient/0.1.8/390fb53f/pack.tar.br",
-      "bytes": 16848,
-      "sha256": "f35bd1490415ce6440bb8045106be2970c985ee73681524b27216158daa7aea3",
+      "bytes": 22784,
+      "sha256": "08ff69c9136191544b98f61ade4cb638c03f947673709578a814053252c515ad",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "72c9e7ee00654c1dda794e11c04dec5fae75393aa7686043818ecd85c2fb0749",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:53:ArduinoBLE": {
-      "ok": true,
+      "ok": false,
       "name": "ArduinoBLE",
       "rank": 53,
-      "version": "2.1.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/ArduinoBLE/2.1.1/390fb53f/pack.tar.br",
-      "bytes": 64944,
-      "sha256": "f8b66c546414852854cd92bcd89318bd3c0184cdd6b8fb85a3972b52d40aabd5",
-      "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-      "sourceSha256": "42a654cbed446c736de2977ef0f133d01d7531da3f4927d132de1db44ad03e45",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "canary header 'BLECharacteristic.h' compiled a different library (header collision); no objects for ArduinoBLE were produced for rp2040:rp2040:rpipicow"
     },
     "rp2040-rp2040-rpipicow:51:WiFi": {
-      "ok": true,
+      "ok": false,
       "name": "WiFi",
       "rank": 51,
-      "version": "1.2.7",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/WiFi/1.2.7/390fb53f/pack.tar.br",
-      "bytes": 2118430,
-      "sha256": "31ac7df5f06c605ab0a66328e4cec76c92eef7d70609aa73a8f0cd7bbc48c095",
-      "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-      "sourceSha256": "5f47cffc1076c4e1cad3706ca9acfdfd801dc1726b2d749f6d66008d775e85cc",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "canary header 'WiFiClient.h' compiled a different library (header collision); no objects for WiFi were produced for rp2040:rp2040:rpipicow"
     },
     "rp2040-rp2040-rpipicow:52:Ethernet": {
       "ok": true,
@@ -2348,11 +2204,11 @@
       "rank": 52,
       "version": "2.0.2",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Ethernet/2.0.2/390fb53f/pack.tar.br",
-      "bytes": 27135,
-      "sha256": "bb07d400721543575a3e190dbd9b5231a0ed383fd4b76dd85782e893ba169293",
+      "bytes": 42220,
+      "sha256": "9e3d85b58822c0cc84ed8cfc4fa55c0d02267ae2c5d2c6b2d3864d0d547a6c4d",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "7fe247d93f53bef41015b18cc68f45c617cc5444cde17dc221d24642c0195b91",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:55:WiFi101": {
       "ok": true,
@@ -2360,11 +2216,11 @@
       "rank": 55,
       "version": "0.16.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/WiFi101/0.16.1/390fb53f/pack.tar.br",
-      "bytes": 120052,
-      "sha256": "b5609eb4a2f3cc8a4388472447cded372dba091944d6ee0a8d79521a2d317ce4",
+      "bytes": 152913,
+      "sha256": "a0bb2f5c446e06d643e9b007956f4e9fbca1ef8e2b8e039ca2176f5ddde88e30",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "7d7d2f830fcd39f306e25982584ed7c71bcd470cda0024a54b1e20dc1477ad5d",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:66:ThingSpeak": {
       "ok": true,
@@ -2372,11 +2228,11 @@
       "rank": 66,
       "version": "2.1.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/ThingSpeak/2.1.1/390fb53f/pack.tar.br",
-      "bytes": 533424,
-      "sha256": "f565b1ec8b2728167a0c4401c320bd257ea37af9abb2467e75b445b47c3324b6",
+      "bytes": 533963,
+      "sha256": "9bb2d19df0056434a831f76c031b8ae2d925690ae19c3e95fb89493371094f46",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "9704c16a74d91a24ce3da8ad7ec72b85788727d6bce57dba5ef7de5461258b4e",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:61:ArduinoBearSSL": {
       "ok": true,
@@ -2384,11 +2240,11 @@
       "rank": 61,
       "version": "1.8.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/ArduinoBearSSL/1.8.0/390fb53f/pack.tar.br",
-      "bytes": 289928,
-      "sha256": "7dbb9236a9a760556c487c8cccda96f56cede6294ff5fb049f0bef76609b76ea",
+      "bytes": 444181,
+      "sha256": "4207a15f3cbda0a6b35c4ca1f05b7efc76d2b43331519b4c0050c4ddd6d4a598",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "e640250bd849ef68cb2f78b4ea99d3f4b334a0a24f24aabd1af1d650e50f3799",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:68:Adafruit MQTT Library": {
       "ok": true,
@@ -2396,23 +2252,17 @@
       "rank": 68,
       "version": "3.0.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_MQTT_Library/3.0.0/390fb53f/pack.tar.br",
-      "bytes": 18488,
-      "sha256": "2ea76e2c7f7937b47742ce7a9505310566ab6137c7214f85161602b27643d975",
+      "bytes": 25255,
+      "sha256": "0affb71803cc94958a9da7a319b684ad84dc4de4f99814325422245078691e4b",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "023baa85ff6fc3b5cc7e210425efa61035f522acadbdcc6c0b2e8a518b70b8ed",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:62:WebSockets": {
-      "ok": true,
+      "ok": false,
       "name": "WebSockets",
       "rank": 62,
-      "version": "2.7.2",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/WebSockets/2.7.2/390fb53f/pack.tar.br",
-      "bytes": 39745,
-      "sha256": "8dcca21c479941d40481508266d2aa8533c15e7cbc6766abd8ff5e83c96048db",
-      "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-      "sourceSha256": "65413a0c5c58f532ccf01aba78126fbfca7afb0877b97bff6d5bb7993ddd59d7",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/wl_definitions.h:54:20: error: 'WL_NO_SHIELD' conflicts with a previous declaration"
     },
     "rp2040-rp2040-rpipicow:58:TinyGSM": {
       "ok": true,
@@ -2420,11 +2270,11 @@
       "rank": 58,
       "version": "0.13.0-rc.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/TinyGSM/0.13.0-rc.1/390fb53f/pack.tar.br",
-      "bytes": 343076,
-      "sha256": "866797e3f410c456c4753e2b574aa55888bec1af0dd9dadec22f8c2741873a42",
+      "bytes": 343055,
+      "sha256": "dfae5f4e35f70425d50c4ab7ac44bb758ca9d9dfeb21d514114eda75db61ad26",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "f81cbff72f62e1be82474eeb813b87751d5b46c4c5dd2a0612a5ea94bc561279",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:69:Adafruit FONA Library": {
       "ok": true,
@@ -2432,23 +2282,17 @@
       "rank": 69,
       "version": "2.0.6",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_FONA_Library/2.0.6/390fb53f/pack.tar.br",
-      "bytes": 18658,
-      "sha256": "3b8f909e52260876ad076bf55ebd7f6433ad773091c76c441e3ebcb0dadeaced",
+      "bytes": 31997,
+      "sha256": "69b6bba9caef7ec98b2b9ff1a44acbcf8ec216f9d9f18b9a9b48a4c37637f893",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "0c4d447c48bcb5a50303f2b9f784061bd92d429ecab748a166094d49c8f94626",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:67:Blynk": {
-      "ok": true,
+      "ok": false,
       "name": "Blynk",
       "rank": 67,
-      "version": "1.4.0",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Blynk/1.4.0/390fb53f/pack.tar.br",
-      "bytes": 111966,
-      "sha256": "c1c9d2b6328b1b3aa02b4dcd6ebed764ca0778a3bc0adca42bc3383d38f2c02a",
-      "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-      "sourceSha256": "a629c78a4883f4879fdcae59258255a22dc131bb86fcb973ca961f50cd52258d",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
     },
     "rp2040-rp2040-rpipicow:71:TinyGPSPlus": {
       "ok": true,
@@ -2456,11 +2300,11 @@
       "rank": 71,
       "version": "1.0.3",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/TinyGPSPlus/1.0.3/390fb53f/pack.tar.br",
-      "bytes": 8796,
-      "sha256": "8ecd56ccf785fb6a2f9714774a36dfe14fe2bc2f180f8f4cb283d90e61c729fe",
+      "bytes": 12490,
+      "sha256": "3cb543cd1defed085d57a0789c186fcdfbadf71393d42cda8a778d6f4d5e0292",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "5d15a2c2bfe0eb16fb7dc801ff9d27d64ff9a6dd4b6c85e4e3642000c04111c8",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:70:Adafruit GPS Library": {
       "ok": true,
@@ -2468,11 +2312,11 @@
       "rank": 70,
       "version": "1.9.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_GPS_Library/1.9.0/390fb53f/pack.tar.br",
-      "bytes": 51975,
-      "sha256": "fba6f014e968a151dd9a462a45b65af669682c8e3e647e5a9f8c8aeea9ed7532",
+      "bytes": 71014,
+      "sha256": "e5e3b5fa983dc3420161c80934946f490cc89858dc1cfffdad195b9c71c5a20f",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "13328887194f9b7f48c3c1270b7947fdc42b4d0d59418da2c9e30ac9f114b2c9",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:77:DS3231": {
       "ok": true,
@@ -2480,11 +2324,11 @@
       "rank": 77,
       "version": "1.2.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/DS3231/1.2.0/390fb53f/pack.tar.br",
-      "bytes": 35587,
-      "sha256": "4f0e5233406475340b6bd9bd10d18910bcb34227d25136a137dad3504596565b",
+      "bytes": 40112,
+      "sha256": "712efd33d0dc63a754d67ab9a6169fb1e8cf2e6a83fcd26c714e3b0243073eb9",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "426adcfa576cefa61276a7246ea90c4a6c49c26f37f01e726ac3c1865fb280a6",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:75:ArduinoOTA": {
       "ok": true,
@@ -2492,23 +2336,17 @@
       "rank": 75,
       "version": "1.1.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/ArduinoOTA/1.1.1/390fb53f/pack.tar.br",
-      "bytes": 51130,
-      "sha256": "c7b05bfeda301f4fb3df84c2b7bcc33215ad3d57d3e11ec464e7bd8a086e75a9",
+      "bytes": 56508,
+      "sha256": "107d32522397ca7a81174d79a86a6fef7dd9ef7c0640b0e4f1e5397c49e5567b",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "b72aa84bd14c4f805985586c385f00cdde5c061295bac64b0510eacba8f5f4fe",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:80:MsTimer2": {
-      "ok": true,
+      "ok": false,
       "name": "MsTimer2",
       "rank": 80,
-      "version": "1.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/MsTimer2/1.1/390fb53f/pack.tar.br",
-      "bytes": 5552,
-      "sha256": "64bcd5ce23e3a911c90b54a9b75fcb16d6b11dc66076dba175db64e6131d9a3b",
-      "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-      "sourceSha256": "1ac0cd02c1218594f1602fd3ae8387bd20776b72f9461d52dd977650b5ca5058",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture"
     },
     "rp2040-rp2040-rpipicow:81:SimpleTimer": {
       "ok": true,
@@ -2516,11 +2354,11 @@
       "rank": 81,
       "version": "1.0.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/SimpleTimer/1.0.0/390fb53f/pack.tar.br",
-      "bytes": 4679,
-      "sha256": "6a4c4c251895830da52b481b086c53e32f3773c1a621695bb8afb048694eb8da",
+      "bytes": 5284,
+      "sha256": "5be79fa400e057ca2300851616a3cc9cc3c1205628837a7533a5898d93c53120",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "7958ac22870ad824af04dd7d820be07541c41b57b12475844f741d523937a2a6",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:76:SdFat": {
       "ok": true,
@@ -2528,11 +2366,11 @@
       "rank": 76,
       "version": "2.3.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/SdFat/2.3.0/390fb53f/pack.tar.br",
-      "bytes": 731296,
-      "sha256": "93c5d488e016c5781d8e1d58efbf8a452dbecdc571ea47e60fda06b908f149bb",
+      "bytes": 790729,
+      "sha256": "82ef2ee082cd8400ffe46f5f7bd41a599bc7cdcb75d6db5a5fdc9c5dc381cee3",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "2e23a83ca785a896c21de86db00c94e655e63ae815b53c10c80a0297d349ac79",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:82:AccelStepper": {
       "ok": true,
@@ -2540,11 +2378,11 @@
       "rank": 82,
       "version": "1.64",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/AccelStepper/1.64/390fb53f/pack.tar.br",
-      "bytes": 18473,
-      "sha256": "fee58c7dad7e4af00bbb4c59b1665e2fa6f5c8750c67ecf072ead9fb5ce17443",
+      "bytes": 22896,
+      "sha256": "35a3cffe78f469af38d04f574aae4b78d78a74ddc388a0ef294e2759c574bc62",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "5e24689250fae2ec0d6a1a2bb18121a8bc54e84fa3396cbd3b7f51015d624f44",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:83:Adafruit PWM Servo Driver Library": {
       "ok": true,
@@ -2552,11 +2390,11 @@
       "rank": 83,
       "version": "3.0.3",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_PWM_Servo_Driver_Library/3.0.3/390fb53f/pack.tar.br",
-      "bytes": 7958,
-      "sha256": "f3341f8b1c017f7cf85457c0a5366b7dff76dd306963ad16e95db07fac2a8603",
+      "bytes": 9935,
+      "sha256": "73ed31f039b640142ca0e862240c05e232f7e6d1049ac57ef6ca96f6342a0954",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "03b381379d980873e39fe9133a529343e660091885731adab6ecb9e118c11a2b",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:84:Keypad": {
       "ok": true,
@@ -2564,11 +2402,11 @@
       "rank": 84,
       "version": "3.1.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Keypad/3.1.1/390fb53f/pack.tar.br",
-      "bytes": 17714,
-      "sha256": "eeae3425f10e93da5a23332c5d1311aa5b4f45540d6a18e779a792100f4e05e7",
+      "bytes": 20007,
+      "sha256": "77536f3050658ae9db92f72abce865a46cc397a6f4f522df6e6f7c041ef4243b",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "af21a885a5122ab5e0e1c1e8087703cfd3c093f3a617a92db69a8e823896f709",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:86:Bounce2": {
       "ok": true,
@@ -2576,11 +2414,11 @@
       "rank": 86,
       "version": "2.71",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Bounce2/2.71/390fb53f/pack.tar.br",
-      "bytes": 100463,
-      "sha256": "0d7760306d2a7cf2c681513d9f378052cd9ece6de116570cb0e1dd23c50921ee",
+      "bytes": 101913,
+      "sha256": "71d103835125e8b476284c9eeb6aab53611722d94fec78f0e268b1d3f098fb3a",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "c339ec443a4dd43bd5c4640b26c0d5760ecdfc8be79436fc6b9b1d55a7231020",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:88:TM1637": {
       "ok": true,
@@ -2588,11 +2426,11 @@
       "rank": 88,
       "version": "1.2.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/TM1637/1.2.0/390fb53f/pack.tar.br",
-      "bytes": 9407,
-      "sha256": "4d6838c4627da88ad845f8ac3dcec2e00ca654c65575d5f50cee71d6d726ec81",
+      "bytes": 11025,
+      "sha256": "e2d54df10ffc28e2a357fe305d55f29dae64e0d3da842b947655583108f41536",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "228dacee35a6b4aced28c8fac6838468d57b128d1f51bed9af31b42e855811e6",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:89:LedControl": {
       "ok": true,
@@ -2600,23 +2438,17 @@
       "rank": 89,
       "version": "1.0.6",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/LedControl/1.0.6/390fb53f/pack.tar.br",
-      "bytes": 6763,
-      "sha256": "330b74ef244d4bee7697debfba6108aa1d43c9ac3166a160c5c4166448847ba8",
+      "bytes": 8339,
+      "sha256": "b8257f3b970249d8cf685210c5603474db513387c4bfac248e75deeb16c650b2",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "ba946067547b2bd2c0a10ff6e45f0a8a1be7488c58b6ebb1351236ea80219d89",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:85:Encoder": {
-      "ok": true,
+      "ok": false,
       "name": "Encoder",
       "rank": 85,
-      "version": "1.4.4",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Encoder/1.4.4/390fb53f/pack.tar.br",
-      "bytes": 10044,
-      "sha256": "44c42101a204fd0ce85496b0caecf40f21ec2b0ed05089b1dca7363cc798ec49",
-      "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-      "sourceSha256": "789ec4f891ceaef9b3a8f677832c8d2e1b4438bcc21dbf7f607790add179541f",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\""
     },
     "rp2040-rp2040-rpipicow:90:Streaming": {
       "ok": true,
@@ -2624,23 +2456,17 @@
       "rank": 90,
       "version": "6.3.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Streaming/6.3.0/390fb53f/pack.tar.br",
-      "bytes": 44449,
-      "sha256": "e81e2f9f9f17dd1f85c57d8470de037c62a47f5b6e940983c8d3748c78e97b4e",
+      "bytes": 44499,
+      "sha256": "dda8e2cf14b8429b53c7ed4d917300bdc49bfff5088a9a1a1faead558bcbe6d3",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "f5a39aa609d4ef9044b310bb141fb3b6de2f28acfd7694da39ade6b1a5ab5eec",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:79:lvgl": {
-      "ok": true,
+      "ok": false,
       "name": "lvgl",
       "rank": 79,
-      "version": "9.6.0",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipicow/lvgl/9.6.0/390fb53f/pack.tar.br",
-      "bytes": 10366531,
-      "sha256": "53d2b0261e0091a9c90ced3344d89f681adc8bbc7f06a736d472630f80a7cdd9",
-      "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-      "sourceSha256": "a48dd69dca96f7a012ab9d257f2ababb1e89743b2b1c71e678291574ff852118",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory"
     },
     "rp2040-rp2040-rpipicow:91:CircularBuffer": {
       "ok": true,
@@ -2648,11 +2474,11 @@
       "rank": 91,
       "version": "1.4.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/CircularBuffer/1.4.0/390fb53f/pack.tar.br",
-      "bytes": 37283,
-      "sha256": "d9c009d062fe46615dbed915a51241ba5a25d7eddd1688abc907f9f1988528ce",
+      "bytes": 37307,
+      "sha256": "5e6d152dd4ea601adf8d6660153e39e2952e92f100dba09eb061d77c2f02453c",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "3c71e2c81c17dc9140f078a7b6fe1fd89ea4b8a05dd45ea8031a9f9aed78806b",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:92:Adafruit DotStar": {
       "ok": true,
@@ -2660,11 +2486,11 @@
       "rank": 92,
       "version": "1.2.5",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_DotStar/1.2.5/390fb53f/pack.tar.br",
-      "bytes": 25390,
-      "sha256": "1b81adc933f4c092137dbdd155e3d3a0c5eeaca94551b7cd5706155338d7a3fc",
+      "bytes": 27871,
+      "sha256": "5f4bc773cddbdd7ba9adcf3ff7bfd088d3d9f4f950cd880f08597ba8ac0ba679",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "a8c41e2a56e98c1d4c76c8945924f418371dfbb12384d5ee1f13c87224237378",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:94:Adafruit MPU6050": {
       "ok": true,
@@ -2672,11 +2498,11 @@
       "rank": 94,
       "version": "2.2.9",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_MPU6050/2.2.9/390fb53f/pack.tar.br",
-      "bytes": 335187,
-      "sha256": "6ee2d784650cda60bb16bfbd5a9a908e6df7e43c9a0990d0ae81a91ca01f3407",
+      "bytes": 339226,
+      "sha256": "11f87bb0f279de5f9c5b241b1d9e15b4fee968db2d8092b68c0816f5de3a65ef",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "01fab6f5123702a275a66582a8573b9bcb2e9f9a827d16b857227c80a31bd225",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:78:TFT_eSPI": {
       "ok": true,
@@ -2684,11 +2510,11 @@
       "rank": 78,
       "version": "2.5.43",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/TFT_eSPI/2.5.43/390fb53f/pack.tar.br",
-      "bytes": 373349,
-      "sha256": "878a22de7aa93179a4c6a3f4cf6808ea7fc052ba5f726245051fdb03587a15b2",
+      "bytes": 424043,
+      "sha256": "b2beeb3fcaddd1f43960ed8419dcd333e2d61332daf39beec6298ebe7e39f7d3",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "15bfe0fabb3c776c44340a2b5181e1e83400003d3c15ff460e0c10266fabbdb2",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:95:Adafruit LIS3DH": {
       "ok": true,
@@ -2696,11 +2522,11 @@
       "rank": 95,
       "version": "1.3.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_LIS3DH/1.3.0/390fb53f/pack.tar.br",
-      "bytes": 471289,
-      "sha256": "bb54723fb14bd7604e21192c17e2cc9b8821f6adec42359118a5d5976458493e",
+      "bytes": 474418,
+      "sha256": "e7f4eba8677b01b42a86ad51e11359d68b84c4530a8ffb479ed9735d8f766a83",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "eddd984e4c03461b97e68fec172c66de6edd6a39f35b625f1f27758daf56b558",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:97:Adafruit APDS9960 Library": {
       "ok": true,
@@ -2708,11 +2534,11 @@
       "rank": 97,
       "version": "1.3.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_APDS9960_Library/1.3.1/390fb53f/pack.tar.br",
-      "bytes": 303663,
-      "sha256": "04a857df5d8f7cc8772337046525f4e58e6bc81750a3da4ff2845304ec104951",
+      "bytes": 307492,
+      "sha256": "6079ca2d90157743fac0346bf26d1daa1cf3189c23a300835e005d8ba1295046",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "4891398617a35f3b454f34799c2c7cb3179c9a152a7d18eaf3187d3727df1309",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:96:Adafruit TSL2591 Library": {
       "ok": true,
@@ -2720,11 +2546,11 @@
       "rank": 96,
       "version": "1.4.5",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_TSL2591_Library/1.4.5/390fb53f/pack.tar.br",
-      "bytes": 8694,
-      "sha256": "ea09e747bcf04977753c811192cb75f4d2c1fd64e8e7842d3dce522b1146685c",
+      "bytes": 11156,
+      "sha256": "b50e6068c6e690d3ce59a0ab54677e6cc259d5e5b0fa77b45dee3dd14cc76c2b",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "2a62757bfc898b16ccd2533bac3467d3782a22e5c7c5b1fb608d2cce1b1ba6aa",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:93:WS2812FX": {
       "ok": true,
@@ -2732,11 +2558,11 @@
       "rank": 93,
       "version": "1.4.7",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/WS2812FX/1.4.7/390fb53f/pack.tar.br",
-      "bytes": 586618,
-      "sha256": "51387160a1efd6fb4c1d1dd4e65e728dd129064060b54968607fe753fb7f4d68",
+      "bytes": 604836,
+      "sha256": "2daf4c453aaec462d28b97458d7d456403928a3611cbb1cf6326f3c3d83a3868",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "0dbafdb29a3bdecb6e7f54ea430df048370ed18f097272008770cae3511fa341",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:100:Adafruit VEML7700 Library": {
       "ok": true,
@@ -2744,11 +2570,11 @@
       "rank": 100,
       "version": "2.1.6",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_VEML7700_Library/2.1.6/390fb53f/pack.tar.br",
-      "bytes": 8107,
-      "sha256": "69404e965ad13974dbfc61c6e5989d25278a5764268cb94ea9e2d9652b6199e9",
+      "bytes": 10836,
+      "sha256": "0d4a297dd2cb6225e5e5d05758f31232604076193c7e9cf614f2c1fa9ca7f3fa",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "d863fff72925c66e552aa4878390a12635465e4274cfe08f9fedfb4c2b0e52e5",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:99:Adafruit BME680 Library": {
       "ok": true,
@@ -2756,11 +2582,11 @@
       "rank": 99,
       "version": "2.0.6",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_BME680_Library/2.0.6/390fb53f/pack.tar.br",
-      "bytes": 730564,
-      "sha256": "20e96547bc1a1f2c4222e4970b15821564a3340a75c6d875a7c0ec98b73c84ee",
+      "bytes": 738055,
+      "sha256": "79eef304475d971294aa6535876ed16eab2c2220f6ebb482df6d6e88fd34e2d2",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "2d2904b8f1c8cf3c5226b086eb110c12dfe72a9c6f1ef2685a20e4ee4730c13c",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipicow:98:Adafruit BNO055": {
       "ok": true,
@@ -2768,11 +2594,11 @@
       "rank": 98,
       "version": "1.6.4",
       "packPath": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_BNO055/1.6.4/390fb53f/pack.tar.br",
-      "bytes": 1500380,
-      "sha256": "f78d5e275ebcb73dd10f1d0d54a2c05cd59f61a41779645f204a6514581fff95",
+      "bytes": 1500896,
+      "sha256": "e153fee26cf65e908e9be2ba3467900012f9fc64cf5eb1e94b831245892f6b4c",
       "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
       "sourceSha256": "f5d9d82bd81b73be6b8d5ec3743ed80a7ffc8ce7341f83c57b4d286e5e9d5d2c",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:1:EEPROM": {
       "ok": true,
@@ -2780,11 +2606,11 @@
       "rank": 1,
       "version": "1.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/EEPROM/1.0/a3dbce9e/pack.tar.br",
-      "bytes": 5102,
-      "sha256": "90a3c94289c3b5444cefd5026fb58088a1e5324fdf836c62a5889a46e992865b",
+      "bytes": 6325,
+      "sha256": "15351b2d268584e4764b9dacfc576bda81d16a33d2aea1b926a02bea1d37fa9b",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "443787c11ccb911bd8b4cfede238ecddcb09ef3494ee2829e9d475d53c55ed87",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:5:Wire": {
       "ok": true,
@@ -2792,11 +2618,11 @@
       "rank": 5,
       "version": "1.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Wire/1.0/a3dbce9e/pack.tar.br",
-      "bytes": 9721,
-      "sha256": "d0a479522a5142d353e7d5443341beb5f9629c01ad259fe0aabe63552bab5f80",
+      "bytes": 14940,
+      "sha256": "2796697d92698611d5f708074ba1c6800f3e38475b1faa0d81aef9c6d06cb65a",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "4897def02991d1e4e61ba8845ce06680f988946b4e58fbfff3476f712a258630",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:7:LiquidCrystal": {
       "ok": true,
@@ -2804,11 +2630,11 @@
       "rank": 7,
       "version": "1.0.7",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/LiquidCrystal/1.0.7/a3dbce9e/pack.tar.br",
-      "bytes": 6910,
-      "sha256": "788b99f278a3f9517e7b52b1c1132e95481415353d85cc1680775a73cbfb1885",
+      "bytes": 9376,
+      "sha256": "b59c783c535f86ad205cb7bbffb198bc2f79018d8966403e75190ca164fc414b",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "d3531f4f87081cd8648fa2dafa6711db5d12a845860ada31e4c382b0b41e00e2",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:6:Servo": {
       "ok": true,
@@ -2816,11 +2642,11 @@
       "rank": 6,
       "version": "1.0.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Servo_rp2040/1.0.0/a3dbce9e/pack.tar.br",
-      "bytes": 7204,
-      "sha256": "7683e688f3562382a9b1c811ce5b2c5c125ec33f31e8d90723dea7c01e41cf79",
+      "bytes": 9270,
+      "sha256": "ef1b9c062a3be275b727b90571743b03e11865a54351d7893df511f6799f63dd",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "cacabb3b260b3aa15b0b570f4de2dce87f9135f7032011bd9ea03d4d85e6a461",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:4:SPI": {
       "ok": true,
@@ -2828,11 +2654,11 @@
       "rank": 4,
       "version": "1.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/SPI/1.0/a3dbce9e/pack.tar.br",
-      "bytes": 10222,
-      "sha256": "c406ba3088d0b2d48ad86271c3fcd3dddafd5c8568fd68b22367405781e60ee5",
+      "bytes": 15464,
+      "sha256": "f1da906168c7acfee0a732bac34066c2d4eeff6dc486a157920969635b6aa92f",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "bf221b97e21b44d36392f6a1cef890d448243581d13d95e77c518758963d8ff5",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:8:Stepper": {
       "ok": true,
@@ -2840,35 +2666,35 @@
       "rank": 8,
       "version": "1.1.3",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Stepper/1.1.3/a3dbce9e/pack.tar.br",
-      "bytes": 6041,
-      "sha256": "e51c72d8ba9240bf7599057762d925da3dfaadc7d5ff00a91a313f6f00066928",
+      "bytes": 7229,
+      "sha256": "6a31b4909b8b0fa56e7c3b7157a7b53d7fc3217142e8022853b0f8fc2b0a49a3",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "7e30a36d9a55d300e23dd0c0ac4bde5af4b66850f991c8a9943bbbf5d79ed40f",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:11:Adafruit NeoPixel": {
       "ok": true,
       "name": "Adafruit NeoPixel",
       "rank": 11,
-      "version": "1.15.5",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_NeoPixel/1.15.5/a3dbce9e/pack.tar.br",
-      "bytes": 39125,
-      "sha256": "f7c23b75d7c1e49d423f145adaf1545633797804996e912c7e54da77295e03af",
+      "version": "1.15.6",
+      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_NeoPixel/1.15.6/a3dbce9e/pack.tar.br",
+      "bytes": 43478,
+      "sha256": "a3005b023d4b0ded8014cab8a829521d2571f571dd7959ee42f026910eeb5b19",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "7bef76e0c34d492463591cd14d96c075e0d5db44ac2be41009e293ba39dce984",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "sourceSha256": "ad0a227302d6046bd7a18218023a5306f8d3451d596ae2050e03cc0eb5057ff8",
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:13:Adafruit SSD1306": {
       "ok": true,
       "name": "Adafruit SSD1306",
       "rank": 13,
-      "version": "2.5.17",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_SSD1306/2.5.17/a3dbce9e/pack.tar.br",
-      "bytes": 18762,
-      "sha256": "78ab3f770a373657087f99fc78f1d1df5d835c1796154542cd0a0fd29e83bfb7",
+      "version": "2.5.18",
+      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_SSD1306/2.5.18/a3dbce9e/pack.tar.br",
+      "bytes": 23868,
+      "sha256": "97d2907254a1541a0c8c8b39ebd6c74f845cdd80d8fba4d6ce129ff9f8968e09",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "2e32405566fe8a89f730b44bdfb6a5f6684036386f920c2bae3c9cc93fc2dd02",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "sourceSha256": "51bcafbdc0ca04aafe59bd5e2d154618b5078fd078f13ce4ac98d967fd81c7bf",
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:12:Adafruit GFX Library": {
       "ok": true,
@@ -2876,11 +2702,11 @@
       "rank": 12,
       "version": "2.0.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_GFX_Library/2.0.0/a3dbce9e/pack.tar.br",
-      "bytes": 259586,
-      "sha256": "bd2cc96ec4358dd3c48952f664f3778e5820c2f219996bdf58303316fc4b5b95",
+      "bytes": 279114,
+      "sha256": "d7a7372e987bff5c66aa0ef96f3a70a514ab92be8555bc18e3ad5c5a9b01b162",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "f43568ad025fb5d58188d10f9f70f0d88ee484078b4ade0bb6344459c5037660",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:15:Adafruit Unified Sensor": {
       "ok": true,
@@ -2888,11 +2714,11 @@
       "rank": 15,
       "version": "1.1.15",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_Unified_Sensor/1.1.15/a3dbce9e/pack.tar.br",
-      "bytes": 12296,
-      "sha256": "64ff59da9d47e50d5dfca1c4fc5c2dcb6d3628fdc521d171b2c0a362cf774849",
+      "bytes": 13415,
+      "sha256": "e79d439c4fbe359bf1eec7e55e63b2c208d75f00bfbb23c6167d63d382a031fe",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "44395d1bef68886d697cc58ca676d2bbffeaf8abedafb2de1b3e416fa2eefb64",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:16:DHT sensor library": {
       "ok": true,
@@ -2900,11 +2726,11 @@
       "rank": 16,
       "version": "1.4.7",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/DHT_sensor_library/1.4.7/a3dbce9e/pack.tar.br",
-      "bytes": 12797,
-      "sha256": "72b15ab7a56dcf080f476f344a570e793c194400862f3981037f0e62fd716db4",
+      "bytes": 16801,
+      "sha256": "247a6678b2420f3e889c28fb1a0b35c436573c79ac67ccc31291b0fe9ecee526",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "86eb216ab49fe822a01e2590a04e0fc3063157c42559d704be94aec084143a6f",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:14:Adafruit BusIO": {
       "ok": true,
@@ -2912,11 +2738,11 @@
       "rank": 14,
       "version": "1.17.4",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_BusIO/1.17.4/a3dbce9e/pack.tar.br",
-      "bytes": 14037,
-      "sha256": "7ea10d018ac5786f3dfdb888fdb9bd6dabfb23b5a355f9d3f296c30266693946",
+      "bytes": 18622,
+      "sha256": "79da64468c71a292c0a54f603b941c37f8953684d843a0ea7ed46e9c45118437",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "c639197d28c4cdf7478f5fb161774f95bdc36e88832958167345f5f6f04fdce8",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:9:SD": {
       "ok": true,
@@ -2924,11 +2750,11 @@
       "rank": 9,
       "version": "1.3.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/SD/1.3.0/a3dbce9e/pack.tar.br",
-      "bytes": 49699,
-      "sha256": "2535b7ae3d4de8d468db70a4a07796778d4e667c99b8a0c615d38ec7cd0d8e9d",
+      "bytes": 50226,
+      "sha256": "6cf9c4f88a01be7cc700ae7c3ad16594cee6af753b3c4e4de3ec1b0951e738c9",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "efee98508e554a3099c3a07106363cad95794180505643642a603d51831cdae8",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:18:PubSubClient": {
       "ok": true,
@@ -2936,23 +2762,17 @@
       "rank": 18,
       "version": "2.8",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/PubSubClient/2.8/a3dbce9e/pack.tar.br",
-      "bytes": 11220,
-      "sha256": "74f6db78cf5b7f6781d745121cc74fb08407912db149e5e0643b1f1944032d6d",
+      "bytes": 16085,
+      "sha256": "c75b4f69c53b5d1b0c943c7c002c7966d2e6d30e1dff904bf278b95f607210ea",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "754d4fc4dca328d53f5355b5bff8dd340b6ce4b22812899e89573c23b9c4ad4c",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:10:FastLED": {
-      "ok": true,
+      "ok": false,
       "name": "FastLED",
       "rank": 10,
-      "version": "3.10.10",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/FastLED/3.10.10/a3dbce9e/pack.tar.br",
-      "bytes": 4877953,
-      "sha256": "e3d659c8318bffd7740e66b6e1c9aa6d9bdf1af755b3132ad8c422a19abf8820",
-      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "d064b645e7a239de7fe8fba2c9caa328f21270897fce72cd361d11458041872b",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/FastLED/src/platforms/arm/rp/wifi_rp.cpp.hpp:40:14: error: 'class WiFiClass' has no member named 'isConnected'"
     },
     "rp2040-rp2040-rpipico2w:17:ArduinoJson": {
       "ok": true,
@@ -2960,11 +2780,11 @@
       "rank": 17,
       "version": "7.4.3",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/ArduinoJson/7.4.3/a3dbce9e/pack.tar.br",
-      "bytes": 73226,
-      "sha256": "889c0c7d414afceec51994da3c3bbd81378b43b3fa42a7aad7f214b001698c44",
+      "bytes": 73131,
+      "sha256": "3da6346e46883409e36aeaddf12ecae175b24383874e0eb3ec1dcf33016b7e20",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "eb67ec5caa9b91a2674e0fca1f498daf3bdbebce00f3e37a5cfd7c6bb25bb9e8",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:22:NeoPixelBus by Makuna": {
       "ok": true,
@@ -2972,11 +2792,11 @@
       "rank": 22,
       "version": "2.8.4",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/NeoPixelBus_by_Makuna/2.8.4/a3dbce9e/pack.tar.br",
-      "bytes": 442584,
-      "sha256": "11edaa6b719313d4c03b0240a03fb497545d957c66e71aad6f8e52c0762245ca",
+      "bytes": 459439,
+      "sha256": "00564f5d92edf92eaffd08da77b05e572bcbb5452b5684d339b014ec5cdfe9de",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "1109cd8e441582cca8b500ebc931859f0fab826fc60a31512d7d649e54e53fd6",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:23:Adafruit BME280 Library": {
       "ok": true,
@@ -2984,11 +2804,11 @@
       "rank": 23,
       "version": "2.3.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_BME280_Library/2.3.0/a3dbce9e/pack.tar.br",
-      "bytes": 445985,
-      "sha256": "0dbb28d535e734d5d117a877d212f2a16ca4bce54975e4911a63451d7a07ef57",
+      "bytes": 450178,
+      "sha256": "a3f7896918a4983cbe308f519996c8b5a57e21e136902ee508d8c0b13c1f405a",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "301308b9c531d67ee8d3dc8bab34a1bf14649d3e6ec7a2a18d4199e78cdeb21f",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:24:Adafruit BMP280 Library": {
       "ok": true,
@@ -2996,11 +2816,11 @@
       "rank": 24,
       "version": "3.0.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_BMP280_Library/3.0.0/a3dbce9e/pack.tar.br",
-      "bytes": 467049,
-      "sha256": "47d92565e355a1eb66b6c9292e9362c46c79eda65423589d040dfe2fc56b6d2d",
+      "bytes": 470939,
+      "sha256": "332c09630c78e480b38e9db7fe9ad89e6440066ea66d7b238a1f8b288153596a",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "e09a74eb2307d3aba941ec29fe32751dc2d1ee97087647ac6a56e722f85e69a3",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:21:U8g2": {
       "ok": true,
@@ -3008,11 +2828,11 @@
       "rank": 21,
       "version": "2.36.19",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/U8g2/2.36.19/a3dbce9e/pack.tar.br",
-      "bytes": 323754,
-      "sha256": "23c8635cb9d9525e5e74823e37ee30edefad75122df88a1d4f7b2d8c47c7d77b",
+      "bytes": 6769998,
+      "sha256": "868f6eb6149086d3082c039f6c11486a3dd2536a35d9cc0fb9801135bb0df824",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "76748217e769ee2d19c3a68da60167f33d92f7a70246e141b3c9e60b4722a597",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:25:Adafruit SHT31 Library": {
       "ok": true,
@@ -3020,11 +2840,11 @@
       "rank": 25,
       "version": "2.2.2",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_SHT31_Library/2.2.2/a3dbce9e/pack.tar.br",
-      "bytes": 435260,
-      "sha256": "99dc53dda8a8b5cb2e4211683c3f20eb5e7e371b54bc3a3a80088d4b0e0375de",
+      "bytes": 436767,
+      "sha256": "fc548ec51d446278de77015b8658443306261cd688f43a9ffb5a24aba12d6588",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "492648dfc315b6c3af5c5fcaa046f31fdc7402f226d817b13d864ffa941b635f",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:27:Adafruit ADS1X15": {
       "ok": true,
@@ -3032,11 +2852,11 @@
       "rank": 27,
       "version": "2.6.2",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_ADS1X15/2.6.2/a3dbce9e/pack.tar.br",
-      "bytes": 8244,
-      "sha256": "ee74f73abe873bb8f931600c95863aba99b79fd29e15634a79893033258afede",
+      "bytes": 9996,
+      "sha256": "283e32b1b22835113baac1c7c99e2605eac9fe8329c88edeeefb48c39121a18a",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "2c0da67444a0774ba653142d95eb1d309861cb77a934a5cd286fa7513323d70d",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:19:IRremote": {
       "ok": true,
@@ -3044,11 +2864,11 @@
       "rank": 19,
       "version": "4.7.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/IRremote/4.7.1/a3dbce9e/pack.tar.br",
-      "bytes": 1038811,
-      "sha256": "69ea6ad16b557190b6e7da736f16837b48e4d32958980f1b0444218fdb5fa4d3",
+      "bytes": 1037901,
+      "sha256": "8cfa228d3077c6f4419fa2095adc3de90cc453c7d9e7aaf25733259fe8057e80",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "fffe91fee74113ced52f2190ccc1aac154fdd0cb486cb8e571d3518e19a6eb34",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:26:Adafruit MCP9808 Library": {
       "ok": true,
@@ -3056,23 +2876,17 @@
       "rank": 26,
       "version": "2.0.2",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_MCP9808_Library/2.0.2/a3dbce9e/pack.tar.br",
-      "bytes": 141464,
-      "sha256": "0d3bd01b8db83a75beda20b9a102762fe8da882edddfd72d15ad3e193e337a27",
+      "bytes": 143572,
+      "sha256": "231709755e289c77ddb67358b5b7c997a56f755ca08a9025610e0d66f6261127",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "c7e49f2bab7859875304559e0003d3648e1f86f552b238dc96a41efde38f1432",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:30:CapacitiveSensor": {
-      "ok": true,
+      "ok": false,
       "name": "CapacitiveSensor",
       "rank": 30,
-      "version": "0.5.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/CapacitiveSensor/0.5.1/a3dbce9e/pack.tar.br",
-      "bytes": 6891,
-      "sha256": "f7eb41d99a67553ace9b75b5e2ce5ddb2ac6b875ab2bb0134442c5a88b4e7e99",
-      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "dedb79ec22531097202d5d35890c7fd0a0253487e77d9a8810f4c1d0d61aa2d5",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:222:9: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_SET_TYPE'?"
     },
     "rp2040-rp2040-rpipico2w:36:DallasTemperature": {
       "ok": true,
@@ -3080,11 +2894,11 @@
       "rank": 36,
       "version": "4.0.6",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/DallasTemperature/4.0.6/a3dbce9e/pack.tar.br",
-      "bytes": 12660,
-      "sha256": "d412c2810ffcd0e1045096d9c79c6a4a36b3b8bdfed0649344858af897cdb09a",
+      "bytes": 17683,
+      "sha256": "d65b92eba480c7e5276e4660ee88d127536dc619f549b563fd095e3457888f3d",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "de0e327d39e1ce855f6833b8efea422aa6b0c460358713d88aaaf9c951453cdd",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:37:RTClib": {
       "ok": true,
@@ -3092,11 +2906,11 @@
       "rank": 37,
       "version": "2.1.4",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/RTClib/2.1.4/a3dbce9e/pack.tar.br",
-      "bytes": 21666,
-      "sha256": "b055d51cdf365cf7029894b28dc6dd83245f250effefb1798c85884d1262e914",
+      "bytes": 29692,
+      "sha256": "08334455a968c92a398b924839f550d4b04195fd87614984050cb95481460ecc",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "d7c6cfe1bf15cd5df5ddb16c0bece0d68d9ef6268ec4d6d985e83e355af5464e",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:38:Time": {
       "ok": true,
@@ -3104,11 +2918,11 @@
       "rank": 38,
       "version": "1.6.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Time/1.6.1/a3dbce9e/pack.tar.br",
-      "bytes": 11012,
-      "sha256": "8af78e88068bd7ca31a22238e9f1ed33470718c89f4bc72296530c9e4566c5fc",
+      "bytes": 14555,
+      "sha256": "c4f6f59e3b07829613487c3587aebf84fe50b044622db0ec77589060f4560440",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "c4804160dc6dde79f23dd32597833015bfc3948136451df465b4d1c4f15e363d",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:35:OneWire": {
       "ok": true,
@@ -3116,35 +2930,29 @@
       "rank": 35,
       "version": "2.3.8",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/OneWire/2.3.8/a3dbce9e/pack.tar.br",
-      "bytes": 14567,
-      "sha256": "8d3233bc5de31cd191feb0da9a27f55f8e44c7b5357230d000f3d60856b8b8bc",
+      "bytes": 16652,
+      "sha256": "caee674c0f56283e6bf816e566fc8cc4e6aaabfb216540c426566bd0d7b19160",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "937fef602a88dc64ecece5593bd67bda7b620e0a27c1c2637f7f20b2e4e6e06c",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:33:EnableInterrupt": {
-      "ok": true,
+      "ok": false,
       "name": "EnableInterrupt",
       "rank": 33,
-      "version": "1.1.0",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/EnableInterrupt/1.1.0/a3dbce9e/pack.tar.br",
-      "bytes": 2745072,
-      "sha256": "544e86eb01c02676b3dd386ccced7da9ef262eb6f0daeecf04c04667502d5598",
-      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "ca66b31dbaf04f72696db3139fec7e4785fcfd385951acffd8f119e3ef6268c3",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform"
     },
     "rp2040-rp2040-rpipico2w:42:Adafruit ILI9341": {
       "ok": true,
       "name": "Adafruit ILI9341",
       "rank": 42,
-      "version": "1.6.4",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_ILI9341/1.6.4/a3dbce9e/pack.tar.br",
-      "bytes": 8139,
-      "sha256": "410ddfb89e66f19c7e8e9e0cfa973a5da13eafb6c8194e037bce4f2d0f323fe6",
+      "version": "1.7.1",
+      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_ILI9341/1.7.1/a3dbce9e/pack.tar.br",
+      "bytes": 10478,
+      "sha256": "bb1a1477eef01ae45a404ac85673851e050f1b7bf471291ac111c2700419db82",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "ba0e0748702e55ad52f78f222db645eb511f41c97d67ac38f7e05b27daac29b7",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "sourceSha256": "59dcbc3da97f8ab294ed084104ae40fb9d0bdee921b99aade442aee9034c8e05",
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:39:ArduinoHttpClient": {
       "ok": true,
@@ -3152,23 +2960,17 @@
       "rank": 39,
       "version": "0.6.2",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/ArduinoHttpClient/0.6.2/a3dbce9e/pack.tar.br",
-      "bytes": 23954,
-      "sha256": "3888989d69ea54164298900dd3811d467bd39e0f2cd4527f903c0563da08edb1",
+      "bytes": 34322,
+      "sha256": "e21b8c4d0f14a92c061102f1191f3d0994534dc27979ba2e6ece652c8dbe418a",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "27b338ec572e8c59d42ce2d68fd6531a9008f2ae3d12e1c20adad25e95866e47",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:40:WiFiNINA": {
-      "ok": true,
+      "ok": false,
       "name": "WiFiNINA",
       "rank": 40,
-      "version": "2.1.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/WiFiNINA/2.1.1/a3dbce9e/pack.tar.br",
-      "bytes": 31550,
-      "sha256": "b95e84ace6e51f87c45470f07a76ded6e34c535cba6d4e769b64855925fdde11",
-      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "c2e446b0e80f878d7d9d0c50f905bf40aa64e671f3647911846447c57322fd44",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "canary header 'WiFi.h' compiled a different library (header collision); no objects for WiFiNINA were produced for rp2040:rp2040:rpipico2w"
     },
     "rp2040-rp2040-rpipico2w:46:Adafruit VS1053 Library": {
       "ok": true,
@@ -3176,23 +2978,17 @@
       "rank": 46,
       "version": "1.4.5",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_VS1053_Library/1.4.5/a3dbce9e/pack.tar.br",
-      "bytes": 11147,
-      "sha256": "af9638a2f81ad1edae88be32f2be8d5553d057661bc93c75f59077b911c77ebb",
+      "bytes": 16416,
+      "sha256": "75b11fce432c68d2bf5d6c8e59265922dcfa3cf495b1f6a502e5cca8ad2cbf37",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "b2363d761c79287e2a2a1d6d101ab0e9848dc4218ace2012bc31aee85906ea43",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:41:WiFiEsp": {
-      "ok": true,
+      "ok": false,
       "name": "WiFiEsp",
       "rank": 41,
-      "version": "2.2.2",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/WiFiEsp/2.2.2/a3dbce9e/pack.tar.br",
-      "bytes": 28080,
-      "sha256": "20f8dc4bdfa6c8add712f31bc0f4ad09aa9ee4c76afa45e964b08c9cadae5bc2",
-      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "39ab597be76fa95f823020fb86cfe6e61191d678d40714774a1d0366ec55b280",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp:47:1: error: no return statement in function returning non-void [-Werror=return-type]"
     },
     "rp2040-rp2040-rpipico2w:44:Adafruit RGB LCD Shield Library": {
       "ok": true,
@@ -3200,11 +2996,11 @@
       "rank": 44,
       "version": "1.2.2",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_RGB_LCD_Shield_Library/1.2.2/a3dbce9e/pack.tar.br",
-      "bytes": 10297,
-      "sha256": "8c524153528a049f6b584cb264886f578bb360e5cf40fcd1f2de38084bffe01d",
+      "bytes": 14110,
+      "sha256": "936a3230910342a3c9360a9daac103deeb7b8ede366c442e6b41cb767b6a92aa",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "3eb117afb85609f3e709af0ae4078de29bd7a7deecf79e27c509da43c4351d53",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:47:SparkFun BME280": {
       "ok": true,
@@ -3212,23 +3008,23 @@
       "rank": 47,
       "version": "2.0.11",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/SparkFun_BME280/2.0.11/a3dbce9e/pack.tar.br",
-      "bytes": 13188,
-      "sha256": "8fd981ecacb625569528217a9552f6c63c9acae1d88237eee06cdb765a1f29ba",
+      "bytes": 17529,
+      "sha256": "8ac3672bf0ea1f01a2698a0b06fb7d2233cd1aa6155af0bcde83dde2f08fef42",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "cd80a480ba688ba0fd66c70d37d8f40b16daa67d56e6c2236ee481241a2c2c39",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:43:Adafruit ST7735 and ST7789 Library": {
       "ok": true,
       "name": "Adafruit ST7735 and ST7789 Library",
       "rank": 43,
-      "version": "1.11.0",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_ST7735_and_ST7789_Library/1.11.0/a3dbce9e/pack.tar.br",
-      "bytes": 12175,
-      "sha256": "65df10e762366f5da1153be08e3d995a27f7128c386eafd9dcadf41cc73cf4e9",
+      "version": "1.12.0",
+      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_ST7735_and_ST7789_Library/1.12.0/a3dbce9e/pack.tar.br",
+      "bytes": 17340,
+      "sha256": "87941eec40dba1c3e2bbb69af18ea324eab9c9189204d3dd8b7c640003b5bf36",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "fd3914b26fe2883b2ba4967732a6dba536ea9129c808e31dd6937ca4ef4bc970",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "sourceSha256": "64485e70c1ebfde39905d93730bb9e8a13633fea4ba8f51e2afb2ee5df423bb4",
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:54:ArduinoMqttClient": {
       "ok": true,
@@ -3236,35 +3032,23 @@
       "rank": 54,
       "version": "0.1.8",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/ArduinoMqttClient/0.1.8/a3dbce9e/pack.tar.br",
-      "bytes": 16800,
-      "sha256": "1c5e9464cc7c1a2a0f9c158ae8207a55be1d6123ded8b038eb0cc15932f693b9",
+      "bytes": 22677,
+      "sha256": "acbcc8fb4256ee71b8df06625aa2d2d52657e4efad5c4f44c832c0ed7e1b3c59",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "72c9e7ee00654c1dda794e11c04dec5fae75393aa7686043818ecd85c2fb0749",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:53:ArduinoBLE": {
-      "ok": true,
+      "ok": false,
       "name": "ArduinoBLE",
       "rank": 53,
-      "version": "2.1.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/ArduinoBLE/2.1.1/a3dbce9e/pack.tar.br",
-      "bytes": 64977,
-      "sha256": "476a9f48716be51ad15b255941c8bb31e417907bb46ee9fc4fc98e27aa648b63",
-      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "42a654cbed446c736de2977ef0f133d01d7531da3f4927d132de1db44ad03e45",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "canary header 'BLECharacteristic.h' compiled a different library (header collision); no objects for ArduinoBLE were produced for rp2040:rp2040:rpipico2w"
     },
     "rp2040-rp2040-rpipico2w:51:WiFi": {
-      "ok": true,
+      "ok": false,
       "name": "WiFi",
       "rank": 51,
-      "version": "1.2.7",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/WiFi/1.2.7/a3dbce9e/pack.tar.br",
-      "bytes": 2118234,
-      "sha256": "43c6768043eede0f303fb6c0614bf8ec63c44975f3dc154ceac812409e2fe385",
-      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "5f47cffc1076c4e1cad3706ca9acfdfd801dc1726b2d749f6d66008d775e85cc",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "canary header 'WiFiClient.h' compiled a different library (header collision); no objects for WiFi were produced for rp2040:rp2040:rpipico2w"
     },
     "rp2040-rp2040-rpipico2w:52:Ethernet": {
       "ok": true,
@@ -3272,11 +3056,11 @@
       "rank": 52,
       "version": "2.0.2",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Ethernet/2.0.2/a3dbce9e/pack.tar.br",
-      "bytes": 27159,
-      "sha256": "6e1a32b10b1806856286fbcb4f4b4948fd1f45b47e0e012fc55c7b86906d42ae",
+      "bytes": 42062,
+      "sha256": "e4e5c06ac60fa34d33a68769a6579180be10cb102dce6c59db7aca4e7a797a71",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "7fe247d93f53bef41015b18cc68f45c617cc5444cde17dc221d24642c0195b91",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:55:WiFi101": {
       "ok": true,
@@ -3284,11 +3068,11 @@
       "rank": 55,
       "version": "0.16.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/WiFi101/0.16.1/a3dbce9e/pack.tar.br",
-      "bytes": 119990,
-      "sha256": "d36343265d862d3065d49a4710fc2b6a692c033c90a973d4edc181ac531c36c2",
+      "bytes": 152291,
+      "sha256": "ef455270d05db64e94960a0b635755d965a66c4f4069f0f6b3cbeb425e1db533",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "7d7d2f830fcd39f306e25982584ed7c71bcd470cda0024a54b1e20dc1477ad5d",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:66:ThingSpeak": {
       "ok": true,
@@ -3296,11 +3080,11 @@
       "rank": 66,
       "version": "2.1.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/ThingSpeak/2.1.1/a3dbce9e/pack.tar.br",
-      "bytes": 533219,
-      "sha256": "6d41a8419b8ae23d0db9e4837905f54c8793a35ed2877d6691e6625389b376d8",
+      "bytes": 534264,
+      "sha256": "4daab8017d5167f6cc296a4a3c6d8f1b06eb6d1e29611c9344705f11cbf7d756",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "9704c16a74d91a24ce3da8ad7ec72b85788727d6bce57dba5ef7de5461258b4e",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:61:ArduinoBearSSL": {
       "ok": true,
@@ -3308,11 +3092,11 @@
       "rank": 61,
       "version": "1.8.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/ArduinoBearSSL/1.8.0/a3dbce9e/pack.tar.br",
-      "bytes": 290037,
-      "sha256": "b97dcace61500b66a83b41cdcdc2462152cae505a9b35f16f4a3ff67bbc820e7",
+      "bytes": 438845,
+      "sha256": "2797c517143b68c6f1f8447f96e62c32bf52cd9afe478faba14c5f2c6b8a38ae",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "e640250bd849ef68cb2f78b4ea99d3f4b334a0a24f24aabd1af1d650e50f3799",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:68:Adafruit MQTT Library": {
       "ok": true,
@@ -3320,23 +3104,17 @@
       "rank": 68,
       "version": "3.0.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_MQTT_Library/3.0.0/a3dbce9e/pack.tar.br",
-      "bytes": 18516,
-      "sha256": "155629aae42163bd78164b8ba3ee7c8de04ba80a99ec4301799e0dfd64b61ca4",
+      "bytes": 25174,
+      "sha256": "52c2e9f87a2162e899ff505fbcca253b98f3537b19774b0e563e5e1af4cbed00",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "023baa85ff6fc3b5cc7e210425efa61035f522acadbdcc6c0b2e8a518b70b8ed",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:62:WebSockets": {
-      "ok": true,
+      "ok": false,
       "name": "WebSockets",
       "rank": 62,
-      "version": "2.7.2",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/WebSockets/2.7.2/a3dbce9e/pack.tar.br",
-      "bytes": 39787,
-      "sha256": "9255d86ea7098ebdda5c3a4a91942b6b90ce86828549451afe684a1c72dfcb99",
-      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "65413a0c5c58f532ccf01aba78126fbfca7afb0877b97bff6d5bb7993ddd59d7",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/wl_definitions.h:54:20: error: 'WL_NO_SHIELD' conflicts with a previous declaration"
     },
     "rp2040-rp2040-rpipico2w:58:TinyGSM": {
       "ok": true,
@@ -3344,11 +3122,11 @@
       "rank": 58,
       "version": "0.13.0-rc.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/TinyGSM/0.13.0-rc.1/a3dbce9e/pack.tar.br",
-      "bytes": 343052,
-      "sha256": "8bca88c205e5eee7c73f5238df6ac12e37fd49e0c5e91958e3aa1d67562c975b",
+      "bytes": 343134,
+      "sha256": "d8f672b1850f188963590b13283185621db46d6af74119d8cdce0a4f7937cd97",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "f81cbff72f62e1be82474eeb813b87751d5b46c4c5dd2a0612a5ea94bc561279",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:69:Adafruit FONA Library": {
       "ok": true,
@@ -3356,11 +3134,11 @@
       "rank": 69,
       "version": "2.0.6",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_FONA_Library/2.0.6/a3dbce9e/pack.tar.br",
-      "bytes": 18692,
-      "sha256": "98a8a58b9ff72a74e6b0a7b097b75259fc91c0a03cfc106e4c672ca6f2840dec",
+      "bytes": 31673,
+      "sha256": "a620583fa75e8cf2d7634d0f494e84261a5710d2930aaeeeb8b6ccb4b4165f8c",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "0c4d447c48bcb5a50303f2b9f784061bd92d429ecab748a166094d49c8f94626",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:71:TinyGPSPlus": {
       "ok": true,
@@ -3368,35 +3146,23 @@
       "rank": 71,
       "version": "1.0.3",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/TinyGPSPlus/1.0.3/a3dbce9e/pack.tar.br",
-      "bytes": 8796,
-      "sha256": "f2816ed6178281166623d78d9d09616a433beb9097505984bb78a7fb85a365ca",
+      "bytes": 12456,
+      "sha256": "ec7f65cd3c68baf330c94911fdf774adb3376ff1f65c0f520a020df8733960f1",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "5d15a2c2bfe0eb16fb7dc801ff9d27d64ff9a6dd4b6c85e4e3642000c04111c8",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:67:Blynk": {
-      "ok": true,
+      "ok": false,
       "name": "Blynk",
       "rank": 67,
-      "version": "1.4.0",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Blynk/1.4.0/a3dbce9e/pack.tar.br",
-      "bytes": 112036,
-      "sha256": "60f41b57dea8e71a68bd2039cae3ebc1b57fb1bb080712a76c1b006a1f1f4f13",
-      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "a629c78a4883f4879fdcae59258255a22dc131bb86fcb973ca961f50cd52258d",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
     },
     "rp2040-rp2040-rpipico2w:75:ArduinoOTA": {
-      "ok": true,
+      "ok": false,
       "name": "ArduinoOTA",
       "rank": 75,
-      "version": "1.1.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/ArduinoOTA/1.1.1/a3dbce9e/pack.tar.br",
-      "bytes": 51146,
-      "sha256": "ab71f59f8e8d7d1023109543efcdeb1a9e46d260a5da7dd213d7b20d0a89d560",
-      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "b72aa84bd14c4f805985586c385f00cdde5c061295bac64b0510eacba8f5f4fe",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/ArduinoOTA/src/ArduinoOTA.cpp:30:10: fatal error: include/UdpContext.h: No such file or directory"
     },
     "rp2040-rp2040-rpipico2w:70:Adafruit GPS Library": {
       "ok": true,
@@ -3404,11 +3170,11 @@
       "rank": 70,
       "version": "1.9.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_GPS_Library/1.9.0/a3dbce9e/pack.tar.br",
-      "bytes": 51959,
-      "sha256": "965efcddd214b6c805d9d14fc3336fe21b7a6ef17b055e71df516cd346b6f48c",
+      "bytes": 70236,
+      "sha256": "32018882dd74f823bdee4c345b9d3f7aab4b22851b2e98940d09e531f53a9bda",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "13328887194f9b7f48c3c1270b7947fdc42b4d0d59418da2c9e30ac9f114b2c9",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:77:DS3231": {
       "ok": true,
@@ -3416,23 +3182,17 @@
       "rank": 77,
       "version": "1.2.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/DS3231/1.2.0/a3dbce9e/pack.tar.br",
-      "bytes": 35543,
-      "sha256": "728a633c4e8a51f93920db7323f2bc84f4c1378a610d8792ad63d884a62a1f20",
+      "bytes": 39853,
+      "sha256": "ddd8f6b5a139e796d6228d93bb618c5e4dd56d80b991fbbd52cd5723d295152c",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "426adcfa576cefa61276a7246ea90c4a6c49c26f37f01e726ac3c1865fb280a6",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:80:MsTimer2": {
-      "ok": true,
+      "ok": false,
       "name": "MsTimer2",
       "rank": 80,
-      "version": "1.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/MsTimer2/1.1/a3dbce9e/pack.tar.br",
-      "bytes": 5548,
-      "sha256": "e755f8cf694f177aa5d20bbd23c7e6aef72f664c1611a31a675bc36a08f025fb",
-      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "1ac0cd02c1218594f1602fd3ae8387bd20776b72f9461d52dd977650b5ca5058",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture"
     },
     "rp2040-rp2040-rpipico2w:81:SimpleTimer": {
       "ok": true,
@@ -3440,11 +3200,11 @@
       "rank": 81,
       "version": "1.0.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/SimpleTimer/1.0.0/a3dbce9e/pack.tar.br",
-      "bytes": 4722,
-      "sha256": "f513cf21e0424047067effa43acb085ae72576e49b8858b9c70abca447f9463f",
+      "bytes": 5317,
+      "sha256": "c7e6813dfaaf1bdec82ac59b407e8143a234b99007079af3d428a09a955b6453",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "7958ac22870ad824af04dd7d820be07541c41b57b12475844f741d523937a2a6",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:76:SdFat": {
       "ok": true,
@@ -3452,11 +3212,11 @@
       "rank": 76,
       "version": "2.3.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/SdFat/2.3.0/a3dbce9e/pack.tar.br",
-      "bytes": 731625,
-      "sha256": "da70d7b19051b72750846f51aa4bbaea2be5b60b508df02810c96b470f4608bd",
+      "bytes": 788551,
+      "sha256": "bfd89c861d4b15bc5a240fec1d97791c5db89222299bb883abd499edb65c02c1",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "2e23a83ca785a896c21de86db00c94e655e63ae815b53c10c80a0297d349ac79",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:82:AccelStepper": {
       "ok": true,
@@ -3464,11 +3224,11 @@
       "rank": 82,
       "version": "1.64",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/AccelStepper/1.64/a3dbce9e/pack.tar.br",
-      "bytes": 18449,
-      "sha256": "23537c0f5d51f5d0f28cd8b27af0882ce560ce37ef1eef55acc386829d6edceb",
+      "bytes": 22709,
+      "sha256": "186cffda2ce639ad3419090af7f7b00e9c28aed0f8e17cb5f7ed0a7c6a1fd140",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "5e24689250fae2ec0d6a1a2bb18121a8bc54e84fa3396cbd3b7f51015d624f44",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:83:Adafruit PWM Servo Driver Library": {
       "ok": true,
@@ -3476,11 +3236,11 @@
       "rank": 83,
       "version": "3.0.3",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_PWM_Servo_Driver_Library/3.0.3/a3dbce9e/pack.tar.br",
-      "bytes": 7946,
-      "sha256": "2bee0a9ecfb4270cf26a9ac0310f091a8ea391f6181c90f0efb53f0e30637850",
+      "bytes": 10085,
+      "sha256": "2ecd4103296703fe6d005131aa8c4a2c9370e998fc43ff8cdbe4a5982fd1c6f8",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "03b381379d980873e39fe9133a529343e660091885731adab6ecb9e118c11a2b",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:84:Keypad": {
       "ok": true,
@@ -3488,11 +3248,11 @@
       "rank": 84,
       "version": "3.1.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Keypad/3.1.1/a3dbce9e/pack.tar.br",
-      "bytes": 17671,
-      "sha256": "8905d2b23d151a96fd5d0169429ba76df906e155b2881aad004053bf68315035",
+      "bytes": 20045,
+      "sha256": "a11aa10e6eee9e5e755f75403659978d0f8ae4eb46e1a44fc3d9111721669592",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "af21a885a5122ab5e0e1c1e8087703cfd3c093f3a617a92db69a8e823896f709",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:86:Bounce2": {
       "ok": true,
@@ -3500,23 +3260,17 @@
       "rank": 86,
       "version": "2.71",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Bounce2/2.71/a3dbce9e/pack.tar.br",
-      "bytes": 100500,
-      "sha256": "a3f7b48d33217c7101f1745f4d416819f96b7ee06e49b1a214a855cf7c277a5e",
+      "bytes": 101810,
+      "sha256": "d316ce564c6b04a0c7f4b379c5ea0e3dabcca25aed46ed5e68d55dcfe7d96f02",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "c339ec443a4dd43bd5c4640b26c0d5760ecdfc8be79436fc6b9b1d55a7231020",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:85:Encoder": {
-      "ok": true,
+      "ok": false,
       "name": "Encoder",
       "rank": 85,
-      "version": "1.4.4",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Encoder/1.4.4/a3dbce9e/pack.tar.br",
-      "bytes": 10034,
-      "sha256": "f2e3d1d1cc38fd2472e869c7c616f337a7547f044595aca34d5debe7e0a346d1",
-      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "789ec4f891ceaef9b3a8f677832c8d2e1b4438bcc21dbf7f607790add179541f",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\""
     },
     "rp2040-rp2040-rpipico2w:88:TM1637": {
       "ok": true,
@@ -3524,11 +3278,11 @@
       "rank": 88,
       "version": "1.2.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/TM1637/1.2.0/a3dbce9e/pack.tar.br",
-      "bytes": 9361,
-      "sha256": "4acadd4b359f49fafab214fb0437149d06b6753976341501d48b3ccb6e859f2d",
+      "bytes": 11004,
+      "sha256": "d1f12b5448c45fe5763ac56d4ce7077facbd9bb2820d76a958ff6c2bda08619b",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "228dacee35a6b4aced28c8fac6838468d57b128d1f51bed9af31b42e855811e6",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:89:LedControl": {
       "ok": true,
@@ -3536,11 +3290,11 @@
       "rank": 89,
       "version": "1.0.6",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/LedControl/1.0.6/a3dbce9e/pack.tar.br",
-      "bytes": 6761,
-      "sha256": "6fecce9755390bcedfb3214afe169f471ed57aef2739b0b40098001ba3de7a65",
+      "bytes": 8416,
+      "sha256": "384ab2cfaf309bbf8169be01b3b5fbee6271d0be72226d4fe9039af21fec228f",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "ba946067547b2bd2c0a10ff6e45f0a8a1be7488c58b6ebb1351236ea80219d89",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:90:Streaming": {
       "ok": true,
@@ -3548,23 +3302,17 @@
       "rank": 90,
       "version": "6.3.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Streaming/6.3.0/a3dbce9e/pack.tar.br",
-      "bytes": 44543,
-      "sha256": "aeb600a1d7c7b1a640ac4a423842179b16dc2fe2e86f04185265d32bbc9ae5b5",
+      "bytes": 44502,
+      "sha256": "ee9020a82f653887cbdbaf3eea909a289355741a75fc3fa51b336e29c79c23b7",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "f5a39aa609d4ef9044b310bb141fb3b6de2f28acfd7694da39ade6b1a5ab5eec",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:79:lvgl": {
-      "ok": true,
+      "ok": false,
       "name": "lvgl",
       "rank": 79,
-      "version": "9.6.0",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/lvgl/9.6.0/a3dbce9e/pack.tar.br",
-      "bytes": 10365855,
-      "sha256": "5623fdc00d379e10289f8e80830faa19d2a6bd9a523fb348cc98ce26df939a75",
-      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
-      "sourceSha256": "a48dd69dca96f7a012ab9d257f2ababb1e89743b2b1c71e678291574ff852118",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "error": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory"
     },
     "rp2040-rp2040-rpipico2w:91:CircularBuffer": {
       "ok": true,
@@ -3572,11 +3320,11 @@
       "rank": 91,
       "version": "1.4.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/CircularBuffer/1.4.0/a3dbce9e/pack.tar.br",
-      "bytes": 37276,
-      "sha256": "4a1bf553056eb10f861e99a11861a15d0c85b1117a42df5dd7f2b1792be24ec1",
+      "bytes": 37286,
+      "sha256": "6a5714ab6d89a84454533318668ab2071d339646fc061468e0c17b0fa31b7a6e",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "3c71e2c81c17dc9140f078a7b6fe1fd89ea4b8a05dd45ea8031a9f9aed78806b",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:92:Adafruit DotStar": {
       "ok": true,
@@ -3584,11 +3332,11 @@
       "rank": 92,
       "version": "1.2.5",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_DotStar/1.2.5/a3dbce9e/pack.tar.br",
-      "bytes": 25359,
-      "sha256": "611806cfbeaf4d7dac92b9262bfc46bb538532de8601c71d34179fd8542e517a",
+      "bytes": 27854,
+      "sha256": "21b045ed1f78876ec8cb8e3edc0e45eb2d81dfdf940ff9356b2c83de405a1bdf",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "a8c41e2a56e98c1d4c76c8945924f418371dfbb12384d5ee1f13c87224237378",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:94:Adafruit MPU6050": {
       "ok": true,
@@ -3596,11 +3344,11 @@
       "rank": 94,
       "version": "2.2.9",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_MPU6050/2.2.9/a3dbce9e/pack.tar.br",
-      "bytes": 335280,
-      "sha256": "db5d50128e837c8eed2872c80138a7ef4b896e29bed1628f1f8e3143f03bae0e",
+      "bytes": 339413,
+      "sha256": "87d7991386466e1e687f5748f386a00db778f04500f7d8ae1bc78a764c483bc7",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "01fab6f5123702a275a66582a8573b9bcb2e9f9a827d16b857227c80a31bd225",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:95:Adafruit LIS3DH": {
       "ok": true,
@@ -3608,11 +3356,11 @@
       "rank": 95,
       "version": "1.3.0",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_LIS3DH/1.3.0/a3dbce9e/pack.tar.br",
-      "bytes": 471228,
-      "sha256": "bdbb8b0b32c29030ea45b04914eae6f57fea49700007ce2e84bc796c4a5915d5",
+      "bytes": 474331,
+      "sha256": "d977eac75d31420730f4c2d8b0c134ec50af0884954241341c06d6fdaffda04b",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "eddd984e4c03461b97e68fec172c66de6edd6a39f35b625f1f27758daf56b558",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:96:Adafruit TSL2591 Library": {
       "ok": true,
@@ -3620,11 +3368,11 @@
       "rank": 96,
       "version": "1.4.5",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_TSL2591_Library/1.4.5/a3dbce9e/pack.tar.br",
-      "bytes": 8659,
-      "sha256": "7d8e289331e56c935bc82f90e0402c687746a0ceaae911df52f260590532e293",
+      "bytes": 11143,
+      "sha256": "de0a00db2e1fc6eb3fef5a3c7b6bb627793b374c9f7ff9c9ad80075259d81c85",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "2a62757bfc898b16ccd2533bac3467d3782a22e5c7c5b1fb608d2cce1b1ba6aa",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:97:Adafruit APDS9960 Library": {
       "ok": true,
@@ -3632,11 +3380,11 @@
       "rank": 97,
       "version": "1.3.1",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_APDS9960_Library/1.3.1/a3dbce9e/pack.tar.br",
-      "bytes": 303754,
-      "sha256": "bdf7892bfbc65aee08510b857a740a6206fad49c8d0faf818529d68579841d8a",
+      "bytes": 307570,
+      "sha256": "a46d79d2f809b2e14ffbbbe48dc637a6beaaa5b8f87713da77f8afaae407ae8c",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "4891398617a35f3b454f34799c2c7cb3179c9a152a7d18eaf3187d3727df1309",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:93:WS2812FX": {
       "ok": true,
@@ -3644,11 +3392,11 @@
       "rank": 93,
       "version": "1.4.7",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/WS2812FX/1.4.7/a3dbce9e/pack.tar.br",
-      "bytes": 587005,
-      "sha256": "df7a060fecdcb88ce4c0b038344d86971d9613f933e28be0798c8f44b857e141",
+      "bytes": 604289,
+      "sha256": "caa41fba84ffa27b9e317b48b5494be83dc7baf39254745eecf98751fa8ed241",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "0dbafdb29a3bdecb6e7f54ea430df048370ed18f097272008770cae3511fa341",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:78:TFT_eSPI": {
       "ok": true,
@@ -3656,11 +3404,11 @@
       "rank": 78,
       "version": "2.5.43",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/TFT_eSPI/2.5.43/a3dbce9e/pack.tar.br",
-      "bytes": 373162,
-      "sha256": "d6f9f79b5d2f7e2bff5a11910f222a03a984b519a2d1485bfd807c0e4b54332d",
+      "bytes": 423041,
+      "sha256": "4dcac8f320b84467af3259ffe558a40ca5050657e5254457c5435a967b0efad5",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "15bfe0fabb3c776c44340a2b5181e1e83400003d3c15ff460e0c10266fabbdb2",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:100:Adafruit VEML7700 Library": {
       "ok": true,
@@ -3668,11 +3416,11 @@
       "rank": 100,
       "version": "2.1.6",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_VEML7700_Library/2.1.6/a3dbce9e/pack.tar.br",
-      "bytes": 8125,
-      "sha256": "f9d4db5e72882cbe7ff7756ed3f9953b55e28e4e71dd27444b958d8c1cc8b377",
+      "bytes": 10992,
+      "sha256": "d3a2af4fe39c9b6c0c0275ea80d56887434c0084c8ccf52a865569dccc98a863",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "d863fff72925c66e552aa4878390a12635465e4274cfe08f9fedfb4c2b0e52e5",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:98:Adafruit BNO055": {
       "ok": true,
@@ -3680,11 +3428,11 @@
       "rank": 98,
       "version": "1.6.4",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_BNO055/1.6.4/a3dbce9e/pack.tar.br",
-      "bytes": 1499438,
-      "sha256": "ab8d9b1325e56dfc3af3d6628c7ae4a2f6f217c3868329801b200b4c90a7985f",
+      "bytes": 1503655,
+      "sha256": "018fcd4372bba7721384868fb03930c1d0dec4748bd27941bd9ee897ec9108dd",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "f5d9d82bd81b73be6b8d5ec3743ed80a7ffc8ce7341f83c57b4d286e5e9d5d2c",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2w:99:Adafruit BME680 Library": {
       "ok": true,
@@ -3692,11 +3440,11 @@
       "rank": 99,
       "version": "2.0.6",
       "packPath": "dist/pack100/rp2040-rp2040-rpipico2w/Adafruit_BME680_Library/2.0.6/a3dbce9e/pack.tar.br",
-      "bytes": 730603,
-      "sha256": "21e8047efcbc27ad7865e446ec02ba82a4bb7110175a7290d5a675bb22ab31aa",
+      "bytes": 737911,
+      "sha256": "0999ad6092bcf3a8f7b4a1367a80697b48e0ac2e6ae90528e1205ebad76faf37",
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "2d2904b8f1c8cf3c5226b086eb110c12dfe72a9c6f1ef2685a20e4ee4730c13c",
-      "note": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)"
+      "note": null
     },
     "rp2040-rp2040-rpipico2-arch-riscv:1:EEPROM": {
       "ok": true,
@@ -4047,16 +3795,10 @@
       "note": null
     },
     "rp2040-rp2040-rpipico2-arch-riscv:40:WiFiNINA": {
-      "ok": true,
+      "ok": false,
       "name": "WiFiNINA",
       "rank": 40,
-      "version": "2.1.1",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2-arch-riscv/WiFiNINA/2.1.1/4eb5501e/pack.tar.br",
-      "bytes": 31541,
-      "sha256": "ea20895686921677aa6c8cb694a44bc24f300d1e2dd0f701eff0b1dea509ddea",
-      "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
-      "sourceSha256": "c2e446b0e80f878d7d9d0c50f905bf40aa64e671f3647911846447c57322fd44",
-      "note": null
+      "error": "canary header 'WiFi.h' compiled a different library (header collision); no objects for WiFiNINA were produced for rp2040:rp2040:rpipico2:arch=riscv"
     },
     "rp2040-rp2040-rpipico2-arch-riscv:41:WiFiEsp": {
       "ok": false,
@@ -4119,16 +3861,10 @@
       "note": null
     },
     "rp2040-rp2040-rpipico2-arch-riscv:51:WiFi": {
-      "ok": true,
+      "ok": false,
       "name": "WiFi",
       "rank": 51,
-      "version": "1.2.7",
-      "packPath": "dist/pack100/rp2040-rp2040-rpipico2-arch-riscv/WiFi/1.2.7/4eb5501e/pack.tar.br",
-      "bytes": 2118829,
-      "sha256": "00cbb669f6b16e6c231f4a6e050f3d8167718855c5e9be85f784629963bd1f10",
-      "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
-      "sourceSha256": "5f47cffc1076c4e1cad3706ca9acfdfd801dc1726b2d749f6d66008d775e85cc",
-      "note": null
+      "error": "canary header 'WiFiClient.h' compiled a different library (header collision); no objects for WiFi were produced for rp2040:rp2040:rpipico2:arch=riscv"
     },
     "rp2040-rp2040-rpipico2-arch-riscv:52:Ethernet": {
       "ok": true,

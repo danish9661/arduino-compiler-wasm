@@ -44,7 +44,7 @@ const EXPECTED_FQBNS = [
   'esp32:esp32:esp32c6',
 ];
 const EXPECTED_ROWS_PER_FQBN = 100;
-const EXPECTED_PACKED = 1124; // canonical packed rows; +64 riscv rows packed by library-packing lane
+const EXPECTED_PACKED = 1070; // canonical packed rows after PACKSPEC repair (WiFi-impostor + zero-object dispositions; see packs/mark-*.mjs)
 
 /** Read meta.json / plan.json from a real brotli tar pack. */
 function packDocs(p) {

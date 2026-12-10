@@ -16,9 +16,9 @@
     "not-applicable-to-family"
   ],
   "counts": {
-    "packed": 75,
-    "installable-not-packed": 8,
-    "not-applicable-to-family": 17
+    "packed": 73,
+    "installable-not-packed": 9,
+    "not-applicable-to-family": 18
   },
   "note": "Evaluation manifest only. packed rows were re-read and verified from real files in this worktree. No runtime/browser/L2/ready claim.",
   "rows": [
@@ -3722,7 +3722,8 @@
           "include/ArduinoJson/CMakeLists.txt": "3978c6ece5b6575dc8fa005a3b7ec020079b5cfd56c4ba0e6f96dcea44f35d01"
         },
         "objects": 0,
-        "header": "ArduinoJson.h"
+        "header": "ArduinoJson.h",
+        "headerOnly": true
       },
       "reason": "real arduino-cli GCC canary pack built from unmodified ArduinoJson@7.4.3 for esp32:esp32:esp32s3"
     },
@@ -3807,7 +3808,8 @@
           "include/IRremote/private/IRTimer.hpp": "93ef73ce03587ec6e37297005c87e794f4f5907c6566e91be65ce8e40a7c4b0b"
         },
         "objects": 0,
-        "header": "IRremote.hpp"
+        "header": "IRremote.hpp",
+        "headerOnly": true
       },
       "reason": "real arduino-cli GCC canary pack built from unmodified IRremote@4.7.1 for esp32:esp32:esp32s3"
     },
@@ -4901,42 +4903,9 @@
     {
       "rank": 51,
       "name": "WiFi",
-      "status": "packed",
-      "pack": {
-        "path": "dist/packs/libs/esp32/esp32-esp32-esp32s3/WiFi/1.2.7/cb661e7bf54c/pack.tar.br",
-        "repoPath": "dist/packs/libs/esp32/esp32-esp32-esp32s3/WiFi/1.2.7/cb661e7bf54c/pack.tar.br",
-        "sha256": "e3d328c7158c1189d4726f83e7079297288e686723ee4aa5e4ed5d0bfd23514a",
-        "bytes": 61748,
-        "version": "1.2.7",
-        "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
-        "verified": true,
-        "fqbn": "esp32:esp32:esp32s3",
-        "coreVersion": "3.3.10",
-        "sourceSha256": "a43687e2239f4b22a717d8fb2c0d20e91b36b3c5b61c42180bff03b62ba2c86b",
-        "sourceFiles": {
-          "include/WiFi/WiFi.cpp": "7cbf26868e32aadf6323694d593ddd72693cff34075f85f69b5e016140c477e9",
-          "include/WiFi/WiFi.h": "fdd3f34b2405496468ec4a722397192fac60ddb51e2b0b04477160115bb3f02c",
-          "include/WiFi/WiFiClient.cpp": "112ef49957f57c11d6f8ecb59cc5ec470b3bd945345c2d7e92bc6c9185893ae0",
-          "include/WiFi/WiFiClient.h": "516eff994576f218c1c5fe224e973f529bce7160ee09e2e49ff162cf08ecfeea",
-          "include/WiFi/WiFiServer.cpp": "26081f8a7c5df7295ba776ff47522461ed6862e17c68eeeae500d830ff404552",
-          "include/WiFi/WiFiServer.h": "e75d5642f4f9fb3ddad3e385ee669c75fad3fd1b9d06047b542b638f6862219a",
-          "include/WiFi/WiFiUdp.cpp": "bb0ee11ec3d883110baee9170652b5c539914df327410be020a50899558bdd1e",
-          "include/WiFi/WiFiUdp.h": "667ad4b0f2bba05c97c4155a7545568ca03f7fe13e5517bf419b6dff514e6796",
-          "include/WiFi/utility/debug.h": "f2c2a8e5ee22e6c32f07b3442f946c484de212db7ef95d872c288bd89314ca2e",
-          "include/WiFi/utility/server_drv.cpp": "8fc8cc50b185221f996e98dfcd88cb35df138ebc152453f8d998d94acf689fbe",
-          "include/WiFi/utility/server_drv.h": "106994e94e677ada212f84d04fd157d06a11d5b8ea52d49da4b1b0ecca376e69",
-          "include/WiFi/utility/spi_drv.cpp": "ca184f14c3c818d0cf671a7da2aa8328bb15f2be84fb56727a5244a9bd2bd265",
-          "include/WiFi/utility/spi_drv.h": "d184d071482e852b75005cd6266876686fd988bfbb052cfa870cd2e34af0f050",
-          "include/WiFi/utility/wifi_drv.cpp": "f409859cd430b10b89e899d8d40c9ca01bbd434b66424b5c230e4f4f13198b44",
-          "include/WiFi/utility/wifi_drv.h": "2c4ec9e4d8bb4bf97c4f3e8e9f95f0fffba4cfcda3a3f5c9b6c44c44b5579995",
-          "include/WiFi/utility/wifi_spi.h": "06bcbb6cbbfb7ac62b506f0d497034d96e0a7f967b404e8e3f2ae822fdde0626",
-          "include/WiFi/utility/wl_definitions.h": "9e1e70748cf53c39dcf07d51a7f86e7ab55fbf18c6922e90c00a64a853e9965b",
-          "include/WiFi/utility/wl_types.h": "809059351b604d284075c25982118eea832978fd5134aeca23f93c24e17bcd78"
-        },
-        "objects": 8,
-        "header": "WiFi.h"
-      },
-      "reason": "real arduino-cli GCC canary pack built from unmodified WiFi@1.2.7 for esp32:esp32:esp32s3"
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Canonical WiFi 1.2.7 packs the WiFiNINA SPI-shield driver (name=WiFi, no mode()/WIFI_STA API), not this board's native WiFi. Marked not-applicable-to-family so resolution falls through to the packed core-bundled WiFi extension row (WiFi 3.3.10). The WiFiNINA canonical row remains available for SPI-shield boards."
     },
     {
       "rank": 52,
@@ -5099,85 +5068,9 @@
     {
       "rank": 55,
       "name": "WiFi101",
-      "status": "packed",
-      "pack": {
-        "path": "dist/packs/libs/esp32/esp32-esp32-esp32s3/WiFi101/0.16.1/cb661e7bf54c/pack.tar.br",
-        "repoPath": "dist/packs/libs/esp32/esp32-esp32-esp32s3/WiFi101/0.16.1/cb661e7bf54c/pack.tar.br",
-        "sha256": "0be9b67c58c6da4a1793a96604e3a9546ce93d618e1bb6e80343927cede46553",
-        "bytes": 136476,
-        "version": "0.16.1",
-        "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
-        "verified": true,
-        "fqbn": "esp32:esp32:esp32s3",
-        "coreVersion": "3.3.10",
-        "sourceSha256": "f8c770ad634c159d2f85adaef5a5212f1bad061080686b8b3e4e1f8e5acedd06",
-        "sourceFiles": {
-          "include/WiFi101/WiFi.cpp": "720939cd6b303e629eee083f1920b27db9f0b61bc4b6120ea440e25c353bf9d5",
-          "include/WiFi101/WiFi101.h": "2a9c8614ca97a17290ed40505b11e7a978907cb02cfadaa2ce75c543bf6e9ffe",
-          "include/WiFi101/WiFiClient.cpp": "cf7bc309a1960a7d17c32a3b37a145b8e00d59cfbbc8a71794fe7a68fc692742",
-          "include/WiFi101/WiFiClient.h": "be5856628a22fda713cc6c199056d77f2110abb7e77f10b179bbc50fb04e82b5",
-          "include/WiFi101/WiFiMDNSResponder.cpp": "11eaed69de6d3e9fcea0e684155ec633d00989f9dfd605379c841622534f6433",
-          "include/WiFi101/WiFiMDNSResponder.h": "7620a33ecd90e89dc3d22e9072a67016fa483740c0f285259b44ea0bf426dbf3",
-          "include/WiFi101/WiFiSSLClient.cpp": "f7ebfb3c445b228556903ab414962b1d450d184c271aa4494ddefdb87a5b5347",
-          "include/WiFi101/WiFiSSLClient.h": "da190a26af8ff5967e932a649dcf53b645c864dd52b67d50fd498f35c45be50a",
-          "include/WiFi101/WiFiServer.cpp": "d237dfb4baca7cf78678512c55dbb06429183e31ae5957206d9ca769904b64b0",
-          "include/WiFi101/WiFiServer.h": "799ea0a422d57b5912b0907fba0b52be735c17231cc2a4c5a0e66819766b761e",
-          "include/WiFi101/WiFiUdp.cpp": "6eec58e509e75ebb86315eb2a12d192c086782ec87f2ed1a7f17bd20ee5f8303",
-          "include/WiFi101/WiFiUdp.h": "5207649f6237674914d6ef1f5fea5bf49e4b3d788c8e95cc5aee0113148aab4e",
-          "include/WiFi101/bsp/include/nm_bsp.h": "2c7a4036e8bd584941b5bbf29158cad5b427e829041e2324ffa850162f9c9f6c",
-          "include/WiFi101/bsp/include/nm_bsp_arduino.h": "d4018630e2861138e4903c6aa987682585675ed5a6653b161a1d7c8db547ff54",
-          "include/WiFi101/bsp/include/nm_bsp_avr.h": "489b43930ab525484d348e46fca32bc32cb5a84fa54667b21f0b473e13482f92",
-          "include/WiFi101/bsp/include/nm_bsp_internal.h": "25f2abeaa4d5a0e1dbd2d4c14aa023a6af9cc7643329c25b9f402c6d0bb0dd71",
-          "include/WiFi101/bsp/include/nm_bsp_samd21.h": "8fa5dc624e94139db842078b13dd429524a02adedfeaf5f796f15edbc0348dbf",
-          "include/WiFi101/bsp/source/nm_bsp_arduino.c": "c63d20292eb8dfc526f7e5070fd0a5d1138d6843aa955d34d56f8e2915e16af0",
-          "include/WiFi101/bsp/source/nm_bsp_arduino_avr.c": "4c03f415a88709eb8e40a126906904af309a6cd7ca412bdcf3eb8a1fc68e06ad",
-          "include/WiFi101/bus_wrapper/include/nm_bus_wrapper.h": "99bd69b8e79d18ffad3fb57985c684130a2fc07d831b005ed09e6ac96edefca2",
-          "include/WiFi101/bus_wrapper/source/nm_bus_wrapper_samd21.cpp": "0337cee09ad8c9877976a0f3c1f5c9c931c84042f51e51fb1866c50d0bd6af46",
-          "include/WiFi101/common/include/nm_common.h": "733eb3e4a1a4ed5dfba72002006f89824776fbbcaf6c92c29e39532c7b048160",
-          "include/WiFi101/common/include/nm_debug.h": "5b24b1a3cf47d35da5192cb7073f65e097e674bf7723f7bfc9653d06bfaaa4ba",
-          "include/WiFi101/common/source/nm_common.c": "ad1c0816f77a91e4f6c504f61d78ea6aaa0af6d1e6db006dac26234b66704cdc",
-          "include/WiFi101/driver/include/ecc_types.h": "8ed3535a06c4857a1dfa3f592f1ebd09dca8f6c0a98c1929d72e1f5e306526c2",
-          "include/WiFi101/driver/include/m2m_ate_mode.h": "7109a28e0c2d0d2dffaabef3c600fa8f973ebfbf6586ad95464e2e82d87b3c39",
-          "include/WiFi101/driver/include/m2m_crypto.h": "0a283501fa598e624c3c59d480a2d0a07731de6c1616bb8807dcc11846c9c9df",
-          "include/WiFi101/driver/include/m2m_ota.h": "071eb1edd8f74d54159e6d32831891939849b9f020944fe0b03cafbf73c17db0",
-          "include/WiFi101/driver/include/m2m_periph.h": "6e61784041263e0dfdf3cd4794b62ac0fba6aab1d974c1094df75427be4775c9",
-          "include/WiFi101/driver/include/m2m_ssl.h": "c16ac6aabf94680b05f6740fb8a314b1459700b2febbeb6600f29b8abec748dc",
-          "include/WiFi101/driver/include/m2m_types.h": "4cf09502a8c296344b3d56587e011a6337cf1f5537b0e89951f0d571b581ac7c",
-          "include/WiFi101/driver/include/m2m_wifi.h": "0763c200ea6daf66dd7476151905de28b635477b94833cc06b9dc5d04a579570",
-          "include/WiFi101/driver/source/m2m_ate_mode.c": "803639a68e2fe784894037d9cfc6d179c11cf0b39afef380ce9c675d8b450ce7",
-          "include/WiFi101/driver/source/m2m_crypto.c": "abbcf81965308c5d66c9369b2cf26216b0eb244cd96986f8c0e12d1652d940c0",
-          "include/WiFi101/driver/source/m2m_hif.c": "d326f9fdf1134a3a344e4912851e6ca93da33f4cf98aa67e7646e2d277e65d07",
-          "include/WiFi101/driver/source/m2m_hif.h": "de10d9e8380b1b64c48fcc3909241038bc0dbc77c8bc8c6d503dcf0c428eba16",
-          "include/WiFi101/driver/source/m2m_ota.c": "412320cdb6102eb364b76f3628203f2ff01f2d4ad535307668db993c78c3a9ae",
-          "include/WiFi101/driver/source/m2m_periph.c": "e9e61ac7100a3dce61b1b98c85ab73ecbea996ad9fe889703196dc3a1b3c3c6d",
-          "include/WiFi101/driver/source/m2m_ssl.c": "d9fc851f9caa9397ad221bb3b9f811d81c214067459bcb06868965eb352d3917",
-          "include/WiFi101/driver/source/m2m_wifi.c": "72c7878f6bba6f5d0687b128c10d4d7da830d57c6bb6a2c7c84cbecabb6752f7",
-          "include/WiFi101/driver/source/nmasic.c": "6314a57538a5a2c0aa4b88b9dcce03f6b75e748d4d679c8b32bdc6717c0fc8ec",
-          "include/WiFi101/driver/source/nmasic.h": "84c67b95f2f9d14df0afee8887547e364c17a1d359422994b82489182dab16be",
-          "include/WiFi101/driver/source/nmbus.c": "a483bbd0748d27d86ef1528370d9c0057df6aa16eedcb2da71f5b933616f93e5",
-          "include/WiFi101/driver/source/nmbus.h": "f0b010bef38bb3cb7c91b2e9772fcb25479295e94a7709a66e789244bc023872",
-          "include/WiFi101/driver/source/nmdrv.c": "2b12899096e87a7e9f6faa43f764432affb6e0e27b64b163e9761092b774f2f2",
-          "include/WiFi101/driver/source/nmdrv.h": "af0cfca767d93715b5563504cdad4f44540ac6055f01b3eee47b2c6cf4156497",
-          "include/WiFi101/driver/source/nmi2c.c": "8aa8a6a9ea93bd6d47088bf7773ed5a366f8e2d58aaffdc1a8ba1f6471cbe235",
-          "include/WiFi101/driver/source/nmi2c.h": "cbecd5bf4fe52b1cd3fc6a9b3ce009d8c803efb56068f24e867268dfed65ea87",
-          "include/WiFi101/driver/source/nmspi.c": "2a57b9a30456daccc4255bbf0b3a3f4231b4940641f632260413deb390d5cef5",
-          "include/WiFi101/driver/source/nmspi.h": "0ca5ba1305aae0cb38190a3daaad56b3351dcc0ad76a99eb6c5c53f1e08f27ca",
-          "include/WiFi101/driver/source/nmuart.c": "8434ad6a2f32645fe4170a7e6ec046292129652dc4de8843411c31797f705cc3",
-          "include/WiFi101/driver/source/nmuart.h": "f7a5dc5c7ea7dc16785a2af0cab08ebaefc9c5ea8bea0ad322f0e85c91f66c5b",
-          "include/WiFi101/socket/include/m2m_socket_host_if.h": "4b5b34f4e0831c11a64ad0a42d5330d3917a683c09e747b5a28a097dc43f04a0",
-          "include/WiFi101/socket/include/socket.h": "f528be7bf871ac6f650f299b80601a902cb72bde271342ae6c5231c3d832c4c0",
-          "include/WiFi101/socket/source/socket.c": "bba3774b1e71a6cc050d067dc10ac25842d411fc0476c91869743451a79be37c",
-          "include/WiFi101/socket/source/socket_internal.h": "e2e029a9c70588975366c5bdf8d0d6ac5c2817c5944de1f84aec5ef8fc3fb3ce",
-          "include/WiFi101/spi_flash/include/spi_flash.h": "3e30b124fd52ee28f5d1afceace5d7eae9ad3a507f312598f37b75a64d742bd1",
-          "include/WiFi101/spi_flash/include/spi_flash_map.h": "0a64040efe98519239e1b4a4486277178172b32455a78b3a59c062586315ae50",
-          "include/WiFi101/spi_flash/source/spi_flash.c": "5150cae420bca26b10e837d4e1302d3500cef968271243a409fbc2bd688ba3a3",
-          "include/WiFi101/utility/WiFiSocket.cpp": "ae9534d3340c1d441271af6cf5805f0103844eba677f05e9d3c9ab3339eb476a",
-          "include/WiFi101/utility/WiFiSocket.h": "db7a58f54cec4e3409c36e389ca3cc88bb7a5ff4955fcb9fc115fdb21f60d404"
-        },
-        "objects": 0,
-        "header": "WiFiClient.h"
-      },
-      "reason": "real arduino-cli GCC canary pack built from unmodified WiFi101@0.16.1 for esp32:esp32:esp32s3"
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: WiFi101 does not compile for this board with arduino-esp32 3.3.10 headers (close() declaration conflicts with <unistd.h> from the bundled newlib); the previous pack shipped sources with zero objects and could not link."
     },
     {
       "rank": 56,
@@ -5317,7 +5210,8 @@
           "include/TinyGSM/modems/TinyGsmClientXBee.h": "6050bbbef66fa69e1e23a0d502eea234dc82f025c2cd18841003eea5d1cd00a9"
         },
         "objects": 0,
-        "header": "TinyGSM.h"
+        "header": "TinyGSM.h",
+        "headerOnly": true
       },
       "reason": "real arduino-cli GCC canary pack built from unmodified TinyGSM@0.13.0-rc.1 for esp32:esp32:esp32s3"
     },
@@ -7374,7 +7268,8 @@
           "include/Streaming/Streaming.h": "a064cc2150589c4b71723a0263b7cff4f8e5448c70e8cc1f7598d89be0f34a9f"
         },
         "objects": 0,
-        "header": "Streaming.h"
+        "header": "Streaming.h",
+        "headerOnly": true
       },
       "reason": "real arduino-cli GCC canary pack built from unmodified Streaming@6.3.0 for esp32:esp32:esp32s3"
     },
@@ -7416,7 +7311,8 @@
           "include/CircularBuffer/library.properties": "6a2eaf9b4650f99386c57145da85004459f4324cb34ea16d72ef4abb6d06ac2b"
         },
         "objects": 0,
-        "header": "CircularBuffer.hpp"
+        "header": "CircularBuffer.hpp",
+        "headerOnly": true
       },
       "reason": "real arduino-cli GCC canary pack built from unmodified CircularBuffer@1.4.0 for esp32:esp32:esp32s3"
     },
@@ -8348,7 +8244,8 @@
           "include/HTTPUpdateServer/HTTPUpdateServer.h": "47dd51e2f46a8ccb6c871abac8fb02680e6943c2fc1a1d05d7bc23dafb345f41"
         },
         "objects": 0,
-        "header": "HTTPUpdateServer.h"
+        "header": "HTTPUpdateServer.h",
+        "headerOnly": true
       },
       "reason": "Official esp32 core-bundled library (HTTPUpdateServer 3.3.10, header HTTPUpdateServer.h) compiled and verified against esp32:esp32:esp32s3.",
       "evidence": {

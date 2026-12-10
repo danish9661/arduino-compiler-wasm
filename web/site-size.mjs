@@ -68,7 +68,11 @@ for (const f of fs.readdirSync(path.join(ROOT, 'eval/m0'))) {
   if (/\.(json|md)$/.test(f)) add(path.join(ROOT, 'eval/m0', f), `eval/m0/${f}`);
 }
 addTree(path.join(ROOT, 'eval/report'), 'eval/report');
-addTree(path.join(ROOT, 'eval/pack100'), 'packs/main/eval/pack100');
+// AVR U8g2 packs omitted on Pages only (same policy as ESP32 U8g2 below):
+// the 2026-12-09 relayout restored their full nested trees (+~9 MB over the
+// 1000 MB guard); dev server and CDN sync still serve them.
+addTree(path.join(ROOT, 'eval/pack100'), 'packs/main/eval/pack100',
+  (relp) => /^packs\/arduino-avr-[^/]+\/U8g2@/.test(relp));
 // ---- registry + engine data -------------------------------------------------
 add(path.join(ROOT, 'data/fqbns.json'), 'fqbns.json');
 addTree(path.join(ROOT, 'data/fqbns'), 'data/fqbns');

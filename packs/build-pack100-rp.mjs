@@ -134,6 +134,20 @@ const registry = readJson(path.join(MAIN, 'data/fqbns.json'));
 function resolveFromCache(row) {
   const name = row.name;
   const pinnedVersion = pinned.get(name);
+  // Core-bundled sources may declare a different library name than the row
+  // (e.g. row "Servo" vs core props name "Servo(rp2040)"); the row evidence
+  // localPath is authoritative when present.
+  const localPath = row.evidence?.localPath;
+  if (localPath && fs.existsSync(localPath)) {
+    for (const [key, v] of sourceCache) {
+      if (v.dir === localPath) return { key, ...v };
+    }
+    const p = props(localPath);
+    const key = `core:${localPath}`;
+    sourceCache.set(key, { dir: localPath, version: p.version || pinnedVersion || 'core', props: p, kind: 'installed-core', name: p.name || name });
+    saveSources();
+    return { key, ...sourceCache.get(key) };
+  }
   for (const [key, v] of sourceCache) {
     if (v.name !== name || !fs.existsSync(v.dir)) continue;
     const keyVer = key.split('@')[1];
@@ -254,7 +268,7 @@ async function canaryCompile(spec, src) {
       depIncludes.push(inc);
     }
   }
-  let lastError = '', firstError = '';
+  let lastError = '', firstError = '', fallback = null;
   const candidates = headerCandidates(src);
   for (let i = 0; i < candidates.length; i++) {
     const header = candidates[i];
@@ -267,14 +281,31 @@ async function canaryCompile(spec, src) {
       '--build-path', buildDir, '--warnings', 'none',
       '--build-property', `compiler.cpp.extra_flags=${depIncludes.map(d => `-I${d}`).join(' ')}`,
       '--build-property', `compiler.c.extra_flags=${depIncludes.map(d => `-I${d}`).join(' ')}`], { timeout: 900000 });
-    if (r.status === 0) return { ok: true, buildDir, header, sketch,
-      log: tail(r.stderr || r.stdout, 12), depIncludeCount: depIncludes.length };
+    if (r.status === 0) {
+      // A header name can collide with a core-bundled library (e.g. WiFi.h is
+      // provided by both core WiFi and WiFiNINA): arduino-cli may compile the
+      // WRONG library, yielding a green canary with none of this library's
+      // objects. When the library has compilable sources but the build
+      // produced none of its objects, keep the first success as a fallback
+      // and try the remaining (more specific) headers.
+      const srcRoot = fs.existsSync(path.join(src.dir, 'src')) ? path.join(src.dir, 'src') : src.dir;
+      const hasSources = walk(srcRoot, /\.(cpp|cxx|cc|c|S|s)$/i).length > 0;
+      const objs = collectObjects(buildDir, src).objects.length;
+      if (hasSources && objs === 0) {
+        fallback ??= { ok: true, buildDir, header, sketch, collisionFallback: true,
+          log: tail(r.stderr || r.stdout, 12), depIncludeCount: depIncludes.length };
+        continue;
+      }
+      return { ok: true, buildDir, header, sketch,
+        log: tail(r.stderr || r.stdout, 12), depIncludeCount: depIncludes.length };
+    }
     lastError = tail(r.stderr || r.stdout, 12);
     if (!firstError) {
       const lines = String(r.stderr || r.stdout || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
       firstError = lines.find(x => /error:|fatal error:/i.test(x)) || lines[0] || '';
     }
   }
+  if (fallback) return fallback;
   return { ok: false, header: null, error: lastError || 'no header canary compiled', firstError, candidates };
 }
 function collectObjects(buildDir, src) {
@@ -475,7 +506,7 @@ async function main() {
         const needsRepair = args.repairObjects && done?.ok && (done.objectCount === 0 || (done.objectCount === undefined && row.pack?.objectCount === 0));
         if (!needsRepair && !args.force && done?.ok && fs.existsSync(path.join(WT, done.packPath))) continue;
         try {
-          const src = needsRepair ? resolveFromCache(row) : await resolveSource(row);
+          const src = (needsRepair ? resolveFromCache(row) : null) || await resolveSource(row);
           if (!src) throw new Error('no cached source for object repair');
           sources.set(keyName, { src });
         } catch (e) {
@@ -532,6 +563,23 @@ async function main() {
               ledger.entries[ledKey] = { ok: false, name: row.name, rank: row.rank, error: first };
               saveLedger(ledger);
               console.log(`  FAIL ${row.name.padEnd(36)} ${first.slice(0, 200)}`);
+              continue;
+            }
+            // Zero objects for a library that HAS compilable sources means the
+            // canary compiled a different library providing the same header
+            // (e.g. core WiFi for WiFiNINA's WiFi.h): shipping that pack would
+            // link-fail in the browser. Fail honestly instead (§5.1).
+            const srcRoot = fs.existsSync(path.join(res.src.dir, 'src')) ? path.join(res.src.dir, 'src') : res.src.dir;
+            const hasSources = walk(srcRoot, /\.(cpp|cxx|cc|c|S|s)$/i).length > 0;
+            if (hasSources && collectObjects(canary.buildDir, res.src).objects.length === 0) {
+              const why = `canary header '${canary.header}' compiled a different library (header collision); no objects for ${row.name} were produced for ${spec.fqbn}`;
+              row.status = 'installable-not-packed';
+              row.pack = null;
+              row.reason = `Named build failure: ${why}`;
+              row.evidence = { ...(row.evidence || {}), buildFailure: why };
+              ledger.entries[ledKey] = { ok: false, name: row.name, rank: row.rank, error: why };
+              saveLedger(ledger);
+              console.log(`  FAIL ${row.name.padEnd(36)} ${why.slice(0, 200)}`);
               continue;
             }
             const built = buildPack({ spec, row, src: res.src, canary, ledger, index });

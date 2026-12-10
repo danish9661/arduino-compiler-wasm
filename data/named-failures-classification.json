@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "banner": "Named pack100 failures: exact per-FQBN rows, real fixes and honest inherent reasons. No L1/L2/ready claim.",
-  "generatedAt": "2026-12-08T00:00:00.000Z",
+  "generatedAt": "2026-12-09T00:00:00.000Z",
   "totals": {
-    "namedFailures": 203,
+    "namedFailures": 207,
     "fixable": 18,
     "fixedWithRealPacks": 18,
-    "inherent": 185
+    "inherent": 189
   },
   "byFamily": {
     "avr": {
@@ -16,10 +16,10 @@
       "inherent": 41
     },
     "esp32": {
-      "rows": 35,
+      "rows": 39,
       "fixable": 0,
       "fixed": 0,
-      "inherent": 35
+      "inherent": 39
     },
     "rp2040-rv32": {
       "rows": 77,
@@ -1006,6 +1006,20 @@
       "slug": "esp32-esp32-esp32",
       "fqbn": "esp32:esp32:esp32",
       "family": "esp32",
+      "rank": 55,
+      "name": "WiFi101",
+      "version": "0.16.1",
+      "originalStatus": "installable-not-packed",
+      "originalReason": "Named build failure: WiFi101 does not compile for this board with arduino-esp32 3.3.10 headers (close() declaration conflicts with <unistd.h> from the bundled newlib); the previous pack shipped sources with zero objects and could not link.",
+      "classification": "INHERENT",
+      "subtype": "gcc-only-compile-failure",
+      "reason": "Named build failure: WiFi101 does not compile for this board with arduino-esp32 3.3.10 headers (close() declaration conflicts with <unistd.h> from the bundled newlib); the previous pack shipped sources with zero objects and could not link.",
+      "fix": null
+    },
+    {
+      "slug": "esp32-esp32-esp32",
+      "fqbn": "esp32:esp32:esp32",
+      "family": "esp32",
       "rank": 63,
       "name": "ESPAsyncWebServer",
       "version": null,
@@ -1112,6 +1126,20 @@
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
       "reason": "installed WiFiEsp@2.2.2 but no canary header compiled for esp32:esp32:esp32c3 (WiFiEsp.h, WiFiEspClient.h, WiFiEspServer.h, WiFiEspUdp.h):    20 | #include <avr/pgmspace.h> |       |          ^~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1",
+      "fix": null
+    },
+    {
+      "slug": "esp32-esp32-esp32c3",
+      "fqbn": "esp32:esp32:esp32c3",
+      "family": "esp32",
+      "rank": 55,
+      "name": "WiFi101",
+      "version": "0.16.1",
+      "originalStatus": "installable-not-packed",
+      "originalReason": "Named build failure: WiFi101 does not compile for this board with arduino-esp32 3.3.10 headers (close() declaration conflicts with <unistd.h> from the bundled newlib); the previous pack shipped sources with zero objects and could not link.",
+      "classification": "INHERENT",
+      "subtype": "gcc-only-compile-failure",
+      "reason": "Named build failure: WiFi101 does not compile for this board with arduino-esp32 3.3.10 headers (close() declaration conflicts with <unistd.h> from the bundled newlib); the previous pack shipped sources with zero objects and could not link.",
       "fix": null
     },
     {
@@ -1258,6 +1286,20 @@
       "slug": "esp32-esp32-esp32c6",
       "fqbn": "esp32:esp32:esp32c6",
       "family": "esp32",
+      "rank": 55,
+      "name": "WiFi101",
+      "version": "0.16.1",
+      "originalStatus": "installable-not-packed",
+      "originalReason": "Named build failure: WiFi101 does not compile for this board with arduino-esp32 3.3.10 headers (close() declaration conflicts with <unistd.h> from the bundled newlib); the previous pack shipped sources with zero objects and could not link.",
+      "classification": "INHERENT",
+      "subtype": "gcc-only-compile-failure",
+      "reason": "Named build failure: WiFi101 does not compile for this board with arduino-esp32 3.3.10 headers (close() declaration conflicts with <unistd.h> from the bundled newlib); the previous pack shipped sources with zero objects and could not link.",
+      "fix": null
+    },
+    {
+      "slug": "esp32-esp32-esp32c6",
+      "fqbn": "esp32:esp32:esp32c6",
+      "family": "esp32",
       "rank": 63,
       "name": "ESPAsyncWebServer",
       "version": null,
@@ -1378,6 +1420,20 @@
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
       "reason": "installed WiFiEsp@2.2.2 but no canary header compiled for esp32:esp32:esp32s3 (WiFiEsp.h, WiFiEspClient.h, WiFiEspServer.h, WiFiEspUdp.h):    20 | #include <avr/pgmspace.h> |       |          ^~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1",
+      "fix": null
+    },
+    {
+      "slug": "esp32-esp32-esp32s3",
+      "fqbn": "esp32:esp32:esp32s3",
+      "family": "esp32",
+      "rank": 55,
+      "name": "WiFi101",
+      "version": "0.16.1",
+      "originalStatus": "installable-not-packed",
+      "originalReason": "Named build failure: WiFi101 does not compile for this board with arduino-esp32 3.3.10 headers (close() declaration conflicts with <unistd.h> from the bundled newlib); the previous pack shipped sources with zero objects and could not link.",
+      "classification": "INHERENT",
+      "subtype": "gcc-only-compile-failure",
+      "reason": "Named build failure: WiFi101 does not compile for this board with arduino-esp32 3.3.10 headers (close() declaration conflicts with <unistd.h> from the bundled newlib); the previous pack shipped sources with zero objects and could not link.",
       "fix": null
     },
     {
@@ -1892,10 +1948,10 @@
       "name": "WiFiNINA",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "originalReason": "Named build failure: canary header 'WiFi.h' compiled a different library (header collision); no objects for WiFiNINA were produced for rp2040:rp2040:rpipico2:arch=riscv",
       "classification": "INHERENT",
       "subtype": "risc-v-no-core-pack",
-      "reason": "No core pack for rp2040:rp2040:rpipico2:arch=riscv (data/fqbns.json: noCorePackReason). arduino-cli builds real RISC-V firmware, but no core pack exists to supply flagsHash; refusing to invent ABI flags. Firmware-supported, simulator-limited; no L2 or ready claim.",
+      "reason": "Named build failure: canary header 'WiFi.h' compiled a different library (header collision); no objects for WiFiNINA were produced for rp2040:rp2040:rpipico2:arch=riscv",
       "fix": null
     },
     {
@@ -2018,10 +2074,10 @@
       "name": "ArduinoBLE",
       "version": null,
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed ArduinoBLE@2.1.1 but no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (ArduinoBLE.h): scratch/user/libraries/ArduinoBLE/src/utility/HCI.cpp:117: undefined reference to 'HCITransport' (collect2: error: ld returned 1 exit status)",
+      "originalReason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: ArduinoBLE.h, BLEAdvertisingData.h, BLECharacteristic.h, BLEDescriptor.h): collect2: error: ld returned 1 exit status",
       "classification": "INHERENT",
       "subtype": "risc-v-no-core-pack",
-      "reason": "Installed ArduinoBLE@2.1.1 but no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (ArduinoBLE.h): scratch/user/libraries/ArduinoBLE/src/utility/HCI.cpp:117: undefined reference to 'HCITransport' (collect2: error: ld returned 1 exit status)",
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: ArduinoBLE.h, BLEAdvertisingData.h, BLECharacteristic.h, BLEDescriptor.h): collect2: error: ld returned 1 exit status",
       "fix": null
     },
     {

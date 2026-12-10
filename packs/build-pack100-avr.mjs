@@ -85,12 +85,15 @@ function properties(dir) {
   }
   return out;
 }
-function walk(dir, prefix, files, filter) {
+function walk(dir, prefix, files, filter, root = dir) {
+  // Preserve the upstream relative path: flattening nested headers to the
+  // library top level (the old behaviour) produced duplicate trees such as
+  // ArduinoJson/JsonVariantConst.hpp next to ArduinoJson/Variant/... (§3).
   if (!fs.existsSync(dir)) return;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) walk(p, prefix, files, filter);
-    else if (e.isFile() && filter(e.name)) files[`${prefix}/${path.relative(dir, p).split(path.sep).join('/')}`] = fs.readFileSync(p);
+    if (e.isDirectory()) walk(p, prefix, files, filter, root);
+    else if (e.isFile() && filter(e.name)) files[`${prefix}/${path.relative(root, p).split(path.sep).join('/')}`] = fs.readFileSync(p);
   }
 }
 const isSource = (n) => /\.(h|hpp|hh|hxx|c|cc|cpp|S|s)$/i.test(n);

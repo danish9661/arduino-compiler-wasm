@@ -27,10 +27,10 @@
       "name": "EEPROM",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/EEPROM@2.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/EEPROM@2.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/EEPROM@2.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "8c521558be8c795a8de41ff867db008fde4cc2fb233c04045b538fbcf81ec7a8",
-        "bytes": 3405,
+        "sha256": "ec8ca78734531f4e0bd33dea8227c978c686864f313e7bc9cfa901a3bb974bdf",
+        "bytes": 2977,
         "version": "2.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -39,20 +39,25 @@
         "sourceSha256": "b50a56cd5860dc120c7fb7c43a67a3fdff026c4e129fc98f7993f17b6e95c92d",
         "sourceFileCount": 1,
         "objectCount": 0,
-        "canaryHeader": "EEPROM.h"
+        "canaryHeader": "EEPROM.h",
+        "headerOnly": true
       },
       "reason": "real GCC canary pack built from bundled arduino:avr@1.8.8 library EEPROM@2.0 (header EEPROM.h, 0 objects); no upstream source edited",
-      "version": "2.0"
+      "version": "2.0",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/EEPROM"
+      }
     },
     {
       "rank": 2,
       "name": "HID",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/HID@1.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/HID@1.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/HID@1.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "84bdd4cea0232cd21ada72ad462073a6205aa96b22705d69ee077359081d5d09",
-        "bytes": 4373,
+        "sha256": "22c9f8b573d744e29793e1af6088daef3a349a924b999cafd1134a5471eb3bd1",
+        "bytes": 4585,
         "version": "1.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -60,21 +65,25 @@
         "coreVersion": "1.8.8",
         "sourceSha256": "ea248552e5009c43ed024af474176aa31b73bdfa3d70c8eff2ec3bb8de0ce9c6",
         "sourceFileCount": 2,
-        "objectCount": 0,
+        "objectCount": 1,
         "canaryHeader": "HID.h"
       },
       "reason": "real GCC canary pack built from bundled arduino:avr@1.8.8 library HID@1.0 (header HID.h, 0 objects); no upstream source edited",
-      "version": "1.0"
+      "version": "1.0",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/HID"
+      }
     },
     {
       "rank": 3,
       "name": "SoftwareSerial",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SoftwareSerial@1.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SoftwareSerial@1.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SoftwareSerial@1.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "46707344a0f6cc46f15003043f9febe772b3f6c28c8b8bf8956410606fde763f",
-        "bytes": 9778,
+        "sha256": "2ba3b640eeee5caa457d7c8911cbde2019fb64cd41c40c26598e71a27f7dde5a",
+        "bytes": 8734,
         "version": "1.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -86,17 +95,21 @@
         "canaryHeader": "SoftwareSerial.h"
       },
       "reason": "real GCC canary pack built from bundled arduino:avr@1.8.8 library SoftwareSerial@1.0 (header SoftwareSerial.h, 1 objects); no upstream source edited",
-      "version": "1.0"
+      "version": "1.0",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/SoftwareSerial"
+      }
     },
     {
       "rank": 4,
       "name": "SPI",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SPI@1.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SPI@1.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SPI@1.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "923246a5ddae7963f34a9752508d4f256da862a20dfa3d5e6081454953c360f1",
-        "bytes": 7473,
+        "sha256": "812ac5b4ec14409c0f9f64a9b84e32aeeac50e6ba7f9b024bdf298437025b03d",
+        "bytes": 6656,
         "version": "1.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -108,61 +121,73 @@
         "canaryHeader": "SPI.h"
       },
       "reason": "real GCC canary pack built from bundled arduino:avr@1.8.8 library SPI@1.0 (header SPI.h, 1 objects); no upstream source edited",
-      "version": "1.0"
+      "version": "1.0",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/SPI"
+      }
     },
     {
       "rank": 5,
       "name": "Wire",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Wire@1.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Wire@1.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Wire@1.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "2c6fdb539a948d84b0f39dceb5e44d151a6ce9c6a27d4d32592c8de82bad3e67",
-        "bytes": 16698,
+        "sha256": "02a45293b8e9ed23d17c8a792c4349806b4453a5aeed0a79a53ac385572482e2",
+        "bytes": 14734,
         "version": "1.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "5e2b1e309ec2ee934e106dfb8ceffff5d134a547488643d77164ef06e73b4152",
+        "sourceSha256": "e7af8d3cd099825da2a277cf2e2c5da2156a18bdf104de0f3e06504c878a7714",
         "sourceFileCount": 4,
         "objectCount": 2,
         "canaryHeader": "Wire.h"
       },
       "reason": "real GCC canary pack built from bundled arduino:avr@1.8.8 library Wire@1.0 (header Wire.h, 2 objects); no upstream source edited",
-      "version": "1.0"
+      "version": "1.0",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/Wire"
+      }
     },
     {
       "rank": 6,
       "name": "Servo",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Servo@1.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Servo@1.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Servo@1.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "0857da2e75f923b357163cff204926582e0597c539e6174dcad9c6c0df21550b",
-        "bytes": 7527,
+        "sha256": "fdc6e572a48b5c6f720fc27a778dacaad071214a1ad6f1e537dd12a0ffc4250c",
+        "bytes": 21181,
         "version": "1.3.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "7699ec9f80aa8823665d595d3c3284c097a4bbd1255e2de679619068100762d9",
+        "sourceSha256": "17a78bbf044b2b4ad96a23e67db31029ca63ab195da1bff74e7de01fc1c7694d",
         "sourceFileCount": 3,
         "objectCount": 1,
         "canaryHeader": "Servo.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Servo@1.3.0 (unmodified upstream source) (header Servo.h, 1 objects); no upstream source edited",
-      "version": "1.3.0"
+      "version": "1.3.0",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Servo"
+      }
     },
     {
       "rank": 7,
       "name": "LiquidCrystal",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/LiquidCrystal@1.0.7@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/LiquidCrystal@1.0.7@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/LiquidCrystal@1.0.7@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "1c24118abb9b697fc33c6e79746889ea041f09680037db451969bea5970ab561",
-        "bytes": 7759,
+        "sha256": "aec9cf8adf5261110a9e6c91410c66125c92f5abba48c0dd71928c96cddc5efb",
+        "bytes": 6913,
         "version": "1.0.7",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -174,17 +199,21 @@
         "canaryHeader": "LiquidCrystal.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed LiquidCrystal@1.0.7 (unmodified upstream source) (header LiquidCrystal.h, 1 objects); no upstream source edited",
-      "version": "1.0.7"
+      "version": "1.0.7",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/LiquidCrystal"
+      }
     },
     {
       "rank": 8,
       "name": "Stepper",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Stepper@1.1.3@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Stepper@1.1.3@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Stepper@1.1.3@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "04eab20e4147c5677f297b028799e9140c0b563bafe0f715229255b15c3db80e",
-        "bytes": 6151,
+        "sha256": "ac21e3831c4e59f2dd3176a5b521912034fa475f92f07bb9a9842300a0393264",
+        "bytes": 5568,
         "version": "1.1.3",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -196,39 +225,47 @@
         "canaryHeader": "Stepper.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Stepper@1.1.3 (unmodified upstream source) (header Stepper.h, 1 objects); no upstream source edited",
-      "version": "1.1.3"
+      "version": "1.1.3",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Stepper"
+      }
     },
     {
       "rank": 9,
       "name": "SD",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SD@1.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SD@1.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SD@1.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "aa9edf39ea9285d7bbbece625de5d5eece0216e8b212d04567e0fc0785370a64",
-        "bytes": 62390,
+        "sha256": "254105f903b9de88d6d65150c55cf69ed350e3b5fe9d2d6581c5cc0e10c57da5",
+        "bytes": 55079,
         "version": "1.3.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "900f31910d5b1eef6b105e05d8bc32322b4bd16c2b4e6a05f099c4479d13e0a0",
+        "sourceSha256": "a3a927629a87320dcc4ce4b0aab494b2708bc20118e6e34353d62f2c2980cd6c",
         "sourceFileCount": 13,
         "objectCount": 5,
         "canaryHeader": "SD.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed SD@1.3.0 (unmodified upstream source) (header SD.h, 5 objects); no upstream source edited",
-      "version": "1.3.0"
+      "version": "1.3.0",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/SD"
+      }
     },
     {
       "rank": 10,
       "name": "FastLED",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/fix-named/dist/named-fixes/arduino-avr-mega-cpu-atmega2560/FastLED/3.9.0/1f9bcfad6ab7/pack.tar.br",
+        "path": "dist/named-fixes/arduino-avr-mega-cpu-atmega2560/FastLED/3.9.0/1f9bcfad6ab7/pack.tar.br",
         "repoPath": "dist/named-fixes/arduino-avr-mega-cpu-atmega2560/FastLED/3.9.0/1f9bcfad6ab7/pack.tar.br",
-        "sha256": "21ec6929a976e19632549e3387439120592bc8f9d359a330a16746ab955ea0ad",
-        "bytes": 1538517,
+        "sha256": "3f9f0c6ea9774edefa4e801547e6b5069d97a135bcaaa45a79fadc15887317fa",
+        "bytes": 1457626,
         "version": "3.9.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -253,54 +290,62 @@
       "name": "Adafruit NeoPixel",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_NeoPixel@1.15.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_NeoPixel@1.15.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_NeoPixel@1.15.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "9a97ddeefe8530c80203f8a2ad6f54c564e55b56e313a3face55597541cb4642",
-        "bytes": 42855,
+        "sha256": "1cc6c41f7282c9ed65816a0e6378e50b7a50ddd69e62904d83e9397356b28b37",
+        "bytes": 37760,
         "version": "1.15.6",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "90203a5078364f85b609219bb40883d1c9f8239b7d6ebc3aff356221c10f6b06",
+        "sourceSha256": "ca64a4c477f2990684b08d7e2897128678f9eb475b9134ac60825d9aa7fdad27",
         "sourceFileCount": 10,
         "objectCount": 1,
         "canaryHeader": "Adafruit_NeoPixel.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Adafruit NeoPixel@1.15.6 (unmodified upstream source) (header Adafruit_NeoPixel.h, 1 objects); no upstream source edited",
-      "version": "1.15.6"
+      "version": "1.15.6",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_NeoPixel"
+      }
     },
     {
       "rank": 12,
       "name": "Adafruit GFX Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_GFX_Library@2.0.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_GFX_Library@2.0.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_GFX_Library@2.0.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "fb3377d37868967a57fd96130d52738a5384e20cae490875dfe235c5fda46daa",
-        "bytes": 366489,
+        "sha256": "93d7c47c1f6f0ccd2a3773f442b39ec30ddd392ba7a6e1e2baac717d958c8e11",
+        "bytes": 274182,
         "version": "2.0.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "8c8902d17390b562e910fbc20a96749934c342255fd604c62b481aa9998965f7",
+        "sourceSha256": "f55f4c7d6a299b36b454843138e8a86fc484049a650578a0be123cbd2727b44c",
         "sourceFileCount": 75,
         "objectCount": 3,
         "canaryHeader": "Adafruit_GFX.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Adafruit GFX Library@2.0.0 (unmodified upstream source) (header Adafruit_GFX.h, 3 objects); no upstream source edited",
-      "version": "2.0.0"
+      "version": "2.0.0",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_GFX_Library"
+      }
     },
     {
       "rank": 13,
       "name": "Adafruit SSD1306",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_SSD1306@2.5.18@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_SSD1306@2.5.18@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_SSD1306@2.5.18@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "0793d3abf35dd57f6ccfe9d8a3a9cd6c8fe7946ff02d1127553196579c44338d",
-        "bytes": 22560,
+        "sha256": "47847bda98c00e6fb4086b04c25e1f1be2ca672bd67089b89116659a095564a4",
+        "bytes": 19971,
         "version": "2.5.18",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -312,17 +357,21 @@
         "canaryHeader": "Adafruit_SSD1306.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Adafruit SSD1306@2.5.18 (unmodified upstream source) (header Adafruit_SSD1306.h, 1 objects); no upstream source edited",
-      "version": "2.5.18"
+      "version": "2.5.18",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_SSD1306"
+      }
     },
     {
       "rank": 14,
       "name": "Adafruit BusIO",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_BusIO@1.17.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_BusIO@1.17.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_BusIO@1.17.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "217d5d35f01de88308ca938da8a4ae364b3b4b2dce97ce4dd4694bc3d2691d28",
-        "bytes": 19345,
+        "sha256": "09f9f3e09b7fbcedb237f58d574b45fdd798b83fbfa0f1f2efc0b69b02dc296f",
+        "bytes": 17276,
         "version": "1.17.4",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -334,17 +383,21 @@
         "canaryHeader": "Adafruit_BusIO_Register.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Adafruit BusIO@1.17.4 (unmodified upstream source) (header Adafruit_BusIO_Register.h, 4 objects); no upstream source edited",
-      "version": "1.17.4"
+      "version": "1.17.4",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_BusIO"
+      }
     },
     {
       "rank": 15,
       "name": "Adafruit Unified Sensor",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_Unified_Sensor@1.1.15@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_Unified_Sensor@1.1.15@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_Unified_Sensor@1.1.15@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "7171bbf23f0f90cecbacbefa1906bde5d0f79c91ab63c1fed95af89204a28f00",
-        "bytes": 7904,
+        "sha256": "260b98f77484b83a4afc7ff9ea5533424aa4c7ca7d1407a5bd11aaec80a070ef",
+        "bytes": 6912,
         "version": "1.1.15",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -356,17 +409,21 @@
         "canaryHeader": "Adafruit_Sensor.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Adafruit Unified Sensor@1.1.15 (unmodified upstream source) (header Adafruit_Sensor.h, 1 objects); no upstream source edited",
-      "version": "1.1.15"
+      "version": "1.1.15",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_Unified_Sensor"
+      }
     },
     {
       "rank": 16,
       "name": "DHT sensor library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/DHT_sensor_library@1.4.7@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/DHT_sensor_library@1.4.7@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/DHT_sensor_library@1.4.7@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "4bd626c25c14563541cb6b7af0659214cf9611dae9945532965f4b16e373bcc0",
-        "bytes": 13344,
+        "sha256": "e602aa05619e5a1d7ff0ef32759ad4da4d0665e45c22e43abadf9c0e6c88cf9a",
+        "bytes": 11873,
         "version": "1.4.7",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -378,39 +435,52 @@
         "canaryHeader": "DHT.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed DHT sensor library@1.4.7 (unmodified upstream source) (header DHT.h, 2 objects); no upstream source edited",
-      "version": "1.4.7"
+      "version": "1.4.7",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/DHT_sensor_library"
+      }
     },
     {
       "rank": 17,
       "name": "ArduinoJson",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ArduinoJson@7.4.3@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ArduinoJson@7.4.3@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ArduinoJson@7.4.3@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "398065529e89248786d05c70eb53a9e024ae870b985dac1a4998e2d55f8831a7",
-        "bytes": 61745,
+        "sha256": "7f7b9955742df88a63ab268c03d2b4f24e78aaa2f0a6102cd544f2d5e61998be",
+        "bytes": 52517,
         "version": "7.4.3",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "e6a087e7e63b5c7d6e974f4be828bced4cf42ebe8e189166757249685913a54a",
+        "sourceSha256": "08f46e66cca7eab068c4d731a691617cd7f71c6c94b033cdd2d5ffa4d4bd3a55",
         "sourceFileCount": 140,
         "objectCount": 0,
-        "canaryHeader": "ArduinoJson.h"
+        "canaryHeader": "ArduinoJson.h",
+        "headerOnly": true
       },
-      "reason": "real GCC canary pack built from arduino-cli installed ArduinoJson@7.4.3 (unmodified upstream source) (header ArduinoJson.h, 0 objects); no upstream source edited",
-      "version": "7.4.3"
+      "reason": "Real header-only ArduinoJson 7.4.3 pack rebuilt with verbatim upstream layout (no flat duplicates), offline-verified with arduino:avr:mega:cpu=atmega2560 core flagsHash.",
+      "version": "7.4.3",
+      "evidence": {
+        "source": "installed-library",
+        "localPath": "/home/danish1075/Arduino/libraries/ArduinoJson",
+        "layout": "verbatim-src",
+        "headerOnly": true,
+        "objectCount": 0,
+        "canaryOk": true
+      }
     },
     {
       "rank": 18,
       "name": "PubSubClient",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/PubSubClient@2.8@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/PubSubClient@2.8@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/PubSubClient@2.8@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "6a300ce68d631d3cce49471fecafcb60ad228b874757b1ecd319e0d98c47276f",
-        "bytes": 14612,
+        "sha256": "d20c18aefd7a8bb821d8867cc63604891c0a7eb9d7ab26190c8c40d2bf78e137",
+        "bytes": 13224,
         "version": "2.8",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -422,105 +492,126 @@
         "canaryHeader": "PubSubClient.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed PubSubClient@2.8 (unmodified upstream source) (header PubSubClient.h, 1 objects); no upstream source edited",
-      "version": "2.8"
+      "version": "2.8",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/PubSubClient"
+      }
     },
     {
       "rank": 19,
       "name": "IRremote",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/IRremote@4.7.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/IRremote@4.7.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/IRremote@4.7.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "4bc6f3e639036f9d19da0c69abe38b3065361b07dc0e3e72bdc087b89c3947d9",
-        "bytes": 129954,
+        "sha256": "420bd97fadf32d4ecc3467a7aefd414093ef431e85faa9ece8b7e8176619eba6",
+        "bytes": 110458,
         "version": "4.7.1",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "e4c33b5ee3abc086b75076630e9b70b74c335b33236b5b383b5a269ef476c286",
+        "sourceSha256": "81e07f9dc0ce3a8db3f0b90d5dc83d397f2394f91814f4b36e2d25329e2e7bf3",
         "sourceFileCount": 39,
         "objectCount": 0,
-        "canaryHeader": "IRremote.hpp"
+        "canaryHeader": "IRremote.hpp",
+        "headerOnly": true
       },
       "reason": "real GCC canary pack built from arduino-cli installed IRremote@4.7.1 (unmodified upstream source) (header IRremote.hpp, 0 objects); no upstream source edited",
-      "version": "4.7.1"
+      "version": "4.7.1",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/IRremote"
+      }
     },
     {
       "rank": 20,
       "name": "U8glib",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/U8glib@1.19.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/U8glib@1.19.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/U8glib@1.19.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "c4273727dcca2872bf1d2a7dddd0555b1dc75dfa9e7360861518617433837543",
-        "bytes": 806095,
+        "sha256": "86c1bc2dca0b46c02f697adf5600c3550d9c9819ced0daa2e3daaa4dc424da5d",
+        "bytes": 656201,
         "version": "1.19.1",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "1c7d99ea14fc862dc57563aa228c1917546744e9460a1e41205bf4ec99e93895",
+        "sourceSha256": "73e8be8091c39f71a3e81fb02d600cc0723e024367736270a4fe55aabcf09e7c",
         "sourceFileCount": 124,
         "objectCount": 116,
         "canaryHeader": "U8glib.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed U8glib@1.19.1 (unmodified upstream source) (header U8glib.h, 116 objects); no upstream source edited",
-      "version": "1.19.1"
+      "version": "1.19.1",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/U8glib"
+      }
     },
     {
       "rank": 21,
       "name": "U8g2",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/U8g2@2.36.19@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/U8g2@2.36.19@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/U8g2@2.36.19@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "a74a623221248ba2de1ba837b9c33feaa59f087496e38f61f1198c6b4ac0a0c2",
-        "bytes": 10451404,
+        "sha256": "257f2883198850c7552a45f8afb524d8d8a549c093b742d288d7c290f6532efd",
+        "bytes": 8681898,
         "version": "2.36.19",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "bee38f321a9f6b314755f0286e1748f4c5c91b3387ecd2f30f11bbc4a9933383",
+        "sourceSha256": "a41e8a5053d99f33dd8150a9c5551ac0bec4db0d4ad5ddaaa4c19fec49eec0f0",
         "sourceFileCount": 141,
         "objectCount": 132,
         "canaryHeader": "U8g2lib.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed U8g2@2.36.19 (unmodified upstream source) (header U8g2lib.h, 132 objects); no upstream source edited",
-      "version": "2.36.19"
+      "version": "2.36.19",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/U8g2"
+      }
     },
     {
       "rank": 22,
       "name": "NeoPixelBus by Makuna",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/NeoPixelBus_by_Makuna@2.8.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/NeoPixelBus_by_Makuna@2.8.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/NeoPixelBus_by_Makuna@2.8.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "931dbea88b139c27edbe87b0c00ee18150b53507fbde31c36b213ec261c378fd",
-        "bytes": 153079,
+        "sha256": "7dd6966ded9bcb01d26baf7b3839ac45d472fa4d29767d02231cf4af53ba3695",
+        "bytes": 124954,
         "version": "2.8.4",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "b4d60e738720d20a7a5b2502c6973c49705240a332e050648bea27f6ae7321f1",
+        "sourceSha256": "ce52072be17889ad75a71540aed487633d7314208435a2fc9d39cb956a571b18",
         "sourceFileCount": 158,
         "objectCount": 18,
         "canaryHeader": "NeoPixelBrightnessBus.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed NeoPixelBus by Makuna@2.8.4 (unmodified upstream source) (header NeoPixelBrightnessBus.h, 18 objects); no upstream source edited",
-      "version": "2.8.4"
+      "version": "2.8.4",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/NeoPixelBus_by_Makuna"
+      }
     },
     {
       "rank": 23,
       "name": "Adafruit BME280 Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_BME280_Library@2.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_BME280_Library@2.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_BME280_Library@2.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "f9b61660cbde0711fe1a25e779bdf5665c28a90cfd48ae533d0471b97f0df132",
-        "bytes": 14746,
+        "sha256": "6332d19543a186959fa329335e3c3a607b6f445eabf9f7ad6efc99eec62ec16e",
+        "bytes": 13306,
         "version": "2.3.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -532,17 +623,21 @@
         "canaryHeader": "Adafruit_BME280.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Adafruit BME280 Library@2.3.0 (unmodified upstream source) (header Adafruit_BME280.h, 1 objects); no upstream source edited",
-      "version": "2.3.0"
+      "version": "2.3.0",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_BME280_Library"
+      }
     },
     {
       "rank": 24,
       "name": "Adafruit BMP280 Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_BMP280_Library@3.0.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_BMP280_Library@3.0.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_BMP280_Library@3.0.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "824ef38d7665135d49d8a3c7a1dceb378620ed0eb7a745c68484683d26eced96",
-        "bytes": 12307,
+        "sha256": "66c0ce4caa69a3e6859e84c154c594e5574e91774315fe5a93b50515a08349bf",
+        "bytes": 11158,
         "version": "3.0.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -554,17 +649,21 @@
         "canaryHeader": "Adafruit_BMP280.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Adafruit BMP280 Library@3.0.0 (unmodified upstream source) (header Adafruit_BMP280.h, 1 objects); no upstream source edited",
-      "version": "3.0.0"
+      "version": "3.0.0",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_BMP280_Library"
+      }
     },
     {
       "rank": 25,
       "name": "Adafruit SHT31 Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_SHT31_Library@2.2.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_SHT31_Library@2.2.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_SHT31_Library@2.2.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "cdc96869d31164171c30353de1a43b52216b47b228b35c7ae1f7680203905f86",
-        "bytes": 6189,
+        "sha256": "7125a2ebf30ec042c7a5be9eb356584940016c197a8c8438a831a0a2b4d67309",
+        "bytes": 5537,
         "version": "2.2.2",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -576,17 +675,21 @@
         "canaryHeader": "Adafruit_SHT31.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Adafruit SHT31 Library@2.2.2 (unmodified upstream source) (header Adafruit_SHT31.h, 1 objects); no upstream source edited",
-      "version": "2.2.2"
+      "version": "2.2.2",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_SHT31_Library"
+      }
     },
     {
       "rank": 26,
       "name": "Adafruit MCP9808 Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_MCP9808_Library@2.0.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_MCP9808_Library@2.0.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_MCP9808_Library@2.0.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "a61b7ea0209d06bb58ffe05b050e75802b4111163b8396aaf1f7b0ef7a5ac75d",
-        "bytes": 6489,
+        "sha256": "2074d0531c5a640179137dbcc2339de9bb9ee93eec144ae37f90876e77f8112c",
+        "bytes": 5855,
         "version": "2.0.2",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -598,17 +701,21 @@
         "canaryHeader": "Adafruit_MCP9808.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Adafruit MCP9808 Library@2.0.2 (unmodified upstream source) (header Adafruit_MCP9808.h, 1 objects); no upstream source edited",
-      "version": "2.0.2"
+      "version": "2.0.2",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_MCP9808_Library"
+      }
     },
     {
       "rank": 27,
       "name": "Adafruit ADS1X15",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_ADS1X15@2.6.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_ADS1X15@2.6.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_ADS1X15@2.6.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "3a7c0ff49a44ecffb9d514499a673e92ae92ec04ec20605fe537d522217f69dc",
-        "bytes": 7883,
+        "sha256": "24d5c26873489939e2defa49508c1f520ead82034db6794bc65e9aafcf2333e3",
+        "bytes": 7178,
         "version": "2.6.2",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -620,7 +727,11 @@
         "canaryHeader": "Adafruit_ADS1X15.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Adafruit ADS1X15@2.6.2 (unmodified upstream source) (header Adafruit_ADS1X15.h, 1 objects); no upstream source edited",
-      "version": "2.6.2"
+      "version": "2.6.2",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_ADS1X15"
+      }
     },
     {
       "rank": 28,
@@ -645,10 +756,10 @@
       "name": "CapacitiveSensor",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/CapacitiveSensor@0.5.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/CapacitiveSensor@0.5.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/CapacitiveSensor@0.5.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "6c096fab54441dc4fb9d03b11431fd55dbee8dc3d40bc8bc1990186f919840fa",
-        "bytes": 7135,
+        "sha256": "c9d66b8ab98603a762533018b86be00aef5c6d88e299e8b58d6bf13424051974",
+        "bytes": 6501,
         "version": "0.5.1",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -660,45 +771,53 @@
         "canaryHeader": "CapacitiveSensor.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed CapacitiveSensor@0.5.1 (unmodified upstream source) (header CapacitiveSensor.h, 1 objects); no upstream source edited",
-      "version": "0.5.1"
+      "version": "0.5.1",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/CapacitiveSensor"
+      }
     },
     {
       "rank": 31,
       "name": "TimerOne",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/TimerOne@1.1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/TimerOne@1.1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/TimerOne@1.1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "2fbe071326163128db97e2882c04f3375245b89fee6be725b511e5d0164e3859",
-        "bytes": 7325,
+        "sha256": "af3739e917b6dff939430caf8afad89b236ea57d9c880365ed5c9db9556b9395",
+        "bytes": 6485,
         "version": "1.1.1",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "7c373ff007a91133642220b874c197d969c4e85486907b8bf79616c9f6f97cca",
+        "sourceSha256": "82e78a30955dcc9eb4f0ddea3c26d953ae658b0ab27bc8bfb67f6930b1345d70",
         "sourceFileCount": 3,
         "objectCount": 1,
         "canaryHeader": "TimerOne.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed TimerOne@1.1.1 (unmodified upstream source) (header TimerOne.h, 1 objects); no upstream source edited",
-      "version": "1.1.1"
+      "version": "1.1.1",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/TimerOne"
+      }
     },
     {
       "rank": 32,
       "name": "TimerThree",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/TimerThree@1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/TimerThree@1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/TimerThree@1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "7ac03fd6b0a1515cdfe03eecff54095aa9055a2a4909c79fe4d1816c630abf86",
-        "bytes": 5240,
+        "sha256": "8373161d31ea814590afdca6f12c62ca6c21829cd15df30897e960f7c02023a6",
+        "bytes": 4697,
         "version": "1.1",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "c6500f694a2107ab83e4f3f6a6df9fbeeab0e620c533b8be6758f28239e20be9",
+        "sourceSha256": "d1cd1cbf1ba7426da99d0c75789d920e88ba9da163e2d1d847f3720da867fdc9",
         "sourceFileCount": 3,
         "objectCount": 1,
         "canaryHeader": "TimerThree.h"
@@ -707,39 +826,48 @@
       "version": "1.1",
       "architectures": [
         "avr"
-      ]
+      ],
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/TimerThree"
+      }
     },
     {
       "rank": 33,
       "name": "EnableInterrupt",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/EnableInterrupt@1.1.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/EnableInterrupt@1.1.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/EnableInterrupt@1.1.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "651d3a14ef83ff801ff64f46634299a040c716a5d7fcf00bc9154a68e8619cb0",
-        "bytes": 15270,
+        "sha256": "cb38b00803e452ac8a06f738469a5a0fc7c202391441efe8ca57984059a89986",
+        "bytes": 13166,
         "version": "1.1.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "2fd1f7fd31b01e12e757529d73a1091534a7fd8456458e56f15da024ef8a2bee",
+        "sourceSha256": "ea1757d8af9403a24cd0c54d1d3da4c70d28c392630b329893998b6e6242e7cc",
         "sourceFileCount": 22,
         "objectCount": 0,
-        "canaryHeader": "EnableInterrupt.h"
+        "canaryHeader": "EnableInterrupt.h",
+        "headerOnly": true
       },
       "reason": "real GCC canary pack built from arduino-cli installed EnableInterrupt@1.1.0 (unmodified upstream source) (header EnableInterrupt.h, 0 objects); no upstream source edited",
-      "version": "1.1.0"
+      "version": "1.1.0",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/EnableInterrupt"
+      }
     },
     {
       "rank": 34,
       "name": "NewPing",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/NewPing@1.9.7@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/NewPing@1.9.7@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/NewPing@1.9.7@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "f17926588ab14b6eef329fa9c473e4bd972ef2764bcc47df3cce5c056585e672",
-        "bytes": 13063,
+        "sha256": "fc93853ec4725803d366a014ab1d42434a8ad35591c65434b00bfc2e9bcf8786",
+        "bytes": 11631,
         "version": "1.9.7",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -751,61 +879,73 @@
         "canaryHeader": "NewPing.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed NewPing@1.9.7 (unmodified upstream source) (header NewPing.h, 1 objects); no upstream source edited",
-      "version": "1.9.7"
+      "version": "1.9.7",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/NewPing"
+      }
     },
     {
       "rank": 35,
       "name": "OneWire",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/OneWire@2.3.8@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/OneWire@2.3.8@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/OneWire@2.3.8@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "fdcf4f18f7ced4d0854b3210862e37eed5675ebdeb8ba7030a33cb0b101c4034",
-        "bytes": 16409,
+        "sha256": "7d149240efd947fac4dc11b3993e8bd89232e6208cec6bff0fa4a357e6b2e470",
+        "bytes": 14436,
         "version": "2.3.8",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "e6b4f906347ba5888395d35ef685ee344455d2f8a0ebdd11b9cfe443bc952565",
+        "sourceSha256": "008406b0f1fb727e1ab764b6b92a5bb16e585289f789928911aa22134621a2a3",
         "sourceFileCount": 4,
         "objectCount": 1,
         "canaryHeader": "OneWire.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed OneWire@2.3.8 (unmodified upstream source) (header OneWire.h, 1 objects); no upstream source edited",
-      "version": "2.3.8"
+      "version": "2.3.8",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/OneWire"
+      }
     },
     {
       "rank": 36,
       "name": "DallasTemperature",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/DallasTemperature@4.0.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/DallasTemperature@4.0.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/DallasTemperature@4.0.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "977a7e2b4824c376693bb1f4ed8f5448627b452e7e040d9262006f05d9c8065a",
-        "bytes": 15431,
+        "sha256": "f88dc694a8a04f3698b898f89464ea696989f2b514e1810c5d8c92996df7bafd",
+        "bytes": 13700,
         "version": "4.0.6",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "1d9913b55735ac928c5fb27565344413a1db247cfe27453aae75fc2fdb98ccd9",
+        "sourceSha256": "cb375e25ef9c6b63ccd172bbedaa3fcc253b7ca2aa8619215928f09d7e241f41",
         "sourceFileCount": 4,
         "objectCount": 1,
         "canaryHeader": "DallasTemperature.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed DallasTemperature@4.0.6 (unmodified upstream source) (header DallasTemperature.h, 1 objects); no upstream source edited",
-      "version": "4.0.6"
+      "version": "4.0.6",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/DallasTemperature"
+      }
     },
     {
       "rank": 37,
       "name": "RTClib",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/RTClib@2.1.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/RTClib@2.1.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/RTClib@2.1.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "d9652c604b0046d189c8370f26f71b400235c22bd9701c249aafbe87d05214b2",
-        "bytes": 28286,
+        "sha256": "e79e68f2bf34dade239da381eb2c133a7a96d5b2be9f478c32d19cf708c16ee2",
+        "bytes": 25201,
         "version": "2.1.4",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -817,17 +957,21 @@
         "canaryHeader": "RTClib.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed RTClib@2.1.4 (unmodified upstream source) (header RTClib.h, 7 objects); no upstream source edited",
-      "version": "2.1.4"
+      "version": "2.1.4",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/RTClib"
+      }
     },
     {
       "rank": 38,
       "name": "Time",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Time@1.6.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Time@1.6.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Time@1.6.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "c16e17fbb1a2aa1adf470be0b89d606568077f03dcc11784abf88862f9768bee",
-        "bytes": 12262,
+        "sha256": "e1551140179a506792a292afd5e1ad9e8da8807a605e3239ab52a670f00b5137",
+        "bytes": 11015,
         "version": "1.6.1",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -839,29 +983,37 @@
         "canaryHeader": "TimeLib.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Time@1.6.1 (unmodified upstream source) (header TimeLib.h, 2 objects); no upstream source edited",
-      "version": "1.6.1"
+      "version": "1.6.1",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Time"
+      }
     },
     {
       "rank": 39,
       "name": "ArduinoHttpClient",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ArduinoHttpClient@0.6.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ArduinoHttpClient@0.6.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ArduinoHttpClient@0.6.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "f9415772bdf027e2547eb31f173dd3b14d95917202b15218e78f980f0201790a",
-        "bytes": 35564,
+        "sha256": "387fbeff1113b8fa1619cfbfe40d310c04481142f37c82f6e0340d3ba5d96114",
+        "bytes": 31360,
         "version": "0.6.2",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "b1e3fd816981a4e234dcc9184ae3cad26b90afe8ad7c10da0fd563cb3b4314a6",
+        "sourceSha256": "d174181c222f3bb2abd4311f58feaa2346f19f2d972800e0dbf911efe84eb731",
         "sourceFileCount": 12,
         "objectCount": 5,
         "canaryHeader": "ArduinoHttpClient.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed ArduinoHttpClient@0.6.2 (unmodified upstream source) (header ArduinoHttpClient.h, 5 objects); no upstream source edited",
-      "version": "0.6.2"
+      "version": "0.6.2",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/ArduinoHttpClient"
+      }
     },
     {
       "rank": 40,
@@ -882,54 +1034,62 @@
       "name": "WiFiEsp",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/WiFiEsp@2.2.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/WiFiEsp@2.2.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/WiFiEsp@2.2.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "8997f719a19404135b0b3996d4eb17994c119e55ba24427b96b3db1347816a44",
-        "bytes": 34786,
+        "sha256": "a54c1c26ba02dd346449f46f2a7fd686f7e097c53f1af4311a256407b3100d30",
+        "bytes": 30614,
         "version": "2.2.2",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "bbaf44437fa0cc66318771698db1687debfd5477d900e569a8cbea17002ebc11",
+        "sourceSha256": "8cdcff288b735cdbbd5c99bce22729637211cd5a314f24cb6a663e5554619398",
         "sourceFileCount": 13,
         "objectCount": 6,
         "canaryHeader": "WiFiEsp.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed WiFiEsp@2.2.2 (unmodified upstream source) (header WiFiEsp.h, 6 objects); no upstream source edited",
-      "version": "2.2.2"
+      "version": "2.2.2",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/WiFiEsp"
+      }
     },
     {
       "rank": 42,
       "name": "Adafruit ILI9341",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_ILI9341@1.7.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_ILI9341@1.7.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_ILI9341@1.7.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "224e882987ad1183475edc77fd8b1343118894918bb285f8cfae09687b7c2c3d",
-        "bytes": 19268,
+        "sha256": "1f320e7c0431e58ad8cce7b9ef1fe450d29be79f389e87efd9ab4a94503149b0",
+        "bytes": 15931,
         "version": "1.7.1",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "f035aaf4aaf613f9e1be3e631d381dcc675ac651aafa91d1c2bd540373664e1e",
+        "sourceSha256": "feb9e3b60fb09e3e4b0670605380714e76b4b8953f2b3ced7e6cbf46ae435df1",
         "sourceFileCount": 4,
         "objectCount": 1,
         "canaryHeader": "Adafruit_ILI9341.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Adafruit ILI9341@1.7.1 (unmodified upstream source) (header Adafruit_ILI9341.h, 1 objects); no upstream source edited",
-      "version": "1.7.1"
+      "version": "1.7.1",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_ILI9341"
+      }
     },
     {
       "rank": 43,
       "name": "Adafruit ST7735 and ST7789 Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_ST7735_and_ST7789_Library@1.12.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_ST7735_and_ST7789_Library@1.12.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_ST7735_and_ST7789_Library@1.12.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "32affae8bb7d79d6fd1dab71a7e711a440c9aaf539c4e362d200d20c9d927e1e",
-        "bytes": 17209,
+        "sha256": "df493230a79c33ababe3811bb6dd4c930fb18d9324232411ba09743349abc0a6",
+        "bytes": 15289,
         "version": "1.12.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -941,29 +1101,37 @@
         "canaryHeader": "Adafruit_ST7735.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Adafruit ST7735 and ST7789 Library@1.12.0 (unmodified upstream source) (header Adafruit_ST7735.h, 4 objects); no upstream source edited",
-      "version": "1.12.0"
+      "version": "1.12.0",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_ST7735_and_ST7789_Library"
+      }
     },
     {
       "rank": 44,
       "name": "Adafruit RGB LCD Shield Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_RGB_LCD_Shield_Library@1.2.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_RGB_LCD_Shield_Library@1.2.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_RGB_LCD_Shield_Library@1.2.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "04ae5d239693f77d7cdb60f7779a185ba3e444865f4bdf1c052858f818e58aa3",
-        "bytes": 12486,
+        "sha256": "aeb5097c09db62e99ea62750c6a169f58144d68fcb47fea6145b31ba833fb9a1",
+        "bytes": 11181,
         "version": "1.2.2",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "b36b49a4858319288c455f4345fa52a81ba6ff295c83225238358ba396445e02",
+        "sourceSha256": "d4211e5c20646e6fc7f6253dcc38771976d158e812223d89d2744945a0714bce",
         "sourceFileCount": 4,
         "objectCount": 2,
         "canaryHeader": "Adafruit_RGBLCDShield.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Adafruit RGB LCD Shield Library@1.2.2 (unmodified upstream source) (header Adafruit_RGBLCDShield.h, 2 objects); no upstream source edited",
-      "version": "1.2.2"
+      "version": "1.2.2",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_RGB_LCD_Shield_Library"
+      }
     },
     {
       "rank": 45,
@@ -979,10 +1147,10 @@
       "name": "Adafruit VS1053 Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_VS1053_Library@1.4.5@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_VS1053_Library@1.4.5@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_VS1053_Library@1.4.5@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "d6f158a62af21b47293edb862d257dd3e0c1a45cb6faf249fae3c0e15d594807",
-        "bytes": 16702,
+        "sha256": "794a7296e692aacf689fe76ae017d142a6758420c54c723dc1f05d56a4eb1df5",
+        "bytes": 15017,
         "version": "1.4.5",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -994,17 +1162,21 @@
         "canaryHeader": "Adafruit_VS1053.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed Adafruit VS1053 Library@1.4.5 (unmodified upstream source) (header Adafruit_VS1053.h, 1 objects); no upstream source edited",
-      "version": "1.4.5"
+      "version": "1.4.5",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_VS1053_Library"
+      }
     },
     {
       "rank": 47,
       "name": "SparkFun BME280",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SparkFun_BME280@2.0.11@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SparkFun_BME280@2.0.11@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SparkFun_BME280@2.0.11@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "3add2fbd0d67585aa4cd6ea62ba156818c8d6a651365360651bdfa6679665015",
-        "bytes": 16644,
+        "sha256": "5891160b1cddc662a81609b5765b38b6558ecd9ba6cfec4ee5036f54ec8ab024",
+        "bytes": 14948,
         "version": "2.0.11",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -1016,7 +1188,11 @@
         "canaryHeader": "SparkFunBME280.h"
       },
       "reason": "real GCC canary pack built from arduino-cli installed SparkFun BME280@2.0.11 (unmodified upstream source) (header SparkFunBME280.h, 1 objects); no upstream source edited",
-      "version": "2.0.11"
+      "version": "2.0.11",
+      "evidence": {
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/SparkFun_BME280"
+      }
     },
     {
       "rank": 48,
@@ -1050,16 +1226,16 @@
       "name": "WiFi",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/WiFi@1.2.7@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/WiFi@1.2.7@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/WiFi@1.2.7@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "1944e16fb7bfb81e8cfdc41e6a82a63ddcf3a05fbc5bc1e3b2ec4fc819583093",
-        "bytes": 30429,
+        "sha256": "c465b69caca538ecc340b7dfac554dc38b9ce0e846ff640c56a8325baa67404d",
+        "bytes": 26832,
         "version": "1.2.7",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "cccf3495702573ba9d1c3475d8d2d4017d204e26c3e689b74f6552403f78777f",
+        "sourceSha256": "a43687e2239f4b22a717d8fb2c0d20e91b36b3c5b61c42180bff03b62ba2c86b",
         "sourceFileCount": 18,
         "objectCount": 7,
         "canaryHeader": "WiFi.h"
@@ -1072,7 +1248,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Communication"
+        "category": "Communication",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/WiFi"
       },
       "version": "1.2.7"
     },
@@ -1081,16 +1259,16 @@
       "name": "Ethernet",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Ethernet@2.0.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Ethernet@2.0.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Ethernet@2.0.2@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "43a4c735600d79d931746d7f471ff2fcc33491bc9f1c74e6506b2a5083531801",
-        "bytes": 47967,
+        "sha256": "331185890efc139d39e51e70a4400bb0a5042b3bfa6a6b16f6d2838c8883cd95",
+        "bytes": 42393,
         "version": "2.0.2",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "138e34f1e7ef0be2c9c6b5c54a4ef52dae69c316effa7ec2d5707bec542da287",
+        "sourceSha256": "e3d4a26467658306854fda87a9b114109fdb15e6dd10fc34e86d658306f866ae",
         "sourceFileCount": 15,
         "objectCount": 8,
         "canaryHeader": "Ethernet.h"
@@ -1103,7 +1281,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Communication"
+        "category": "Communication",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Ethernet"
       },
       "version": "2.0.2"
     },
@@ -1129,10 +1309,10 @@
       "name": "ArduinoMqttClient",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ArduinoMqttClient@0.1.8@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ArduinoMqttClient@0.1.8@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ArduinoMqttClient@0.1.8@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "ff0e6a6becce357b1b74ccd7af259a79ba297a6e85942114612ac1e70a9971df",
-        "bytes": 16809,
+        "sha256": "670a3ddffab3e0855856fe55cc98bbebe554a45f90d8eeb889e58e70e8c6d139",
+        "bytes": 15126,
         "version": "0.1.8",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -1151,7 +1331,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Communication"
+        "category": "Communication",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/ArduinoMqttClient"
       },
       "version": "0.1.8"
     },
@@ -1160,16 +1342,16 @@
       "name": "WiFi101",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/WiFi101@0.16.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/WiFi101@0.16.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/WiFi101@0.16.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "e577fb89660ffb27736820a1f2f37adfe38ebd0168bf1758ee432e4539adde85",
-        "bytes": 180886,
+        "sha256": "4947ec891995a827c296357dc9e5bfdd3f13b8197cb65a792229cb9de1bf1e9d",
+        "bytes": 156055,
         "version": "0.16.1",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "34ac341a1eabad6fb10eb8cd8876a72f23e43cffcb3137270c6b82eeb1310833",
+        "sourceSha256": "f8c770ad634c159d2f85adaef5a5212f1bad061080686b8b3e4e1f8e5acedd06",
         "sourceFileCount": 61,
         "objectCount": 22,
         "canaryHeader": "WiFi101.h"
@@ -1182,7 +1364,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Communication"
+        "category": "Communication",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/WiFi101"
       },
       "version": "0.16.1"
     },
@@ -1207,10 +1391,10 @@
       "name": "GSM",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/GSM@1.0.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/GSM@1.0.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/GSM@1.0.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "6a2c9b033d29e32908b24f131a0061a0c445a1795d918b226a0f50cc86fbdec4",
-        "bytes": 91456,
+        "sha256": "206f8c1255570c2375bc9035441dd1e61837d051230abd4a609ec92dd7edff0c",
+        "bytes": 77275,
         "version": "1.0.6",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -1238,22 +1422,23 @@
       "name": "TinyGSM",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/fix-named/dist/named-fixes/arduino-avr-mega-cpu-atmega2560/TinyGSM/0.13.0-rc.1/1f9bcfad6ab7/pack.tar.br",
-        "repoPath": "dist/named-fixes/arduino-avr-mega-cpu-atmega2560/TinyGSM/0.13.0-rc.1/1f9bcfad6ab7/pack.tar.br",
-        "sha256": "4be0c5dbe153afd8c92e9a1fd9e4e866731245f2f9eaa0300975d4839f6f4a1b",
-        "bytes": 149276,
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/1f9bcfad6ab7/pack.tar.br",
+        "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/1f9bcfad6ab7/pack.tar.br",
+        "sha256": "88f5ff4b6cc3cebcff5c2a8e193ea39dd3d24c8c5788a0c4b7e5f36c8c541a08",
+        "bytes": 92203,
         "version": "0.13.0-rc.1",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "5c971c159644660090f486a51344a8f861b71731c5448e3dc89adfd7da880fd9",
+        "sourceSha256": "f017624f71418ad81d472855d435c4d7bfce5c4b059cf4ad9303bc13c879b671",
         "sourceHashKind": "installed-source-tree",
         "sourceArtifact": "TinyGSM@0.13.0-rc.1",
         "objects": 0,
         "header": "TinyGsmClient.h",
         "fixKind": "missing define/config harvested from the library example examples/WebClient/WebClient.ino (TINY_GSM_MODEM_SIM800)",
-        "pinnedInstall": "TinyGSM@0.13.0-rc.1"
+        "pinnedInstall": "TinyGSM@0.13.0-rc.1",
+        "headerOnly": true
       },
       "reason": "Real fix (missing define/config harvested from the library example examples/WebClient/WebClient.ino (TINY_GSM_MODEM_SIM800)): unmodified TinyGSM@0.13.0-rc.1 installed by arduino-cli, real arduino:avr:mega:cpu=atmega2560 canary compiled from documented TinyGsmClient.h include, canonical pack verified offline; bytes/sha256 recomputed from the written pack. Filesystem/ABI evidence only; no L1/L2/ready claim.",
       "evidence": {
@@ -1263,7 +1448,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Communication"
+        "category": "Communication",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/TinyGSM"
       },
       "version": "0.13.0-rc.1"
     },
@@ -1324,16 +1511,16 @@
       "name": "ArduinoBearSSL",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ArduinoBearSSL@1.8.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ArduinoBearSSL@1.8.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ArduinoBearSSL@1.8.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "71f6002fa2e6b1ee7414f96a3d0555f1ab76a5aacd1608aeb0c777c3d176ec38",
-        "bytes": 619972,
+        "sha256": "5e04fd3fcbf4cc3e37658e8a0fc4504caca5cb8699cc8a4ff53b1de40dbeda82",
+        "bytes": 517493,
         "version": "1.8.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "0f42256758d25f760082a40c7cff384baa4a4653ef89ba376889e3a0ad9efad0",
+        "sourceSha256": "5b434d4940780832e40873de2e5c2d2a0fdd43d7487f0f5d3e15e3e9f888958b",
         "sourceFileCount": 313,
         "objectCount": 281,
         "canaryHeader": "ArduinoBearSSL.h"
@@ -1346,7 +1533,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Communication"
+        "category": "Communication",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/ArduinoBearSSL"
       },
       "version": "1.8.0"
     },
@@ -1355,10 +1544,10 @@
       "name": "WebSockets",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/fix-named/dist/named-fixes/arduino-avr-mega-cpu-atmega2560/WebSockets/1.3/1f9bcfad6ab7/pack.tar.br",
+        "path": "dist/named-fixes/arduino-avr-mega-cpu-atmega2560/WebSockets/1.3/1f9bcfad6ab7/pack.tar.br",
         "repoPath": "dist/named-fixes/arduino-avr-mega-cpu-atmega2560/WebSockets/1.3/1f9bcfad6ab7/pack.tar.br",
-        "sha256": "80fe672cd587d53490dc9a271e5185eb84d81bd900b07bd4c12e449a138e2cc3",
-        "bytes": 199792,
+        "sha256": "cc7bb572213419121ddf055bffb775e353d98afd9676e62f8f5e40afd64341fa",
+        "bytes": 193849,
         "version": "1.3",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -1436,10 +1625,10 @@
       "name": "ThingSpeak",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ThingSpeak@2.1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ThingSpeak@2.1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ThingSpeak@2.1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "6fa5b9c3ec5545c3a5151bdb87fab264a970640b41e1c03341c081131b11e02b",
-        "bytes": 11685,
+        "sha256": "84468a18e74d7a9fd000d2cf6569cbc8288c126760bc7218eedc813d77361c3b",
+        "bytes": 10070,
         "version": "2.1.1",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -1468,7 +1657,9 @@
           "rp2040",
           "rp2350"
         ],
-        "category": "Communication"
+        "category": "Communication",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/ThingSpeak"
       },
       "version": "2.1.1"
     },
@@ -1494,16 +1685,16 @@
       "name": "Adafruit MQTT Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_MQTT_Library@3.0.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_MQTT_Library@3.0.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_MQTT_Library@3.0.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "cea0f6ce83452d5373f44caadfa587499d90e0c85f23122562d7e78b63200b82",
-        "bytes": 28166,
+        "sha256": "14881cd25b2748f603482c9c61031034ab1105cfa9c87dfce24cb34fb41580a1",
+        "bytes": 24851,
         "version": "3.0.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "a9c2d23774e2a6fa0c4bbda7a0897e5b8b3ced8088d09cd763c522083516e3eb",
+        "sourceSha256": "319d5f64154fe5ca45912604943513e37c8a5df60027174ca4edf89638d5a665",
         "sourceFileCount": 6,
         "objectCount": 2,
         "canaryHeader": "Adafruit_MQTT.h"
@@ -1516,7 +1707,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Communication"
+        "category": "Communication",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_MQTT_Library"
       },
       "version": "3.0.0"
     },
@@ -1525,16 +1718,16 @@
       "name": "Adafruit FONA Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_FONA_Library@2.0.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_FONA_Library@2.0.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_FONA_Library@2.0.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "6eba2ec66dc844ac8ee4b0ff8695790ffcbf584734d9337dfe413c941a62149b",
-        "bytes": 40175,
+        "sha256": "3afe4c7bf408188fba8264183a620e52e00565b7a5f525d906d08c522a8ae5f0",
+        "bytes": 35126,
         "version": "2.0.6",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "7e320ac4cc4d446af3274cc9f6e57a063289a8d5cb2c30e79a72a9592b453ba6",
+        "sourceSha256": "7d90088994518937c5d6a348f4fb487a9ce501980e318206b42941255e6d0d48",
         "sourceFileCount": 6,
         "objectCount": 1,
         "canaryHeader": "Adafruit_FONA.h"
@@ -1547,7 +1740,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Communication"
+        "category": "Communication",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_FONA_Library"
       },
       "version": "2.0.6"
     },
@@ -1556,10 +1751,10 @@
       "name": "Adafruit GPS Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_GPS_Library@1.9.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_GPS_Library@1.9.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_GPS_Library@1.9.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "1257c49856995f475b14665a2769825800c4876f5d00f48cf8527c25b4207cb6",
-        "bytes": 60050,
+        "sha256": "4238b3dfe140c077fb95e210b2756dfb3f97054de5c8f68448498b027a29daea",
+        "bytes": 52779,
         "version": "1.9.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -1578,7 +1773,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Sensors"
+        "category": "Sensors",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_GPS_Library"
       },
       "version": "1.9.0"
     },
@@ -1587,10 +1784,10 @@
       "name": "TinyGPSPlus",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/TinyGPSPlus@1.0.3@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/TinyGPSPlus@1.0.3@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/TinyGPSPlus@1.0.3@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "c7e1cdf7a357c1f2f839aa5af97b47eefcade4c0aa86e0ee444f9da97944ed8b",
-        "bytes": 11897,
+        "sha256": "6c876491148c46f934a5b80b71508cb0926a982c8c23ad6f1565d5ecb177e37b",
+        "bytes": 10767,
         "version": "1.0.3",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -1609,7 +1806,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Communication"
+        "category": "Communication",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/TinyGPSPlus"
       },
       "version": "1.0.3"
     },
@@ -1618,10 +1817,10 @@
       "name": "NeoGPS",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/NeoGPS@4.2.9@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/NeoGPS@4.2.9@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/NeoGPS@4.2.9@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "b982960a1c1b3bfd8dca5abf0d73ec831e144f03084f745000126370363b824a",
-        "bytes": 69643,
+        "sha256": "b0d0cfbbc39c65e6c104f0a0d03ab9a8961f4ca37c8977273bc63e1d907404c1",
+        "bytes": 59972,
         "version": "4.2.9",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -1685,16 +1884,16 @@
       "name": "ArduinoOTA",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ArduinoOTA@1.1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ArduinoOTA@1.1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/ArduinoOTA@1.1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "60dafb0973ad5920f7ee5ecacc00c2fc14c12cc3a575d0e17c8972623764c73b",
-        "bytes": 28542,
+        "sha256": "37da6d028dadbf09ed47cebbe07e2ff8455f9cfb17796ea8b5cabc26b6392d18",
+        "bytes": 25383,
         "version": "1.1.1",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "50c396a9a680fabb763458f4210452ab1892c0059531dbb27b69ca1ee50c349e",
+        "sourceSha256": "dfeabab0c8c89fde1ad46425a3c5e8570b1e2a7780a99cc6921f0909c57e9269",
         "sourceFileCount": 26,
         "objectCount": 3,
         "canaryHeader": "InternalStorage.h"
@@ -1707,7 +1906,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Other"
+        "category": "Other",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/ArduinoOTA"
       },
       "version": "1.1.1"
     },
@@ -1716,16 +1917,16 @@
       "name": "SdFat",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SdFat@2.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SdFat@2.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SdFat@2.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "a1ac5190b462c27ee4df58cb1ffd7c6ae34feea3404236333d97747bd7b6f6bd",
-        "bytes": 220288,
+        "sha256": "4eac9a5d0a642419edef408d79976023a601f4d8b89201c73168f571e5afb262",
+        "bytes": 187846,
         "version": "2.3.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "676207c8be121139a5a780f8a8814c3fa8a195931521e41266b43c7b0803c5bb",
+        "sourceSha256": "52f39c2a81cc313720dc572886a10e81078ae17672194436a71924d78c188320",
         "sourceFileCount": 121,
         "objectCount": 35,
         "canaryHeader": "BufferedPrint.h"
@@ -1738,7 +1939,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Data Storage"
+        "category": "Data Storage",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/SdFat"
       },
       "version": "2.3.0"
     },
@@ -1747,10 +1950,10 @@
       "name": "DS3231",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/DS3231@1.2.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/DS3231@1.2.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/DS3231@1.2.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "24c403c40826628bdb5401878a44d89249eebff0ab8bfa3bee100fb0057f4c74",
-        "bytes": 17009,
+        "sha256": "c9924c18dcdd8ed67df585440609beda15a3baf67c507e40a9356c8111eb442a",
+        "bytes": 15361,
         "version": "1.2.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -1769,7 +1972,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Timing"
+        "category": "Timing",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/DS3231"
       },
       "version": "1.2.0"
     },
@@ -1778,16 +1983,16 @@
       "name": "TFT_eSPI",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/TFT_eSPI@2.5.43@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/TFT_eSPI@2.5.43@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/TFT_eSPI@2.5.43@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "998e3924cfd00a5ae7dc73ad13dddae17ab139e39fad6c4c397ecc22ce537916",
-        "bytes": 2023854,
+        "sha256": "4bef82ec00c13034fb4c9423717db1cf5731f48c2a553dd54086147b75ba67ea",
+        "bytes": 1591997,
         "version": "2.5.43",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "b456f502dd846f33d32f47c692b1113c18a26c7e53e249be45039c3bcdb70c91",
+        "sourceSha256": "2d3097ae7f16980e1bfdd9fcce6558e8e311246b9cc855458cb72d551c7437bb",
         "sourceFileCount": 297,
         "objectCount": 1,
         "canaryHeader": "TFT_eSPI.h"
@@ -1800,7 +2005,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Display"
+        "category": "Display",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/TFT_eSPI"
       },
       "version": "2.5.43"
     },
@@ -1826,10 +2033,10 @@
       "name": "MsTimer2",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/MsTimer2@1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/MsTimer2@1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/MsTimer2@1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "a32054db08d0b3b05660fa0cbb0f34eca923e4f8004b11eba342f2eee9e7cc9e",
-        "bytes": 4823,
+        "sha256": "92e32e2f9f9885540987dc2945b26d921385790b7d3bec9b3f474b46f7593e1c",
+        "bytes": 4295,
         "version": "1.1",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -1848,7 +2055,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Timing"
+        "category": "Timing",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/MsTimer2"
       },
       "version": "1.1"
     },
@@ -1857,10 +2066,10 @@
       "name": "SimpleTimer",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SimpleTimer@1.0.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SimpleTimer@1.0.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/SimpleTimer@1.0.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "5b5dc7c12601398611211c3099e1213fe163cdeb4865c46c6f743f77cc54a100",
-        "bytes": 2900,
+        "sha256": "2ff84bb6817f48fdf2e7b03bf411253c779998e68491b966d5270a98b952f00c",
+        "bytes": 2618,
         "version": "1.0.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -1879,7 +2088,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Timing"
+        "category": "Timing",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/SimpleTimer"
       },
       "version": "1.0.0"
     },
@@ -1888,10 +2099,10 @@
       "name": "AccelStepper",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/AccelStepper@1.64@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/AccelStepper@1.64@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/AccelStepper@1.64@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "af5a7b8849e11b0a1baf7a4cebccc04bda64c17ddbb20c4e68151a7584e3ccbc",
-        "bytes": 24868,
+        "sha256": "796d24895c13acc20f8bb31fc1fe55fca2e258b2c1a777a2bd9b3598b47b8132",
+        "bytes": 21949,
         "version": "1.64",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -1910,7 +2121,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Device Control"
+        "category": "Device Control",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/AccelStepper"
       },
       "version": "1.64"
     },
@@ -1919,10 +2132,10 @@
       "name": "Adafruit PWM Servo Driver Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_PWM_Servo_Driver_Library@3.0.3@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_PWM_Servo_Driver_Library@3.0.3@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_PWM_Servo_Driver_Library@3.0.3@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "a07f3c5ac98586c801c2287bfc1b36f7fb5039acd1df13fad84f8b61c7e55cc0",
-        "bytes": 7976,
+        "sha256": "a1348998b7e4e33c63d965fbe45b12f3811f5c7f88f8ea1270bf123143904fe4",
+        "bytes": 7262,
         "version": "3.0.3",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -1941,7 +2154,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Device Control"
+        "category": "Device Control",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_PWM_Servo_Driver_Library"
       },
       "version": "3.0.3"
     },
@@ -1950,10 +2165,10 @@
       "name": "Keypad",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Keypad@3.1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Keypad@3.1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Keypad@3.1.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "6641c49f902925a1a93554ccc51cb530353632ac6f7e9078d8b595911c810f3f",
-        "bytes": 9701,
+        "sha256": "7de501925eb4ec78f0abed945a943956bb278023295f349b7003d90f61ff157a",
+        "bytes": 8634,
         "version": "3.1.1",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -1972,7 +2187,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Device Control"
+        "category": "Device Control",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Keypad"
       },
       "version": "3.1.1"
     },
@@ -1981,16 +2198,16 @@
       "name": "Encoder",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Encoder@1.4.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Encoder@1.4.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Encoder@1.4.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "ef892e52aa7df43f2b25df3ff5b84cd49c80769d5d0f727bf2c122199453f413",
-        "bytes": 9618,
+        "sha256": "4f9b3495f40b702ca7ce0295672b1c1303227b44de24da440d43c6d31dee0726",
+        "bytes": 8381,
         "version": "1.4.4",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "48cece4495466ca75f49378b6b335222ec86fabe9408453e7825e64458477b61",
+        "sourceSha256": "d9af0878c89110cb929df4f59d110a09b906afec705285924ca0c14eedeaf9a2",
         "sourceFileCount": 5,
         "objectCount": 1,
         "canaryHeader": "Encoder.h"
@@ -2003,7 +2220,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Signal Input/Output"
+        "category": "Signal Input/Output",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Encoder"
       },
       "version": "1.4.4"
     },
@@ -2012,10 +2231,10 @@
       "name": "Bounce2",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Bounce2@2.71@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Bounce2@2.71@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Bounce2@2.71@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "dde35f4c4727ae9b468692d573fcfcb223fbde73fd629eb148c774608c048b0e",
-        "bytes": 7072,
+        "sha256": "6f47f1e1e24507d036edca49ab6f9ac2df2177ee23c423fcef2fb3606df2fab1",
+        "bytes": 6335,
         "version": "2.71",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -2034,7 +2253,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Signal Input/Output"
+        "category": "Signal Input/Output",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Bounce2"
       },
       "version": "2.71"
     },
@@ -2043,10 +2264,10 @@
       "name": "AltSoftSerial",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/AltSoftSerial@1.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/AltSoftSerial@1.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/AltSoftSerial@1.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "be77b0645f9b19191848e6be1970ace360f32d89b334a0a84bf03f5519b4a046",
-        "bytes": 9501,
+        "sha256": "f8a18af9a592acec60c5e815b3c02f279f3d337cd12559a03405031dd76c8515",
+        "bytes": 8482,
         "version": "1.4",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -2074,10 +2295,10 @@
       "name": "TM1637",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/TM1637@1.2.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/TM1637@1.2.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/TM1637@1.2.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "6d86d65c6b13ad14c2ebb2859b71300a8192565f593e1e527ae1153c022efeb4",
-        "bytes": 7057,
+        "sha256": "f6184400f46d3d8997a2266760d396f1bbef6fd8ef3da8694aa85ef04bfdc7f1",
+        "bytes": 6255,
         "version": "1.2.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -2096,7 +2317,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Display"
+        "category": "Display",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/TM1637"
       },
       "version": "1.2.0"
     },
@@ -2105,10 +2328,10 @@
       "name": "LedControl",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/LedControl@1.0.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/LedControl@1.0.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/LedControl@1.0.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "c3ca69d1e1c8b5c4acb903cbf71620bc602a50ae6b1a19231ae1bb01ae6fad05",
-        "bytes": 6883,
+        "sha256": "ced00187afcde739a7b9221bfd42fd7320f9a4cb2ccf248da77d1294e435fc01",
+        "bytes": 6159,
         "version": "1.0.6",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -2127,7 +2350,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Display"
+        "category": "Display",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/LedControl"
       },
       "version": "1.0.6"
     },
@@ -2136,10 +2361,10 @@
       "name": "Streaming",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Streaming@6.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Streaming@6.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Streaming@6.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "c3f5d0e153b44b55a378905fee64b81d17dedf9f1bab284486393908ed2c0555",
-        "bytes": 5715,
+        "sha256": "f6566b1ae542a17533a836c0fd79a0d8313627f86f007bddb1691589dc33ba0d",
+        "bytes": 5112,
         "version": "6.3.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -2148,7 +2373,8 @@
         "sourceSha256": "39d2ab0a483975f8c4bbe1bc75cec5ccd653f685ef8a6a853d2a7c710f5aa0d7",
         "sourceFileCount": 1,
         "objectCount": 0,
-        "canaryHeader": "Streaming.h"
+        "canaryHeader": "Streaming.h",
+        "headerOnly": true
       },
       "reason": "real GCC canary pack built from arduino-cli installed Streaming@6.3.0 (unmodified upstream source) (header Streaming.h, 0 objects); no upstream source edited",
       "evidence": {
@@ -2158,7 +2384,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Communication"
+        "category": "Communication",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Streaming"
       },
       "version": "6.3.0"
     },
@@ -2167,19 +2395,20 @@
       "name": "CircularBuffer",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/CircularBuffer@1.4.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/CircularBuffer@1.4.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/CircularBuffer@1.4.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "01307a7e5cd3f4086402c9ef26f08257df3302e167eaa528e712ac51722404ac",
-        "bytes": 3875,
+        "sha256": "43240459be52f51c8ae8493d456c83424a57085c3701c54bcb7e54c2e425b80a",
+        "bytes": 3423,
         "version": "1.4.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "76ed39e17acb5793432ca4316781155b384be98ffcdef3864677f6d16f1ba458",
+        "sourceSha256": "4a1e2498d8823c45c32f7255b4a4a778801517920138272cbd39c2ec2788796a",
         "sourceFileCount": 3,
         "objectCount": 0,
-        "canaryHeader": "CircularBuffer.hpp"
+        "canaryHeader": "CircularBuffer.hpp",
+        "headerOnly": true
       },
       "reason": "real GCC canary pack built from arduino-cli installed CircularBuffer@1.4.0 (unmodified upstream source) (header CircularBuffer.hpp, 0 objects); no upstream source edited",
       "evidence": {
@@ -2189,7 +2418,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Data Storage"
+        "category": "Data Storage",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/CircularBuffer"
       },
       "version": "1.4.0"
     },
@@ -2198,10 +2429,10 @@
       "name": "Adafruit DotStar",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_DotStar@1.2.5@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_DotStar@1.2.5@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_DotStar@1.2.5@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "5a9fa62d6d85bf839c85500874cdd0f7f8c054483fe103e9f668fe8a439ca712",
-        "bytes": 14546,
+        "sha256": "c075f83c4fb5de3f7a454874a85d079e43bf3ba27f24d80496de7d549d1bf63e",
+        "bytes": 12812,
         "version": "1.2.5",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -2220,7 +2451,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Display"
+        "category": "Display",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_DotStar"
       },
       "version": "1.2.5"
     },
@@ -2229,16 +2462,16 @@
       "name": "WS2812FX",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/WS2812FX@1.4.7@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/WS2812FX@1.4.7@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/WS2812FX@1.4.7@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "135383de41e3b877f2ee7f286d597a3ef61fa1a8c3877cf608636da41c7d2a85",
-        "bytes": 55467,
+        "sha256": "3b0ef6256ed2bb5e72fbb929505c599a1bef5754fe450159fc114c44f2c78cab",
+        "bytes": 48545,
         "version": "1.4.7",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "da359efdc77200c4139bf559bee05ef9432cfac71e37a611d6e3c95fb82b8d59",
+        "sourceSha256": "c354e71cda1c8f02ca55560cf3138db87b7875cc270f5baab269061a0acc5896",
         "sourceFileCount": 24,
         "objectCount": 3,
         "canaryHeader": "WS2812FX.h"
@@ -2251,7 +2484,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Device Control"
+        "category": "Device Control",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/WS2812FX"
       },
       "version": "1.4.7"
     },
@@ -2260,10 +2495,10 @@
       "name": "Adafruit MPU6050",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_MPU6050@2.2.9@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_MPU6050@2.2.9@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_MPU6050@2.2.9@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "b39271243c0d255c9d8b582ca99938cdcd5397d1bb96d4d3054228c035f6437a",
-        "bytes": 13909,
+        "sha256": "dcdf4cdac611b1f0b6637044e57adf90d5b6aaa3af6db1f89961e8f0f8ca598e",
+        "bytes": 12560,
         "version": "2.2.9",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -2282,7 +2517,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Sensors"
+        "category": "Sensors",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_MPU6050"
       },
       "version": "2.2.9"
     },
@@ -2291,10 +2528,10 @@
       "name": "Adafruit LIS3DH",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_LIS3DH@1.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_LIS3DH@1.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_LIS3DH@1.3.0@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "e43848e8bfc7aa62cd9eef2a12e52c9a21683177f97310402c91c0e322d08163",
-        "bytes": 13752,
+        "sha256": "25e5c8dcc5c58fd3f27e6c09cf30d2af907e897041621cd16a037a42e3ec74d4",
+        "bytes": 12418,
         "version": "1.3.0",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -2313,7 +2550,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Sensors"
+        "category": "Sensors",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_LIS3DH"
       },
       "version": "1.3.0"
     },
@@ -2322,10 +2561,10 @@
       "name": "Adafruit TSL2591 Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_TSL2591_Library@1.4.5@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_TSL2591_Library@1.4.5@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_TSL2591_Library@1.4.5@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "c89f3ddef8a890d509c747b6796c927a8449a718e2cb8b9fb777fe48aa90d007",
-        "bytes": 10553,
+        "sha256": "213e864a10534083c937e3ec8c026f05ccd4ff52af9c0ebf050b017685fc4bc8",
+        "bytes": 9482,
         "version": "1.4.5",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -2344,7 +2583,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Sensors"
+        "category": "Sensors",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_TSL2591_Library"
       },
       "version": "1.4.5"
     },
@@ -2353,10 +2594,10 @@
       "name": "Adafruit APDS9960 Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_APDS9960_Library@1.3.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_APDS9960_Library@1.3.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_APDS9960_Library@1.3.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "9c656aecc5fb64f4f4f8f7b68f75a32530bf906b425deb37f12a1a174456e918",
-        "bytes": 15044,
+        "sha256": "9dd723dffb284bc26c0f09518e748d111c867e5b3a2762cc273d6fd9b1fece20",
+        "bytes": 13511,
         "version": "1.3.1",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -2375,7 +2616,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Sensors"
+        "category": "Sensors",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_APDS9960_Library"
       },
       "version": "1.3.1"
     },
@@ -2384,16 +2627,16 @@
       "name": "Adafruit BNO055",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_BNO055@1.6.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_BNO055@1.6.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_BNO055@1.6.4@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "dd33284db44b4274c28286cf5483b65a1644645625eff5cae264c650f51f1438",
-        "bytes": 17697,
+        "sha256": "f18d110674189495f17c2eb50a5de5409ac29efeb5fe68bab6e540c6d410730b",
+        "bytes": 15763,
         "version": "1.6.4",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
         "fqbn": "arduino:avr:mega:cpu=atmega2560",
         "coreVersion": "1.8.8",
-        "sourceSha256": "05d56a269a188f01d9330ae63dcb01152a8cee8ec5477f45117a449fa1befb7f",
+        "sourceSha256": "320d3eb60cdcbaefe0382c24224d8e188d4fd5573cc79f21e97043f9bf0c8f09",
         "sourceFileCount": 6,
         "objectCount": 1,
         "canaryHeader": "Adafruit_BNO055.h"
@@ -2406,7 +2649,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Sensors"
+        "category": "Sensors",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_BNO055"
       },
       "version": "1.6.4"
     },
@@ -2415,10 +2660,10 @@
       "name": "Adafruit BME680 Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_BME680_Library@2.0.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_BME680_Library@2.0.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_BME680_Library@2.0.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "7c1a9b1116ee7f38674e3118909f89740b56b2ef0eae7d50171ee9f4c787dfe2",
-        "bytes": 34121,
+        "sha256": "3d6827695eba95323b79c95b00ec2842f7e4ba1e7ce3d83698048e1c645a1cca",
+        "bytes": 30238,
         "version": "2.0.6",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -2437,7 +2682,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Sensors"
+        "category": "Sensors",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_BME680_Library"
       },
       "version": "2.0.6"
     },
@@ -2446,10 +2693,10 @@
       "name": "Adafruit VEML7700 Library",
       "status": "packed",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-worktrees/pack100-avr/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_VEML7700_Library@2.1.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_VEML7700_Library@2.1.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
         "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Adafruit_VEML7700_Library@2.1.6@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
-        "sha256": "f9f7a43ce5f7b7381f880a8110e8ca70e19dbaeffe0621ddf86971e6e2786655",
-        "bytes": 9457,
+        "sha256": "04e3529930805ce6f49c266ce524ebd808467fd3ca805ff798708c0e03a45c16",
+        "bytes": 8541,
         "version": "2.1.6",
         "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
         "verified": true,
@@ -2468,7 +2715,9 @@
         "architectures": [
           "*"
         ],
-        "category": "Sensors"
+        "category": "Sensors",
+        "layout": "verbatim-src",
+        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_VEML7700_Library"
       },
       "version": "2.1.6"
     }

@@ -1,6 +1,6 @@
 # HANDOVER — `arduino-compiler-wasm`
 
-**Date:** 2026-12-08  
+**Date:** 2026-12-10  
 **Branch:** `main` (includes the Dec-08 consolidation described in §3 below)  
 **Remote:** `git@github.com:danish9661/arduino-compiler-wasm.git`  
 **Published Site:** <https://danish9661.github.io/arduino-compiler-wasm/>
@@ -33,7 +33,7 @@ Registry: [data/fqbns.json](data/fqbns.json) | Unified catalog: [libraries/index
 
 - **Canonical library rows:** **1,500** (`15 × 100` in `data/fqbns/<slug>/libraries.json`)
 - **Core-bundled & wireless/HID extension rows:** **526** across ESP32 (including `WiFi`, `BLE`, `USB`, `NimBLE-Arduino`, and all core-bundled IDF libraries), RP2040 (`WiFi`, `BLE`, `KeyboardBLE`, `MouseBLE`, `Keyboard`, `Mouse`, and core-bundled libs), and STM32 (`EEPROM`, `SPI`, `Wire`, `SoftwareSerial`, `IWatchdog`, etc.)
-- **Total packed entries in `libraries/index.json`:** **1,573** (`pack.tar.br` archives with `meta.json`, `plan.json`, `include/**`, `obj/**`)
+- **Total packed entries in `libraries/index.json`:** **1,514** (`pack.tar.br` archives with `meta.json`, `plan.json`, `include/**`, `obj/**`)
 
 ---
 
@@ -70,6 +70,77 @@ Registry: [data/fqbns.json](data/fqbns.json) | Unified catalog: [libraries/index
   esp32-fs 8/8, zip-upload 17/17, pack-records 165/165, tu-pool 13/13);
   all packs suites pass; M0 merged gate 58/58 (55 suites carried from
   earlier partials, 3 refreshed). Pages size model ~979 MB < 1000 MB ceiling.
+
+### Dec 09–10, 2026 PACKSPEC repack (this commit)
+
+Executed the coordinator PACKSPEC (pack gaps & repack specification) in
+priority order. Canonical packed rows **1124 → 1070**, catalog entries
+**1573 → 1514** (all changes are honest dispositions with named reasons in
+the per-FQBN manifests; every packed row now has objects > 0 or an explicit
+`headerOnly: true`, verified against pack contents by
+`packs/set-header-only-flags.mjs`).
+
+- **§1.4 rpipicow/rpico2w source-only packs fixed:** both W boards'
+  canonical packs regenerated with real GCC objects via
+  `packs/build-pack100-rp.mjs --repair-objects` (77 rows each were
+  `canaryOk: false` from a broken-config era). Rows that genuinely do not
+  compile on RP2040/RP2350 (CapacitiveSensor, EnableInterrupt, WiFiEsp,
+  Blynk secrets, lvgl lv_conf, MsTimer2, Encoder, WebSockets clash,
+  FastLED-on-W, ArduinoOTA-on-W) are now installable-not-packed with exact
+  compiler reasons. The builder now also fails honestly when a canary
+  header collides with a core library (WiFiNINA→core WiFi,
+  ArduinoBLE→core BLE) instead of shipping zero-object packs.
+- **§1.3/§2.3 core-bundled libraries:** already packed as per-board
+  extension rows by `packs/pack-core-libs.mjs` (the mechanism this repo's
+  builders consume: selected lib packs mount headers+objects). Verified
+  complete for the priority sets: RP2040 W boards have WiFi/BLE/BTstack/
+  HID/HTTPClient packed with objects; non-W BT-stack rows carry exact
+  compile-failure reasons (no BT radio/options). ESP32 priority set
+  (WiFi/Network/NCS/HTTPClient/BLE/Preferences/FS/LittleFS/FFat/WebServer/
+  DNSServer/ESPmDNS/EEPROM/Hash/AsyncUDP/ESP_NOW/NetBIOS/Insights…) is
+  packed with objects on all four chips. **NimBLE-Arduino 2.6.0 is packed
+  on all four ESP32 boards** (189 objects each, verified offline +
+  browser smoke).
+- **§1.5 WiFi impostor rows:** canonical WiFi 1.2.7 (WiFiNINA-shield
+  driver) rows on ESP32×4 + RP2040×5 marked `not-applicable-to-family`
+  (`packs/mark-wifi-impostor-rows.mjs`); resolution falls through to the
+  real core WiFi extension rows (ESP32 3.3.10, RP-W 6.0.0, riscv 1.0.0;
+  pico/pico2 named no-CYW43). Browser-verified: ESP32 WiFi and Pico-W
+  WiFi sketches compile and link in-browser.
+- **§2.3.2 ESP32 IDF archives completed:** every plan-referenced `-l`
+  now resolves in the full core packs (`packs/bake-esp32-idf-libs.mjs`:
+  +78/+91/+67/+72 archives classic/S3/C3/C6 copied verbatim from the
+  installed tools packages; 0 missing on all chips). Pruned packs keep
+  byte-identical files; `prunedFromSha256` bumped and omitted
+  archiveMembers recorded for the baked archives
+  (`packs/bump-esp32-pruned-from.mjs`, family layers rebuilt with proof).
+  Two follow-on link fixes in `web/full-worker.js`: dedupe repeated `-l`
+  tokens inside `--start-group`, dedupe lib objects by path keep-last
+  (RP2040 WiFi pack bundles dependency objects), and unescape `\"` in
+  `-DMBEDTLS_CONFIG_FILE=...` tokens. Duplicate generated-protobuf
+  globals between libwifi_provisioning.a and
+  libespressif__network_provisioning.a are weakened in the latter
+  (`packs/strip-esp32-dupe-symbols.mjs`, per-member intersection).
+- **§3 AVR ArduinoJson dedupe:** packs regenerated with verbatim upstream
+  layout (`packs/rebuild-avr-arduinojson.mjs`), builder flattening bug
+  fixed (`packs/build-pack100-avr.mjs` walk preserves relpaths), all AVR
+  packs surgically relayouted to upstream paths with objects carried over
+  byte-for-byte (`packs/relayout-avr-packs.mjs`, 298 rebuilt; audit in
+  `eval/pack100/avr-flattening-audit.json`). All 323 AVR packed rows
+  re-verified against manifests.
+- **§5.1 hygiene:** zero-object packs with sources were harvested
+  (AVR HID ×3 boards) or honestly demoted with named reasons (ESP32
+  WiFi101 ×4 — `close()` conflicts with 3.3.10 newlib headers; RP2040
+  Adafruit_TinyUSB ext ×5 — requires `usbstack=tinyusb` option absent
+  from the core flagsHash). Named-fixes classification regenerated
+  (207 rows; `packs/test-named-fixes.mjs` PASS).
+- **§5.5 verification:** `web/test-packspec-smoke.mjs` 9/9 (ESP32 WiFi,
+  Preferences, HTTPClient, NimBLE, IDF-archive link proof; Pico-W Servo,
+  WiFi, HTTPClient) plus engine 36/36, all packs suites, ESP32 browser
+  29/29, pruned-fallback/pruned-only/ble/full-ui/browser/bigfirmware
+  green. STM32 (§4) unchanged by design; its manifest pack paths were
+  repointed from a deleted worktree to identical in-repo files
+  (127 rows, sha-verified).
 
 ### A. Real In-Browser LittleFS v2.1 Image Builder
 - **Files:** [web/littlefs-writer.js](web/littlefs-writer.js), [web/esp32-fs.js](web/esp32-fs.js), [web/full-worker.js](web/full-worker.js)

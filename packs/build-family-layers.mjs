@@ -108,7 +108,13 @@ function arMembers(data) {
 function derivedArchiveMembers(fullFiles, prunedFiles) {
   const derived = [];
   for (const arc of Object.keys(fullFiles).sort()) {
-    if (!arc.endsWith('.a') || !(arc in prunedFiles)) continue;
+    if (!arc.endsWith('.a')) continue;
+    // Whole-archive omission (PACKSPEC §2.3.2: archives baked into the full
+    // pack after the pruned packs were cut): every member is omitted.
+    if (!(arc in prunedFiles)) {
+      for (const m of arMembers(fullFiles[arc])) derived.push({ archive: arc, member: m });
+      continue;
+    }
     const fm = arMembers(fullFiles[arc]); const pm = arMembers(prunedFiles[arc]);
     const counts = new Map();
     for (const m of pm) counts.set(m, (counts.get(m) ?? 0) + 1);
@@ -262,9 +268,13 @@ function runEsp32Pruned() {
     const mountedPruned = new Set([...familyPaths, ...sub.paths, ...Object.keys(deltaFiles), 'plan.json']);
     const headers = [...mountedFull].filter((p) => p.startsWith('inc/') && !mountedPruned.has(p)).sort();
     const objects = [...mountedFull].filter((p) => p.startsWith('obj/') && !mountedPruned.has(p)).sort();
-    const otherOmitted = [...mountedFull].filter((p) => !mountedPruned.has(p) && !p.startsWith('inc/') && !p.startsWith('obj/')).sort();
-    if (otherOmitted.length) throw new Error(`${l.fqbn}: whole paths omitted vs full outside inc//obj/ (no omitted coverage): ${otherOmitted.slice(0, 3).join(', ')}`);
     const origOmitted = src.meta.omitted ?? {};
+    // Whole archives may be omitted only when every member is named in
+    // omitted.archiveMembers (coverage added by bump-esp32-pruned-from.mjs).
+    const coveredArchives = new Set((origOmitted.archiveMembers ?? []).map((e) => e.archive));
+    const otherOmitted = [...mountedFull].filter((p) => !mountedPruned.has(p) && !p.startsWith('inc/') && !p.startsWith('obj/')
+      && !(p.endsWith('.a') && coveredArchives.has(p))).sort();
+    if (otherOmitted.length) throw new Error(`${l.fqbn}: whole paths omitted vs full outside inc//obj/ (no omitted coverage): ${otherOmitted.slice(0, 3).join(', ')}`);
     if (JSON.stringify(headers) !== JSON.stringify(origOmitted.headers ?? [])) {
       throw new Error(`${l.fqbn}: recomputed omitted.headers != original omitted.headers`);
     }

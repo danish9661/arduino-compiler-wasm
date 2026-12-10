@@ -16,11 +16,11 @@
     "not-applicable-to-family"
   ],
   "counts": {
-    "packed": 77,
-    "installable-not-packed": 0,
-    "not-applicable-to-family": 23
+    "packed": 66,
+    "installable-not-packed": 10,
+    "not-applicable-to-family": 24
   },
-  "note": "Evaluation manifest only. packed rows are backed by real verified pack files; no runtime/browser/L2/ready claim. Not-applicable is an honest status, not a missing row. pack100-rp: 10 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 20 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 30 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 40 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 50 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 60 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 65 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 71 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 1 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim.",
+  "note": "Evaluation manifest only. packed rows are backed by real verified pack files; no runtime/browser/L2/ready claim. Not-applicable is an honest status, not a missing row. pack100-rp: 10 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 20 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 30 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 40 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 50 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 60 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 65 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 71 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 1 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 69 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 69 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 69 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 66 packed rows from real offline-verified packs; no browser run, no L2, no ready claim.",
   "rows": [
     {
       "rank": 1,
@@ -28,19 +28,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/EEPROM/1.0/390fb53f/pack.tar.br",
-        "bytes": 5111,
-        "sha256": "a3288b59735637d3c0c6f0ab07459e277cbba36f7a04301907ce170bc949588f",
+        "bytes": 6341,
+        "sha256": "56965224f9c965b0a1036a8febc463cb532bd3394e4cf399604febbadc6f7021",
         "version": "1.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "443787c11ccb911bd8b4cfede238ecddcb09ef3494ee2829e9d475d53c55ed87",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "EEPROM.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from installed-core EEPROM@1.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from installed-core EEPROM@1.0: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "installed-core",
         "localPath": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/EEPROM",
@@ -52,8 +52,8 @@
         "sourceKind": "installed-core",
         "sourcePath": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/EEPROM",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -97,19 +97,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/SPI/1.0/390fb53f/pack.tar.br",
-        "bytes": 10238,
-        "sha256": "f77e16023c93d04de99f6e50613bd751d05c9b269a352e13faea45c7f2f2f70c",
+        "bytes": 15572,
+        "sha256": "706a5ffc83784a8e674584d5bdc30e1f1c1c77d53e5d0ba3ea36071ac397ed2e",
         "version": "1.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "bf221b97e21b44d36392f6a1cef890d448243581d13d95e77c518758963d8ff5",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "SPI.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from installed-core SPI@1.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from installed-core SPI@1.0: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "name": "SPI",
         "version": "1.0",
@@ -122,8 +122,8 @@
         "sourceKind": "installed-core",
         "sourcePath": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/SPI",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -132,19 +132,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Wire/1.0/390fb53f/pack.tar.br",
-        "bytes": 9735,
-        "sha256": "09f7ad2f9f1977f1993a74471c0f8bca2c9918cf7359613fac1b790bcc0c41b3",
+        "bytes": 15062,
+        "sha256": "36f8c110d206ea8e5a1425f46cda6ebb3c419772888b46d47ff413a569e2fbc0",
         "version": "1.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "4897def02991d1e4e61ba8845ce06680f988946b4e58fbfff3476f712a258630",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Wire.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from installed-core Wire@1.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from installed-core Wire@1.0: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "name": "Wire",
         "version": "1.0",
@@ -157,8 +157,8 @@
         "sourceKind": "installed-core",
         "sourcePath": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/Wire",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -167,19 +167,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Servo_rp2040/1.0.0/390fb53f/pack.tar.br",
-        "bytes": 7261,
-        "sha256": "51f758bdfc78ba1a9aa51ab94f63de979923dd16794eec69aba669a5136d2020",
+        "bytes": 9256,
+        "sha256": "2e0dd1bd6d5a8f1cdc9a050c363e17fc48659040041f6395e5a920ce02dfb948",
         "version": "1.0.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "cacabb3b260b3aa15b0b570f4de2dce87f9135f7032011bd9ea03d4d85e6a461",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Servo.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from installed-core Servo(rp2040)@1.0.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from installed-core Servo(rp2040)@1.0.0: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "installed-core",
         "localPath": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/Servo",
@@ -191,8 +191,8 @@
         "sourceKind": "installed-core",
         "sourcePath": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/Servo",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -201,19 +201,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/LiquidCrystal/1.0.7/390fb53f/pack.tar.br",
-        "bytes": 6929,
-        "sha256": "5e919fb4fdc277bb472a0d26ff8b09bc2179fb27863b55048b4f7ccfe21e9af4",
+        "bytes": 9423,
+        "sha256": "82dc108c5750529ee48c0b21631e70947e20fcc0827165cf1b5db9e1b2a7d677",
         "version": "1.0.7",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "d3531f4f87081cd8648fa2dafa6711db5d12a845860ada31e4c382b0b41e00e2",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "LiquidCrystal.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install LiquidCrystal@1.0.7; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install LiquidCrystal@1.0.7: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "LiquidCrystal",
@@ -224,10 +224,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "d3531f4f87081cd8648fa2dafa6711db5d12a845860ada31e4c382b0b41e00e2",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/LiquidCrystal",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/LiquidCrystal",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -236,26 +236,26 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Stepper/1.1.3/390fb53f/pack.tar.br",
-        "bytes": 6042,
-        "sha256": "3b228196cffb89b8e23910a361fd34033d937ab9d30832bedfb05b34df39fdcb",
+        "bytes": 7280,
+        "sha256": "f90389c66617a98fa8df75be04b0434d425cfe4076b41ee58cfb7ab420605ab5",
         "version": "1.1.3",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "7e30a36d9a55d300e23dd0c0ac4bde5af4b66850f991c8a9943bbbf5d79ed40f",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Stepper.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Stepper@1.1.3; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Stepper@1.1.3: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "sourceSha256": "7e30a36d9a55d300e23dd0c0ac4bde5af4b66850f991c8a9943bbbf5d79ed40f",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Stepper",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Stepper",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -264,26 +264,26 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/SD/1.3.0/390fb53f/pack.tar.br",
-        "bytes": 49755,
-        "sha256": "fe4f1ff4374b5ff27a97c25c3257715228f7875b95b72dff8733d7ae4429ed16",
+        "bytes": 50184,
+        "sha256": "eda7f23f5983c35e914df70662fd21a4120d6ddbf2f02f8a7f9aa3adda5626a0",
         "version": "1.3.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "efee98508e554a3099c3a07106363cad95794180505643642a603d51831cdae8",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "SD.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install SD@1.3.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install SD@1.3.0: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "sourceSha256": "efee98508e554a3099c3a07106363cad95794180505643642a603d51831cdae8",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/SD",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/SD",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -292,19 +292,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/FastLED/3.10.10/390fb53f/pack.tar.br",
-        "bytes": 4878719,
-        "sha256": "ee242e5ad8c0badb42d7109ff2aa5def0ccb9b8127b631b95e1220837537dc0c",
+        "bytes": 5877699,
+        "sha256": "307bf37cd26e11519d1489ca5ceb3117957b6ddabd5e66c8609e53f5eaf59b88",
         "version": "3.10.10",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "d064b645e7a239de7fe8fba2c9caa328f21270897fce72cd361d11458041872b",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 36,
+        "canaryHeader": "FastLED.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install FastLED@3.10.10; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install FastLED@3.10.10: 36 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "FastLED",
@@ -315,10 +315,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "d064b645e7a239de7fe8fba2c9caa328f21270897fce72cd361d11458041872b",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/FastLED",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/FastLED",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 36
       }
     },
     {
@@ -326,20 +326,20 @@
       "name": "Adafruit NeoPixel",
       "status": "packed",
       "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_NeoPixel/1.15.5/390fb53f/pack.tar.br",
-        "bytes": 39110,
-        "sha256": "56dccd0656baa45384375493b7a8dffbaeeef456d157e4476fc3a2e071742a16",
-        "version": "1.15.5",
+        "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_NeoPixel/1.15.6/390fb53f/pack.tar.br",
+        "bytes": 43514,
+        "sha256": "c32676e5a5eb3453c2325e62a62b88f1e6ff36ed3e9b570da3dbcc9ffda2a48d",
+        "version": "1.15.6",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
-        "sourceSha256": "7bef76e0c34d492463591cd14d96c075e0d5db44ac2be41009e293ba39dce984",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "sourceSha256": "ad0a227302d6046bd7a18218023a5306f8d3451d596ae2050e03cc0eb5057ff8",
+        "objectCount": 6,
+        "canaryHeader": "Adafruit_NeoPixel.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit NeoPixel@1.15.5; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit NeoPixel@1.15.6: 6 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "name": "Adafruit NeoPixel",
         "version": "1.15.5",
@@ -348,12 +348,12 @@
         "bytes": 51752,
         "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
         "verified": true,
-        "sourceSha256": "7bef76e0c34d492463591cd14d96c075e0d5db44ac2be41009e293ba39dce984",
+        "sourceSha256": "ad0a227302d6046bd7a18218023a5306f8d3451d596ae2050e03cc0eb5057ff8",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_NeoPixel",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_NeoPixel",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 6
       }
     },
     {
@@ -362,26 +362,26 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_GFX_Library/2.0.0/390fb53f/pack.tar.br",
-        "bytes": 259738,
-        "sha256": "ef77477d8d4c391c0a4ab9b68d63f73a570fb3e3b0b103405a6ee5f4f4c74fed",
+        "bytes": 279361,
+        "sha256": "aa7cf34b9cdd8febda50ee9080b469108a1161ccaadff3eb59e2647ada309e14",
         "version": "2.0.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "f43568ad025fb5d58188d10f9f70f0d88ee484078b4ade0bb6344459c5037660",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 4,
+        "canaryHeader": "Adafruit_GFX.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit GFX Library@2.0.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit GFX Library@2.0.0: 4 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "sourceSha256": "f43568ad025fb5d58188d10f9f70f0d88ee484078b4ade0bb6344459c5037660",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_GFX_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_GFX_Library",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 4
       }
     },
     {
@@ -389,20 +389,20 @@
       "name": "Adafruit SSD1306",
       "status": "packed",
       "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_SSD1306/2.5.17/390fb53f/pack.tar.br",
-        "bytes": 18752,
-        "sha256": "6cca4bf994371a9a2afba5ccbcd67d496dca668389caea97852ef2beb9cd2a63",
-        "version": "2.5.17",
+        "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_SSD1306/2.5.18/390fb53f/pack.tar.br",
+        "bytes": 23897,
+        "sha256": "9cfa67c982dff5ddc1ec94b50f6b7e08e0e63eb82f82c825faf76dd06fdfc0dc",
+        "version": "2.5.18",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
-        "sourceSha256": "2e32405566fe8a89f730b44bdfb6a5f6684036386f920c2bae3c9cc93fc2dd02",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "sourceSha256": "51bcafbdc0ca04aafe59bd5e2d154618b5078fd078f13ce4ac98d967fd81c7bf",
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_SSD1306.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit SSD1306@2.5.17; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit SSD1306@2.5.18: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit SSD1306",
@@ -411,12 +411,12 @@
         ],
         "version": "1.0.0",
         "index": "/home/danish1075/.arduino15/library_index.json",
-        "sourceSha256": "2e32405566fe8a89f730b44bdfb6a5f6684036386f920c2bae3c9cc93fc2dd02",
+        "sourceSha256": "51bcafbdc0ca04aafe59bd5e2d154618b5078fd078f13ce4ac98d967fd81c7bf",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_SSD1306",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_SSD1306",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -425,26 +425,26 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_BusIO/1.17.4/390fb53f/pack.tar.br",
-        "bytes": 14027,
-        "sha256": "b7352beed0c8a316335e322e3a30d25dade5cfb6ae0931e1b6add2ba1a505968",
+        "bytes": 18583,
+        "sha256": "6405bc3a39afd7d096ef4d36b673ac2836a93d2e7e67158235dbae46ce8a5845",
         "version": "1.17.4",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "c639197d28c4cdf7478f5fb161774f95bdc36e88832958167345f5f6f04fdce8",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 4,
+        "canaryHeader": "Adafruit_BusIO_Register.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit BusIO@1.17.4; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit BusIO@1.17.4: 4 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "sourceSha256": "c639197d28c4cdf7478f5fb161774f95bdc36e88832958167345f5f6f04fdce8",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_BusIO",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_BusIO",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 4
       }
     },
     {
@@ -453,19 +453,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_Unified_Sensor/1.1.15/390fb53f/pack.tar.br",
-        "bytes": 12321,
-        "sha256": "e8075f9c6f17a464021ac7abb63c017e7f210382051e9d07a0f727aafc67c6dc",
+        "bytes": 13422,
+        "sha256": "94f6f82d804c468da479e25d592c400404044d5be756645e0f198cc230d4aa28",
         "version": "1.1.15",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "44395d1bef68886d697cc58ca676d2bbffeaf8abedafb2de1b3e416fa2eefb64",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_Sensor.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit Unified Sensor@1.1.15; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit Unified Sensor@1.1.15: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit Unified Sensor",
@@ -476,10 +476,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "44395d1bef68886d697cc58ca676d2bbffeaf8abedafb2de1b3e416fa2eefb64",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_Unified_Sensor",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_Unified_Sensor",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -488,19 +488,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/DHT_sensor_library/1.4.7/390fb53f/pack.tar.br",
-        "bytes": 12780,
-        "sha256": "c9842be9a4bea0d5b47db006425a5f94de86b7fd549cc5d8f1700e4ffe138368",
+        "bytes": 16800,
+        "sha256": "51c6c649253dabfb417b2b1621eab559e2f61d712dd4b8d4fedec48504426dff",
         "version": "1.4.7",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "86eb216ab49fe822a01e2590a04e0fc3063157c42559d704be94aec084143a6f",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 2,
+        "canaryHeader": "DHT.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install DHT sensor library@1.4.7; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install DHT sensor library@1.4.7: 2 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "DHT sensor library",
@@ -511,10 +511,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "86eb216ab49fe822a01e2590a04e0fc3063157c42559d704be94aec084143a6f",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/DHT_sensor_library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/DHT_sensor_library",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 2
       }
     },
     {
@@ -523,8 +523,8 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/ArduinoJson/7.4.3/390fb53f/pack.tar.br",
-        "bytes": 73246,
-        "sha256": "44ddab6790c116f62534817f5bcb92c12092f6ed659f6097f05e3ac8e8a9e964",
+        "bytes": 73171,
+        "sha256": "49faa908a2e87f07033f59ab6bb4516a698b1e1175a0eb0bf3125a270b87bd95",
         "version": "7.4.3",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
@@ -532,10 +532,11 @@
         "coreVersion": "6.0.0",
         "sourceSha256": "eb67ec5caa9b91a2674e0fca1f498daf3bdbebce00f3e37a5cfd7c6bb25bb9e8",
         "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "canaryHeader": "ArduinoJson.h",
+        "canaryOk": true,
+        "headerOnly": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install ArduinoJson@7.4.3; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real header-only library pack from arduino-cli-lib-install ArduinoJson@7.4.3: arduino-cli canary compiled successfully for rp2040:rp2040:rpipicow but produced no objects (header-only library); headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "ArduinoJson",
@@ -546,9 +547,9 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "eb67ec5caa9b91a2674e0fca1f498daf3bdbebce00f3e37a5cfd7c6bb25bb9e8",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/ArduinoJson",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoJson",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
+        "canaryOk": true,
         "objectCount": 0
       }
     },
@@ -558,19 +559,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/PubSubClient/2.8/390fb53f/pack.tar.br",
-        "bytes": 11236,
-        "sha256": "bc0b74b9ba3e93230432161eea8b0554f48e4da4e18bbbb93cb31dc396708d2b",
+        "bytes": 16028,
+        "sha256": "599447b401329ac19af49774d6b01944b412bedf0b3bba7f5cf232da9132efc3",
         "version": "2.8",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "754d4fc4dca328d53f5355b5bff8dd340b6ce4b22812899e89573c23b9c4ad4c",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "PubSubClient.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install PubSubClient@2.8; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install PubSubClient@2.8: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "PubSubClient",
@@ -581,10 +582,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "754d4fc4dca328d53f5355b5bff8dd340b6ce4b22812899e89573c23b9c4ad4c",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/PubSubClient",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/PubSubClient",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -593,8 +594,8 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/IRremote/4.7.1/390fb53f/pack.tar.br",
-        "bytes": 1037898,
-        "sha256": "dfc0fa87b75f4fcfaf4b791e8a6379bad471cee23fb49002b060980c8571bea9",
+        "bytes": 1037590,
+        "sha256": "fc0ed53133ba5af67b832adfc65fb64ff6f49d0b93c5cbc9a97fd3b31289dfc6",
         "version": "4.7.1",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
@@ -602,10 +603,11 @@
         "coreVersion": "6.0.0",
         "sourceSha256": "fffe91fee74113ced52f2190ccc1aac154fdd0cb486cb8e571d3518e19a6eb34",
         "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "canaryHeader": "IRremote.hpp",
+        "canaryOk": true,
+        "headerOnly": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install IRremote@4.7.1; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real header-only library pack from arduino-cli-lib-install IRremote@4.7.1: arduino-cli canary compiled successfully for rp2040:rp2040:rpipicow but produced no objects (header-only library); headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "IRremote",
@@ -616,9 +618,9 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "fffe91fee74113ced52f2190ccc1aac154fdd0cb486cb8e571d3518e19a6eb34",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/IRremote",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/IRremote",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
+        "canaryOk": true,
         "objectCount": 0
       }
     },
@@ -646,19 +648,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/U8g2/2.36.19/390fb53f/pack.tar.br",
-        "bytes": 323332,
-        "sha256": "f360b59b48883f9be0b800bad9541f1900d43117f8208e0fd399ffe4d90c4093",
+        "bytes": 6768327,
+        "sha256": "3bebc86a29ea194be6654a8325a3d55885786c4ee83953cb879424d3ddafb895",
         "version": "2.36.19",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "76748217e769ee2d19c3a68da60167f33d92f7a70246e141b3c9e60b4722a597",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 134,
+        "canaryHeader": "U8g2lib.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install U8g2@2.36.19; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install U8g2@2.36.19: 134 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "U8g2",
@@ -669,10 +671,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "76748217e769ee2d19c3a68da60167f33d92f7a70246e141b3c9e60b4722a597",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/U8g2",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/U8g2",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 134
       }
     },
     {
@@ -681,19 +683,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/NeoPixelBus_by_Makuna/2.8.4/390fb53f/pack.tar.br",
-        "bytes": 442640,
-        "sha256": "e82bdf1204c6478921fbf7115007856978df27cc0673e1ab1a249350de941e94",
+        "bytes": 461519,
+        "sha256": "800c488e7b7705b2b78f928ee09c5c1bd7f9b9a63c0b26ad06c96c446aa962cd",
         "version": "2.8.4",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "1109cd8e441582cca8b500ebc931859f0fab826fc60a31512d7d649e54e53fd6",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 26,
+        "canaryHeader": "NeoPixelAnimator.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install NeoPixelBus by Makuna@2.8.4; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install NeoPixelBus by Makuna@2.8.4: 26 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "NeoPixelBus by Makuna",
@@ -704,10 +706,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "1109cd8e441582cca8b500ebc931859f0fab826fc60a31512d7d649e54e53fd6",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/NeoPixelBus_by_Makuna",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/NeoPixelBus_by_Makuna",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 26
       }
     },
     {
@@ -716,19 +718,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_BME280_Library/2.3.0/390fb53f/pack.tar.br",
-        "bytes": 445948,
-        "sha256": "d139db61a1ba853488daade0bb73129beb395115253620d98c8aed4c73b3da6b",
+        "bytes": 450066,
+        "sha256": "66d9c1d309771b91519a155c95219ce8e566ff0c9aaf0c9bed67fe99f74bc58a",
         "version": "2.3.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "301308b9c531d67ee8d3dc8bab34a1bf14649d3e6ec7a2a18d4199e78cdeb21f",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_BME280.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit BME280 Library@2.3.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit BME280 Library@2.3.0: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit BME280 Library",
@@ -739,10 +741,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "301308b9c531d67ee8d3dc8bab34a1bf14649d3e6ec7a2a18d4199e78cdeb21f",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_BME280_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_BME280_Library",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -751,19 +753,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_BMP280_Library/3.0.0/390fb53f/pack.tar.br",
-        "bytes": 466936,
-        "sha256": "2e8573627be4fca798f33b0032ae327e7a6a5e2eeca58b29313f170d46e27ce7",
+        "bytes": 470485,
+        "sha256": "f5b24914e00f5218f0dc15a0eb61eaed28b543686ab23b6a516c21a59a5b835d",
         "version": "3.0.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "e09a74eb2307d3aba941ec29fe32751dc2d1ee97087647ac6a56e722f85e69a3",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_BMP280.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit BMP280 Library@3.0.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit BMP280 Library@3.0.0: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit BMP280 Library",
@@ -774,10 +776,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "e09a74eb2307d3aba941ec29fe32751dc2d1ee97087647ac6a56e722f85e69a3",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_BMP280_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_BMP280_Library",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -786,19 +788,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_SHT31_Library/2.2.2/390fb53f/pack.tar.br",
-        "bytes": 435449,
-        "sha256": "7627682ed80def2946e35b6469a4cdc0e2651284165055cbac469eb336620ec3",
+        "bytes": 436649,
+        "sha256": "c07a076f65cb527015ac36889fad54d08c749f23d3831665786796315ab40fe5",
         "version": "2.2.2",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "492648dfc315b6c3af5c5fcaa046f31fdc7402f226d817b13d864ffa941b635f",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_SHT31.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit SHT31 Library@2.2.2; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit SHT31 Library@2.2.2: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit SHT31 Library",
@@ -809,10 +811,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "492648dfc315b6c3af5c5fcaa046f31fdc7402f226d817b13d864ffa941b635f",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_SHT31_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_SHT31_Library",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -821,19 +823,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_MCP9808_Library/2.0.2/390fb53f/pack.tar.br",
-        "bytes": 141561,
-        "sha256": "aca612ed2ba545a5795037f29d389a36921e92e0a5242f42357e3ded70d5cf0d",
+        "bytes": 143602,
+        "sha256": "dfd82483956a4e2f4b14934b6d088d2694498390e42a63c18b92431d9488aafe",
         "version": "2.0.2",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "c7e49f2bab7859875304559e0003d3648e1f86f552b238dc96a41efde38f1432",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_MCP9808.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit MCP9808 Library@2.0.2; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit MCP9808 Library@2.0.2: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit MCP9808 Library",
@@ -844,10 +846,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "c7e49f2bab7859875304559e0003d3648e1f86f552b238dc96a41efde38f1432",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_MCP9808_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_MCP9808_Library",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -856,19 +858,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_ADS1X15/2.6.2/390fb53f/pack.tar.br",
-        "bytes": 8270,
-        "sha256": "27a17fd4a4d6fbdcb716d077710dc53bdfecd187f5b5b7b91a34c36413eefed2",
+        "bytes": 10027,
+        "sha256": "0f8d2a92986b0bcba15d7aae822a9929cb3ac7301656fff0fe7ff032a2b4219b",
         "version": "2.6.2",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "2c0da67444a0774ba653142d95eb1d309861cb77a934a5cd286fa7513323d70d",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_ADS1X15.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit ADS1X15@2.6.2; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit ADS1X15@2.6.2: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit ADS1X15",
@@ -879,10 +881,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "2c0da67444a0774ba653142d95eb1d309861cb77a934a5cd286fa7513323d70d",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_ADS1X15",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_ADS1X15",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -914,22 +916,9 @@
     {
       "rank": 30,
       "name": "CapacitiveSensor",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipicow/CapacitiveSensor/0.5.1/390fb53f/pack.tar.br",
-        "bytes": 6922,
-        "sha256": "adaf36df952ffa60b04c017cad120cef4a1c95d074107861601f0082dcd1a8ef",
-        "version": "0.5.1",
-        "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipicow",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "dedb79ec22531097202d5d35890c7fd0a0253487e77d9a8810f4c1d0d61aa2d5",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install CapacitiveSensor@0.5.1; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipicow with the board's real flags (headers tried: CapacitiveSensor.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:222:9: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_GET_TYPE'?",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "CapacitiveSensor",
@@ -943,7 +932,8 @@
         "sourcePath": "/home/danish1075/Arduino/libraries/CapacitiveSensor",
         "installedBy": "arduino-cli",
         "canaryOk": false,
-        "objectCount": 0
+        "objectCount": 0,
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:222:9: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_GET_TYPE'?"
       }
     },
     {
@@ -987,22 +977,9 @@
     {
       "rank": 33,
       "name": "EnableInterrupt",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipicow/EnableInterrupt/1.1.0/390fb53f/pack.tar.br",
-        "bytes": 2745169,
-        "sha256": "e84eecf8e18ebd72456c1488a14f00f849f4b018bef28096de8b0857b9b10de4",
-        "version": "1.1.0",
-        "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipicow",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "ca66b31dbaf04f72696db3139fec7e4785fcfd385951acffd8f119e3ef6268c3",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install EnableInterrupt@1.1.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipicow with the board's real flags (headers tried: EnableInterrupt.h, utility/ei_External1284.h, utility/ei_External2560.h, utility/ei_External328.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "EnableInterrupt",
@@ -1016,7 +993,8 @@
         "sourcePath": "/home/danish1075/Arduino/libraries/EnableInterrupt",
         "installedBy": "arduino-cli",
         "canaryOk": false,
-        "objectCount": 0
+        "objectCount": 0,
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform"
       }
     },
     {
@@ -1043,26 +1021,26 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/OneWire/2.3.8/390fb53f/pack.tar.br",
-        "bytes": 14585,
-        "sha256": "b3abf7e6a90b5a6f3a3ebc22cc700fb7cdc980519a6f1407e4e51b17064a18c9",
+        "bytes": 16654,
+        "sha256": "6484bf37f2b140686fd71976aa2e3646c6e0440f7b01ba945b82fdc55ef37e0a",
         "version": "2.3.8",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "937fef602a88dc64ecece5593bd67bda7b620e0a27c1c2637f7f20b2e4e6e06c",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "OneWire.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install OneWire@2.3.8; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install OneWire@2.3.8: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "sourceSha256": "937fef602a88dc64ecece5593bd67bda7b620e0a27c1c2637f7f20b2e4e6e06c",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/OneWire",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/OneWire",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -1071,19 +1049,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/DallasTemperature/4.0.6/390fb53f/pack.tar.br",
-        "bytes": 12636,
-        "sha256": "733f0d5267743579f758b2deefbcb4db0c4c7770acdebe516c676f45a26d90b2",
+        "bytes": 17738,
+        "sha256": "84c21be2f61703ac9dc10e3ac57b6e71134a3a2bbec1249f2c4670bc0ba4ed2b",
         "version": "4.0.6",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "de0e327d39e1ce855f6833b8efea422aa6b0c460358713d88aaaf9c951453cdd",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "DallasTemperature.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install DallasTemperature@4.0.6; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install DallasTemperature@4.0.6: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "DallasTemperature",
@@ -1094,10 +1072,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "de0e327d39e1ce855f6833b8efea422aa6b0c460358713d88aaaf9c951453cdd",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/DallasTemperature",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/DallasTemperature",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -1106,19 +1084,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/RTClib/2.1.4/390fb53f/pack.tar.br",
-        "bytes": 21682,
-        "sha256": "9fba2099ada7b3877c50df6de0c7198fe74852700fc15b0cdbd06d5cb4bc7234",
+        "bytes": 29863,
+        "sha256": "27dc334f7dfb9b27fd0f0f8813e08a0b0d2b8f75ea2c41ed7aeced9dfcb49e97",
         "version": "2.1.4",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "d7c6cfe1bf15cd5df5ddb16c0bece0d68d9ef6268ec4d6d985e83e355af5464e",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 7,
+        "canaryHeader": "RTClib.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install RTClib@2.1.4; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install RTClib@2.1.4: 7 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "RTClib",
@@ -1129,10 +1107,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "d7c6cfe1bf15cd5df5ddb16c0bece0d68d9ef6268ec4d6d985e83e355af5464e",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/RTClib",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/RTClib",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 7
       }
     },
     {
@@ -1141,19 +1119,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Time/1.6.1/390fb53f/pack.tar.br",
-        "bytes": 11078,
-        "sha256": "8bd60493aa9eb55ffcf9164adea03a11ff4fc058c8da41b287c67ca3be6fe827",
+        "bytes": 14669,
+        "sha256": "d531cb847110b3243ac9f8a7ec9fe43f52d5e1befbc7fa59579fbab5faab5720",
         "version": "1.6.1",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "c4804160dc6dde79f23dd32597833015bfc3948136451df465b4d1c4f15e363d",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 2,
+        "canaryHeader": "TimeLib.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Time@1.6.1; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Time@1.6.1: 2 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Time",
@@ -1164,10 +1142,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "c4804160dc6dde79f23dd32597833015bfc3948136451df465b4d1c4f15e363d",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Time",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Time",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 2
       }
     },
     {
@@ -1176,19 +1154,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/ArduinoHttpClient/0.6.2/390fb53f/pack.tar.br",
-        "bytes": 23957,
-        "sha256": "dc332284ac2c6f82630b4236d06705a81950442d7f0713bcb0933ef9fc347994",
+        "bytes": 34328,
+        "sha256": "a17d108295a04446f016e127b9ae3705c57497e50fdaeec03454e3c8d8a5c13f",
         "version": "0.6.2",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "27b338ec572e8c59d42ce2d68fd6531a9008f2ae3d12e1c20adad25e95866e47",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 5,
+        "canaryHeader": "ArduinoHttpClient.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install ArduinoHttpClient@0.6.2; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install ArduinoHttpClient@0.6.2: 5 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "ArduinoHttpClient",
@@ -1199,31 +1177,18 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "27b338ec572e8c59d42ce2d68fd6531a9008f2ae3d12e1c20adad25e95866e47",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/ArduinoHttpClient",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoHttpClient",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 5
       }
     },
     {
       "rank": 40,
       "name": "WiFiNINA",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipicow/WiFiNINA/2.1.1/390fb53f/pack.tar.br",
-        "bytes": 31544,
-        "sha256": "53fa7e7e2e35aba3473b932ca812fc48d46d65d5338ce29ab51a1cffc2212bd5",
-        "version": "2.1.1",
-        "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipicow",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "c2e446b0e80f878d7d9d0c50f905bf40aa64e671f3647911846447c57322fd44",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install WiFiNINA@2.1.1; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: canary header 'WiFi.h' compiled a different library (header collision); no objects for WiFiNINA were produced for rp2040:rp2040:rpipicow",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "WiFiNINA",
@@ -1234,31 +1199,19 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "c2e446b0e80f878d7d9d0c50f905bf40aa64e671f3647911846447c57322fd44",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/WiFiNINA",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFiNINA",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 0,
+        "buildFailure": "canary header 'WiFi.h' compiled a different library (header collision); no objects for WiFiNINA were produced for rp2040:rp2040:rpipicow"
       }
     },
     {
       "rank": 41,
       "name": "WiFiEsp",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipicow/WiFiEsp/2.2.2/390fb53f/pack.tar.br",
-        "bytes": 28097,
-        "sha256": "b08fcf89461895a88c01f599043d3bbbee74cb46e646b24e8d6b0c4f7d380a12",
-        "version": "2.2.2",
-        "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipicow",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "39ab597be76fa95f823020fb86cfe6e61191d678d40714774a1d0366ec55b280",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install WiFiEsp@2.2.2; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipicow with the board's real flags (headers tried: WiFiEsp.h, WiFiEspClient.h, WiFiEspServer.h, WiFiEspUdp.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp:47:1: error: no return statement in function returning non-void [-Werror=return-type]",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "WiFiEsp",
@@ -1272,7 +1225,8 @@
         "sourcePath": "/home/danish1075/Arduino/libraries/WiFiEsp",
         "installedBy": "arduino-cli",
         "canaryOk": false,
-        "objectCount": 0
+        "objectCount": 0,
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp:47:1: error: no return statement in function returning non-void [-Werror=return-type]"
       }
     },
     {
@@ -1280,20 +1234,20 @@
       "name": "Adafruit ILI9341",
       "status": "packed",
       "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_ILI9341/1.6.4/390fb53f/pack.tar.br",
-        "bytes": 8149,
-        "sha256": "23effd4d6324bb00a60808f3bee436845d045795937ccfaa8413c6feb25fcb09",
-        "version": "1.6.4",
+        "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_ILI9341/1.7.1/390fb53f/pack.tar.br",
+        "bytes": 10514,
+        "sha256": "65027b02d8a200f23fbe28c3d191d9d5e593716d6396f15871c1a05ba7559e9a",
+        "version": "1.7.1",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
-        "sourceSha256": "ba0e0748702e55ad52f78f222db645eb511f41c97d67ac38f7e05b27daac29b7",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "sourceSha256": "59dcbc3da97f8ab294ed084104ae40fb9d0bdee921b99aade442aee9034c8e05",
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_ILI9341.h",
+        "canaryOk": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit ILI9341@1.7.1: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit ILI9341",
@@ -1302,12 +1256,12 @@
         ],
         "version": "1.0.0",
         "index": "/home/danish1075/.arduino15/library_index.json",
-        "sourceSha256": "ba0e0748702e55ad52f78f222db645eb511f41c97d67ac38f7e05b27daac29b7",
+        "sourceSha256": "59dcbc3da97f8ab294ed084104ae40fb9d0bdee921b99aade442aee9034c8e05",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_ILI9341",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_ILI9341",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -1315,20 +1269,20 @@
       "name": "Adafruit ST7735 and ST7789 Library",
       "status": "packed",
       "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_ST7735_and_ST7789_Library/1.11.0/390fb53f/pack.tar.br",
-        "bytes": 12188,
-        "sha256": "26b7735f4b7519130a159162b901ffc5b4e577bbb1d45989e0a6b3948aaa98d0",
-        "version": "1.11.0",
+        "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_ST7735_and_ST7789_Library/1.12.0/390fb53f/pack.tar.br",
+        "bytes": 17668,
+        "sha256": "f37b19cb1f2b999eadaa55a921e1982d6d7eb951219852aa5316177011063d58",
+        "version": "1.12.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
-        "sourceSha256": "fd3914b26fe2883b2ba4967732a6dba536ea9129c808e31dd6937ca4ef4bc970",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "sourceSha256": "64485e70c1ebfde39905d93730bb9e8a13633fea4ba8f51e2afb2ee5df423bb4",
+        "objectCount": 4,
+        "canaryHeader": "Adafruit_ST7735.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit ST7735 and ST7789 Library@1.11.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit ST7735 and ST7789 Library@1.12.0: 4 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit ST7735 and ST7789 Library",
@@ -1337,12 +1291,12 @@
         ],
         "version": "1.1.0",
         "index": "/home/danish1075/.arduino15/library_index.json",
-        "sourceSha256": "fd3914b26fe2883b2ba4967732a6dba536ea9129c808e31dd6937ca4ef4bc970",
+        "sourceSha256": "64485e70c1ebfde39905d93730bb9e8a13633fea4ba8f51e2afb2ee5df423bb4",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_ST7735_and_ST7789_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_ST7735_and_ST7789_Library",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 4
       }
     },
     {
@@ -1351,19 +1305,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_RGB_LCD_Shield_Library/1.2.2/390fb53f/pack.tar.br",
-        "bytes": 10297,
-        "sha256": "efa41789be2e291278e40e7ff221dbb638ff5825e3be0b75ccdba483f3400e8c",
+        "bytes": 14128,
+        "sha256": "bdac6f1e52734ff67e74ca3fc1c59d0cee6fb210c357112f24a48768a81b5dda",
         "version": "1.2.2",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "3eb117afb85609f3e709af0ae4078de29bd7a7deecf79e27c509da43c4351d53",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 2,
+        "canaryHeader": "Adafruit_RGBLCDShield.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit RGB LCD Shield Library@1.2.2; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit RGB LCD Shield Library@1.2.2: 2 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit RGB LCD Shield Library",
@@ -1374,10 +1328,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "3eb117afb85609f3e709af0ae4078de29bd7a7deecf79e27c509da43c4351d53",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_RGB_LCD_Shield_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_RGB_LCD_Shield_Library",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 2
       }
     },
     {
@@ -1400,19 +1354,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_VS1053_Library/1.4.5/390fb53f/pack.tar.br",
-        "bytes": 11173,
-        "sha256": "8e1655efaa5c313682dffa3a7d5f0950df8b495a6ca2961409fc1b92e0240d9d",
+        "bytes": 16666,
+        "sha256": "19fe44b96717974e76f011dbe325190c4661e764860889e559297df7b03b2b42",
         "version": "1.4.5",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "b2363d761c79287e2a2a1d6d101ab0e9848dc4218ace2012bc31aee85906ea43",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_VS1053.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit VS1053 Library@1.4.5; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit VS1053 Library@1.4.5: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit VS1053 Library",
@@ -1423,10 +1377,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "b2363d761c79287e2a2a1d6d101ab0e9848dc4218ace2012bc31aee85906ea43",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_VS1053_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_VS1053_Library",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -1435,19 +1389,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/SparkFun_BME280/2.0.11/390fb53f/pack.tar.br",
-        "bytes": 13131,
-        "sha256": "ef508bd488ce0500c194aa5a46780340b60d872778d441ff64fa6a7aa09f073c",
+        "bytes": 17487,
+        "sha256": "c5a15ef93ae5e818fcec6157992eaf9b6354660200a7eabf2239ddbe6ba1057a",
         "version": "2.0.11",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "cd80a480ba688ba0fd66c70d37d8f40b16daa67d56e6c2236ee481241a2c2c39",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "SparkFunBME280.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install SparkFun BME280@2.0.11; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install SparkFun BME280@2.0.11: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "SparkFun BME280",
@@ -1458,10 +1412,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "cd80a480ba688ba0fd66c70d37d8f40b16daa67d56e6c2236ee481241a2c2c39",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/SparkFun_BME280",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/SparkFun_BME280",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -1509,22 +1463,9 @@
     {
       "rank": 51,
       "name": "WiFi",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipicow/WiFi/1.2.7/390fb53f/pack.tar.br",
-        "bytes": 2118430,
-        "sha256": "31ac7df5f06c605ab0a66328e4cec76c92eef7d70609aa73a8f0cd7bbc48c095",
-        "version": "1.2.7",
-        "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipicow",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "5f47cffc1076c4e1cad3706ca9acfdfd801dc1726b2d749f6d66008d775e85cc",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install WiFi@1.2.7; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "status": "not-applicable-to-family",
+      "pack": null,
+      "reason": "Canonical WiFi 1.2.7 packs the WiFiNINA SPI-shield driver (name=WiFi, no mode()/WIFI_STA API), not this board's native WiFi. Marked not-applicable-to-family so resolution falls through to the packed core-bundled WiFi extension row (WiFi 6.0.0). The WiFiNINA canonical row remains available for SPI-shield boards.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "WiFi",
@@ -1535,10 +1476,11 @@
         "category": "Communication",
         "sourceSha256": "5f47cffc1076c4e1cad3706ca9acfdfd801dc1726b2d749f6d66008d775e85cc",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/WiFi",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFi",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 0,
+        "buildFailure": "canary header 'WiFiClient.h' compiled a different library (header collision); no objects for WiFi were produced for rp2040:rp2040:rpipicow"
       }
     },
     {
@@ -1547,19 +1489,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Ethernet/2.0.2/390fb53f/pack.tar.br",
-        "bytes": 27135,
-        "sha256": "bb07d400721543575a3e190dbd9b5231a0ed383fd4b76dd85782e893ba169293",
+        "bytes": 42220,
+        "sha256": "9e3d85b58822c0cc84ed8cfc4fa55c0d02267ae2c5d2c6b2d3864d0d547a6c4d",
         "version": "2.0.2",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "7fe247d93f53bef41015b18cc68f45c617cc5444cde17dc221d24642c0195b91",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 8,
+        "canaryHeader": "Ethernet.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Ethernet@2.0.2; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Ethernet@2.0.2: 8 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Ethernet",
@@ -1570,31 +1512,18 @@
         "category": "Communication",
         "sourceSha256": "7fe247d93f53bef41015b18cc68f45c617cc5444cde17dc221d24642c0195b91",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Ethernet",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Ethernet",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 8
       }
     },
     {
       "rank": 53,
       "name": "ArduinoBLE",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipicow/ArduinoBLE/2.1.1/390fb53f/pack.tar.br",
-        "bytes": 64944,
-        "sha256": "f8b66c546414852854cd92bcd89318bd3c0184cdd6b8fb85a3972b52d40aabd5",
-        "version": "2.1.1",
-        "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipicow",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "42a654cbed446c736de2977ef0f133d01d7531da3f4927d132de1db44ad03e45",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install ArduinoBLE@2.1.1; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: canary header 'BLECharacteristic.h' compiled a different library (header collision); no objects for ArduinoBLE were produced for rp2040:rp2040:rpipicow",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "ArduinoBLE",
@@ -1605,10 +1534,11 @@
         "category": "Communication",
         "sourceSha256": "42a654cbed446c736de2977ef0f133d01d7531da3f4927d132de1db44ad03e45",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/ArduinoBLE",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoBLE",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 0,
+        "buildFailure": "canary header 'BLECharacteristic.h' compiled a different library (header collision); no objects for ArduinoBLE were produced for rp2040:rp2040:rpipicow"
       }
     },
     {
@@ -1617,19 +1547,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/ArduinoMqttClient/0.1.8/390fb53f/pack.tar.br",
-        "bytes": 16848,
-        "sha256": "f35bd1490415ce6440bb8045106be2970c985ee73681524b27216158daa7aea3",
+        "bytes": 22784,
+        "sha256": "08ff69c9136191544b98f61ade4cb638c03f947673709578a814053252c515ad",
         "version": "0.1.8",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "72c9e7ee00654c1dda794e11c04dec5fae75393aa7686043818ecd85c2fb0749",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "ArduinoMqttClient.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install ArduinoMqttClient@0.1.8; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install ArduinoMqttClient@0.1.8: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "ArduinoMqttClient",
@@ -1640,10 +1570,10 @@
         "category": "Communication",
         "sourceSha256": "72c9e7ee00654c1dda794e11c04dec5fae75393aa7686043818ecd85c2fb0749",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/ArduinoMqttClient",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoMqttClient",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -1652,19 +1582,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/WiFi101/0.16.1/390fb53f/pack.tar.br",
-        "bytes": 120052,
-        "sha256": "b5609eb4a2f3cc8a4388472447cded372dba091944d6ee0a8d79521a2d317ce4",
+        "bytes": 152913,
+        "sha256": "a0bb2f5c446e06d643e9b007956f4e9fbca1ef8e2b8e039ca2176f5ddde88e30",
         "version": "0.16.1",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "7d7d2f830fcd39f306e25982584ed7c71bcd470cda0024a54b1e20dc1477ad5d",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 26,
+        "canaryHeader": "WiFi101.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install WiFi101@0.16.1; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install WiFi101@0.16.1: 26 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "WiFi101",
@@ -1675,10 +1605,10 @@
         "category": "Communication",
         "sourceSha256": "7d7d2f830fcd39f306e25982584ed7c71bcd470cda0024a54b1e20dc1477ad5d",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/WiFi101",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFi101",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 26
       }
     },
     {
@@ -1718,8 +1648,8 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/TinyGSM/0.13.0-rc.1/390fb53f/pack.tar.br",
-        "bytes": 343076,
-        "sha256": "866797e3f410c456c4753e2b574aa55888bec1af0dd9dadec22f8c2741873a42",
+        "bytes": 343055,
+        "sha256": "dfae5f4e35f70425d50c4ab7ac44bb758ca9d9dfeb21d514114eda75db61ad26",
         "version": "0.13.0-rc.1",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
@@ -1727,10 +1657,11 @@
         "coreVersion": "6.0.0",
         "sourceSha256": "f81cbff72f62e1be82474eeb813b87751d5b46c4c5dd2a0612a5ea94bc561279",
         "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "canaryHeader": "TinyGSM.h",
+        "canaryOk": true,
+        "headerOnly": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real header-only library pack from arduino-cli-lib-install TinyGSM@0.13.0-rc.1: arduino-cli canary compiled successfully for rp2040:rp2040:rpipicow but produced no objects (header-only library); headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "TinyGSM",
@@ -1741,7 +1672,7 @@
         "category": "Communication",
         "sourceSha256": "f81cbff72f62e1be82474eeb813b87751d5b46c4c5dd2a0612a5ea94bc561279",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/TinyGSM",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/TinyGSM",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 0
@@ -1805,19 +1736,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/ArduinoBearSSL/1.8.0/390fb53f/pack.tar.br",
-        "bytes": 289928,
-        "sha256": "7dbb9236a9a760556c487c8cccda96f56cede6294ff5fb049f0bef76609b76ea",
+        "bytes": 444181,
+        "sha256": "4207a15f3cbda0a6b35c4ca1f05b7efc76d2b43331519b4c0050c4ddd6d4a598",
         "version": "1.8.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "e640250bd849ef68cb2f78b4ea99d3f4b334a0a24f24aabd1af1d650e50f3799",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 287,
+        "canaryHeader": "ArduinoBearSSL.h",
+        "canaryOk": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install ArduinoBearSSL@1.8.0: 287 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "ArduinoBearSSL",
@@ -1828,7 +1759,7 @@
         "category": "Communication",
         "sourceSha256": "e640250bd849ef68cb2f78b4ea99d3f4b334a0a24f24aabd1af1d650e50f3799",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/ArduinoBearSSL",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoBearSSL",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 287
@@ -1837,22 +1768,9 @@
     {
       "rank": 62,
       "name": "WebSockets",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipicow/WebSockets/2.7.2/390fb53f/pack.tar.br",
-        "bytes": 39745,
-        "sha256": "8dcca21c479941d40481508266d2aa8533c15e7cbc6766abd8ff5e83c96048db",
-        "version": "2.7.2",
-        "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipicow",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "65413a0c5c58f532ccf01aba78126fbfca7afb0877b97bff6d5bb7993ddd59d7",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipicow with the board's real flags (headers tried: WebSockets.h, WebSockets4WebServer.h, WebSocketsClient.h, WebSocketsNetworkClient.h, WebSocketsNetworkClientSecure.h, WebSocketsServer.h, WebSocketsVersion.h, SocketIOclient.h): /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/wl_definitions.h:54:20: error: 'WL_NO_SHIELD' conflicts with a previous declaration",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "WebSockets",
@@ -1866,7 +1784,8 @@
         "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/WebSockets",
         "installedBy": "arduino-cli",
         "canaryOk": true,
-        "objectCount": 7
+        "objectCount": 7,
+        "buildFailure": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/wl_definitions.h:54:20: error: 'WL_NO_SHIELD' conflicts with a previous declaration"
       }
     },
     {
@@ -1922,19 +1841,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/ThingSpeak/2.1.1/390fb53f/pack.tar.br",
-        "bytes": 533424,
-        "sha256": "f565b1ec8b2728167a0c4401c320bd257ea37af9abb2467e75b445b47c3324b6",
+        "bytes": 533963,
+        "sha256": "9bb2d19df0056434a831f76c031b8ae2d925690ae19c3e95fb89493371094f46",
         "version": "2.1.1",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "9704c16a74d91a24ce3da8ad7ec72b85788727d6bce57dba5ef7de5461258b4e",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "ThingSpeak.h",
+        "canaryOk": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install ThingSpeak@2.1.1: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "ThingSpeak",
@@ -1955,7 +1874,7 @@
         "category": "Communication",
         "sourceSha256": "9704c16a74d91a24ce3da8ad7ec72b85788727d6bce57dba5ef7de5461258b4e",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/ThingSpeak",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ThingSpeak",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 1
@@ -1964,22 +1883,9 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipicow/Blynk/1.4.0/390fb53f/pack.tar.br",
-        "bytes": 111966,
-        "sha256": "c1c9d2b6328b1b3aa02b4dcd6ebed764ca0778a3bc0adca42bc3383d38f2c02a",
-        "version": "1.4.0",
-        "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipicow",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "a629c78a4883f4879fdcae59258255a22dc131bb86fcb973ca961f50cd52258d",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipicow with the board's real flags (headers tried: Blynk.h, Adapters/BlynkArduinoClient.h, Adapters/BlynkArduinoGSM.h, Adapters/BlynkArduinoNB.h, Adapters/BlynkBLEPeripheralSerial.h, Adapters/BlynkCC3000.h, Adapters/BlynkEthernet.h, Adapters/BlynkGsmClient.h, Adapters/BlynkParticle.h, Adapters/BlynkParticleBearSSL.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\"",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Blynk",
@@ -1993,7 +1899,8 @@
         "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/Blynk",
         "installedBy": "arduino-cli",
         "canaryOk": false,
-        "objectCount": 0
+        "objectCount": 0,
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
       }
     },
     {
@@ -2002,19 +1909,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_MQTT_Library/3.0.0/390fb53f/pack.tar.br",
-        "bytes": 18488,
-        "sha256": "2ea76e2c7f7937b47742ce7a9505310566ab6137c7214f85161602b27643d975",
+        "bytes": 25255,
+        "sha256": "0affb71803cc94958a9da7a319b684ad84dc4de4f99814325422245078691e4b",
         "version": "3.0.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "023baa85ff6fc3b5cc7e210425efa61035f522acadbdcc6c0b2e8a518b70b8ed",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 2,
+        "canaryHeader": "Adafruit_MQTT.h",
+        "canaryOk": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit MQTT Library@3.0.0: 2 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit MQTT Library",
@@ -2025,7 +1932,7 @@
         "category": "Communication",
         "sourceSha256": "023baa85ff6fc3b5cc7e210425efa61035f522acadbdcc6c0b2e8a518b70b8ed",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/Adafruit_MQTT_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_MQTT_Library",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 2
@@ -2037,19 +1944,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_FONA_Library/2.0.6/390fb53f/pack.tar.br",
-        "bytes": 18658,
-        "sha256": "3b8f909e52260876ad076bf55ebd7f6433ad773091c76c441e3ebcb0dadeaced",
+        "bytes": 31997,
+        "sha256": "69b6bba9caef7ec98b2b9ff1a44acbcf8ec216f9d9f18b9a9b48a4c37637f893",
         "version": "2.0.6",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "0c4d447c48bcb5a50303f2b9f784061bd92d429ecab748a166094d49c8f94626",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_FONA.h",
+        "canaryOk": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit FONA Library@2.0.6: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit FONA Library",
@@ -2060,7 +1967,7 @@
         "category": "Communication",
         "sourceSha256": "0c4d447c48bcb5a50303f2b9f784061bd92d429ecab748a166094d49c8f94626",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/Adafruit_FONA_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_FONA_Library",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 1
@@ -2072,19 +1979,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_GPS_Library/1.9.0/390fb53f/pack.tar.br",
-        "bytes": 51975,
-        "sha256": "fba6f014e968a151dd9a462a45b65af669682c8e3e647e5a9f8c8aeea9ed7532",
+        "bytes": 71014,
+        "sha256": "e5e3b5fa983dc3420161c80934946f490cc89858dc1cfffdad195b9c71c5a20f",
         "version": "1.9.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "13328887194f9b7f48c3c1270b7947fdc42b4d0d59418da2c9e30ac9f114b2c9",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 6,
+        "canaryHeader": "Adafruit_GNSS.h",
+        "canaryOk": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit GPS Library@1.9.0: 6 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit GPS Library",
@@ -2095,7 +2002,7 @@
         "category": "Sensors",
         "sourceSha256": "13328887194f9b7f48c3c1270b7947fdc42b4d0d59418da2c9e30ac9f114b2c9",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/Adafruit_GPS_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_GPS_Library",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 6
@@ -2107,19 +2014,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/TinyGPSPlus/1.0.3/390fb53f/pack.tar.br",
-        "bytes": 8796,
-        "sha256": "8ecd56ccf785fb6a2f9714774a36dfe14fe2bc2f180f8f4cb283d90e61c729fe",
+        "bytes": 12490,
+        "sha256": "3cb543cd1defed085d57a0789c186fcdfbadf71393d42cda8a778d6f4d5e0292",
         "version": "1.0.3",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "5d15a2c2bfe0eb16fb7dc801ff9d27d64ff9a6dd4b6c85e4e3642000c04111c8",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "TinyGPSPlus.h",
+        "canaryOk": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install TinyGPSPlus@1.0.3: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "TinyGPSPlus",
@@ -2130,7 +2037,7 @@
         "category": "Communication",
         "sourceSha256": "5d15a2c2bfe0eb16fb7dc801ff9d27d64ff9a6dd4b6c85e4e3642000c04111c8",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/TinyGPSPlus",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/TinyGPSPlus",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 1
@@ -2193,19 +2100,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/ArduinoOTA/1.1.1/390fb53f/pack.tar.br",
-        "bytes": 51130,
-        "sha256": "c7b05bfeda301f4fb3df84c2b7bcc33215ad3d57d3e11ec464e7bd8a086e75a9",
+        "bytes": 56508,
+        "sha256": "107d32522397ca7a81174d79a86a6fef7dd9ef7c0640b0e4f1e5397c49e5567b",
         "version": "1.1.1",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "b72aa84bd14c4f805985586c385f00cdde5c061295bac64b0510eacba8f5f4fe",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 11,
+        "canaryHeader": "InternalStorage.h",
+        "canaryOk": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install ArduinoOTA@1.1.1: 11 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "ArduinoOTA",
@@ -2216,10 +2123,10 @@
         "category": "Other",
         "sourceSha256": "b72aa84bd14c4f805985586c385f00cdde5c061295bac64b0510eacba8f5f4fe",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/ArduinoOTA",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoOTA",
         "installedBy": "arduino-cli",
         "canaryOk": true,
-        "objectCount": 1
+        "objectCount": 11
       }
     },
     {
@@ -2228,19 +2135,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/SdFat/2.3.0/390fb53f/pack.tar.br",
-        "bytes": 731296,
-        "sha256": "93c5d488e016c5781d8e1d58efbf8a452dbecdc571ea47e60fda06b908f149bb",
+        "bytes": 790729,
+        "sha256": "82ef2ee082cd8400ffe46f5f7bd41a599bc7cdcb75d6db5a5fdc9c5dc381cee3",
         "version": "2.3.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "2e23a83ca785a896c21de86db00c94e655e63ae815b53c10c80a0297d349ac79",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 45,
+        "canaryHeader": "SdFat.h",
+        "canaryOk": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install SdFat@2.3.0: 45 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "SdFat",
@@ -2251,7 +2158,7 @@
         "category": "Data Storage",
         "sourceSha256": "2e23a83ca785a896c21de86db00c94e655e63ae815b53c10c80a0297d349ac79",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/SdFat",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/SdFat",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 45
@@ -2263,19 +2170,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/DS3231/1.2.0/390fb53f/pack.tar.br",
-        "bytes": 35587,
-        "sha256": "4f0e5233406475340b6bd9bd10d18910bcb34227d25136a137dad3504596565b",
+        "bytes": 40112,
+        "sha256": "712efd33d0dc63a754d67ab9a6169fb1e8cf2e6a83fcd26c714e3b0243073eb9",
         "version": "1.2.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "426adcfa576cefa61276a7246ea90c4a6c49c26f37f01e726ac3c1865fb280a6",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "DS3231.h",
+        "canaryOk": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install DS3231@1.2.0: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "DS3231",
@@ -2286,7 +2193,7 @@
         "category": "Timing",
         "sourceSha256": "426adcfa576cefa61276a7246ea90c4a6c49c26f37f01e726ac3c1865fb280a6",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/DS3231",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/DS3231",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 1
@@ -2298,19 +2205,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/TFT_eSPI/2.5.43/390fb53f/pack.tar.br",
-        "bytes": 373349,
-        "sha256": "878a22de7aa93179a4c6a3f4cf6808ea7fc052ba5f726245051fdb03587a15b2",
+        "bytes": 424043,
+        "sha256": "b2beeb3fcaddd1f43960ed8419dcd333e2d61332daf39beec6298ebe7e39f7d3",
         "version": "2.5.43",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "15bfe0fabb3c776c44340a2b5181e1e83400003d3c15ff460e0c10266fabbdb2",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "TFT_eSPI.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install TFT_eSPI@2.5.43; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install TFT_eSPI@2.5.43: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "TFT_eSPI",
@@ -2321,31 +2228,18 @@
         "category": "Display",
         "sourceSha256": "15bfe0fabb3c776c44340a2b5181e1e83400003d3c15ff460e0c10266fabbdb2",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/TFT_eSPI",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/TFT_eSPI",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
       "rank": 79,
       "name": "lvgl",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipicow/lvgl/9.6.0/390fb53f/pack.tar.br",
-        "bytes": 10366531,
-        "sha256": "53d2b0261e0091a9c90ced3344d89f681adc8bbc7f06a736d472630f80a7cdd9",
-        "version": "9.6.0",
-        "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipicow",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "a48dd69dca96f7a012ab9d257f2ababb1e89743b2b1c71e678291574ff852118",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install lvgl@9.6.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipicow with the board's real flags (headers tried: lvgl.h, lvgl_private.h, lvgl_public.h, core/lv_global.h, core/lv_group.h, core/lv_group_private.h, core/lv_obj.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "lvgl",
@@ -2359,28 +2253,16 @@
         "sourcePath": "/home/danish1075/Arduino/libraries/lvgl",
         "installedBy": "arduino-cli",
         "canaryOk": false,
-        "objectCount": 0
+        "objectCount": 0,
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory"
       }
     },
     {
       "rank": 80,
       "name": "MsTimer2",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipicow/MsTimer2/1.1/390fb53f/pack.tar.br",
-        "bytes": 5552,
-        "sha256": "64bcd5ce23e3a911c90b54a9b75fcb16d6b11dc66076dba175db64e6131d9a3b",
-        "version": "1.1",
-        "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipicow",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "1ac0cd02c1218594f1602fd3ae8387bd20776b72f9461d52dd977650b5ca5058",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipicow with the board's real flags (headers tried: MsTimer2.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "MsTimer2",
@@ -2394,7 +2276,8 @@
         "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/MsTimer2",
         "installedBy": "arduino-cli",
         "canaryOk": false,
-        "objectCount": 0
+        "objectCount": 0,
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture"
       }
     },
     {
@@ -2403,19 +2286,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/SimpleTimer/1.0.0/390fb53f/pack.tar.br",
-        "bytes": 4679,
-        "sha256": "6a4c4c251895830da52b481b086c53e32f3773c1a621695bb8afb048694eb8da",
+        "bytes": 5284,
+        "sha256": "5be79fa400e057ca2300851616a3cc9cc3c1205628837a7533a5898d93c53120",
         "version": "1.0.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "7958ac22870ad824af04dd7d820be07541c41b57b12475844f741d523937a2a6",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "SimpleTimer.h",
+        "canaryOk": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install SimpleTimer@1.0.0: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "SimpleTimer",
@@ -2426,7 +2309,7 @@
         "category": "Timing",
         "sourceSha256": "7958ac22870ad824af04dd7d820be07541c41b57b12475844f741d523937a2a6",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/SimpleTimer",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/SimpleTimer",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 1
@@ -2438,19 +2321,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/AccelStepper/1.64/390fb53f/pack.tar.br",
-        "bytes": 18473,
-        "sha256": "fee58c7dad7e4af00bbb4c59b1665e2fa6f5c8750c67ecf072ead9fb5ce17443",
+        "bytes": 22896,
+        "sha256": "35a3cffe78f469af38d04f574aae4b78d78a74ddc388a0ef294e2759c574bc62",
         "version": "1.64",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "5e24689250fae2ec0d6a1a2bb18121a8bc54e84fa3396cbd3b7f51015d624f44",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 2,
+        "canaryHeader": "AccelStepper.h",
+        "canaryOk": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install AccelStepper@1.64: 2 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "AccelStepper",
@@ -2461,7 +2344,7 @@
         "category": "Device Control",
         "sourceSha256": "5e24689250fae2ec0d6a1a2bb18121a8bc54e84fa3396cbd3b7f51015d624f44",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/AccelStepper",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/AccelStepper",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 2
@@ -2473,19 +2356,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_PWM_Servo_Driver_Library/3.0.3/390fb53f/pack.tar.br",
-        "bytes": 7958,
-        "sha256": "f3341f8b1c017f7cf85457c0a5366b7dff76dd306963ad16e95db07fac2a8603",
+        "bytes": 9935,
+        "sha256": "73ed31f039b640142ca0e862240c05e232f7e6d1049ac57ef6ca96f6342a0954",
         "version": "3.0.3",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "03b381379d980873e39fe9133a529343e660091885731adab6ecb9e118c11a2b",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_PWMServoDriver.h",
+        "canaryOk": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit PWM Servo Driver Library@3.0.3: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit PWM Servo Driver Library",
@@ -2496,7 +2379,7 @@
         "category": "Device Control",
         "sourceSha256": "03b381379d980873e39fe9133a529343e660091885731adab6ecb9e118c11a2b",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/Adafruit_PWM_Servo_Driver_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_PWM_Servo_Driver_Library",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 1
@@ -2508,19 +2391,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Keypad/3.1.1/390fb53f/pack.tar.br",
-        "bytes": 17714,
-        "sha256": "eeae3425f10e93da5a23332c5d1311aa5b4f45540d6a18e779a792100f4e05e7",
+        "bytes": 20007,
+        "sha256": "77536f3050658ae9db92f72abce865a46cc397a6f4f522df6e6f7c041ef4243b",
         "version": "3.1.1",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "af21a885a5122ab5e0e1c1e8087703cfd3c093f3a617a92db69a8e823896f709",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 2,
+        "canaryHeader": "Keypad.h",
+        "canaryOk": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Keypad@3.1.1: 2 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Keypad",
@@ -2531,7 +2414,7 @@
         "category": "Device Control",
         "sourceSha256": "af21a885a5122ab5e0e1c1e8087703cfd3c093f3a617a92db69a8e823896f709",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/Keypad",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Keypad",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 2
@@ -2540,22 +2423,9 @@
     {
       "rank": 85,
       "name": "Encoder",
-      "status": "packed",
-      "pack": {
-        "path": "dist/pack100/rp2040-rp2040-rpipicow/Encoder/1.4.4/390fb53f/pack.tar.br",
-        "bytes": 10044,
-        "sha256": "44c42101a204fd0ce85496b0caecf40f21ec2b0ed05089b1dca7363cc798ec49",
-        "version": "1.4.4",
-        "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipicow",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "789ec4f891ceaef9b3a8f677832c8d2e1b4438bcc21dbf7f607790add179541f",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
-      },
-      "reason": "Real source/header pack from arduino-cli-lib-install Encoder@1.4.4; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipicow with the board's real flags (headers tried: Encoder.h, utility/direct_pin_read.h, utility/interrupt_config.h, utility/interrupt_pins.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\"",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Encoder",
@@ -2569,7 +2439,8 @@
         "sourcePath": "/home/danish1075/Arduino/libraries/Encoder",
         "installedBy": "arduino-cli",
         "canaryOk": false,
-        "objectCount": 0
+        "objectCount": 0,
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\""
       }
     },
     {
@@ -2578,19 +2449,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Bounce2/2.71/390fb53f/pack.tar.br",
-        "bytes": 100463,
-        "sha256": "0d7760306d2a7cf2c681513d9f378052cd9ece6de116570cb0e1dd23c50921ee",
+        "bytes": 101913,
+        "sha256": "71d103835125e8b476284c9eeb6aab53611722d94fec78f0e268b1d3f098fb3a",
         "version": "2.71",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "c339ec443a4dd43bd5c4640b26c0d5760ecdfc8be79436fc6b9b1d55a7231020",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Bounce2.h",
+        "canaryOk": true
       },
-      "reason": "source/header-only pack: no GCC objects (Error during build: Platform 'rp2040:rp2040' not found: platform not installed | Platform rp2040:rp2040 is not found in any known index | Maybe you need to add a 3rd party URL?)",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Bounce2@2.71: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Bounce2",
@@ -2601,7 +2472,7 @@
         "category": "Signal Input/Output",
         "sourceSha256": "c339ec443a4dd43bd5c4640b26c0d5760ecdfc8be79436fc6b9b1d55a7231020",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Pictures/wasm-worktrees/pack100-rp/scratch/user/libraries/Bounce2",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Bounce2",
         "installedBy": "arduino-cli",
         "canaryOk": true,
         "objectCount": 1
@@ -2628,19 +2499,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/TM1637/1.2.0/390fb53f/pack.tar.br",
-        "bytes": 9407,
-        "sha256": "4d6838c4627da88ad845f8ac3dcec2e00ca654c65575d5f50cee71d6d726ec81",
+        "bytes": 11025,
+        "sha256": "e2d54df10ffc28e2a357fe305d55f29dae64e0d3da842b947655583108f41536",
         "version": "1.2.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "228dacee35a6b4aced28c8fac6838468d57b128d1f51bed9af31b42e855811e6",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "TM1637Display.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install TM1637@1.2.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install TM1637@1.2.0: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "TM1637",
@@ -2651,10 +2522,10 @@
         "category": "Display",
         "sourceSha256": "228dacee35a6b4aced28c8fac6838468d57b128d1f51bed9af31b42e855811e6",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/TM1637",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/TM1637",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -2663,19 +2534,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/LedControl/1.0.6/390fb53f/pack.tar.br",
-        "bytes": 6763,
-        "sha256": "330b74ef244d4bee7697debfba6108aa1d43c9ac3166a160c5c4166448847ba8",
+        "bytes": 8339,
+        "sha256": "b8257f3b970249d8cf685210c5603474db513387c4bfac248e75deeb16c650b2",
         "version": "1.0.6",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "ba946067547b2bd2c0a10ff6e45f0a8a1be7488c58b6ebb1351236ea80219d89",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "LedControl.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install LedControl@1.0.6; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install LedControl@1.0.6: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "LedControl",
@@ -2686,10 +2557,10 @@
         "category": "Display",
         "sourceSha256": "ba946067547b2bd2c0a10ff6e45f0a8a1be7488c58b6ebb1351236ea80219d89",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/LedControl",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/LedControl",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -2698,8 +2569,8 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Streaming/6.3.0/390fb53f/pack.tar.br",
-        "bytes": 44449,
-        "sha256": "e81e2f9f9f17dd1f85c57d8470de037c62a47f5b6e940983c8d3748c78e97b4e",
+        "bytes": 44499,
+        "sha256": "dda8e2cf14b8429b53c7ed4d917300bdc49bfff5088a9a1a1faead558bcbe6d3",
         "version": "6.3.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
@@ -2707,10 +2578,11 @@
         "coreVersion": "6.0.0",
         "sourceSha256": "f5a39aa609d4ef9044b310bb141fb3b6de2f28acfd7694da39ade6b1a5ab5eec",
         "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "canaryHeader": "Streaming.h",
+        "canaryOk": true,
+        "headerOnly": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Streaming@6.3.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real header-only library pack from arduino-cli-lib-install Streaming@6.3.0: arduino-cli canary compiled successfully for rp2040:rp2040:rpipicow but produced no objects (header-only library); headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Streaming",
@@ -2721,9 +2593,9 @@
         "category": "Communication",
         "sourceSha256": "f5a39aa609d4ef9044b310bb141fb3b6de2f28acfd7694da39ade6b1a5ab5eec",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Streaming",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Streaming",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
+        "canaryOk": true,
         "objectCount": 0
       }
     },
@@ -2733,8 +2605,8 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/CircularBuffer/1.4.0/390fb53f/pack.tar.br",
-        "bytes": 37283,
-        "sha256": "d9c009d062fe46615dbed915a51241ba5a25d7eddd1688abc907f9f1988528ce",
+        "bytes": 37307,
+        "sha256": "5e6d152dd4ea601adf8d6660153e39e2952e92f100dba09eb061d77c2f02453c",
         "version": "1.4.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
@@ -2742,10 +2614,11 @@
         "coreVersion": "6.0.0",
         "sourceSha256": "3c71e2c81c17dc9140f078a7b6fe1fd89ea4b8a05dd45ea8031a9f9aed78806b",
         "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "canaryHeader": "CircularBuffer.hpp",
+        "canaryOk": true,
+        "headerOnly": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install CircularBuffer@1.4.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real header-only library pack from arduino-cli-lib-install CircularBuffer@1.4.0: arduino-cli canary compiled successfully for rp2040:rp2040:rpipicow but produced no objects (header-only library); headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "CircularBuffer",
@@ -2756,9 +2629,9 @@
         "category": "Data Storage",
         "sourceSha256": "3c71e2c81c17dc9140f078a7b6fe1fd89ea4b8a05dd45ea8031a9f9aed78806b",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/CircularBuffer",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/CircularBuffer",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
+        "canaryOk": true,
         "objectCount": 0
       }
     },
@@ -2768,19 +2641,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_DotStar/1.2.5/390fb53f/pack.tar.br",
-        "bytes": 25390,
-        "sha256": "1b81adc933f4c092137dbdd155e3d3a0c5eeaca94551b7cd5706155338d7a3fc",
+        "bytes": 27871,
+        "sha256": "5f4bc773cddbdd7ba9adcf3ff7bfd088d3d9f4f950cd880f08597ba8ac0ba679",
         "version": "1.2.5",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "a8c41e2a56e98c1d4c76c8945924f418371dfbb12384d5ee1f13c87224237378",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_DotStar.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit DotStar@1.2.5; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit DotStar@1.2.5: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit DotStar",
@@ -2791,10 +2664,10 @@
         "category": "Display",
         "sourceSha256": "a8c41e2a56e98c1d4c76c8945924f418371dfbb12384d5ee1f13c87224237378",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_DotStar",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_DotStar",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -2803,19 +2676,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/WS2812FX/1.4.7/390fb53f/pack.tar.br",
-        "bytes": 586618,
-        "sha256": "51387160a1efd6fb4c1d1dd4e65e728dd129064060b54968607fe753fb7f4d68",
+        "bytes": 604836,
+        "sha256": "2daf4c453aaec462d28b97458d7d456403928a3611cbb1cf6326f3c3d83a3868",
         "version": "1.4.7",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "0dbafdb29a3bdecb6e7f54ea430df048370ed18f097272008770cae3511fa341",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 3,
+        "canaryHeader": "WS2812FX.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install WS2812FX@1.4.7; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install WS2812FX@1.4.7: 3 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "WS2812FX",
@@ -2826,10 +2699,10 @@
         "category": "Device Control",
         "sourceSha256": "0dbafdb29a3bdecb6e7f54ea430df048370ed18f097272008770cae3511fa341",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/WS2812FX",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WS2812FX",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 3
       }
     },
     {
@@ -2838,19 +2711,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_MPU6050/2.2.9/390fb53f/pack.tar.br",
-        "bytes": 335187,
-        "sha256": "6ee2d784650cda60bb16bfbd5a9a908e6df7e43c9a0990d0ae81a91ca01f3407",
+        "bytes": 339226,
+        "sha256": "11f87bb0f279de5f9c5b241b1d9e15b4fee968db2d8092b68c0816f5de3a65ef",
         "version": "2.2.9",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "01fab6f5123702a275a66582a8573b9bcb2e9f9a827d16b857227c80a31bd225",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_MPU6050.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit MPU6050@2.2.9; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit MPU6050@2.2.9: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit MPU6050",
@@ -2861,10 +2734,10 @@
         "category": "Sensors",
         "sourceSha256": "01fab6f5123702a275a66582a8573b9bcb2e9f9a827d16b857227c80a31bd225",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_MPU6050",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_MPU6050",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -2873,19 +2746,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_LIS3DH/1.3.0/390fb53f/pack.tar.br",
-        "bytes": 471289,
-        "sha256": "bb54723fb14bd7604e21192c17e2cc9b8821f6adec42359118a5d5976458493e",
+        "bytes": 474418,
+        "sha256": "e7f4eba8677b01b42a86ad51e11359d68b84c4530a8ffb479ed9735d8f766a83",
         "version": "1.3.0",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "eddd984e4c03461b97e68fec172c66de6edd6a39f35b625f1f27758daf56b558",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_LIS3DH.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit LIS3DH@1.3.0; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit LIS3DH@1.3.0: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit LIS3DH",
@@ -2896,10 +2769,10 @@
         "category": "Sensors",
         "sourceSha256": "eddd984e4c03461b97e68fec172c66de6edd6a39f35b625f1f27758daf56b558",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_LIS3DH",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_LIS3DH",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -2908,19 +2781,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_TSL2591_Library/1.4.5/390fb53f/pack.tar.br",
-        "bytes": 8694,
-        "sha256": "ea09e747bcf04977753c811192cb75f4d2c1fd64e8e7842d3dce522b1146685c",
+        "bytes": 11156,
+        "sha256": "b50e6068c6e690d3ce59a0ab54677e6cc259d5e5b0fa77b45dee3dd14cc76c2b",
         "version": "1.4.5",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "2a62757bfc898b16ccd2533bac3467d3782a22e5c7c5b1fb608d2cce1b1ba6aa",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_TSL2591.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit TSL2591 Library@1.4.5; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit TSL2591 Library@1.4.5: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit TSL2591 Library",
@@ -2931,10 +2804,10 @@
         "category": "Sensors",
         "sourceSha256": "2a62757bfc898b16ccd2533bac3467d3782a22e5c7c5b1fb608d2cce1b1ba6aa",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_TSL2591_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_TSL2591_Library",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -2943,19 +2816,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_APDS9960_Library/1.3.1/390fb53f/pack.tar.br",
-        "bytes": 303663,
-        "sha256": "04a857df5d8f7cc8772337046525f4e58e6bc81750a3da4ff2845304ec104951",
+        "bytes": 307492,
+        "sha256": "6079ca2d90157743fac0346bf26d1daa1cf3189c23a300835e005d8ba1295046",
         "version": "1.3.1",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "4891398617a35f3b454f34799c2c7cb3179c9a152a7d18eaf3187d3727df1309",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_APDS9960.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit APDS9960 Library@1.3.1; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit APDS9960 Library@1.3.1: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit APDS9960 Library",
@@ -2966,10 +2839,10 @@
         "category": "Sensors",
         "sourceSha256": "4891398617a35f3b454f34799c2c7cb3179c9a152a7d18eaf3187d3727df1309",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_APDS9960_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_APDS9960_Library",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -2978,19 +2851,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_BNO055/1.6.4/390fb53f/pack.tar.br",
-        "bytes": 1500380,
-        "sha256": "f78d5e275ebcb73dd10f1d0d54a2c05cd59f61a41779645f204a6514581fff95",
+        "bytes": 1500896,
+        "sha256": "e153fee26cf65e908e9be2ba3467900012f9fc64cf5eb1e94b831245892f6b4c",
         "version": "1.6.4",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "f5d9d82bd81b73be6b8d5ec3743ed80a7ffc8ce7341f83c57b4d286e5e9d5d2c",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_BNO055.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit BNO055@1.6.4; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit BNO055@1.6.4: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit BNO055",
@@ -3001,10 +2874,10 @@
         "category": "Sensors",
         "sourceSha256": "f5d9d82bd81b73be6b8d5ec3743ed80a7ffc8ce7341f83c57b4d286e5e9d5d2c",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_BNO055",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_BNO055",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -3013,19 +2886,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_BME680_Library/2.0.6/390fb53f/pack.tar.br",
-        "bytes": 730564,
-        "sha256": "20e96547bc1a1f2c4222e4970b15821564a3340a75c6d875a7c0ec98b73c84ee",
+        "bytes": 738055,
+        "sha256": "79eef304475d971294aa6535876ed16eab2c2220f6ebb482df6d6e88fd34e2d2",
         "version": "2.0.6",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "2d2904b8f1c8cf3c5226b086eb110c12dfe72a9c6f1ef2685a20e4ee4730c13c",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 2,
+        "canaryHeader": "Adafruit_BME680.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit BME680 Library@2.0.6; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit BME680 Library@2.0.6: 2 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit BME680 Library",
@@ -3036,10 +2909,10 @@
         "category": "Sensors",
         "sourceSha256": "2d2904b8f1c8cf3c5226b086eb110c12dfe72a9c6f1ef2685a20e4ee4730c13c",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_BME680_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_BME680_Library",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 2
       }
     },
     {
@@ -3048,19 +2921,19 @@
       "status": "packed",
       "pack": {
         "path": "dist/pack100/rp2040-rp2040-rpipicow/Adafruit_VEML7700_Library/2.1.6/390fb53f/pack.tar.br",
-        "bytes": 8107,
-        "sha256": "69404e965ad13974dbfc61c6e5989d25278a5764268cb94ea9e2d9652b6199e9",
+        "bytes": 10836,
+        "sha256": "0d4a297dd2cb6225e5e5d05758f31232604076193c7e9cf614f2c1fa9ca7f3fa",
         "version": "2.1.6",
         "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
         "verified": true,
         "fqbn": "rp2040:rp2040:rpipicow",
         "coreVersion": "6.0.0",
         "sourceSha256": "d863fff72925c66e552aa4878390a12635465e4274cfe08f9fedfb4c2b0e52e5",
-        "objectCount": 0,
-        "canaryHeader": null,
-        "canaryOk": false
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_VEML7700.h",
+        "canaryOk": true
       },
-      "reason": "Real source/header pack from arduino-cli-lib-install Adafruit VEML7700 Library@2.1.6; no GCC objects (canary compile failed, see pack canary.json). Offline-verified with rp2040:rp2040:rpipicow core flagsHash; no link/L2 claim.",
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit VEML7700 Library@2.1.6: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipicow core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit VEML7700 Library",
@@ -3071,201 +2944,19 @@
         "category": "Sensors",
         "sourceSha256": "d863fff72925c66e552aa4878390a12635465e4274cfe08f9fedfb4c2b0e52e5",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/Adafruit_VEML7700_Library",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_VEML7700_Library",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0
+        "canaryOk": true,
+        "objectCount": 1
       }
     }
   ],
   "extensions": [
     {
       "name": "Adafruit_TinyUSB_Arduino",
-      "status": "packed",
-      "pack": {
-        "path": "dist/packs/libs/rp2040/rp2040-rp2040-rpipicow/Adafruit_TinyUSB_Arduino/3.7.7/390fb53ff0fc/pack.tar.br",
-        "repoPath": "dist/packs/libs/rp2040/rp2040-rp2040-rpipicow/Adafruit_TinyUSB_Arduino/3.7.7/390fb53ff0fc/pack.tar.br",
-        "sha256": "c3e2cca01ff58e61e5272dbdcbece802ca5b759b7f2fa82d35d8b7b0d268aa23",
-        "bytes": 435566,
-        "version": "3.7.7",
-        "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
-        "verified": true,
-        "fqbn": "rp2040:rp2040:rpipicow",
-        "coreVersion": "6.0.0",
-        "sourceSha256": "bf9e420c9a81aa2bfa9ea4678a276f8a81b2f9fdc186613f14f05fab7f6f7436",
-        "sourceFiles": {
-          "include/Adafruit_TinyUSB_Arduino/Adafruit_TinyUSB.h": "2b0c3830181ec7633f136ea35372f4daf9af0b1344db7e58e6c086552ed9dd20",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_TinyUSB_API.cpp": "2af11cff1192dd23a02e3389d9be13acec0e7b997b060ba84d6b45f13d8d1817",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_TinyUSB_API.h": "de91b415046358b58b94a463a3c5a9147dd257a3bdaed3d49d00955a48d7eaf5",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBD_CDC.cpp": "6178bc5ee374158b9115b230331d8ef2e5978dbea0700194a03d7df9de494c14",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBD_CDC.h": "8556f5f005226de37dbc72781e6afd358c05413279ad05989125c155ed3050f7",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBD_Device.cpp": "bf5b5618c8bc6654b0d139349e7a9a68ba051a2146c0b84f0c52e3b7e3122c4c",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBD_Device.h": "63b7cd70b8428e66057749251b5fe64381301a062b4fe6a378447bd51bdeb468",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBD_Interface.cpp": "e9ae2f33c43a078cfda7097cc4b104da5dc21f048f2d1e99bc616e1c3462a8b6",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBD_Interface.h": "b582d3696c6c6fce084ef3a2d06a04295bb7c044612f61d4227a7b2ecf45acf1",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBH_Host.cpp": "de7aba084442abd290b2ff3e9fee1bdfe333878eeec65fa2c1175354b3103586",
-          "include/Adafruit_TinyUSB_Arduino/arduino/Adafruit_USBH_Host.h": "57dfb2e6d9a82a4c604185e0d5c3e8525e7fe5ec91eb6212253552db8b2a9c65",
-          "include/Adafruit_TinyUSB_Arduino/arduino/cdc/Adafruit_USBH_CDC.cpp": "4c364c4b4bf8e250a7da807b96a3bfb941fbd5390f87cb306f3826eb6e26faee",
-          "include/Adafruit_TinyUSB_Arduino/arduino/cdc/Adafruit_USBH_CDC.h": "e9924c72cfa676ae67fc0dae6f626249a2b57cff369e4c60eb5ecd4931c5d5b1",
-          "include/Adafruit_TinyUSB_Arduino/arduino/hid/Adafruit_USBD_HID.cpp": "96584d5b3416d6ab9af879abd3c904f4a3122f5afe9e482f5cc4e62460af924f",
-          "include/Adafruit_TinyUSB_Arduino/arduino/hid/Adafruit_USBD_HID.h": "61d91c69844b93966d7cfa7db052c911a116d1ef91b68a5d008bec88aeedf2a1",
-          "include/Adafruit_TinyUSB_Arduino/arduino/midi/Adafruit_USBD_MIDI.cpp": "ab66c9cfa68adaa16a5aea49846a1a1dddaa76505fe262bf59e458c0f97735af",
-          "include/Adafruit_TinyUSB_Arduino/arduino/midi/Adafruit_USBD_MIDI.h": "3b76eab317efab864c3a873e1df7afd10c2c53adf5854fbf89cb98b30fdfa887",
-          "include/Adafruit_TinyUSB_Arduino/arduino/msc/Adafruit_USBD_MSC.cpp": "fd03a38d78dfd349c4f619608cb8987da7625cf493e23e2489597323d1c98758",
-          "include/Adafruit_TinyUSB_Arduino/arduino/msc/Adafruit_USBD_MSC.h": "7e9cef08859b5328c8c10180b5d46466c16d1792e534118af68896c664453404",
-          "include/Adafruit_TinyUSB_Arduino/arduino/msc/Adafruit_USBH_MSC.cpp": "25f94a0239a52a9dfdd68a1f4793ca8d5079d3f87423ffe04f53048bcc8277c2",
-          "include/Adafruit_TinyUSB_Arduino/arduino/msc/Adafruit_USBH_MSC.h": "292463765bf7ac9177a045dbe6774bf3e14129a5d7166ff03c2cd571b0f6f9e2",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/ch32/Adafruit_TinyUSB_ch32.cpp": "922664ba4e1714c16619c75a9e3620c12e7f73b5cb2c3ae2b95089862048295f",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/ch32/tusb_config_ch32.h": "3bfaeec82a75885f2ea32f0a9f51765a78431b69bbab3597a5636b5e76d8cda2",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/esp32/Adafruit_TinyUSB_esp32.cpp": "34e36a0968495cba6a847eba4367e53d67a2f6ee3c123eb7e02ad3221ff4e04c",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/esp32/tusb_config_esp32.h": "0a216a63339ef307cc9d80adbdd691a4d9f3f0e165e803d270ec3ae6ddb112a7",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/nrf/Adafruit_TinyUSB_nrf.cpp": "c26856b408aa141fc9957571c9a44a1adf79dfb45436f36b50bde594de08b315",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/nrf/tusb_config_nrf.h": "d11512f1a2299f3bcdbbcbd599ad901f41a53d6baf77873424c52064b4f09c68",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/rp2040/Adafruit_TinyUSB_rp2040.cpp": "c464f2d791fc0e6a3b01c6971072eb1a1b0ff0bd2218560ef8c1ec96b46d606d",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/rp2040/tusb_config_rp2040.h": "67d36d89023473351485c8c2fdfc31ac0fd4db31aca324fea775a78cbe276abf",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/samd/Adafruit_TinyUSB_samd.cpp": "60eaf2dc2e85727d1f37468a963caab3e86fcaf45158fb6997450bc792af549e",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/samd/tusb_config_samd.h": "881f66b247a1dac56e9805b8f5dd5838eef163aa16071080a0fa5cdfac337720",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/stm32/Adafruit_TinyUSB_stm32.cpp": "9a743f87d8d27ac9ba075bfaa7095a3fa9c609975337a8b34c059c630abb7dfe",
-          "include/Adafruit_TinyUSB_Arduino/arduino/ports/stm32/tusb_config_stm32.h": "3fe7f1f348baadfb897f0b1c7ba51dc3e6b3038d24361df67cfc9fae0fa18ace",
-          "include/Adafruit_TinyUSB_Arduino/arduino/video/Adafruit_USBD_Video.cpp": "3c888afabee1072ad2d7591152c323698f101aaa76584bd86dabdbe181574a03",
-          "include/Adafruit_TinyUSB_Arduino/arduino/video/Adafruit_USBD_Video.h": "19308456806ebcf653094ec7435194dfbf72e47a9cb7a6378af2651943318c2e",
-          "include/Adafruit_TinyUSB_Arduino/arduino/webusb/Adafruit_USBD_WebUSB.cpp": "19094a466a322ed14dd49fdc6369c48db7f40e61428a739c32159b4daa563fb4",
-          "include/Adafruit_TinyUSB_Arduino/arduino/webusb/Adafruit_USBD_WebUSB.h": "16eb563097581975205ba0e70e2765e548c5b7582443b799f9a4a2f25a0bd902",
-          "include/Adafruit_TinyUSB_Arduino/class/audio/audio.h": "317506e380123cdb866a4c1a9c4d13e070bedc94f86397a8bcafc86faa583802",
-          "include/Adafruit_TinyUSB_Arduino/class/audio/audio_device.c": "347ac32ce077f8b34b6b21069afb1959f6eb89d8dc32d80c4a672a19ecabc8bc",
-          "include/Adafruit_TinyUSB_Arduino/class/audio/audio_device.h": "01f350443090d96a4503bc01f217758a0a8b396ed0564b5770ff27ac495b53ff",
-          "include/Adafruit_TinyUSB_Arduino/class/bth/bth_device.c": "65aca7352a836d2334a48a7d8552c808088d0e857dea296e0166018f55e33a8e",
-          "include/Adafruit_TinyUSB_Arduino/class/bth/bth_device.h": "41523cc367a90076fbe67ba55772923e68b2430bdb313d8ba1371589e3aabab6",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/cdc.h": "40bfcfda287a7556d31e0a6ea607b9b4340be32436c3af0099b08ece6e853312",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/cdc_device.c": "2ca9f63f5812e6fd58405e52b1bb282aa0752d1110fa577aca6442c1f67f4840",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/cdc_device.h": "1d9b3f42642e668d0bb8f82c494ffe971f387ffda2b03dc4ca78b4a6f09f13cc",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/cdc_host.c": "5c3301c45d13e717af73ddfe867c050fc0de51d34e5c2f8de0aa48388afcca5c",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/cdc_host.h": "d9a8c820b3ec5bd44dd28f28ce818dff72375c716dc4ab0121007220d7b85170",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/cdc_rndis.h": "1fd06f3a798313e1fe2c0fac21f3eb7b59e9a3c4b4ace0e00a260c07dd7b5794",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/serial/ch34x.h": "8ad2382b684b049a1e6a9d24e06537480daf124653be8589fc670cc51996c706",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/serial/cp210x.h": "fe3ed86325c935f5e227ff13a6f78fd4741ada1d5e8320e95dab6a31956d4a54",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/serial/ftdi_sio.h": "a939d209f903ea93f906291c1bf5516de2f63524b3e7be89f9af6feb26219c62",
-          "include/Adafruit_TinyUSB_Arduino/class/cdc/serial/pl2303.h": "a7646af1ff9a44a825a4f50a2c44982bef3edefa3db2967cf2252f2996864cd3",
-          "include/Adafruit_TinyUSB_Arduino/class/dfu/dfu.h": "8d1976c7b95e7e0f53edc89bb4ccc90bcc9621187b146c5c2c29f720fd1cbea7",
-          "include/Adafruit_TinyUSB_Arduino/class/dfu/dfu_device.c": "6b1dab2c782e9f2f55486dc7afc56215d85979c5e1c9c0c97205108dec63dbc5",
-          "include/Adafruit_TinyUSB_Arduino/class/dfu/dfu_device.h": "42000c31c9b51a1bb8e3b3f1369bb237c92cd67b2d4d95344c6bea920145f4d1",
-          "include/Adafruit_TinyUSB_Arduino/class/dfu/dfu_rt_device.c": "4f46ec6d3ae5c0bb596a40decf2079c384cdb60a2b252eb85256b8313fe8c763",
-          "include/Adafruit_TinyUSB_Arduino/class/dfu/dfu_rt_device.h": "2b9ac869e2ae4f47fd4728ac46d45280270bb72e906cfc62a35a71e6dd9e6e2c",
-          "include/Adafruit_TinyUSB_Arduino/class/hid/hid.h": "f012fc6b6d5ec864b0104fcccc4d75e530695fc0cd0e741c41f1d7687798d37c",
-          "include/Adafruit_TinyUSB_Arduino/class/hid/hid_device.c": "a168e91cac81135905a52eb7da2a2b113134afb5b32ac04307de486146696132",
-          "include/Adafruit_TinyUSB_Arduino/class/hid/hid_device.h": "6b8d004bb5319a6a76b3afc77d3c8763587c8e8ef869d05077a7886f9629f514",
-          "include/Adafruit_TinyUSB_Arduino/class/hid/hid_host.c": "3bdc96068c50745a9cefa3a486face8c464e94a5d65fde09e99deea8c822342c",
-          "include/Adafruit_TinyUSB_Arduino/class/hid/hid_host.h": "4019ec97f9e98755cb0e317e0c2f6f28068954a60ed9b37a0f5ae3388367bbb7",
-          "include/Adafruit_TinyUSB_Arduino/class/midi/README_midi_host.md": "ffbc4971747810f3e134098a2470d7dd125bdd46d1d763e4b7c45d09846e8034",
-          "include/Adafruit_TinyUSB_Arduino/class/midi/midi.h": "e4692378e382e815b007a163430f5486a14ca06532938086cadce1722d03d5a3",
-          "include/Adafruit_TinyUSB_Arduino/class/midi/midi_device.c": "984504ea06b2a2db554541ab0f4d8c83133171d6d9682b5676fc527d14ce8702",
-          "include/Adafruit_TinyUSB_Arduino/class/midi/midi_device.h": "3f49e3726cc2e32a6878ea465958260fd706c8f3c3909a813cafe5e763b7d23d",
-          "include/Adafruit_TinyUSB_Arduino/class/midi/midi_host.c": "46cde3db833e1a5dae8f1e7af25e41c8494ca76fb0b0b7a00590a7751ed27f8c",
-          "include/Adafruit_TinyUSB_Arduino/class/midi/midi_host.h": "e06d57d422f4e48141c0ec690d5cb817ec2906b18994d1583eccda4dd08ce062",
-          "include/Adafruit_TinyUSB_Arduino/class/msc/msc.h": "53d55797b88f0461372a339a69032a80db0284cb376e27fc4312602660d81700",
-          "include/Adafruit_TinyUSB_Arduino/class/msc/msc_device.c": "88e86791b9f0fdf887fc2cacef2ae470d6ae2b1048abb3ac8ca36d97225b6c09",
-          "include/Adafruit_TinyUSB_Arduino/class/msc/msc_device.h": "c769bfb8782e0a7759fb993014ff86dbebcf4d1410c5e89b95a2874dc98d49ad",
-          "include/Adafruit_TinyUSB_Arduino/class/msc/msc_host.c": "1ff5c70ccb6729a47f395348016e724f05092a276eb0e3b10b294abf4c9f63fc",
-          "include/Adafruit_TinyUSB_Arduino/class/msc/msc_host.h": "a65017fa67146d5fb65ff18ef8e5e32c8fae70e97beb999d67cd2d8c53452646",
-          "include/Adafruit_TinyUSB_Arduino/class/mtp/mtp.h": "6def680ba66ef63cc03b24b994015141f372db248472ae22406c0cbc73dfeab8",
-          "include/Adafruit_TinyUSB_Arduino/class/mtp/mtp_device.c": "288784a498b5c3fa770c2dccb1574e2650807c0923ba7830ddc2fd1089bf3f36",
-          "include/Adafruit_TinyUSB_Arduino/class/mtp/mtp_device.h": "e3a827051160da3093bef174952cab9cf2e0dff353b26f4d1ed262d385918493",
-          "include/Adafruit_TinyUSB_Arduino/class/net/ecm_rndis_device.c": "6b91b6b750fa7724e70d621c282ce1cb0494fe7bbe3096dd4cf80c4f04ccda8f",
-          "include/Adafruit_TinyUSB_Arduino/class/net/ncm.h": "5a0c5298baf6751e042c1d623b7672aa8c676b963ae91c17e3c22dc2cce03c8c",
-          "include/Adafruit_TinyUSB_Arduino/class/net/ncm_device.c": "3573d356b2c7075cd33a64afe8d02b0e1431feb5b24cc0a0a8e15488ba3db595",
-          "include/Adafruit_TinyUSB_Arduino/class/net/net_device.h": "29c980eb52f639ba2361c768c8130667d51ac78c0063e5a2c04b6fa9e34a0f88",
-          "include/Adafruit_TinyUSB_Arduino/class/printer/printer.h": "47668962befdffe56cf0130b7d7a63b9e911f802e3a6100fd5f590678ca8a20e",
-          "include/Adafruit_TinyUSB_Arduino/class/printer/printer_device.c": "61dfaf6e2164ad6e88bf4495ca69833e426793b66c59ba1005b3dbd4bd0c493b",
-          "include/Adafruit_TinyUSB_Arduino/class/printer/printer_device.h": "c164f343e4721b08778e6bd473ea4b6a960778519f98aceac717afc5bbd5276e",
-          "include/Adafruit_TinyUSB_Arduino/class/usbtmc/usbtmc.h": "e51cd8c2757248344c8ec2005bbee9a375fff7d6c24c80b3efe4477d93fe375e",
-          "include/Adafruit_TinyUSB_Arduino/class/usbtmc/usbtmc_device.c": "587fe3cb420f15b5f6b9596475770ef414cfe0a8f4fc9c06d220faf07f9ed583",
-          "include/Adafruit_TinyUSB_Arduino/class/usbtmc/usbtmc_device.h": "ac511c39d8a46d14a744e05fa047d061042f356f8a1b524acc120d5589acb435",
-          "include/Adafruit_TinyUSB_Arduino/class/vendor/vendor_device.c": "a10b802340e3ff47045f1ac62f9ca379c5e04cc9036b66120f8625ab0218bc9f",
-          "include/Adafruit_TinyUSB_Arduino/class/vendor/vendor_device.h": "d0e070853161b4d291793a593baeeaf65c902970ef1c7dad8718a742a28256d5",
-          "include/Adafruit_TinyUSB_Arduino/class/video/video.h": "be68b6ec601477fbd59253fe9e18729bb651709a8fc7e70155f91f5403c4504d",
-          "include/Adafruit_TinyUSB_Arduino/class/video/video_device.c": "b7bf45beccfeb7c2dd5f51a1022bc231e1df64f06274eb00b4b19183557e76b5",
-          "include/Adafruit_TinyUSB_Arduino/class/video/video_device.h": "9483cf9472d983870b19eb33df3c55c13baa9cdb4426f032c8925f76a97941b9",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_common.h": "a664fab5d2c3c635f64eca7a379e76934cb3ba6969b99260064946573e5396b1",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_compiler.h": "7f726abb8a3de111f55d95de60d6f9607d3464eb52b7780f37b1e10dae19ecfc",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_debug.h": "25c5e7f4ca87daa1619b0dc7042de641092a8f5970b6138f31a4d090b47a25be",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_fifo.c": "d87e25d3329244226f3b794882e89898ac5fe20e04568a7750f4aff154f871ac",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_fifo.h": "6d4af6262d85a13a38d7e211419c0491e78bc076e6d7c5bba38613c011bf8166",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_mcu.h": "6e70b86ba045cb2b23c52aeff0259fcdf5795296c2686f084666340b6c3fcd91",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_private.h": "6216aa425618d3c88ff57c0d2d29caace1b59bad1c361627a9a7401e4994fa97",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_types.h": "20fe3495dc905f764151b614ce5fa276d9a1b9acb932633d0ca9614cd56dccd9",
-          "include/Adafruit_TinyUSB_Arduino/common/tusb_verify.h": "061205bd8a55fd7134436bef64147100769a4ee4f15cef123f3b513c62b57514",
-          "include/Adafruit_TinyUSB_Arduino/device/dcd.h": "baf785f2d5d8e3f74bd6d6a04559fc606d341983aad35aa08e168b452c2750db",
-          "include/Adafruit_TinyUSB_Arduino/device/usbd.c": "e6c95af113f0e0f653edee6e86074395f249e2e7a52bd47a4ce7bb690ed4bd60",
-          "include/Adafruit_TinyUSB_Arduino/device/usbd.h": "5ea0f415425b04479370749fc6af5d69c0d3046cf444981bfece85f0948d104b",
-          "include/Adafruit_TinyUSB_Arduino/device/usbd_pvt.h": "3d3bae6a54ac6d677a2fdae156665c760a7f22f7651b34cfaa4460a585964db9",
-          "include/Adafruit_TinyUSB_Arduino/host/hcd.h": "0d04a8d75131b4dbdf792dec47e2d28cab089a39b42501b74a79cbfb70c84f51",
-          "include/Adafruit_TinyUSB_Arduino/host/hub.c": "36b4fdf26f819a7882e0d9e76c5189ae3819ca5cb600ad902e27b5aa4a2f74cd",
-          "include/Adafruit_TinyUSB_Arduino/host/hub.h": "3a196fe254acea06429dbf283aeffaca9fcbbaedf7f6bcd57ffe97f6d4fc79ce",
-          "include/Adafruit_TinyUSB_Arduino/host/usbh.c": "ba16de8051431a75f312233bffbfe16d37b440163fe26611476a78244021c712",
-          "include/Adafruit_TinyUSB_Arduino/host/usbh.h": "a962f861e1a022f284bfe46747c25f33891938805e8694254a0abcffacd12aff",
-          "include/Adafruit_TinyUSB_Arduino/host/usbh_pvt.h": "959aa6028452d9c638703fceed702b5abea03243584b7eb894d3316ceef9a1bc",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal.h": "48e7ec3054f60cf50d68ecd39214966982a366dd01426c2d8de26894e581707f",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal_freertos.h": "6e6ebe498595866a79dba193795d48e172455a6a8f02a0a137aef2f5f20f72cd",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal_mynewt.h": "5e91c420c2928c1af806925f109e5f4bb32abf187015c806618a480c7a798992",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal_none.h": "1e4d4348589e614a8986e2643518d1de8b7098b4ec0d0f1f30935ab20beb60cc",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal_pico.h": "141f4d80b7ed474da7a7f92b7c51a01c9c76ea2b2ef37cbffca965a05e020656",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal_rtthread.h": "47fb2e5a4f0941f4a88aade40e891ba08934dd4efff1302f4758dfe73187c97e",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal_rtx4.h": "a6df649f6d2bab2a54c67911871054ca16f38e90a71d33c13fa1fe4c0ef20397",
-          "include/Adafruit_TinyUSB_Arduino/osal/osal_zephyr.h": "5bbbb84848c37e87c225efcdf45b34bf35e90e2c3fc09d781094195c8c53b113",
-          "include/Adafruit_TinyUSB_Arduino/portable/analog/max3421/hcd_max3421.c": "4ba9494e7821ca3f1e1f103c0f1778b3a759fc4934a9b116ca4ab41f55386241",
-          "include/Adafruit_TinyUSB_Arduino/portable/analog/max3421/hcd_max3421.h": "ec7c7b4bc49a825ac3d9b85e3d888c579b3d49383d7ced91ed8276325f065805",
-          "include/Adafruit_TinyUSB_Arduino/portable/microchip/samd/dcd_samd.c": "e186a350cf7c1f2b1993c4e6a5db64a7a40ab00306596379f1c89245fd6fcc02",
-          "include/Adafruit_TinyUSB_Arduino/portable/microchip/samd/hcd_samd.c": "e2da8d3a2919874f83e5d86f533ae0dc99c0730401e361d1457063b530df3125",
-          "include/Adafruit_TinyUSB_Arduino/portable/nordic/nrf5x/dcd_nrf5x.c": "1007517b161c43494506ed1e6d14e2549fbd2a70dd475b43bff457b2210e68ae",
-          "include/Adafruit_TinyUSB_Arduino/portable/raspberrypi/pio_usb/dcd_pio_usb.c": "2617f8c885bbe7cb6a53aa728f10a10c9c297b51b19317aa1b045c90402846a6",
-          "include/Adafruit_TinyUSB_Arduino/portable/raspberrypi/pio_usb/hcd_pio_usb.c": "3a0c2ddbd180d77008203e4d0c91a39719cffc1d2937cbb7e9eee8ccf0b47efb",
-          "include/Adafruit_TinyUSB_Arduino/portable/raspberrypi/rp2040/dcd_rp2040.c": "fea6fb3137072e7fe2ed192b8610cd6c4706d1b3ea6759e20bcc227439c98cb5",
-          "include/Adafruit_TinyUSB_Arduino/portable/raspberrypi/rp2040/hcd_rp2040.c": "0dec77a7821800060ba9c32c3522b23674e5db333bf117f8416e8c89ba74a8a8",
-          "include/Adafruit_TinyUSB_Arduino/portable/raspberrypi/rp2040/rp2040_usb.c": "ec7230e1d4b3c2cba1f0ad5986cae1e63647b456de3e02dd5df7b0a2e5b593af",
-          "include/Adafruit_TinyUSB_Arduino/portable/raspberrypi/rp2040/rp2040_usb.h": "9b3b57a565d2be8552e02ea29b423baa6d61637d82a729a5a7e1f53b133eb880",
-          "include/Adafruit_TinyUSB_Arduino/portable/renesas/rusb2/dcd_rusb2.c": "a58badbd7a9b365d9c341b4fafad19ad9387a90224a070d404f6a83329533073",
-          "include/Adafruit_TinyUSB_Arduino/portable/renesas/rusb2/hcd_rusb2.c": "8b0f6f05d8f7bc3512fe9cc10201eee32eaffcf9f4f8791c6e1bdd59b5cff6ab",
-          "include/Adafruit_TinyUSB_Arduino/portable/renesas/rusb2/rusb2_common.c": "13a6c956535aff752d4228b89c3eaff12f38f7e058a1f27bbff436314f959375",
-          "include/Adafruit_TinyUSB_Arduino/portable/renesas/rusb2/rusb2_common.h": "a6c6b9e80e35a4f3dfd6b93f55ee2b6c2ed27b28a3433b30e58ee35c534763af",
-          "include/Adafruit_TinyUSB_Arduino/portable/renesas/rusb2/rusb2_ra.h": "fb0bd142bca9b9cf5ec2a596f4aca9e6b6d9a7a3139a6a5164b99a46c476bc3c",
-          "include/Adafruit_TinyUSB_Arduino/portable/renesas/rusb2/rusb2_rx.h": "613b58a62bc40ba82a292b05937457bef32602e76200c477efd7e933f727580e",
-          "include/Adafruit_TinyUSB_Arduino/portable/renesas/rusb2/rusb2_type.h": "aa39c263a1da9f5875bcc5ea03381b6492733620b9d2195f37de59ca0d3b1b0e",
-          "include/Adafruit_TinyUSB_Arduino/portable/st/stm32_fsdev/dcd_stm32_fsdev.c": "8398616e20869f9f7d38c27d0c730804494b7da92c886a08322bfb377cb8bc29",
-          "include/Adafruit_TinyUSB_Arduino/portable/st/stm32_fsdev/fsdev_at32.h": "5a0e3d0e8cb89d7bfaac36d9c836953823ecaf08c1cc8686c5e5bab660d917de",
-          "include/Adafruit_TinyUSB_Arduino/portable/st/stm32_fsdev/fsdev_ch32.h": "597f895f10d3599f1f68ed1fbac5cd6c617ce2c4f5a74dadb92139390e0ede1f",
-          "include/Adafruit_TinyUSB_Arduino/portable/st/stm32_fsdev/fsdev_common.c": "6ffeaa1f64fcdeaf0e7db1c932696bcc962cdd546032599ebccc41fe2b7e990f",
-          "include/Adafruit_TinyUSB_Arduino/portable/st/stm32_fsdev/fsdev_common.h": "83bd242c95387e0ba2158d9d4525ffd3bc3304533ea8d3ba3b78186dc57da3cb",
-          "include/Adafruit_TinyUSB_Arduino/portable/st/stm32_fsdev/fsdev_stm32.h": "ae890d6efd0eb614fdfaf9c04a732f0bd18e13be13992328a926687b13b2a903",
-          "include/Adafruit_TinyUSB_Arduino/portable/st/stm32_fsdev/hcd_stm32_fsdev.c": "03c7550a51bcd1921e28e91d142b14c093088e3fb7dea6e077157e3dc8bd34b4",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dcd_dwc2.c": "9b5ac4194d5a5ff438aaac5c21f0cc5ceebe3af9f93e70f9eeda88fdb49660f3",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_at32.h": "60670ffd2a114ac0f0851098add124f835c09124e19f7a294b7811df432f8abb",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_bcm.h": "4fe1e5799e8e35b7f57ae8335205653e9505dea6b890ddbabc781e757a9658fb",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_common.c": "3971bcb1b0fd639dad056dab97a2671aa430a5892347938427a11d864679559b",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_common.h": "1bbfe05848a9de8275fc8650176c847a89f5b5d550556f7f47085e1ce31af637",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_efm32.h": "bd17a7d54053904fd7392fd0cd9bd9bff6ebfc1f1539b873a89f09a9fc795a97",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_esp32.h": "5465d886b354ef9a419931905cc2081bb0c9ef52ced7e4e7434fa420f8d72eec",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_gd32.h": "20f4536dfbd8fcd18f11df6c8e8750ed5c59d5995c81c5c2ea941a1348f0bd45",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_info.md": "b787c8187371332ac613bf569b08e09de45b0ea34cd7ba1e3e30ce0fac1616b4",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_info.py": "71399a44463468b3e532e6e9ee7f2728ff01174a482369854221592c18f48193",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_nrf.h": "1db565c74c11487414a50190c2ab21526edda2f56a0d9af80132c4115c08db57",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_stm32.h": "9c6f7e6e092c514b42885f1b54ec2e2e7504553f02b6b5ba2821203b6e6dd631",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_type.h": "d26e86d39ef2fac05adb7d2ad7c53720b144ec3c32f3501b8d6c3975e62ea567",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/dwc2_xmc.h": "ba5f698ffcbae9cd1ae6fb4832d67fd9d1aae839365ab6dd2819bb6717021812",
-          "include/Adafruit_TinyUSB_Arduino/portable/synopsys/dwc2/hcd_dwc2.c": "a2a3a08e53e37d50cc4585ed9443564e0fe1673ce21987e5d68ecbe422909af4",
-          "include/Adafruit_TinyUSB_Arduino/portable/wch/ch32_usbfs_reg.h": "25147f8754f82570f8817ca3aa65424b2ba9422dc6646ff8648528c8c0943a4c",
-          "include/Adafruit_TinyUSB_Arduino/portable/wch/ch32_usbhs_reg.h": "31df490aca59283bba56b41a62d4ed32e674d7e596bb6e30b81dc66ce9c09695",
-          "include/Adafruit_TinyUSB_Arduino/portable/wch/dcd_ch32_usbfs.c": "3ddc89e0969c91ccb0e28a5ebff1f4e735de4fe7060c285da96669dc90e4cefc",
-          "include/Adafruit_TinyUSB_Arduino/portable/wch/dcd_ch32_usbhs.c": "a45fb2c684daccc332b44b87ce3e7622de1556c83d87ee61eab77d5597ce19f1",
-          "include/Adafruit_TinyUSB_Arduino/portable/wch/hcd_ch32_usbfs.c": "732d3b443782f2364c166a42aa5464634838727749729eba57d7ee9e54c2f393",
-          "include/Adafruit_TinyUSB_Arduino/tusb.c": "f39a63401c4e9eeabf79c8ff649914e343cbff78401016f2a3572beb4cb4accf",
-          "include/Adafruit_TinyUSB_Arduino/tusb.h": "4dfc1e1a07760ccaf924236ab6013b02461ae65af1b81e0acc4efe7753c1c38f",
-          "include/Adafruit_TinyUSB_Arduino/tusb_config.h": "fd874ee9da44f0dd10a9d503966eed3504b18739f5d4ca35f94e2153a1815f76",
-          "include/Adafruit_TinyUSB_Arduino/tusb_option.h": "b7bd8e7479b17041af39f0187ca242c1cc1524794ee8420e9c9705de0da58d2f"
-        },
-        "objects": 0,
-        "header": "tusb.h"
-      },
-      "reason": "Official rp2040 core-bundled library (Adafruit_TinyUSB_Arduino 3.7.7, header tusb.h) compiled and verified against rp2040:rp2040:rpipicow.",
+      "status": "installable-not-packed",
+      "pack": null,
+      "reason": "Named build failure: Adafruit_TinyUSB_Arduino requires the usbstack=tinyusb board option (#error \"TinyUSB is not selected\" under the default stack); the core pack flagsHash is harvested with the default picosdk USB stack, so TinyUSB-option objects would not match the declared ABI flags. The previous pack shipped sources with zero objects.",
       "evidence": {
         "source": "installed-core",
         "version": "3.7.7",
@@ -3994,7 +3685,8 @@
           "include/HTTPUpdateServer/HTTPUpdateServer.h": "28477db8e3594082ee89f3fd4c24d20dff5e7ad4bcb8c39754373d9afb01d6ff"
         },
         "objects": 0,
-        "header": "HTTPUpdateServer.h"
+        "header": "HTTPUpdateServer.h",
+        "headerOnly": true
       },
       "reason": "Official rp2040 core-bundled library (HTTPUpdateServer 1.0, header HTTPUpdateServer.h) compiled and verified against rp2040:rp2040:rpipicow.",
       "evidence": {
@@ -5117,7 +4809,8 @@
           "include/rp2040/keywords.txt": "04314e65aaf2748a1e13046fee3cb2e351c73f340bc743a47dd05b085ad37504"
         },
         "objects": 0,
-        "header": "dummy_rp2040.h"
+        "header": "dummy_rp2040.h",
+        "headerOnly": true
       },
       "reason": "Official rp2040 core-bundled library (rp2040 6.0.0, header dummy_rp2040.h) compiled and verified against rp2040:rp2040:rpipicow.",
       "evidence": {
@@ -5149,7 +4842,8 @@
           "include/rp2350/keywords.txt": "32b1a8109e0512ea32c909644b591efc15dc5d23278f7c0a6945bd9d3a8d7315"
         },
         "objects": 0,
-        "header": "dummy_rp2350.h"
+        "header": "dummy_rp2350.h",
+        "headerOnly": true
       },
       "reason": "Official rp2040 core-bundled library (rp2350 6.0.0, header dummy_rp2350.h) compiled and verified against rp2040:rp2040:rpipicow.",
       "evidence": {
@@ -5676,8 +5370,8 @@
   ],
   "extensionCount": 69,
   "extensionCounts": {
-    "packed": 66,
-    "installable-not-packed": 3,
+    "packed": 65,
+    "installable-not-packed": 4,
     "not-applicable-to-family": 0
   }
 }

@@ -706,6 +706,20 @@ function mount(state, pack) {
   state.files.addLayer(prefixedLayer(pack.files));
 }
 
+/** Dedupe object paths keeping the LAST occurrence (matches VFS layering:
+ *  the last mounted pack wins for a given path). Core-bundled packs such as
+ *  RP2040 WiFi bundle dependency objects (SPI, LittleFS, lwIP...) that also
+ *  ship in their own packs; linking the same .o twice is a duplicate-symbol
+ *  error, so each path must appear once on the link line. */
+function dedupeObjectsKeepLast(paths) {
+  const seen = new Set();
+  const out = [];
+  for (let i = paths.length - 1; i >= 0; i--) {
+    if (!seen.has(paths[i])) { seen.add(paths[i]); out.unshift(paths[i]); }
+  }
+  return out;
+}
+
 /**
  * Classify a failed build against a pruned pack's omission manifest. Fallback
  * to the full pack is allowed only when the pack really omitted content AND the
@@ -773,9 +787,9 @@ async function planBuild(ctx, state, cfg, corePacks, libPacks) {
   const libObjects = libPacks.flatMap((l) => l.plan.artifacts?.objects ?? [])
     .map((p) => '/' + String(p).replace(/^\/+/, ''));
   const isRp = cfg.family === 'rp2040';
-  const objects = isRp
+  const objects = dedupeObjectsKeepLast(isRp
     ? [...(plan.directObjects ?? []).map((p) => p === '{{SKETCH_OBJ}}' ? OBJ : p), ...libObjects]
-    : [OBJ, ...libObjects];
+    : [OBJ, ...libObjects]);
   const script = isRp
     ? '/link/memmap_default.ld'
     : '/' + String(plan.artifacts?.script ?? plan.linkerScript ?? '').replace(/^\/+/, '');
@@ -1699,6 +1713,11 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
   const idfPrefix = ipIdx >= 0 ? target.includes[ipIdx + 1] : null;
   if (!idfPrefix) throw new Error(`${cfg.fqbn}: plan has no -iprefix root`);
   const remap = (tok) => {
+    // Harvested argv keeps the shell-escaped form -DMBEDTLS_CONFIG_FILE=
+    // \"mbedtls/esp_config.h\"; WASI argv reaches clang verbatim (no shell),
+    // so unescape \" -> " in -D tokens or #include MBEDTLS_CONFIG_FILE fails
+    // with 'expected "FILENAME" or <FILENAME>' (PACKSPEC §2.4).
+    if (tok.startsWith('-D') && tok.includes('\\"')) return tok.replaceAll('\\"', '"');
     if (tok === idfPrefix) return '/inc/idf/';
     if (tok.startsWith(idfPrefix)) return '/inc/idf/' + tok.slice(idfPrefix.length);
     if (tok.startsWith('-I/tmp/')) return '-I/project';
@@ -1752,6 +1771,7 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
       }
     }
   }
+  libObjects.splice(0, libObjects.length, ...dedupeObjectsKeepLast(libObjects));
   compileArgv.push(...libIncludes.map((d) => '-I' + d));
   compileArgv.push(...zipIncludes.map((d) => '-I' + d));
   compileArgv.push(...(cfg.optionTokens ?? []));
@@ -1809,9 +1829,15 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     '-mdisable-hardware-atomics', '-mfix-esp32-psram-cache-issue',
     '-mfix-esp32-psram-cache-strategy=memw',
   ]);
-  const libs = target.libs.map((t) => `/lnk/lib${t.slice(2)}.a`).filter((p) => state.files.has(p));
+  // Harvested link lines repeat each -l several times (588 tokens / 143
+  // unique on classic); inside --start-group/--end-group repeats make lld
+  // rescan-extract duplicate protobuf members (wifi_scan/network_scan
+  // wi_fi_scan_result_*). Dedupe to first occurrence, as the reference
+  // recipe lists each archive once inside the group.
+  const uniqueLibTokens = [...new Set(target.libs)];
+  const libs = uniqueLibTokens.map((t) => `/lnk/lib${t.slice(2)}.a`).filter((p) => state.files.has(p));
   state.resolvedLibs = libs.length;
-  state.libTokens = target.libs.length;
+  state.libTokens = uniqueLibTokens.length;
   if (cfg.framework === 'sdk') {
     // Bare ESP-IDF: the user's app_main must be the only definition. Strip
     // the app_main-defining member from both Arduino core archives in the

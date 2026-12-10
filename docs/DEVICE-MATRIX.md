@@ -7,7 +7,7 @@ simulator evidence.
 ## 1. FQBN registry (15 boards)
 
 Source: `data/fqbns.json` (`fqbnCount: 15`, `canonicalLibraryCount: 100`,
-`totalLibraryRows: 1500`, `totalExtensionRows: 526`, `libraries/index.json`: `1,573` packed entries).
+`totalLibraryRows: 1500`, `totalExtensionRows: 526`, `libraries/index.json`: `1,514` packed entries).
 Each FQBN has a 100-row canonical library manifest (`rows`); the "packed" column counts
 canonical rows with a real hash-pinned library pack. Family- and board-specific core-bundled
 libraries (plus ESP32 `NimBLE-Arduino` and `ESP32 HID Keyboard`) live in each board's
@@ -30,7 +30,7 @@ libraries (plus ESP32 `NimBLE-Arduino` and `ESP32 HID Keyboard`) live in each bo
 | 13 | `esp32:esp32:esp32s3` | esp32 / ESP32-S3 (Xtensa) | 3.3.10 | 27,239,158 | 75 / 8 / 17 | 36 / 39 |
 | 14 | `esp32:esp32:esp32c3` | esp32 / ESP32-C3 (RISC-V) | 3.3.10 | 33,240,471 | 75 / 8 / 17 | 36 / 39 |
 | 15 | `esp32:esp32:esp32c6` | esp32 / ESP32-C6 (RISC-V) | 3.3.10 | 34,379,287 | 72 / 11 / 17 | 36 / 39 |
-| | | | | **15 × 100 =** | **1,500 canonical rows** | **526 extension rows (1,573 total packed)** |
+| | | | | **15 × 100 =** | **1,500 canonical rows** | **526 extension rows (1,514 total packed)** |
 
 Support flags that matter for execution claims, from the same file:
 

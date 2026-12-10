@@ -151,8 +151,8 @@ try {
     && steps.filter(s => s.tool === 'ld.lld').length === 1
     && steps.every(s => s.exit === 0 && !s.trapped),
     steps.map(s => `${s.name}: exit ${s.exit} (${s.ms} ms)`).join(' · '));
-  check('classic ELF is the real core-pack link (297 resolved archives)',
-    cc.resolvedLibs > 250 && (cc.packs ?? []).length >= 3,
+  check('classic ELF is the real core-pack link (66/143 unique archives resolved from the pruned pack)',
+    cc.resolvedLibs === 66 && cc.libTokens === 143 && (cc.packs ?? []).length >= 3,
     `resolved ${cc.resolvedLibs}/${cc.libTokens} archives · ${(cc.packs ?? []).map(p => p.files).join('+')} files`);
   check('honest provenance note (real packs; no engine / L2 / ready)',
     /real .* core pack/i.test(cc.targetNote ?? '') && /no engine run/i.test(cc.targetNote ?? '')

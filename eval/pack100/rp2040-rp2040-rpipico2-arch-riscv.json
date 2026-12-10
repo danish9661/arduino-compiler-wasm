@@ -2,14 +2,14 @@
   "schema": 1,
   "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
   "slug": "rp2040-rp2040-rpipico2-arch-riscv",
-  "generatedAt": "2026-12-08T13:49:29.464Z",
+  "generatedAt": "2026-12-09T13:51:10.755Z",
   "banner": "FILESystem/ABI EVIDENCE ONLY — no browser run, no serial trace, no L2, no ready claim",
   "coreFlagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
   "corePack": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2-arch-riscv/4eb5501e/pack.tar.br",
   "noCorePackReason": null,
   "counts": {
-    "packed": 64,
-    "installable-not-packed": 13,
+    "packed": 62,
+    "installable-not-packed": 15,
     "not-applicable-to-family": 23
   },
   "rowCount": 100,
@@ -339,18 +339,6 @@
       "canaryOk": true
     },
     {
-      "rank": 40,
-      "name": "WiFiNINA",
-      "version": "2.1.1",
-      "bytes": 31541,
-      "sha256": "ea20895686921677aa6c8cb694a44bc24f300d1e2dd0f701eff0b1dea509ddea",
-      "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
-      "sourceSha256": "c2e446b0e80f878d7d9d0c50f905bf40aa64e671f3647911846447c57322fd44",
-      "path": "dist/pack100/rp2040-rp2040-rpipico2-arch-riscv/WiFiNINA/2.1.1/4eb5501e/pack.tar.br",
-      "objectCount": 0,
-      "canaryOk": true
-    },
-    {
       "rank": 42,
       "name": "Adafruit ILI9341",
       "version": "1.7.1",
@@ -396,18 +384,6 @@
       "sourceSha256": "cd80a480ba688ba0fd66c70d37d8f40b16daa67d56e6c2236ee481241a2c2c39",
       "path": "dist/pack100/rp2040-rp2040-rpipico2-arch-riscv/SparkFun_BME280/2.0.11/4eb5501e/pack.tar.br",
       "objectCount": 1,
-      "canaryOk": true
-    },
-    {
-      "rank": 51,
-      "name": "WiFi",
-      "version": "1.2.7",
-      "bytes": 2118829,
-      "sha256": "00cbb669f6b16e6c231f4a6e050f3d8167718855c5e9be85f784629963bd1f10",
-      "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
-      "sourceSha256": "5f47cffc1076c4e1cad3706ca9acfdfd801dc1726b2d749f6d66008d775e85cc",
-      "path": "dist/pack100/rp2040-rp2040-rpipico2-arch-riscv/WiFi/1.2.7/4eb5501e/pack.tar.br",
-      "objectCount": 0,
       "canaryOk": true
     },
     {
@@ -805,6 +781,11 @@
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: OneWire.h, util/OneWire_direct_gpio.h, util/OneWire_direct_regtype.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/OneWire/util/OneWire_direct_gpio.h:429:23: error: 'GPIO_INPUT_VAL' was not declared in this scope"
     },
     {
+      "rank": 40,
+      "name": "WiFiNINA",
+      "reason": "Named build failure: canary header 'WiFi.h' compiled a different library (header collision); no objects for WiFiNINA were produced for rp2040:rp2040:rpipico2:arch=riscv"
+    },
+    {
       "rank": 41,
       "name": "WiFiEsp",
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: WiFiEsp.h, WiFiEspClient.h, WiFiEspServer.h, WiFiEspUdp.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp:47:1: error: no return statement in function returning non-void [-Werror=return-type]"
@@ -813,6 +794,11 @@
       "rank": 46,
       "name": "Adafruit VS1053 Library",
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: Adafruit_VS1053.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/SD/src/utility/Sd2PinMap.h:527:2: error: #error Architecture or board not supported."
+    },
+    {
+      "rank": 51,
+      "name": "WiFi",
+      "reason": "Named build failure: canary header 'WiFiClient.h' compiled a different library (header collision); no objects for WiFi were produced for rp2040:rp2040:rpipico2:arch=riscv"
     },
     {
       "rank": 53,
@@ -850,6 +836,6 @@
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: Encoder.h, utility/direct_pin_read.h, utility/interrupt_config.h, utility/interrupt_pins.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\""
     }
   ],
-  "totalPackedBytes": 18751190,
+  "totalPackedBytes": 16600820,
   "cliVersion": "arduino-cli  Version: 1.5.1 Commit: 01f3d4f2b Date: 2026-06-05T10:22:17Z"
 }

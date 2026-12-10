@@ -87,8 +87,8 @@ for (const [key, ent] of Object.entries(ledger.entries)) {
   check(!!cls, `ledger entry ${key} has no FIXABLE classification row`);
   if (cls) check(cls.fix.sha256 === ent.sha256 && cls.fix.bytes === ent.bytes && cls.fix.flagsHash === ent.flagsHash, `ledger/classification disagreement for ${key}`);
 }
-check(classification.totals.namedFailures === 203, `classification total ${classification.totals.namedFailures}, expected 203`);
-check(classification.totals.fixedWithRealPacks === 18 && classification.totals.inherent === 185, `classification totals wrong: ${JSON.stringify(classification.totals)}`);
+check(classification.totals.namedFailures === 207, `classification total ${classification.totals.namedFailures}, expected 203`);
+check(classification.totals.fixedWithRealPacks === 18 && classification.totals.inherent === 189, `classification totals wrong: ${JSON.stringify(classification.totals)}`);
 
 const report = {
   schema: 1,
