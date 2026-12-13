@@ -27,25 +27,18 @@ const sha256File = (p) => crypto.createHash('sha256').update(fs.readFileSync(p))
 const resolvePack = (p) => (path.isAbsolute(p) ? p : path.resolve(LANE, p));
 
 const EXPECTED_FQBNS = [
-  'arduino:avr:uno',
-  'arduino:avr:nano:cpu=atmega328old',
-  'arduino:avr:mega:cpu=atmega2560',
-  'arduino:avr:leonardo',
-  'rp2040:rp2040:rpipico',
-  'rp2040:rp2040:rpipicow',
-  'rp2040:rp2040:rpipico2',
-  'rp2040:rp2040:rpipico2w',
-  'rp2040:rp2040:rpipico2:arch=riscv',
-  'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8',
-  'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE',
+  'arduino:avr:uno', 'arduino:avr:nano:cpu=atmega328old', 'arduino:avr:mega:cpu=atmega2560', 'arduino:avr:leonardo',
+  'rp2040:rp2040:rpipico', 'rp2040:rp2040:rpipicow', 'rp2040:rp2040:rpipico2', 'rp2040:rp2040:rpipico2w', 'rp2040:rp2040:rpipico2:arch=riscv',
+  'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8', 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE',
   'STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG',
-  'esp32:esp32:esp32',
-  'esp32:esp32:esp32s3',
-  'esp32:esp32:esp32c3',
-  'esp32:esp32:esp32c6',
+  'esp32:esp32:esp32', 'esp32:esp32:esp32s3', 'esp32:esp32:esp32c3', 'esp32:esp32:esp32c6',
+  'arduino:renesas_uno:minima', 'arduino:renesas_uno:unor4wifi',
+  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI',
+  'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE', 'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE',
+  'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX',
 ];
 const EXPECTED_ROWS_PER_FQBN = 100;
-const EXPECTED_PACKED = 1070; // canonical packed rows after PACKSPEC repair (WiFi-impostor + zero-object dispositions; see packs/mark-*.mjs)
+const EXPECTED_PACKED = 1552; // canonical packed rows after PACKSPEC repair (WiFi-impostor + zero-object dispositions; see packs/mark-*.mjs)
 
 /** Read meta.json / plan.json from a real brotli tar pack. */
 function packDocs(p) {

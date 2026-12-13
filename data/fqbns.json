@@ -5,9 +5,9 @@
   "note": "Evaluation registry only. No L2/ready claim. Browser downloads only the packs selected for the board the user picks; a 100-row manifest is not a 100-pack download.",
   "canonicalLibraryManifest": "data/top-100-libraries.json",
   "canonicalLibraryCount": 100,
-  "fqbnCount": 16,
-  "totalLibraryRows": 1600,
-  "totalPackedRows": 1070,
+  "fqbnCount": 22,
+  "totalLibraryRows": 2200,
+  "totalPackedRows": 1552,
   "fqbns": [
     {
       "fqbn": "arduino:avr:uno",
@@ -423,8 +423,8 @@
       },
       "libraryManifest": "data/fqbns/stm32-disco-disco-f407vg/libraries.json",
       "libraryManifestCounts": {
-        "packed": 0,
-        "installable-not-packed": 82,
+        "packed": 63,
+        "installable-not-packed": 19,
         "not-applicable-to-family": 18
       },
       "libraryFlagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
@@ -562,8 +562,206 @@
         "not-applicable-to-family": 1
       },
       "libraryManifestTotalRows": 139
+    },
+    {
+      "fqbn": "arduino:renesas_uno:minima",
+      "slug": "arduino-renesas-uno-minima",
+      "family": "renesas",
+      "board": "MINIMA (Uno R4 Minima)",
+      "coreVersion": "1.6.0",
+      "noCorePackReason": null,
+      "support": {
+        "firmwareSupported": true,
+        "simulatorSupported": null,
+        "evidence": "packs/renesas-minima-pack-report.json"
+      },
+      "corePack": {
+        "path": "dist/packs/cores/renesas_uno/1.6.0/arduino-renesas-uno-minima/34390aa7293e/pack.tar.br",
+        "repoPath": "dist/packs/cores/renesas_uno/1.6.0/arduino-renesas-uno-minima/34390aa7293e/pack.tar.br",
+        "bytes": 5691913,
+        "sha256": "d1a1e2a78082b48eccfd0e977f45f8035e25187916c5aa2214c73b3f2643e783",
+        "flagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04"
+      },
+      "libraryManifest": "data/fqbns/arduino-renesas-uno-minima/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 69,
+        "installable-not-packed": 31,
+        "not-applicable-to-family": 0
+      },
+      "libraryFlagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
+      "libraryManifestTotalRows": 122,
+      "libraryManifestExtensionCounts": {
+        "packed": 17,
+        "installable-not-packed": 4,
+        "not-applicable-to-family": 1
+      }
+    },
+    {
+      "fqbn": "arduino:renesas_uno:unor4wifi",
+      "slug": "arduino-renesas-uno-unor4wifi",
+      "family": "renesas",
+      "board": "UNOWIFIR4 (Uno R4 WiFi)",
+      "coreVersion": "1.6.0",
+      "noCorePackReason": null,
+      "support": {
+        "firmwareSupported": true,
+        "simulatorSupported": null,
+        "evidence": "packs/renesas-unowifir4-pack-report.json"
+      },
+      "corePack": {
+        "path": "dist/packs/cores/renesas_uno/1.6.0/arduino-renesas-uno-unor4wifi/beebe5bdb921/pack.tar.br",
+        "repoPath": "dist/packs/cores/renesas_uno/1.6.0/arduino-renesas-uno-unor4wifi/beebe5bdb921/pack.tar.br",
+        "bytes": 5671580,
+        "sha256": "bef42d5f77d995223424b5548978ab6c7b50e6489c3111acb25c1291209a724b",
+        "flagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4"
+      },
+      "libraryManifest": "data/fqbns/arduino-renesas-uno-unor4wifi/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 70,
+        "installable-not-packed": 30,
+        "not-applicable-to-family": 0
+      },
+      "libraryFlagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
+      "libraryManifestTotalRows": 122,
+      "libraryManifestExtensionCounts": {
+        "packed": 21,
+        "installable-not-packed": 1,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI",
+      "slug": "stm32-nucleo144-nucleo-f429zi",
+      "family": "stm32",
+      "board": "NUCLEO_F429ZI (Nucleo_144)",
+      "coreVersion": "2.12.0",
+      "noCorePackReason": null,
+      "support": {
+        "firmwareSupported": true,
+        "simulatorSupported": null,
+        "evidence": "packs/f429-pack-report.json"
+      },
+      "corePack": {
+        "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI/815cf0e8cd58/pack.tar.br",
+        "repoPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI/815cf0e8cd58/pack.tar.br",
+        "bytes": 5203310,
+        "sha256": "9d3ad3e5f6a5dd542fec0635bdbec3212dca61c39dde16eb7371b621a3f65491",
+        "flagsHash": "815cf0e8cd58c71e9e8cf040aae8606b11de0ddc2d66128e45908f5aed94a88f"
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo144-nucleo-f429zi/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 70,
+        "installable-not-packed": 30,
+        "not-applicable-to-family": 0
+      },
+      "libraryFlagsHash": "815cf0e8cd58c71e9e8cf040aae8606b11de0ddc2d66128e45908f5aed94a88f",
+      "libraryManifestTotalRows": 100,
+      "libraryManifestExtensionCounts": {
+        "packed": 0,
+        "installable-not-packed": 0,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE",
+      "slug": "stm32-genf4-blackpill-f401ce",
+      "family": "stm32",
+      "board": "BLACKPILL_F401CE (GenF4)",
+      "coreVersion": "2.12.0",
+      "noCorePackReason": null,
+      "support": {
+        "firmwareSupported": true,
+        "simulatorSupported": null,
+        "evidence": "packs/blackpill_f401ce-pack-report.json"
+      },
+      "corePack": {
+        "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F401CE/a8a390fefc1d/pack.tar.br",
+        "repoPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F401CE/a8a390fefc1d/pack.tar.br",
+        "bytes": 2946017,
+        "sha256": "93997e615f75e7011fd5dd3aa9fce8c78cbbaeea19a524baed5a84efbc919231",
+        "flagsHash": "a8a390fefc1d7f2f000ecc0307f9441d340d3ff740031a09bf524015988a0a16"
+      },
+      "libraryManifest": "data/fqbns/stm32-genf4-blackpill-f401ce/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 70,
+        "installable-not-packed": 30,
+        "not-applicable-to-family": 0
+      },
+      "libraryFlagsHash": "a8a390fefc1d7f2f000ecc0307f9441d340d3ff740031a09bf524015988a0a16",
+      "libraryManifestTotalRows": 100,
+      "libraryManifestExtensionCounts": {
+        "packed": 0,
+        "installable-not-packed": 0,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE",
+      "slug": "stm32-genf4-blackpill-f411ce",
+      "family": "stm32",
+      "board": "BLACKPILL_F411CE (GenF4)",
+      "coreVersion": "2.12.0",
+      "noCorePackReason": null,
+      "support": {
+        "firmwareSupported": true,
+        "simulatorSupported": null,
+        "evidence": "packs/blackpill_f411ce-pack-report.json"
+      },
+      "corePack": {
+        "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F411CE/6f4b163d6e81/pack.tar.br",
+        "repoPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F411CE/6f4b163d6e81/pack.tar.br",
+        "bytes": 2944955,
+        "sha256": "d8e487f90cd28b861108b199fc64bfa664d5bd7000d799ccb77be33fd6b5ff7b",
+        "flagsHash": "6f4b163d6e8179edf589427a1b14c1d9f79e50c32f6848915692e059b88862be"
+      },
+      "libraryManifest": "data/fqbns/stm32-genf4-blackpill-f411ce/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 70,
+        "installable-not-packed": 30,
+        "not-applicable-to-family": 0
+      },
+      "libraryFlagsHash": "6f4b163d6e8179edf589427a1b14c1d9f79e50c32f6848915692e059b88862be",
+      "libraryManifestTotalRows": 100,
+      "libraryManifestExtensionCounts": {
+        "packed": 0,
+        "installable-not-packed": 0,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX",
+      "slug": "stm32-genf4-generic-f407vetx",
+      "family": "stm32",
+      "board": "GENERIC_F407VETX (GenF4)",
+      "coreVersion": "2.12.0",
+      "noCorePackReason": null,
+      "support": {
+        "firmwareSupported": true,
+        "simulatorSupported": null,
+        "evidence": "packs/generic_f407vetx-pack-report.json"
+      },
+      "corePack": {
+        "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F407VETX/cf5624054047/pack.tar.br",
+        "repoPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F407VETX/cf5624054047/pack.tar.br",
+        "bytes": 2967187,
+        "sha256": "af8a59851c7fa00cc57a20b1d5763fa59dd684c6c083f044ace52c0006f02f01",
+        "flagsHash": "cf5624054047a75e0549ee4d608fee3a51467fec19902933e5bb59109b3729ae"
+      },
+      "libraryManifest": "data/fqbns/stm32-genf4-generic-f407vetx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 70,
+        "installable-not-packed": 30,
+        "not-applicable-to-family": 0
+      },
+      "libraryFlagsHash": "cf5624054047a75e0549ee4d608fee3a51467fec19902933e5bb59109b3729ae",
+      "libraryManifestTotalRows": 100,
+      "libraryManifestExtensionCounts": {
+        "packed": 0,
+        "installable-not-packed": 0,
+        "not-applicable-to-family": 0
+      }
     }
   ],
-  "totalExtensionRows": 526,
+  "totalExtensionRows": 570,
   "count": 16
 }

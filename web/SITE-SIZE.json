@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-10T00:59:36.445Z",
+  "generatedAt": "2026-12-13T03:31:32.480Z",
   "test": "web/site-size.mjs",
   "ceilingMB": 1000,
-  "fileBytes": 977232796,
-  "files": 3180,
-  "directories": 4520,
-  "duEstimateMB": 958,
+  "fileBytes": 970505577,
+  "files": 4519,
+  "directories": 6075,
+  "duEstimateMB": 960,
   "packBytes": {
-    "brotli": 599980042,
-    "gzip": 867364157,
-    "packs": 1780
+    "brotli": 568886752,
+    "gzip": 852816592,
+    "packs": 2292
   },
   "unpublished": {
     "source": "web/pages-unpublished.json",
@@ -45,9 +45,45 @@
         "fqbn": "esp32:esp32:esp32c6",
         "bytes": 43264720,
         "gzip": 72382198
+      },
+      {
+        "key": "disco-f407vg",
+        "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+        "bytes": 5201346,
+        "gzip": 7421846
+      },
+      {
+        "key": "stm32-blackpill_f401ce",
+        "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE",
+        "bytes": 2946017,
+        "gzip": 7387694
+      },
+      {
+        "key": "stm32-blackpill_f411ce",
+        "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE",
+        "bytes": 2944955,
+        "gzip": 7388150
+      },
+      {
+        "key": "stm32-generic_f407vetx",
+        "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX",
+        "bytes": 2967187,
+        "gzip": 7427470
+      },
+      {
+        "key": "arduino-renesas-uno-minima",
+        "fqbn": "arduino:renesas_uno:minima",
+        "bytes": 5691913,
+        "gzip": 17430465
+      },
+      {
+        "key": "arduino-renesas-uno-unor4wifi",
+        "fqbn": "arduino:renesas_uno:unor4wifi",
+        "bytes": 5671580,
+        "gzip": 17396447
       }
     ],
-    "gzipBytes": 319467605
+    "gzipBytes": 383919677
   },
   "overByMB": 0,
   "largestPacks": [
@@ -77,16 +113,6 @@
       "gzip": 17327555
     },
     {
-      "dest": "packs/main/dist/packs/libs/esp32/esp32-esp32-esp32c6/FastLED/3.10.10/cb661e7bf54c/pack.tar.br",
-      "brotli": 14245780,
-      "gzip": 16613251
-    },
-    {
-      "dest": "packs/main/dist/packs/libs/esp32/esp32-esp32-esp32c3/FastLED/3.10.10/cb661e7bf54c/pack.tar.br",
-      "brotli": 14175637,
-      "gzip": 16531620
-    },
-    {
       "dest": "packs/main/dist/packs/family/rp2040/6.0.0/rp2040-family-full-08538b98/pack.tar.br",
       "brotli": 9381613,
       "gzip": 14603034
@@ -102,14 +128,24 @@
       "gzip": 13373296
     },
     {
-      "dest": "packs/main/dist/pack100/rp2040-rp2040-rpipicow/lvgl/9.6.0/eda4c591/pack.tar.br",
-      "brotli": 10367529,
-      "gzip": 12986742
+      "dest": "packs/core/arduino-renesas-uno-minima-pruned/pack.tar.br",
+      "brotli": 4751229,
+      "gzip": 13028982
     },
     {
-      "dest": "packs/main/dist/pack100/rp2040-rp2040-rpipico/lvgl/9.6.0/608479fd/pack.tar.br",
-      "brotli": 10367363,
-      "gzip": 12986705
+      "dest": "packs/core/arduino-renesas-uno-unor4wifi-pruned/pack.tar.br",
+      "brotli": 4724272,
+      "gzip": 13001827
+    },
+    {
+      "dest": "packs/main/dist/packs/family/rp2040/6.0.0/rp2040-family-pruned-0234787f/pack.tar.br",
+      "brotli": 7610025,
+      "gzip": 11861047
+    },
+    {
+      "dest": "gcc-fallback/pack/FastLED@3.10.10@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
+      "brotli": 9233067,
+      "gzip": 10775315
     }
   ],
   "failures": 0

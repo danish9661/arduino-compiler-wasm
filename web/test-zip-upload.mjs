@@ -101,7 +101,7 @@ try {
   await page.waitForSelector('#zip-file');
   // initFullUI binds the ZIP change handler near the end of its async init;
   // using the file input before boards load loses the change event (race).
-  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22, null, { timeout: 60000 });
   check('UI loads with honest provenance banner',
     /NOT our build/.test(await page.textContent('#banner')) && /no L2 verification/i.test(await page.textContent('#banner')),
     'no L2 / no ready claim');
@@ -200,7 +200,7 @@ try {
     for (const name of await caches.keys()) await caches.delete(name);
   });
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 15
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22
     && window.__fullSelectedFqbn && window.__fullLibraryRows?.length === 100,
   null, { timeout: 60000 });
   await setManifest(`zip:sha256:${fixtures.valid.sha256}\n`);

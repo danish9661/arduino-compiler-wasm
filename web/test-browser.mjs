@@ -89,7 +89,7 @@ try {
   page.on('pageerror', (e) => pageErrors.push(e.message));
 
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22, null, { timeout: 60000 });
   const banner = await page.textContent('#banner');
   check('UI loads with honest provenance banner',
     /NOT our build/.test(banner) && /no L2 verification/i.test(banner),

@@ -83,6 +83,9 @@ jobs:
           #     serve them, and Pages builds naming U8G2 fail by name.
           #   AVR U8g2 x4 boards - same Pages-only omission (the Dec-09
           #     relayout restored full nested trees, +~9 MB over the guard).
+          #   STM32 U8g2 x7 boards, RP2040 lvgl, ESP32 FastLED x4 - Pages-only
+          #     omissions for the 7 new boards' packs (Dec-12 add-board batch
+          #     pushed the model ~215 MB over; named failures instead of 404s).
           # 311 manifest rows reference the real GCC library packs under
           # eval/pack100; they were never published, causing 404s on Pages.
           # Copied BEFORE the trims below so the AVR U8g2 omissions apply.
@@ -105,7 +108,22 @@ jobs:
                  site/packs/main/eval/pack100/packs/arduino-avr-uno/U8g2@2.36.19@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03 \
                  site/packs/main/eval/pack100/packs/arduino-avr-nano-cpu-atmega328old/U8g2@2.36.19@avr@7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8 \
                  site/packs/main/eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/U8g2@2.36.19@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110 \
-                 site/packs/main/eval/pack100/packs/arduino-avr-leonardo/U8g2@2.36.19@avr@5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284
+                 site/packs/main/eval/pack100/packs/arduino-avr-leonardo/U8g2@2.36.19@avr@5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284 \
+                 site/packs/main/dist/packs100/stm32/stm32-disco-disco-f407vg/u8g2 \
+                 site/packs/main/dist/packs100/stm32/stm32-genf1-bluepill-f103c8/u8g2 \
+                 site/packs/main/dist/packs100/stm32/stm32-genf4-blackpill-f401ce/u8g2 \
+                 site/packs/main/dist/packs100/stm32/stm32-genf4-blackpill-f411ce/u8g2 \
+                 site/packs/main/dist/packs100/stm32/stm32-genf4-generic-f407vetx/u8g2 \
+                 site/packs/main/dist/packs100/stm32/stm32-nucleo144-nucleo-f429zi/u8g2 \
+                 site/packs/main/dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/u8g2 \
+                 site/packs/main/dist/pack100/rp2040-rp2040-rpipico/lvgl \
+                 site/packs/main/dist/pack100/rp2040-rp2040-rpipicow/lvgl \
+                 site/packs/main/dist/pack100/rp2040-rp2040-rpipico2/lvgl \
+                 site/packs/main/dist/pack100/rp2040-rp2040-rpipico2w/lvgl \
+                 site/packs/main/dist/packs/libs/esp32/esp32-esp32-esp32/FastLED \
+                 site/packs/main/dist/packs/libs/esp32/esp32-esp32-esp32s3/FastLED \
+                 site/packs/main/dist/packs/libs/esp32/esp32-esp32-esp32c3/FastLED \
+                 site/packs/main/dist/packs/libs/esp32/esp32-esp32-esp32c6/FastLED
           find site/packs/main/dist/library-store -name '*.tar.br' -delete 2>/dev/null || true
           cp -R web/assets/esp32/. site/packs/esp32/
           echo '::endgroup::'

@@ -106,7 +106,7 @@ try {
   page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', e => pageErrors.push(e.message));
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 15 && window.__fullSelectedLibs !== null,
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22 && window.__fullSelectedLibs !== null,
     null, { timeout: 120000 });
   for (const c of CASES) {
     await selectBoard(page, c.fqbn);

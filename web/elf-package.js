@@ -213,7 +213,8 @@ export function uf2Image(elf, { familyId = 0xe48bff56, boot2 = null, flashBase =
 /** Dispatch by family. Never emits from a failed/empty ELF. */
 export function packageELF(bytes, family, opts = {}) {
   const elf = parseELF(bytes);
-  if (family === 'avr' || family === 'stm32') {
+  if (family === 'avr' || family === 'stm32' || family === 'renesas') {
+    // Renesas RA4M1: code flash at 0x00000000, SRAM at 0x20000000 -> .bin.
     const ramBase = family === 'avr' ? 0x800000 : 0x20000000;
     const flashBase = family === 'stm32' ? 0x08000000 : 0;
     const secs = flashSections(elf, { ramBase, flashBase });

@@ -64,6 +64,46 @@ const FQBNS = [
     expectedFlagsHash: '7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7',
     sourceDoc: 'docs/stm32-top50-store.md (library store flagsHash)',
   },
+  {
+    slug: 'stm32-disco-disco-f407vg',
+    fqbn: 'STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/disco407/build/harvest/plan.json',
+    expectedFlagsHash: '887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d',
+    sourceDoc: 'DISCO_F407VG core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-nucleo144-nucleo-f429zi',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/f429/build/harvest/plan.json',
+    expectedFlagsHash: '815cf0e8cd58c71e9e8cf040aae8606b11de0ddc2d66128e45908f5aed94a88f',
+    sourceDoc: 'NUCLEO_F429ZI core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf4-blackpill-f401ce',
+    fqbn: 'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/blackpill-f401ce/build/harvest/plan.json',
+    expectedFlagsHash: 'a8a390fefc1d7f2f000ecc0307f9441d340d3ff740031a09bf524015988a0a16',
+    sourceDoc: 'BLACKPILL_F401CE core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf4-blackpill-f411ce',
+    fqbn: 'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/blackpill-f411ce/build/harvest/plan.json',
+    expectedFlagsHash: '6f4b163d6e8179edf589427a1b14c1d9f79e50c32f6848915692e059b88862be',
+    sourceDoc: 'BLACKPILL_F411CE core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf4-generic-f407vetx',
+    fqbn: 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic-f407vetx/build/harvest/plan.json',
+    expectedFlagsHash: 'cf5624054047a75e0549ee4d608fee3a51467fec19902933e5bb59109b3729ae',
+    sourceDoc: 'GENERIC_F407VETX core pack plan.json (flagsHash)',
+  },
 ];
 
 // Header hints where the file name does not match the library name. Extra

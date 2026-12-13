@@ -99,7 +99,7 @@ try {
 
   // --- sequential baseline (?tuPool=0) ---
   await page.goto(BASE + '?tuPool=0', { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 180000 });
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22, null, { timeout: 180000 });
   await selectPico(page);
   await page.evaluate((tabs) => window.__fullSetTabs(tabs, 'main.ino'), tabs6());
   const seq = await runBuild(page);
@@ -116,7 +116,7 @@ try {
   // object cache, so pool dispatch sees all TUs uncached (persistent
   // entries are never consulted by pool dispatch) ---
   await page.goto(BASE + '?tuPool=3', { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 180000 });
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22, null, { timeout: 180000 });
   await selectPico(page);
   await page.evaluate((tabs) => window.__fullSetTabs(tabs, 'main.ino'), tabs6(-1, '', 'q'));
   const par = await runBuild(page);
@@ -162,7 +162,7 @@ try {
   // --- failure fixture: TU #2 broken, pool on (reload + padChar 'q' so no
   // TU can hit the object cache and mask canonical step names) ---
   await page.goto(BASE + '?tuPool=3', { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 180000 });
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22, null, { timeout: 180000 });
   await selectPico(page);
   await page.evaluate((tabs) => window.__fullSetTabs(tabs, 'main.ino'), tabs6(2, '', 'r'));
   const fail = await runBuild(page);
@@ -178,7 +178,7 @@ try {
   // --- kill fixture: pool killed at init -> sequential fallback (reload +
   // padChar 'r'; comment padding never reaches the object, ELF must match) ---
   await page.goto(BASE + '?tuPool=3', { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 180000 });
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22, null, { timeout: 180000 });
   await selectPico(page);
   await page.evaluate(() => { window.__fullTuPoolKill = true; });
   await page.evaluate((tabs) => window.__fullSetTabs(tabs, 'main.ino'), tabs6(-1, '', 's'));

@@ -88,7 +88,7 @@ try {
   page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', e => pageErrors.push(e.message));
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22, null, { timeout: 60000 });
   const banner = await page.textContent('#banner');
   check('honest banner', /NOT our build/.test(banner) && /no engine run/.test(banner) && /no L2/.test(banner));
   await page.selectOption('#fqbn', 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8');
@@ -149,6 +149,22 @@ try {
     && r.result.artifact.sha256 !== timing.warm.result.artifact.sha256
     && wasmRequests.length === beforeWasm && packRequests.length === beforePack,
     `${r.result.totalMs} ms worker / ${r.wallMs} ms wall · sha ${r.result.artifact?.sha256?.slice(0, 12)}…`);
+  // New STM32 boards (Dec-12 batch): blink builds through stmBuild.
+  for (const fqbn of [
+    'STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG',
+    'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI',
+    'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE',
+    'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE',
+    'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX',
+  ]) {
+    await page.selectOption('#fqbn', fqbn);
+    await page.waitForFunction((f) => window.__fullSelectedFqbn === f, fqbn, { timeout: 180000 });
+    await page.waitForFunction(() => (window.__fullLibraryRows?.length ?? 0) > 0, null, { timeout: 180000 });
+    await page.fill('#source', '#include <Arduino.h>\nvoid setup(){ Serial.begin(115200); }\nvoid loop(){}\n');
+    const rb = await runBuild(page, 99);
+    check(`${fqbn}: blink builds in browser`, rb.result.ok === true,
+      `ok=${rb.result.ok} err=${rb.result.error?.message ?? ''} art=${rb.result.artifact?.name ?? ''}`);
+  }
   await page.screenshot({ path: SHOT, fullPage: true });
   check('screenshot saved', fs.existsSync(SHOT) && fs.statSync(SHOT).size > 10000, SHOT);
 

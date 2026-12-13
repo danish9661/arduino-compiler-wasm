@@ -22,13 +22,13 @@ const overlay = readJSON('web/board-runtime.json');
 const policy = readJSON('data/core-libraries.json');
 const catalog = readJSON('libraries/index.json');
 
-test('real data: 16 boards with unique FQBNs and honest pack status', () => {
+test('real data: 22 boards with unique FQBNs and honest pack status', () => {
   const engine = createEngine({ registry, overlay, policy, catalog });
   const boards = engine.boards();
-  assert.equal(boards.length, 16);
-  assert.equal(new Set(boards.map((b) => b.fqbn)).size, 16);
+  assert.equal(boards.length, 22);
+  assert.equal(new Set(boards.map((b) => b.fqbn)).size, 22);
   assert.equal(boards.every((b) => b.status === 'pack' || b.status === 'firmware-only'), true);
-  assert.equal(boards.filter((b) => b.status === 'pack').length, 16);
+  assert.equal(boards.filter((b) => b.status === 'pack').length, 22);
   assert.equal(boards.every((b) => b.packs.some((p) => p.kind === 'core')), true);
   for (const board of boards) {
     assert.ok(board.libraryManifest, `${board.fqbn} has a manifest`);
@@ -36,10 +36,10 @@ test('real data: 16 boards with unique FQBNs and honest pack status', () => {
   }
 });
 
-test('real data: catalog exposes 1514 packed rows in rank order', () => {
+test('real data: catalog exposes 2034 packed rows in rank order', () => {
   const engine = createEngine({ registry, overlay, policy, catalog });
-  assert.equal(engine.libraries.stats().entries, 1514);
-  assert.equal(engine.libraries.list().length, 1514);
+  assert.equal(engine.libraries.stats().entries, 2034);
+  assert.equal(engine.libraries.list().length, 2034);
   for (const board of engine.boards()) {
     const rows = engine.libraries.rowsFor(board.fqbn);
     const manifest = readJSON(board.libraryManifest);

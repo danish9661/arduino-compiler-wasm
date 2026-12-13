@@ -101,6 +101,9 @@ function coreKeyForDir(dir) {
   if (dir.endsWith('NUCLEO_F411RE')) return 'stm32-f411';
   if (dir.endsWith('NUCLEO_F401RE')) return 'stm32-f401re';
   if (dir.endsWith('NUCLEO_F429ZI')) return 'stm32-f429zi';
+  if (dir.startsWith('STMicroelectronics-stm32-Disco-')) return 'disco-f407vg';
+  const genf4 = /GenF4-pnum=([A-Za-z0-9_]+)/.exec(dir);
+  if (genf4) return `stm32-${genf4[1].toLowerCase()}`;
   if (dir.startsWith('arduino-avr-')) {
     return `avr-${dir.slice('arduino-avr-'.length).replace(/-cpu-.*$/, '')}`;
   }
@@ -265,6 +268,15 @@ const RP = [
 const STM = [
   ['STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8', 'STM32F1 Blue Pill', 'f1', 'stm32', 'stm32-f1'],
   ['STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE', 'STM32F411 Nucleo-64', 'f411', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG', 'STM32F407VG Discovery', 'disco407', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI', 'STM32F429ZI Nucleo-144', 'f429zi', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE', 'STM32F401CE BlackPill', 'blackpill-f401ce', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE', 'STM32F411CE BlackPill', 'blackpill-f411ce', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX', 'STM32F407VE Generic', 'generic-f407vetx', 'stm32', 'stm32-canary'],
+];
+const RENESAS = [
+  ['arduino:renesas_uno:minima', 'Arduino Uno R4 Minima', 'minima', 'generic-renesas', 'renesas-blink'],
+  ['arduino:renesas_uno:unor4wifi', 'Arduino Uno R4 WiFi', 'unor4wifi', 'generic-renesas', 'renesas-blink'],
 ];
 const ESP = [
   ['esp32:esp32:esp32', 'ESP32 (Xtensa classic)', 'classic', 'esp32', 'esp32-canary'],
@@ -298,11 +310,12 @@ function espAssets(board) {
 }
 
 const boards = [];
-for (const [fqbn, label, board, mode, demo] of [...AVR, ...RP, ...STM, ...ESP]) {
+for (const [fqbn, label, board, mode, demo] of [...AVR, ...RP, ...STM, ...ESP, ...RENESAS]) {
   const found = packsByFqbn.get(fqbn) ?? {};
   const core = found.core ?? null;
   const pruned = found.pruned ?? null;
   const family = fqbn.startsWith('STMicroelectronics:stm32:') ? 'stm32'
+    : fqbn.startsWith('arduino:renesas_uno:') ? 'renesas'
     : fqbn.startsWith('arduino:') ? 'avr'
       : fqbn.startsWith('rp2040:') ? 'rp2040' : 'esp32';
   const status = core ? 'pack' : 'firmware-only';
@@ -367,6 +380,19 @@ for (const b of boards) {
       const r = /^rpipico2\.upload\.maximum_ramsize=(\d+)/m.exec(text)
         ?? /^rpipico2\.menu\.flash\.4194304_0\.upload\.maximum_ramsize=(\d+)/m.exec(text);
       if (m) b.limits = { flash: Number(m[1]), ram: r ? Number(r[1]) : null, source: rel(file) };
+    }
+  }
+  if (b.fqbn.startsWith('arduino:renesas_uno:')) {
+    const file = '/home/danish1075/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/boards.txt';
+    if (fs.existsSync(file)) {
+      const text = fs.readFileSync(file, 'utf8');
+      const get = (k) => {
+        const m = new RegExp(`^${k.replace(/\./g, '\\.')}=([0-9]+)`, 'm').exec(text);
+        return m ? Number(m[1]) : null;
+      };
+      const flash = get(`${b.board}.upload.maximum_size`);
+      const ram = get(`${b.board}.upload.maximum_data_size`);
+      if (flash) b.limits = { flash, ram, source: rel(file) };
     }
   }
 }
@@ -474,6 +500,11 @@ const DEMOS = {
     label: 'STM32F411 · Blink + Serial canary',
     source: text(path.join(EVAL, 'm0/stm32/sketch/sketch.ino')),
     from: 'eval/m0/stm32/sketch/sketch.ino',
+  },
+  'renesas-blink': {
+    label: 'Uno R4 · Blink canary',
+    source: '#include <Arduino.h>\nvoid setup(){pinMode(LED_BUILTIN,OUTPUT);}\nvoid loop(){digitalWrite(LED_BUILTIN,!digitalRead(LED_BUILTIN));delay(500);}\n',
+    from: 'inline Uno R4 blink (LED_BUILTIN on both variants)',
   },
   'esp32-canary': {
     label: 'ESP32 · self-contained canary',

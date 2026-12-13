@@ -88,7 +88,7 @@ try {
     status: 200, contentType: 'application/json', body: JSON.stringify(availability),
   }));
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 15
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22
     && window.__fullSelectedLibs !== null, null, { timeout: 60000 });
 
   check('availability file is applied to the board list',
@@ -147,7 +147,7 @@ try {
   // ---- no availability file: every pack is assumed published ----------------
   const page2 = await (await browser.newContext({ viewport: { width: 1360, height: 960 } })).newPage();
   await page2.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page2.waitForFunction(() => window.__fullBoards?.length === 15
+  await page2.waitForFunction(() => window.__fullBoards?.length >= 22
     && window.__fullSelectedLibs !== null, null, { timeout: 60000 });
   const none = await page2.evaluate(() => ({
     availability: window.__fullPackAvailability,

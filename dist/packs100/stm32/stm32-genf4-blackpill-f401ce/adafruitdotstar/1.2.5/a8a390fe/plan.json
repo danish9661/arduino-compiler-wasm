@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "lib",
+  "name": "Adafruit DotStar",
+  "version": "1.2.5",
+  "family": "stm32",
+  "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE",
+  "coreVersion": "2.12.0",
+  "flagsHash": "a8a390fefc1d7f2f000ecc0307f9441d340d3ff740031a09bf524015988a0a16",
+  "abiFlags": [
+    "-mcpu=cortex-m4",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32F4xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_BLACKPILL_F401CE",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"BLACKPILL_F401CE\"",
+    "-DVARIANT_H=\"variant_BLACKPILL_F401Cx.h\"",
+    "-DSTM32F401xE",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "includes": [
+    "include/1",
+    "include/2",
+    "include/3",
+    "include/4",
+    "include/5",
+    "include/6",
+    "include/7",
+    "include/8",
+    "include/9",
+    "include/10",
+    "include/11",
+    "include/12",
+    "include/13",
+    "include/14",
+    "include/15",
+    "include/16",
+    "include/17",
+    "include/18",
+    "include/19",
+    "include/20",
+    "include/21",
+    "include/22",
+    "include/23"
+  ],
+  "source": [
+    "Adafruit_DotStar.cpp"
+  ],
+  "objects": [
+    "obj/Adafruit DotStar/Adafruit_DotStar.cpp.o"
+  ],
+  "artifacts": {
+    "headers": "include/Adafruit DotStar",
+    "objects": [
+      "obj/Adafruit DotStar/Adafruit_DotStar.cpp.o"
+    ]
+  },
+  "steps": [
+    {
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++",
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ]
+    }
+  ],
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE; headers copied verbatim from the pinned, unmodified library source.",
+    "ABI flags/defines read from BLACKPILL_F401CE core pack plan.json (flagsHash); flagsHash recomputed from the canonical serializer, never hand-added."
+  ]
+}

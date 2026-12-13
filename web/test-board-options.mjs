@@ -68,7 +68,7 @@ try {
   }
   const manifest = await (await fetch(BASE + 'board-options.json')).json();
   check('board-options.json covers all 15 FQBNs',
-    manifest.boards.length === 15 && manifest.boards.every((b) => b.menus.length >= 3),
+    manifest.boards.length === 22 && manifest.boards.every((b) => b.menus.length >= 3),
     `${manifest.boards.length} boards`);
 
   const byFqbn = (f) => manifest.boards.find((b) => b.fqbn === f);
@@ -117,7 +117,7 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', (e) => pageErrors.push(e.message));
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22, null, { timeout: 60000 });
 
   // --- UI dropdowns per family ------------------------------------------------
   for (const [fqbn, count] of [
@@ -193,7 +193,7 @@ try {
   // Let the async FQBN/example state settle before starting the next build;
   // after a named refusal the result panel can still be finishing its render.
   await page.waitForFunction(() => !document.getElementById('build-firmware').disabled
-    && window.__fullBoards?.length === 15, null, { timeout: 30000 });
+    && window.__fullBoards?.length >= 22, null, { timeout: 30000 });
   await sleep(400);
   const flashMenu = menu('rp2040:rp2040:rpipico', 'flash');
   const other = flashMenu.options.find((o) => o.value !== '2097152_0' && o.planInputs.length > 0);

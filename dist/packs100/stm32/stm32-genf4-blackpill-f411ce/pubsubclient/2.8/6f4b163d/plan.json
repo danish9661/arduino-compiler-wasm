@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "lib",
+  "name": "PubSubClient",
+  "version": "2.8",
+  "family": "stm32",
+  "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE",
+  "coreVersion": "2.12.0",
+  "flagsHash": "6f4b163d6e8179edf589427a1b14c1d9f79e50c32f6848915692e059b88862be",
+  "abiFlags": [
+    "-mcpu=cortex-m4",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32F4xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_BLACKPILL_F411CE",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"BLACKPILL_F411CE\"",
+    "-DVARIANT_H=\"variant_BLACKPILL_F411CE.h\"",
+    "-DSTM32F411xE",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "includes": [
+    "include/1",
+    "include/2",
+    "include/3",
+    "include/4",
+    "include/5",
+    "include/6",
+    "include/7",
+    "include/8",
+    "include/9",
+    "include/10",
+    "include/11",
+    "include/12",
+    "include/13",
+    "include/14",
+    "include/15",
+    "include/16",
+    "include/17",
+    "include/18",
+    "include/19",
+    "include/20",
+    "include/21",
+    "include/22",
+    "include/23"
+  ],
+  "source": [
+    "src/PubSubClient.cpp"
+  ],
+  "objects": [
+    "obj/PubSubClient/src/PubSubClient.cpp.o"
+  ],
+  "artifacts": {
+    "headers": "include/PubSubClient",
+    "objects": [
+      "obj/PubSubClient/src/PubSubClient.cpp.o"
+    ]
+  },
+  "steps": [
+    {
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++",
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ]
+    }
+  ],
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE; headers copied verbatim from the pinned, unmodified library source.",
+    "ABI flags/defines read from BLACKPILL_F411CE core pack plan.json (flagsHash); flagsHash recomputed from the canonical serializer, never hand-added."
+  ]
+}

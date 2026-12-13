@@ -10,7 +10,7 @@ artifact. Execution evidence is a separate, later step.
 ## 1. FQBN registry → board selection
 
 `data/fqbns.json` is an **evaluation registry**, not a download manifest. It lists
-**15 FQBNs** and maps each one to:
+**22 FQBNs** and maps each one to:
 
 - the family (`avr`, `rp2040`, `stm32`, `esp32`), board label and core version;
 - a hash-pinned core pack (`repoPath`, `bytes`, `sha256`, `flagsHash`);
@@ -32,8 +32,8 @@ L2 or `ready` evidence.
   status, never silently dropped);
 - `not-applicable-to-family` — the library does not apply to this board family.
 
-Totals from the registry: **1,500 canonical rows** (15 × 100), plus **526 extension rows**
-across ESP32, RP2040, and STM32 (**1,514 total packed entries** in `libraries/index.json`).
+Totals from the registry: **2,200 canonical rows** (22 × 100), plus **570 extension rows**
+across ESP32, RP2040, and STM32 (**2,034 total packed entries** in `libraries/index.json`).
 The browser UI shows these rows; selecting a library mounts that library's pinned pack into the build.
 
 ### Family extensions (Core-bundled & Wireless / HID)
@@ -286,7 +286,7 @@ failed compile.
   - **ESP32 (`ESP-IDF`):** Accepts `void app_main(void)` ahead of `/obj/core.a`, giving direct access to ESP-IDF's own component libraries (`freertos/*`, `driver/*`, `esp_wifi.h`, `esp_http_client.h`, `nvs_flash.h`, `esp_log.h`, `mbedtls/*`, `lwip/*`).
   - **STM32 (`CMSIS / HAL`):** Accepts `int main(void)` directly against ST CMSIS / STM32Cube HAL inside the STM32 core pack.
   - Packed `dist/pack100/` libraries and uploaded `.zip` libraries can still be linked in SDK mode.
-- **PlatformIO (`platformio.ini`) support:** `web/platformio.js` (`parsePlatformioIni`, `resolvePlatformioProject`) maps `[env]` / `[env:*]` settings (`extends`, `board`, `framework = arduino | espidf | picosdk | stm32cube`, `build_flags`, `build_unflags`, `lib_deps`, `lib_ignore`, `board_build.filesystem`, `board_build.partitions`, `board_build.f_cpu`, `board_build.flash_mode`, `board_build.f_flash`, `board_upload.flash_size`, `monitor_speed`, `upload_speed`), `data/` filesystem firmware files, and nested `src/` / `include/` files to our 15 FQBNs, Arduino/SDK mode, board options, and packed library names. Custom Python `extra_scripts` are skipped with a warning, and non-packed frameworks (`zephyr`, `mbed`) are refused with `E_PIO_UNSUPPORTED_FRAMEWORK`.
+- **PlatformIO (`platformio.ini`) support:** `web/platformio.js` (`parsePlatformioIni`, `resolvePlatformioProject`) maps `[env]` / `[env:*]` settings (`extends`, `board`, `framework = arduino | espidf | picosdk | stm32cube`, `build_flags`, `build_unflags`, `lib_deps`, `lib_ignore`, `board_build.filesystem`, `board_build.partitions`, `board_build.f_cpu`, `board_build.flash_mode`, `board_build.f_flash`, `board_upload.flash_size`, `monitor_speed`, `upload_speed`), `data/` filesystem firmware files, and nested `src/` / `include/` files to our registered FQBNs, Arduino/SDK mode, board options, and packed library names. Custom Python `extra_scripts` are skipped with a warning, and non-packed frameworks (`zephyr`, `mbed`) are refused with `E_PIO_UNSUPPORTED_FRAMEWORK`.
 - **`.ino` preprocessor parity & nested paths:** `web/preprocess.js` supports multi-line function signatures, default arguments, `#if`/`#ifdef`/`#endif`-guarded prototypes, `.S`/`.s` assembly tabs (with AVR operand pre-checks in `web/asm-check.js`), and relative subdirectory tab paths (e.g. `src/motor.cpp`, `src/motor.h`).
 - **Per-file `.o` caching & clickable diagnostics:** `web/full-worker.js` persists compiled user `.o` objects across reloads in the browser Cache API (`openhw-user-obj-v1`) and attaches structured `diagnostics` (`web/diagnostics.js`) so the UI can jump directly to `file:line:col`.
 

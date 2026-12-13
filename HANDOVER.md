@@ -20,7 +20,7 @@ This document is the complete technical handover for the next agent or maintaine
 
 ---
 
-## 2. Current Board & Library Coverage (15 FQBNs)
+## 2. Current Board & Library Coverage (22 FQBNs)
 
 Registry: [data/fqbns.json](data/fqbns.json) | Unified catalog: [libraries/index.json](libraries/index.json) | Docs: [docs/DEVICE-MATRIX.md](docs/DEVICE-MATRIX.md)
 
@@ -28,11 +28,12 @@ Registry: [data/fqbns.json](data/fqbns.json) | Unified catalog: [libraries/index
 |---|---|---|
 | **AVR** | Arduino AVR Core `1.8.8` + `avr-libc` | `arduino:avr:uno`, `arduino:avr:nano:cpu=atmega328old`, `arduino:avr:mega:cpu=atmega2560`, `arduino:avr:leonardo` |
 | **RP2040 / RP2350** | `arduino-pico` `6.0.0` (on Pico-SDK) | `rp2040:rp2040:rpipico`, `rp2040:rp2040:rpipicow` (BLE `ipbtstack=ipv4btcble`), `rp2040:rp2040:rpipico2`, `rp2040:rp2040:rpipico2w`, `rp2040:rp2040:rpipico2:arch=riscv` |
-| **STM32** | `Arduino_Core_STM32` `2.12.0` (CMSIS + HAL) | `STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8`, `STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE` |
+| **STM32** | `Arduino_Core_STM32` `2.12.0` (CMSIS + HAL) | `STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8`, `STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE`, `STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG`, `STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI`, `STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE`, `STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE`, `STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX` |
+| **Renesas Uno R4** | `arduino:renesas_uno` `1.6.0` (RA4M1 + FSP; WiFi board adds ESP32-S3 module libs) | `arduino:renesas_uno:minima`, `arduino:renesas_uno:unor4wifi` |
 | **ESP32** | `arduino-esp32` `3.3.10` (on ESP-IDF) | `esp32:esp32:esp32`, `esp32:esp32:esp32s3`, `esp32:esp32:esp32c3`, `esp32:esp32:esp32c6` |
 
-- **Canonical library rows:** **1,500** (`15 × 100` in `data/fqbns/<slug>/libraries.json`)
-- **Core-bundled & wireless/HID extension rows:** **526** across ESP32 (including `WiFi`, `BLE`, `USB`, `NimBLE-Arduino`, and all core-bundled IDF libraries), RP2040 (`WiFi`, `BLE`, `KeyboardBLE`, `MouseBLE`, `Keyboard`, `Mouse`, and core-bundled libs), and STM32 (`EEPROM`, `SPI`, `Wire`, `SoftwareSerial`, `IWatchdog`, etc.)
+- **Canonical library rows:** **2,200** (`22 × 100` in `data/fqbns/<slug>/libraries.json`)
+- **Core-bundled & wireless/HID extension rows:** **570** across ESP32 (including `WiFi`, `BLE`, `USB`, `NimBLE-Arduino`, and all core-bundled IDF libraries), RP2040 (`WiFi`, `BLE`, `KeyboardBLE`, `MouseBLE`, `Keyboard`, `Mouse`, and core-bundled libs), and STM32 (`EEPROM`, `SPI`, `Wire`, `SoftwareSerial`, `IWatchdog`, etc.)
 - **Total packed entries in `libraries/index.json`:** **1,514** (`pack.tar.br` archives with `meta.json`, `plan.json`, `include/**`, `obj/**`)
 
 ---
@@ -142,6 +143,40 @@ the per-FQBN manifests; every packed row now has objects > 0 or an explicit
   repointed from a deleted worktree to identical in-repo files
   (127 rows, sha-verified).
 
+### Dec 12–13, 2026 new boards: Uno R4 (+WiFi) and five STM32 F4 boards
+
+Registry **15 → 22 FQBNs**; canonical rows **1500 → 2200**, packed rows
+**1070 → 1552**, extension rows **526 → 570**, catalog entries **1514 → 2034**.
+
+- **Uno R4 Minima + Uno R4 WiFi** (`arduino:renesas_uno:minima` /
+  `arduino:renesas_uno:unor4wifi`, core 1.6.0): new dedicated harvester
+  `packs/build-core-renesas.mjs` (FSP include layout preserved verbatim —
+  generated headers use tree-relative includes; libstdc++ multilib headers
+  copied unfiltered; sysroot search order C++-before-C; crt objects added
+  explicitly; linker `INCLUDE` inlined for ld.lld). Browser builds route
+  through generic `planBuild` (`generic-renesas` mode; directObjects now
+  honoured for every planBuild family) with `.bin` packaging. Core-bundled
+  libraries packed via `pack-core-libs --family renesas` (**WiFiS3 with
+  8 objects on the WiFi board**; correctly not-applicable on Minima) and
+  the canonical 100 rows via `packs/build-pack100-renesas.mjs`
+  (69–70 packed per board, rest named canary failures). Blink + WiFiS3
+  sketches verified in-browser (`web/test-renesas-browser.mjs`).
+- **STM32 F407VG (Discovery), F429ZI (Nucleo-144), F401CE + F411CE
+  (BlackPill), F407VE (Generic)**: DISCO/F429 core packs pre-existed and
+  verified; the three GenF4 packs built by the new self-harvesting
+  `packs/build-core-stm32.mjs` (combined.ld via the documented DISCO
+  transforms). Canonical libraries via `packs/build-pack100-stm.mjs`
+  (63–70 packed per new board). Blink verified in-browser for all five
+  (`web/test-stm32-browser.mjs`).
+- **Pruned packs** for all seven built with `packs/prune-headers.mjs`
+  (STM32 via `--sysroot web/stm32-sysroot.tar.br`).
+- **Pages budget**: new boards pushed the model ~215 MB over the 1000 MB
+  guard. Trimmed honestly (named failures on Pages only, dev server
+  unaffected): the seven new full cores unpublished via
+  `web/pages-unpublished.json` (strict pruned packs published), STM32
+  U8g2 ×7, RP2040 lvgl, and ESP32 FastLED ×4 omitted on Pages.
+  Model: **~965 MB**.
+
 ### A. Real In-Browser LittleFS v2.1 Image Builder
 - **Files:** [web/littlefs-writer.js](web/littlefs-writer.js), [web/esp32-fs.js](web/esp32-fs.js), [web/full-worker.js](web/full-worker.js)
 - **What changed:** Previously, `resolveFSImage()` in `web/esp32-fs.js` only matched pre-harvested `data/` snapshots in `esp32-fs.json` and threw `E_NO_FS_WRITER` for any custom `data/` files.
@@ -203,7 +238,7 @@ the per-FQBN manifests; every packed row now has objects > 0 or an explicit
 ### Recommended Thorough Test Plan for the Next Agent
 1. **Run full browser UI & multi-file suites:**
    ```bash
-   node web/test-full-ui.mjs      # 74/74 checks across all 15 FQBNs
+   node web/test-full-ui.mjs      # checks across all 22 FQBNs
    node web/test-multifile.mjs     # 14/14 multi-tab & diagnostic checks
    node web/test-ble-extension.mjs
    node web/test-pruned-only-all.mjs
@@ -223,7 +258,7 @@ the per-FQBN manifests; every packed row now has objects > 0 or an explicit
 6. **Verify `npm pack --dry-run` & TypeScript typecheck:**
    - Run `npm pack --dry-run` and `npx tsc --noEmit` (if `typescript` is installed) against `src/engine/index.d.ts`.
 7. **Verify GitHub Pages workflow & site size:**
-   - Check `.github/workflows/pages.yml` on GitHub Actions to ensure the deployed `site/` stays under the 1,000 MB limit with all 15 boards and 526 extensions.
+   - Check `.github/workflows/pages.yml` on GitHub Actions to ensure the deployed `site/` stays under the 1,000 MB limit with all 22 boards and 570 extensions.
 
 ---
 

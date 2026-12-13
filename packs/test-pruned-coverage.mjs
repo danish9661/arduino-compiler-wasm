@@ -36,7 +36,7 @@ const boards = new Map(runtime.boards.map((b) => [b.fqbn, b]));
 const registryFqbns = registry.fqbns.map((b) => b.fqbn);
 const withCore = registry.fqbns.filter((b) => b.corePack);
 
-check(registryFqbns.length === 15, 'registry lists 15 FQBNs', String(registryFqbns.length));
+check(registryFqbns.length === 22, 'registry lists 22 FQBNs', String(registryFqbns.length));
 check(runtime.boards.length === registryFqbns.length,
   'board-runtime covers every registry FQBN',
   `${runtime.boards.length}/${registryFqbns.length}`);

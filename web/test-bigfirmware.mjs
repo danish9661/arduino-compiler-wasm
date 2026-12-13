@@ -82,7 +82,7 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', (e) => pageErrors.push(e.message));
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22, null, { timeout: 60000 });
   const banner = await page.textContent('#banner');
   check('honest provenance banner',
     /NOT our build/.test(banner) && /no engine run/.test(banner) && /no L2/.test(banner));

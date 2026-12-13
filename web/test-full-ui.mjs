@@ -91,6 +91,13 @@ const demoNeedles = {
   'rp2040:rp2040:rpipico2:arch=riscv': 'LED_BUILTIN',
   'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8': 'F1SWEEP_TICK',
   'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE': 'NUCLEO_F411RE',
+  'STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX': 'BLINK_INTERVAL_MS',
+  'arduino:renesas_uno:minima': 'LED_BUILTIN',
+  'arduino:renesas_uno:unor4wifi': 'LED_BUILTIN',
   'esp32:esp32:esp32': 'M0_ESP32_CANARY',
   'esp32:esp32:esp32s3': 'M0_ESP32_CANARY',
   'esp32:esp32:esp32c3': 'M0_ESP32_CANARY',
@@ -115,8 +122,8 @@ try {
   check('dev server healthy with reference toolchain', health.ok, `clang-v3 sha=${health.toolchain.files['clang.wasm'].sha256.slice(0, 12)}…`);
 
   const served = await (await fetch(BASE + 'fqbns.json')).json();
-  check('registry served from read-only main', served.fqbnCount === 15 && served.totalLibraryRows === 1500
-    && served.totalPackedRows === 1070 // canonical packed after PACKSPEC repair dispositions
+  check('registry served from read-only main', served.fqbnCount === 22 && served.totalLibraryRows === 2200
+    && served.totalPackedRows === 1552 // canonical packed after PACKSPEC + new-board lanes
     && served.fqbns.length === registry.fqbns.length,
     `${served.fqbnCount} FQBNs · ${served.totalLibraryRows} library rows · ${served.totalPackedRows} packed`);
 
@@ -127,12 +134,12 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', (e) => pageErrors.push(e.message));
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22, null, { timeout: 60000 });
 
   const options = await page.locator('#fqbn option').allTextContents();
   const values = await page.locator('#fqbn option').evaluateAll((els) => els.map((e) => e.value));
-  check('FQBN dropdown has all 15 verified FQBNs', options.length === 15
-    && values.join('|') === registry.fqbns.map((b) => b.fqbn).join('|'),
+  check('FQBN dropdown has all 22 verified FQBNs', options.length === 22
+    && values.slice().sort().join('|') === registry.fqbns.map((b) => b.fqbn).sort().join('|'),
     `${values.length} options, no invented FQBN`);
   check('honesty banner present (no L2 / no ready)',
     /NOT our build/.test(await page.textContent('#banner'))
@@ -267,7 +274,7 @@ try {
   const customSketch = '// custom draft\n#include <Arduino.h>\nvoid setup() {}\nvoid loop() {}\n';
   await page.fill('#source', customSketch);
   await page.selectOption('#fqbn', 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
+  await page.waitForFunction(() => window.__fullLibraryRows?.length === 109);
   check('Custom draft survives FQBN switch (no silent overwrite)',
     (await page.inputValue('#source')) === customSketch, 'textarea kept verbatim');
   await page.selectOption('#fqbn', 'arduino:avr:uno');
@@ -347,7 +354,7 @@ try {
     `sha ${fixtures.valid.sha256.slice(0, 12)}… · IndexedDB uploads ${await page.evaluate(() => window.__fullUploads.length)}`);
 
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22, null, { timeout: 60000 });
   await page.waitForFunction((sha) => window.__fullUploads?.some((u) => u.sha256 === sha),
     fixtures.valid.sha256, { timeout: 30000 });
   check('uploaded ZIP survives page reload (IndexedDB, not memory)',

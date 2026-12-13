@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-10T00:41:55.249Z",
+  "generatedAt": "2026-12-13T03:29:11.235Z",
   "provenance": "Generated from main dist/packs, dist/library-store, data/top-50-libraries*.json, eval/m0 reference logs and the installed real cores. No invented FQBN, pack, version or hash.",
   "honesty": "Compile artifacts only. No engine run, no L2 verification, no family-ready claim.",
   "boards": [
@@ -635,15 +635,15 @@
     },
     {
       "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
-      "label": "STM32F407 Discovery",
-      "board": "f407",
+      "label": "STM32F407VG Discovery",
+      "board": "disco407",
       "family": "stm32",
       "mode": "stm32",
       "demo": "stm32-canary",
       "status": "pack",
       "packs": [
         {
-          "key": "stm32-f407vg",
+          "key": "disco-f407vg",
           "kind": "core",
           "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
           "family": "stm32",
@@ -653,22 +653,220 @@
           "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
           "target": "cortex-m4",
           "mcu": null,
-          "url": "/packs/core/stm32-f407vg/pack.tar.br",
+          "url": "/packs/core/disco-f407vg/pack.tar.br",
+          "coreVersion": "2.12.0"
+        },
+        {
+          "key": "disco-f407vg-pruned",
+          "kind": "pruned",
+          "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+          "family": "stm32",
+          "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F407VG/887b60aa4981/pack.tar.br",
+          "bytes": 2534603,
+          "sha256": "8d138fa9f4c8b4b0dea5ee03a35e8af43d8881ecd67c2a10a30a95135d9281ed",
+          "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
+          "target": "cortex-m4",
+          "mcu": null,
+          "url": "/packs/core/disco-f407vg-pruned/pack.tar.br",
           "coreVersion": "2.12.0"
         }
       ],
       "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
       "libraryFlagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
-      "limits": {
-        "flash": 1048576,
-        "ram": 131072,
-        "source": "STM32F4xx core 2.12.0 boards.txt DISCO_F407VG upload.maximum_size/maximum_data_size; harvested --defsym LD_MAX_SIZE/LD_MAX_DATA_SIZE in packs/build-core-disco407.mjs"
-      },
+      "limits": null,
       "evidence": [
         "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F407VG/887b60aa4981/pack.tar.br",
-        "packs/disco407-pack-report.json"
+        "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F407VG/887b60aa4981/pack.tar.br"
       ],
-      "note": "Real immutable CI core pack from dist/packs (packs/build-core-disco407.mjs); compile artifact only — no engine run, no L2, no ready claim."
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI",
+      "label": "STM32F429ZI Nucleo-144",
+      "board": "f429zi",
+      "family": "stm32",
+      "mode": "stm32",
+      "demo": "stm32-canary",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "stm32-f429zi",
+          "kind": "core",
+          "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI",
+          "family": "stm32",
+          "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI/815cf0e8cd58/pack.tar.br",
+          "bytes": 5203310,
+          "sha256": "9d3ad3e5f6a5dd542fec0635bdbec3212dca61c39dde16eb7371b621a3f65491",
+          "flagsHash": "815cf0e8cd58c71e9e8cf040aae8606b11de0ddc2d66128e45908f5aed94a88f",
+          "target": "cortex-m4",
+          "mcu": "cortex-m4",
+          "url": "/packs/core/stm32-f429zi/pack.tar.br",
+          "coreVersion": "2.12.0"
+        },
+        {
+          "key": "stm32-f429zi-pruned",
+          "kind": "pruned",
+          "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI",
+          "family": "stm32",
+          "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI/815cf0e8cd58/pack.tar.br",
+          "bytes": 2562576,
+          "sha256": "3a47791097b3a918fcd2d0fa6bb609fbe343287ae49258f9d620050f25993ce4",
+          "flagsHash": "815cf0e8cd58c71e9e8cf040aae8606b11de0ddc2d66128e45908f5aed94a88f",
+          "target": "cortex-m4",
+          "mcu": "cortex-m4",
+          "url": "/packs/core/stm32-f429zi-pruned/pack.tar.br",
+          "coreVersion": "2.12.0"
+        }
+      ],
+      "flagsHash": "815cf0e8cd58c71e9e8cf040aae8606b11de0ddc2d66128e45908f5aed94a88f",
+      "libraryFlagsHash": "815cf0e8cd58c71e9e8cf040aae8606b11de0ddc2d66128e45908f5aed94a88f",
+      "limits": null,
+      "evidence": [
+        "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI/815cf0e8cd58/pack.tar.br",
+        "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI/815cf0e8cd58/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE",
+      "label": "STM32F401CE BlackPill",
+      "board": "blackpill-f401ce",
+      "family": "stm32",
+      "mode": "stm32",
+      "demo": "stm32-canary",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "stm32-blackpill_f401ce",
+          "kind": "core",
+          "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE",
+          "family": "stm32",
+          "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F401CE/a8a390fefc1d/pack.tar.br",
+          "bytes": 2946017,
+          "sha256": "93997e615f75e7011fd5dd3aa9fce8c78cbbaeea19a524baed5a84efbc919231",
+          "flagsHash": "a8a390fefc1d7f2f000ecc0307f9441d340d3ff740031a09bf524015988a0a16",
+          "target": "cortex-m4",
+          "mcu": null,
+          "url": "/packs/core/stm32-blackpill_f401ce/pack.tar.br",
+          "coreVersion": "2.12.0"
+        },
+        {
+          "key": "stm32-blackpill_f401ce-pruned",
+          "kind": "pruned",
+          "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE",
+          "family": "stm32",
+          "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F401CE/a8a390fefc1d/pack.tar.br",
+          "bytes": 2481973,
+          "sha256": "5a08894964b8f5ae5a0bb084d45f015c1fed8a2072ad61471ca8cf0c4a8f6d2f",
+          "flagsHash": "a8a390fefc1d7f2f000ecc0307f9441d340d3ff740031a09bf524015988a0a16",
+          "target": "cortex-m4",
+          "mcu": null,
+          "url": "/packs/core/stm32-blackpill_f401ce-pruned/pack.tar.br",
+          "coreVersion": "2.12.0"
+        }
+      ],
+      "flagsHash": "a8a390fefc1d7f2f000ecc0307f9441d340d3ff740031a09bf524015988a0a16",
+      "libraryFlagsHash": "a8a390fefc1d7f2f000ecc0307f9441d340d3ff740031a09bf524015988a0a16",
+      "limits": null,
+      "evidence": [
+        "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F401CE/a8a390fefc1d/pack.tar.br",
+        "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F401CE/a8a390fefc1d/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE",
+      "label": "STM32F411CE BlackPill",
+      "board": "blackpill-f411ce",
+      "family": "stm32",
+      "mode": "stm32",
+      "demo": "stm32-canary",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "stm32-blackpill_f411ce",
+          "kind": "core",
+          "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE",
+          "family": "stm32",
+          "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F411CE/6f4b163d6e81/pack.tar.br",
+          "bytes": 2944955,
+          "sha256": "d8e487f90cd28b861108b199fc64bfa664d5bd7000d799ccb77be33fd6b5ff7b",
+          "flagsHash": "6f4b163d6e8179edf589427a1b14c1d9f79e50c32f6848915692e059b88862be",
+          "target": "cortex-m4",
+          "mcu": null,
+          "url": "/packs/core/stm32-blackpill_f411ce/pack.tar.br",
+          "coreVersion": "2.12.0"
+        },
+        {
+          "key": "stm32-blackpill_f411ce-pruned",
+          "kind": "pruned",
+          "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE",
+          "family": "stm32",
+          "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F411CE/6f4b163d6e81/pack.tar.br",
+          "bytes": 2480158,
+          "sha256": "d0a4261027e76391215fadb8723c6642bc2a063b3a52bfd44e3a1465b33b418f",
+          "flagsHash": "6f4b163d6e8179edf589427a1b14c1d9f79e50c32f6848915692e059b88862be",
+          "target": "cortex-m4",
+          "mcu": null,
+          "url": "/packs/core/stm32-blackpill_f411ce-pruned/pack.tar.br",
+          "coreVersion": "2.12.0"
+        }
+      ],
+      "flagsHash": "6f4b163d6e8179edf589427a1b14c1d9f79e50c32f6848915692e059b88862be",
+      "libraryFlagsHash": "6f4b163d6e8179edf589427a1b14c1d9f79e50c32f6848915692e059b88862be",
+      "limits": null,
+      "evidence": [
+        "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F411CE/6f4b163d6e81/pack.tar.br",
+        "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F411CE/6f4b163d6e81/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX",
+      "label": "STM32F407VE Generic",
+      "board": "generic-f407vetx",
+      "family": "stm32",
+      "mode": "stm32",
+      "demo": "stm32-canary",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "stm32-generic_f407vetx",
+          "kind": "core",
+          "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX",
+          "family": "stm32",
+          "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F407VETX/cf5624054047/pack.tar.br",
+          "bytes": 2967187,
+          "sha256": "af8a59851c7fa00cc57a20b1d5763fa59dd684c6c083f044ace52c0006f02f01",
+          "flagsHash": "cf5624054047a75e0549ee4d608fee3a51467fec19902933e5bb59109b3729ae",
+          "target": "cortex-m4",
+          "mcu": null,
+          "url": "/packs/core/stm32-generic_f407vetx/pack.tar.br",
+          "coreVersion": "2.12.0"
+        },
+        {
+          "key": "stm32-generic_f407vetx-pruned",
+          "kind": "pruned",
+          "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX",
+          "family": "stm32",
+          "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F407VETX/cf5624054047/pack.tar.br",
+          "bytes": 2551733,
+          "sha256": "0df2791304c24b37d40b4e03cc5beb29a0802963ebe4f421a40aa64f0fca6e06",
+          "flagsHash": "cf5624054047a75e0549ee4d608fee3a51467fec19902933e5bb59109b3729ae",
+          "target": "cortex-m4",
+          "mcu": null,
+          "url": "/packs/core/stm32-generic_f407vetx-pruned/pack.tar.br",
+          "coreVersion": "2.12.0"
+        }
+      ],
+      "flagsHash": "cf5624054047a75e0549ee4d608fee3a51467fec19902933e5bb59109b3729ae",
+      "libraryFlagsHash": "cf5624054047a75e0549ee4d608fee3a51467fec19902933e5bb59109b3729ae",
+      "limits": null,
+      "evidence": [
+        "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F407VETX/cf5624054047/pack.tar.br",
+        "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F407VETX/cf5624054047/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
     },
     {
       "fqbn": "esp32:esp32:esp32",
@@ -1033,6 +1231,108 @@
           "files": 1
         }
       ]
+    },
+    {
+      "fqbn": "arduino:renesas_uno:minima",
+      "label": "Arduino Uno R4 Minima",
+      "board": "minima",
+      "family": "renesas",
+      "mode": "generic-renesas",
+      "demo": "renesas-blink",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "arduino-renesas-uno-minima",
+          "kind": "core",
+          "fqbn": "arduino:renesas_uno:minima",
+          "family": "renesas",
+          "path": "dist/packs/cores/renesas_uno/1.6.0/arduino-renesas-uno-minima/34390aa7293e/pack.tar.br",
+          "bytes": 5691913,
+          "sha256": "d1a1e2a78082b48eccfd0e977f45f8035e25187916c5aa2214c73b3f2643e783",
+          "flagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
+          "target": "thumbv7m-none-eabi",
+          "mcu": "cortex-m4",
+          "url": "/packs/core/arduino-renesas-uno-minima/pack.tar.br",
+          "coreVersion": "1.6.0"
+        },
+        {
+          "key": "arduino-renesas-uno-minima-pruned",
+          "kind": "pruned",
+          "fqbn": "arduino:renesas_uno:minima",
+          "family": "renesas",
+          "path": "dist/packs/pruned/renesas_uno/1.6.0/arduino-renesas-uno-minima/34390aa7293e/pack.tar.br",
+          "bytes": 4751229,
+          "sha256": "7ee69cf9f51ef14405906b751e7c42957f82da0cc3ffa1fd5e003f5b234b9165",
+          "flagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
+          "target": "thumbv7m-none-eabi",
+          "mcu": "cortex-m4",
+          "url": "/packs/core/arduino-renesas-uno-minima-pruned/pack.tar.br",
+          "coreVersion": "1.6.0"
+        }
+      ],
+      "flagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
+      "libraryFlagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
+      "limits": {
+        "flash": 262144,
+        "ram": 32768,
+        "source": "../../.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/boards.txt"
+      },
+      "evidence": [
+        "dist/packs/cores/renesas_uno/1.6.0/arduino-renesas-uno-minima/34390aa7293e/pack.tar.br",
+        "dist/packs/pruned/renesas_uno/1.6.0/arduino-renesas-uno-minima/34390aa7293e/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
+    },
+    {
+      "fqbn": "arduino:renesas_uno:unor4wifi",
+      "label": "Arduino Uno R4 WiFi",
+      "board": "unor4wifi",
+      "family": "renesas",
+      "mode": "generic-renesas",
+      "demo": "renesas-blink",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "arduino-renesas-uno-unor4wifi",
+          "kind": "core",
+          "fqbn": "arduino:renesas_uno:unor4wifi",
+          "family": "renesas",
+          "path": "dist/packs/cores/renesas_uno/1.6.0/arduino-renesas-uno-unor4wifi/beebe5bdb921/pack.tar.br",
+          "bytes": 5671580,
+          "sha256": "bef42d5f77d995223424b5548978ab6c7b50e6489c3111acb25c1291209a724b",
+          "flagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
+          "target": "thumbv7m-none-eabi",
+          "mcu": "cortex-m4",
+          "url": "/packs/core/arduino-renesas-uno-unor4wifi/pack.tar.br",
+          "coreVersion": "1.6.0"
+        },
+        {
+          "key": "arduino-renesas-uno-unor4wifi-pruned",
+          "kind": "pruned",
+          "fqbn": "arduino:renesas_uno:unor4wifi",
+          "family": "renesas",
+          "path": "dist/packs/pruned/renesas_uno/1.6.0/arduino-renesas-uno-unor4wifi/beebe5bdb921/pack.tar.br",
+          "bytes": 4724272,
+          "sha256": "c8e652d6332dd706f65647be4208ab8fa7fb27d1f786d0fd2f15c840a8e205b1",
+          "flagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
+          "target": "thumbv7m-none-eabi",
+          "mcu": "cortex-m4",
+          "url": "/packs/core/arduino-renesas-uno-unor4wifi-pruned/pack.tar.br",
+          "coreVersion": "1.6.0"
+        }
+      ],
+      "flagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
+      "libraryFlagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
+      "limits": {
+        "flash": 262144,
+        "ram": 32768,
+        "source": "../../.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/boards.txt"
+      },
+      "evidence": [
+        "dist/packs/cores/renesas_uno/1.6.0/arduino-renesas-uno-unor4wifi/beebe5bdb921/pack.tar.br",
+        "dist/packs/pruned/renesas_uno/1.6.0/arduino-renesas-uno-unor4wifi/beebe5bdb921/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim."
     }
   ]
 }

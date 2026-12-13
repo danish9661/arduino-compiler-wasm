@@ -1,6 +1,6 @@
 # STM32F1 Blue Pill in the browser
 
-Generated 2026-12-08T14:33:30.518Z · `node test-stm32-browser.mjs` · Chrome `/usr/bin/google-chrome` + playwright-core.
+Generated 2026-12-13T02:09:16.465Z · `node test-stm32-browser.mjs` · Chrome `/usr/bin/google-chrome` + playwright-core.
 
 ## Banner / provenance
 
@@ -23,9 +23,9 @@ contract was enforced in the worker (absolute host paths refuse the build).
 
 | Run | Worker time | Wall time |
 |---|---|---|
-| cold (1 clang.wasm fetch + 1 pack + header overlay, compile + link) | 2172 ms | 2283 ms |
-| warm (unchanged → 0 compile steps) | 2172 ms | 281 ms |
-| edit (`BLINK_INTERVAL_MS` 250 → 260) | 540 ms | 689 ms |
+| cold (1 clang.wasm fetch + 1 pack + header overlay, compile + link) | 1861 ms | 2075 ms |
+| warm (unchanged → 0 compile steps) | 1861 ms | 261 ms |
+| edit (`BLINK_INTERVAL_MS` 250 → 260) | 535 ms | 681 ms |
 
 Cold ELF: **159084 bytes**, sha256
 `7170d24c1429dc6584c1098ae9f5cbb127fab1c98c4c08b1dd58d93ffd659647`, magic `7f454c46`.
@@ -42,18 +42,23 @@ warning; the ELF is kept and **no .bin is claimed**.
 | PASS | health verifies reference toolchain + F1 pack | F1 sha 8ed712155571… |
 | PASS | honest banner |  |
 | PASS | F1 canary sketch loaded |  |
-| PASS | STM32F1 ELF built in browser from real pack | 159084 B · sha 7170d24c1429… · 2172 ms worker / 2283 ms wall |
+| PASS | STM32F1 ELF built in browser from real pack | 159084 B · sha 7170d24c1429… · 1861 ms worker / 2075 ms wall |
 | PASS | one clang.wasm fetch, one F1 core pack (pruned-first), one sysroot on cold | wasm=1 pack=1 sysroot=1 |
-| PASS | plan steps ran verbatim via argv[0] dispatch | sketch (plan.json):0 739ms \| link (plan.json):0 54ms \| js packager → f1.bin:0 1ms |
+| PASS | plan steps ran verbatim via argv[0] dispatch | sketch (plan.json):0 726ms \| link (plan.json):0 53ms \| js packager → f1.bin:0 0ms |
 | PASS | no invented ABI flags (plan argv only) |  |
 | PASS | wasm llvm-objcopy replaced by JS section-scoped binary writer | js packager → f1.bin · 12920 B sha 33c08b3c1ea8… |
-| PASS | unchanged F1 firmware = 0 compile steps, 0 requests | 2172 ms worker / 281 ms wall |
-| PASS | edit + Run recompiles with new ELF | 540 ms worker / 689 ms wall · sha 5fd401aa2b2f… |
+| PASS | unchanged F1 firmware = 0 compile steps, 0 requests | 1861 ms worker / 261 ms wall |
+| PASS | edit + Run recompiles with new ELF | 535 ms worker / 681 ms wall · sha 5fd401aa2b2f… |
+| PASS | STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG: blink builds in browser | ok=true err= art=disco407.elf |
+| PASS | STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI: blink builds in browser | ok=true err= art=f429zi.elf |
+| PASS | STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE: blink builds in browser | ok=true err= art=blackpill-f401ce.elf |
+| PASS | STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE: blink builds in browser | ok=true err= art=blackpill-f411ce.elf |
+| PASS | STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX: blink builds in browser | ok=true err= art=generic-f407vetx.elf |
 | PASS | screenshot saved | /tmp/opencode/frontend-stm32.png |
-| PASS | failed build shows exact stderr and drops old artifact | In file included from <built-in>:472: \| <command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-r |
+| PASS | failed build shows exact stderr and drops old artifact | In file included from <built-in>:479: \| <command line>:1:9: warning: '__INT32_TYPE__' macro redefined [-Wmacro-r |
 | PASS | no browser console or page errors | console=[] page=[] |
 
-Total: **13/13 passed, 0 failed**. Screenshot: `/tmp/opencode/frontend-stm32.png`.
+Total: **18/18 passed, 0 failed**. Screenshot: `/tmp/opencode/frontend-stm32.png`.
 Console errors: 0; page errors: 0.
 clang.wasm requests: 1; F1 pack requests: 1;
-sysroot requests: 3 (all 1 on cold, 0 on warm/edit).
+sysroot requests: 8 (all 1 on cold, 0 on warm/edit).

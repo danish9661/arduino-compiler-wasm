@@ -44,6 +44,12 @@ const FAMILIES = {
     objcopy: () => path.join(HOME, '.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/bin/arm-none-eabi-objcopy'),
     cliFqbn: (fqbn) => fqbn,
   },
+  renesas: {
+    coreVersion: '1.6.0',
+    libDir: path.join(HOME, '.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/libraries'),
+    objcopy: () => path.join(HOME, '.arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-objcopy'),
+    cliFqbn: (fqbn) => fqbn,
+  },
 };
 
 function arg(name, def = null) {
@@ -51,7 +57,7 @@ function arg(name, def = null) {
   return i < 0 ? def : process.argv[i + 1];
 }
 const FAMILY = arg('family');
-if (!FAMILIES[FAMILY]) throw new Error('--family must be esp32 | rp2040 | stm32');
+if (!FAMILIES[FAMILY]) throw new Error('--family must be esp32 | rp2040 | stm32 | renesas');
 const CONCURRENCY = Math.max(1, Number(arg('concurrency', '4')) || 4);
 const ONLY = arg('only') ? new Set(arg('only').split(',')) : null;
 

@@ -25,6 +25,11 @@ export const DEMOS = {
     "source": "// M0 seam canary: Blink + Serial for NUCLEO_F411RE (hard-float F4).\n// Every function is declared before use: the .ino prototype pass is M1 work,\n// so this canary is valid C++ as written.\n#include <Arduino.h>\n\nvoid setup();\nvoid loop();\n\nstatic const uint32_t BLINK_INTERVAL_MS = 250;\nstatic const uint32_t REPORT_INTERVAL_MS = 1000;\n\nstatic uint32_t lastBlink = 0;\nstatic uint32_t lastReport = 0;\nstatic uint32_t ticks = 0;\nstatic bool ledOn = false;\n\nvoid setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n  Serial.begin(115200);\n  lastBlink = millis();\n  lastReport = millis();\n  Serial.println(F(\"F4SWEEP_TICK boot\"));\n}\n\nvoid loop() {\n  const uint32_t now = millis();\n\n  if (now - lastBlink >= BLINK_INTERVAL_MS) {\n    lastBlink = now;\n    ledOn = !ledOn;\n    digitalWrite(LED_BUILTIN, ledOn ? HIGH : LOW);\n  }\n\n  if (now - lastReport >= REPORT_INTERVAL_MS) {\n    lastReport = now;\n    ++ticks;\n    // Exercise the hard-float ABI with a real FP operation + libc formatter.\n    const float seconds = static_cast<float>(ticks) * 0.5f;\n    Serial.print(F(\"F4SWEEP_TICK \"));\n    Serial.println(seconds, 2);\n  }\n\n  delay(1);\n}\n",
     "from": "eval/m0/stm32/sketch/sketch.ino"
   },
+  "renesas-blink": {
+    "label": "Uno R4 · Blink canary",
+    "source": "#include <Arduino.h>\nvoid setup(){pinMode(LED_BUILTIN,OUTPUT);}\nvoid loop(){digitalWrite(LED_BUILTIN,!digitalRead(LED_BUILTIN));delay(500);}\n",
+    "from": "inline Uno R4 blink (LED_BUILTIN on both variants)"
+  },
   "esp32-canary": {
     "label": "ESP32 · self-contained canary",
     "source": "#include <Arduino.h>\n\nconst int LED_PIN = 2;\n\nvoid setup();\nvoid loop();\nvoid blinkOnce(int pin, int ms);\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  blinkOnce(LED_PIN, 100);\n  Serial.println(\"M0_ESP32_CANARY\");\n  delay(900);\n}\n\nvoid blinkOnce(int pin, int ms) {\n  digitalWrite(pin, HIGH);\n  delay(ms);\n  digitalWrite(pin, LOW);\n  delay(ms);\n}\n",

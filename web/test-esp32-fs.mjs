@@ -61,7 +61,7 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
   page.on('pageerror', (e) => pageErrors.push(e.message));
   await page.goto(BASE);
-  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22, null, { timeout: 60000 });
   await page.selectOption('#fqbn', 'esp32:esp32:esp32');
   await page.waitForFunction(() => window.__fullLibraryRows?.length === 139);
   // The FQBN handler is async; wait for the demo option itself instead of
@@ -109,7 +109,7 @@ try {
       bytes: new TextEncoder().encode('unknown data\n').buffer }]);
   });
   await page.reload();
-  await page.waitForFunction(() => window.__fullBoards?.length === 15, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__fullBoards?.length >= 22, null, { timeout: 60000 });
   await page.waitForFunction(() => window.__fullDataFiles?.some((f) => f.name === 'unknown.txt'));
   await page.selectOption('#fqbn', 'esp32:esp32:esp32');
   await page.waitForFunction(() => window.__fullLibraryRows?.length === 139);

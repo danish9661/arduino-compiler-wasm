@@ -21,6 +21,7 @@ const ALLOW = new Set([
   'rp2040-rp2040-rpipico:ArduinoJson', 'rp2040-rp2040-rpipicow:ArduinoJson',
   'rp2040-rp2040-rpipico2:ArduinoJson', 'rp2040-rp2040-rpipico2w:ArduinoJson',
   'rp2040-rp2040-rpipico2-arch-riscv:ArduinoJson',
+  'arduino-renesas-uno-minima:ArduinoJson', 'arduino-renesas-uno-unor4wifi:ArduinoJson',
 ]);
 const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const reg = readJSON(path.join(ROOT, 'data/fqbns.json'));

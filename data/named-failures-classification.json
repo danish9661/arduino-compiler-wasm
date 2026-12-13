@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "banner": "Named pack100 failures: exact per-FQBN rows, real fixes and honest inherent reasons. No L1/L2/ready claim.",
-  "generatedAt": "2026-12-09T00:00:00.000Z",
+  "generatedAt": "2026-12-13T00:00:00.000Z",
   "totals": {
     "namedFailures": 207,
     "fixable": 18,
@@ -2619,10 +2619,10 @@
       "name": "U8glib",
       "version": "1.19.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed U8glib@1.19.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (U8glib.h): scratch/libraries/U8glib/src/clib/u8g_com_arduino_no_en_parallel.c:87:20: error: assignment to 'volatile uint8_t *' from incompatible pointer type 'volatile uint32_t *' [-Wincompatible-pointer-types]",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103c8/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "gcc-only-compile-failure",
-      "reason": "Installed U8glib@1.19.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (U8glib.h): scratch/libraries/U8glib/src/clib/u8g_com_arduino_no_en_parallel.c:87:20: error: assignment to 'volatile uint8_t *' from incompatible pointer type 'volatile uint32_t *' [-Wincompatible-pointer-types]",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103c8/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -2633,10 +2633,10 @@
       "name": "CapacitiveSensor",
       "version": "0.5.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h: ~~~~~~~\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h: ~~~~~~~\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -2647,10 +2647,10 @@
       "name": "TimerOne",
       "version": "1.1.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed TimerOne@1.1.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (TimerOne.h): scratch/libraries/TimerOne/TimerOne.cpp:22:16: error: 'short unsigned int TimerOne::pwmPeriod' is not a static data member of 'class TimerOne'",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: ompiler/scratch/sketches/stm32-genf1-bluepill-f103c8/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed TimerOne@1.1.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (TimerOne.h): scratch/libraries/TimerOne/TimerOne.cpp:22:16: error: 'short unsigned int TimerOne::pwmPeriod' is not a static data member of 'class TimerOne'",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: ompiler/scratch/sketches/stm32-genf1-bluepill-f103c8/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -2661,10 +2661,10 @@
       "name": "TimerThree",
       "version": "1.1.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed TimerThree@1.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (TimerThree.h): scratch/libraries/TimerThree/TimerThree.cpp:21:16: error: 'short unsigned int TimerThree::pwmPeriod' is not a static data member of 'class TimerThree'",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: ler/scratch/sketches/stm32-genf1-bluepill-f103c8/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed TimerThree@1.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (TimerThree.h): scratch/libraries/TimerThree/TimerThree.cpp:21:16: error: 'short unsigned int TimerThree::pwmPeriod' is not a static data member of 'class TimerThree'",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: ler/scratch/sketches/stm32-genf1-bluepill-f103c8/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -2675,10 +2675,10 @@
       "name": "EnableInterrupt",
       "version": "1.1.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed EnableInterrupt@1.1.0 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (EnableInterrupt.h): scratch/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: pill-f103c8/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed EnableInterrupt@1.1.0 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (EnableInterrupt.h): scratch/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: pill-f103c8/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -2759,10 +2759,10 @@
       "name": "WiFi101",
       "version": "0.16.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed WiFi101@0.16.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (WiFi101.h): scratch/libraries/WiFi101/src/bsp/source/nm_bsp_arduino.c:58:9: error: implicit declaration of function 'attachInterrupt' [-Wimplicit-function-declaration]",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiServer.h: atch/sketches/stm32-genf1-bluepill-f103c8/wifi101/wifi101.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/WiFi101/src/WiFiServer.h:31:9: error: 'SOCKET' does not name a type\n   31 |         SOCKET _socket;\n      |         ^~~~~~\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed WiFi101@0.16.1 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (WiFi101.h): scratch/libraries/WiFi101/src/bsp/source/nm_bsp_arduino.c:58:9: error: implicit declaration of function 'attachInterrupt' [-Wimplicit-function-declaration]",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiServer.h: atch/sketches/stm32-genf1-bluepill-f103c8/wifi101/wifi101.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/WiFi101/src/WiFiServer.h:31:9: error: 'SOCKET' does not name a type\n   31 |         SOCKET _socket;\n      |         ^~~~~~\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -2773,10 +2773,10 @@
       "name": "ArduinoIoTCloud",
       "version": "2.10.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: stm/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: stm/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -2787,10 +2787,10 @@
       "name": "Blynk",
       "version": "1.4.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed Blynk@1.4.0 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: es/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103c8/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "requires-user-secret-or-lv-conf",
-      "reason": "Installed Blynk@1.4.0 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: es/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103c8/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -2828,10 +2828,10 @@
       "name": "lvgl",
       "version": "9.6.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header lvgl.h: scratch/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103c8/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "requires-user-secret-or-lv-conf",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header lvgl.h: scratch/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103c8/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -2842,10 +2842,10 @@
       "name": "MsTimer2",
       "version": "1.1.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: r2.ino:3:\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: r2.ino:3:\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -2856,10 +2856,10 @@
       "name": "Encoder",
       "version": "1.4.4",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed Encoder@1.4.4 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (Encoder.h): scratch/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\"",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ictures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103c8/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed Encoder@1.4.4 but no canary header compiled for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 with the board's real flags (Encoder.h): scratch/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\"",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ictures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103c8/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -2924,10 +2924,10 @@
       "name": "U8glib",
       "version": "1.19.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed U8glib@1.19.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (U8glib.h): scratch/libraries/U8glib/src/clib/u8g_com_arduino_no_en_parallel.c:87:20: error: assignment to 'volatile uint8_t *' from incompatible pointer type 'volatile uint32_t *' [-Wincompatible-pointer-types]",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-nucleo64-nucleo-f411re/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "gcc-only-compile-failure",
-      "reason": "Installed U8glib@1.19.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (U8glib.h): scratch/libraries/U8glib/src/clib/u8g_com_arduino_no_en_parallel.c:87:20: error: assignment to 'volatile uint8_t *' from incompatible pointer type 'volatile uint32_t *' [-Wincompatible-pointer-types]",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-nucleo64-nucleo-f411re/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -2938,10 +2938,10 @@
       "name": "CapacitiveSensor",
       "version": "0.5.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h: ~~~~~~~\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h: ~~~~~~~\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -2952,10 +2952,10 @@
       "name": "TimerOne",
       "version": "1.1.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed TimerOne@1.1.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (TimerOne.h): scratch/libraries/TimerOne/TimerOne.cpp:22:16: error: 'short unsigned int TimerOne::pwmPeriod' is not a static data member of 'class TimerOne'",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed TimerOne@1.1.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (TimerOne.h): scratch/libraries/TimerOne/TimerOne.cpp:22:16: error: 'short unsigned int TimerOne::pwmPeriod' is not a static data member of 'class TimerOne'",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -2966,10 +2966,10 @@
       "name": "TimerThree",
       "version": "1.1.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed TimerThree@1.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (TimerThree.h): scratch/libraries/TimerThree/TimerThree.cpp:21:16: error: 'short unsigned int TimerThree::pwmPeriod' is not a static data member of 'class TimerThree'",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: er/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed TimerThree@1.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (TimerThree.h): scratch/libraries/TimerThree/TimerThree.cpp:21:16: error: 'short unsigned int TimerThree::pwmPeriod' is not a static data member of 'class TimerThree'",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: er/scratch/sketches/stm32-nucleo64-nucleo-f411re/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -2980,10 +2980,10 @@
       "name": "EnableInterrupt",
       "version": "1.1.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed EnableInterrupt@1.1.0 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (EnableInterrupt.h): scratch/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: cleo-f411re/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed EnableInterrupt@1.1.0 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (EnableInterrupt.h): scratch/libraries/EnableInterrupt/EnableInterrupt.h:1279:2: error: #error Unsupported Arduino platform",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: cleo-f411re/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -3064,10 +3064,10 @@
       "name": "WiFi101",
       "version": "0.16.1",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed WiFi101@0.16.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (WiFi101.h): scratch/libraries/WiFi101/src/bsp/source/nm_bsp_arduino.c:58:9: error: implicit declaration of function 'attachInterrupt' [-Wimplicit-function-declaration]",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiServer.h:      SOCKET _socket;\n      |         ^~~~~~\nMultiple libraries were found for \"WiFiServer.h\"\n  Used: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/WiFi101\n  Not used: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/WiFiNINA\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed WiFi101@0.16.1 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (WiFi101.h): scratch/libraries/WiFi101/src/bsp/source/nm_bsp_arduino.c:58:9: error: implicit declaration of function 'attachInterrupt' [-Wimplicit-function-declaration]",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiServer.h:      SOCKET _socket;\n      |         ^~~~~~\nMultiple libraries were found for \"WiFiServer.h\"\n  Used: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/WiFi101\n  Not used: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/WiFiNINA\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -3078,10 +3078,10 @@
       "name": "ArduinoIoTCloud",
       "version": "2.10.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: stm/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: stm/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -3092,10 +3092,10 @@
       "name": "Blynk",
       "version": "1.4.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed Blynk@1.4.0 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: s/wasm-compiler/scratch/sketches/stm32-nucleo64-nucleo-f411re/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "requires-user-secret-or-lv-conf",
-      "reason": "Installed Blynk@1.4.0 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: s/wasm-compiler/scratch/sketches/stm32-nucleo64-nucleo-f411re/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -3133,10 +3133,10 @@
       "name": "lvgl",
       "version": "9.6.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header lvgl.h: scratch/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: res/wasm-compiler/scratch/sketches/stm32-nucleo64-nucleo-f411re/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "requires-user-secret-or-lv-conf",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header lvgl.h: scratch/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: res/wasm-compiler/scratch/sketches/stm32-nucleo64-nucleo-f411re/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -3147,10 +3147,10 @@
       "name": "MsTimer2",
       "version": "1.1.0",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: r2.ino:3:\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: r2.ino:3:\n/home/danish1075/Pictures/wasm-worktrees/pack100-stm/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
       "fix": null
     },
     {
@@ -3161,10 +3161,10 @@
       "name": "Encoder",
       "version": "1.4.4",
       "originalStatus": "installable-not-packed",
-      "originalReason": "Installed Encoder@1.4.4 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (Encoder.h): scratch/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\"",
+      "originalReason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ctures/wasm-compiler/scratch/sketches/stm32-nucleo64-nucleo-f411re/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "classification": "INHERENT",
       "subtype": "board-inapplicable",
-      "reason": "Installed Encoder@1.4.4 but no canary header compiled for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE with the board's real flags (Encoder.h): scratch/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\"",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ctures/wasm-compiler/scratch/sketches/stm32-nucleo64-nucleo-f411re/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "fix": null
     },
     {

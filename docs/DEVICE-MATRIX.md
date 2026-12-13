@@ -4,10 +4,10 @@ Every number in this file is read from the cited evidence file. Anything not in 
 **not** claimed. There is **no hardware L3** and **no `ready` board** here; all L2 rows are
 simulator evidence.
 
-## 1. FQBN registry (15 boards)
+## 1. FQBN registry (22 boards)
 
-Source: `data/fqbns.json` (`fqbnCount: 15`, `canonicalLibraryCount: 100`,
-`totalLibraryRows: 1500`, `totalExtensionRows: 526`, `libraries/index.json`: `1,514` packed entries).
+Source: `data/fqbns.json` (`fqbnCount: 22`, `canonicalLibraryCount: 100`,
+`totalLibraryRows: 2200`, `totalExtensionRows: 570`, `libraries/index.json`: `2,034` packed entries).
 Each FQBN has a 100-row canonical library manifest (`rows`); the "packed" column counts
 canonical rows with a real hash-pinned library pack. Family- and board-specific core-bundled
 libraries (plus ESP32 `NimBLE-Arduino` and `ESP32 HID Keyboard`) live in each board's
@@ -19,24 +19,38 @@ libraries (plus ESP32 `NimBLE-Arduino` and `ESP32 HID Keyboard`) live in each bo
 | 2 | `arduino:avr:nano:cpu=atmega328old` | avr / nano (ATmega328 old bootloader) | 1.8.8 | 951,384 | 80 / 11 / 9 | — |
 | 3 | `arduino:avr:mega:cpu=atmega2560` | avr / mega (ATmega2560) | 1.8.8 | 960,675 | 82 / 9 / 9 | — |
 | 4 | `arduino:avr:leonardo` | avr / leonardo | 1.8.8 | 968,415 | 81 / 10 / 9 | — |
-| 5 | `rp2040:rp2040:rpipico` | rp2040 / Raspberry Pi Pico | 6.0.0 | 15,760,329 | 77 / 0 / 23 | 55 / 68 |
-| 6 | `rp2040:rp2040:rpipicow` | rp2040 / Raspberry Pi Pico W (`ipv4btcble`) | 6.0.0 | 17,721,397 | 77 / 0 / 23 | 67 / 68 |
-| 7 | `rp2040:rp2040:rpipico2` | rp2040 / Raspberry Pi Pico 2 (ARM) | 6.0.0 | 15,981,844 | 77 / 0 / 23 | 55 / 68 |
-| 8 | `rp2040:rp2040:rpipico2w` | rp2040 / Raspberry Pi Pico 2 W (`ipv4btcble`) | 6.0.0 | 17,938,470 | 77 / 0 / 23 | 67 / 68 |
-| 9 | `rp2040:rp2040:rpipico2:arch=riscv` | rp2040 / Pico 2 (RISC-V Hazard3) | 6.0.0 | 48,806,932 | 0 / 77 / 23 | 60 / 76 |
+| 5 | `rp2040:rp2040:rpipico` | rp2040 / Raspberry Pi Pico | 6.0.0 | 2,426,725 | 67 / 9 / 24 | 51 / 69 |
+| 6 | `rp2040:rp2040:rpipicow` | rp2040 / Raspberry Pi Pico W (`ipv4btcble`) | 6.0.0 | 3,905,917 | 66 / 10 / 24 | 65 / 69 |
+| 7 | `rp2040:rp2040:rpipico2` | rp2040 / Raspberry Pi Pico 2 (ARM) | 6.0.0 | 2,626,740 | 67 / 9 / 24 | 51 / 69 |
+| 8 | `rp2040:rp2040:rpipico2w` | rp2040 / Raspberry Pi Pico 2 W (`ipv4btcble`) | 6.0.0 | 4,094,885 | 64 / 12 / 24 | 65 / 69 |
+| 9 | `rp2040:rp2040:rpipico2:arch=riscv` | rp2040 / Pico 2 (RISC-V Hazard3) | 6.0.0 | 48,806,932 | 62 / 14 / 24 | 59 / 76 |
 | 10 | `STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8` | stm32 / Blue Pill F103C8 (GenF1) | 2.12.0 | 3,373,834 | 66 / 16 / 18 | 6 / 9 |
 | 11 | `STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE` | stm32 / NUCLEO_F411RE (Nucleo_64) | 2.12.0 | 5,175,892 | 66 / 16 / 18 | 6 / 9 |
-| 12 | `esp32:esp32:esp32` | esp32 / ESP32 (Xtensa, "classic") | 3.3.10 | 26,302,556 | 75 / 8 / 17 | 37 / 39 |
-| 13 | `esp32:esp32:esp32s3` | esp32 / ESP32-S3 (Xtensa) | 3.3.10 | 27,239,158 | 75 / 8 / 17 | 36 / 39 |
-| 14 | `esp32:esp32:esp32c3` | esp32 / ESP32-C3 (RISC-V) | 3.3.10 | 33,240,471 | 75 / 8 / 17 | 36 / 39 |
-| 15 | `esp32:esp32:esp32c6` | esp32 / ESP32-C6 (RISC-V) | 3.3.10 | 34,379,287 | 72 / 11 / 17 | 36 / 39 |
-| | | | | **15 × 100 =** | **1,500 canonical rows** | **526 extension rows (1,514 total packed)** |
+| 12 | `STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG` | stm32 / DISCO_F407VG (Disco) | 2.12.0 | 5,201,346 | 63 / 19 / 18 | — |
+| 13 | `esp32:esp32:esp32` | esp32 / ESP32 (Xtensa, "classic") | 3.3.10 | 32,519,944 | 73 / 9 / 18 | 37 / 39 |
+| 14 | `esp32:esp32:esp32s3` | esp32 / ESP32-S3 (Xtensa) | 3.3.10 | 41,096,165 | 73 / 9 / 18 | 36 / 39 |
+| 15 | `esp32:esp32:esp32c3` | esp32 / ESP32-C3 (RISC-V) | 3.3.10 | 40,508,185 | 73 / 9 / 18 | 36 / 39 |
+| 16 | `esp32:esp32:esp32c6` | esp32 / ESP32-C6 (RISC-V) | 3.3.10 | 43,264,720 | 70 / 12 / 18 | 36 / 39 |
+| 17 | `arduino:renesas_uno:minima` | renesas / MINIMA (Uno R4 Minima) | 1.6.0 | 5,690,324 | 69 / 31 / 0 | 17 / 22 |
+| 18 | `arduino:renesas_uno:unor4wifi` | renesas / UNOWIFIR4 (Uno R4 WiFi) | 1.6.0 | 5,671,849 | 70 / 30 / 0 | 21 / 22 |
+| 19 | `STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI` | stm32 / NUCLEO_F429ZI (Nucleo_144) | 2.12.0 | 5,203,310 | 70 / 30 / 0 | — |
+| 20 | `STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE` | stm32 / BLACKPILL_F401CE (GenF4) | 2.12.0 | 2,946,017 | 70 / 30 / 0 | — |
+| 21 | `STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE` | stm32 / BLACKPILL_F411CE (GenF4) | 2.12.0 | 2,944,955 | 70 / 30 / 0 | — |
+| 22 | `STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX` | stm32 / GENERIC_F407VETX (GenF4) | 2.12.0 | 2,967,187 | 70 / 30 / 0 | — |
+| | | | | **22 × 100 =** | **2,200 canonical rows** | **570 extension rows (2,034 total packed)** |
 
 Support flags that matter for execution claims, from the same file:
 
-- Pico 2 RISC-V (`#8`): `firmwareSupported: true`, `simulatorSupported: false`.
-- F411 (`#10`): `firmwareSupported: true`, `simulatorSupported: null`.
-- All other rows have `support: null`; a core pack existing does **not** imply a runner.
+- #9 `rp2040:rp2040:rpipico2:arch=riscv`: `firmwareSupported: true`, `simulatorSupported: False`.
+- #11 `STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE`: `firmwareSupported: true`, `simulatorSupported: None`.
+- #12 `STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG`: `firmwareSupported: true`, `simulatorSupported: None`.
+- #17 `arduino:renesas_uno:minima`: `firmwareSupported: true`, `simulatorSupported: None`.
+- #18 `arduino:renesas_uno:unor4wifi`: `firmwareSupported: true`, `simulatorSupported: None`.
+- #19 `STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI`: `firmwareSupported: true`, `simulatorSupported: None`.
+- #20 `STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE`: `firmwareSupported: true`, `simulatorSupported: None`.
+- #21 `STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE`: `firmwareSupported: true`, `simulatorSupported: None`.
+- #22 `STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX`: `firmwareSupported: true`, `simulatorSupported: None`.
+- Rows without a `support` object: a core pack existing does **not** imply a runner.
 
 ## 2. Cross-board browser firmware matrix — 39/40
 

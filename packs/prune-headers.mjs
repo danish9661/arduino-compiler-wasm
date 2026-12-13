@@ -18,6 +18,7 @@
 // kept file is a byte copy of the input pack.
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { spawnSync } from 'node:child_process';
@@ -155,7 +156,7 @@ export function pruneHeaders({
     throw new Error('pruneHeaders: pass demo or sketch');
   }
 
-  const tmp = fs.mkdtempSync('/tmp/opencode/prune-headers-');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'prune-headers-'));
   try {
     materialize(files, tmp);
     const libFiles = [];

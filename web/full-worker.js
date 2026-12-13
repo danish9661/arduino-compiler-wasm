@@ -834,9 +834,12 @@ async function planBuild(ctx, state, cfg, corePacks, libPacks) {
   const libObjects = libPacks.flatMap((l) => l.plan.artifacts?.objects ?? [])
     .map((p) => '/' + String(p).replace(/^\/+/, ''));
   const isRp = cfg.family === 'rp2040';
-  const objects = dedupeObjectsKeepLast(isRp
-    ? [...(plan.directObjects ?? []).map((p) => p === '{{SKETCH_OBJ}}' ? OBJ : p), ...libObjects]
-    : [OBJ, ...libObjects]);
+  // Direct objects (exact reference link list) apply to every planBuild
+  // family, not just RP2040: AVR packs carry none; Renesas packs carry all
+  // build/core objects. {{SKETCH_OBJ}} maps to OBJ; dedupe keep-last also
+  // removes the duplicate OBJ at position 0 when directObjects has it.
+  const directMapped = (plan.directObjects ?? []).map((p) => p === '{{SKETCH_OBJ}}' ? OBJ : p);
+  const objects = dedupeObjectsKeepLast([OBJ, ...directMapped, ...libObjects]);
   const script = isRp
     ? '/link/memmap_default.ld'
     : '/' + String(plan.artifacts?.script ?? plan.linkerScript ?? '').replace(/^\/+/, '');
@@ -1112,7 +1115,7 @@ export function makeFullBuilder(ctx) {
           state.files.set('/build/lv_conf.h', ctx.enc.encode('#ifndef LV_CONF_H\n#define LV_CONF_H\n#define LV_COLOR_DEPTH 16\n#define LV_USE_LOG 0\n#endif\n'));
         }
 
-        if (cfg.mode === 'generic-avr' || cfg.mode === 'generic-rp2040') {
+        if (cfg.mode === 'generic-avr' || cfg.mode === 'generic-rp2040' || cfg.mode === 'generic-renesas') {
           await planBuild(ctx, state, cfg, corePacks, libPacks);
         } else if (cfg.mode === 'stm32') {
           await stmBuild(ctx, state, cfg, corePacks, libPacks, source);

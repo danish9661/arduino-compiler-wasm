@@ -97,6 +97,23 @@ const dropped = [
   'packs/libs/esp32/esp32-esp32-esp32s3/U8g2/2.36.19/cb661e7bf54c',
   'packs/libs/esp32/esp32-esp32-esp32c3/U8g2/2.36.19/cb661e7bf54c',
   'packs/libs/esp32/esp32-esp32-esp32c6/U8g2/2.36.19/cb661e7bf54c',
+  // Dec-12 add-board batch Pages-only omissions (mirror pages.yml): STM32
+  // U8g2 x7, RP2040 lvgl x4, ESP32 FastLED x4. Dev server still serves them.
+  'packs100/stm32/stm32-disco-disco-f407vg/u8g2',
+  'packs100/stm32/stm32-genf1-bluepill-f103c8/u8g2',
+  'packs100/stm32/stm32-genf4-blackpill-f401ce/u8g2',
+  'packs100/stm32/stm32-genf4-blackpill-f411ce/u8g2',
+  'packs100/stm32/stm32-genf4-generic-f407vetx/u8g2',
+  'packs100/stm32/stm32-nucleo144-nucleo-f429zi/u8g2',
+  'packs100/stm32/stm32-nucleo64-nucleo-f411re/u8g2',
+  'pack100/rp2040-rp2040-rpipico/lvgl',
+  'pack100/rp2040-rp2040-rpipicow/lvgl',
+  'pack100/rp2040-rp2040-rpipico2/lvgl',
+  'pack100/rp2040-rp2040-rpipico2w/lvgl',
+  'packs/libs/esp32/esp32-esp32-esp32/FastLED',
+  'packs/libs/esp32/esp32-esp32-esp32s3/FastLED',
+  'packs/libs/esp32/esp32-esp32-esp32c3/FastLED',
+  'packs/libs/esp32/esp32-esp32-esp32c6/FastLED',
 ];
 // Full core packs the Pages deployment deliberately does not publish. This is
 // the same checked-in policy pages.yml applies, so the dry run can never claim
