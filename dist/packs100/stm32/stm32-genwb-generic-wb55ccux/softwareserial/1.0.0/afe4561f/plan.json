@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "lib",
+  "name": "SoftwareSerial",
+  "version": "1.0.0",
+  "family": "stm32",
+  "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CCUX",
+  "coreVersion": "2.12.0",
+  "flagsHash": "afe4561ffef52459d328efc6ef9ad0f94d64da4585ec8bfe99e6e2f3810de5b3",
+  "abiFlags": [
+    "-mcpu=cortex-m4",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32WBxx",
+    "-DARDUINO=10607",
+    "-DARDUINO_GENERIC_WB55CCUX",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"GENERIC_WB55CCUX\"",
+    "-DVARIANT_H=\"variant_generic.h\"",
+    "-DSTM32WB55xx",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "includes": [
+    "include/1",
+    "include/2",
+    "include/3",
+    "include/4",
+    "include/5",
+    "include/6",
+    "include/7",
+    "include/8",
+    "include/9",
+    "include/10",
+    "include/11",
+    "include/12",
+    "include/13",
+    "include/14",
+    "include/15",
+    "include/16",
+    "include/17",
+    "include/18",
+    "include/19",
+    "include/20",
+    "include/21",
+    "include/22",
+    "include/23"
+  ],
+  "source": [
+    "src/SoftwareSerial.cpp"
+  ],
+  "objects": [
+    "obj/SoftwareSerial/src/SoftwareSerial.cpp.o"
+  ],
+  "artifacts": {
+    "headers": "include/SoftwareSerial",
+    "objects": [
+      "obj/SoftwareSerial/src/SoftwareSerial.cpp.o"
+    ]
+  },
+  "steps": [
+    {
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++",
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ]
+    }
+  ],
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CCUX; headers copied verbatim from the pinned, unmodified library source.",
+    "ABI flags/defines read from GENERIC_WB55CCUX core pack plan.json (flagsHash); flagsHash recomputed from the canonical serializer, never hand-added."
+  ]
+}

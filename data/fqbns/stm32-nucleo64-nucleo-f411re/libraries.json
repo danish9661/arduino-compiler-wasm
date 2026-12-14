@@ -4,7 +4,7 @@
   "family": "stm32",
   "board": "NUCLEO_F411RE (Nucleo_64)",
   "count": 100,
-  "generatedAt": "2026-12-12T19:47:49.395Z",
+  "generatedAt": "2026-12-14T01:15:42.735Z",
   "source": "data/top-100-libraries.json canonical order; packed rows are real, offline-verified packs built in the pack100-stm worktree; failures keep named reasons.",
   "canonicalManifest": "data/top-100-libraries.json",
   "fqbnRegistry": "data/fqbns.json",
@@ -1045,7 +1045,7 @@
       "name": "WiFi101",
       "status": "installable-not-packed",
       "pack": null,
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiServer.h:      SOCKET _socket;\n      |         ^~~~~~\nMultiple libraries were found for \"WiFiServer.h\"\n  Used: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/WiFi101\n  Not used: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/WiFiNINA\nError during build: exit status 1\n",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "WiFi101",
@@ -1057,7 +1057,7 @@
       },
       "failure": {
         "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header WiFiServer.h:      SOCKET _socket;\n      |         ^~~~~~\nMultiple libraries were found for \"WiFiServer.h\"\n  Used: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/WiFi101\n  Not used: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/WiFiNINA\nError during build: exit status 1\n"
+        "message": "all header candidates failed: no objects from library for header WiFiServer.h"
       }
     },
     {

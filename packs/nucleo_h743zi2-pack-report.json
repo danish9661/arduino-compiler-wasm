@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "generator": "packs/build-core-stm32.mjs",
+  "serializer": "packs/pack-format.mjs",
+  "serializerSha256": "da9ceebd7e4f6ad6382c50400644e9d9e06da8372ca06a818c051dc8031bb2c3",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
+  "board": "NUCLEO_H743ZI2",
+  "family": "stm32",
+  "core": "STMicroelectronics:stm32@2.12.0",
+  "target": "cortex-m7",
+  "floatAbi": "hard",
+  "mcu": "cortex-m7",
+  "gccMultilib": "thumb/v7e-m+fp/hard",
+  "sourceDateEpoch": "0",
+  "builtAt": "1970-01-01T00:00:00.000Z",
+  "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
+  "packPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H743ZI2/3dad2a873e6f/pack.tar.br",
+  "bytes": 3472156,
+  "sha256": "795c0629f2e9f036708235ac2ed714fb5b7e603e118ec0d83218cd9a98543a8d",
+  "files": 1694,
+  "counts": {
+    "headers": 1491,
+    "coreArchives": 1,
+    "directObjects": 186,
+    "syslibs": 11,
+    "linkerScripts": 3,
+    "steps": 3
+  },
+  "planSteps": [
+    "sketch:clang",
+    "link:ld.lld",
+    "objcopy:llvm-objcopy"
+  ],
+  "planIncludes": 23,
+  "canary": {
+    "kind": "blink",
+    "ledBuiltin": "PB0",
+    "reason": ""
+  },
+  "verify": {
+    "ok": true,
+    "errors": [],
+    "stats": {
+      "files": 1694,
+      "bytes": 3472156,
+      "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562"
+    }
+  },
+  "ready": false,
+  "l1Only": true
+}

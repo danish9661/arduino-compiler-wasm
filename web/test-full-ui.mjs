@@ -91,6 +91,30 @@ const demoNeedles = {
   'rp2040:rp2040:rpipico2:arch=riscv': 'LED_BUILTIN',
   'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8': 'F1SWEEP_TICK',
   'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE': 'NUCLEO_F411RE',
+  'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CC': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F411RETX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VGTX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F429ZITX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CCUX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenG4:pnum=GENERIC_G474RETX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenG4:pnum=WEACT_G474CE': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF1:pnum=BLACKPILL_F103CB': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF1:pnum=GENERIC_F103CBTX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF3:pnum=BLACKPILL_F303CC': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Disco:pnum=DISCO_F303VC': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZITX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZGTX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF2:pnum=GENERIC_F207VGTX': 'BLINK_INTERVAL_MS',
   'STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG': 'BLINK_INTERVAL_MS',
   'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI': 'BLINK_INTERVAL_MS',
   'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE': 'BLINK_INTERVAL_MS',
@@ -122,7 +146,7 @@ try {
   check('dev server healthy with reference toolchain', health.ok, `clang-v3 sha=${health.toolchain.files['clang.wasm'].sha256.slice(0, 12)}…`);
 
   const served = await (await fetch(BASE + 'fqbns.json')).json();
-  check('registry served from read-only main', served.fqbnCount === 22 && served.totalLibraryRows === 2200
+  check('registry served from read-only main', served.fqbnCount === 46 && served.totalLibraryRows === 4600
     && served.totalPackedRows === 1552 // canonical packed after PACKSPEC + new-board lanes
     && served.fqbns.length === registry.fqbns.length,
     `${served.fqbnCount} FQBNs · ${served.totalLibraryRows} library rows · ${served.totalPackedRows} packed`);
@@ -138,7 +162,7 @@ try {
 
   const options = await page.locator('#fqbn option').allTextContents();
   const values = await page.locator('#fqbn option').evaluateAll((els) => els.map((e) => e.value));
-  check('FQBN dropdown has all 22 verified FQBNs', options.length === 22
+  check('FQBN dropdown has all 46 verified FQBNs', options.length === 46
     && values.slice().sort().join('|') === registry.fqbns.map((b) => b.fqbn).sort().join('|'),
     `${values.length} options, no invented FQBN`);
   check('honesty banner present (no L2 / no ready)',

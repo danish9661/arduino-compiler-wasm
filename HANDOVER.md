@@ -20,7 +20,7 @@ This document is the complete technical handover for the next agent or maintaine
 
 ---
 
-## 2. Current Board & Library Coverage (22 FQBNs)
+## 2. Current Board & Library Coverage (46 FQBNs)
 
 Registry: [data/fqbns.json](data/fqbns.json) | Unified catalog: [libraries/index.json](libraries/index.json) | Docs: [docs/DEVICE-MATRIX.md](docs/DEVICE-MATRIX.md)
 
@@ -28,11 +28,11 @@ Registry: [data/fqbns.json](data/fqbns.json) | Unified catalog: [libraries/index
 |---|---|---|
 | **AVR** | Arduino AVR Core `1.8.8` + `avr-libc` | `arduino:avr:uno`, `arduino:avr:nano:cpu=atmega328old`, `arduino:avr:mega:cpu=atmega2560`, `arduino:avr:leonardo` |
 | **RP2040 / RP2350** | `arduino-pico` `6.0.0` (on Pico-SDK) | `rp2040:rp2040:rpipico`, `rp2040:rp2040:rpipicow` (BLE `ipbtstack=ipv4btcble`), `rp2040:rp2040:rpipico2`, `rp2040:rp2040:rpipico2w`, `rp2040:rp2040:rpipico2:arch=riscv` |
-| **STM32** | `Arduino_Core_STM32` `2.12.0` (CMSIS + HAL) | `STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8`, `STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE`, `STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG`, `STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI`, `STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE`, `STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE`, `STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX` |
+| **STM32** | `Arduino_Core_STM32` `2.12.0` (CMSIS + HAL) | `STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8`, `STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE`, `STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG`, `STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI`, `STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE`, `STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE`, `STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX`, `STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE`, `STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX`, `STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CC`, `STMicroelectronics:stm32:GenF4:pnum=GENERIC_F411RETX`, `STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VGTX`, `STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE`, `STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI`, `STMicroelectronics:stm32:GenF4:pnum=GENERIC_F429ZITX`, `STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX`, `STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CCUX`, `STMicroelectronics:stm32:GenG4:pnum=GENERIC_G474RETX`, `STMicroelectronics:stm32:GenG4:pnum=WEACT_G474CE`, `STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX`, `STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB`, `STMicroelectronics:stm32:GenF1:pnum=BLACKPILL_F103CB`, `STMicroelectronics:stm32:GenF1:pnum=GENERIC_F103CBTX`, `STMicroelectronics:stm32:GenF3:pnum=BLACKPILL_F303CC`, `STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX`, `STMicroelectronics:stm32:Disco:pnum=DISCO_F303VC`, `STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2`, `STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI`, `STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZITX`, `STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZGTX`, `STMicroelectronics:stm32:GenF2:pnum=GENERIC_F207VGTX` |
 | **Renesas Uno R4** | `arduino:renesas_uno` `1.6.0` (RA4M1 + FSP; WiFi board adds ESP32-S3 module libs) | `arduino:renesas_uno:minima`, `arduino:renesas_uno:unor4wifi` |
 | **ESP32** | `arduino-esp32` `3.3.10` (on ESP-IDF) | `esp32:esp32:esp32`, `esp32:esp32:esp32s3`, `esp32:esp32:esp32c3`, `esp32:esp32:esp32c6` |
 
-- **Canonical library rows:** **2,200** (`22 × 100` in `data/fqbns/<slug>/libraries.json`)
+- **Canonical library rows:** **4,600** (`46 × 100` in `data/fqbns/<slug>/libraries.json`)
 - **Core-bundled & wireless/HID extension rows:** **570** across ESP32 (including `WiFi`, `BLE`, `USB`, `NimBLE-Arduino`, and all core-bundled IDF libraries), RP2040 (`WiFi`, `BLE`, `KeyboardBLE`, `MouseBLE`, `Keyboard`, `Mouse`, and core-bundled libs), and STM32 (`EEPROM`, `SPI`, `Wire`, `SoftwareSerial`, `IWatchdog`, etc.)
 - **Total packed entries in `libraries/index.json`:** **1,514** (`pack.tar.br` archives with `meta.json`, `plan.json`, `include/**`, `obj/**`)
 

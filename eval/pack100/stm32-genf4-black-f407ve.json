@@ -1,0 +1,1613 @@
+{
+  "schema": 1,
+  "slug": "stm32-genf4-black-f407ve",
+  "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE",
+  "family": "stm32",
+  "coreVersion": "2.12.0",
+  "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+  "flagsSource": "BLACK_F407VE core pack plan.json (flagsHash)",
+  "generatedAt": "2026-12-14T02:18:30.708Z",
+  "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
+  "counts": {
+    "packed": 70,
+    "installable-not-packed": 30,
+    "not-applicable-to-family": 0
+  },
+  "packedBytes": 8740489,
+  "packedNames": [
+    "EEPROM",
+    "SoftwareSerial",
+    "SPI",
+    "Wire",
+    "Servo",
+    "LiquidCrystal",
+    "Stepper",
+    "SD",
+    "Adafruit NeoPixel",
+    "Adafruit GFX Library",
+    "Adafruit SSD1306",
+    "Adafruit BusIO",
+    "Adafruit Unified Sensor",
+    "DHT sensor library",
+    "PubSubClient",
+    "IRremote",
+    "U8g2",
+    "NeoPixelBus by Makuna",
+    "Adafruit BME280 Library",
+    "Adafruit BMP280 Library",
+    "Adafruit SHT31 Library",
+    "Adafruit MCP9808 Library",
+    "Adafruit ADS1X15",
+    "NewPing",
+    "OneWire",
+    "DallasTemperature",
+    "RTClib",
+    "Time",
+    "ArduinoHttpClient",
+    "WiFiEsp",
+    "Adafruit ILI9341",
+    "Adafruit ST7735 and ST7789 Library",
+    "Adafruit RGB LCD Shield Library",
+    "Adafruit VS1053 Library",
+    "SparkFun BME280",
+    "WiFi",
+    "Ethernet",
+    "ArduinoMqttClient",
+    "WiFiManager",
+    "TinyGSM",
+    "ArduinoECCX08",
+    "ArduinoBearSSL",
+    "WebSockets",
+    "ThingSpeak",
+    "Adafruit MQTT Library",
+    "Adafruit FONA Library",
+    "Adafruit GPS Library",
+    "TinyGPSPlus",
+    "NeoGPS",
+    "ArduinoOTA",
+    "SdFat",
+    "DS3231",
+    "TFT_eSPI",
+    "SimpleTimer",
+    "AccelStepper",
+    "Adafruit PWM Servo Driver Library",
+    "Keypad",
+    "Bounce2",
+    "TM1637",
+    "LedControl",
+    "CircularBuffer",
+    "Adafruit DotStar",
+    "WS2812FX",
+    "Adafruit MPU6050",
+    "Adafruit LIS3DH",
+    "Adafruit TSL2591 Library",
+    "Adafruit APDS9960 Library",
+    "Adafruit BNO055",
+    "Adafruit BME680 Library",
+    "Adafruit VEML7700 Library"
+  ],
+  "failures": [
+    {
+      "rank": 2,
+      "name": "HID",
+      "version": "1.0",
+      "reason": "Installed/pinned library exists but no real pack: HID: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 10,
+      "name": "FastLED",
+      "version": "3.9.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 17,
+      "name": "ArduinoJson",
+      "version": "7.4.3",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 20,
+      "name": "U8glib",
+      "version": "1.19.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 28,
+      "name": "Adafruit Motor Shield V2",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 29,
+      "name": "Adafruit Wave Shield",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Adafruit Wave Shield: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 30,
+      "name": "CapacitiveSensor",
+      "version": "0.5.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 31,
+      "name": "TimerOne",
+      "version": "1.1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: m-compiler/scratch/sketches/stm32-genf4-black-f407ve/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 32,
+      "name": "TimerThree",
+      "version": "1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-genf4-black-f407ve/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 33,
+      "name": "EnableInterrupt",
+      "version": "1.1.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: lack-f407ve/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 40,
+      "name": "WiFiNINA",
+      "version": "2.1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: anish1075/Pictures/wasm-compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.cpp:1147:1: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n 1147 | PinStatus WiFiDrv::digitalRead(uint8_t pin)\n      | ^~~~~~~~~\n      | ITStatus\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 45,
+      "name": "Adafruit PN532 Library",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 48,
+      "name": "Sensirion SHT31",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 49,
+      "name": "Arduino Modbus",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 50,
+      "name": "Arduino MQTT",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 53,
+      "name": "ArduinoBLE",
+      "version": "2.1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 55,
+      "name": "WiFi101",
+      "version": "0.16.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h"
+    },
+    {
+      "rank": 57,
+      "name": "GSM",
+      "version": "1.0.6",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 59,
+      "name": "ArduinoIoTCloud",
+      "version": "2.10.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 63,
+      "name": "ESPAsyncWebServer",
+      "version": "3.1.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 64,
+      "name": "AsyncTCP",
+      "version": "1.1.4",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 65,
+      "name": "AsyncMqttClient",
+      "version": "0.9.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: h/sketches/stm32-genf4-black-f407ve/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 67,
+      "name": "Blynk",
+      "version": "1.4.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: tures/wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 73,
+      "name": "RTCZero",
+      "version": "1.6.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 74,
+      "name": "Arduino Low Power",
+      "version": "1.2.2",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 79,
+      "name": "lvgl",
+      "version": "9.6.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ictures/wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 80,
+      "name": "MsTimer2",
+      "version": "1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 85,
+      "name": "Encoder",
+      "version": "1.4.4",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: 5/Pictures/wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 87,
+      "name": "AltSoftSerial",
+      "version": "1.4",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: ch/sketches/stm32-genf4-black-f407ve/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 90,
+      "name": "Streaming",
+      "version": "6.3.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h"
+    }
+  ],
+  "rows": [
+    {
+      "rank": 1,
+      "name": "EEPROM",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/eeprom/2.0.1/9b5105b1/pack.tar.br",
+        "bytes": 4912,
+        "sha256": "5624d3afe37bbcaf80368fabb292162e4ae36c02c531e56feb4849d9cc360bda",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.0.1",
+        "sourceSha256": "4e5e14bfc874bca3965ce4c360e73b7362cf5f765ba67277f94f9636a1e6db89"
+      }
+    },
+    {
+      "rank": 2,
+      "name": "HID",
+      "status": "installable-not-packed",
+      "version": "1.0",
+      "sourceKind": null,
+      "reason": "Installed/pinned library exists but no real pack: HID: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "HID: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 3,
+      "name": "SoftwareSerial",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/softwareserial/1.0.0/9b5105b1/pack.tar.br",
+        "bytes": 6201,
+        "sha256": "0644b91fdcd8a69592e1345662872463634de811ae29fc0c770726b38ea116d3",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.0.0",
+        "sourceSha256": "48c449769641421ec55879e0149e98a13403f88fa3db2d4d4db7d8abdeb11335"
+      }
+    },
+    {
+      "rank": 4,
+      "name": "SPI",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/spi/1.1.0/9b5105b1/pack.tar.br",
+        "bytes": 6823,
+        "sha256": "dac235451cbddb754c97230768ea86aca72596ea33ba80eac4f91f766c46f090",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.1.0",
+        "sourceSha256": "c2999995cc7241f748c40333442c918c40a804a8c1d143acecce4e42839417af"
+      }
+    },
+    {
+      "rank": 5,
+      "name": "Wire",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/wire/1.0.0/9b5105b1/pack.tar.br",
+        "bytes": 9900,
+        "sha256": "20e8fcb57ef5b1d1ebdaa9c0cde5ef2f7630b1f0f472c3a2d3c7d72ead4257d5",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.0.0",
+        "sourceSha256": "5ac5475c5c3c4a67c6bba0880ece2938b26e31785781d1736947c581bed020e6"
+      }
+    },
+    {
+      "rank": 6,
+      "name": "Servo",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/servo/1.1.2/9b5105b1/pack.tar.br",
+        "bytes": 5397,
+        "sha256": "16ad547754e94aab7bc526cd2154dc4a82d419b8ed2fad6f03439faa113c9ddc",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.1.2",
+        "sourceSha256": "4a0b86fb4361ef878bc5f87b6adaa79d13a6017d38a3fc79a5f483fe7b38aae0"
+      }
+    },
+    {
+      "rank": 7,
+      "name": "LiquidCrystal",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.7, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/liquidcrystal/1.0.7/9b5105b1/pack.tar.br",
+        "bytes": 4751,
+        "sha256": "cac7abe5f025148131e916333462f1b0ca70058e810b767a8ca6802c9b4bdfe7",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.0.7",
+        "sourceSha256": "ca7ba202ad3b0c7d597edfed656e8290375578a1e79465494c525da3a93fbac7"
+      }
+    },
+    {
+      "rank": 8,
+      "name": "Stepper",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/stepper/1.1.3/9b5105b1/pack.tar.br",
+        "bytes": 3911,
+        "sha256": "a54ef64c4d7d6b97d90d9da317443222ed13a4ba90bd468b24f995cf6d28686f",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.1.3",
+        "sourceSha256": "8e71d6f5bb9a39701f85ad8244ff885eac1eae23a2cae966d3bd811bf8163dec"
+      }
+    },
+    {
+      "rank": 9,
+      "name": "SD",
+      "status": "packed",
+      "reason": "Real library pack: 5 GCC object(s), 8 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/sd/1.3.0/9b5105b1/pack.tar.br",
+        "bytes": 41887,
+        "sha256": "c89ad2003916f1d7aed1b7f7e79b3c044baa036c25236d41ed6f00c7429103a9",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.3.0",
+        "sourceSha256": "20b434691d14ba2528f51f3c9100afb83725fe65f7b886691d97a2f3335c286e"
+      }
+    },
+    {
+      "rank": 10,
+      "name": "FastLED",
+      "status": "installable-not-packed",
+      "version": "3.9.0",
+      "sourceKind": "arduino-cli@3.9.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 11,
+      "name": "Adafruit NeoPixel",
+      "status": "packed",
+      "reason": "Real library pack: 6 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.15.5, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitneopixel/1.15.5/9b5105b1/pack.tar.br",
+        "bytes": 13111,
+        "sha256": "a3b9e3a4d23111ea53a0aebf0468938dfbe462e4a0c20c2a947b05557f9c9001",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.15.5",
+        "sourceSha256": "9087a9aa2964483eface434914071c4fe8fa8a9f8b4a5592aa8f8332bdca5a42"
+      }
+    },
+    {
+      "rank": 12,
+      "name": "Adafruit GFX Library",
+      "status": "packed",
+      "reason": "Real library pack: 4 GCC object(s), 57 verbatim header(s); installed arduino-cli@1.12.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitgfxlibrary/1.12.6/9b5105b1/pack.tar.br",
+        "bytes": 201864,
+        "sha256": "c39c49dc17859b802cbb6170f0e898628e6bca935bf74f285d0cd30b61cd61b2",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.12.6",
+        "sourceSha256": "d2848ba9c579d44078e5dce72345221c07565752a79ba55e281286e570525246"
+      }
+    },
+    {
+      "rank": 13,
+      "name": "Adafruit SSD1306",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@2.5.17, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitssd1306/2.5.17/9b5105b1/pack.tar.br",
+        "bytes": 10650,
+        "sha256": "7e7e64f94c3f8d66e8b884e1938e522dbd4f186bf1a72b037da782e971cefd23",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.5.17",
+        "sourceSha256": "6d278fe2ccab84d6134468ad5eaa289a79f2b0e2dd8e0de7691afdff4f4bf142"
+      }
+    },
+    {
+      "rank": 14,
+      "name": "Adafruit BusIO",
+      "status": "packed",
+      "reason": "Real library pack: 4 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.17.4, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitbusio/1.17.4/9b5105b1/pack.tar.br",
+        "bytes": 10073,
+        "sha256": "0cb6ae931fb8d9b15c5a4a7cf01e44e2dfa22104a03854b170a0cf060a043457",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.17.4",
+        "sourceSha256": "699c40e33673889f5b4869ea29747e683304a79887d02f5bd62780dad6d28c33"
+      }
+    },
+    {
+      "rank": 15,
+      "name": "Adafruit Unified Sensor",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.15, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitunifiedsensor/1.1.15/9b5105b1/pack.tar.br",
+        "bytes": 8213,
+        "sha256": "eba903ce6fb98968e74bc46831c65e28eb452c3af09ab5235d1a4b279d870096",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.1.15",
+        "sourceSha256": "4ca1016f3641adaf81ebea18ab02182ba05278c7e6f4384fffd2ee22074437cf"
+      }
+    },
+    {
+      "rank": 16,
+      "name": "DHT sensor library",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/dhtsensorlibrary/1.4.7/9b5105b1/pack.tar.br",
+        "bytes": 7466,
+        "sha256": "3b4acd15b302b7688615e96e1d35ffa0708731af67be58993b3825282757cb32",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.4.7",
+        "sourceSha256": "0650ae990c778bd6eb28d6219a622cffed18c1000240aa496442ec3c92324ae3"
+      }
+    },
+    {
+      "rank": 17,
+      "name": "ArduinoJson",
+      "status": "installable-not-packed",
+      "version": "7.4.3",
+      "sourceKind": "arduino-cli@7.4.3",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header Configuration.hpp: wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 18,
+      "name": "PubSubClient",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 10 verbatim header(s); installed arduino-cli@2.8, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/pubsubclient/2.8/9b5105b1/pack.tar.br",
+        "bytes": 10900,
+        "sha256": "6377518c00f58ba4f1e3a044dacfa97fe718d7586e2e8457e0245b51b2187148",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.8",
+        "sourceSha256": "64c6d8702bccf77b00602886bec8b3f1c29c0a2ff52e5175ca1a003c61fbb9cf"
+      }
+    },
+    {
+      "rank": 19,
+      "name": "IRremote",
+      "status": "packed",
+      "reason": "Real library pack: 0 GCC object(s), 39 verbatim header(s); installed arduino-cli@4.7.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/irremote/4.7.1/9b5105b1/pack.tar.br",
+        "bytes": 110270,
+        "sha256": "e2dc55938ddc0d30fba5f046355528fc00a1046c3fd7dc7f794aa789f8a6ace0",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "4.7.1",
+        "sourceSha256": "88a62a438472c22fd55c9c5a4706e4b26e92c49dd0ad5baa7118558f7a765447"
+      }
+    },
+    {
+      "rank": 20,
+      "name": "U8glib",
+      "status": "installable-not-packed",
+      "version": "1.19.1",
+      "sourceKind": "arduino-cli@1.19.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 21,
+      "name": "U8g2",
+      "status": "packed",
+      "reason": "Real library pack: 134 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.36.19, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/u8g2/2.36.19/9b5105b1/pack.tar.br",
+        "bytes": 6530125,
+        "sha256": "a34f4437fd193946e5b2b3aef52dc415304fd4b7402d1379705aa85c48a0e1ef",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.36.19",
+        "sourceSha256": "5f6fc1cd069b6f806d113c04d0b30e86e51deed509bdb6583150f616fe496b37"
+      }
+    },
+    {
+      "rank": 22,
+      "name": "NeoPixelBus by Makuna",
+      "status": "packed",
+      "reason": "Real library pack: 26 GCC object(s), 132 verbatim header(s); installed arduino-cli@2.8.4, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/neopixelbusbymakuna/2.8.4/9b5105b1/pack.tar.br",
+        "bytes": 103496,
+        "sha256": "3d28e29a5cdb4b1ad94a891008e83f6d8c82791c07ec85b9241cfff448f8f20d",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.8.4",
+        "sourceSha256": "ca5841c6128cd75e574f7e89c72117622e9d83b843872aebf529fc1381a5a859"
+      }
+    },
+    {
+      "rank": 23,
+      "name": "Adafruit BME280 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitbme280library/2.3.0/9b5105b1/pack.tar.br",
+        "bytes": 8526,
+        "sha256": "fbff9841f9c60cecd760c4676a17633105b1305cb93cf81316ee36f223f9e74b",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.3.0",
+        "sourceSha256": "6d2317fb517e23603f7354af2085a53fc500816c5a9ed01f79503e044f18f965"
+      }
+    },
+    {
+      "rank": 24,
+      "name": "Adafruit BMP280 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitbmp280library/3.0.0/9b5105b1/pack.tar.br",
+        "bytes": 7581,
+        "sha256": "a2dbe2cfcf339dd518ea15944a5a6b71c15e53e8bb4d4e4b743bb4b28b88c64f",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "3.0.0",
+        "sourceSha256": "2581c1d9a343a6ade1cc7a43cf6f42dc8019c4b760afe16c4cacdcc4354b6c4f"
+      }
+    },
+    {
+      "rank": 25,
+      "name": "Adafruit SHT31 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitsht31library/2.2.2/9b5105b1/pack.tar.br",
+        "bytes": 4307,
+        "sha256": "fe7a94ddc96e82e6faa24652d6f2ec65f0d3bc3d5bf1210611698dda4642d595",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.2.2",
+        "sourceSha256": "839227739956e31eb87fb8ffeb098e4810559bdb22ad1f11e928f33ac873d498"
+      }
+    },
+    {
+      "rank": 26,
+      "name": "Adafruit MCP9808 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitmcp9808library/2.0.2/9b5105b1/pack.tar.br",
+        "bytes": 4842,
+        "sha256": "ac4486b6f8737347f355130d04cd97e72fcaef3914af9e4363683e5b2744289d",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.0.2",
+        "sourceSha256": "fc8bad3860f3257cf18c2c35f6042efaff0f06264937da5528e90cb823b58897"
+      }
+    },
+    {
+      "rank": 27,
+      "name": "Adafruit ADS1X15",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitads1x15/2.6.2/9b5105b1/pack.tar.br",
+        "bytes": 5421,
+        "sha256": "66c18d18af88e7554ac1d062b577080848a8a837ff103e8ed0128269b38e6e55",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.6.2",
+        "sourceSha256": "429b70d9e825f8b331e748ebb28b7e5787035255c78bd16f6903a0147e845dc5"
+      }
+    },
+    {
+      "rank": 28,
+      "name": "Adafruit Motor Shield V2",
+      "status": "installable-not-packed",
+      "version": null,
+      "sourceKind": null,
+      "reason": "Installed/pinned library exists but no real pack: Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 29,
+      "name": "Adafruit Wave Shield",
+      "status": "installable-not-packed",
+      "version": null,
+      "sourceKind": null,
+      "reason": "Installed/pinned library exists but no real pack: Adafruit Wave Shield: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Adafruit Wave Shield: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 30,
+      "name": "CapacitiveSensor",
+      "status": "installable-not-packed",
+      "version": "0.5.1",
+      "sourceKind": "arduino-cli@0.5.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 31,
+      "name": "TimerOne",
+      "status": "installable-not-packed",
+      "version": "1.1.1",
+      "sourceKind": "arduino-cli@1.1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: m-compiler/scratch/sketches/stm32-genf4-black-f407ve/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: m-compiler/scratch/sketches/stm32-genf4-black-f407ve/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 32,
+      "name": "TimerThree",
+      "status": "installable-not-packed",
+      "version": "1.1",
+      "sourceKind": "arduino-cli@1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-genf4-black-f407ve/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-genf4-black-f407ve/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 33,
+      "name": "EnableInterrupt",
+      "status": "installable-not-packed",
+      "version": "1.1.0",
+      "sourceKind": "arduino-cli@1.1.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: lack-f407ve/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: lack-f407ve/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 34,
+      "name": "NewPing",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.9.7, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/newping/1.9.7/9b5105b1/pack.tar.br",
+        "bytes": 7222,
+        "sha256": "4628b11d7944c7969a52a5dfb02c28aba9b23e534a49cc4a556e0fc4c6f780d6",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.9.7",
+        "sourceSha256": "8afc16c629ec205888a0f5c4bbc0c3d54e9c54d8bbc1786d1b792091e8766ec0"
+      }
+    },
+    {
+      "rank": 35,
+      "name": "OneWire",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.3.8, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/onewire/2.3.8/9b5105b1/pack.tar.br",
+        "bytes": 9319,
+        "sha256": "b21e1e87d1fbe39171993e9e2c1b92c64d47bda5d5add2c248cd5004bd8a9db1",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.3.8",
+        "sourceSha256": "6d59ff4e3bcd905e4eb1cf5ed78204a586ee3d0d1ea6af9f6eb17110a92fb750"
+      }
+    },
+    {
+      "rank": 36,
+      "name": "DallasTemperature",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@4.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/dallastemperature/4.0.6/9b5105b1/pack.tar.br",
+        "bytes": 8117,
+        "sha256": "758fc0058f0dc396e5f4d2df7d2bcb759a98b9b443e068a78fabd7d67244dd62",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "4.0.6",
+        "sourceSha256": "888584a145629c090dbfc1e360de1bb00944e7a37149aea09f469910c37a266a"
+      }
+    },
+    {
+      "rank": 37,
+      "name": "RTClib",
+      "status": "packed",
+      "reason": "Real library pack: 7 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.4, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/rtclib/2.1.4/9b5105b1/pack.tar.br",
+        "bytes": 13706,
+        "sha256": "e8089b80503bcf29bd18f449d126e935cf1df81074f5e0650ddcc12d832c7167",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.1.4",
+        "sourceSha256": "7e41b188246782387181ee61105a94fee91b31034650d192e09ebd843955f956"
+      }
+    },
+    {
+      "rank": 38,
+      "name": "Time",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/time/1.6.1/9b5105b1/pack.tar.br",
+        "bytes": 6937,
+        "sha256": "2050fa199b587e0b452732b5fe620b9031d9b589c8eacaea7ea122335b14bcbe",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.6.1",
+        "sourceSha256": "f94f58527b6521ee7e4c5dd60ae678db273f239d56151c084e79da3f9d853c3a"
+      }
+    },
+    {
+      "rank": 39,
+      "name": "ArduinoHttpClient",
+      "status": "packed",
+      "reason": "Real library pack: 5 GCC object(s), 7 verbatim header(s); installed arduino-cli@0.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/arduinohttpclient/0.6.2/9b5105b1/pack.tar.br",
+        "bytes": 21395,
+        "sha256": "113719594d98cb5cbf18cb79dbea0852f4584a69f2c4efb6cd13a03b0a8d3bbe",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "0.6.2",
+        "sourceSha256": "64234a274f9f05118c63d8a6bc5e52d97d9be72b97c5abd1c43b02bb8c45a4d6"
+      }
+    },
+    {
+      "rank": 40,
+      "name": "WiFiNINA",
+      "status": "installable-not-packed",
+      "version": "2.1.1",
+      "sourceKind": "arduino-cli@2.1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: anish1075/Pictures/wasm-compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.cpp:1147:1: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n 1147 | PinStatus WiFiDrv::digitalRead(uint8_t pin)\n      | ^~~~~~~~~\n      | ITStatus\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: anish1075/Pictures/wasm-compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.cpp:1147:1: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n 1147 | PinStatus WiFiDrv::digitalRead(uint8_t pin)\n      | ^~~~~~~~~\n      | ITStatus\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 41,
+      "name": "WiFiEsp",
+      "status": "packed",
+      "reason": "Real library pack: 6 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/wifiesp/2.2.2/9b5105b1/pack.tar.br",
+        "bytes": 29342,
+        "sha256": "33de5f6037055bd8bdb7211fe2874c57d1773ad498c9fd891bf1e9f6f7736abd",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.2.2",
+        "sourceSha256": "c19c2be0c54e69ed3d94e837b6367bcd32b64005fee2f2f59454d3241590e1a5"
+      }
+    },
+    {
+      "rank": 42,
+      "name": "Adafruit ILI9341",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitili9341/1.6.4/9b5105b1/pack.tar.br",
+        "bytes": 5159,
+        "sha256": "22f90e275cbf8aa60db1b8be8e52b9f51bba4785e8588a20c8084cfa49cc34d9",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.6.4",
+        "sourceSha256": "daa2a71c11a71515ad78b1c4877e18324545268f945b265f8c4456c833bea4ba"
+      }
+    },
+    {
+      "rank": 43,
+      "name": "Adafruit ST7735 and ST7789 Library",
+      "status": "packed",
+      "reason": "Real library pack: 4 GCC object(s), 4 verbatim header(s); installed arduino-cli@1.11.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitst7735andst7789library/1.11.0/9b5105b1/pack.tar.br",
+        "bytes": 8643,
+        "sha256": "1b8d899af9378200e7b7e0bc9dcc15b7ba83a9638ed4ea15d3e280103961d006",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.11.0",
+        "sourceSha256": "2219a331fe250534593dbcd85dde8023619b4aed3a731ef0fb1e831f7d7a81b0"
+      }
+    },
+    {
+      "rank": 44,
+      "name": "Adafruit RGB LCD Shield Library",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitrgblcdshieldlibrary/1.2.2/9b5105b1/pack.tar.br",
+        "bytes": 8004,
+        "sha256": "4cb531088e894db647f17afd7fbbd12716871d614d5e5e74f012f7aec1d8e0b1",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.2.2",
+        "sourceSha256": "9876c85cbab60f1c5e90d5e3db531aa8c0ef549af8cde320d4e89b038a2ea8cc"
+      }
+    },
+    {
+      "rank": 45,
+      "name": "Adafruit PN532 Library",
+      "status": "installable-not-packed",
+      "version": null,
+      "sourceKind": null,
+      "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 46,
+      "name": "Adafruit VS1053 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitvs1053library/1.4.5/9b5105b1/pack.tar.br",
+        "bytes": 9750,
+        "sha256": "58a475f69e8b796b08a9149b7259d129ab00f532ecfd449c63507008a672fe78",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.4.5",
+        "sourceSha256": "5ee3f473f6119676ea6a6d983e05e42fe409581e51768f4c6bfc2f66b9c42fe7"
+      }
+    },
+    {
+      "rank": 47,
+      "name": "SparkFun BME280",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.11, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/sparkfunbme280/2.0.11/9b5105b1/pack.tar.br",
+        "bytes": 8334,
+        "sha256": "fea2e70f555ce77e94b47038f3891445ddd7c1525eae2d6a30303f97a8c648fe",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.0.11",
+        "sourceSha256": "73f14832fd7de647154ce85baa1ea522c06f42acb7de6fee2affc7c05e773562"
+      }
+    },
+    {
+      "rank": 48,
+      "name": "Sensirion SHT31",
+      "status": "installable-not-packed",
+      "version": null,
+      "sourceKind": null,
+      "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Sensirion SHT31: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 49,
+      "name": "Arduino Modbus",
+      "status": "installable-not-packed",
+      "version": null,
+      "sourceKind": null,
+      "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Arduino Modbus: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 50,
+      "name": "Arduino MQTT",
+      "status": "installable-not-packed",
+      "version": null,
+      "sourceKind": null,
+      "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Arduino MQTT: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 51,
+      "name": "WiFi",
+      "status": "packed",
+      "reason": "Real library pack: 7 GCC object(s), 159 verbatim header(s); installed arduino-cli@1.2.7, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/wifi/1.2.7/9b5105b1/pack.tar.br",
+        "bytes": 250574,
+        "sha256": "4a5a808eb7a323e4b7af88d521cf1bf0289b4d5140bdd51dcd449df191ac30a8",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.2.7",
+        "sourceSha256": "1d3fc15ca70d8d0e26b18926251f2a9568addace9e372de3ae1be730173d45f4"
+      }
+    },
+    {
+      "rank": 52,
+      "name": "Ethernet",
+      "status": "packed",
+      "reason": "Real library pack: 8 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/ethernet/2.0.2/9b5105b1/pack.tar.br",
+        "bytes": 25163,
+        "sha256": "7b4a7f484e4247775b10987c005b1cb89d103ab6ef8fcf81cd8a9c702fd73a58",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.0.2",
+        "sourceSha256": "82c84c1c51239c320184c6e3d44597de7239ec3d9c956d5d42e902ea652e70a7"
+      }
+    },
+    {
+      "rank": 53,
+      "name": "ArduinoBLE",
+      "status": "installable-not-packed",
+      "version": "2.1.1",
+      "sourceKind": "arduino-cli@2.1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 54,
+      "name": "ArduinoMqttClient",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@0.1.8, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/arduinomqttclient/0.1.8/9b5105b1/pack.tar.br",
+        "bytes": 16273,
+        "sha256": "c51a0d8e793ab698e84248ff008ab85e8c10fcbc29ce946f594b2c6b46dfb4f4",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "0.1.8",
+        "sourceSha256": "4dd979be5225e2500c7ca2b6a61e49b8cc931eed8f6c985bb2fc770a626dc24a"
+      }
+    },
+    {
+      "rank": 55,
+      "name": "WiFi101",
+      "status": "installable-not-packed",
+      "version": "0.16.1",
+      "sourceKind": "arduino-cli@0.16.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: no objects from library for header WiFiServer.h"
+      }
+    },
+    {
+      "rank": 56,
+      "name": "WiFiManager",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 6 verbatim header(s); installed arduino-cli@2.0.17, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/wifimanager/2.0.17/9b5105b1/pack.tar.br",
+        "bytes": 19850,
+        "sha256": "0ecdaa9d1cce4bed7da5e6fa0d1c3d9deb4a4665ba87c8c5495d8625d2262a2d",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.0.17",
+        "sourceSha256": "995b73bc2e29d9ed8caedfdc90c69dee356c13a452a147cd95fefd9800bb93c9"
+      }
+    },
+    {
+      "rank": 57,
+      "name": "GSM",
+      "status": "installable-not-packed",
+      "version": "1.0.6",
+      "sourceKind": "arduino-cli@1.0.6",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 58,
+      "name": "TinyGSM",
+      "status": "packed",
+      "reason": "Real library pack: 0 GCC object(s), 30 verbatim header(s); installed arduino-cli@0.13.0-rc.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/tinygsm/0.13.0-rc.1/9b5105b1/pack.tar.br",
+        "bytes": 93050,
+        "sha256": "047052de919417251dc516230e575a374fffec575bee87f8800982a0071d73d1",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "0.13.0-rc.1",
+        "sourceSha256": "3022fd2e7c19c0abae8d7a582a3044bf816dac50172ae7dc8d94e5f377637246"
+      }
+    },
+    {
+      "rank": 59,
+      "name": "ArduinoIoTCloud",
+      "status": "installable-not-packed",
+      "version": "2.10.0",
+      "sourceKind": "arduino-cli@2.10.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 60,
+      "name": "ArduinoECCX08",
+      "status": "packed",
+      "reason": "Real library pack: 7 GCC object(s), 10 verbatim header(s); installed arduino-cli@1.4.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/arduinoeccx08/1.4.1/9b5105b1/pack.tar.br",
+        "bytes": 26359,
+        "sha256": "ee800ee3367492aee802acac22d4b735c3786b88d33c0b916e2e7a57985a98c1",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.4.1",
+        "sourceSha256": "01527f10195f5a7a1829af265dcfa01ba1d675221c249410ff394caf57ed69b3"
+      }
+    },
+    {
+      "rank": 61,
+      "name": "ArduinoBearSSL",
+      "status": "packed",
+      "reason": "Real library pack: 287 GCC object(s), 26 verbatim header(s); installed arduino-cli@1.8.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/arduinobearssl/1.8.0/9b5105b1/pack.tar.br",
+        "bytes": 256852,
+        "sha256": "d24b849859ae0867bb8830768a6931993cdab7b6c33f0e93b66b28a17867abc5",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.8.0",
+        "sourceSha256": "2f55b0cae884e58c941f75efad064412114fe9920b7f7d3bb771f575bc598ecd"
+      }
+    },
+    {
+      "rank": 62,
+      "name": "WebSockets",
+      "status": "packed",
+      "reason": "Real library pack: 6 GCC object(s), 6 verbatim header(s); installed arduino-cli@1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/websockets/1.3/9b5105b1/pack.tar.br",
+        "bytes": 23085,
+        "sha256": "49e09d4da281b9fba4e5cb8b44b9006a4330b1f5f4d5f0917ffede57b5f232d3",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.3",
+        "sourceSha256": "c27316e0c63ccf150eced83a80e2c6396fdc7c2f72f3101b342bb3a0062e92c2"
+      }
+    },
+    {
+      "rank": 63,
+      "name": "ESPAsyncWebServer",
+      "status": "installable-not-packed",
+      "version": "3.1.0",
+      "sourceKind": "arduino-cli@3.1.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 64,
+      "name": "AsyncTCP",
+      "status": "installable-not-packed",
+      "version": "1.1.4",
+      "sourceKind": "arduino-cli@1.1.4",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 65,
+      "name": "AsyncMqttClient",
+      "status": "installable-not-packed",
+      "version": "0.9.0",
+      "sourceKind": "arduino-cli@0.9.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: h/sketches/stm32-genf4-black-f407ve/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: h/sketches/stm32-genf4-black-f407ve/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 66,
+      "name": "ThingSpeak",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/thingspeak/2.1.1/9b5105b1/pack.tar.br",
+        "bytes": 9534,
+        "sha256": "0edaa9b6144876778dd4ce1ff1b03efc92e69d2166e31af5174e3f8c2c2ba71e",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.1.1",
+        "sourceSha256": "0c6164fc569be8d4f265ae64efac435f4f73cd1ec0a50cfacbf555a7266b7daa"
+      }
+    },
+    {
+      "rank": 67,
+      "name": "Blynk",
+      "status": "installable-not-packed",
+      "version": "1.4.0",
+      "sourceKind": "arduino-cli@1.4.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: tures/wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: tures/wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 68,
+      "name": "Adafruit MQTT Library",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitmqttlibrary/3.0.0/9b5105b1/pack.tar.br",
+        "bytes": 14418,
+        "sha256": "b5b90d90dd4fb6f7f32fd5dd2a578afdb7ece928f287b49699f4f43eb0d20de0",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "3.0.0",
+        "sourceSha256": "6a7bd3474dc3708182157c0c85412ef28ce135ae921f12ba454a97b9d914178a"
+      }
+    },
+    {
+      "rank": 69,
+      "name": "Adafruit FONA Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitfonalibrary/2.0.6/9b5105b1/pack.tar.br",
+        "bytes": 18122,
+        "sha256": "c72cee439a33b10cfe7eb49f93326bdff1ce866ead4657c560fc13ec54a7a1d3",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.0.6",
+        "sourceSha256": "497b8549d91505e79ecc5230b21fbc2b2bc4821fd584fda90ff2eb95c2b42152"
+      }
+    },
+    {
+      "rank": 70,
+      "name": "Adafruit GPS Library",
+      "status": "packed",
+      "reason": "Real library pack: 6 GCC object(s), 9 verbatim header(s); installed arduino-cli@1.9.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitgpslibrary/1.9.0/9b5105b1/pack.tar.br",
+        "bytes": 32517,
+        "sha256": "1e2ff1d2f3d1771c2506e720d9b96ca3ece976ca89da79debdf54c3d8c5498e7",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.9.0",
+        "sourceSha256": "24ad161fa6cb856e5196e33542264575a24235909e28ee2decea44b19b8ef5f2"
+      }
+    },
+    {
+      "rank": 71,
+      "name": "TinyGPSPlus",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/tinygpsplus/1.0.3/9b5105b1/pack.tar.br",
+        "bytes": 6983,
+        "sha256": "e3acb69f103bba65ffa9609b0ad9244e7bb88c0f4dd7d3d7cd84ea21c12c29c9",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.0.3",
+        "sourceSha256": "716de4f5ed25bbfb19c73433dc6ec36292155873cb854b06792f291ee9086320"
+      }
+    },
+    {
+      "rank": 72,
+      "name": "NeoGPS",
+      "status": "packed",
+      "reason": "Real library pack: 10 GCC object(s), 38 verbatim header(s); installed arduino-cli@4.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/neogps/4.2.9/9b5105b1/pack.tar.br",
+        "bytes": 49482,
+        "sha256": "016dec8c3c7485a2c69013e8b245d69026f63a8187cb5896d5a3fad30ed4f006",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "4.2.9",
+        "sourceSha256": "f6a412e3de97af16499f2bf8e5a6c0bfa9a323b4f9adc96b5e958da4157c333f"
+      }
+    },
+    {
+      "rank": 73,
+      "name": "RTCZero",
+      "status": "installable-not-packed",
+      "version": "1.6.0",
+      "sourceKind": "arduino-cli@1.6.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 74,
+      "name": "Arduino Low Power",
+      "status": "installable-not-packed",
+      "version": "1.2.2",
+      "sourceKind": "arduino-cli@1.2.2",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 75,
+      "name": "ArduinoOTA",
+      "status": "packed",
+      "reason": "Real library pack: 11 GCC object(s), 15 verbatim header(s); installed arduino-cli@1.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/arduinoota/1.1.1/9b5105b1/pack.tar.br",
+        "bytes": 20045,
+        "sha256": "91c400c5cd25e9ec8dfcda969113ea61bf7ac35acb8749ed671dfff210f5494f",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.1.1",
+        "sourceSha256": "f5bbe0073632b3c42c0a3f0b6cccd1f20492d5da920fe58818b3731570be297e"
+      }
+    },
+    {
+      "rank": 76,
+      "name": "SdFat",
+      "status": "packed",
+      "reason": "Real library pack: 45 GCC object(s), 79 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/sdfat/2.3.0/9b5105b1/pack.tar.br",
+        "bytes": 120697,
+        "sha256": "e8909ebb3050d6865790491b74ec3dd63514c431af69b4f50c9f3a050eb49ddf",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.3.0",
+        "sourceSha256": "dbedf0866140e8461abd6ff471e779109f663c4db8fd2032223ef5009fa9b623"
+      }
+    },
+    {
+      "rank": 77,
+      "name": "DS3231",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/ds3231/1.2.0/9b5105b1/pack.tar.br",
+        "bytes": 9735,
+        "sha256": "7bd9d897925257220ec3d6e3707b976efe7bc63fe68af00caeda71687a1ca31e",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.2.0",
+        "sourceSha256": "3943cc3f49a736e6d8c4205a1316bca9c32ce516ca85f512bd3b6ac8afa97fac"
+      }
+    },
+    {
+      "rank": 78,
+      "name": "TFT_eSPI",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 236 verbatim header(s); installed arduino-cli@2.5.43, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/tftespi/2.5.43/9b5105b1/pack.tar.br",
+        "bytes": 314454,
+        "sha256": "91aec27cf2ea140a1f6488a056b149396002a722f3b70b7f9a2541a0379e3bf5",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.5.43",
+        "sourceSha256": "c99ac923680e4203d80efcbb4dbf3c46d7f6d31860484fc8d19a7648dfe45477"
+      }
+    },
+    {
+      "rank": 79,
+      "name": "lvgl",
+      "status": "installable-not-packed",
+      "version": "9.6.0",
+      "sourceKind": "arduino-cli@9.6.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ictures/wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ictures/wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 80,
+      "name": "MsTimer2",
+      "status": "installable-not-packed",
+      "version": "1.1",
+      "sourceKind": "arduino-cli@1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 81,
+      "name": "SimpleTimer",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/simpletimer/1.0.0/9b5105b1/pack.tar.br",
+        "bytes": 2711,
+        "sha256": "195ddc949380ca2331e3e49725f4ca9b2b6eea6b76a93ab10b7640fa5795c768",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.0.0",
+        "sourceSha256": "5b60c8d34890399b210179ccd048109c4e14f60350a5c17fd4426b1b8486ad79"
+      }
+    },
+    {
+      "rank": 82,
+      "name": "AccelStepper",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.64, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/accelstepper/1.64/9b5105b1/pack.tar.br",
+        "bytes": 17159,
+        "sha256": "615e38aaca94575f490a8bd0898740d9aade9414247f0226b01c29721f2acb18",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.64",
+        "sourceSha256": "d22fc2667495e3a06f2976e8cf878e8864d69aecbecf25bc2e6c37f62dd9c16a"
+      }
+    },
+    {
+      "rank": 83,
+      "name": "Adafruit PWM Servo Driver Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitpwmservodriverlibrary/3.0.3/9b5105b1/pack.tar.br",
+        "bytes": 5305,
+        "sha256": "e62861448a9d40f6c547a6482b431d5f23bdadbb02957b39158798cb1f27d88a",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "3.0.3",
+        "sourceSha256": "a57dfa86bab706b90554a879a3af26685a2c9572058a4b09d8d67633f870d97a"
+      }
+    },
+    {
+      "rank": 84,
+      "name": "Keypad",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@3.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/keypad/3.1.1/9b5105b1/pack.tar.br",
+        "bytes": 15503,
+        "sha256": "d16b3642517e247585fc7d69298732b090fe871057386773fe8eb8077a5bea6c",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "3.1.1",
+        "sourceSha256": "f40544d89ffafd69ea87600cbc5aed2849e1dd6e974aafa759a94c081821f6eb"
+      }
+    },
+    {
+      "rank": 85,
+      "name": "Encoder",
+      "status": "installable-not-packed",
+      "version": "1.4.4",
+      "sourceKind": "arduino-cli@1.4.4",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: 5/Pictures/wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: 5/Pictures/wasm-compiler/scratch/sketches/stm32-genf4-black-f407ve/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 86,
+      "name": "Bounce2",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.71, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/bounce2/2.71/9b5105b1/pack.tar.br",
+        "bytes": 5303,
+        "sha256": "09f97e614d5fd0ddbaf4f2f32d8d9221d107deaa7d766ee8a0cce9f8be758572",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.71",
+        "sourceSha256": "5952dd6df24fa1da762f174b6ce9ffd95f278dae1b164ee6d465dad47fcf3138"
+      }
+    },
+    {
+      "rank": 87,
+      "name": "AltSoftSerial",
+      "status": "installable-not-packed",
+      "version": "1.4",
+      "sourceKind": "arduino-cli@1.4",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: ch/sketches/stm32-genf4-black-f407ve/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: ch/sketches/stm32-genf4-black-f407ve/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 88,
+      "name": "TM1637",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/tm1637/1.2.0/9b5105b1/pack.tar.br",
+        "bytes": 6726,
+        "sha256": "5a0ff9a3db731736bee538c2ab72ceb1520535fe5eab725a1ec769f9ffcacd0e",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.2.0",
+        "sourceSha256": "a374a72b1408d6ee628ac7a94b0570ee397ba4357964327df188dbc53ecb1f74"
+      }
+    },
+    {
+      "rank": 89,
+      "name": "LedControl",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/ledcontrol/1.0.6/9b5105b1/pack.tar.br",
+        "bytes": 4807,
+        "sha256": "539f5dd4adb1bc3df6e132a862e7564ac05f6eae2c1740ffbe33f371c33b0506",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.0.6",
+        "sourceSha256": "0ebc1e9b4dc3c5c599183bb4d9273f6cb4de88edc26326bb0f605a77c08d38c9"
+      }
+    },
+    {
+      "rank": 90,
+      "name": "Streaming",
+      "status": "installable-not-packed",
+      "version": "6.3.0",
+      "sourceKind": "arduino-cli@6.3.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: no objects from library for header Arduino.h"
+      }
+    },
+    {
+      "rank": 91,
+      "name": "CircularBuffer",
+      "status": "packed",
+      "reason": "Real library pack: 0 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/circularbuffer/1.4.0/9b5105b1/pack.tar.br",
+        "bytes": 4929,
+        "sha256": "43af9b2bcbf08711543980562bbde34fae0e274feb4687da7d0d51836d4c656d",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.4.0",
+        "sourceSha256": "ed8ffc1c88b8eb09480ec8af06c15705c20b59d4dfdcfc9ec5037f28da565fef"
+      }
+    },
+    {
+      "rank": 92,
+      "name": "Adafruit DotStar",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.5, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitdotstar/1.2.5/9b5105b1/pack.tar.br",
+        "bytes": 16422,
+        "sha256": "9235372c425d7a874c3b3616f6d49eb4c5371151769ebb4875974dd151a9baef",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.2.5",
+        "sourceSha256": "de0558423adbc3405d6e9fa160b7df5b4e38fbab8447078678025d51947efdcc"
+      }
+    },
+    {
+      "rank": 93,
+      "name": "WS2812FX",
+      "status": "packed",
+      "reason": "Real library pack: 3 GCC object(s), 21 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/ws2812fx/1.4.7/9b5105b1/pack.tar.br",
+        "bytes": 32592,
+        "sha256": "4da3467f85f466433917cdb8daf04eaca1b68d512a51bf9b41682b9fb846b24e",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.4.7",
+        "sourceSha256": "d31b14338cf21b461b26b308c14f539a38108bd7edef8acd6fffe3b9fcdecb2f"
+      }
+    },
+    {
+      "rank": 94,
+      "name": "Adafruit MPU6050",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitmpu6050/2.2.9/9b5105b1/pack.tar.br",
+        "bytes": 8431,
+        "sha256": "754fbdbd5ef72f4086d0c776f3b83454696b4298b051cbc81e2b5936fb727ce3",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.2.9",
+        "sourceSha256": "ddbf0bf3743394fc14cf12fa0178bfeac6599c0a726542a037b35004f956379a"
+      }
+    },
+    {
+      "rank": 95,
+      "name": "Adafruit LIS3DH",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitlis3dh/1.3.0/9b5105b1/pack.tar.br",
+        "bytes": 9115,
+        "sha256": "6d6c0c3a404b3829861a6727c1436b277f221af50e8e288e2f7a6c723afaa8bc",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.3.0",
+        "sourceSha256": "1b67eb965d48b33ec8d92b0c1d81521b1ba8837d4c4811dbfd5dca25669d46b3"
+      }
+    },
+    {
+      "rank": 96,
+      "name": "Adafruit TSL2591 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruittsl2591library/1.4.5/9b5105b1/pack.tar.br",
+        "bytes": 5609,
+        "sha256": "010d75d5dca9582f2c223543c65f34f90647dde339d7aa345d7378136b4f837e",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.4.5",
+        "sourceSha256": "28fd462fb37dc45aa8ca7c2eadc470bbb5fc86dd2bf21815aedd5d7ba59253a1"
+      }
+    },
+    {
+      "rank": 97,
+      "name": "Adafruit APDS9960 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitapds9960library/1.3.1/9b5105b1/pack.tar.br",
+        "bytes": 9638,
+        "sha256": "588235db45465366fb3395b9b7b096abca3c28c5379196bcd5c3567695b6dc15",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.3.1",
+        "sourceSha256": "a5ab360e35de7090d3acfe66cf0543e65b7383be6ec6e95a9c3347bc136155dd"
+      }
+    },
+    {
+      "rank": 98,
+      "name": "Adafruit BNO055",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitbno055/1.6.4/9b5105b1/pack.tar.br",
+        "bytes": 10676,
+        "sha256": "615ae0bfad48a87f52cdc89a0abd9a6feab7c3cb166102d1f0ddca5fe2423ff7",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "1.6.4",
+        "sourceSha256": "d9a09f4e9e9ffb1af274e7f4d4e6caa497dcfa5d318c732083cc12c19cdd471a"
+      }
+    },
+    {
+      "rank": 99,
+      "name": "Adafruit BME680 Library",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitbme680library/2.0.6/9b5105b1/pack.tar.br",
+        "bytes": 15921,
+        "sha256": "7ea611c06869ba9b59a23a3faa111a3b6aa9c00fed2b698ee7c6bd05781607f2",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.0.6",
+        "sourceSha256": "eface293a0a20b5f443744dc79c9c9004662b435722139860ca2351c0ecd31f4"
+      }
+    },
+    {
+      "rank": 100,
+      "name": "Adafruit VEML7700 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE; flagsHash read from BLACK_F407VE core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf4-black-f407ve/adafruitveml7700library/2.1.6/9b5105b1/pack.tar.br",
+        "bytes": 5894,
+        "sha256": "6354c96e2f0cf5df1dd077d697579f49493b1d40262eb2b47271431ce4a43e4c",
+        "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+        "version": "2.1.6",
+        "sourceSha256": "6f5a7be32f25338bb3ad84b1f7c5f431aed882d049ee504288d3439a91074509"
+      }
+    }
+  ]
+}

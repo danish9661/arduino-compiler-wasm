@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "generator": "packs/build-core-stm32.mjs",
+  "serializer": "packs/pack-format.mjs",
+  "serializerSha256": "da9ceebd7e4f6ad6382c50400644e9d9e06da8372ca06a818c051dc8031bb2c3",
+  "fqbn": "STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZGTX",
+  "board": "GENERIC_H745ZGTX",
+  "family": "stm32",
+  "core": "STMicroelectronics:stm32@2.12.0",
+  "target": "cortex-m7",
+  "floatAbi": "hard",
+  "mcu": "cortex-m7",
+  "gccMultilib": "thumb/v7e-m+fp/hard",
+  "sourceDateEpoch": "0",
+  "builtAt": "1970-01-01T00:00:00.000Z",
+  "flagsHash": "224a822a0c395a013264cd26239e377cc0748ec845c0d2c14e0d93bc2a08c93e",
+  "packPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenH7-pnum=GENERIC_H745ZGTX/224a822a0c39/pack.tar.br",
+  "bytes": 3471362,
+  "sha256": "535446fae7e59d380f174c7a2c300b57eaa19f93fcbe5d9d99b8f8c916602350",
+  "files": 1691,
+  "counts": {
+    "headers": 1489,
+    "coreArchives": 1,
+    "directObjects": 185,
+    "syslibs": 11,
+    "linkerScripts": 3,
+    "steps": 3
+  },
+  "planSteps": [
+    "sketch:clang",
+    "link:ld.lld",
+    "objcopy:llvm-objcopy"
+  ],
+  "planIncludes": 23,
+  "canary": {
+    "kind": "fallback",
+    "ledBuiltin": "PNUM_NOT_DEFINED",
+    "reason": "LED_BUILTIN is PNUM_NOT_DEFINED in variant header"
+  },
+  "verify": {
+    "ok": true,
+    "errors": [],
+    "stats": {
+      "files": 1691,
+      "bytes": 3471362,
+      "flagsHash": "224a822a0c395a013264cd26239e377cc0748ec845c0d2c14e0d93bc2a08c93e"
+    }
+  },
+  "ready": false,
+  "l1Only": true
+}

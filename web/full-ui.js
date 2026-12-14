@@ -1876,8 +1876,8 @@ export async function initFullUI() {
   const overlay = await overlayRes.json();
   const optionManifest = await optRes.json();
   optionBoards = new Map(optionManifest.boards.map((b) => [b.fqbn, b]));
-  if (registry.fqbnCount !== 22 || registry.fqbns?.length !== 22) {
-    throw new Error(`expected 22 FQBNs in main registry, got ${registry.fqbns?.length}`);
+  if (registry.fqbnCount !== registry.fqbns?.length) {
+    throw new Error(`registry fqbnCount ${registry.fqbnCount} != fqbns length ${registry.fqbns?.length}`);
   }
   // Core-library defaults are data, not code in this file. A missing policy
   // falls back to the embedded copy so the UI still loads, but the warning

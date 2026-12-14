@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "generator": "packs/build-core-stm32.mjs",
+  "serializer": "packs/pack-format.mjs",
+  "serializerSha256": "da9ceebd7e4f6ad6382c50400644e9d9e06da8372ca06a818c051dc8031bb2c3",
+  "fqbn": "STMicroelectronics:stm32:GenF2:pnum=GENERIC_F207VGTX",
+  "board": "GENERIC_F207VGTX",
+  "family": "stm32",
+  "core": "STMicroelectronics:stm32@2.12.0",
+  "target": "cortex-m3",
+  "floatAbi": "soft",
+  "mcu": "cortex-m3",
+  "gccMultilib": "thumb/v7-m/nofp",
+  "sourceDateEpoch": "0",
+  "builtAt": "1970-01-01T00:00:00.000Z",
+  "flagsHash": "b8d4aa79fc6686b84e260ec42f4e94344cd411430e382f56259afb1b778c0670",
+  "packPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF2-pnum=GENERIC_F207VGTX/b8d4aa79fc66/pack.tar.br",
+  "bytes": 2631699,
+  "sha256": "af29a0704c8ed558f688c79b33279b4af1cb1d9c730681b84798ff339eb8da10",
+  "files": 1513,
+  "counts": {
+    "headers": 1312,
+    "coreArchives": 1,
+    "directObjects": 184,
+    "syslibs": 11,
+    "linkerScripts": 3,
+    "steps": 3
+  },
+  "planSteps": [
+    "sketch:clang",
+    "link:ld.lld",
+    "objcopy:llvm-objcopy"
+  ],
+  "planIncludes": 23,
+  "canary": {
+    "kind": "fallback",
+    "ledBuiltin": "PNUM_NOT_DEFINED",
+    "reason": "LED_BUILTIN is PNUM_NOT_DEFINED in variant header"
+  },
+  "verify": {
+    "ok": true,
+    "errors": [],
+    "stats": {
+      "files": 1513,
+      "bytes": 2631699,
+      "flagsHash": "b8d4aa79fc6686b84e260ec42f4e94344cd411430e382f56259afb1b778c0670"
+    }
+  },
+  "ready": false,
+  "l1Only": true
+}

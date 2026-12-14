@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "kind": "lib",
+  "name": "Adafruit BME680 Library",
+  "version": "2.0.6",
+  "family": "stm32",
+  "fqbn": "STMicroelectronics:stm32:GenF1:pnum=GENERIC_F103CBTX",
+  "coreVersion": "2.12.0",
+  "flagsHash": "d4eb2690bad59284b29dc86cade510058ed3a8e245d0684971a263fdfc63d5c3",
+  "abiFlags": [
+    "-mcpu=cortex-m3",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32F1xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_GENERIC_F103CBTX",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"GENERIC_F103CBTX\"",
+    "-DVARIANT_H=\"variant_generic.h\"",
+    "-DSTM32F103xB",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "includes": [
+    "include/1",
+    "include/2",
+    "include/3",
+    "include/4",
+    "include/5",
+    "include/6",
+    "include/7",
+    "include/8",
+    "include/9",
+    "include/10",
+    "include/11",
+    "include/12",
+    "include/13",
+    "include/14",
+    "include/15",
+    "include/16",
+    "include/17",
+    "include/18",
+    "include/19",
+    "include/20",
+    "include/21",
+    "include/22",
+    "include/23"
+  ],
+  "source": [
+    "Adafruit_BME680.cpp",
+    "bme68x.c"
+  ],
+  "objects": [
+    "obj/Adafruit BME680 Library/Adafruit_BME680.cpp.o",
+    "obj/Adafruit BME680 Library/bme68x.c.o"
+  ],
+  "artifacts": {
+    "headers": "include/Adafruit BME680 Library",
+    "objects": [
+      "obj/Adafruit BME680 Library/Adafruit_BME680.cpp.o",
+      "obj/Adafruit BME680 Library/bme68x.c.o"
+    ]
+  },
+  "steps": [
+    {
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++",
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ]
+    }
+  ],
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for STMicroelectronics:stm32:GenF1:pnum=GENERIC_F103CBTX; headers copied verbatim from the pinned, unmodified library source.",
+    "ABI flags/defines read from GENERIC_F103CBTX core pack plan.json (flagsHash); flagsHash recomputed from the canonical serializer, never hand-added."
+  ]
+}

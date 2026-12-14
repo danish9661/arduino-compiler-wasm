@@ -1,0 +1,1613 @@
+{
+  "schema": 1,
+  "slug": "stm32-disco-disco-f429zi",
+  "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI",
+  "family": "stm32",
+  "coreVersion": "2.12.0",
+  "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+  "flagsSource": "DISCO_F429ZI core pack plan.json (flagsHash)",
+  "generatedAt": "2026-12-14T02:23:24.646Z",
+  "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
+  "counts": {
+    "packed": 70,
+    "installable-not-packed": 30,
+    "not-applicable-to-family": 0
+  },
+  "packedBytes": 8739869,
+  "packedNames": [
+    "EEPROM",
+    "SoftwareSerial",
+    "SPI",
+    "Wire",
+    "Servo",
+    "LiquidCrystal",
+    "Stepper",
+    "SD",
+    "Adafruit NeoPixel",
+    "Adafruit GFX Library",
+    "Adafruit SSD1306",
+    "Adafruit BusIO",
+    "Adafruit Unified Sensor",
+    "DHT sensor library",
+    "PubSubClient",
+    "IRremote",
+    "U8g2",
+    "NeoPixelBus by Makuna",
+    "Adafruit BME280 Library",
+    "Adafruit BMP280 Library",
+    "Adafruit SHT31 Library",
+    "Adafruit MCP9808 Library",
+    "Adafruit ADS1X15",
+    "NewPing",
+    "OneWire",
+    "DallasTemperature",
+    "RTClib",
+    "Time",
+    "ArduinoHttpClient",
+    "WiFiEsp",
+    "Adafruit ILI9341",
+    "Adafruit ST7735 and ST7789 Library",
+    "Adafruit RGB LCD Shield Library",
+    "Adafruit VS1053 Library",
+    "SparkFun BME280",
+    "WiFi",
+    "Ethernet",
+    "ArduinoMqttClient",
+    "WiFiManager",
+    "TinyGSM",
+    "ArduinoECCX08",
+    "ArduinoBearSSL",
+    "WebSockets",
+    "ThingSpeak",
+    "Adafruit MQTT Library",
+    "Adafruit FONA Library",
+    "Adafruit GPS Library",
+    "TinyGPSPlus",
+    "NeoGPS",
+    "ArduinoOTA",
+    "SdFat",
+    "DS3231",
+    "TFT_eSPI",
+    "SimpleTimer",
+    "AccelStepper",
+    "Adafruit PWM Servo Driver Library",
+    "Keypad",
+    "Bounce2",
+    "TM1637",
+    "LedControl",
+    "CircularBuffer",
+    "Adafruit DotStar",
+    "WS2812FX",
+    "Adafruit MPU6050",
+    "Adafruit LIS3DH",
+    "Adafruit TSL2591 Library",
+    "Adafruit APDS9960 Library",
+    "Adafruit BNO055",
+    "Adafruit BME680 Library",
+    "Adafruit VEML7700 Library"
+  ],
+  "failures": [
+    {
+      "rank": 2,
+      "name": "HID",
+      "version": "1.0",
+      "reason": "Installed/pinned library exists but no real pack: HID: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 10,
+      "name": "FastLED",
+      "version": "3.9.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 17,
+      "name": "ArduinoJson",
+      "version": "7.4.3",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 20,
+      "name": "U8glib",
+      "version": "1.19.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 28,
+      "name": "Adafruit Motor Shield V2",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 29,
+      "name": "Adafruit Wave Shield",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Adafruit Wave Shield: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 30,
+      "name": "CapacitiveSensor",
+      "version": "0.5.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 31,
+      "name": "TimerOne",
+      "version": "1.1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: m-compiler/scratch/sketches/stm32-disco-disco-f429zi/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 32,
+      "name": "TimerThree",
+      "version": "1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-disco-disco-f429zi/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 33,
+      "name": "EnableInterrupt",
+      "version": "1.1.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: isco-f429zi/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 40,
+      "name": "WiFiNINA",
+      "version": "2.1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: -compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.h:303:12: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n  303 |     static PinStatus digitalRead(uint8_t pin);\n      |            ^~~~~~~~~\n      |            ITStatus\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 45,
+      "name": "Adafruit PN532 Library",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 48,
+      "name": "Sensirion SHT31",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 49,
+      "name": "Arduino Modbus",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 50,
+      "name": "Arduino MQTT",
+      "version": null,
+      "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library"
+    },
+    {
+      "rank": 53,
+      "name": "ArduinoBLE",
+      "version": "2.1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 55,
+      "name": "WiFi101",
+      "version": "0.16.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h"
+    },
+    {
+      "rank": 57,
+      "name": "GSM",
+      "version": "1.0.6",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 59,
+      "name": "ArduinoIoTCloud",
+      "version": "2.10.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 63,
+      "name": "ESPAsyncWebServer",
+      "version": "3.1.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 64,
+      "name": "AsyncTCP",
+      "version": "1.1.4",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 65,
+      "name": "AsyncMqttClient",
+      "version": "0.9.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: h/sketches/stm32-disco-disco-f429zi/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 67,
+      "name": "Blynk",
+      "version": "1.4.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: tures/wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 73,
+      "name": "RTCZero",
+      "version": "1.6.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 74,
+      "name": "Arduino Low Power",
+      "version": "1.2.2",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 79,
+      "name": "lvgl",
+      "version": "9.6.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 80,
+      "name": "MsTimer2",
+      "version": "1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 85,
+      "name": "Encoder",
+      "version": "1.4.4",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: 5/Pictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 87,
+      "name": "AltSoftSerial",
+      "version": "1.4",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: ch/sketches/stm32-disco-disco-f429zi/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+    },
+    {
+      "rank": 90,
+      "name": "Streaming",
+      "version": "6.3.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h"
+    }
+  ],
+  "rows": [
+    {
+      "rank": 1,
+      "name": "EEPROM",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/eeprom/2.0.1/b1655fda/pack.tar.br",
+        "bytes": 4884,
+        "sha256": "ccb57d4f172085dc68eafc7b5db7dcfd6893dbf8db9c486168d50a1437cc1cd2",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.0.1",
+        "sourceSha256": "6585f920b3265cfba65467dc60056e69b171139553703caf97b710cab0065b43"
+      }
+    },
+    {
+      "rank": 2,
+      "name": "HID",
+      "status": "installable-not-packed",
+      "version": "1.0",
+      "sourceKind": null,
+      "reason": "Installed/pinned library exists but no real pack: HID: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "HID: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 3,
+      "name": "SoftwareSerial",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/softwareserial/1.0.0/b1655fda/pack.tar.br",
+        "bytes": 6131,
+        "sha256": "4871e79fbf603185c9e1af18954027ddad9a29f6d70f95a07cfd82afaee41c0d",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.0.0",
+        "sourceSha256": "edc465dd383b1cb263ab7f027cb27de615f9c24876e0418c5a72a8727c7f622c"
+      }
+    },
+    {
+      "rank": 4,
+      "name": "SPI",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/spi/1.1.0/b1655fda/pack.tar.br",
+        "bytes": 6953,
+        "sha256": "f6d7bce08e5e103a854f0db6f65816fb055ff4139cb6ac2c8bc853e4e75d6675",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.1.0",
+        "sourceSha256": "864cf43ee34c857adc03e5c957d55ee13a11ca010798ce774921d53beff7c26a"
+      }
+    },
+    {
+      "rank": 5,
+      "name": "Wire",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/wire/1.0.0/b1655fda/pack.tar.br",
+        "bytes": 9943,
+        "sha256": "6a2d7ba1f79a3d5b341cd65e0d8c34e501218f6423dcfb2a57666c04a24e12f2",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.0.0",
+        "sourceSha256": "73dc454b014695cf5514607c53f47e1e99ba6a6a3d17cd7538412222610f4c73"
+      }
+    },
+    {
+      "rank": 6,
+      "name": "Servo",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/servo/1.1.2/b1655fda/pack.tar.br",
+        "bytes": 5402,
+        "sha256": "4b1bbc8ae2a99d25fe58100a9cc218806403d3e8eb53f487f7cb9a90bc8cb4d5",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.1.2",
+        "sourceSha256": "4a0b86fb4361ef878bc5f87b6adaa79d13a6017d38a3fc79a5f483fe7b38aae0"
+      }
+    },
+    {
+      "rank": 7,
+      "name": "LiquidCrystal",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.7, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/liquidcrystal/1.0.7/b1655fda/pack.tar.br",
+        "bytes": 4747,
+        "sha256": "07d400ac5d8e38c76edeb151d712323d7d955b432a397cc6770abf83ef3dd8d5",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.0.7",
+        "sourceSha256": "ca7ba202ad3b0c7d597edfed656e8290375578a1e79465494c525da3a93fbac7"
+      }
+    },
+    {
+      "rank": 8,
+      "name": "Stepper",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.3, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/stepper/1.1.3/b1655fda/pack.tar.br",
+        "bytes": 3893,
+        "sha256": "13adcbbca92c24260342b3a4a146dea718ce2d7fcee9dea42efd840ace79bedb",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.1.3",
+        "sourceSha256": "8e71d6f5bb9a39701f85ad8244ff885eac1eae23a2cae966d3bd811bf8163dec"
+      }
+    },
+    {
+      "rank": 9,
+      "name": "SD",
+      "status": "packed",
+      "reason": "Real library pack: 5 GCC object(s), 8 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/sd/1.3.0/b1655fda/pack.tar.br",
+        "bytes": 41923,
+        "sha256": "81948105d594100bcc350c5a1cd34552c8190e2a524c552cc8dfa9e39db5dfd8",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.3.0",
+        "sourceSha256": "20b434691d14ba2528f51f3c9100afb83725fe65f7b886691d97a2f3335c286e"
+      }
+    },
+    {
+      "rank": 10,
+      "name": "FastLED",
+      "status": "installable-not-packed",
+      "version": "3.9.0",
+      "sourceKind": "arduino-cli@3.9.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 11,
+      "name": "Adafruit NeoPixel",
+      "status": "packed",
+      "reason": "Real library pack: 6 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.15.5, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitneopixel/1.15.5/b1655fda/pack.tar.br",
+        "bytes": 13081,
+        "sha256": "e49ac9b8629301ba06a1f8bcbc93355a747b4b354668e40068656e263fd3d15e",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.15.5",
+        "sourceSha256": "a8712f4c083fa9efaca9de04c96921f64eb0dd68017540b61575c43c972fd290"
+      }
+    },
+    {
+      "rank": 12,
+      "name": "Adafruit GFX Library",
+      "status": "packed",
+      "reason": "Real library pack: 4 GCC object(s), 57 verbatim header(s); installed arduino-cli@1.12.6, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitgfxlibrary/1.12.6/b1655fda/pack.tar.br",
+        "bytes": 201844,
+        "sha256": "b803f91bf86e1ccfa6c5d1f143164f404015164a6faf4404cb242c9ce43bf067",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.12.6",
+        "sourceSha256": "d2848ba9c579d44078e5dce72345221c07565752a79ba55e281286e570525246"
+      }
+    },
+    {
+      "rank": 13,
+      "name": "Adafruit SSD1306",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@2.5.17, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitssd1306/2.5.17/b1655fda/pack.tar.br",
+        "bytes": 10654,
+        "sha256": "138899d20f994f426386651c3ac76528312b3152904b7f6ee9f1513b68e0718c",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.5.17",
+        "sourceSha256": "175dcfa1408fa9eb21c76eaf13c6f1a2332703892937b29cfc045c9f2590375c"
+      }
+    },
+    {
+      "rank": 14,
+      "name": "Adafruit BusIO",
+      "status": "packed",
+      "reason": "Real library pack: 4 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.17.4, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitbusio/1.17.4/b1655fda/pack.tar.br",
+        "bytes": 10040,
+        "sha256": "78018324d8983a0d424f1f12e7ddccde1295a43386884592e1565bab374b60b7",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.17.4",
+        "sourceSha256": "60f7243e83d433efcf2701e39aced2cfb7e3e2fcfcecd9490bd3831c34636061"
+      }
+    },
+    {
+      "rank": 15,
+      "name": "Adafruit Unified Sensor",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.15, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitunifiedsensor/1.1.15/b1655fda/pack.tar.br",
+        "bytes": 8236,
+        "sha256": "953b6d7d5609c2bcd244a1d9795567edd2efadd8fa3e3bd11afff0ac5bd955eb",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.1.15",
+        "sourceSha256": "4ca1016f3641adaf81ebea18ab02182ba05278c7e6f4384fffd2ee22074437cf"
+      }
+    },
+    {
+      "rank": 16,
+      "name": "DHT sensor library",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/dhtsensorlibrary/1.4.7/b1655fda/pack.tar.br",
+        "bytes": 7425,
+        "sha256": "dc94053f0d669df0e934dc73e97d2150145fcd060cb0c7568b41efc64bd0f93a",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.4.7",
+        "sourceSha256": "0650ae990c778bd6eb28d6219a622cffed18c1000240aa496442ec3c92324ae3"
+      }
+    },
+    {
+      "rank": 17,
+      "name": "ArduinoJson",
+      "status": "installable-not-packed",
+      "version": "7.4.3",
+      "sourceKind": "arduino-cli@7.4.3",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header Configuration.hpp: wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 18,
+      "name": "PubSubClient",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 10 verbatim header(s); installed arduino-cli@2.8, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/pubsubclient/2.8/b1655fda/pack.tar.br",
+        "bytes": 10873,
+        "sha256": "edadfa6e1a4aa25d8cf2abf984bce68696f9b08a6884ad1ce85766ec396f6c40",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.8",
+        "sourceSha256": "64c6d8702bccf77b00602886bec8b3f1c29c0a2ff52e5175ca1a003c61fbb9cf"
+      }
+    },
+    {
+      "rank": 19,
+      "name": "IRremote",
+      "status": "packed",
+      "reason": "Real library pack: 0 GCC object(s), 39 verbatim header(s); installed arduino-cli@4.7.1, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/irremote/4.7.1/b1655fda/pack.tar.br",
+        "bytes": 110348,
+        "sha256": "2cd83a9117e46497f365243b4ca7e5174e8f2e36700a59eb50f9bf415bcf37e2",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "4.7.1",
+        "sourceSha256": "88a62a438472c22fd55c9c5a4706e4b26e92c49dd0ad5baa7118558f7a765447"
+      }
+    },
+    {
+      "rank": 20,
+      "name": "U8glib",
+      "status": "installable-not-packed",
+      "version": "1.19.1",
+      "sourceKind": "arduino-cli@1.19.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 21,
+      "name": "U8g2",
+      "status": "packed",
+      "reason": "Real library pack: 134 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.36.19, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/u8g2/2.36.19/b1655fda/pack.tar.br",
+        "bytes": 6529600,
+        "sha256": "bd4c98ab8685ebb60ce718684f8713a0228b501d7af04d50cc400d4b645e5924",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.36.19",
+        "sourceSha256": "5f6fc1cd069b6f806d113c04d0b30e86e51deed509bdb6583150f616fe496b37"
+      }
+    },
+    {
+      "rank": 22,
+      "name": "NeoPixelBus by Makuna",
+      "status": "packed",
+      "reason": "Real library pack: 26 GCC object(s), 132 verbatim header(s); installed arduino-cli@2.8.4, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/neopixelbusbymakuna/2.8.4/b1655fda/pack.tar.br",
+        "bytes": 103376,
+        "sha256": "bdd6c93d4916768f8701b2516fb40ae0b0f19489004ed58a3beeb56eb2049bc7",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.8.4",
+        "sourceSha256": "ca5841c6128cd75e574f7e89c72117622e9d83b843872aebf529fc1381a5a859"
+      }
+    },
+    {
+      "rank": 23,
+      "name": "Adafruit BME280 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitbme280library/2.3.0/b1655fda/pack.tar.br",
+        "bytes": 8551,
+        "sha256": "0d1f5875e2681f01d643731d1752cdee5d0ab096a6eadceba59fef7c50181ef2",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.3.0",
+        "sourceSha256": "6d2317fb517e23603f7354af2085a53fc500816c5a9ed01f79503e044f18f965"
+      }
+    },
+    {
+      "rank": 24,
+      "name": "Adafruit BMP280 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitbmp280library/3.0.0/b1655fda/pack.tar.br",
+        "bytes": 7578,
+        "sha256": "d710a01270ce1287ff4234936345db6386ccf2ca1ea7231dee6f5a673c8913c9",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "3.0.0",
+        "sourceSha256": "2581c1d9a343a6ade1cc7a43cf6f42dc8019c4b760afe16c4cacdcc4354b6c4f"
+      }
+    },
+    {
+      "rank": 25,
+      "name": "Adafruit SHT31 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitsht31library/2.2.2/b1655fda/pack.tar.br",
+        "bytes": 4311,
+        "sha256": "2b9e6b8ae184216e7a5a7b015d16c320b8682a6174bd1bc9c0912045481ce6d7",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.2.2",
+        "sourceSha256": "839227739956e31eb87fb8ffeb098e4810559bdb22ad1f11e928f33ac873d498"
+      }
+    },
+    {
+      "rank": 26,
+      "name": "Adafruit MCP9808 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitmcp9808library/2.0.2/b1655fda/pack.tar.br",
+        "bytes": 4858,
+        "sha256": "36f8becc1edc691dc671858370de3845347071d6567afdd3731d7b60eaf2dff3",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.0.2",
+        "sourceSha256": "fc8bad3860f3257cf18c2c35f6042efaff0f06264937da5528e90cb823b58897"
+      }
+    },
+    {
+      "rank": 27,
+      "name": "Adafruit ADS1X15",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.6.2, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitads1x15/2.6.2/b1655fda/pack.tar.br",
+        "bytes": 5539,
+        "sha256": "b7bbf9b43b79c220ef8a9c1e9c518e2d3cb8481d95e68779d7c6266749cbb368",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.6.2",
+        "sourceSha256": "429b70d9e825f8b331e748ebb28b7e5787035255c78bd16f6903a0147e845dc5"
+      }
+    },
+    {
+      "rank": 28,
+      "name": "Adafruit Motor Shield V2",
+      "status": "installable-not-packed",
+      "version": null,
+      "sourceKind": null,
+      "reason": "Installed/pinned library exists but no real pack: Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 29,
+      "name": "Adafruit Wave Shield",
+      "status": "installable-not-packed",
+      "version": null,
+      "sourceKind": null,
+      "reason": "Installed/pinned library exists but no real pack: Adafruit Wave Shield: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Adafruit Wave Shield: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 30,
+      "name": "CapacitiveSensor",
+      "status": "installable-not-packed",
+      "version": "0.5.1",
+      "sourceKind": "arduino-cli@0.5.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 31,
+      "name": "TimerOne",
+      "status": "installable-not-packed",
+      "version": "1.1.1",
+      "sourceKind": "arduino-cli@1.1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: m-compiler/scratch/sketches/stm32-disco-disco-f429zi/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: m-compiler/scratch/sketches/stm32-disco-disco-f429zi/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 32,
+      "name": "TimerThree",
+      "status": "installable-not-packed",
+      "version": "1.1",
+      "sourceKind": "arduino-cli@1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-disco-disco-f429zi/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-disco-disco-f429zi/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 33,
+      "name": "EnableInterrupt",
+      "status": "installable-not-packed",
+      "version": "1.1.0",
+      "sourceKind": "arduino-cli@1.1.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: isco-f429zi/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: isco-f429zi/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 34,
+      "name": "NewPing",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.9.7, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/newping/1.9.7/b1655fda/pack.tar.br",
+        "bytes": 7228,
+        "sha256": "15692ebd392af152aa47e7bfadcbbdec6564ea15717124ced86b86084d13030d",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.9.7",
+        "sourceSha256": "8afc16c629ec205888a0f5c4bbc0c3d54e9c54d8bbc1786d1b792091e8766ec0"
+      }
+    },
+    {
+      "rank": 35,
+      "name": "OneWire",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.3.8, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/onewire/2.3.8/b1655fda/pack.tar.br",
+        "bytes": 9292,
+        "sha256": "9a0d123610cb56163164ea3f26f76806ca3c42123d1d984ce425cab49027ccd9",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.3.8",
+        "sourceSha256": "9df4b53b11c5fed600772f4874639fa33fc723d33575a6e449ceaf541569f067"
+      }
+    },
+    {
+      "rank": 36,
+      "name": "DallasTemperature",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@4.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/dallastemperature/4.0.6/b1655fda/pack.tar.br",
+        "bytes": 8142,
+        "sha256": "b5c219578c7356084741148ec0a058a91a5c47b7776331d02176f333bf8868ec",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "4.0.6",
+        "sourceSha256": "888584a145629c090dbfc1e360de1bb00944e7a37149aea09f469910c37a266a"
+      }
+    },
+    {
+      "rank": 37,
+      "name": "RTClib",
+      "status": "packed",
+      "reason": "Real library pack: 7 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.4, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/rtclib/2.1.4/b1655fda/pack.tar.br",
+        "bytes": 13739,
+        "sha256": "4f1f87794bca220d2d192189ad76e2dee4b9920ac4261942af5b9fdc339fbfc0",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.1.4",
+        "sourceSha256": "7e41b188246782387181ee61105a94fee91b31034650d192e09ebd843955f956"
+      }
+    },
+    {
+      "rank": 38,
+      "name": "Time",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.1, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/time/1.6.1/b1655fda/pack.tar.br",
+        "bytes": 6917,
+        "sha256": "5facb259684c447908baa7545c13ac64188283ef9c58e7407f835cdede35be0b",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.6.1",
+        "sourceSha256": "f94f58527b6521ee7e4c5dd60ae678db273f239d56151c084e79da3f9d853c3a"
+      }
+    },
+    {
+      "rank": 39,
+      "name": "ArduinoHttpClient",
+      "status": "packed",
+      "reason": "Real library pack: 5 GCC object(s), 7 verbatim header(s); installed arduino-cli@0.6.2, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/arduinohttpclient/0.6.2/b1655fda/pack.tar.br",
+        "bytes": 21309,
+        "sha256": "746f3242a9bc4fee2cf205f2a733aa2b222a0c778b11c5c0a0213690b7b9ce55",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "0.6.2",
+        "sourceSha256": "64234a274f9f05118c63d8a6bc5e52d97d9be72b97c5abd1c43b02bb8c45a4d6"
+      }
+    },
+    {
+      "rank": 40,
+      "name": "WiFiNINA",
+      "status": "installable-not-packed",
+      "version": "2.1.1",
+      "sourceKind": "arduino-cli@2.1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: -compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.h:303:12: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n  303 |     static PinStatus digitalRead(uint8_t pin);\n      |            ^~~~~~~~~\n      |            ITStatus\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: -compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.h:303:12: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n  303 |     static PinStatus digitalRead(uint8_t pin);\n      |            ^~~~~~~~~\n      |            ITStatus\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 41,
+      "name": "WiFiEsp",
+      "status": "packed",
+      "reason": "Real library pack: 6 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/wifiesp/2.2.2/b1655fda/pack.tar.br",
+        "bytes": 29261,
+        "sha256": "e6f38bfcb8b2233860b0ee19fadadbeb209f40d5732de4f0e40d54d617682318",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.2.2",
+        "sourceSha256": "c19c2be0c54e69ed3d94e837b6367bcd32b64005fee2f2f59454d3241590e1a5"
+      }
+    },
+    {
+      "rank": 42,
+      "name": "Adafruit ILI9341",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitili9341/1.6.4/b1655fda/pack.tar.br",
+        "bytes": 5179,
+        "sha256": "9d177aa3044e9154b57c440820631dcbee97e4b908233ab6b0bcf7a69901fd2b",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.6.4",
+        "sourceSha256": "daa2a71c11a71515ad78b1c4877e18324545268f945b265f8c4456c833bea4ba"
+      }
+    },
+    {
+      "rank": 43,
+      "name": "Adafruit ST7735 and ST7789 Library",
+      "status": "packed",
+      "reason": "Real library pack: 4 GCC object(s), 4 verbatim header(s); installed arduino-cli@1.11.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitst7735andst7789library/1.11.0/b1655fda/pack.tar.br",
+        "bytes": 8725,
+        "sha256": "0b3f2e56614e430dcefed6c108e8781b18d78adaf85681fc9fc25fab163859f2",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.11.0",
+        "sourceSha256": "2219a331fe250534593dbcd85dde8023619b4aed3a731ef0fb1e831f7d7a81b0"
+      }
+    },
+    {
+      "rank": 44,
+      "name": "Adafruit RGB LCD Shield Library",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.2, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitrgblcdshieldlibrary/1.2.2/b1655fda/pack.tar.br",
+        "bytes": 7996,
+        "sha256": "82d3a015c281ede1c118e270cd6bad6af61240d2df54b9761e6dd7143626abeb",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.2.2",
+        "sourceSha256": "9876c85cbab60f1c5e90d5e3db531aa8c0ef549af8cde320d4e89b038a2ea8cc"
+      }
+    },
+    {
+      "rank": 45,
+      "name": "Adafruit PN532 Library",
+      "status": "installable-not-packed",
+      "version": null,
+      "sourceKind": null,
+      "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 46,
+      "name": "Adafruit VS1053 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitvs1053library/1.4.5/b1655fda/pack.tar.br",
+        "bytes": 9777,
+        "sha256": "70f3ebdfe1f06d418c0c44fd1f5243d5b1f5971cb0219b1cf36a3aa90734e179",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.4.5",
+        "sourceSha256": "5bcf2e50415d6b4b4f1b6e9e643b86248d313e1773ddff50099ebccb066c576a"
+      }
+    },
+    {
+      "rank": 47,
+      "name": "SparkFun BME280",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.11, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/sparkfunbme280/2.0.11/b1655fda/pack.tar.br",
+        "bytes": 8308,
+        "sha256": "de5dcb1f18d89ac236b1462ebd7a9fc817405091c46ad37d1131fc9b9569ee73",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.0.11",
+        "sourceSha256": "73f14832fd7de647154ce85baa1ea522c06f42acb7de6fee2affc7c05e773562"
+      }
+    },
+    {
+      "rank": 48,
+      "name": "Sensirion SHT31",
+      "status": "installable-not-packed",
+      "version": null,
+      "sourceKind": null,
+      "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Sensirion SHT31: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 49,
+      "name": "Arduino Modbus",
+      "status": "installable-not-packed",
+      "version": null,
+      "sourceKind": null,
+      "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Arduino Modbus: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 50,
+      "name": "Arduino MQTT",
+      "status": "installable-not-packed",
+      "version": null,
+      "sourceKind": null,
+      "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "Arduino MQTT: no Library Manager index entry and no core-bundled library"
+      }
+    },
+    {
+      "rank": 51,
+      "name": "WiFi",
+      "status": "packed",
+      "reason": "Real library pack: 7 GCC object(s), 159 verbatim header(s); installed arduino-cli@1.2.7, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/wifi/1.2.7/b1655fda/pack.tar.br",
+        "bytes": 250544,
+        "sha256": "b2e67791f487d19dbf00b35444976d22c661beddaad566c8c4464427502649c0",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.2.7",
+        "sourceSha256": "b65043244615122ceee855f5883acc0467b9befb854f0227b1c6c77916504cf8"
+      }
+    },
+    {
+      "rank": 52,
+      "name": "Ethernet",
+      "status": "packed",
+      "reason": "Real library pack: 8 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/ethernet/2.0.2/b1655fda/pack.tar.br",
+        "bytes": 25230,
+        "sha256": "648dc26e9a683ca5548da0ab4ec6e32084dc3b3db318bbd3bebf17b7fcb32a69",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.0.2",
+        "sourceSha256": "462425f51db37116d3d048b9c3f36b49355b70a0bb2c74994d9bf051a4c96dc6"
+      }
+    },
+    {
+      "rank": 53,
+      "name": "ArduinoBLE",
+      "status": "installable-not-packed",
+      "version": "2.1.1",
+      "sourceKind": "arduino-cli@2.1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 54,
+      "name": "ArduinoMqttClient",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@0.1.8, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/arduinomqttclient/0.1.8/b1655fda/pack.tar.br",
+        "bytes": 16206,
+        "sha256": "f81fde1f77bfbf9dec4ceee5fdd528775671e5c7333d4357c13787baaf6d1a78",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "0.1.8",
+        "sourceSha256": "4dd979be5225e2500c7ca2b6a61e49b8cc931eed8f6c985bb2fc770a626dc24a"
+      }
+    },
+    {
+      "rank": 55,
+      "name": "WiFi101",
+      "status": "installable-not-packed",
+      "version": "0.16.1",
+      "sourceKind": "arduino-cli@0.16.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: no objects from library for header WiFiServer.h"
+      }
+    },
+    {
+      "rank": 56,
+      "name": "WiFiManager",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 6 verbatim header(s); installed arduino-cli@2.0.17, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/wifimanager/2.0.17/b1655fda/pack.tar.br",
+        "bytes": 19837,
+        "sha256": "d97c746ce5077b807bee72e7906b199e0708a89672160216c738a16bee0a2db3",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.0.17",
+        "sourceSha256": "995b73bc2e29d9ed8caedfdc90c69dee356c13a452a147cd95fefd9800bb93c9"
+      }
+    },
+    {
+      "rank": 57,
+      "name": "GSM",
+      "status": "installable-not-packed",
+      "version": "1.0.6",
+      "sourceKind": "arduino-cli@1.0.6",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 58,
+      "name": "TinyGSM",
+      "status": "packed",
+      "reason": "Real library pack: 0 GCC object(s), 30 verbatim header(s); installed arduino-cli@0.13.0-rc.1, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/tinygsm/0.13.0-rc.1/b1655fda/pack.tar.br",
+        "bytes": 93034,
+        "sha256": "38deb061e1e22b884a31f34d1a19ddd09bacec947a4a8f1703859b41e4ba26fc",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "0.13.0-rc.1",
+        "sourceSha256": "3022fd2e7c19c0abae8d7a582a3044bf816dac50172ae7dc8d94e5f377637246"
+      }
+    },
+    {
+      "rank": 59,
+      "name": "ArduinoIoTCloud",
+      "status": "installable-not-packed",
+      "version": "2.10.0",
+      "sourceKind": "arduino-cli@2.10.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 60,
+      "name": "ArduinoECCX08",
+      "status": "packed",
+      "reason": "Real library pack: 7 GCC object(s), 10 verbatim header(s); installed arduino-cli@1.4.1, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/arduinoeccx08/1.4.1/b1655fda/pack.tar.br",
+        "bytes": 26535,
+        "sha256": "443ed08d92b0715beeafc70686d0a2459dbc61020e2d0482a5329eaef6a4aed8",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.4.1",
+        "sourceSha256": "01527f10195f5a7a1829af265dcfa01ba1d675221c249410ff394caf57ed69b3"
+      }
+    },
+    {
+      "rank": 61,
+      "name": "ArduinoBearSSL",
+      "status": "packed",
+      "reason": "Real library pack: 287 GCC object(s), 26 verbatim header(s); installed arduino-cli@1.8.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/arduinobearssl/1.8.0/b1655fda/pack.tar.br",
+        "bytes": 256938,
+        "sha256": "069dd36d0eec0d2d71a177437809b5ea6ae31eb2878cde7719d1f7dbd11ee004",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.8.0",
+        "sourceSha256": "2f55b0cae884e58c941f75efad064412114fe9920b7f7d3bb771f575bc598ecd"
+      }
+    },
+    {
+      "rank": 62,
+      "name": "WebSockets",
+      "status": "packed",
+      "reason": "Real library pack: 6 GCC object(s), 6 verbatim header(s); installed arduino-cli@1.3, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/websockets/1.3/b1655fda/pack.tar.br",
+        "bytes": 23042,
+        "sha256": "5263101a3e1acdb8612ba66842381e77f16dc1db89de93451ad29b7a9fcf8603",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.3",
+        "sourceSha256": "c27316e0c63ccf150eced83a80e2c6396fdc7c2f72f3101b342bb3a0062e92c2"
+      }
+    },
+    {
+      "rank": 63,
+      "name": "ESPAsyncWebServer",
+      "status": "installable-not-packed",
+      "version": "3.1.0",
+      "sourceKind": "arduino-cli@3.1.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 64,
+      "name": "AsyncTCP",
+      "status": "installable-not-packed",
+      "version": "1.1.4",
+      "sourceKind": "arduino-cli@1.1.4",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 65,
+      "name": "AsyncMqttClient",
+      "status": "installable-not-packed",
+      "version": "0.9.0",
+      "sourceKind": "arduino-cli@0.9.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: h/sketches/stm32-disco-disco-f429zi/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: h/sketches/stm32-disco-disco-f429zi/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 66,
+      "name": "ThingSpeak",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.1, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/thingspeak/2.1.1/b1655fda/pack.tar.br",
+        "bytes": 9526,
+        "sha256": "2bdda8ff6309ce339739912206789db870df70c5a16047f4ab82e74feb1ab1e1",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.1.1",
+        "sourceSha256": "0c6164fc569be8d4f265ae64efac435f4f73cd1ec0a50cfacbf555a7266b7daa"
+      }
+    },
+    {
+      "rank": 67,
+      "name": "Blynk",
+      "status": "installable-not-packed",
+      "version": "1.4.0",
+      "sourceKind": "arduino-cli@1.4.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: tures/wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: tures/wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 68,
+      "name": "Adafruit MQTT Library",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitmqttlibrary/3.0.0/b1655fda/pack.tar.br",
+        "bytes": 14391,
+        "sha256": "f4df9cf8a1df598d3aaeb71e589a16f226557acb805132cbc7954dae8bdb115c",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "3.0.0",
+        "sourceSha256": "6a7bd3474dc3708182157c0c85412ef28ce135ae921f12ba454a97b9d914178a"
+      }
+    },
+    {
+      "rank": 69,
+      "name": "Adafruit FONA Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitfonalibrary/2.0.6/b1655fda/pack.tar.br",
+        "bytes": 18288,
+        "sha256": "f49f39b8f1beef2dfed50c7aeb215ee390fdabd3d9813c365de508a04d895d62",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.0.6",
+        "sourceSha256": "497b8549d91505e79ecc5230b21fbc2b2bc4821fd584fda90ff2eb95c2b42152"
+      }
+    },
+    {
+      "rank": 70,
+      "name": "Adafruit GPS Library",
+      "status": "packed",
+      "reason": "Real library pack: 6 GCC object(s), 9 verbatim header(s); installed arduino-cli@1.9.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitgpslibrary/1.9.0/b1655fda/pack.tar.br",
+        "bytes": 32599,
+        "sha256": "a1224a67901d45d999348fc313f7eeeecc03feef21cb66d8ccd430f164bd5a57",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.9.0",
+        "sourceSha256": "24ad161fa6cb856e5196e33542264575a24235909e28ee2decea44b19b8ef5f2"
+      }
+    },
+    {
+      "rank": 71,
+      "name": "TinyGPSPlus",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.0.3, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/tinygpsplus/1.0.3/b1655fda/pack.tar.br",
+        "bytes": 6984,
+        "sha256": "a74c767157e705572f2c14f6a098f7ba67c7c7fba7f7c0647d09eca7c7ddd681",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.0.3",
+        "sourceSha256": "716de4f5ed25bbfb19c73433dc6ec36292155873cb854b06792f291ee9086320"
+      }
+    },
+    {
+      "rank": 72,
+      "name": "NeoGPS",
+      "status": "packed",
+      "reason": "Real library pack: 10 GCC object(s), 38 verbatim header(s); installed arduino-cli@4.2.9, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/neogps/4.2.9/b1655fda/pack.tar.br",
+        "bytes": 49564,
+        "sha256": "f10ded8ebcd4aacc9882248b9c5664e95615156cd0a8dde381ddf5f5ebb2105d",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "4.2.9",
+        "sourceSha256": "f6a412e3de97af16499f2bf8e5a6c0bfa9a323b4f9adc96b5e958da4157c333f"
+      }
+    },
+    {
+      "rank": 73,
+      "name": "RTCZero",
+      "status": "installable-not-packed",
+      "version": "1.6.0",
+      "sourceKind": "arduino-cli@1.6.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 74,
+      "name": "Arduino Low Power",
+      "status": "installable-not-packed",
+      "version": "1.2.2",
+      "sourceKind": "arduino-cli@1.2.2",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 75,
+      "name": "ArduinoOTA",
+      "status": "packed",
+      "reason": "Real library pack: 11 GCC object(s), 15 verbatim header(s); installed arduino-cli@1.1.1, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/arduinoota/1.1.1/b1655fda/pack.tar.br",
+        "bytes": 19974,
+        "sha256": "6ec9cd18ae6a88345c59edf42b61424c98bd7a7b8541cf456b50d7fa76315bd6",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.1.1",
+        "sourceSha256": "e46daa24d43175cb613310dfa4bd4cdd923ec26a7c1c0d2c6fa031e4d6ad6404"
+      }
+    },
+    {
+      "rank": 76,
+      "name": "SdFat",
+      "status": "packed",
+      "reason": "Real library pack: 45 GCC object(s), 79 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/sdfat/2.3.0/b1655fda/pack.tar.br",
+        "bytes": 120624,
+        "sha256": "d714b014681a8b5648f4bdc5337b8e00edec23a52cf2a74175f85a54dd301d71",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.3.0",
+        "sourceSha256": "dbedf0866140e8461abd6ff471e779109f663c4db8fd2032223ef5009fa9b623"
+      }
+    },
+    {
+      "rank": 77,
+      "name": "DS3231",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/ds3231/1.2.0/b1655fda/pack.tar.br",
+        "bytes": 9719,
+        "sha256": "92fa89a25f9a5df4a6452df53296ed6ccb40e6327b1b12f06ae0fab68870a302",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.2.0",
+        "sourceSha256": "3943cc3f49a736e6d8c4205a1316bca9c32ce516ca85f512bd3b6ac8afa97fac"
+      }
+    },
+    {
+      "rank": 78,
+      "name": "TFT_eSPI",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 236 verbatim header(s); installed arduino-cli@2.5.43, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/tftespi/2.5.43/b1655fda/pack.tar.br",
+        "bytes": 314120,
+        "sha256": "240f0b4d3433613643d0a3a19d33d95049de38a90026d783e4e6b209f8e1cf97",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.5.43",
+        "sourceSha256": "c99ac923680e4203d80efcbb4dbf3c46d7f6d31860484fc8d19a7648dfe45477"
+      }
+    },
+    {
+      "rank": 79,
+      "name": "lvgl",
+      "status": "installable-not-packed",
+      "version": "9.6.0",
+      "sourceKind": "arduino-cli@9.6.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 80,
+      "name": "MsTimer2",
+      "status": "installable-not-packed",
+      "version": "1.1",
+      "sourceKind": "arduino-cli@1.1",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 81,
+      "name": "SimpleTimer",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/simpletimer/1.0.0/b1655fda/pack.tar.br",
+        "bytes": 2695,
+        "sha256": "b11ef116401f8cd64d99e05442ca442a04ff4cad3406512dfaa691739be19f06",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.0.0",
+        "sourceSha256": "5b60c8d34890399b210179ccd048109c4e14f60350a5c17fd4426b1b8486ad79"
+      }
+    },
+    {
+      "rank": 82,
+      "name": "AccelStepper",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.64, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/accelstepper/1.64/b1655fda/pack.tar.br",
+        "bytes": 17163,
+        "sha256": "0bc78dcf54a286b88a618978b520b13c2b6669c6a4b641ec83247f2bd36e6ac0",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.64",
+        "sourceSha256": "d22fc2667495e3a06f2976e8cf878e8864d69aecbecf25bc2e6c37f62dd9c16a"
+      }
+    },
+    {
+      "rank": 83,
+      "name": "Adafruit PWM Servo Driver Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.3, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitpwmservodriverlibrary/3.0.3/b1655fda/pack.tar.br",
+        "bytes": 5274,
+        "sha256": "91628594c576109f950799fc01ea03855179d4beca8960258823cf54b6cf5340",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "3.0.3",
+        "sourceSha256": "a57dfa86bab706b90554a879a3af26685a2c9572058a4b09d8d67633f870d97a"
+      }
+    },
+    {
+      "rank": 84,
+      "name": "Keypad",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@3.1.1, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/keypad/3.1.1/b1655fda/pack.tar.br",
+        "bytes": 15544,
+        "sha256": "2e01f502477752b1597cfe11d37ed9c17479cf20b87ffb86719d3cca2ae3ee13",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "3.1.1",
+        "sourceSha256": "f40544d89ffafd69ea87600cbc5aed2849e1dd6e974aafa759a94c081821f6eb"
+      }
+    },
+    {
+      "rank": 85,
+      "name": "Encoder",
+      "status": "installable-not-packed",
+      "version": "1.4.4",
+      "sourceKind": "arduino-cli@1.4.4",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: 5/Pictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: 5/Pictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f429zi/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 86,
+      "name": "Bounce2",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.71, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/bounce2/2.71/b1655fda/pack.tar.br",
+        "bytes": 5227,
+        "sha256": "7611b1a291b92b2005b406e5749f50f4e12a72844e4ebdf14b054cbed5d86969",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.71",
+        "sourceSha256": "5952dd6df24fa1da762f174b6ce9ffd95f278dae1b164ee6d465dad47fcf3138"
+      }
+    },
+    {
+      "rank": 87,
+      "name": "AltSoftSerial",
+      "status": "installable-not-packed",
+      "version": "1.4",
+      "sourceKind": "arduino-cli@1.4",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: ch/sketches/stm32-disco-disco-f429zi/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: ch/sketches/stm32-disco-disco-f429zi/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      }
+    },
+    {
+      "rank": 88,
+      "name": "TM1637",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/tm1637/1.2.0/b1655fda/pack.tar.br",
+        "bytes": 6728,
+        "sha256": "f796adb5504feeeecf6deeeebe4de466be39b81cb6ac39350995e757a823e8c7",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.2.0",
+        "sourceSha256": "a374a72b1408d6ee628ac7a94b0570ee397ba4357964327df188dbc53ecb1f74"
+      }
+    },
+    {
+      "rank": 89,
+      "name": "LedControl",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/ledcontrol/1.0.6/b1655fda/pack.tar.br",
+        "bytes": 4794,
+        "sha256": "a24397104e4d0f853edc1265c794e56adfd18f62d61c14c30089b0bc0bc11ff1",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.0.6",
+        "sourceSha256": "0ebc1e9b4dc3c5c599183bb4d9273f6cb4de88edc26326bb0f605a77c08d38c9"
+      }
+    },
+    {
+      "rank": 90,
+      "name": "Streaming",
+      "status": "installable-not-packed",
+      "version": "6.3.0",
+      "sourceKind": "arduino-cli@6.3.0",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h",
+      "failure": {
+        "stage": "pack100-stm",
+        "message": "all header candidates failed: no objects from library for header Arduino.h"
+      }
+    },
+    {
+      "rank": 91,
+      "name": "CircularBuffer",
+      "status": "packed",
+      "reason": "Real library pack: 0 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/circularbuffer/1.4.0/b1655fda/pack.tar.br",
+        "bytes": 4909,
+        "sha256": "fb65539072a9eac7c56f684cae44e9b5f681e2ceebb3fb0ce062323177c75c0c",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.4.0",
+        "sourceSha256": "ed8ffc1c88b8eb09480ec8af06c15705c20b59d4dfdcfc9ec5037f28da565fef"
+      }
+    },
+    {
+      "rank": 92,
+      "name": "Adafruit DotStar",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.5, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitdotstar/1.2.5/b1655fda/pack.tar.br",
+        "bytes": 16414,
+        "sha256": "f4c1d0f65bdf7ac5bb4d7223a15efda6a2ce8b67d59047f4bcc1eecb9dca4823",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.2.5",
+        "sourceSha256": "de0558423adbc3405d6e9fa160b7df5b4e38fbab8447078678025d51947efdcc"
+      }
+    },
+    {
+      "rank": 93,
+      "name": "WS2812FX",
+      "status": "packed",
+      "reason": "Real library pack: 3 GCC object(s), 21 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/ws2812fx/1.4.7/b1655fda/pack.tar.br",
+        "bytes": 32781,
+        "sha256": "ad487a1a50e754f435c9b390775c3f60f8ff08a72872a58733e915fc0185bd00",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.4.7",
+        "sourceSha256": "d31b14338cf21b461b26b308c14f539a38108bd7edef8acd6fffe3b9fcdecb2f"
+      }
+    },
+    {
+      "rank": 94,
+      "name": "Adafruit MPU6050",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.9, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitmpu6050/2.2.9/b1655fda/pack.tar.br",
+        "bytes": 8393,
+        "sha256": "ead9b1b45f70f456055f89250fcb29ef707c1e0f7df129dfa889dbb0e6d9f8e1",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.2.9",
+        "sourceSha256": "ddbf0bf3743394fc14cf12fa0178bfeac6599c0a726542a037b35004f956379a"
+      }
+    },
+    {
+      "rank": 95,
+      "name": "Adafruit LIS3DH",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitlis3dh/1.3.0/b1655fda/pack.tar.br",
+        "bytes": 9130,
+        "sha256": "608015f3046813cc155cbcca529b95e6a9c581a0c60b04073f7c851fe2502497",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.3.0",
+        "sourceSha256": "1b67eb965d48b33ec8d92b0c1d81521b1ba8837d4c4811dbfd5dca25669d46b3"
+      }
+    },
+    {
+      "rank": 96,
+      "name": "Adafruit TSL2591 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruittsl2591library/1.4.5/b1655fda/pack.tar.br",
+        "bytes": 5504,
+        "sha256": "336312a5535ee1091ae5875e858b81367af2fc8dd27af5a53a0cc569335c2bfd",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.4.5",
+        "sourceSha256": "28fd462fb37dc45aa8ca7c2eadc470bbb5fc86dd2bf21815aedd5d7ba59253a1"
+      }
+    },
+    {
+      "rank": 97,
+      "name": "Adafruit APDS9960 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.1, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitapds9960library/1.3.1/b1655fda/pack.tar.br",
+        "bytes": 9571,
+        "sha256": "0cb916031df38dfa39036b8a863e9bb35ead2e5b131cad8663571ebced732d63",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.3.1",
+        "sourceSha256": "a5ab360e35de7090d3acfe66cf0543e65b7383be6ec6e95a9c3347bc136155dd"
+      }
+    },
+    {
+      "rank": 98,
+      "name": "Adafruit BNO055",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitbno055/1.6.4/b1655fda/pack.tar.br",
+        "bytes": 10703,
+        "sha256": "aa9416c7d7671e1836402e52db5aa3f76ff6447374bd8eef6a1839ba0738a56d",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "1.6.4",
+        "sourceSha256": "d9a09f4e9e9ffb1af274e7f4d4e6caa497dcfa5d318c732083cc12c19cdd471a"
+      }
+    },
+    {
+      "rank": 99,
+      "name": "Adafruit BME680 Library",
+      "status": "packed",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitbme680library/2.0.6/b1655fda/pack.tar.br",
+        "bytes": 15890,
+        "sha256": "fa3cc6efac17146da357d44500d00a6f713a9d94f1d400086739e3ba43d04e24",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.0.6",
+        "sourceSha256": "eface293a0a20b5f443744dc79c9c9004662b435722139860ca2351c0ecd31f4"
+      }
+    },
+    {
+      "rank": 100,
+      "name": "Adafruit VEML7700 Library",
+      "status": "packed",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.6, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI; flagsHash read from DISCO_F429ZI core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f429zi/adafruitveml7700library/2.1.6/b1655fda/pack.tar.br",
+        "bytes": 5931,
+        "sha256": "7eea39262c12ecc43512cd9095f408d899a1d78b681644c8f9694a1e094d89eb",
+        "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+        "version": "2.1.6",
+        "sourceSha256": "6f5a7be32f25338bb3ad84b1f7c5f431aed882d049ee504288d3439a91074509"
+      }
+    }
+  ]
+}

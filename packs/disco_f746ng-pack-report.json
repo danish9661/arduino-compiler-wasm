@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "generator": "packs/build-core-stm32.mjs",
+  "serializer": "packs/pack-format.mjs",
+  "serializerSha256": "da9ceebd7e4f6ad6382c50400644e9d9e06da8372ca06a818c051dc8031bb2c3",
+  "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F746NG",
+  "board": "DISCO_F746NG",
+  "family": "stm32",
+  "core": "STMicroelectronics:stm32@2.12.0",
+  "target": "cortex-m7",
+  "floatAbi": "hard",
+  "mcu": "cortex-m7",
+  "gccMultilib": "thumb/v7e-m+fp/hard",
+  "sourceDateEpoch": "0",
+  "builtAt": "1970-01-01T00:00:00.000Z",
+  "flagsHash": "eead18c0f07ef53edc97e4bf69e5d9d2c710a40d5fd6f602cccb00b83891ba6b",
+  "packPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F746NG/eead18c0f07e/pack.tar.br",
+  "bytes": 2945783,
+  "sha256": "6c9d094f904112dedb47acfda8c40ec6a3bf2fc26b7d522568251065295d6895",
+  "files": 1588,
+  "counts": {
+    "headers": 1385,
+    "coreArchives": 1,
+    "directObjects": 186,
+    "syslibs": 11,
+    "linkerScripts": 3,
+    "steps": 3
+  },
+  "planSteps": [
+    "sketch:clang",
+    "link:ld.lld",
+    "objcopy:llvm-objcopy"
+  ],
+  "planIncludes": 23,
+  "canary": {
+    "kind": "fallback",
+    "ledBuiltin": "PNUM_NOT_DEFINED",
+    "reason": "LED_BUILTIN is PNUM_NOT_DEFINED in variant header"
+  },
+  "verify": {
+    "ok": true,
+    "errors": [],
+    "stats": {
+      "files": 1588,
+      "bytes": 2945783,
+      "flagsHash": "eead18c0f07ef53edc97e4bf69e5d9d2c710a40d5fd6f602cccb00b83891ba6b"
+    }
+  },
+  "ready": false,
+  "l1Only": true
+}

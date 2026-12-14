@@ -4,7 +4,7 @@
   "family": "stm32",
   "board": "Blue Pill F103C8 (GenF1)",
   "count": 100,
-  "generatedAt": "2026-12-12T19:46:02.008Z",
+  "generatedAt": "2026-12-14T01:12:50.429Z",
   "source": "data/top-100-libraries.json canonical order; packed rows are real, offline-verified packs built in the pack100-stm worktree; failures keep named reasons.",
   "canonicalManifest": "data/top-100-libraries.json",
   "fqbnRegistry": "data/fqbns.json",
@@ -1077,7 +1077,7 @@
       "name": "WiFi101",
       "status": "installable-not-packed",
       "pack": null,
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiServer.h: atch/sketches/stm32-genf1-bluepill-f103c8/wifi101/wifi101.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/WiFi101/src/WiFiServer.h:31:9: error: 'SOCKET' does not name a type\n   31 |         SOCKET _socket;\n      |         ^~~~~~\nError during build: exit status 1\n",
+      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "WiFi101",
@@ -1089,7 +1089,7 @@
       },
       "failure": {
         "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header WiFiServer.h: atch/sketches/stm32-genf1-bluepill-f103c8/wifi101/wifi101.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/WiFi101/src/WiFiServer.h:31:9: error: 'SOCKET' does not name a type\n   31 |         SOCKET _socket;\n      |         ^~~~~~\nError during build: exit status 1\n"
+        "message": "all header candidates failed: no objects from library for header WiFiServer.h"
       }
     },
     {

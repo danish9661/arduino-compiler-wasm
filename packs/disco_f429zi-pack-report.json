@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "generator": "packs/build-core-stm32.mjs",
+  "serializer": "packs/pack-format.mjs",
+  "serializerSha256": "da9ceebd7e4f6ad6382c50400644e9d9e06da8372ca06a818c051dc8031bb2c3",
+  "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI",
+  "board": "DISCO_F429ZI",
+  "family": "stm32",
+  "core": "STMicroelectronics:stm32@2.12.0",
+  "target": "cortex-m4",
+  "floatAbi": "hard",
+  "mcu": "cortex-m4",
+  "gccMultilib": "thumb/v7e-m+fp/hard",
+  "sourceDateEpoch": "0",
+  "builtAt": "1970-01-01T00:00:00.000Z",
+  "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+  "packPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F429ZI/b1655fda7e5f/pack.tar.br",
+  "bytes": 2968184,
+  "sha256": "7f7871efb4fa87fa38ae41d435c3ef9cc8a972c689ba3963a0b09426eb8a4e79",
+  "files": 1613,
+  "counts": {
+    "headers": 1409,
+    "coreArchives": 1,
+    "directObjects": 187,
+    "syslibs": 11,
+    "linkerScripts": 3,
+    "steps": 3
+  },
+  "planSteps": [
+    "sketch:clang",
+    "link:ld.lld",
+    "objcopy:llvm-objcopy"
+  ],
+  "planIncludes": 23,
+  "canary": {
+    "kind": "blink",
+    "ledBuiltin": "LED_GREEN",
+    "reason": ""
+  },
+  "verify": {
+    "ok": true,
+    "errors": [],
+    "stats": {
+      "files": 1613,
+      "bytes": 2968184,
+      "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558"
+    }
+  },
+  "ready": false,
+  "l1Only": true
+}

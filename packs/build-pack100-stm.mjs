@@ -104,6 +104,198 @@ const FQBNS = [
     expectedFlagsHash: 'cf5624054047a75e0549ee4d608fee3a51467fec19902933e5bb59109b3729ae',
     sourceDoc: 'GENERIC_F407VETX core pack plan.json (flagsHash)',
   },
+  {
+    slug: 'stm32-nucleo64-nucleo-f401re',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/f401re/build/harvest/plan.json',
+    expectedFlagsHash: '76f1d1c5f585ad77e2aea4761119711e13a84ca37e296db1ef20725097b919c2',
+    sourceDoc: 'NUCLEO_F401RE core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf4-generic-f401retx',
+    fqbn: 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_f401retx/build/harvest/plan.json',
+    expectedFlagsHash: 'df050f7876ca51625c80653556d5c67a44e5d9a551c1c39478d2b34b6349c184',
+    sourceDoc: 'GENERIC_F401RETX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf4-blackpill-f401cc',
+    fqbn: 'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CC',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/blackpill_f401cc/build/harvest/plan.json',
+    expectedFlagsHash: '882478cf43a300993739d514ea29546d289ab9b3cf760ca80004d94e1efef05d',
+    sourceDoc: 'BLACKPILL_F401CC core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf4-generic-f411retx',
+    fqbn: 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F411RETX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_f411retx/build/harvest/plan.json',
+    expectedFlagsHash: '3180c2df56e30f554babb578e0f781050219bff906f9b79d1dd2e4c2b56a84af',
+    sourceDoc: 'GENERIC_F411RETX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf4-generic-f407vgtx',
+    fqbn: 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VGTX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_f407vgtx/build/harvest/plan.json',
+    expectedFlagsHash: 'b766f5febbcf153082e48f9d7fbbc44a830577a7f87103dfc735e76d19ffbfd6',
+    sourceDoc: 'GENERIC_F407VGTX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf4-black-f407ve',
+    fqbn: 'STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/black_f407ve/build/harvest/plan.json',
+    expectedFlagsHash: '9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9',
+    sourceDoc: 'BLACK_F407VE core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-disco-disco-f429zi',
+    fqbn: 'STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/disco_f429zi/build/harvest/plan.json',
+    expectedFlagsHash: 'b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558',
+    sourceDoc: 'DISCO_F429ZI core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf4-generic-f429zitx',
+    fqbn: 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F429ZITX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_f429zitx/build/harvest/plan.json',
+    expectedFlagsHash: 'e223fae2fae454cefe87456af04552ca3b7f03235de4a1659187348d55409fa9',
+    sourceDoc: 'GENERIC_F429ZITX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genwb-generic-wb55ceux',
+    fqbn: 'STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_wb55ceux/build/harvest/plan.json',
+    expectedFlagsHash: '3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172',
+    sourceDoc: 'GENERIC_WB55CEUX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genwb-generic-wb55ccux',
+    fqbn: 'STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CCUX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_wb55ccux/build/harvest/plan.json',
+    expectedFlagsHash: 'afe4561ffef52459d328efc6ef9ad0f94d64da4585ec8bfe99e6e2f3810de5b3',
+    sourceDoc: 'GENERIC_WB55CCUX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-geng4-generic-g474retx',
+    fqbn: 'STMicroelectronics:stm32:GenG4:pnum=GENERIC_G474RETX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_g474retx/build/harvest/plan.json',
+    expectedFlagsHash: '4851b8bf2700cbb7ab0a154d86349b32d53afb2b60b78e469904a0466b8818f8',
+    sourceDoc: 'GENERIC_G474RETX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-geng4-weact-g474ce',
+    fqbn: 'STMicroelectronics:stm32:GenG4:pnum=WEACT_G474CE',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/weact_g474ce/build/harvest/plan.json',
+    expectedFlagsHash: 'b311701e6d95b5e8a45f131a3c57138ecfa6e5eac6d55fc49b7e8b8bd04d7176',
+    sourceDoc: 'WEACT_G474CE core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genl4-generic-l476rgtx',
+    fqbn: 'STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_l476rgtx/build/harvest/plan.json',
+    expectedFlagsHash: '9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3',
+    sourceDoc: 'GENERIC_L476RGTX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf1-bluepill-f103cb',
+    fqbn: 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/bluepill_f103cb/build/harvest/plan.json',
+    expectedFlagsHash: '32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a',
+    sourceDoc: 'BLUEPILL_F103CB core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf1-blackpill-f103cb',
+    fqbn: 'STMicroelectronics:stm32:GenF1:pnum=BLACKPILL_F103CB',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/blackpill_f103cb/build/harvest/plan.json',
+    expectedFlagsHash: 'aa16d1f4b46daecb5c81d567e395a8b2828a67c512b76e5e46060456ac4916f6',
+    sourceDoc: 'BLACKPILL_F103CB core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf1-generic-f103cbtx',
+    fqbn: 'STMicroelectronics:stm32:GenF1:pnum=GENERIC_F103CBTX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_f103cbtx/build/harvest/plan.json',
+    expectedFlagsHash: 'd4eb2690bad59284b29dc86cade510058ed3a8e245d0684971a263fdfc63d5c3',
+    sourceDoc: 'GENERIC_F103CBTX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf3-blackpill-f303cc',
+    fqbn: 'STMicroelectronics:stm32:GenF3:pnum=BLACKPILL_F303CC',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/blackpill_f303cc/build/harvest/plan.json',
+    expectedFlagsHash: 'a94f54a93d3794233651ae8c088384cbdfb5608e18f9b7b7eb43a5ccd38833c8',
+    sourceDoc: 'BLACKPILL_F303CC core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf3-generic-f303cctx',
+    fqbn: 'STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_f303cctx/build/harvest/plan.json',
+    expectedFlagsHash: '046abb32b9e8169f49397fb1e1c392b51849c04c5924b931de56a66c96aab1da',
+    sourceDoc: 'GENERIC_F303CCTX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-disco-disco-f303vc',
+    fqbn: 'STMicroelectronics:stm32:Disco:pnum=DISCO_F303VC',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/disco_f303vc/build/harvest/plan.json',
+    expectedFlagsHash: '682390b43dd3cda8107c639faae47df97b87dd49b834307eb00a37711a3690f4',
+    sourceDoc: 'DISCO_F303VC core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-nucleo144-nucleo-h743zi2',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/nucleo_h743zi2/build/harvest/plan.json',
+    expectedFlagsHash: '3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562',
+    sourceDoc: 'NUCLEO_H743ZI2 core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-nucleo144-nucleo-h743zi',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/nucleo_h743zi/build/harvest/plan.json',
+    expectedFlagsHash: 'f9b2225cd9d77a42a5d69be714035bd2bf433c4b135d0258eeca5a001f916ad8',
+    sourceDoc: 'NUCLEO_H743ZI core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genh7-generic-h745zitx',
+    fqbn: 'STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZITX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_h745zitx/build/harvest/plan.json',
+    expectedFlagsHash: 'faab777d7ab18b07110e1969da8c428cd51b237404b72c4fd84203a0a2f49eb2',
+    sourceDoc: 'GENERIC_H745ZITX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genh7-generic-h745zgtx',
+    fqbn: 'STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZGTX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_h745zgtx/build/harvest/plan.json',
+    expectedFlagsHash: '224a822a0c395a013264cd26239e377cc0748ec845c0d2c14e0d93bc2a08c93e',
+    sourceDoc: 'GENERIC_H745ZGTX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf2-generic-f207vgtx',
+    fqbn: 'STMicroelectronics:stm32:GenF2:pnum=GENERIC_F207VGTX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_f207vgtx/build/harvest/plan.json',
+    expectedFlagsHash: 'b8d4aa79fc6686b84e260ec42f4e94344cd411430e382f56259afb1b778c0670',
+    sourceDoc: 'GENERIC_F207VGTX core pack plan.json (flagsHash)',
+  },
 ];
 
 // Header hints where the file name does not match the library name. Extra
@@ -413,6 +605,7 @@ function installPinned(name, version, indexByName) {
 // Test/debug knobs: PACK100_ONLY="Name,Name" and PACK100_LIMIT=N only affect
 // which installable rows are attempted; a full run uses neither.
 const ONLY = process.env.PACK100_ONLY ? new Set(process.env.PACK100_ONLY.split(',')) : null;
+const SLUGS = process.env.PACK100_SLUGS ? new Set(process.env.PACK100_SLUGS.split(',')) : null;
 const LIMIT = parseInt(process.env.PACK100_LIMIT || '0', 10) || 0;
 const START = parseInt(process.env.PACK100_START || '0', 10) || 0;
 // In chunk mode only packs + progress are written; a final full run writes the
@@ -430,6 +623,7 @@ function buildAll() {
   const summary = [];
 
   for (const spec of FQBNS) {
+    if (SLUGS && !SLUGS.has(spec.slug)) continue;
     const manifest = readJson(path.join(MAIN, `data/fqbns/${spec.slug}/libraries.json`));
     const rows = manifest.rows.map((r) => ({ ...r }));
     const reportRows = [];

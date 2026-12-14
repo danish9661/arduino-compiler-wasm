@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "generator": "packs/build-core-stm32.mjs",
+  "serializer": "packs/pack-format.mjs",
+  "serializerSha256": "da9ceebd7e4f6ad6382c50400644e9d9e06da8372ca06a818c051dc8031bb2c3",
+  "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE",
+  "board": "BLACK_F407VE",
+  "family": "stm32",
+  "core": "STMicroelectronics:stm32@2.12.0",
+  "target": "cortex-m4",
+  "floatAbi": "hard",
+  "mcu": "cortex-m4",
+  "gccMultilib": "thumb/v7e-m+fp/hard",
+  "sourceDateEpoch": "0",
+  "builtAt": "1970-01-01T00:00:00.000Z",
+  "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+  "packPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACK_F407VE/9b5105b11738/pack.tar.br",
+  "bytes": 2964431,
+  "sha256": "64f4703d79215cec18eb2909a824a76a77f14ee6ec496ec9f32253499b4b0a4c",
+  "files": 1639,
+  "counts": {
+    "headers": 1425,
+    "coreArchives": 1,
+    "directObjects": 197,
+    "syslibs": 11,
+    "linkerScripts": 3,
+    "steps": 3
+  },
+  "planSteps": [
+    "sketch:clang",
+    "link:ld.lld",
+    "objcopy:llvm-objcopy"
+  ],
+  "planIncludes": 23,
+  "canary": {
+    "kind": "blink",
+    "ledBuiltin": "LED_D2",
+    "reason": ""
+  },
+  "verify": {
+    "ok": true,
+    "errors": [],
+    "stats": {
+      "files": 1639,
+      "bytes": 2964431,
+      "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9"
+    }
+  },
+  "ready": false,
+  "l1Only": true
+}

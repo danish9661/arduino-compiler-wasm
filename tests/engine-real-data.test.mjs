@@ -22,13 +22,13 @@ const overlay = readJSON('web/board-runtime.json');
 const policy = readJSON('data/core-libraries.json');
 const catalog = readJSON('libraries/index.json');
 
-test('real data: 22 boards with unique FQBNs and honest pack status', () => {
+test('real data: 46 boards with unique FQBNs and honest pack status', () => {
   const engine = createEngine({ registry, overlay, policy, catalog });
   const boards = engine.boards();
-  assert.equal(boards.length, 22);
-  assert.equal(new Set(boards.map((b) => b.fqbn)).size, 22);
+  assert.equal(boards.length, 46);
+  assert.equal(new Set(boards.map((b) => b.fqbn)).size, 46);
   assert.equal(boards.every((b) => b.status === 'pack' || b.status === 'firmware-only'), true);
-  assert.equal(boards.filter((b) => b.status === 'pack').length, 22);
+  assert.equal(boards.filter((b) => b.status === 'pack').length, 46);
   assert.equal(boards.every((b) => b.packs.some((p) => p.kind === 'core')), true);
   for (const board of boards) {
     assert.ok(board.libraryManifest, `${board.fqbn} has a manifest`);

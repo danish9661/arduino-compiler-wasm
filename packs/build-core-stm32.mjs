@@ -52,6 +52,32 @@ const BOARDS = [
   { pnum: 'BLACKPILL_F401CE', fqbn: 'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE' },
   { pnum: 'BLACKPILL_F411CE', fqbn: 'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE' },
   { pnum: 'GENERIC_F407VETX', fqbn: 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX' },
+  { pnum: 'GENERIC_F401RETX', fqbn: 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX' },
+  { pnum: 'BLACKPILL_F401CC', fqbn: 'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CC' },
+  { pnum: 'GENERIC_F411RETX', fqbn: 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F411RETX' },
+  { pnum: 'GENERIC_F407VGTX', fqbn: 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VGTX' },
+  { pnum: 'BLACK_F407VE', fqbn: 'STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE' },
+  { pnum: 'GENERIC_F429ZITX', fqbn: 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F429ZITX' },
+  { pnum: 'DISCO_F429ZI', fqbn: 'STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI' },
+  { pnum: 'DISCO_F746NG', fqbn: 'STMicroelectronics:stm32:Disco:pnum=DISCO_F746NG' },
+  { pnum: 'DISCO_F303VC', fqbn: 'STMicroelectronics:stm32:Disco:pnum=DISCO_F303VC' },
+  { pnum: 'NUCLEO_F746ZG', fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F746ZG' },
+  { pnum: 'NUCLEO_H743ZI2', fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2' },
+  { pnum: 'NUCLEO_H743ZI', fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI' },
+  { pnum: 'GENERIC_F746ZGTX', fqbn: 'STMicroelectronics:stm32:GenF7:pnum=GENERIC_F746ZGTX' },
+  { pnum: 'GENERIC_H745ZITX', fqbn: 'STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZITX' },
+  { pnum: 'GENERIC_H745ZGTX', fqbn: 'STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZGTX' },
+  { pnum: 'GENERIC_WB55CEUX', fqbn: 'STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX' },
+  { pnum: 'GENERIC_WB55CCUX', fqbn: 'STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CCUX' },
+  { pnum: 'GENERIC_G474RETX', fqbn: 'STMicroelectronics:stm32:GenG4:pnum=GENERIC_G474RETX' },
+  { pnum: 'WEACT_G474CE', fqbn: 'STMicroelectronics:stm32:GenG4:pnum=WEACT_G474CE' },
+  { pnum: 'GENERIC_L476RGTX', fqbn: 'STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX' },
+  { pnum: 'GENERIC_F207VGTX', fqbn: 'STMicroelectronics:stm32:GenF2:pnum=GENERIC_F207VGTX' },
+  { pnum: 'BLACKPILL_F303CC', fqbn: 'STMicroelectronics:stm32:GenF3:pnum=BLACKPILL_F303CC' },
+  { pnum: 'GENERIC_F303CCTX', fqbn: 'STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX' },
+  { pnum: 'BLUEPILL_F103CB', fqbn: 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB' },
+  { pnum: 'BLACKPILL_F103CB', fqbn: 'STMicroelectronics:stm32:GenF1:pnum=BLACKPILL_F103CB' },
+  { pnum: 'GENERIC_F103CBTX', fqbn: 'STMicroelectronics:stm32:GenF1:pnum=GENERIC_F103CBTX' },
 ];
 const ONLY = process.argv.slice(2).map(a => a.toUpperCase());
 for (const p of ONLY) if (!BOARDS.some(b => b.pnum === p)) throw new Error(`unknown board selector: ${p} (expected one of ${BOARDS.map(b => b.pnum).join(', ')})`);
@@ -89,10 +115,10 @@ function parseProps(file) {
 must(existsSync(join(CORE_ROOT, 'boards.txt')), `STM32 core not found at ${CORE_ROOT}; set STM32_CORE_DIR`);
 const boardsProps = parseProps(join(CORE_ROOT, 'boards.txt'));
 const platformProps = parseProps(join(CORE_ROOT, 'platform.txt'));
-function boardProps(pnum) {
-  const get = (suffix) => boardsProps.get(`GenF4.menu.pnum.${pnum}.${suffix}`);
+function boardProps(boardId, pnum) {
+  const get = (suffix) => boardsProps.get(`${boardId}.menu.pnum.${pnum}.${suffix}`);
   const board = get('build.board');
-  must(board, `boards.txt has no GenF4 pnum entry for ${pnum}`);
+  must(board, `boards.txt has no ${boardId} pnum entry for ${pnum}`);
   return {
     board,
     variant: get('build.variant'),
@@ -107,8 +133,8 @@ function boardProps(pnum) {
 // LED_BUILTIN check on the board's actual variant header: PNUM_NOT_DEFINED
 // (generic variants) or a missing define means the blink canary cannot use
 // it, so the fallback empty setup/loop with Serial is compiled instead.
-function ledBuiltinOf(pnum) {
-  const meta = boardProps(pnum);
+function ledBuiltinOf(boardId, pnum) {
+  const meta = boardProps(boardId, pnum);
   must(meta.variant, `boards.txt has no build.variant for ${pnum}`);
   const header = join(CORE_ROOT, 'variants', meta.variant, meta.variantH);
   if (!existsSync(header)) return { value: null, header, usable: false, reason: `variant header missing: ${meta.variantH}` };
@@ -137,13 +163,14 @@ mkdirSync(TMPDIR, { recursive: true });
 
 function buildOne({ pnum, fqbn }) {
   const slug = pnum.toLowerCase();
-  const boardMeta = boardProps(pnum);
+  const boardId = fqbn.split(':')[2];
+  const boardMeta = boardProps(boardId, pnum);
   const scratchRoot = join(ROOT, 'scratch/harvest-stm32');
   const REF = join(scratchRoot, slug);
   const SKETCH = join(scratchRoot, `${slug}-sketch`);
   const HAR = join(scratchRoot, `${slug}-harvest`);
   const CAND_LINK = join(HAR, 'candidate-link');
-  const led = ledBuiltinOf(pnum);
+  const led = ledBuiltinOf(boardId, pnum);
   const canary = { kind: led.usable ? 'blink' : 'fallback', ledBuiltin: led.value, reason: led.reason };
 
   // ---- 1. harvest: clean arduino-cli reference build of the canary --------
@@ -200,9 +227,10 @@ function buildOne({ pnum, fqbn }) {
   const mcpuFlag = targetFlags.find(a => a.startsWith('-mcpu=')) || '';
   const floatFlag = targetFlags.find(a => a.startsWith('-mfloat-abi=')) || '';
   const target = mcpuFlag.slice('-mcpu='.length);
-  const floatAbi = floatFlag.slice('-mfloat-abi='.length);
+  // Cortex-M3 (F1/F2/F3) has no FPU: harvested argv carries no -mfloat-abi=,
+  // which GCC treats as soft float. Default to 'soft' only in that case.
+  const floatAbi = floatFlag ? floatFlag.slice('-mfloat-abi='.length) : 'soft';
   must(target, `no -mcpu= in harvested argv: ${JSON.stringify(targetFlags)}`);
-  must(floatAbi, `no -mfloat-abi= in harvested argv: ${JSON.stringify(targetFlags)}`);
 
   const probe = run(gccExe, [...targetFlags, '-print-libgcc-file-name']);
   must(probe.status === 0, `gcc multilib probe failed: ${probe.out}`);
@@ -319,12 +347,19 @@ function buildOne({ pnum, fqbn }) {
   const system = readFileSync(extraScript, 'utf8');
   const insert = system.slice(system.indexOf('SECTIONS'));
   must(insert.length > 0 && system.includes('INSERT AFTER .bss'), 'system ldscript INSERT AFTER .bss missing');
-  const mStart = variant.indexOf('/* Memories definition */');
-  const mEnd = variant.indexOf('/* Sections */');
-  must(mStart >= 0 && mEnd > mStart, 'MEMORY/Sections markers missing in variant ldscript');
-  const mem = variant.slice(mStart, mEnd);
+  // MEMORY block location is family-dependent: F4 scripts mark it with
+  // /* Memories definition */ ... /* Sections */ comments, H7 scripts use
+  // /* Specify the memory areas */. Locate the MEMORY keyword line and its
+  // closing brace directly instead of relying on comment markers.
   const entryEnd = variant.indexOf('\n', variant.indexOf('ENTRY(Reset_Handler)')) + 1;
   must(entryEnd > 0, 'ENTRY(Reset_Handler) missing in variant ldscript');
+  const memKw = variant.indexOf('MEMORY', entryEnd);
+  must(memKw > entryEnd, 'MEMORY block missing in variant ldscript');
+  const mStart = variant.lastIndexOf('\n', memKw) + 1;
+  const mEndRel = variant.indexOf('\n}\n', memKw);
+  must(mEndRel > memKw, 'MEMORY block closing brace missing in variant ldscript');
+  const mEnd = mEndRel + 3;
+  const mem = variant.slice(mStart, mEnd);
   variant = variant.slice(0, entryEnd) + mem + variant.slice(entryEnd, mStart) + variant.slice(mEnd);
   transforms.push('Moved MEMORY block above _estack (ld.lld rejects forward ORIGIN(RAM)).');
   if (variant.includes('(READONLY)')) {
@@ -447,7 +482,7 @@ function buildOne({ pnum, fqbn }) {
 
   const planB = planBytes(plan);
   const meta = {
-    schema: 1, kind: 'core', name: `stm32-${pnum.toLowerCase()}-genf4-core`, version: CORE_VERSION,
+    schema: 1, kind: 'core', name: `stm32-${pnum.toLowerCase()}-${boardId.toLowerCase()}-core`, version: CORE_VERSION,
     family: 'stm32', fqbn, board: pnum,
     coreVersion: CORE_VERSION, arduinoCliVersion,
     target, floatAbi, gccMultilib: multilibRel,

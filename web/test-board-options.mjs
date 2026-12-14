@@ -68,7 +68,7 @@ try {
   }
   const manifest = await (await fetch(BASE + 'board-options.json')).json();
   check('board-options.json covers all 15 FQBNs',
-    manifest.boards.length === 22 && manifest.boards.every((b) => b.menus.length >= 3),
+    manifest.boards.length === 46 && manifest.boards.every((b) => b.menus.length >= 3),
     `${manifest.boards.length} boards`);
 
   const byFqbn = (f) => manifest.boards.find((b) => b.fqbn === f);

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "lib",
+  "name": "Adafruit Unified Sensor",
+  "version": "1.1.15",
+  "family": "stm32",
+  "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VGTX",
+  "coreVersion": "2.12.0",
+  "flagsHash": "b766f5febbcf153082e48f9d7fbbc44a830577a7f87103dfc735e76d19ffbfd6",
+  "abiFlags": [
+    "-mcpu=cortex-m4",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32F4xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_GENERIC_F407VGTX",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"GENERIC_F407VGTX\"",
+    "-DVARIANT_H=\"variant_generic.h\"",
+    "-DSTM32F407xx",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "includes": [
+    "include/1",
+    "include/2",
+    "include/3",
+    "include/4",
+    "include/5",
+    "include/6",
+    "include/7",
+    "include/8",
+    "include/9",
+    "include/10",
+    "include/11",
+    "include/12",
+    "include/13",
+    "include/14",
+    "include/15",
+    "include/16",
+    "include/17",
+    "include/18",
+    "include/19",
+    "include/20",
+    "include/21",
+    "include/22",
+    "include/23"
+  ],
+  "source": [
+    "Adafruit_Sensor.cpp"
+  ],
+  "objects": [
+    "obj/Adafruit Unified Sensor/Adafruit_Sensor.cpp.o"
+  ],
+  "artifacts": {
+    "headers": "include/Adafruit Unified Sensor",
+    "objects": [
+      "obj/Adafruit Unified Sensor/Adafruit_Sensor.cpp.o"
+    ]
+  },
+  "steps": [
+    {
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++",
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ]
+    }
+  ],
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VGTX; headers copied verbatim from the pinned, unmodified library source.",
+    "ABI flags/defines read from GENERIC_F407VGTX core pack plan.json (flagsHash); flagsHash recomputed from the canonical serializer, never hand-added."
+  ]
+}
