@@ -3,6 +3,7 @@ import { uf2ImageWithFs } from './elf-analysis.js';
 import { LayeredVfs } from './vfs.js';
 import { parseDiagnostics } from './diagnostics.js';
 import { checkAvrAssemblyTabs } from './asm-check.js';
+import { filterCompileTokens } from './option-tokens.js';
 
 const SHT_NOBITS = 8;
 const SHF_ALLOC = 2;
@@ -866,7 +867,7 @@ async function planBuild(ctx, state, cfg, corePacks, libPacks) {
   const link = plan.steps.find((s) => s.id === 'link' || s.tool === 'ld.lld');
   if (!compile || !link) throw new Error(`${cfg.fqbn}: plan has no sketch/link step`);
   const compileArgv = [...expand(compile.argv, compileValues)];
-  compileArgv.push(...tabIncludeFlags(cfg), ...(cfg.optionTokens ?? []));
+  compileArgv.push(...tabIncludeFlags(cfg), ...filterCompileTokens(cfg.optionTokens ?? []));
   const headerSig = headerSigFor(cfg);
   const hasSketch = !!String(state.files.get(SRC) ? new TextDecoder().decode(state.files.get(SRC)) : '').trim();
   if (cfg.usePch) state.pchPath = await ensurePch(ctx, state, cfg, compileArgv);
@@ -919,7 +920,7 @@ async function planBuild(ctx, state, cfg, corePacks, libPacks) {
         i, name: tu.name, tuPath: tu.path, out,
         argv: [...zipArgv,
           ...(cfg.family === 'avr' ? ['-fno-rtti'] : []),
-          ...(cfg.optionTokens ?? [])],
+          ...filterCompileTokens(cfg.optionTokens ?? [])],
       };
     });
     const zipBytesTotal = zipItems.reduce((n, it) => n + (state.files.get(it.tuPath)?.byteLength ?? 0), 0);
@@ -1438,7 +1439,7 @@ async function stmBuild(ctx, state, cfg, corePacks, libPacks, source) {
   const sketchStep = plan.steps.find((s) => s.id === 'sketch');
   const headerSig = headerSigFor(cfg);
   const baseSketchArgv = expand(sketchStep.argv, { ...values, '{{IN}}': [SRC], '{{OUT}}': [OBJ] });
-  baseSketchArgv.push(...tabIncludeFlags(cfg), ...(cfg.optionTokens ?? []));
+  baseSketchArgv.push(...tabIncludeFlags(cfg), ...filterCompileTokens(cfg.optionTokens ?? []));
   const tuObjects = await compileUserTabs(ctx, state, cfg, baseSketchArgv, SRC, OBJ, headerSig);
   for (const planStep of plan.steps) {
     if (state.failure) break;
@@ -1453,7 +1454,7 @@ async function stmBuild(ctx, state, cfg, corePacks, libPacks, source) {
     };
     const fatal = planStep.tool !== 'llvm-objcopy';
     const argv = expand(planStep.argv, v);
-    if (planStep.tool === 'clang') argv.push(...(cfg.optionTokens ?? []));
+    if (planStep.tool === 'clang') argv.push(...filterCompileTokens(cfg.optionTokens ?? []));
     await step(ctx, state, `${planStep.id} (plan.json)`, planStep.tool,
       argv, v['{{OUT}}'][0], fatal);
     if (planStep.id === 'sketch' && sketchStep && !state.failure) {
@@ -1829,7 +1830,7 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
   libObjects.splice(0, libObjects.length, ...dedupeObjectsKeepLast(libObjects));
   compileArgv.push(...libIncludes.map((d) => '-I' + d));
   compileArgv.push(...zipIncludes.map((d) => '-I' + d));
-  compileArgv.push(...(cfg.optionTokens ?? []));
+  compileArgv.push(...filterCompileTokens(cfg.optionTokens ?? []));
   const headerSig = headerSigFor(cfg);
   const hasSketch = !!String(state.files.get(SRC) ? new TextDecoder().decode(state.files.get(SRC)) : '').trim();
   if (cfg.usePch) state.pchPath = await ensurePch(ctx, state, cfg, compileArgv);

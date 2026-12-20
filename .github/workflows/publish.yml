@@ -43,6 +43,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Verify library index is current
         run: node packs/build-library-index.mjs --check
+      - name: Verify FQBN library matrix is current
+        run: node scripts/gen-fqbn-library-matrix.mjs --check
       - name: Run engine tests
         run: npm run test:engine
       - name: Verify pruned-pack coverage

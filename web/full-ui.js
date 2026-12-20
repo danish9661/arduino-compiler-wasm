@@ -25,6 +25,7 @@ import { buildLittleFsImage } from './littlefs-writer.js';
 import { analyzeElfSizes, parseDebugLine, decodeBacktrace, parseElfSymbols, decodeBacktraceSymbols } from './elf-analysis.js';
 import { preprocess, PREPROCESS_GAPS } from './preprocess.js';
 import { resolvePlatformioProject } from './platformio.js';
+import { compileOptionTokens, filterCompileTokens } from './option-tokens.js';
 import { flashResultViaWebSerial } from './flasher.js';
 import { postBuild, onResult, schedulePrewarm } from './app.js';
 import * as store from './full-storage.js';
@@ -688,14 +689,15 @@ async function buildConfig() {
     // linker flags (--defsym/--end-group/--gc-sections) that clang rejects as
     // unknown compile arguments. Drop those before they reach any compile argv.
     const planInputs = (opt.planInputs ?? []).filter((p) => String(p.value ?? '').trim() !== '');
+    const compileTokens = compileOptionTokens(planInputs);
     options.push({
       id: menu.id, label: menu.label, value: opt.value, optionLabel: opt.label,
       default: !!opt.default, informational: !!menu.informational,
       harvested: !!opt.harvested,
-      tokens: planInputs.map((p) => p.token),
+      tokens: compileTokens,
       properties: opt.properties ?? {},
     });
-    optionTokens.push(...planInputs.map((p) => p.token));
+    optionTokens.push(...compileTokens);
     Object.assign(imageConfig, opt.imageConfig ?? {});
     Object.assign(optionLimits, opt.limits ?? {});
   }
@@ -778,7 +780,7 @@ async function buildConfig() {
     triple: board.boardId === 's3' || board.boardId === 'classic' ? 'xtensa-esp-elf' : 'riscv32-esp-elf',
     arch: board.boardId === 's3' || board.boardId === 'classic' ? 'xtensa-esp-elf' : 'riscv32-esp-elf',
     libs: libSpecs, zips: zipSpecs, gccFallbacks,
-    options, optionTokens: [...optionTokens, ...pioOptionTokens], imageConfig, optionLimits, fsImage,
+    options, optionTokens: filterCompileTokens([...optionTokens, ...pioOptionTokens]), imageConfig, optionLimits, fsImage,
     usePch: $('use-pch')?.checked ?? false,
     tuPool: window.__fullTuPool,
     tuPoolKill: window.__fullTuPoolKill === true,
