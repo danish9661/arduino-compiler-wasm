@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "generator": "packs/build-core-stm32.mjs",
+  "serializer": "packs/pack-format.mjs",
+  "serializerSha256": "da9ceebd7e4f6ad6382c50400644e9d9e06da8372ca06a818c051dc8031bb2c3",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8",
+  "board": "NUCLEO_F030R8",
+  "family": "stm32",
+  "core": "STMicroelectronics:stm32@2.12.0",
+  "target": "cortex-m0",
+  "floatAbi": "soft",
+  "mcu": "cortex-m0",
+  "gccMultilib": "thumb/v6-m/nofp",
+  "sourceDateEpoch": "0",
+  "builtAt": "1970-01-01T00:00:00.000Z",
+  "flagsHash": "57b760d3315779e86d2a75b21c56fd0ebb94307dd4896b19343b13916e87f12c",
+  "packPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F030R8/57b760d33157/pack.tar.br",
+  "bytes": 2602463,
+  "sha256": "1ca0d22edb6ae836d61b9f5f22b931780ced853cf2039606ffdab53ffd5138ea",
+  "files": 1535,
+  "counts": {
+    "headers": 1332,
+    "coreArchives": 1,
+    "directObjects": 186,
+    "syslibs": 11,
+    "linkerScripts": 3,
+    "steps": 3
+  },
+  "planSteps": [
+    "sketch:clang",
+    "link:ld.lld",
+    "objcopy:llvm-objcopy"
+  ],
+  "planIncludes": 23,
+  "canary": {
+    "kind": "fallback",
+    "ledBuiltin": "PNUM_NOT_DEFINED",
+    "reason": "LED_BUILTIN is PNUM_NOT_DEFINED in variant header"
+  },
+  "verify": {
+    "ok": true,
+    "errors": [],
+    "stats": {
+      "files": 1535,
+      "bytes": 2602463,
+      "flagsHash": "57b760d3315779e86d2a75b21c56fd0ebb94307dd4896b19343b13916e87f12c"
+    }
+  },
+  "ready": false,
+  "l1Only": true
+}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-05T15:12:22.890Z",
+  "generatedAt": "2026-12-20T03:38:28.460Z",
   "test": "web/verify-published-packs.mjs",
   "routeModel": {
     "pruned": "site/packs/core/<key>/pack.tar.gz (UI: /packs/core/<key>/pack.tar.gz)",
@@ -8,16 +8,75 @@
   },
   "pagesUnpublished": {
     "source": "web/pages-unpublished.json",
-    "reason": "GitHub Pages caps a published site at 1 GB, and static Pages republishes every .tar.br as a larger .tar.gz. These full core packs are the largest single files on the site; the pruned strict packs are proven to build every shipped demo without them. The Pages deployment therefore omits these full packs, marks the boards strict-only in the UI, and publishes no route that could 404. The full packs stay in git and on the dev server, so the fallback path remains available in every deployment that hosts them.",
+    "reason": "GitHub Pages caps a published site at 1 GB, and static Pages republishes every .tar.br as a larger .tar.gz. These full core packs are the largest single files on the site; the pruned strict packs are proven to build every shipped demo without them. The Pages deployment therefore omits every non-AVR full core pack (all STM32, RP2040, ESP32 incl. H2/P4, Renesas), marks the boards strict-only in the UI, and publishes no route that could 404. AVR full cores stay published (demo fallback). The full packs stay in git and on the dev server, so the fallback path remains available in every deployment that hosts them them.",
     "keys": [
-      "rp2040-rpipico2-riscv",
+      "STMicroelectronics-stm32-GenF0-pnum=GENERIC_F042F6PX",
+      "STMicroelectronics-stm32-GenF2-pnum=GENERIC_F207VGTX",
+      "STMicroelectronics-stm32-GenF3-pnum=BLACKPILL_F303CC",
+      "STMicroelectronics-stm32-GenF3-pnum=GENERIC_F303CCTX",
+      "STMicroelectronics-stm32-GenF7-pnum=GENERIC_F765IITX",
+      "STMicroelectronics-stm32-GenG4-pnum=GENERIC_G431KBTX",
+      "STMicroelectronics-stm32-GenG4-pnum=GENERIC_G474RETX",
+      "STMicroelectronics-stm32-GenG4-pnum=GENERIC_G491RETX",
+      "STMicroelectronics-stm32-GenG4-pnum=WEACT_G474CE",
+      "STMicroelectronics-stm32-GenH7-pnum=GENERIC_H742IITX",
+      "STMicroelectronics-stm32-GenH7-pnum=GENERIC_H745ZGTX",
+      "STMicroelectronics-stm32-GenH7-pnum=GENERIC_H745ZITX",
+      "STMicroelectronics-stm32-GenH7-pnum=WeActMiniH750VBTX",
+      "STMicroelectronics-stm32-GenL4-pnum=GENERIC_L476RGTX",
+      "STMicroelectronics-stm32-GenWB-pnum=GENERIC_WB55CCUX",
+      "STMicroelectronics-stm32-GenWB-pnum=GENERIC_WB55CEUX",
+      "STMicroelectronics-stm32-GenWB0-pnum=GENERIC_WB05KZVX",
+      "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F413ZH",
+      "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F756ZG",
+      "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F767ZI",
+      "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H563ZI",
+      "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H743ZI",
+      "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H743ZI2",
+      "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_L552ZE_Q",
+      "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_U575ZI_Q",
+      "STMicroelectronics-stm32-Nucleo_32-pnum=NUCLEO_G431KB",
+      "STMicroelectronics-stm32-Nucleo_32-pnum=NUCLEO_L432KC",
+      "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F030R8",
+      "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F072RB",
+      "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_G071RB",
+      "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_WB09KE",
+      "arduino-renesas-uno-minima",
+      "arduino-renesas-uno-unor4wifi",
+      "disco-disco_f303vc",
+      "disco-disco_f407vg",
+      "disco-disco_f429zi",
       "esp32-esp32",
       "esp32-esp32c3",
+      "esp32-esp32c6",
+      "esp32-esp32h2",
+      "esp32-esp32p4",
       "esp32-esp32s3",
-      "esp32-esp32c6"
+      "rp2040-rpipico",
+      "rp2040-rpipico2",
+      "rp2040-rpipico2-riscv",
+      "rp2040-rpipico2w",
+      "rp2040-rpipicow",
+      "stm32-black_f407ve",
+      "stm32-blackpill_f401cc",
+      "stm32-blackpill_f401ce",
+      "stm32-blackpill_f411ce",
+      "stm32-f1-blackpill_f103cb",
+      "stm32-f1-bluepill_f103c8",
+      "stm32-f1-bluepill_f103cb",
+      "stm32-f1-generic_f103cbtx",
+      "stm32-f401re",
+      "stm32-f411",
+      "stm32-f429zi",
+      "stm32-generic_f401retx",
+      "stm32-generic_f405rgtx",
+      "stm32-generic_f407vetx",
+      "stm32-generic_f407vgtx",
+      "stm32-generic_f411retx",
+      "stm32-generic_f429zitx"
     ]
   },
-  "checks": 114,
+  "checks": 610,
   "failures": 0,
   "packs": [
     {
@@ -89,48 +148,64 @@
       "kind": "core",
       "key": "rp2040-rpipico",
       "path": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br",
-      "bytes": 15760329,
-      "sha256": "f7348fdfe73e788bf781e5b0803111441bfba4b6de85e9b566d0ccc4f61482db"
+      "bytes": 2426725,
+      "sha256": "6477476435722efde7abbf4cb0831fa7da5dc9d09d983586fb60ba47b4914e2d"
     },
     {
       "fqbn": "rp2040:rp2040:rpipico",
       "kind": "pruned",
       "key": "rp2040-rpipico-pruned",
       "path": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br",
-      "bytes": 9956478,
-      "sha256": "1defcafa8c15270b5de3106d5f444f78d16b3a90f1a0e1c0faacf66f6217c9aa"
+      "bytes": 2355764,
+      "sha256": "bf23be7df4ed0ab7a079b8049e9038ce3091420389cc608e5f213e240ceece27"
     },
     {
       "fqbn": "rp2040:rp2040:rpipicow",
       "kind": "core",
       "key": "rp2040-rpipicow",
-      "path": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br",
-      "bytes": 15896094,
-      "sha256": "ebdb26e3f2210e67502b03aff3343491d074e2b5d2873bc0a501d2b4264018b3"
+      "path": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipicow/390fb53f/pack.tar.br",
+      "bytes": 3905917,
+      "sha256": "85458656f16e9205e23ca53d9ba84377a81a2e3bcfb52609817be033c5a00eee"
     },
     {
       "fqbn": "rp2040:rp2040:rpipicow",
       "kind": "pruned",
       "key": "rp2040-rpipicow-pruned",
-      "path": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipicow/eda4c591/pack.tar.br",
-      "bytes": 9991608,
-      "sha256": "8f13e98ad7628245199d6011ccc914423a767e76990d146df17ba617f00a30fc"
+      "path": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipicow/390fb53f/pack.tar.br",
+      "bytes": 3835816,
+      "sha256": "ab66ee5d9d00748d042e349f8c7947422d0282e2a995d3cc3a0ad8a095718d4f"
     },
     {
       "fqbn": "rp2040:rp2040:rpipico2",
       "kind": "core",
       "key": "rp2040-rpipico2",
       "path": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br",
-      "bytes": 15981844,
-      "sha256": "5e437dd70098c628c4c9637435a6e20c4217040129772b99a998475de8fe0a66"
+      "bytes": 2626740,
+      "sha256": "6d307f57c4dd7ec275778fa2ebf0ef1d1678141ef2077ba57f4501a6fbcadc0a"
     },
     {
       "fqbn": "rp2040:rp2040:rpipico2",
       "kind": "pruned",
       "key": "rp2040-rpipico2-pruned",
       "path": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br",
-      "bytes": 10035518,
-      "sha256": "3441ed74653d8360a2a9fce015f99e1976f629c767e96cb0d243579d6e4bbf07"
+      "bytes": 2432915,
+      "sha256": "c87a04a248f870e5fd4ad29633bbaa2d28d3dd71a1554b539bbc4613f34c5b7e"
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico2w",
+      "kind": "core",
+      "key": "rp2040-rpipico2w",
+      "path": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2w/a3dbce9e/pack.tar.br",
+      "bytes": 4094885,
+      "sha256": "ff872bf8e969ef332cc2690ef3cbd64afa1db064a39a867aee1be265124ad8a9"
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico2w",
+      "kind": "pruned",
+      "key": "rp2040-rpipico2w-pruned",
+      "path": "dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico2w/a3dbce9e/pack.tar.br",
+      "bytes": 3902084,
+      "sha256": "f5aecb418eadd010b442c5cb797a704906e2f86e0c3d317379d4d4ea654130af"
     },
     {
       "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
@@ -151,7 +226,7 @@
     {
       "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
       "kind": "core",
-      "key": "stm32-f1",
+      "key": "stm32-f1-bluepill_f103c8",
       "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br",
       "bytes": 3373834,
       "sha256": "8ed7121555716d366c58aaf44d4ebe19044aa05d8814fb90438f0fc21e0a5422"
@@ -159,7 +234,7 @@
     {
       "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
       "kind": "pruned",
-      "key": "stm32-f1-pruned",
+      "key": "stm32-f1-bluepill_f103c8-pruned",
       "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br",
       "bytes": 2263519,
       "sha256": "cec7dc43f7ac6e9c309c18ed4cfb0ded7eec15e9f36d2cbf8fa7b430410c41ff"
@@ -181,68 +256,916 @@
       "sha256": "0e201dbfe721b7abb9c5ff5b58c0cb145e9db27aa17d81acee6e17017fa36f98"
     },
     {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE",
+      "kind": "core",
+      "key": "stm32-f401re",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F401RE/76f1d1c5f585/pack.tar.br",
+      "bytes": 5183569,
+      "sha256": "56243250994f55ab2ad48566cda26f0ac0dea5e42d3344abd09e6c7183dcc72e"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE",
+      "kind": "pruned",
+      "key": "stm32-f401re-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F401RE/76f1d1c5f585/pack.tar.br",
+      "bytes": 2497237,
+      "sha256": "30cf2784bfae81b648ca37e224d39b78971592936bf89f391a656d9bd6a4772b"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+      "kind": "core",
+      "key": "disco-disco_f407vg",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F407VG/887b60aa4981/pack.tar.br",
+      "bytes": 5201346,
+      "sha256": "7eff338a372aa2b9dc3df3a0d493527e38b93a89a886e475d8c30682f3dfca2c"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+      "kind": "pruned",
+      "key": "disco-disco_f407vg-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F407VG/887b60aa4981/pack.tar.br",
+      "bytes": 2534603,
+      "sha256": "8d138fa9f4c8b4b0dea5ee03a35e8af43d8881ecd67c2a10a30a95135d9281ed"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI",
+      "kind": "core",
+      "key": "stm32-f429zi",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI/815cf0e8cd58/pack.tar.br",
+      "bytes": 5203310,
+      "sha256": "9d3ad3e5f6a5dd542fec0635bdbec3212dca61c39dde16eb7371b621a3f65491"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI",
+      "kind": "pruned",
+      "key": "stm32-f429zi-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F429ZI/815cf0e8cd58/pack.tar.br",
+      "bytes": 2562576,
+      "sha256": "3a47791097b3a918fcd2d0fa6bb609fbe343287ae49258f9d620050f25993ce4"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE",
+      "kind": "core",
+      "key": "stm32-blackpill_f401ce",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F401CE/a8a390fefc1d/pack.tar.br",
+      "bytes": 2946017,
+      "sha256": "93997e615f75e7011fd5dd3aa9fce8c78cbbaeea19a524baed5a84efbc919231"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE",
+      "kind": "pruned",
+      "key": "stm32-blackpill_f401ce-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F401CE/a8a390fefc1d/pack.tar.br",
+      "bytes": 2481973,
+      "sha256": "5a08894964b8f5ae5a0bb084d45f015c1fed8a2072ad61471ca8cf0c4a8f6d2f"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE",
+      "kind": "core",
+      "key": "stm32-blackpill_f411ce",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F411CE/6f4b163d6e81/pack.tar.br",
+      "bytes": 2944955,
+      "sha256": "d8e487f90cd28b861108b199fc64bfa664d5bd7000d799ccb77be33fd6b5ff7b"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE",
+      "kind": "pruned",
+      "key": "stm32-blackpill_f411ce-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F411CE/6f4b163d6e81/pack.tar.br",
+      "bytes": 2480158,
+      "sha256": "d0a4261027e76391215fadb8723c6642bc2a063b3a52bfd44e3a1465b33b418f"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX",
+      "kind": "core",
+      "key": "stm32-generic_f407vetx",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F407VETX/cf5624054047/pack.tar.br",
+      "bytes": 2967187,
+      "sha256": "af8a59851c7fa00cc57a20b1d5763fa59dd684c6c083f044ace52c0006f02f01"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX",
+      "kind": "pruned",
+      "key": "stm32-generic_f407vetx-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F407VETX/cf5624054047/pack.tar.br",
+      "bytes": 2551733,
+      "sha256": "0df2791304c24b37d40b4e03cc5beb29a0802963ebe4f421a40aa64f0fca6e06"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX",
+      "kind": "core",
+      "key": "stm32-generic_f401retx",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F401RETX/df050f7876ca/pack.tar.br",
+      "bytes": 2954042,
+      "sha256": "4a4762cff407be4ac85ee8180338b9e73a78c5413ecf1d507ccb8dfe4687bebf"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX",
+      "kind": "pruned",
+      "key": "stm32-generic_f401retx-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F401RETX/df050f7876ca/pack.tar.br",
+      "bytes": 2497000,
+      "sha256": "7bbdff17001db4a6b7f2922e85b01479a6002c37be401e97bbe0663723a1258b"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CC",
+      "kind": "core",
+      "key": "stm32-blackpill_f401cc",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F401CC/882478cf43a3/pack.tar.br",
+      "bytes": 2946084,
+      "sha256": "91db0bf1e27bb3e6e91fb4c23c9ac7a9cb15745fc7888958c4270a60dd81d66c"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CC",
+      "kind": "pruned",
+      "key": "stm32-blackpill_f401cc-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACKPILL_F401CC/882478cf43a3/pack.tar.br",
+      "bytes": 2480447,
+      "sha256": "082008c5877f0ba7eab507607dd464c7365d5e04e98a2fd18bd3597cfee32fb6"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F411RETX",
+      "kind": "core",
+      "key": "stm32-generic_f411retx",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F411RETX/3180c2df56e3/pack.tar.br",
+      "bytes": 2954011,
+      "sha256": "29185f257bde07a20008e0c4a45c4b1b8551563e6f7a3261483f0a48c6685160"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F411RETX",
+      "kind": "pruned",
+      "key": "stm32-generic_f411retx-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F411RETX/3180c2df56e3/pack.tar.br",
+      "bytes": 2498840,
+      "sha256": "1f768121f102fc83997e8f6991d2a05f6fd29d3747f70ca9ced4caf53fdfd9b1"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VGTX",
+      "kind": "core",
+      "key": "stm32-generic_f407vgtx",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F407VGTX/b766f5febbcf/pack.tar.br",
+      "bytes": 2968273,
+      "sha256": "5adf20f964e53a37495a4a8bb434fe04607215b667ab9466c2a0d8c1946f7da8"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VGTX",
+      "kind": "pruned",
+      "key": "stm32-generic_f407vgtx-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F407VGTX/b766f5febbcf/pack.tar.br",
+      "bytes": 2550840,
+      "sha256": "708211a8857af6793e1a1d7b524b2e83768b7626cf68e65e4228298888abd037"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE",
+      "kind": "core",
+      "key": "stm32-black_f407ve",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACK_F407VE/9b5105b11738/pack.tar.br",
+      "bytes": 2964431,
+      "sha256": "64f4703d79215cec18eb2909a824a76a77f14ee6ec496ec9f32253499b4b0a4c"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE",
+      "kind": "pruned",
+      "key": "stm32-black_f407ve-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=BLACK_F407VE/9b5105b11738/pack.tar.br",
+      "bytes": 2535695,
+      "sha256": "146ee943b42cfddd392373d0cd3640992507c0fead68dcdd38b1de732e070c67"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI",
+      "kind": "core",
+      "key": "disco-disco_f429zi",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F429ZI/b1655fda7e5f/pack.tar.br",
+      "bytes": 2968184,
+      "sha256": "7f7871efb4fa87fa38ae41d435c3ef9cc8a972c689ba3963a0b09426eb8a4e79"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI",
+      "kind": "pruned",
+      "key": "disco-disco_f429zi-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F429ZI/b1655fda7e5f/pack.tar.br",
+      "bytes": 2565127,
+      "sha256": "0e6a18cf4988395c8e3ae3b66f2f000b9caf12a00b78a1b62f73b9fa5afe94fb"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F429ZITX",
+      "kind": "core",
+      "key": "stm32-generic_f429zitx",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F429ZITX/e223fae2fae4/pack.tar.br",
+      "bytes": 2968608,
+      "sha256": "b7b099ab6fdc49725a4cd51daeffa143d9413e2f34affac1bd5141dc14b8a19c"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F429ZITX",
+      "kind": "pruned",
+      "key": "stm32-generic_f429zitx-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F429ZITX/e223fae2fae4/pack.tar.br",
+      "bytes": 2564930,
+      "sha256": "18e38cea85f4acd73c17fe923918c9c69b5f49e38dde483804c746ea52316122"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenWB-pnum=GENERIC_WB55CEUX",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenWB-pnum=GENERIC_WB55CEUX/3b7dd4e9bf6e/pack.tar.br",
+      "bytes": 2765047,
+      "sha256": "e3acba8ee8e12a400bf269eef4338ad6dd6838139498cd19fad806008e2a4ae8"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenWB-pnum=GENERIC_WB55CEUX-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenWB-pnum=GENERIC_WB55CEUX/3b7dd4e9bf6e/pack.tar.br",
+      "bytes": 2497764,
+      "sha256": "59d267d9979442a499a48afae9379c972d70c23b58acc9eddfe236186866ff48"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CCUX",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenWB-pnum=GENERIC_WB55CCUX",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenWB-pnum=GENERIC_WB55CCUX/afe4561ffef5/pack.tar.br",
+      "bytes": 2766331,
+      "sha256": "3808e0512d209799e089aaddb3ffc2f68cc570f76e713bc6d5bb2e471125169c"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CCUX",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenWB-pnum=GENERIC_WB55CCUX-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenWB-pnum=GENERIC_WB55CCUX/afe4561ffef5/pack.tar.br",
+      "bytes": 2497900,
+      "sha256": "65c95ea590b6387bcea973a3a99a6d0587f7d1001146a47aeeec898847dfd8a3"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenG4:pnum=GENERIC_G474RETX",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenG4-pnum=GENERIC_G474RETX",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenG4-pnum=GENERIC_G474RETX/4851b8bf2700/pack.tar.br",
+      "bytes": 2955280,
+      "sha256": "693e0dca98aa568c00976752a0ce080226d08d90e8415db3f3995fc3e38c01fc"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenG4:pnum=GENERIC_G474RETX",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenG4-pnum=GENERIC_G474RETX-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenG4-pnum=GENERIC_G474RETX/4851b8bf2700/pack.tar.br",
+      "bytes": 2564104,
+      "sha256": "19e1ed4940c2891619e894351c5d76dcbf85de800c2508128b4eb879e735f417"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenG4:pnum=WEACT_G474CE",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenG4-pnum=WEACT_G474CE",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenG4-pnum=WEACT_G474CE/b311701e6d95/pack.tar.br",
+      "bytes": 2953872,
+      "sha256": "dd23f2e209731050b5efb28c9cf5cc1020cf31d878086f1ecf814711a2e70587"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenG4:pnum=WEACT_G474CE",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenG4-pnum=WEACT_G474CE-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenG4-pnum=WEACT_G474CE/b311701e6d95/pack.tar.br",
+      "bytes": 2562184,
+      "sha256": "6f0dbb455982be113e37b30d90a2c29ace9c6390edebe15c1136ad8538f0d079"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenL4-pnum=GENERIC_L476RGTX",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenL4-pnum=GENERIC_L476RGTX/9b9acddb3b9d/pack.tar.br",
+      "bytes": 3104539,
+      "sha256": "5fe343be7229120dfe9968214447a30810589d6ed53787cada86328282f71964"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenL4-pnum=GENERIC_L476RGTX-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenL4-pnum=GENERIC_L476RGTX/9b9acddb3b9d/pack.tar.br",
+      "bytes": 2668238,
+      "sha256": "e628cfcfb0dd31647076b19669e16d109599e323486c75fa8cbf4b94c7a8191d"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
+      "kind": "core",
+      "key": "stm32-f1-bluepill_f103cb",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103CB/32ea8e25aeb8/pack.tar.br",
+      "bytes": 2602490,
+      "sha256": "a3a6b6a9da18f92e5f93afeee57f21c1f1af8c30b9ec3a5bdd113457c3863dc9"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
+      "kind": "pruned",
+      "key": "stm32-f1-bluepill_f103cb-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103CB/32ea8e25aeb8/pack.tar.br",
+      "bytes": 2263622,
+      "sha256": "8de1981673609c438643bac96550d8bbba57a8142d39685ad5fc565dbf78a4ea"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLACKPILL_F103CB",
+      "kind": "core",
+      "key": "stm32-f1-blackpill_f103cb",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLACKPILL_F103CB/aa16d1f4b46d/pack.tar.br",
+      "bytes": 2602466,
+      "sha256": "4143739334098cdde05f7bbb4279cc8a7b2906feb9ba68d211b60b5ac060a923"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLACKPILL_F103CB",
+      "kind": "pruned",
+      "key": "stm32-f1-blackpill_f103cb-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLACKPILL_F103CB/aa16d1f4b46d/pack.tar.br",
+      "bytes": 2265427,
+      "sha256": "ee3978fdd37f734cb8db339158c6d956154e5e6601bed0f2a84ff2f4671c94b2"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=GENERIC_F103CBTX",
+      "kind": "core",
+      "key": "stm32-f1-generic_f103cbtx",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=GENERIC_F103CBTX/d4eb2690bad5/pack.tar.br",
+      "bytes": 2603165,
+      "sha256": "07492b7b9697bd69f838c7d45eb2e8c6134dd4ef428452b2a536da705e26c136"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=GENERIC_F103CBTX",
+      "kind": "pruned",
+      "key": "stm32-f1-generic_f103cbtx-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=GENERIC_F103CBTX/d4eb2690bad5/pack.tar.br",
+      "bytes": 2263704,
+      "sha256": "02063a05f655b8fd0451f98edf93884c555458510a03d36ab27a53db8bd984c8"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF3:pnum=BLACKPILL_F303CC",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenF3-pnum=BLACKPILL_F303CC",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF3-pnum=BLACKPILL_F303CC/a94f54a93d37/pack.tar.br",
+      "bytes": 2811047,
+      "sha256": "37451d44c25a3c3486e0dcaca783eaaae6f4fb9c833f21a717fcd9ce595c12cb"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF3:pnum=BLACKPILL_F303CC",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenF3-pnum=BLACKPILL_F303CC-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF3-pnum=BLACKPILL_F303CC/a94f54a93d37/pack.tar.br",
+      "bytes": 2394849,
+      "sha256": "d5d26b1953e940def1310e616935838101e2974e6711ea72b90655cb6fe23ab5"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenF3-pnum=GENERIC_F303CCTX",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF3-pnum=GENERIC_F303CCTX/046abb32b9e8/pack.tar.br",
+      "bytes": 2811470,
+      "sha256": "4165e6ca21e800c84bc77ca030afe637cd5b1e58e8fdf28cb584212247362257"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenF3-pnum=GENERIC_F303CCTX-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF3-pnum=GENERIC_F303CCTX/046abb32b9e8/pack.tar.br",
+      "bytes": 2396603,
+      "sha256": "7a2d8e2642f4fce0b1ec0b0291b885710dbe64d46289859e3279f8fe00fdbd9a"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F303VC",
+      "kind": "core",
+      "key": "disco-disco_f303vc",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F303VC/682390b43dd3/pack.tar.br",
+      "bytes": 2810559,
+      "sha256": "137c3578ef2e983ed8398da7d152dcce4d0d12a8c2589abe8b023d20871ee393"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F303VC",
+      "kind": "pruned",
+      "key": "disco-disco_f303vc-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Disco-pnum=DISCO_F303VC/682390b43dd3/pack.tar.br",
+      "bytes": 2395584,
+      "sha256": "7cbd69cdd6c7c3cfd8ee0781fdcada4e6a5b42db05754c8a73ed02f83d6baa71"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H743ZI2",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H743ZI2/3dad2a873e6f/pack.tar.br",
+      "bytes": 3472156,
+      "sha256": "795c0629f2e9f036708235ac2ed714fb5b7e603e118ec0d83218cd9a98543a8d"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H743ZI2-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H743ZI2/3dad2a873e6f/pack.tar.br",
+      "bytes": 2926207,
+      "sha256": "546ef2eaf0ce18491f9cfacc72c64eb5ce43c864a62723c5de18095680e2c090"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H743ZI",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H743ZI/f9b2225cd9d7/pack.tar.br",
+      "bytes": 3471497,
+      "sha256": "0edd2c6a3c6f72ad47b06e630f1db90f0ea22ca8eefb96ae1d4ecb55f70784df"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H743ZI-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H743ZI/f9b2225cd9d7/pack.tar.br",
+      "bytes": 2926558,
+      "sha256": "5d309f41f98b77d01ff0f31d688c2137d1037ba19f980df20e8024d8fa9ade69"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZITX",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenH7-pnum=GENERIC_H745ZITX",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenH7-pnum=GENERIC_H745ZITX/faab777d7ab1/pack.tar.br",
+      "bytes": 3470883,
+      "sha256": "1b4e97df418da8b7a70681301f4adcd4bc63dbe580aa202bedc01e0255e35748"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZITX",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenH7-pnum=GENERIC_H745ZITX-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenH7-pnum=GENERIC_H745ZITX/faab777d7ab1/pack.tar.br",
+      "bytes": 2929079,
+      "sha256": "7b26a034fdab23c427a2bfe3238485633ace06a0103de87ab21ccb9d5546f334"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZGTX",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenH7-pnum=GENERIC_H745ZGTX",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenH7-pnum=GENERIC_H745ZGTX/224a822a0c39/pack.tar.br",
+      "bytes": 3471362,
+      "sha256": "535446fae7e59d380f174c7a2c300b57eaa19f93fcbe5d9d99b8f8c916602350"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZGTX",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenH7-pnum=GENERIC_H745ZGTX-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenH7-pnum=GENERIC_H745ZGTX/224a822a0c39/pack.tar.br",
+      "bytes": 2929491,
+      "sha256": "cf0af615840f25db5780369c2f89829de0c246bee445af8955c860b7d9c6f061"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF2:pnum=GENERIC_F207VGTX",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenF2-pnum=GENERIC_F207VGTX",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF2-pnum=GENERIC_F207VGTX/b8d4aa79fc66/pack.tar.br",
+      "bytes": 2631699,
+      "sha256": "af29a0704c8ed558f688c79b33279b4af1cb1d9c730681b84798ff339eb8da10"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF2:pnum=GENERIC_F207VGTX",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenF2-pnum=GENERIC_F207VGTX-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF2-pnum=GENERIC_F207VGTX/b8d4aa79fc66/pack.tar.br",
+      "bytes": 2351131,
+      "sha256": "5ec0530106936cea6eaab34cdb329774a0501ea3be7c538a0b18891ae1bb75b1"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F767ZI",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F767ZI",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F767ZI/2bb43f417040/pack.tar.br",
+      "bytes": 2946007,
+      "sha256": "b8255bef8fe844d2693a63d314c80d3b6b70e2ea792911a2fe3406645c9c55ae"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F767ZI",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F767ZI-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F767ZI/2bb43f417040/pack.tar.br",
+      "bytes": 2571830,
+      "sha256": "9042097c5a8f92ea5452597c5bc9f3863ccb2713d1a4e9aba023fd97f23f5a8a"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F413ZH",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F413ZH",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F413ZH/3683fd97a773/pack.tar.br",
+      "bytes": 2967362,
+      "sha256": "386b47bfffaf8f8bea3e5f72ad860c123cd38f760d27a845f795062d1faa6e63"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F413ZH",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F413ZH-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F413ZH/3683fd97a773/pack.tar.br",
+      "bytes": 2549927,
+      "sha256": "03dd2ba5dac7e127e9c775bf72724ac67e21b11125f41c66907648d1730eea1f"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-Nucleo_32-pnum=NUCLEO_L432KC",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_32-pnum=NUCLEO_L432KC/7f019c7cb266/pack.tar.br",
+      "bytes": 3091345,
+      "sha256": "7a979b95f9fdec2b37c6ee6d9eb8cec1f8a52f67492e2ffc9137bb0439743f11"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-Nucleo_32-pnum=NUCLEO_L432KC-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_32-pnum=NUCLEO_L432KC/7f019c7cb266/pack.tar.br",
+      "bytes": 2622411,
+      "sha256": "601bcd620a6c8528585a7d311a2de35484e0a21884ba7210e802176794d2a53d"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_G431KB",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-Nucleo_32-pnum=NUCLEO_G431KB",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_32-pnum=NUCLEO_G431KB/99a52cb40417/pack.tar.br",
+      "bytes": 2947875,
+      "sha256": "d12237a4d9579a88040dbb72fe8ccfd99f4c207ad58880aae08356f2baf321c5"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_G431KB",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-Nucleo_32-pnum=NUCLEO_G431KB-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_32-pnum=NUCLEO_G431KB/99a52cb40417/pack.tar.br",
+      "bytes": 2529615,
+      "sha256": "c700292f98646010defccc854a5afc19790248820257d8723f0721cbc5694ba7"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F405RGTX",
+      "kind": "core",
+      "key": "stm32-generic_f405rgtx",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F405RGTX/f593f21fd913/pack.tar.br",
+      "bytes": 2958894,
+      "sha256": "46b9924c4dd3ae5be3440191a128f23e741ae75fd85265ce5f873f69741606a3"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F405RGTX",
+      "kind": "pruned",
+      "key": "stm32-generic_f405rgtx-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF4-pnum=GENERIC_F405RGTX/f593f21fd913/pack.tar.br",
+      "bytes": 2521222,
+      "sha256": "75530bd415ebd4df4e2a11f51722afd2836ca6ef66902958d868507e5ba3aa5f"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_WB09KE",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_WB09KE",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_WB09KE/9550a29be5d4/pack.tar.br",
+      "bytes": 2579538,
+      "sha256": "db3b40d26c58497ea7848255ac39a774fe31bebfab4d5879aa9f7d316d694424"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_WB09KE",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_WB09KE-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_WB09KE/9550a29be5d4/pack.tar.br",
+      "bytes": 2314299,
+      "sha256": "06075153133be0b5d81a0bc0120ccd36a5468018849b86b19ce2fceada2f04fa"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenWB0:pnum=GENERIC_WB05KZVX",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenWB0-pnum=GENERIC_WB05KZVX",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenWB0-pnum=GENERIC_WB05KZVX/f463b2bc44c5/pack.tar.br",
+      "bytes": 2579910,
+      "sha256": "ae044fd17ff5f74d29aa3f754f846b90165c4fd1b176430e0021a7cd06f0463c"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenWB0:pnum=GENERIC_WB05KZVX",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenWB0-pnum=GENERIC_WB05KZVX-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenWB0-pnum=GENERIC_WB05KZVX/f463b2bc44c5/pack.tar.br",
+      "bytes": 2312253,
+      "sha256": "d0348a325204509fc6582d12436d14b7fc11b1f4813553ee8498a566f6dccf71"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenG4:pnum=GENERIC_G491RETX",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenG4-pnum=GENERIC_G491RETX",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenG4-pnum=GENERIC_G491RETX/f3e6b74c9f19/pack.tar.br",
+      "bytes": 2951942,
+      "sha256": "572e19a2bbd96f44a5142fb387a8ec258c3a7ac16445d310622c7404032c1336"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenG4:pnum=GENERIC_G491RETX",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenG4-pnum=GENERIC_G491RETX-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenG4-pnum=GENERIC_G491RETX/f3e6b74c9f19/pack.tar.br",
+      "bytes": 2542313,
+      "sha256": "b00a201658759b71be8e698ccb0c38fc3a9faf0325e981853b410bb15aab7f36"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenG4:pnum=GENERIC_G431KBTX",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenG4-pnum=GENERIC_G431KBTX",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenG4-pnum=GENERIC_G431KBTX/1bdd6c6ca482/pack.tar.br",
+      "bytes": 2948170,
+      "sha256": "97a2339f69e2ae657ccc22a19a86b924cf2c032c7e3d8aa1f19ff6753940da41"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenG4:pnum=GENERIC_G431KBTX",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenG4-pnum=GENERIC_G431KBTX-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenG4-pnum=GENERIC_G431KBTX/1bdd6c6ca482/pack.tar.br",
+      "bytes": 2530353,
+      "sha256": "f75ead2423eae78e8f0fe2801460d149a3ffebb8981fafd2b6ddd670e793f1ee"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF7:pnum=GENERIC_F765IITX",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenF7-pnum=GENERIC_F765IITX",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF7-pnum=GENERIC_F765IITX/87e9c45a64b8/pack.tar.br",
+      "bytes": 2945642,
+      "sha256": "831b4bf7b7dadb4763afd6f00d737b67a624eb02301d44c0008d9999e896f42b"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF7:pnum=GENERIC_F765IITX",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenF7-pnum=GENERIC_F765IITX-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF7-pnum=GENERIC_F765IITX/87e9c45a64b8/pack.tar.br",
+      "bytes": 2567189,
+      "sha256": "cc7e152bcb16d3c1b03523367a41f4ba11ee4c1d14145223ba6f612de4fb970e"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenH7:pnum=GENERIC_H742IITX",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenH7-pnum=GENERIC_H742IITX",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenH7-pnum=GENERIC_H742IITX/2717b16bebd5/pack.tar.br",
+      "bytes": 3473421,
+      "sha256": "c18120590721c9138ef3012cb90690fcbce29fe5dc1165f5e215211c4d9b922d"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenH7:pnum=GENERIC_H742IITX",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenH7-pnum=GENERIC_H742IITX-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenH7-pnum=GENERIC_H742IITX/2717b16bebd5/pack.tar.br",
+      "bytes": 2924109,
+      "sha256": "c4ed950213ae466eca12a8e1b9f7f04a912dfd27a483025166451d0dcfab05db"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenH7-pnum=WeActMiniH750VBTX",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenH7-pnum=WeActMiniH750VBTX/1fbc96e6dace/pack.tar.br",
+      "bytes": 3465386,
+      "sha256": "a2ed0ddd836118c23a8a823057ba5d0d2fc6d54a9c88be9531db6b1a3dd8703f"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenH7-pnum=WeActMiniH750VBTX-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenH7-pnum=WeActMiniH750VBTX/1fbc96e6dace/pack.tar.br",
+      "bytes": 2911580,
+      "sha256": "25fe64e21a4727a484c187c1679ada8e7d79a13f89cb5b067ef1ebc85a518b03"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_U575ZI_Q",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_U575ZI_Q",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_U575ZI_Q/d8058f8e289e/pack.tar.br",
+      "bytes": 3384812,
+      "sha256": "59833917fac547bc6a084b6e6c69a03ed443dabe0102b388b75587c2bc9f5319"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_U575ZI_Q",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_U575ZI_Q-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_U575ZI_Q/d8058f8e289e/pack.tar.br",
+      "bytes": 2894343,
+      "sha256": "99ca1cd77e5a1e7a557744da0b71c9529c6a0420e3a83f1acc6ec4c756d5cb32"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H563ZI",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H563ZI",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H563ZI/c23bfc58d512/pack.tar.br",
+      "bytes": 3315294,
+      "sha256": "2f07813bf363a95f9dbf967adf0d63c024f05983f2544638e07c6bda3e121ba6"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H563ZI",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H563ZI-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H563ZI/c23bfc58d512/pack.tar.br",
+      "bytes": 2879088,
+      "sha256": "7d41946d2dc6d1900e3204bc29527be41e28b56d499b8a72c60253b563746dc8"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_L552ZE_Q",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_L552ZE_Q",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_L552ZE_Q/df6593488fcf/pack.tar.br",
+      "bytes": 2975451,
+      "sha256": "af375dc20dec74b06441456ec7c4c613f428a64ad28149df5334f9de05fb93f9"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_L552ZE_Q",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_L552ZE_Q-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_L552ZE_Q/df6593488fcf/pack.tar.br",
+      "bytes": 2637254,
+      "sha256": "2e6cb48a9bce9ba90ff6abe6207e05577115a5be298badd984792c00dfa54dc4"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F756ZG",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F756ZG",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F756ZG/73013ae44c7e/pack.tar.br",
+      "bytes": 2946539,
+      "sha256": "83128926b2b88f2ea8386e44e5a8726a984c28573a92ad7e5ba2b5ad0c6297c6"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F756ZG",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F756ZG-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F756ZG/73013ae44c7e/pack.tar.br",
+      "bytes": 2566211,
+      "sha256": "6177bdb9c71ade827f5c9e7d8d7837cd3ef39844bb6484a63b2c2a8e01250574"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF0:pnum=GENERIC_F042F6PX",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-GenF0-pnum=GENERIC_F042F6PX",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF0-pnum=GENERIC_F042F6PX/55a94911c3fc/pack.tar.br",
+      "bytes": 2605235,
+      "sha256": "4f51dbdabe09ec02793def156e0daaeaedb3b5065e816496bfc9f95c1e9a64ca"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF0:pnum=GENERIC_F042F6PX",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-GenF0-pnum=GENERIC_F042F6PX-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-GenF0-pnum=GENERIC_F042F6PX/55a94911c3fc/pack.tar.br",
+      "bytes": 2270875,
+      "sha256": "4a308ee1fc70c46e15ca263019f1082f901d0c94073ba8e896bf789156a4ed2c"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F072RB",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F072RB",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F072RB/0fc58b556a46/pack.tar.br",
+      "bytes": 2609031,
+      "sha256": "94e6e2d19d5bc73cf2d12ad9034fea2fe39ef56f86365097d52856eecace510f"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F072RB",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F072RB-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F072RB/0fc58b556a46/pack.tar.br",
+      "bytes": 2277814,
+      "sha256": "98119f42a0c59a7cfbcff38aca51a3e303f1c1f0a59a37c7aeded79a1300419c"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_G071RB",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_G071RB",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_G071RB/ebeda4655ae6/pack.tar.br",
+      "bytes": 2751427,
+      "sha256": "c1d6b9fcbcaab8cecf6430a6c1730dd1031e454a1be0092b1a45ee1d21903340"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_G071RB",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_G071RB-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_G071RB/ebeda4655ae6/pack.tar.br",
+      "bytes": 2433062,
+      "sha256": "16e0e21b949695d813aab6572ff04c03e0eb29e01144505b9745df2fc750a716"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8",
+      "kind": "core",
+      "key": "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F030R8",
+      "path": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F030R8/57b760d33157/pack.tar.br",
+      "bytes": 2602463,
+      "sha256": "1ca0d22edb6ae836d61b9f5f22b931780ced853cf2039606ffdab53ffd5138ea"
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8",
+      "kind": "pruned",
+      "key": "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F030R8-pruned",
+      "path": "dist/packs/pruned/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F030R8/57b760d33157/pack.tar.br",
+      "bytes": 2249038,
+      "sha256": "01aa3f85c8270d0078be72fd7aa7cda763e57ce7eba3125ed017907308505851"
+    },
+    {
       "fqbn": "esp32:esp32:esp32",
       "kind": "core",
       "key": "esp32-esp32",
       "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br",
-      "bytes": 26302556,
-      "sha256": "e2a78b2bf1c004c45d8e11432fa8812eb6d7d2db68cf7906611a35a5815f7b94"
+      "bytes": 32519944,
+      "sha256": "c234b7cede5bac8834add974d80b3bc623ebcf652d43bac6068955e461927ceb"
     },
     {
       "fqbn": "esp32:esp32:esp32",
       "kind": "pruned",
       "key": "esp32-esp32-esp32-pruned",
       "path": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br",
-      "bytes": 11135127,
-      "sha256": "c1689029e190385b419ea95eca3a0477804bb1069ebc2eb61dee138e878a6126"
+      "bytes": 9510480,
+      "sha256": "11589239483d83a20e5f6c26dcdf697a56d63c83183ce5bc2d3c58f9c6559ce2"
     },
     {
       "fqbn": "esp32:esp32:esp32c3",
       "kind": "core",
       "key": "esp32-esp32c3",
       "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c3/cb661e7bf54c/pack.tar.br",
-      "bytes": 33240471,
-      "sha256": "8b62a5adfb67db78746c44b1f82bcdec62a92f26ac5b48aaadd4665a1bd4ac59"
+      "bytes": 40508185,
+      "sha256": "10454f37abad063bcea32b27132211efb5913143d0cb835d893d0d5c4277c25a"
     },
     {
       "fqbn": "esp32:esp32:esp32c3",
       "kind": "pruned",
       "key": "esp32-esp32-esp32c3-pruned",
       "path": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32c3/cb661e7bf54c/pack.tar.br",
-      "bytes": 22878436,
-      "sha256": "6899282890812d293ec5432f78e3f0b741098304e82d526797f7eee71f75b01e"
+      "bytes": 12369487,
+      "sha256": "db601bac176fbe6035b4fca473c2dd4d09b773f2160a24688b277c48361fa359"
     },
     {
       "fqbn": "esp32:esp32:esp32s3",
       "kind": "core",
       "key": "esp32-esp32s3",
       "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32s3/cb661e7bf54c/pack.tar.br",
-      "bytes": 26662753,
-      "sha256": "11e7803ec39389253005e50df1a5cbc751c3e008c18abff7b2b1f9830b72af0b"
+      "bytes": 41096165,
+      "sha256": "641985b889948754ea71a000ab17c6786a8041b57f43ef0481936cec39980ab4"
     },
     {
       "fqbn": "esp32:esp32:esp32s3",
       "kind": "pruned",
       "key": "esp32-esp32-esp32s3-pruned",
       "path": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32s3/cb661e7bf54c/pack.tar.br",
-      "bytes": 18139211,
-      "sha256": "3ddd544c6a6daf3a06224c4d961a12d64646a7587e72fcdcbd8cb417a7d15902"
+      "bytes": 17012868,
+      "sha256": "cbe1b279f8b487264f17add5ea5d2c0d94e17e7317024aee18b2fa8c8d6eb9a6"
     },
     {
       "fqbn": "esp32:esp32:esp32c6",
       "kind": "core",
       "key": "esp32-esp32c6",
       "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br",
-      "bytes": 34379287,
-      "sha256": "b57f53c0439cc1f4fa1a8a1c1d65080cf35438de48fd9a5176c8d88a149cb80e"
+      "bytes": 43264720,
+      "sha256": "0d13cf762b906bc9222ee832e6978ca9205546725b9c8cb9a32cf77529a5e830"
     },
     {
       "fqbn": "esp32:esp32:esp32c6",
       "kind": "pruned",
       "key": "esp32-esp32-esp32c6-pruned",
       "path": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br",
-      "bytes": 23611635,
-      "sha256": "f8db91086b9e76978098d6d81df8b49d1bd8dc15162f34bd2fc65ae285a21e54"
+      "bytes": 13111687,
+      "sha256": "bc0adb198ee7b3ce826b984823c2082ba206ccf6cc2bc29359e0fd7115973d30"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32h2",
+      "kind": "core",
+      "key": "esp32-esp32h2",
+      "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32h2/eb63ca2bdd19/pack.tar.br",
+      "bytes": 40611842,
+      "sha256": "801e99adc2b3d493d6b42b9a1842a5855837c1a13466e66ce9344f7e609ce1b7"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32h2",
+      "kind": "pruned",
+      "key": "esp32-esp32-esp32h2-pruned",
+      "path": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32h2/eb63ca2bdd19/pack.tar.br",
+      "bytes": 6850913,
+      "sha256": "8b8d767c62fa36b82eb9d7662c0d0f406adcf6358b562d8c3bd8aa98ee912b99"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32p4",
+      "kind": "core",
+      "key": "esp32-esp32p4",
+      "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32p4/ecc4a5f6f5e3/pack.tar.br",
+      "bytes": 46277068,
+      "sha256": "15165355fe6b569a2f83aad93a2492a6c74fd1568c8dcc039f6d18423a9a237a"
+    },
+    {
+      "fqbn": "esp32:esp32:esp32p4",
+      "kind": "pruned",
+      "key": "esp32-esp32-esp32p4-pruned",
+      "path": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32p4/ecc4a5f6f5e3/pack.tar.br",
+      "bytes": 6934461,
+      "sha256": "342bb6a8fa9ef22fe1bd72f070ae500a3a6140d0b2d70a91fd497a437e7ccc08"
+    },
+    {
+      "fqbn": "arduino:renesas_uno:minima",
+      "kind": "core",
+      "key": "arduino-renesas-uno-minima",
+      "path": "dist/packs/cores/renesas_uno/1.6.0/arduino-renesas-uno-minima/34390aa7293e/pack.tar.br",
+      "bytes": 5691913,
+      "sha256": "d1a1e2a78082b48eccfd0e977f45f8035e25187916c5aa2214c73b3f2643e783"
+    },
+    {
+      "fqbn": "arduino:renesas_uno:minima",
+      "kind": "pruned",
+      "key": "arduino-renesas-uno-minima-pruned",
+      "path": "dist/packs/pruned/renesas_uno/1.6.0/arduino-renesas-uno-minima/34390aa7293e/pack.tar.br",
+      "bytes": 4751229,
+      "sha256": "7ee69cf9f51ef14405906b751e7c42957f82da0cc3ffa1fd5e003f5b234b9165"
+    },
+    {
+      "fqbn": "arduino:renesas_uno:unor4wifi",
+      "kind": "core",
+      "key": "arduino-renesas-uno-unor4wifi",
+      "path": "dist/packs/cores/renesas_uno/1.6.0/arduino-renesas-uno-unor4wifi/beebe5bdb921/pack.tar.br",
+      "bytes": 5671580,
+      "sha256": "bef42d5f77d995223424b5548978ab6c7b50e6489c3111acb25c1291209a724b"
+    },
+    {
+      "fqbn": "arduino:renesas_uno:unor4wifi",
+      "kind": "pruned",
+      "key": "arduino-renesas-uno-unor4wifi-pruned",
+      "path": "dist/packs/pruned/renesas_uno/1.6.0/arduino-renesas-uno-unor4wifi/beebe5bdb921/pack.tar.br",
+      "bytes": 4724272,
+      "sha256": "c8e652d6332dd706f65647be4208ab8fa7fb27d1f786d0fd2f15c840a8e205b1"
     }
   ]
 }

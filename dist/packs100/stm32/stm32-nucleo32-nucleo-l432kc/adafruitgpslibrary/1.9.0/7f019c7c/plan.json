@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "kind": "lib",
+  "name": "Adafruit GPS Library",
+  "version": "1.9.0",
+  "family": "stm32",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC",
+  "coreVersion": "2.12.0",
+  "flagsHash": "7f019c7cb2660711c40fc2a6b5ab6e101a8dd2b57c0b3708677fcc364d5a7480",
+  "abiFlags": [
+    "-mcpu=cortex-m4",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32L4xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_NUCLEO_L432KC",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"NUCLEO_L432KC\"",
+    "-DVARIANT_H=\"variant_NUCLEO_L432KC.h\"",
+    "-DSTM32L432xx",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "includes": [
+    "include/1",
+    "include/2",
+    "include/3",
+    "include/4",
+    "include/5",
+    "include/6",
+    "include/7",
+    "include/8",
+    "include/9",
+    "include/10",
+    "include/11",
+    "include/12",
+    "include/13",
+    "include/14",
+    "include/15",
+    "include/16",
+    "include/17",
+    "include/18",
+    "include/19",
+    "include/20",
+    "include/21",
+    "include/22",
+    "include/23"
+  ],
+  "source": [
+    "src/Adafruit_NMEA.cpp",
+    "src/Adafruit_GNSS.cpp",
+    "src/NMEA_build.cpp",
+    "src/Adafruit_GPS.cpp",
+    "src/NMEA_parse.cpp",
+    "src/NMEA_data.cpp"
+  ],
+  "objects": [
+    "obj/Adafruit GPS Library/src/Adafruit_GNSS.cpp.o",
+    "obj/Adafruit GPS Library/src/Adafruit_GPS.cpp.o",
+    "obj/Adafruit GPS Library/src/Adafruit_NMEA.cpp.o",
+    "obj/Adafruit GPS Library/src/NMEA_build.cpp.o",
+    "obj/Adafruit GPS Library/src/NMEA_data.cpp.o",
+    "obj/Adafruit GPS Library/src/NMEA_parse.cpp.o"
+  ],
+  "artifacts": {
+    "headers": "include/Adafruit GPS Library",
+    "objects": [
+      "obj/Adafruit GPS Library/src/Adafruit_GNSS.cpp.o",
+      "obj/Adafruit GPS Library/src/Adafruit_GPS.cpp.o",
+      "obj/Adafruit GPS Library/src/Adafruit_NMEA.cpp.o",
+      "obj/Adafruit GPS Library/src/NMEA_build.cpp.o",
+      "obj/Adafruit GPS Library/src/NMEA_data.cpp.o",
+      "obj/Adafruit GPS Library/src/NMEA_parse.cpp.o"
+    ]
+  },
+  "steps": [
+    {
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++",
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ]
+    }
+  ],
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC; headers copied verbatim from the pinned, unmodified library source.",
+    "ABI flags/defines read from NUCLEO_L432KC core pack plan.json (flagsHash); flagsHash recomputed from the canonical serializer, never hand-added."
+  ]
+}

@@ -115,6 +115,21 @@ const dropped = [
   'packs/libs/esp32/esp32-esp32-esp32c3/FastLED',
   'packs/libs/esp32/esp32-esp32-esp32c6/FastLED',
 ];
+// Dec-15 68-board Pages-only omissions (mirror .github/workflows/pages.yml
+// glob trims). The 51-board STM32 lane + ESP32-H2/P4 pushed the published
+// model past ~1900 MB; the biggest duplicated library packs are omitted on
+// Pages only and fail by name there. Dev server + repo still serve them, and
+// the manifests keep their packed rows (repo paths unchanged). A second tier
+// (same patterns below) omits the next-largest duplicated groups (STM32 tail
+// libs, RP2040 IRremote/SdFat/..., ESP32 TM1637/MQTT/Adafruit sensors) after
+// the H2/P4 pruned packs were archive-thinned; measured by web/site-size.mjs.
+const droppedPatterns = [
+  /^packs100\/stm32\/[^/]+\/(u8g2|tftespi|fastled|arduinobearssl|wifi|adafruitgfxlibrary|sdfat|irremote|neopixelbusbymakuna|tinygsm|ws2812fx|adafruitgpslibrary|wifiesp|ethernet|arduinoeccx08|arduinohttpclient|websockets|adafruitfonalibrary|wifimanager|accelstepper|arduinomqttclient|adafruitdotstar|adafruitbme680library)\//,
+  /^pack100\/rp2040-[^/]+\/(U8g2|FastLED|EnableInterrupt|lvgl|IRremote|SdFat|NeoPixelBus_by_Makuna|TinyGSM|WS2812FX|ThingSpeak)\//,
+  /^pack100\/arduino-renesas-[^/]+\/(U8g2|FastLED)\//,
+  /^packs\/libs\/esp32\/[^/]+\/(U8g2|FastLED|TFT_eSPI|Adafruit_BNO055|TM1637|Adafruit_MQTT_Library|Adafruit_BME680_Library|Adafruit_BMP280_Library|Adafruit_BME280_Library|Adafruit_SHT31_Library|Adafruit_LIS3DH|Adafruit_MPU6050|Adafruit_APDS9960_Library)\//,
+  /^library-store\/U8g2@/,
+];
 // Full core packs the Pages deployment deliberately does not publish. This is
 // the same checked-in policy pages.yml applies, so the dry run can never claim
 // a packed file the deployed site omits (or vice versa).
@@ -122,15 +137,29 @@ const unpubPolicy = JSON.parse(fs.readFileSync(path.join(WEB, 'pages-unpublished
 const runtimeAll = JSON.parse(fs.readFileSync(path.join(WEB, 'board-runtime.json'), 'utf8'));
 const runtimeByKey = new Map();
 for (const b of runtimeAll.boards ?? []) for (const p of b.packs ?? []) runtimeByKey.set(p.key, p);
-const unpublishedPacks = (unpubPolicy.keys ?? []).map((key) => {
-  const p = runtimeByKey.get(key);
-  if (!p) throw new Error(`pages-unpublished: ${key} is not in board-runtime.json`);
-  if (p.kind === 'pruned') throw new Error(`pages-unpublished: refusing to drop pruned pack ${key}`);
-  if (p.path?.includes('packs/family/')) throw new Error(`pages-unpublished: refusing to drop family layer ${key}`);
-  return p;
-});
+// Several boards share one core key with distinct pack files (stm32-f1 x4,
+// disco-f407vg x3): the policy drops EVERY file whose runtime pack carries a
+// listed key, not just the last one registered under that key.
+const unpublishedPacks = [];
+{
+  const seenPaths = new Set();
+  for (const key of unpubPolicy.keys ?? []) {
+    const p = runtimeByKey.get(key);
+    if (!p) throw new Error(`pages-unpublished: ${key} is not in board-runtime.json`);
+    if (p.kind === 'pruned') throw new Error(`pages-unpublished: refusing to drop pruned pack ${key}`);
+    if (p.path?.includes('packs/family/')) throw new Error(`pages-unpublished: refusing to drop family layer ${key}`);
+    for (const b of runtimeAll.boards ?? []) {
+      for (const pack of b.packs ?? []) {
+        if (pack.key !== key || seenPaths.has(pack.path)) continue;
+        seenPaths.add(pack.path);
+        unpublishedPacks.push(pack);
+      }
+    }
+  }
+}
 const unpublishedRepoPaths = new Set(unpublishedPacks.map((p) => p.path));
-const isDropped = (relp) => dropped.some((d) => relp === d || relp.startsWith(`${d}/`));
+const isDropped = (relp) => dropped.some((d) => relp === d || relp.startsWith(`${d}/`))
+  || droppedPatterns.some((r) => r.test(relp));
 const isStoreTar = (relp) => relp.startsWith('library-store/') && relp.endsWith('.tar.br');
 for (const p of walk(DIST)) {
   const relp = path.relative(DIST, p);
@@ -139,7 +168,9 @@ for (const p of walk(DIST)) {
   add(p, `packs/main/dist/${relp}`);
 }
 // library-store tarballs are published once at /packs/lib/<key>/
+// (the AVR U8g2 store pack follows the AVR U8g2 Pages omission above).
 for (const key of fs.readdirSync(path.join(DIST, 'library-store'))) {
+  if (key.startsWith('U8g2@')) continue;
   const p = path.join(DIST, 'library-store', key, 'pack.tar.br');
   if (exists(p)) add(p, `packs/lib/${key}/pack.tar.br`);
 }

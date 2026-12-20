@@ -100,7 +100,7 @@ const PACKS = {
     sha256: 'bf23be7df4ed0ab7a079b8049e9038ce3091420389cc608e5f213e240ceece27',
     name: 'rp2040:rp2040:rpipico (pruned headers + archive + plan)',
   },
-  'stm32-f1': {
+  'stm32-f1-bluepill_f103c8': {
     file: path.join(MAIN, 'dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br'),
     bytes: 3373834,
     sha256: '8ed7121555716d366c58aaf44d4ebe19044aa05d8814fb90438f0fc21e0a5422',

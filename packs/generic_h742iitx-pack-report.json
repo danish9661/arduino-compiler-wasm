@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "generator": "packs/build-core-stm32.mjs",
+  "serializer": "packs/pack-format.mjs",
+  "serializerSha256": "da9ceebd7e4f6ad6382c50400644e9d9e06da8372ca06a818c051dc8031bb2c3",
+  "fqbn": "STMicroelectronics:stm32:GenH7:pnum=GENERIC_H742IITX",
+  "board": "GENERIC_H742IITX",
+  "family": "stm32",
+  "core": "STMicroelectronics:stm32@2.12.0",
+  "target": "cortex-m7",
+  "floatAbi": "hard",
+  "mcu": "cortex-m7",
+  "gccMultilib": "thumb/v7e-m+fp/hard",
+  "sourceDateEpoch": "0",
+  "builtAt": "1970-01-01T00:00:00.000Z",
+  "flagsHash": "2717b16bebd5460f1bd154d5ab70c1f7675eb1156623ec36dd6554da1d71ac9f",
+  "packPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenH7-pnum=GENERIC_H742IITX/2717b16bebd5/pack.tar.br",
+  "bytes": 3473421,
+  "sha256": "c18120590721c9138ef3012cb90690fcbce29fe5dc1165f5e215211c4d9b922d",
+  "files": 1704,
+  "counts": {
+    "headers": 1497,
+    "coreArchives": 1,
+    "directObjects": 190,
+    "syslibs": 11,
+    "linkerScripts": 3,
+    "steps": 3
+  },
+  "planSteps": [
+    "sketch:clang",
+    "link:ld.lld",
+    "objcopy:llvm-objcopy"
+  ],
+  "planIncludes": 23,
+  "canary": {
+    "kind": "fallback",
+    "ledBuiltin": "PNUM_NOT_DEFINED",
+    "reason": "LED_BUILTIN is PNUM_NOT_DEFINED in variant header"
+  },
+  "verify": {
+    "ok": true,
+    "errors": [],
+    "stats": {
+      "files": 1704,
+      "bytes": 3473421,
+      "flagsHash": "2717b16bebd5460f1bd154d5ab70c1f7675eb1156623ec36dd6554da1d71ac9f"
+    }
+  },
+  "ready": false,
+  "l1Only": true
+}

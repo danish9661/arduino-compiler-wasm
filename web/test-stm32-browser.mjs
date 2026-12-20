@@ -82,7 +82,7 @@ try {
     const url = req.url();
     if (url.includes('/toolchain/clang-v3/clang.wasm')) wasmRequests.push(url);
     if ((url.includes('/packs/main/') && url.includes('BLUEPILL_F103C8'))
-      || url.includes('/packs/core/stm32-f1-pruned/')) packRequests.push(url);
+      || url.includes('/packs/core/stm32-f1-bluepill_f103c8-pruned/')) packRequests.push(url);
     if (/\/stm32-sysroot\.tar\.(br|gz)/.test(url)) sysrootRequests.push(url);
   });
   page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text()); });
@@ -156,7 +156,47 @@ try {
     'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE',
     'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE',
     'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX',
-  ]) {
+
+    'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX',
+    'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CC',
+    'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F411RETX',
+    'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VGTX',
+    'STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE',
+    'STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI',
+    'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F429ZITX',
+    'STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX',
+    'STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CCUX',
+    'STMicroelectronics:stm32:GenG4:pnum=GENERIC_G474RETX',
+    'STMicroelectronics:stm32:GenG4:pnum=WEACT_G474CE',
+    'STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX',
+    'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB',
+    'STMicroelectronics:stm32:GenF1:pnum=BLACKPILL_F103CB',
+    'STMicroelectronics:stm32:GenF1:pnum=GENERIC_F103CBTX',
+    'STMicroelectronics:stm32:GenF3:pnum=BLACKPILL_F303CC',
+    'STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX',
+    'STMicroelectronics:stm32:Disco:pnum=DISCO_F303VC',
+    'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE',
+    'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F767ZI',
+    'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F413ZH',
+    'STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC',
+    'STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_G431KB',
+    'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F405RGTX',
+    'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_WB09KE',
+    'STMicroelectronics:stm32:GenWB0:pnum=GENERIC_WB05KZVX',
+    'STMicroelectronics:stm32:GenG4:pnum=GENERIC_G491RETX',
+    'STMicroelectronics:stm32:GenG4:pnum=GENERIC_G431KBTX',
+    'STMicroelectronics:stm32:GenF7:pnum=GENERIC_F765IITX',
+    'STMicroelectronics:stm32:GenH7:pnum=GENERIC_H742IITX',
+    'STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX',
+    'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_U575ZI_Q',
+    'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H563ZI',
+    'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_L552ZE_Q',
+    'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F756ZG',
+    'STMicroelectronics:stm32:GenF0:pnum=GENERIC_F042F6PX',
+    'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F072RB',
+    'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_G071RB',
+    'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8',
+]) {
     await page.selectOption('#fqbn', fqbn);
     await page.waitForFunction((f) => window.__fullSelectedFqbn === f, fqbn, { timeout: 180000 });
     await page.waitForFunction(() => (window.__fullLibraryRows?.length ?? 0) > 0, null, { timeout: 180000 });

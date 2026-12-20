@@ -1,26 +1,236 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-13T03:31:32.480Z",
+  "generatedAt": "2026-12-20T03:42:06.000Z",
   "test": "web/site-size.mjs",
   "ceilingMB": 1000,
-  "fileBytes": 970505577,
-  "files": 4519,
-  "directories": 6075,
-  "duEstimateMB": 960,
+  "fileBytes": 930035510,
+  "files": 10502,
+  "directories": 12205,
+  "duEstimateMB": 958,
   "packBytes": {
-    "brotli": 568886752,
-    "gzip": 852816592,
-    "packs": 2292
+    "brotli": 498091944,
+    "gzip": 774628606,
+    "packs": 4295
   },
   "unpublished": {
     "source": "web/pages-unpublished.json",
-    "reason": "GitHub Pages caps a published site at 1 GB, and static Pages republishes every .tar.br as a larger .tar.gz. These full core packs are the largest single files on the site; the pruned strict packs are proven to build every shipped demo without them. The Pages deployment therefore omits these full packs, marks the boards strict-only in the UI, and publishes no route that could 404. The full packs stay in git and on the dev server, so the fallback path remains available in every deployment that hosts them.",
+    "reason": "GitHub Pages caps a published site at 1 GB, and static Pages republishes every .tar.br as a larger .tar.gz. These full core packs are the largest single files on the site; the pruned strict packs are proven to build every shipped demo without them. The Pages deployment therefore omits every non-AVR full core pack (all STM32, RP2040, ESP32 incl. H2/P4, Renesas), marks the boards strict-only in the UI, and publishes no route that could 404. AVR full cores stay published (demo fallback). The full packs stay in git and on the dev server, so the fallback path remains available in every deployment that hosts them them.",
     "packs": [
       {
-        "key": "rp2040-rpipico2-riscv",
-        "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
-        "bytes": 48806932,
-        "gzip": 67650103
+        "key": "STMicroelectronics-stm32-GenF0-pnum=GENERIC_F042F6PX",
+        "fqbn": "STMicroelectronics:stm32:GenF0:pnum=GENERIC_F042F6PX",
+        "bytes": 2605235,
+        "gzip": 5252961
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenF2-pnum=GENERIC_F207VGTX",
+        "fqbn": "STMicroelectronics:stm32:GenF2:pnum=GENERIC_F207VGTX",
+        "bytes": 2631699,
+        "gzip": 4672221
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenF3-pnum=BLACKPILL_F303CC",
+        "fqbn": "STMicroelectronics:stm32:GenF3:pnum=BLACKPILL_F303CC",
+        "bytes": 2811047,
+        "gzip": 5940741
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenF3-pnum=GENERIC_F303CCTX",
+        "fqbn": "STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX",
+        "bytes": 2811470,
+        "gzip": 5940899
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenF7-pnum=GENERIC_F765IITX",
+        "fqbn": "STMicroelectronics:stm32:GenF7:pnum=GENERIC_F765IITX",
+        "bytes": 2945642,
+        "gzip": 6812169
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenG4-pnum=GENERIC_G431KBTX",
+        "fqbn": "STMicroelectronics:stm32:GenG4:pnum=GENERIC_G431KBTX",
+        "bytes": 2948170,
+        "gzip": 6302116
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenG4-pnum=GENERIC_G474RETX",
+        "fqbn": "STMicroelectronics:stm32:GenG4:pnum=GENERIC_G474RETX",
+        "bytes": 2955280,
+        "gzip": 6314429
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenG4-pnum=GENERIC_G491RETX",
+        "fqbn": "STMicroelectronics:stm32:GenG4:pnum=GENERIC_G491RETX",
+        "bytes": 2951942,
+        "gzip": 6309701
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenG4-pnum=WEACT_G474CE",
+        "fqbn": "STMicroelectronics:stm32:GenG4:pnum=WEACT_G474CE",
+        "bytes": 2953872,
+        "gzip": 6311945
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenH7-pnum=GENERIC_H742IITX",
+        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=GENERIC_H742IITX",
+        "bytes": 3473421,
+        "gzip": 10657006
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenH7-pnum=GENERIC_H745ZGTX",
+        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZGTX",
+        "bytes": 3471362,
+        "gzip": 10637382
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenH7-pnum=GENERIC_H745ZITX",
+        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZITX",
+        "bytes": 3470883,
+        "gzip": 10637381
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenH7-pnum=WeActMiniH750VBTX",
+        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
+        "bytes": 3465386,
+        "gzip": 10634988
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenL4-pnum=GENERIC_L476RGTX",
+        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
+        "bytes": 3104539,
+        "gzip": 8670043
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenWB-pnum=GENERIC_WB55CCUX",
+        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CCUX",
+        "bytes": 2766331,
+        "gzip": 5267337
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenWB-pnum=GENERIC_WB55CEUX",
+        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
+        "bytes": 2765047,
+        "gzip": 5267338
+      },
+      {
+        "key": "STMicroelectronics-stm32-GenWB0-pnum=GENERIC_WB05KZVX",
+        "fqbn": "STMicroelectronics:stm32:GenWB0:pnum=GENERIC_WB05KZVX",
+        "bytes": 2579910,
+        "gzip": 4481964
+      },
+      {
+        "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F413ZH",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F413ZH",
+        "bytes": 2967362,
+        "gzip": 7421134
+      },
+      {
+        "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F756ZG",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F756ZG",
+        "bytes": 2946539,
+        "gzip": 6816850
+      },
+      {
+        "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_F767ZI",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F767ZI",
+        "bytes": 2946007,
+        "gzip": 6810959
+      },
+      {
+        "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H563ZI",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H563ZI",
+        "bytes": 3315294,
+        "gzip": 6321504
+      },
+      {
+        "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H743ZI",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI",
+        "bytes": 3471497,
+        "gzip": 10637781
+      },
+      {
+        "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H743ZI2",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
+        "bytes": 3472156,
+        "gzip": 10637709
+      },
+      {
+        "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_L552ZE_Q",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_L552ZE_Q",
+        "bytes": 2975451,
+        "gzip": 5056765
+      },
+      {
+        "key": "STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_U575ZI_Q",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_U575ZI_Q",
+        "bytes": 3384812,
+        "gzip": 8219979
+      },
+      {
+        "key": "STMicroelectronics-stm32-Nucleo_32-pnum=NUCLEO_G431KB",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_G431KB",
+        "bytes": 2947875,
+        "gzip": 6302058
+      },
+      {
+        "key": "STMicroelectronics-stm32-Nucleo_32-pnum=NUCLEO_L432KC",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC",
+        "bytes": 3091345,
+        "gzip": 8651874
+      },
+      {
+        "key": "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F030R8",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8",
+        "bytes": 2602463,
+        "gzip": 5249879
+      },
+      {
+        "key": "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_F072RB",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F072RB",
+        "bytes": 2609031,
+        "gzip": 5260959
+      },
+      {
+        "key": "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_G071RB",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_G071RB",
+        "bytes": 2751427,
+        "gzip": 5354197
+      },
+      {
+        "key": "STMicroelectronics-stm32-Nucleo_64-pnum=NUCLEO_WB09KE",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_WB09KE",
+        "bytes": 2579538,
+        "gzip": 4482071
+      },
+      {
+        "key": "arduino-renesas-uno-minima",
+        "fqbn": "arduino:renesas_uno:minima",
+        "bytes": 5691913,
+        "gzip": 17430465
+      },
+      {
+        "key": "arduino-renesas-uno-unor4wifi",
+        "fqbn": "arduino:renesas_uno:unor4wifi",
+        "bytes": 5671580,
+        "gzip": 17396447
+      },
+      {
+        "key": "disco-disco_f303vc",
+        "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F303VC",
+        "bytes": 2810559,
+        "gzip": 5942395
+      },
+      {
+        "key": "disco-disco_f407vg",
+        "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+        "bytes": 5201346,
+        "gzip": 7421846
+      },
+      {
+        "key": "disco-disco_f429zi",
+        "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI",
+        "bytes": 2968184,
+        "gzip": 7420115
       },
       {
         "key": "esp32-esp32",
@@ -35,22 +245,70 @@
         "gzip": 67764632
       },
       {
-        "key": "esp32-esp32s3",
-        "fqbn": "esp32:esp32:esp32s3",
-        "bytes": 41096165,
-        "gzip": 61416505
-      },
-      {
         "key": "esp32-esp32c6",
         "fqbn": "esp32:esp32:esp32c6",
         "bytes": 43264720,
         "gzip": 72382198
       },
       {
-        "key": "disco-f407vg",
-        "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
-        "bytes": 5201346,
-        "gzip": 7421846
+        "key": "esp32-esp32h2",
+        "fqbn": "esp32:esp32:esp32h2",
+        "bytes": 40611842,
+        "gzip": 68033850
+      },
+      {
+        "key": "esp32-esp32p4",
+        "fqbn": "esp32:esp32:esp32p4",
+        "bytes": 46277068,
+        "gzip": 76960427
+      },
+      {
+        "key": "esp32-esp32s3",
+        "fqbn": "esp32:esp32:esp32s3",
+        "bytes": 41096165,
+        "gzip": 61416505
+      },
+      {
+        "key": "rp2040-rpipico",
+        "fqbn": "rp2040:rp2040:rpipico",
+        "bytes": 2426725,
+        "gzip": 5669786
+      },
+      {
+        "key": "rp2040-rpipico2",
+        "fqbn": "rp2040:rp2040:rpipico2",
+        "bytes": 2626740,
+        "gzip": 5976767
+      },
+      {
+        "key": "rp2040-rpipico2-riscv",
+        "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+        "bytes": 48806932,
+        "gzip": 67650103
+      },
+      {
+        "key": "rp2040-rpipico2w",
+        "fqbn": "rp2040:rp2040:rpipico2w",
+        "bytes": 4094885,
+        "gzip": 8277207
+      },
+      {
+        "key": "rp2040-rpipicow",
+        "fqbn": "rp2040:rp2040:rpipicow",
+        "bytes": 3905917,
+        "gzip": 7975240
+      },
+      {
+        "key": "stm32-black_f407ve",
+        "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE",
+        "bytes": 2964431,
+        "gzip": 7421731
+      },
+      {
+        "key": "stm32-blackpill_f401cc",
+        "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CC",
+        "bytes": 2946084,
+        "gzip": 7387684
       },
       {
         "key": "stm32-blackpill_f401ce",
@@ -65,25 +323,85 @@
         "gzip": 7388150
       },
       {
+        "key": "stm32-f1-blackpill_f103cb",
+        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLACKPILL_F103CB",
+        "bytes": 2602466,
+        "gzip": 5101934
+      },
+      {
+        "key": "stm32-f1-bluepill_f103c8",
+        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+        "bytes": 3373834,
+        "gzip": 5101744
+      },
+      {
+        "key": "stm32-f1-bluepill_f103cb",
+        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
+        "bytes": 2602490,
+        "gzip": 5101928
+      },
+      {
+        "key": "stm32-f1-generic_f103cbtx",
+        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=GENERIC_F103CBTX",
+        "bytes": 2603165,
+        "gzip": 5102063
+      },
+      {
+        "key": "stm32-f401re",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE",
+        "bytes": 5183569,
+        "gzip": 7396354
+      },
+      {
+        "key": "stm32-f411",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+        "bytes": 5175892,
+        "gzip": 7388661
+      },
+      {
+        "key": "stm32-f429zi",
+        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI",
+        "bytes": 5203310,
+        "gzip": 7417455
+      },
+      {
+        "key": "stm32-generic_f401retx",
+        "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX",
+        "bytes": 2954042,
+        "gzip": 7396686
+      },
+      {
+        "key": "stm32-generic_f405rgtx",
+        "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F405RGTX",
+        "bytes": 2958894,
+        "gzip": 7404130
+      },
+      {
         "key": "stm32-generic_f407vetx",
         "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX",
         "bytes": 2967187,
         "gzip": 7427470
       },
       {
-        "key": "arduino-renesas-uno-minima",
-        "fqbn": "arduino:renesas_uno:minima",
-        "bytes": 5691913,
-        "gzip": 17430465
+        "key": "stm32-generic_f407vgtx",
+        "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VGTX",
+        "bytes": 2968273,
+        "gzip": 7427473
       },
       {
-        "key": "arduino-renesas-uno-unor4wifi",
-        "fqbn": "arduino:renesas_uno:unor4wifi",
-        "bytes": 5671580,
-        "gzip": 17396447
+        "key": "stm32-generic_f411retx",
+        "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F411RETX",
+        "bytes": 2954011,
+        "gzip": 7397740
+      },
+      {
+        "key": "stm32-generic_f429zitx",
+        "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F429ZITX",
+        "bytes": 2968608,
+        "gzip": 7420282
       }
     ],
-    "gzipBytes": 383919677
+    "gzipBytes": 881975669
   },
   "overByMB": 0,
   "largestPacks": [
@@ -123,11 +441,6 @@
       "gzip": 14289185
     },
     {
-      "dest": "packs/lib/U8g2@2.36.19@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
-      "brotli": 10451170,
-      "gzip": 13373296
-    },
-    {
       "dest": "packs/core/arduino-renesas-uno-minima-pruned/pack.tar.br",
       "brotli": 4751229,
       "gzip": 13028982
@@ -143,9 +456,14 @@
       "gzip": 11861047
     },
     {
-      "dest": "gcc-fallback/pack/FastLED@3.10.10@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br",
-      "brotli": 9233067,
-      "gzip": 10775315
+      "dest": "packs/core/esp32-esp32-esp32p4-pruned/pack.tar.br",
+      "brotli": 6934461,
+      "gzip": 11719084
+    },
+    {
+      "dest": "packs/core/esp32-esp32-esp32h2-pruned/pack.tar.br",
+      "brotli": 6850913,
+      "gzip": 11337693
     }
   ],
   "failures": 0

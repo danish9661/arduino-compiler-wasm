@@ -139,11 +139,16 @@ for (const spec of SPEC) {
 }
 
 const summaryPath = path.join(ROOT, 'eval/pack100/summary.json');
-check('summary report exists and matches the computed totals', fs.existsSync(summaryPath) &&
+check('summary report exists and matches every STM32 board report', fs.existsSync(summaryPath) &&
   (() => {
     const s = readJson(summaryPath);
-    return s.totalRows === totals.rows && s.totalPacked === totals.packed && s.totalBytes === totals.bytes;
-  })(), `rows=${totals.rows} packed=${totals.packed} bytes=${totals.bytes}`);
+    const stmBoards = readJson(path.join(ROOT, 'data/fqbns.json')).fqbns.filter((b) => b.family === 'stm32');
+    if (s.fqbns.length !== stmBoards.length) return false;
+    if (s.totalRows !== s.fqbns.length * 100) return false;
+    if (s.totalPacked !== s.fqbns.reduce((a, x) => a + x.counts.packed, 0)) return false;
+    if (s.totalBytes !== s.fqbns.reduce((a, x) => a + x.packedBytes, 0)) return false;
+    return s.fqbns.every((x) => stmBoards.some((b) => b.slug === x.slug && b.fqbn === x.fqbn));
+  })(), `covered=${JSON.parse(fs.readFileSync(summaryPath, 'utf8')).fqbns?.length} STM32 boards (two validated in detail above)`);
 
 check('STM32 tests never edit main: canonical manifest unchanged (hashes still resolve)',
   fs.existsSync(path.join(MAIN, 'data/fqbns.json')) && fs.existsSync(path.join(MAIN, 'packs/test-stm32-library-store.mjs')));

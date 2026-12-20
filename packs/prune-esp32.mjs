@@ -41,6 +41,18 @@ const PROFILES = {
     gcc: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601`,
     lldMap: null,
   },
+  'esp32:esp32:esp32h2': {
+    build: 'build/h2', variant: 'esp32h2', arch: 'riscv32-esp-elf',
+    triple: 'riscv32-unknown-elf', libsDir: 'esp32h2-libs',
+    gcc: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601`,
+    lldMap: null,
+  },
+  'esp32:esp32:esp32p4': {
+    build: 'build/p4', variant: 'esp32p4', arch: 'riscv32-esp-elf',
+    triple: 'riscv32-unknown-elf', libsDir: 'esp32p4-libs',
+    gcc: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601`,
+    lldMap: null,
+  },
   'esp32:esp32:esp32s3': {
     build: 'build/s3', variant: 'esp32s3', arch: 'xtensa-esp-elf',
     triple: 'xtensa-esp-elf', libsDir: 'esp32s3-libs',
@@ -191,7 +203,10 @@ export function pruneEsp32Pack({ fqbn = 'esp32:esp32:esp32c3', inPack, outPack, 
     for (const k of Object.keys(pruned)) {
       if (k.startsWith('inc/gcc/')) delete pruned[k];
     }
-    if (!headersOnly) for (const a of Object.keys(work).filter((k) => k.endsWith('.a') && (k.startsWith('lnk/') || k === 'obj/core.a'))) {
+    // obj/core.a stays whole: library builds pull core members the canary
+    // link never referenced (e.g. spiAttachSS via esp32-hal-spi), so thinning
+    // core.a by canary maps breaks packed-library builds in the browser.
+    if (!headersOnly) for (const a of Object.keys(work).filter((k) => k.endsWith('.a') && k.startsWith('lnk/'))) {
       const wanted = pulled[path.basename(a)] || new Set();
       if (!wanted.size) { omittedObjects.push(a); delete pruned[a]; continue; }
       const here = path.join(tmp, a);
@@ -328,7 +343,12 @@ function cli() {
   if (!inPack || !outPack) throw new Error('need --in <pack.tar.br> --out <pruned.tar.br>');
   const profile = PROFILES[fqbn];
   if (!profile) throw new Error(`no prune profile for ${fqbn}`);
-  const plan = JSON.parse(fs.readFileSync(path.join(EVAL, 'plan.json'), 'utf8'));
+  // Boards harvested after the cb661e family freeze (h2/p4) carry their own
+  // flagsHash in the pack plan; use the in-pack plan for those so the
+  // verification hash matches the pack being pruned.
+  const inUnpacked = deserializePack(fs.readFileSync(path.resolve(inPack)));
+  const evalPlan = JSON.parse(fs.readFileSync(path.join(EVAL, 'plan.json'), 'utf8'));
+  const plan = inUnpacked.plan.flagsHash === evalPlan.flagsHash ? evalPlan : inUnpacked.plan;
   const headersOnly = flag('headers-only');
   // A real compiler .d file (one dependency path per line, backslash-joined)
   // gives exact reachability for targets the host clang cannot compile, e.g.
@@ -341,7 +361,7 @@ function cli() {
   }
   const sketch = path.resolve(arg('sketch', path.join(EVAL, profile.build, 'sketch/sketch.ino.cpp')));
   const gnuMap = path.resolve(arg('gnu-map', path.join(EVAL, profile.build, 'sketch.ino.map')));
-  const lldMap = headersOnly ? null : path.resolve(arg('lld-map', path.join(EVAL, profile.lldMap)));
+  const lldMap = headersOnly ? null : path.resolve(arg('lld-map', profile.lldMap ? path.join(EVAL, profile.lldMap) : null));
   const r = pruneEsp32Pack({
     fqbn, inPack: path.resolve(inPack), outPack: path.resolve(outPack), plan,
     sketch, gnuMap, lldMap, headersOnly, reachableDeps,

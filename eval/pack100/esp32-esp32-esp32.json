@@ -5,11 +5,11 @@
   "coreFlagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
   "note": "Evaluation only. Every hash/byte count below is recomputed from a real pack file; no fabricated hashes; no L2/ready claim.",
   "counts": {
-    "packed": 75,
-    "installable-not-packed": 8,
-    "not-applicable-to-family": 17
+    "packed": 73,
+    "installable-not-packed": 9,
+    "not-applicable-to-family": 18
   },
-  "packedBytes": 47356523,
+  "packedBytes": 47158193,
   "rows": [
     {
       "rank": 1,
@@ -614,14 +614,14 @@
     {
       "rank": 51,
       "name": "WiFi",
-      "status": "packed",
-      "reason": "real arduino-cli GCC canary pack built from unmodified WiFi@1.2.7 for esp32:esp32:esp32",
-      "version": "1.2.7",
-      "bytes": 61844,
-      "sha256": "5a5bfe4e3a48b9155b4475e9bfb32f41f5dc121c55f07e043dc09d6b5ff53fd1",
-      "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
-      "sourceSha256": "a43687e2239f4b22a717d8fb2c0d20e91b36b3c5b61c42180bff03b62ba2c86b",
-      "repoPath": "dist/packs/libs/esp32/esp32-esp32-esp32/WiFi/1.2.7/cb661e7bf54c/pack.tar.br"
+      "status": "not-applicable-to-family",
+      "reason": "Canonical WiFi 1.2.7 packs the WiFiNINA SPI-shield driver (name=WiFi, no mode()/WIFI_STA API), not this board's native WiFi. Marked not-applicable-to-family so resolution falls through to the packed core-bundled WiFi extension row (WiFi 3.3.10). The WiFiNINA canonical row remains available for SPI-shield boards.",
+      "version": null,
+      "bytes": null,
+      "sha256": null,
+      "flagsHash": null,
+      "sourceSha256": null,
+      "repoPath": null
     },
     {
       "rank": 52,
@@ -662,14 +662,14 @@
     {
       "rank": 55,
       "name": "WiFi101",
-      "status": "packed",
-      "reason": "real arduino-cli GCC canary pack built from unmodified WiFi101@0.16.1 for esp32:esp32:esp32",
-      "version": "0.16.1",
-      "bytes": 136486,
-      "sha256": "bd4c39aa38d38f0b5c64b09e9bfc07d8ff6e2d2bb68805d38573dc76771cf804",
-      "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
-      "sourceSha256": "f8c770ad634c159d2f85adaef5a5212f1bad061080686b8b3e4e1f8e5acedd06",
-      "repoPath": "dist/packs/libs/esp32/esp32-esp32-esp32/WiFi101/0.16.1/cb661e7bf54c/pack.tar.br"
+      "status": "installable-not-packed",
+      "reason": "Named build failure: WiFi101 does not compile for this board with arduino-esp32 3.3.10 headers (close() declaration conflicts with <unistd.h> from the bundled newlib); the previous pack shipped sources with zero objects and could not link.",
+      "version": null,
+      "bytes": null,
+      "sha256": null,
+      "flagsHash": null,
+      "sourceSha256": null,
+      "repoPath": null
     },
     {
       "rank": 56,
@@ -759,7 +759,7 @@
       "rank": 63,
       "name": "ESPAsyncWebServer",
       "status": "installable-not-packed",
-      "reason": "installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32 (AsyncEventSource.h, AsyncJson.h, AsyncWebSocket.h, AsyncWebSynchronization.h, ESPAsyncWebServer.h, StringArray.h, WebAuthentication.h, WebHandlerImpl.h):   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA_-_Adafruit_Fork |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFi | Error during build: exit status 1",
+      "reason": "Installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32 with the board's real flags (ESPAsyncWebServer.h): scratch/libraries/ESPAsyncWebServer/src/WebAuthentication.cpp:74:3: error: 'mbedtls_md5_starts_ret' was not declared in this scope; did you mean 'mbedtls_md5_starts'?",
       "version": null,
       "bytes": null,
       "sha256": null,
@@ -807,7 +807,7 @@
       "rank": 67,
       "name": "Blynk",
       "status": "installable-not-packed",
-      "reason": "installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32 (Blynk.h, BlynkApiArduino.h, BlynkApiMbed.h, BlynkApiParticle.h, BlynkEdgentNCP.h, BlynkMultiClient.h, BlynkSimpleArduinoNanoBLE.h, BlynkSimpleBLEPeripheral.h):     4 | #include <BLEPeripheral.h> |       |          ^~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1",
+      "reason": "Installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
       "version": null,
       "bytes": null,
       "sha256": null,
@@ -1229,14 +1229,19 @@
       "reason": "installed WiFiEsp@2.2.2 but no canary header compiled for esp32:esp32:esp32 (WiFiEsp.h, WiFiEspClient.h, WiFiEspServer.h, WiFiEspUdp.h):    20 | #include <avr/pgmspace.h> |       |          ^~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1"
     },
     {
+      "rank": 55,
+      "name": "WiFi101",
+      "reason": "Named build failure: WiFi101 does not compile for this board with arduino-esp32 3.3.10 headers (close() declaration conflicts with <unistd.h> from the bundled newlib); the previous pack shipped sources with zero objects and could not link."
+    },
+    {
       "rank": 63,
       "name": "ESPAsyncWebServer",
-      "reason": "installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32 (AsyncEventSource.h, AsyncJson.h, AsyncWebSocket.h, AsyncWebSynchronization.h, ESPAsyncWebServer.h, StringArray.h, WebAuthentication.h, WebHandlerImpl.h):   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFiNINA_-_Adafruit_Fork |   Not used: /home/danish1075/Pictures/wasm-worktrees/pack100-esp/scratch/libraries/WiFi | Error during build: exit status 1"
+      "reason": "Installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32 with the board's real flags (ESPAsyncWebServer.h): scratch/libraries/ESPAsyncWebServer/src/WebAuthentication.cpp:74:3: error: 'mbedtls_md5_starts_ret' was not declared in this scope; did you mean 'mbedtls_md5_starts'?"
     },
     {
       "rank": 67,
       "name": "Blynk",
-      "reason": "installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32 (Blynk.h, BlynkApiArduino.h, BlynkApiMbed.h, BlynkApiParticle.h, BlynkEdgentNCP.h, BlynkMultiClient.h, BlynkSimpleArduinoNanoBLE.h, BlynkSimpleBLEPeripheral.h):     4 | #include <BLEPeripheral.h> |       |          ^~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1"
+      "reason": "Installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)"
     },
     {
       "rank": 79,

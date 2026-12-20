@@ -3,7 +3,7 @@
  * arduino-compiler-wasm. Maps `[env:*]` settings (`board`, `framework`,
  * `build_flags`, `build_unflags`, `lib_deps`, `lib_ignore`, `board_build.*`,
  * `board_upload.*`, `monitor_speed`, `upload_speed`), `src/`/`include/` TUs,
- * and `data/` filesystem firmware files to our 15 FQBNs, Arduino/SDK mode,
+ * and `data/` filesystem firmware files to our 68 FQBNs, Arduino/SDK mode,
  * board options, and packed library names.
  */
 
@@ -37,6 +37,8 @@ export const PIO_BOARD_TO_FQBN = Object.freeze({
   'esp32-c3-devkitm-1': 'esp32:esp32:esp32c3',
   'esp32-c6-devkitc-1': 'esp32:esp32:esp32c6',
   'esp32-c6-devkitm-1': 'esp32:esp32:esp32c6',
+  'esp32-h2-devkitm-1': 'esp32:esp32:esp32h2',
+  'esp32-p4-function-ev-board': 'esp32:esp32:esp32p4',
 });
 
 const SUPPORTED_FRAMEWORKS = new Map([

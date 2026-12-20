@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "generator": "packs/build-core-stm32.mjs",
+  "serializer": "packs/pack-format.mjs",
+  "serializerSha256": "da9ceebd7e4f6ad6382c50400644e9d9e06da8372ca06a818c051dc8031bb2c3",
+  "fqbn": "STMicroelectronics:stm32:GenWB0:pnum=GENERIC_WB05KZVX",
+  "board": "GENERIC_WB05KZVX",
+  "family": "stm32",
+  "core": "STMicroelectronics:stm32@2.12.0",
+  "target": "cortex-m0plus",
+  "floatAbi": "soft",
+  "mcu": "cortex-m0plus",
+  "gccMultilib": "thumb/v6-m/nofp",
+  "sourceDateEpoch": "0",
+  "builtAt": "1970-01-01T00:00:00.000Z",
+  "flagsHash": "f463b2bc44c5a590e9267627407e6f588a4811c81fd7e772225343ee6930ed8d",
+  "packPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenWB0-pnum=GENERIC_WB05KZVX/f463b2bc44c5/pack.tar.br",
+  "bytes": 2579910,
+  "sha256": "ae044fd17ff5f74d29aa3f754f846b90165c4fd1b176430e0021a7cd06f0463c",
+  "files": 1496,
+  "counts": {
+    "headers": 1294,
+    "coreArchives": 1,
+    "directObjects": 185,
+    "syslibs": 11,
+    "linkerScripts": 3,
+    "steps": 3
+  },
+  "planSteps": [
+    "sketch:clang",
+    "link:ld.lld",
+    "objcopy:llvm-objcopy"
+  ],
+  "planIncludes": 23,
+  "canary": {
+    "kind": "fallback",
+    "ledBuiltin": "PNUM_NOT_DEFINED",
+    "reason": "LED_BUILTIN is PNUM_NOT_DEFINED in variant header"
+  },
+  "verify": {
+    "ok": true,
+    "errors": [],
+    "stats": {
+      "files": 1496,
+      "bytes": 2579910,
+      "flagsHash": "f463b2bc44c5a590e9267627407e6f588a4811c81fd7e772225343ee6930ed8d"
+    }
+  },
+  "ready": false,
+  "l1Only": true
+}

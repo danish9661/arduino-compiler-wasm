@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "kind": "lib",
+  "name": "WS2812FX",
+  "version": "1.4.7",
+  "family": "stm32",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_L552ZE_Q",
+  "coreVersion": "2.12.0",
+  "flagsHash": "df6593488fcf767dffd7d44b4bd4df7e9576d85c51cbdfa49d08aeba441b837b",
+  "abiFlags": [
+    "-mcpu=cortex-m33",
+    "-mfpu=fpv5-sp-d16",
+    "-mfloat-abi=hard",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32L5xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_NUCLEO_L552ZE_Q",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"NUCLEO_L552ZE_Q\"",
+    "-DVARIANT_H=\"variant_NUCLEO_L552ZE_Q.h\"",
+    "-DSTM32L552xx",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "includes": [
+    "include/1",
+    "include/2",
+    "include/3",
+    "include/4",
+    "include/5",
+    "include/6",
+    "include/7",
+    "include/8",
+    "include/9",
+    "include/10",
+    "include/11",
+    "include/12",
+    "include/13",
+    "include/14",
+    "include/15",
+    "include/16",
+    "include/17",
+    "include/18",
+    "include/19",
+    "include/20",
+    "include/21",
+    "include/22",
+    "include/23"
+  ],
+  "source": [
+    "src/modes_funcs.cpp",
+    "src/modes.cpp",
+    "src/WS2812FX.cpp"
+  ],
+  "objects": [
+    "obj/WS2812FX/src/WS2812FX.cpp.o",
+    "obj/WS2812FX/src/modes.cpp.o",
+    "obj/WS2812FX/src/modes_funcs.cpp.o"
+  ],
+  "artifacts": {
+    "headers": "include/WS2812FX",
+    "objects": [
+      "obj/WS2812FX/src/WS2812FX.cpp.o",
+      "obj/WS2812FX/src/modes.cpp.o",
+      "obj/WS2812FX/src/modes_funcs.cpp.o"
+    ]
+  },
+  "steps": [
+    {
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++",
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ]
+    }
+  ],
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_L552ZE_Q; headers copied verbatim from the pinned, unmodified library source.",
+    "ABI flags/defines read from NUCLEO_L552ZE_Q core pack plan.json (flagsHash); flagsHash recomputed from the canonical serializer, never hand-added."
+  ]
+}

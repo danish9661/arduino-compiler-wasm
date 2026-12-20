@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "lib",
+  "name": "WiFiManager",
+  "version": "2.0.17",
+  "family": "stm32",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI",
+  "coreVersion": "2.12.0",
+  "flagsHash": "f9b2225cd9d77a42a5d69be714035bd2bf433c4b135d0258eeca5a001f916ad8",
+  "abiFlags": [
+    "-mcpu=cortex-m7",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32H7xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_NUCLEO_H743ZI",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"NUCLEO_H743ZI\"",
+    "-DVARIANT_H=\"variant_NUCLEO_H743ZI.h\"",
+    "-DSTM32H743xx",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "includes": [
+    "include/1",
+    "include/2",
+    "include/3",
+    "include/4",
+    "include/5",
+    "include/6",
+    "include/7",
+    "include/8",
+    "include/9",
+    "include/10",
+    "include/11",
+    "include/12",
+    "include/13",
+    "include/14",
+    "include/15",
+    "include/16",
+    "include/17",
+    "include/18",
+    "include/19",
+    "include/20",
+    "include/21",
+    "include/22",
+    "include/23"
+  ],
+  "source": [
+    "WiFiManager.cpp"
+  ],
+  "objects": [
+    "obj/WiFiManager/WiFiManager.cpp.o"
+  ],
+  "artifacts": {
+    "headers": "include/WiFiManager",
+    "objects": [
+      "obj/WiFiManager/WiFiManager.cpp.o"
+    ]
+  },
+  "steps": [
+    {
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++",
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ]
+    }
+  ],
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI; headers copied verbatim from the pinned, unmodified library source.",
+    "ABI flags/defines read from NUCLEO_H743ZI core pack plan.json (flagsHash); flagsHash recomputed from the canonical serializer, never hand-added."
+  ]
+}

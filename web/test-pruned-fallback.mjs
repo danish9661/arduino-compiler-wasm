@@ -40,7 +40,7 @@ const BOARDS = [
   },
   {
     fqbn: 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8', family: 'stm32', machine: 40, libraryRows: 100,
-    header: 'dtostrf.h', omitted: 'include/1/dtostrf.h', prunedKey: 'stm32-f1-pruned',
+    header: 'dtostrf.h', omitted: 'include/1/dtostrf.h', prunedKey: 'stm32-f1-bluepill_f103c8-pruned',
   },
   {
     fqbn: 'rp2040:rp2040:rpipico', family: 'rp2040', machine: 40, libraryRows: 169,

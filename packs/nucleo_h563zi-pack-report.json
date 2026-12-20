@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "generator": "packs/build-core-stm32.mjs",
+  "serializer": "packs/pack-format.mjs",
+  "serializerSha256": "da9ceebd7e4f6ad6382c50400644e9d9e06da8372ca06a818c051dc8031bb2c3",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H563ZI",
+  "board": "NUCLEO_H563ZI",
+  "family": "stm32",
+  "core": "STMicroelectronics:stm32@2.12.0",
+  "target": "cortex-m33",
+  "floatAbi": "hard",
+  "mcu": "cortex-m33",
+  "gccMultilib": "thumb/v8-m.main+fp/hard",
+  "sourceDateEpoch": "0",
+  "builtAt": "1970-01-01T00:00:00.000Z",
+  "flagsHash": "c23bfc58d5122193a039b9ef57b16ac9efd8747ec349c53066c49c441e3a5b41",
+  "packPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-Nucleo_144-pnum=NUCLEO_H563ZI/c23bfc58d512/pack.tar.br",
+  "bytes": 3315294,
+  "sha256": "2f07813bf363a95f9dbf967adf0d63c024f05983f2544638e07c6bda3e121ba6",
+  "files": 1650,
+  "counts": {
+    "headers": 1448,
+    "coreArchives": 1,
+    "directObjects": 185,
+    "syslibs": 11,
+    "linkerScripts": 3,
+    "steps": 3
+  },
+  "planSteps": [
+    "sketch:clang",
+    "link:ld.lld",
+    "objcopy:llvm-objcopy"
+  ],
+  "planIncludes": 23,
+  "canary": {
+    "kind": "fallback",
+    "ledBuiltin": "PNUM_NOT_DEFINED",
+    "reason": "LED_BUILTIN is PNUM_NOT_DEFINED in variant header"
+  },
+  "verify": {
+    "ok": true,
+    "errors": [],
+    "stats": {
+      "files": 1650,
+      "bytes": 3315294,
+      "flagsHash": "c23bfc58d5122193a039b9ef57b16ac9efd8747ec349c53066c49c441e3a5b41"
+    }
+  },
+  "ready": false,
+  "l1Only": true
+}

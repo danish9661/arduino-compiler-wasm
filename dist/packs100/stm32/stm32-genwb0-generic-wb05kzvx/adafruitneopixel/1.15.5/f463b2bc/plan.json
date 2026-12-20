@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "kind": "lib",
+  "name": "Adafruit NeoPixel",
+  "version": "1.15.5",
+  "family": "stm32",
+  "fqbn": "STMicroelectronics:stm32:GenWB0:pnum=GENERIC_WB05KZVX",
+  "coreVersion": "2.12.0",
+  "flagsHash": "f463b2bc44c5a590e9267627407e6f588a4811c81fd7e772225343ee6930ed8d",
+  "abiFlags": [
+    "-mcpu=cortex-m0plus",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32WB0x",
+    "-DARDUINO=10607",
+    "-DARDUINO_GENERIC_WB05KZVX",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"GENERIC_WB05KZVX\"",
+    "-DVARIANT_H=\"variant_generic.h\"",
+    "-DSTM32WB05",
+    "-DHAL_UART_MODULE_ENABLED",
+    "-D__CORTEX_SC=0"
+  ],
+  "includes": [
+    "include/1",
+    "include/2",
+    "include/3",
+    "include/4",
+    "include/5",
+    "include/6",
+    "include/7",
+    "include/8",
+    "include/9",
+    "include/10",
+    "include/11",
+    "include/12",
+    "include/13",
+    "include/14",
+    "include/15",
+    "include/16",
+    "include/17",
+    "include/18",
+    "include/19",
+    "include/20",
+    "include/21",
+    "include/22",
+    "include/23"
+  ],
+  "source": [
+    "esp.c",
+    "Adafruit_Neopixel_RP2.cpp",
+    "esp8266.c",
+    "Adafruit_NeoPixel.cpp",
+    "psoc6.c",
+    "kendyte_k210.c"
+  ],
+  "objects": [
+    "obj/Adafruit NeoPixel/Adafruit_NeoPixel.cpp.o",
+    "obj/Adafruit NeoPixel/Adafruit_Neopixel_RP2.cpp.o",
+    "obj/Adafruit NeoPixel/esp.c.o",
+    "obj/Adafruit NeoPixel/esp8266.c.o",
+    "obj/Adafruit NeoPixel/kendyte_k210.c.o",
+    "obj/Adafruit NeoPixel/psoc6.c.o"
+  ],
+  "artifacts": {
+    "headers": "include/Adafruit NeoPixel",
+    "objects": [
+      "obj/Adafruit NeoPixel/Adafruit_NeoPixel.cpp.o",
+      "obj/Adafruit NeoPixel/Adafruit_Neopixel_RP2.cpp.o",
+      "obj/Adafruit NeoPixel/esp.c.o",
+      "obj/Adafruit NeoPixel/esp8266.c.o",
+      "obj/Adafruit NeoPixel/kendyte_k210.c.o",
+      "obj/Adafruit NeoPixel/psoc6.c.o"
+    ]
+  },
+  "steps": [
+    {
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++",
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ]
+    }
+  ],
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for STMicroelectronics:stm32:GenWB0:pnum=GENERIC_WB05KZVX; headers copied verbatim from the pinned, unmodified library source.",
+    "ABI flags/defines read from GENERIC_WB05KZVX core pack plan.json (flagsHash); flagsHash recomputed from the canonical serializer, never hand-added."
+  ]
+}

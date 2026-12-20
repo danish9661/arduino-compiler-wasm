@@ -10,9 +10,9 @@ artifact. Execution evidence is a separate, later step.
 ## 1. FQBN registry → board selection
 
 `data/fqbns.json` is an **evaluation registry**, not a download manifest. It lists
-**22 FQBNs** and maps each one to:
+**68 FQBNs** and maps each one to:
 
-- the family (`avr`, `rp2040`, `stm32`, `esp32`), board label and core version;
+- the family (`avr`, `rp2040`, `stm32`, `esp32`, `renesas`), board label and core version;
 - a hash-pinned core pack (`repoPath`, `bytes`, `sha256`, `flagsHash`);
 - a per-FQBN 100-row library manifest (`data/fqbns/<slug>/libraries.json`);
 - optional `support` metadata (`firmwareSupported`, `simulatorSupported`).
@@ -32,8 +32,8 @@ L2 or `ready` evidence.
   status, never silently dropped);
 - `not-applicable-to-family` — the library does not apply to this board family.
 
-Totals from the registry: **2,200 canonical rows** (22 × 100), plus **570 extension rows**
-across ESP32, RP2040, and STM32 (**2,034 total packed entries** in `libraries/index.json`).
+Totals from the registry: **6,800 canonical rows** (68 × 100), plus **570 extension rows**
+across ESP32, RP2040, STM32, and Renesas Uno R4 (**5,202 packed entries** in `libraries/index.json`).
 The browser UI shows these rows; selecting a library mounts that library's pinned pack into the build.
 
 ### Family extensions (Core-bundled & Wireless / HID)
@@ -92,8 +92,8 @@ upload a ZIP. The runner receives the result as `cfg.libs` (manifest-backed pack
 ### Generated catalog and engine API
 
 `packs/build-library-index.mjs` turns the real per-FQBN manifests into
-`libraries/index.json`: **995 packed entries, 995 unique libraries, 995 verified pack
-files, 14 FQBNs / 1,400 canonical rows + 12 extension rows** (`counts.extensionRows`). The
+`libraries/index.json`: **5,202 packed entries across 68 FQBNs / 6,800 canonical rows +
+570 extension rows** (`counts.packed`, `counts.extensionRows`). The
 generator re-opens every pack file, recomputes its size
 and sha256, and refuses to write an index if any packed row is missing or changed;
 `node packs/build-library-index.mjs --check` fails when the committed file is stale. The
@@ -103,12 +103,11 @@ policy at `/data/core-libraries.json`, and the engine modules at `/src/engine/*.
 covers every packed manifest row exactly once.
 
 The UI passes this catalog to `createEngine()`. The ZIP manifest's catalog tier resolves
-`Name@version` only from the current board's catalog rows (80/80 packed rows on Uno,
-75–77 on ESP32 including its 2 extensions, 77/77 on each RP2040). It deliberately does **not** read the legacy
+`Name@version` only from the current board's catalog rows (every packed canonical and
+extension row on that board). It deliberately does **not** read the legacy
 family-level `web/libraries.json`: that file is a version-pin document for the pack
-builders and lags the per-FQBN manifests, so using it for resolution made real packed
-libraries refuse with `E_CATALOG_MISS` (0/75 on ESP32). A missing catalog is a named
-refusal, never a silent fallback.
+builders and lags the per-FQBN manifests, so using it for resolution refuses real packed
+libraries with `E_CATALOG_MISS`. A missing catalog is a named refusal, never a silent fallback.
 
 The public entry point is `src/engine/index.js` (npm export `.`):
 
@@ -169,7 +168,7 @@ flagsHash = sha256(canonicalJSON({ flags: <ABI flags in harvested order>,
 of the ABI contract. The browser checks `meta.flagsHash === plan.flagsHash === flagsHash({
 flags: plan.abiFlags, defines: plan.defines })` plus provenance before using any pack; a
 mismatch is a named refusal, never a rebuild from guessed flags. `node packs/verify.mjs
-dist/packs` re-verifies **326/326 packs OK** (gate tail in `eval/m0/verify-results.json`).
+dist/packs` re-verifies every pack under `dist/packs` (gate tail in `eval/m0/verify-results.json`).
 
 ## 4. `clang.wasm` / `lld` in the worker
 
@@ -179,7 +178,14 @@ flagsHash, pack integrity, link selection, cache keys, diagnostics). They explic
 that the prototype itself does not run a toolchain; the real execution is in the worker.
 The compiler toolchain is `clang.wasm` and the linker is `lld`; for ESP32 the archived
 Espressif fork of `lld` 22.1.4 is the only linker that handles Xtensa relocations
-(`docs/esp32-toolchain.md`).
+(`docs/esp32-toolchain.md`). ESP32-H2 and ESP32-P4 link in-browser and return an honest
+**ELF-only** artifact (no harvested esptool merge path exists for those chips yet, so no
+`.bin` is fabricated). ESP32-P4's `libriscv.a(vectors_clic.S.obj)` vector table needs
+pack-local LLVM-lld accommodations (SHF_ALLOC on `.exception_vectors_table.text`, a
+CALL_PLT+RELAX relocation pair for the CLIC entry-0 call to `_panic_handler`, and matching
+ELF FP-ABI flags / RISC-V relocation cleanup); H2/P4 pruned packs are archive-expanded on
+demand from the real full core pack (SPI/Wire/I2C closures) rather than falling back to the
+40 MB full pack.
 
 ## 5. `plan.json` steps harvested from real `compile_commands.json`
 
@@ -258,7 +264,8 @@ the object (`web/test-zip-upload.mjs`, 17/17).
 
 `web/elf-package.js` is a pure-JS post-link packager. It replaces the WASI `llvm-objcopy`
 step (the reference WASI host reports "Function not implemented" for it) and writes the
-family artifact — AVR `.hex`, RP2040 `.uf2`, STM32 `.elf`/`.bin`/`.hex` — **only from a
+family artifact — AVR `.hex`/`.elf`, RP2040 `.uf2`, STM32 `.elf`/`.bin`/`.hex`, Renesas
+`.elf`/`.bin` — **only from a
 successfully linked ELF**. It parses ELF sections and segments itself and refuses bad or
 non-ELF input. A failed build produces no bytes.
 
@@ -267,10 +274,12 @@ non-ELF input. A failed build produces no bytes.
 For ESP32 boards the linked ELF goes through `web/esp32-image.js`, a browser port of
 `packs/esp-image.mjs` + `packs/esp-merge.mjs` described as *"esptool 5.3.0 compatible"*.
 It consumes only unmodified ELF bytes and hash-pinned pack blobs (bootloader, partition
-table, `boot_app0`), uses a per-chip table (classic, c3, s3, c6), and emits
-`sketch.ino.bin` plus the merged flash image `sketch.ino.merged.bin`. The exact image/merge
-path is recorded offline in `docs/s3-c6-image.md`; S3's SSD1306 link uses a documented,
-byte-exact pack-local linker-script overlay (`docs/S3-SSD1306-LINK.md`).
+table, `boot_app0`), and emits `sketch.ino.bin` plus the merged flash image
+`sketch.ino.merged.bin` for the harvested chips (classic, c3, s3, c6). ESP32-H2 and P4 have
+no harvested image/merge path yet: the build is still a real linked ELF and is returned
+with the visible ELF-only note, never a fabricated image. The exact image/merge path is
+recorded offline in `docs/s3-c6-image.md`; S3's SSD1306 link uses a documented, byte-exact
+pack-local linker-script overlay (`docs/S3-SSD1306-LINK.md`).
 
 ## 10. Downloads
 

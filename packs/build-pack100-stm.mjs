@@ -296,6 +296,166 @@ const FQBNS = [
     expectedFlagsHash: 'b8d4aa79fc6686b84e260ec42f4e94344cd411430e382f56259afb1b778c0670',
     sourceDoc: 'GENERIC_F207VGTX core pack plan.json (flagsHash)',
   },
+  {
+    slug: 'stm32-nucleo144-nucleo-f767zi',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F767ZI',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/nucleo_f767zi/build/harvest/plan.json',
+    expectedFlagsHash: '2bb43f4170409c8887db4108b65f5c2e6d87963731059c2b79409b3db1a7be03',
+    sourceDoc: 'NUCLEO_F767ZI core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-nucleo144-nucleo-f413zh',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F413ZH',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/nucleo_f413zh/build/harvest/plan.json',
+    expectedFlagsHash: '3683fd97a773a230ce1fc18b4c36f76faaec1844b24b613e725708b6f78464e7',
+    sourceDoc: 'NUCLEO_F413ZH core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-nucleo32-nucleo-l432kc',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/nucleo_l432kc/build/harvest/plan.json',
+    expectedFlagsHash: '7f019c7cb2660711c40fc2a6b5ab6e101a8dd2b57c0b3708677fcc364d5a7480',
+    sourceDoc: 'NUCLEO_L432KC core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-nucleo32-nucleo-g431kb',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_G431KB',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/nucleo_g431kb/build/harvest/plan.json',
+    expectedFlagsHash: '99a52cb404174f4bc1c8bb12abff4121db4f5e837e32508b22146f324da64dda',
+    sourceDoc: 'NUCLEO_G431KB core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf4-generic-f405rgtx',
+    fqbn: 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F405RGTX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_f405rgtx/build/harvest/plan.json',
+    expectedFlagsHash: 'f593f21fd9133eeb7fd01986964e967aed433fd816344ac011114287b8a8e798',
+    sourceDoc: 'GENERIC_F405RGTX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-nucleo64-nucleo-wb09ke',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_WB09KE',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/nucleo_wb09ke/build/harvest/plan.json',
+    expectedFlagsHash: '9550a29be5d4d2372488dee930123f61d2a51f664a29a8075f781ccf0edfae15',
+    sourceDoc: 'NUCLEO_WB09KE core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genwb0-generic-wb05kzvx',
+    fqbn: 'STMicroelectronics:stm32:GenWB0:pnum=GENERIC_WB05KZVX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_wb05kzvx/build/harvest/plan.json',
+    expectedFlagsHash: 'f463b2bc44c5a590e9267627407e6f588a4811c81fd7e772225343ee6930ed8d',
+    sourceDoc: 'GENERIC_WB05KZVX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-geng4-generic-g491retx',
+    fqbn: 'STMicroelectronics:stm32:GenG4:pnum=GENERIC_G491RETX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_g491retx/build/harvest/plan.json',
+    expectedFlagsHash: 'f3e6b74c9f19ad7404e5a6247af55e4bb56136cad28cf069d41ec6901872a4e3',
+    sourceDoc: 'GENERIC_G491RETX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-geng4-generic-g431kbtx',
+    fqbn: 'STMicroelectronics:stm32:GenG4:pnum=GENERIC_G431KBTX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_g431kbtx/build/harvest/plan.json',
+    expectedFlagsHash: '1bdd6c6ca4824a6c43a7d4389be65873bb80e98cb090e3dcb7f5f140823d6449',
+    sourceDoc: 'GENERIC_G431KBTX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf7-generic-f765iitx',
+    fqbn: 'STMicroelectronics:stm32:GenF7:pnum=GENERIC_F765IITX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_f765iitx/build/harvest/plan.json',
+    expectedFlagsHash: '87e9c45a64b814c62a4cc7ac497912521828ea5926539c2c6036d147632f5646',
+    sourceDoc: 'GENERIC_F765IITX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genh7-generic-h742iitx',
+    fqbn: 'STMicroelectronics:stm32:GenH7:pnum=GENERIC_H742IITX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_h742iitx/build/harvest/plan.json',
+    expectedFlagsHash: '2717b16bebd5460f1bd154d5ab70c1f7675eb1156623ec36dd6554da1d71ac9f',
+    sourceDoc: 'GENERIC_H742IITX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genh7-weactminih750vbtx',
+    fqbn: 'STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/weactminih750vbtx/build/harvest/plan.json',
+    expectedFlagsHash: '1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899',
+    sourceDoc: 'WeActMiniH750VBTX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-nucleo144-nucleo-u575zi-q',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_U575ZI_Q',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/nucleo_u575zi_q/build/harvest/plan.json',
+    expectedFlagsHash: 'd8058f8e289e0032547170279a1199343b0dbc49550a994aad139ddab9560583',
+    sourceDoc: 'NUCLEO_U575ZI_Q core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-nucleo144-nucleo-h563zi',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H563ZI',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/nucleo_h563zi/build/harvest/plan.json',
+    expectedFlagsHash: 'c23bfc58d5122193a039b9ef57b16ac9efd8747ec349c53066c49c441e3a5b41',
+    sourceDoc: 'NUCLEO_H563ZI core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-nucleo144-nucleo-l552ze-q',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_L552ZE_Q',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/nucleo_l552ze_q/build/harvest/plan.json',
+    expectedFlagsHash: 'df6593488fcf767dffd7d44b4bd4df7e9576d85c51cbdfa49d08aeba441b837b',
+    sourceDoc: 'NUCLEO_L552ZE_Q core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-nucleo144-nucleo-f756zg',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F756ZG',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/nucleo_f756zg/build/harvest/plan.json',
+    expectedFlagsHash: '73013ae44c7ef7afb9daea75c16b5b8e17d72f3ff20e8bdf67d0fde4e0ee8819',
+    sourceDoc: 'NUCLEO_F756ZG core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-genf0-generic-f042f6px',
+    fqbn: 'STMicroelectronics:stm32:GenF0:pnum=GENERIC_F042F6PX',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/generic_f042f6px/build/harvest/plan.json',
+    expectedFlagsHash: '55a94911c3fc970f3a52d39703688c7923cf4a60582f058bf182b7de5d30821b',
+    sourceDoc: 'GENERIC_F042F6PX core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-nucleo64-nucleo-f072rb',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F072RB',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/nucleo_f072rb/build/harvest/plan.json',
+    expectedFlagsHash: '0fc58b556a46fef9af1dc7e8fcccee8f31516dc76eeb58fbe9d3d864a8fd2bbe',
+    sourceDoc: 'NUCLEO_F072RB core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-nucleo64-nucleo-g071rb',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_G071RB',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/nucleo_g071rb/build/harvest/plan.json',
+    expectedFlagsHash: 'ebeda4655ae629dec30b0022e41541247a547ebb4552e4c58279f048747ad119',
+    sourceDoc: 'NUCLEO_G071RB core pack plan.json (flagsHash)',
+  },
+  {
+    slug: 'stm32-nucleo64-nucleo-f030r8',
+    fqbn: 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8',
+    coreVersion: '2.12.0',
+    flagsPlan: 'eval/m0/stm32/nucleo_f030r8/build/harvest/plan.json',
+    expectedFlagsHash: '57b760d3315779e86d2a75b21c56fd0ebb94307dd4896b19343b13916e87f12c',
+    sourceDoc: 'NUCLEO_F030R8 core pack plan.json (flagsHash)',
+  },
 ];
 
 // Header hints where the file name does not match the library name. Extra
@@ -434,7 +594,9 @@ function installedDir(name) {
   const root = path.join(SCRATCH, 'libraries');
   if (!fs.existsSync(root)) return null;
   const target = norm(name);
-  const dirs = fs.readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => path.join(root, e.name));
+  const dirs = fs.readdirSync(root, { withFileTypes: true })
+    .filter((e) => { try { return fs.statSync(path.join(root, e.name)).isDirectory(); } catch { return false; } })
+    .map((e) => path.join(root, e.name));
   for (const d of dirs) {
     if (props(path.join(d, 'library.properties')).name === name) return d;
   }
@@ -470,17 +632,28 @@ export function candidateHeaders(dir, name) {
 }
 
 export function compileCanary(spec, key, dir, header) {
-  const sketchDir = path.join(SCRATCH, 'sketches', spec.slug, key);
-  const buildDir = path.join(SCRATCH, 'build', spec.slug, key);
-  fs.rmSync(sketchDir, { recursive: true, force: true });
-  fs.rmSync(buildDir, { recursive: true, force: true });
+  // Optional warm-build mode: one sketch/build path per board lets arduino-cli
+  // reuse the already-compiled core objects across library canaries. Each
+  // library still compiles its own real GCC objects with the exact FQBN flags.
+  const shared = process.env.PACK100_SHARED_BUILD === '1';
+  const sketchDir = path.join(SCRATCH, 'sketches', spec.slug, shared ? 'canary' : key);
+  const buildDir = path.join(SCRATCH, 'build', spec.slug, shared ? 'canary' : key);
+  const sketchName = shared ? 'canary' : key;
+  if (!shared) {
+    fs.rmSync(sketchDir, { recursive: true, force: true });
+    fs.rmSync(buildDir, { recursive: true, force: true });
+  }
   fs.mkdirSync(sketchDir, { recursive: true });
   fs.mkdirSync(buildDir, { recursive: true });
-  fs.writeFileSync(path.join(sketchDir, `${key}.ino`),
+  fs.writeFileSync(path.join(sketchDir, `${sketchName}.ino`),
     `// pack100-stm real canary for ${key} (unmodified installed library).\n` +
     `#include <Arduino.h>\n#include <${header}>\nvoid setup() {}\nvoid loop() {}\n`);
+  // Cap parallel TU compiles (PACK100_JOBS, default 4; 0 = arduino-cli
+  // default = all cores). The unbounded default spawns a cc1plus swarm that
+  // contributed to host OOM kills when several boards build at once.
+  const jobs = parseInt(process.env.PACK100_JOBS ?? '4', 10) || 0;
   const r = spawnSync(CLI, [
-    '--config-file', CONFIG, 'compile', '--fqbn', spec.fqbn,
+    '--config-file', CONFIG, 'compile', ...(jobs ? ['-j', String(jobs)] : []), '--fqbn', spec.fqbn,
     '--build-path', buildDir, '--libraries', path.join(SCRATCH, 'libraries'), sketchDir,
   ], { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024, timeout: 180000 });
   if (r.status !== 0) {
@@ -497,6 +670,20 @@ export function compileCanary(spec, key, dir, header) {
   const hasTUs = walk(dir, ['.cpp', '.c', '.cc', '.S']).length > 0;
   if (!entries.length && hasTUs) return { ok: false, error: `no objects from library for header ${header}` };
   return { ok: true, entries, buildDir };
+}
+
+function flagsForSpec(spec) {
+  const p = path.join(MAIN, spec.flagsPlan);
+  if (fs.existsSync(p)) return readJson(p);
+  // Harvest plan may not be retained for newer boards; the published core
+  // pack's plan.json carries the same abiFlags/defines and flagsHash.
+  const reg = readJson(path.join(MAIN, 'data/fqbns.json'));
+  const board = reg.fqbns.find((b) => b.slug === spec.slug);
+  if (!board?.corePack?.path) throw new Error(`missing flags plan ${spec.flagsPlan} and no corePack path for ${spec.slug}`);
+  const packPath = path.join(MAIN, board.corePack.path);
+  const d = deserializePack(fs.readFileSync(packPath));
+  if (d.plan?.flagsHash !== spec.expectedFlagsHash) throw new Error(`core pack flagsHash drift for ${spec.slug}: ${d.plan?.flagsHash} != ${spec.expectedFlagsHash}`);
+  return { flags: d.plan.abiFlags || [], defines: d.plan.defines || [], includes: d.plan.includes || [] };
 }
 
 function buildPack(spec, name, version, dir, compile, source) {
@@ -535,7 +722,7 @@ function buildPack(spec, name, version, dir, compile, source) {
   if (objectNames.length !== objects) {
     throw new Error(`object declaration drift for ${name}@${version}: ${objectNames.length} members vs ${objects} built`);
   }
-  const flags = readJson(path.join(MAIN, spec.flagsPlan));
+  const flags = flagsForSpec(spec);
   const plan = {
     schema: 1, kind: 'lib', name, version, family: 'stm32', fqbn: spec.fqbn,
     coreVersion: spec.coreVersion, flagsHash: spec.expectedFlagsHash,
@@ -618,7 +805,7 @@ function buildAll() {
   if (!fs.existsSync(CONFIG)) throw new Error(`missing scratch config ${CONFIG}`);
   const indexByName = libraryIndex();
   const pins = documentedPins();
-  const progressPath = path.join(SCRATCH, 'pack100-progress.json');
+  const progressPath = process.env.PACK100_PROGRESS || path.join(SCRATCH, 'pack100-progress.json');
   const progress = fs.existsSync(progressPath) ? readJson(progressPath) : {};
   const summary = [];
 
@@ -666,6 +853,18 @@ function buildAll() {
         row.reason = rec.reason;
         reportRows.push({ rank: row.rank, name: row.name, status: 'packed', ...rec });
         console.log(`  RESUME  ${row.name}`);
+        continue;
+      }
+      if (process.env.PACK100_SKIP_FAILED === '1' && progress[progressKey] && progress[progressKey].ok === false) {
+        const rec = progress[progressKey];
+        row.status = 'installable-not-packed';
+        row.pack = null;
+        row.reason = rec.reason;
+        const failure = String(rec.reason || '').replace(/^Installed\/pinned library exists but no real pack:\s*/, '').slice(0, 400);
+        row.failure = { stage: 'pack100-stm', message: failure };
+        reportRows.push({ rank: row.rank, name: row.name, status: 'installable-not-packed',
+          version: null, sourceKind: null, reason: row.reason, failure: row.failure });
+        console.log(`  RESUME-FAIL ${row.name}`);
         continue;
       }
       let version = pins.get(row.name);

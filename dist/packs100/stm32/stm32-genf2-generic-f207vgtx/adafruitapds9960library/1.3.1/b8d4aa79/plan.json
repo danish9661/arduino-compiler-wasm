@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "lib",
+  "name": "Adafruit APDS9960 Library",
+  "version": "1.3.1",
+  "family": "stm32",
+  "fqbn": "STMicroelectronics:stm32:GenF2:pnum=GENERIC_F207VGTX",
+  "coreVersion": "2.12.0",
+  "flagsHash": "b8d4aa79fc6686b84e260ec42f4e94344cd411430e382f56259afb1b778c0670",
+  "abiFlags": [
+    "-mcpu=cortex-m3",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32F2xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_GENERIC_F207VGTX",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"GENERIC_F207VGTX\"",
+    "-DVARIANT_H=\"variant_generic.h\"",
+    "-DSTM32F207xx",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "includes": [
+    "include/1",
+    "include/2",
+    "include/3",
+    "include/4",
+    "include/5",
+    "include/6",
+    "include/7",
+    "include/8",
+    "include/9",
+    "include/10",
+    "include/11",
+    "include/12",
+    "include/13",
+    "include/14",
+    "include/15",
+    "include/16",
+    "include/17",
+    "include/18",
+    "include/19",
+    "include/20",
+    "include/21",
+    "include/22",
+    "include/23"
+  ],
+  "source": [
+    "Adafruit_APDS9960.cpp"
+  ],
+  "objects": [
+    "obj/Adafruit APDS9960 Library/Adafruit_APDS9960.cpp.o"
+  ],
+  "artifacts": {
+    "headers": "include/Adafruit APDS9960 Library",
+    "objects": [
+      "obj/Adafruit APDS9960 Library/Adafruit_APDS9960.cpp.o"
+    ]
+  },
+  "steps": [
+    {
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++",
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ]
+    }
+  ],
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for STMicroelectronics:stm32:GenF2:pnum=GENERIC_F207VGTX; headers copied verbatim from the pinned, unmodified library source.",
+    "ABI flags/defines read from GENERIC_F207VGTX core pack plan.json (flagsHash); flagsHash recomputed from the canonical serializer, never hand-added."
+  ]
+}

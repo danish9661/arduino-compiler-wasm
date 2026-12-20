@@ -1,6 +1,6 @@
 # HANDOVER — `arduino-compiler-wasm`
 
-**Date:** 2026-12-10  
+**Date:** 2026-12-20
 **Branch:** `main` (includes the Dec-08 consolidation described in §3 below)  
 **Remote:** `git@github.com:danish9661/arduino-compiler-wasm.git`  
 **Published Site:** <https://danish9661.github.io/arduino-compiler-wasm/>
@@ -20,25 +20,92 @@ This document is the complete technical handover for the next agent or maintaine
 
 ---
 
-## 2. Current Board & Library Coverage (46 FQBNs)
+## 2. Current Board & Library Coverage (68 FQBNs)
 
 Registry: [data/fqbns.json](data/fqbns.json) | Unified catalog: [libraries/index.json](libraries/index.json) | Docs: [docs/DEVICE-MATRIX.md](docs/DEVICE-MATRIX.md)
 
-| Family | Core / SDK (`coreVersion`) | Boards (15 total) |
+| Family | Core / SDK (`coreVersion`) | Boards |
 |---|---|---|
-| **AVR** | Arduino AVR Core `1.8.8` + `avr-libc` | `arduino:avr:uno`, `arduino:avr:nano:cpu=atmega328old`, `arduino:avr:mega:cpu=atmega2560`, `arduino:avr:leonardo` |
-| **RP2040 / RP2350** | `arduino-pico` `6.0.0` (on Pico-SDK) | `rp2040:rp2040:rpipico`, `rp2040:rp2040:rpipicow` (BLE `ipbtstack=ipv4btcble`), `rp2040:rp2040:rpipico2`, `rp2040:rp2040:rpipico2w`, `rp2040:rp2040:rpipico2:arch=riscv` |
-| **STM32** | `Arduino_Core_STM32` `2.12.0` (CMSIS + HAL) | `STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8`, `STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE`, `STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG`, `STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI`, `STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE`, `STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE`, `STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX`, `STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE`, `STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX`, `STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CC`, `STMicroelectronics:stm32:GenF4:pnum=GENERIC_F411RETX`, `STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VGTX`, `STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE`, `STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI`, `STMicroelectronics:stm32:GenF4:pnum=GENERIC_F429ZITX`, `STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX`, `STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CCUX`, `STMicroelectronics:stm32:GenG4:pnum=GENERIC_G474RETX`, `STMicroelectronics:stm32:GenG4:pnum=WEACT_G474CE`, `STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX`, `STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB`, `STMicroelectronics:stm32:GenF1:pnum=BLACKPILL_F103CB`, `STMicroelectronics:stm32:GenF1:pnum=GENERIC_F103CBTX`, `STMicroelectronics:stm32:GenF3:pnum=BLACKPILL_F303CC`, `STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX`, `STMicroelectronics:stm32:Disco:pnum=DISCO_F303VC`, `STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2`, `STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI`, `STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZITX`, `STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZGTX`, `STMicroelectronics:stm32:GenF2:pnum=GENERIC_F207VGTX` |
-| **Renesas Uno R4** | `arduino:renesas_uno` `1.6.0` (RA4M1 + FSP; WiFi board adds ESP32-S3 module libs) | `arduino:renesas_uno:minima`, `arduino:renesas_uno:unor4wifi` |
-| **ESP32** | `arduino-esp32` `3.3.10` (on ESP-IDF) | `esp32:esp32:esp32`, `esp32:esp32:esp32s3`, `esp32:esp32:esp32c3`, `esp32:esp32:esp32c6` |
+| **AVR** | Arduino AVR Core `1.8.8` + `avr-libc` | 4: `arduino:avr:uno`, `arduino:avr:nano:cpu=atmega328old`, `arduino:avr:mega:cpu=atmega2560`, `arduino:avr:leonardo` |
+| **RP2040 / RP2350** | `arduino-pico` `6.0.0` (on Pico-SDK) | 5: `rpipico`, `rpipicow` (BLE `ipbtstack=ipv4btcble`), `rpipico2`, `rpipico2w`, `rpipico2:arch=riscv` |
+| **STM32** | `Arduino_Core_STM32` `2.12.0` (CMSIS + HAL) | 51 boards across F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L4/U5/WB/WL and more; exact FQBNs are in `data/fqbns.json` and [docs/DEVICE-MATRIX.md](docs/DEVICE-MATRIX.md) §1 |
+| **Renesas Uno R4** | `arduino:renesas_uno` `1.6.0` (RA4M1 + FSP; WiFi board adds ESP32-S3 module libs) | 2: `arduino:renesas_uno:minima`, `arduino:renesas_uno:unor4wifi` |
+| **ESP32** | `arduino-esp32` `3.3.10` (on ESP-IDF) | 6: `esp32:esp32:esp32`, `esp32:esp32:esp32s3`, `esp32:esp32:esp32c3`, `esp32:esp32:esp32c6`, `esp32:esp32:esp32h2`, `esp32:esp32:esp32p4` |
 
-- **Canonical library rows:** **4,600** (`46 × 100` in `data/fqbns/<slug>/libraries.json`)
-- **Core-bundled & wireless/HID extension rows:** **570** across ESP32 (including `WiFi`, `BLE`, `USB`, `NimBLE-Arduino`, and all core-bundled IDF libraries), RP2040 (`WiFi`, `BLE`, `KeyboardBLE`, `MouseBLE`, `Keyboard`, `Mouse`, and core-bundled libs), and STM32 (`EEPROM`, `SPI`, `Wire`, `SoftwareSerial`, `IWatchdog`, etc.)
-- **Total packed entries in `libraries/index.json`:** **1,514** (`pack.tar.br` archives with `meta.json`, `plan.json`, `include/**`, `obj/**`)
+- **Canonical library rows:** **6,800** (`68 × 100` in `data/fqbns/<slug>/libraries.json`)
+- **Core-bundled & wireless/HID extension rows:** **570** across ESP32 (four cb661e boards carry the core-bundled IDF libraries plus `WiFi`/`BLE`/`USB`/`NimBLE-Arduino`/`HID`; H2/P4 have 100 canonical rows and no extension rows), RP2040 and STM32, and Renesas Uno R4
+- **Total packed entries in `libraries/index.json`:** **5,202** (canonical packed **4,720** + extension packed rows; all hash-verified pack paths)
+- **Pruned core packs:** all **68** boards have a pruned pack (`packs/test-pruned-coverage.mjs` **889/889 PASS**)
 
 ---
 
 ## 3. Recently Added Features & Fixes (Commit `d74ad036` and preceding `main` commits)
+
+### Dec 13–19, 2026 — 68-board expansion (STM32 ×51, Uno R4 ×2, ESP32-H2/P4)
+
+Registry **22 → 68 FQBNs**; canonical rows **2,200 → 6,800**; canonical packed rows
+**1,552 → 4,720**; extension rows stay **570**; `libraries/index.json` **2,034 → 5,202**
+packed entries; pruned-core coverage **889/889** over 68 boards.
+
+- **STM32 complete (51 boards):** all 51 STM32 FQBNs have core + pruned packs and finalized
+  100-row manifests (canonical packed rows 63–70 per board). New core keys are unique per
+  board (`stm32-f1-<pnum>`, `disco-<pnum>`, etc.) in `web/toolchain.js`,
+  `web/dev-server.mjs`, `web/build-manifests.mjs`, `web/test-pruned-fallback.mjs`,
+  `web/test-stm32-browser.mjs`. `packs/build-pack100-stm.mjs` supports
+  `PACK100_PROGRESS`, `PACK100_SHARED_BUILD`, `PACK100_SKIP_FAILED`, `PACK100_SLUGS`,
+  `PACK100_JOBS` (passes `-j` to `arduino-cli compile` to bound `cc1plus` memory) and
+  missing-harvest cores.
+- **Uno R4 Minima / WiFi:** included in the 68-board registry and unified catalog; WiFi
+  extension rows remain packed (WiFiS3 on WiFi board, not-applicable on Minima).
+- **ESP32-H2 and ESP32-P4 (new RISC-V targets):**
+  - `packs/build-core-esp32.mjs` rewrites the harvested pack/plan (expands `@response`
+    files, strips GCC-only driver flags/operand-bearing `-iprefix` tokens, flattens
+    `qio_qspi/include` → `inc/qio`, records real `g++ -Wl,--Map` link lines, adds
+    `qio_qspi` to lib search dirs, orders `memory.ld` RTC aliases, moves
+    `esprv_int_*` PROVIDEs to the end of rom.ld, restores P4
+    `esprv_intc_int_set_type = 0x4fc005c8`).
+  - P4-specific pack-local LLVM-lld fixes: sets `SHF_ALLOC` on
+    `.exception_vectors_table.text` in `libriscv.a(vectors_clic.S.obj)`, rewrites CLIC
+    entry-0 JAL → AUIPC+JALR with a `CALL_PLT`+`RELAX` relocation pair (per relocation
+    type IDs 17/19/51), patches P4 ELF `e_flags` FP-ABI bits and `--relax` link arg,
+    removes dangling `PROVIDE`s. These are in `packs/build-core-esp32.mjs` and the
+    pack-side surgery scripts in `scratch/agent-scripts/`.
+  - `packs/esp32-{h2,p4}-pack-report.json` + `data/fqbns.json` synced to final core
+    hashes. H2/P4 pruned packs are archive-expanded clumps verified against
+    `prunedFromSha256`: H2 6,850,913 B adds `lnk/libesp_driver_i2c.a`; P4 6,934,461 B
+    adds the 110 sketch-reachable `inc/idf/**` headers (plus its I2C/PM/HAL archives).
+    Both canary and ArduinoJson builds now link from the pruned pack with zero
+    fallback (`pruned=1 full=0 fallback=false`). P4 final core pack is
+    46,277,068 B, sha `15165355fe6b…`; final pruned sha `342bb6a8fa9e…`.
+  - Browser behavior: `web/full-worker.js` gates the `.fini_array` discard shim and
+    `--no-check-sections` to C6/H2/P4, drops `-march=`/`-mabi=` driver tokens. Both H2 and
+    P4 link a real RISC-V ELF in the browser. There is **no harvested image/merge path**
+    for H2/P4 yet, so the worker returns an honest **ELF-only** artifact with a visible
+    note (no fabricated `.bin`).
+- **Pages publication trim & size policy:** `web/pages-unpublished.json` omits the 64
+  non-AVR full core packs from the Pages site; `web/site-size.mjs` measured **958 MB** vs
+  the **1,000 MB** ceiling after policy-tier omissions (U8g2/FastLED/TFT_eSPI/BearSSL/
+  WiFi/lvgl/tail STM32 libs/RP2040 libs/ESP32 libs and AVR U8g2 library-store). Full core
+  packs remain in the repo but are not published to Pages; the browser uses pruned packs
+  with full-pack fallback on the local/dev bench.
+- **Publish workflow + npm package trim:** added `.github/workflows/publish.yml` with
+  release-published and `workflow_dispatch` triggers, jobs `test`, `publish-npm`
+  (NPM_TOKEN + provenance), `publish-gpr` (GitHub Packages, enabled), and
+  `create-release` (tag + release). `package.json` now has `repository`/`homepage`/`bugs`,
+  `prepublishOnly` runs `packs/build-library-index.mjs --check`, and `files` excludes
+  `packs/`, tests, reports and other repo-only data; `npm pack --dry-run` produces a
+  ~11.7 MB tarball (~40 MB unpacked) with only the runtime modules and references.
+- **Verification gate:** `npm run test:engine` 36/36, `packs/test-fqn-libraries.mjs`
+  77,795/77,795, `packs/test-pack100-stm.mjs` 33/33 (51 boards), `packs/test-pack100-esp.mjs`
+  6 boards / 600 rows / 425 packed PASS, `packs/test-named-fixes.mjs` PASS,
+  `packs/test-pruned-coverage.mjs` 889/889, `web/test-esp32-browser.mjs` 39/39
+  (H2/P4 each pruned-only, ELF-only note verified), `web/test-stm32-browser.mjs` 57/57,
+  `web/test-renesas-browser.mjs` 4/4, `web/test-full-ui.mjs` 233/233,
+  `web/test-board-options.mjs` 33/33, `web/test-pruned-fallback.mjs` ALL PASS,
+  `web/test-pruned-only-all.mjs` ALL PASS across all 68 boards in strict mode
+  (no fallback), `web/site-size.mjs` exit 0 (958 MB < 1,000 MB ceiling). Renesas
+  Uno R4 now also emits its `.bin` package (previously ELF-only in the worker
+  despite `packageELF` support).
 
 ### Dec 08, 2026 consolidation (this commit)
 
@@ -238,7 +305,7 @@ Registry **15 → 22 FQBNs**; canonical rows **1500 → 2200**, packed rows
 ### Recommended Thorough Test Plan for the Next Agent
 1. **Run full browser UI & multi-file suites:**
    ```bash
-   node web/test-full-ui.mjs      # checks across all 22 FQBNs
+   node web/test-full-ui.mjs      # checks across all 68 FQBNs
    node web/test-multifile.mjs     # 14/14 multi-tab & diagnostic checks
    node web/test-ble-extension.mjs
    node web/test-pruned-only-all.mjs
@@ -258,7 +325,7 @@ Registry **15 → 22 FQBNs**; canonical rows **1500 → 2200**, packed rows
 6. **Verify `npm pack --dry-run` & TypeScript typecheck:**
    - Run `npm pack --dry-run` and `npx tsc --noEmit` (if `typescript` is installed) against `src/engine/index.d.ts`.
 7. **Verify GitHub Pages workflow & site size:**
-   - Check `.github/workflows/pages.yml` on GitHub Actions to ensure the deployed `site/` stays under the 1,000 MB limit with all 22 boards and 570 extensions.
+   - Check `.github/workflows/pages.yml` on GitHub Actions to ensure the deployed `site/` stays under the 1,000 MB limit with all 68 boards and 570 extension rows (the Pages policy now targets 958 MB < 1,000 MB ceiling).
 
 ---
 

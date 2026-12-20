@@ -81,9 +81,9 @@ python3 eval/m0/l2-matrix.py     # terminal 2; needs Playwright + Google Chrome
 
 | Path | What it holds |
 |---|---|
-| `data/fqbns.json` | 15-FQBN evaluation registry: core-pack paths, bytes, SHA-256, flagsHash, per-FQBN library manifests. No L2/ready claim. |
+| `data/fqbns.json` | 68-FQBN evaluation registry: core-pack paths, bytes, SHA-256, flagsHash, per-FQBN library manifests. No L2/ready claim. |
 | `data/top-100-libraries*.json` | Canonical 100-row library lists (one per family) — names, not downloads. |
-| `data/fqbns/<slug>/libraries.json` | Per-FQBN 100-row manifests: packed / installable-not-packed / not-applicable. 2,200 canonical rows, plus 570 extension rows (all compilable core-bundled libraries across ESP32, RP2040, STM32 and Renesas Uno R4, plus NimBLE-Arduino and ESP32 HID Keyboard) for 2,034 packed entries total. |
+| `data/fqbns/<slug>/libraries.json` | Per-FQBN 100-row manifests: packed / installable-not-packed / not-applicable. 6,800 canonical rows, plus 570 extension rows (all compilable core-bundled libraries across ESP32, RP2040, STM32 and Renesas Uno R4, plus NimBLE-Arduino and ESP32 HID Keyboard) for 5,202 packed catalog entries total. |
 | `dist/packs/` | Immutable, deterministic `pack.tar.br` core and library packs with `meta.json` + `plan.json`. |
 | `eval/m0/verify-results.json`, `eval/m0/VERIFY.md` | 58/58 gate result with every suite, exit code and command. |
 | `eval/m0/browser-matrix.json` | 39/40 cross-board browser build matrix; the ESP32 classic `ssd1306` cell keeps its exact linker stderr. |
@@ -99,6 +99,7 @@ python3 eval/m0/l2-matrix.py     # terminal 2; needs Playwright + Google Chrome
 - [docs/DEVICE-MATRIX.md](docs/DEVICE-MATRIX.md) — FQBNs, build/L2 coverage tables, blockers.
 - [docs/HOSTING-AND-FILES.md](docs/HOSTING-AND-FILES.md) — where every file lives, npm vs CDN/self-hosting, and required HTTP headers.
 - [docs/INDEX.md](docs/INDEX.md) — index of all existing design/evidence documents.
+- `.github/workflows/publish.yml` — npm + GitHub Packages release workflow (runs the test gate and `prepublishOnly` index check); `package.json` ships only the runtime modules (tarball ~11.7 MB).
 
 All evidence was read from real files; no number in these docs was invented or rounded up.
 

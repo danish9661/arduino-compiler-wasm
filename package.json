@@ -23,14 +23,17 @@
     "docs/",
     "data/",
     "libraries/",
-    "packs/",
     "toolchain/",
     "!toolchain/clang-v3/",
     "eval/host-reference/",
     "eval/hash-gate/",
     "README.md",
     "LICENSE",
-    "THIRD_PARTY_NOTICES.md"
+    "THIRD_PARTY_NOTICES.md",
+    "!**/test-*.mjs",
+    "!web/*-REPORT.json",
+    "!web/SITE-SIZE.json",
+    "!web/PUBLISH-DRY-RUN.json"
   ],
   "types": "./src/engine/index.d.ts",
   "exports": {
@@ -72,9 +75,18 @@
     "test:pruned-fallback": "node web/test-pruned-fallback.mjs",
     "test:extensions": "node packs/esp32-extensions.mjs --check",
     "build:index": "node packs/build-library-index.mjs",
-    "build:output": "node scripts/build-output.mjs"
+    "build:output": "node scripts/build-output.mjs",
+    "prepublishOnly": "node packs/build-library-index.mjs --check"
   },
   "engines": {
     "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danish9661/arduino-compiler-wasm.git"
+  },
+  "homepage": "https://danish9661.github.io/arduino-compiler-wasm/",
+  "bugs": {
+    "url": "https://github.com/danish9661/arduino-compiler-wasm/issues"
   }
 }

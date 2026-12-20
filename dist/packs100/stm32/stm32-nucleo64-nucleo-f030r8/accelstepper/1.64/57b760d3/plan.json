@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "kind": "lib",
+  "name": "AccelStepper",
+  "version": "1.64",
+  "family": "stm32",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8",
+  "coreVersion": "2.12.0",
+  "flagsHash": "57b760d3315779e86d2a75b21c56fd0ebb94307dd4896b19343b13916e87f12c",
+  "abiFlags": [
+    "-mcpu=cortex-m0",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32F0xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_NUCLEO_F030R8",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"NUCLEO_F030R8\"",
+    "-DVARIANT_H=\"variant_NUCLEO_F030R8.h\"",
+    "-DSTM32F030x8",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "includes": [
+    "include/1",
+    "include/2",
+    "include/3",
+    "include/4",
+    "include/5",
+    "include/6",
+    "include/7",
+    "include/8",
+    "include/9",
+    "include/10",
+    "include/11",
+    "include/12",
+    "include/13",
+    "include/14",
+    "include/15",
+    "include/16",
+    "include/17",
+    "include/18",
+    "include/19",
+    "include/20",
+    "include/21",
+    "include/22",
+    "include/23"
+  ],
+  "source": [
+    "src/AccelStepper.cpp",
+    "src/MultiStepper.cpp"
+  ],
+  "objects": [
+    "obj/AccelStepper/src/AccelStepper.cpp.o",
+    "obj/AccelStepper/src/MultiStepper.cpp.o"
+  ],
+  "artifacts": {
+    "headers": "include/AccelStepper",
+    "objects": [
+      "obj/AccelStepper/src/AccelStepper.cpp.o",
+      "obj/AccelStepper/src/MultiStepper.cpp.o"
+    ]
+  },
+  "steps": [
+    {
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++",
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ]
+    }
+  ],
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8; headers copied verbatim from the pinned, unmodified library source.",
+    "ABI flags/defines read from NUCLEO_F030R8 core pack plan.json (flagsHash); flagsHash recomputed from the canonical serializer, never hand-added."
+  ]
+}

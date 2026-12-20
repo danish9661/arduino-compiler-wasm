@@ -1156,7 +1156,7 @@ export function makeFullBuilder(ctx) {
               machine: elfBytes.length > 19 ? new DataView(elfBytes.buffer, elfBytes.byteOffset, elfBytes.byteLength).getUint16(18, true) : null,
               bytes: elfBytes.buffer,
             };
-            if (cfg.family === 'avr' || cfg.family === 'stm32' || cfg.family === 'rp2040') {
+            if (cfg.family === 'avr' || cfg.family === 'stm32' || cfg.family === 'rp2040' || cfg.family === 'renesas') {
               const t0 = performance.now();
               try {
                 let pkg;
@@ -1898,12 +1898,13 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
   const linkArgv = [];
   for (let i = 0; i < la.length; i++) {
     const tok = la[i];
-    // -march= is an upstream GCC DRIVER flag: the driver translates it for the
-    // linker. ld.lld parses `-march=X` as `-m arch=X` and rejects it as an
-    // unknown emulation. The -target triple already fixes the RISC-V ISA, so
-    // drop only this driver token — never invent a replacement emulation.
+    // -march=/-mabi= are upstream GCC DRIVER flags: the driver translates
+    // them for the linker. ld.lld parses `-march=X`/`-mabi=X` as `-m X` and
+    // rejects it as an unknown emulation. The -target triple already fixes
+    // the RISC-V ISA/ABI, so drop only these driver tokens — never invent a
+    // replacement emulation.
     if (DRIVER_ONLY.has(tok) || tok.startsWith('-fno-builtin-') || tok.startsWith('-L')
-      || tok === '-o' || tok.startsWith('-march=')) continue;
+      || tok === '-o' || tok.startsWith('-march=') || tok.startsWith('-mabi=')) continue;
     if (tok === '-T') { linkArgv.push('-T', '/lnk/' + la[++i]); continue; }
     if (tok === '{{OBJS}}') { linkArgv.push(...(hasSketch ? [OBJ] : []), ...tuObjects, '/obj/core.a', ...libObjects, ...zipTus.map((_, i) => `/build/zip${i}.o`)); continue; }
     if (tok === '{{LIBS}}') { linkArgv.push(...libs); continue; }
@@ -1915,8 +1916,8 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
   // __init_array_start/__init_array_end bracket (KEEP .init_array), so clang's
   // global constructor actually runs. See web/build-classic-ctor-overlay.mjs
   // and packs/test-esp32-global-ctors.mjs (30/30, static bracket proof).
-  if (cfg.board === 'c6') {
-    // ESP32-C6 compatibility shim, NOT an IDF script. The real arduino-cli GNU
+  if (cfg.board === 'c6' || cfg.board === 'h2' || cfg.board === 'p4') {
+    // ESP32-C6/H2/P4 compatibility shim, NOT an IDF script. The real arduino-cli GNU
     // ld map (evidence: eval/pack100/esp-fini.json) shows every `.fini_array`
     // input discarded by --gc-sections (address 0x0): the harvested IDF
     // sections.ld has no .fini_array placement or KEEP(). ld.lld instead keeps
@@ -1937,6 +1938,12 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     // This is a real lld option, not an invented ABI flag; proven in
     // packs/test-pack100-esp-fini.mjs.
     linkArgv.push('--no-check-sections');
+    // ESP32-P4 only: the CLIC vector table jumps to _panic_handler in RTC RAM
+    // (0x4ff00000) from flash-resident table entries in some layouts; GNU ld
+    // relaxes the out-of-range JAL to an AUIPC+JALR CALL, ld.lld needs the
+    // explicit --relax flag to do the same (else "relocation R_RISCV_JAL out
+    // of range"). Scoped to p4 so other boards' ELFs stay byte-identical.
+    if (cfg.board === 'p4') linkArgv.push('--relax');
   }
   if (cfg.board === 'classic' || cfg.board === 's3') {
     const secBytes = state.files.get('/lnk/sections.ld');

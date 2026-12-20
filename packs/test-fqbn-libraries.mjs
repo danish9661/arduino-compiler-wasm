@@ -27,18 +27,43 @@ const sha256File = (p) => crypto.createHash('sha256').update(fs.readFileSync(p))
 const resolvePack = (p) => (path.isAbsolute(p) ? p : path.resolve(LANE, p));
 
 const EXPECTED_FQBNS = [
-  'arduino:avr:uno', 'arduino:avr:nano:cpu=atmega328old', 'arduino:avr:mega:cpu=atmega2560', 'arduino:avr:leonardo',
-  'rp2040:rp2040:rpipico', 'rp2040:rp2040:rpipicow', 'rp2040:rp2040:rpipico2', 'rp2040:rp2040:rpipico2w', 'rp2040:rp2040:rpipico2:arch=riscv',
-  'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8', 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE',
-  'STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG',
-  'esp32:esp32:esp32', 'esp32:esp32:esp32s3', 'esp32:esp32:esp32c3', 'esp32:esp32:esp32c6',
+  'arduino:avr:uno', 'arduino:avr:nano:cpu=atmega328old',
+  'arduino:avr:mega:cpu=atmega2560', 'arduino:avr:leonardo',
+  'rp2040:rp2040:rpipico', 'rp2040:rp2040:rpipicow',
+  'rp2040:rp2040:rpipico2', 'rp2040:rp2040:rpipico2w',
+  'rp2040:rp2040:rpipico2:arch=riscv', 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8',
+  'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE', 'STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG',
+  'esp32:esp32:esp32', 'esp32:esp32:esp32s3',
+  'esp32:esp32:esp32c3', 'esp32:esp32:esp32c6',
   'arduino:renesas_uno:minima', 'arduino:renesas_uno:unor4wifi',
-  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI',
-  'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE', 'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE',
-  'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX',
+  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI', 'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE',
+  'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE', 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX',
+  'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE', 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX',
+  'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CC', 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F411RETX',
+  'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VGTX', 'STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE',
+  'STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI', 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F429ZITX',
+  'STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX', 'STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CCUX',
+  'STMicroelectronics:stm32:GenG4:pnum=GENERIC_G474RETX', 'STMicroelectronics:stm32:GenG4:pnum=WEACT_G474CE',
+  'STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX', 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB',
+  'STMicroelectronics:stm32:GenF1:pnum=BLACKPILL_F103CB', 'STMicroelectronics:stm32:GenF1:pnum=GENERIC_F103CBTX',
+  'STMicroelectronics:stm32:GenF3:pnum=BLACKPILL_F303CC', 'STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX',
+  'STMicroelectronics:stm32:Disco:pnum=DISCO_F303VC', 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2',
+  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI', 'STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZITX',
+  'STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZGTX', 'STMicroelectronics:stm32:GenF2:pnum=GENERIC_F207VGTX',
+  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F767ZI', 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F413ZH',
+  'STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC', 'STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_G431KB',
+  'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F405RGTX', 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_WB09KE',
+  'STMicroelectronics:stm32:GenWB0:pnum=GENERIC_WB05KZVX', 'STMicroelectronics:stm32:GenG4:pnum=GENERIC_G491RETX',
+  'STMicroelectronics:stm32:GenG4:pnum=GENERIC_G431KBTX', 'STMicroelectronics:stm32:GenF7:pnum=GENERIC_F765IITX',
+  'STMicroelectronics:stm32:GenH7:pnum=GENERIC_H742IITX', 'STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX',
+  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_U575ZI_Q', 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H563ZI',
+  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_L552ZE_Q', 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F756ZG',
+  'STMicroelectronics:stm32:GenF0:pnum=GENERIC_F042F6PX', 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F072RB',
+  'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_G071RB', 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8',
+  'esp32:esp32:esp32h2', 'esp32:esp32:esp32p4',
 ];
 const EXPECTED_ROWS_PER_FQBN = 100;
-const EXPECTED_PACKED = 1552; // canonical packed rows after PACKSPEC repair (WiFi-impostor + zero-object dispositions; see packs/mark-*.mjs)
+const EXPECTED_PACKED = 4720; // canonical packed rows: PACKSPEC dispositions + 51-board STM32 lane + ESP32-H2/P4 (see packs/mark-*.mjs)
 
 /** Read meta.json / plan.json from a real brotli tar pack. */
 function packDocs(p) {

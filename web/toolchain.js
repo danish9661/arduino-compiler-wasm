@@ -115,8 +115,8 @@ export const STM32_SYSROOT = Object.freeze({
 export const STM32_F1 = Object.freeze({
   board: 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8',
   pack: {
-    name: 'stm32-f1',
-    url: assetUrl('/packs/core/stm32-f1/pack.tar.gz'),
+    name: 'stm32-f1-bluepill_f103c8',
+    url: assetUrl('/packs/core/stm32-f1-bluepill_f103c8/pack.tar.gz'),
     bytes: 3373834,
     sha256: '8ed7121555716d366c58aaf44d4ebe19044aa05d8814fb90438f0fc21e0a5422',
     flagsHash: '5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377',

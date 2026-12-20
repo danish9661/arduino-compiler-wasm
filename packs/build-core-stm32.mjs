@@ -78,10 +78,30 @@ const BOARDS = [
   { pnum: 'BLUEPILL_F103CB', fqbn: 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB' },
   { pnum: 'BLACKPILL_F103CB', fqbn: 'STMicroelectronics:stm32:GenF1:pnum=BLACKPILL_F103CB' },
   { pnum: 'GENERIC_F103CBTX', fqbn: 'STMicroelectronics:stm32:GenF1:pnum=GENERIC_F103CBTX' },
+  { pnum: 'GENERIC_H742IITX', fqbn: 'STMicroelectronics:stm32:GenH7:pnum=GENERIC_H742IITX' },
+  { pnum: 'WeActMiniH750VBTX', fqbn: 'STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX' },
+  { pnum: 'GENERIC_G491RETX', fqbn: 'STMicroelectronics:stm32:GenG4:pnum=GENERIC_G491RETX' },
+  { pnum: 'GENERIC_G431KBTX', fqbn: 'STMicroelectronics:stm32:GenG4:pnum=GENERIC_G431KBTX' },
+  { pnum: 'GENERIC_F042F6PX', fqbn: 'STMicroelectronics:stm32:GenF0:pnum=GENERIC_F042F6PX' },
+  { pnum: 'NUCLEO_F072RB', fqbn: 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F072RB' },
+  { pnum: 'NUCLEO_G071RB', fqbn: 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_G071RB' },
+  { pnum: 'NUCLEO_F030R8', fqbn: 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8' },
+  { pnum: 'NUCLEO_F767ZI', fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F767ZI' },
+  { pnum: 'NUCLEO_F413ZH', fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F413ZH' },
+  { pnum: 'NUCLEO_L432KC', fqbn: 'STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC' },
+  { pnum: 'NUCLEO_G431KB', fqbn: 'STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_G431KB' },
+  { pnum: 'GENERIC_F405RGTX', fqbn: 'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F405RGTX' },
+  { pnum: 'NUCLEO_WB09KE', fqbn: 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_WB09KE' },
+  { pnum: 'GENERIC_WB05KZVX', fqbn: 'STMicroelectronics:stm32:GenWB0:pnum=GENERIC_WB05KZVX' },
+  { pnum: 'GENERIC_F765IITX', fqbn: 'STMicroelectronics:stm32:GenF7:pnum=GENERIC_F765IITX' },
+  { pnum: 'NUCLEO_U575ZI_Q', fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_U575ZI_Q' },
+  { pnum: 'NUCLEO_H563ZI', fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H563ZI' },
+  { pnum: 'NUCLEO_L552ZE_Q', fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_L552ZE_Q' },
+  { pnum: 'NUCLEO_F756ZG', fqbn: 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F756ZG' },
 ];
 const ONLY = process.argv.slice(2).map(a => a.toUpperCase());
-for (const p of ONLY) if (!BOARDS.some(b => b.pnum === p)) throw new Error(`unknown board selector: ${p} (expected one of ${BOARDS.map(b => b.pnum).join(', ')})`);
-const SELECTED = ONLY.length ? BOARDS.filter(b => ONLY.includes(b.pnum)) : BOARDS;
+for (const p of ONLY) if (!BOARDS.some(b => b.pnum.toUpperCase() === p)) throw new Error(`unknown board selector: ${p} (expected one of ${BOARDS.map(b => b.pnum).join(', ')})`);
+const SELECTED = ONLY.length ? BOARDS.filter(b => ONLY.includes(b.pnum.toUpperCase())) : BOARDS;
 
 function must(c, m) { if (!c) throw new Error(m); }
 function run(cmd, args, { env = process.env, input } = {}) {

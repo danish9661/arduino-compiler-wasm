@@ -15,7 +15,7 @@ import { deserializePack, serializePack, verifyPackBuffer, planBytes, fileHashes
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const TOOLS = '/home/danish1075/.arduino15/packages/esp32/tools';
-const CHIP = { 'esp32:esp32:esp32': 'esp32', 'esp32:esp32:esp32s3': 'esp32s3', 'esp32:esp32:esp32c3': 'esp32c3', 'esp32:esp32:esp32c6': 'esp32c6' };
+const CHIP = { 'esp32:esp32:esp32': 'esp32', 'esp32:esp32:esp32s3': 'esp32s3', 'esp32:esp32:esp32c3': 'esp32c3', 'esp32:esp32:esp32c6': 'esp32c6', 'esp32:esp32:esp32h2': 'esp32h2', 'esp32:esp32:esp32p4': 'esp32p4' };
 const onlyIdx = process.argv.indexOf('--board');
 const ONLY = onlyIdx >= 0 ? process.argv[onlyIdx + 1] : null;
 

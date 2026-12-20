@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "generator": "packs/build-core-stm32.mjs",
+  "serializer": "packs/pack-format.mjs",
+  "serializerSha256": "da9ceebd7e4f6ad6382c50400644e9d9e06da8372ca06a818c051dc8031bb2c3",
+  "fqbn": "STMicroelectronics:stm32:GenG4:pnum=GENERIC_G491RETX",
+  "board": "GENERIC_G491RETX",
+  "family": "stm32",
+  "core": "STMicroelectronics:stm32@2.12.0",
+  "target": "cortex-m4",
+  "floatAbi": "hard",
+  "mcu": "cortex-m4",
+  "gccMultilib": "thumb/v7e-m+fp/hard",
+  "sourceDateEpoch": "0",
+  "builtAt": "1970-01-01T00:00:00.000Z",
+  "flagsHash": "f3e6b74c9f19ad7404e5a6247af55e4bb56136cad28cf069d41ec6901872a4e3",
+  "packPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenG4-pnum=GENERIC_G491RETX/f3e6b74c9f19/pack.tar.br",
+  "bytes": 2951942,
+  "sha256": "572e19a2bbd96f44a5142fb387a8ec258c3a7ac16445d310622c7404032c1336",
+  "files": 1569,
+  "counts": {
+    "headers": 1368,
+    "coreArchives": 1,
+    "directObjects": 184,
+    "syslibs": 11,
+    "linkerScripts": 3,
+    "steps": 3
+  },
+  "planSteps": [
+    "sketch:clang",
+    "link:ld.lld",
+    "objcopy:llvm-objcopy"
+  ],
+  "planIncludes": 23,
+  "canary": {
+    "kind": "fallback",
+    "ledBuiltin": "PNUM_NOT_DEFINED",
+    "reason": "LED_BUILTIN is PNUM_NOT_DEFINED in variant header"
+  },
+  "verify": {
+    "ok": true,
+    "errors": [],
+    "stats": {
+      "files": 1569,
+      "bytes": 2951942,
+      "flagsHash": "f3e6b74c9f19ad7404e5a6247af55e4bb56136cad28cf069d41ec6901872a4e3"
+    }
+  },
+  "ready": false,
+  "l1Only": true
+}

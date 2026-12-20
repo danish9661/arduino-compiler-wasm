@@ -86,6 +86,20 @@ jobs:
           #   STM32 U8g2 x7 boards, RP2040 lvgl, ESP32 FastLED x4 - Pages-only
           #     omissions for the 7 new boards' packs (Dec-12 add-board batch
           #     pushed the model ~215 MB over; named failures instead of 404s).
+          #   Dec-15 68-board batch: the 51-board STM32 lane + ESP32-H2/P4
+          #     pushed the model past ~1900 MB. Biggest duplicated library
+          #     packs are omitted on Pages only (globs below, mirrored by
+          #     droppedPatterns in web/site-size.mjs): STM32 u8g2/tftespi/
+          #     fastled/arduinobearssl/wifi, RP2040 U8g2/FastLED/
+          #     EnableInterrupt/lvgl, Renesas U8g2/FastLED, ESP32 U8g2/
+          #     FastLED/TFT_eSPI/Adafruit_BNO055 (all boards incl. H2/P4),
+          #     and the AVR U8g2 library-store copy. A second tier (same
+          #     mechanism) omits the largest remaining duplicated library
+          #     packs: STM32 tail libs (GFX/SdFat/IRremote/NeoPixelBus/
+          #     TinyGSM/...), RP2040 IRremote/SdFat/NeoPixelBus/TinyGSM/
+          #     WS2812FX/ThingSpeak, ESP32 TM1637/MQTT/Adafruit sensors.
+          #     Pages builds naming those libraries fail by name; every
+          #     other pack is published.
           # 311 manifest rows reference the real GCC library packs under
           # eval/pack100; they were never published, causing 404s on Pages.
           # Copied BEFORE the trims below so the AVR U8g2 omissions apply.
@@ -124,6 +138,26 @@ jobs:
                  site/packs/main/dist/packs/libs/esp32/esp32-esp32-esp32s3/FastLED \
                  site/packs/main/dist/packs/libs/esp32/esp32-esp32-esp32c3/FastLED \
                  site/packs/main/dist/packs/libs/esp32/esp32-esp32-esp32c6/FastLED
+          # Dec-15 68-board Pages-only glob trims (mirror web/site-size.mjs
+          # droppedPatterns). Unmatched globs are literal paths; rm -f is fine.
+          rm -rf site/packs/main/dist/packs100/stm32/*/u8g2 \
+                 site/packs/main/dist/packs100/stm32/*/tftespi \
+                 site/packs/main/dist/packs100/stm32/*/fastled \
+                 site/packs/main/dist/packs100/stm32/*/arduinobearssl \
+                 site/packs/main/dist/packs100/stm32/*/wifi \
+                 site/packs/main/dist/packs100/stm32/*/{adafruitgfxlibrary,sdfat,irremote,neopixelbusbymakuna,tinygsm,ws2812fx,adafruitgpslibrary,wifiesp,ethernet,arduinoeccx08,arduinohttpclient,websockets,adafruitfonalibrary,wifimanager,accelstepper,arduinomqttclient,adafruitdotstar,adafruitbme680library} \
+                 site/packs/main/dist/pack100/rp2040-*/U8g2 \
+                 site/packs/main/dist/pack100/rp2040-*/FastLED \
+                 site/packs/main/dist/pack100/rp2040-*/EnableInterrupt \
+                 site/packs/main/dist/pack100/rp2040-*/lvgl \
+                 site/packs/main/dist/pack100/rp2040-*/{IRremote,SdFat,NeoPixelBus_by_Makuna,TinyGSM,WS2812FX,ThingSpeak} \
+                 site/packs/main/dist/pack100/arduino-renesas-*/U8g2 \
+                 site/packs/main/dist/pack100/arduino-renesas-*/FastLED \
+                 site/packs/main/dist/packs/libs/esp32/*/U8g2 \
+                 site/packs/main/dist/packs/libs/esp32/*/FastLED \
+                 site/packs/main/dist/packs/libs/esp32/*/TFT_eSPI \
+                 site/packs/main/dist/packs/libs/esp32/*/Adafruit_BNO055 \
+                 site/packs/main/dist/packs/libs/esp32/*/{TM1637,Adafruit_MQTT_Library,Adafruit_BME680_Library,Adafruit_BMP280_Library,Adafruit_BME280_Library,Adafruit_SHT31_Library,Adafruit_LIS3DH,Adafruit_MPU6050,Adafruit_APDS9960_Library}
           find site/packs/main/dist/library-store -name '*.tar.br' -delete 2>/dev/null || true
           cp -R web/assets/esp32/. site/packs/esp32/
           echo '::endgroup::'
@@ -173,6 +207,7 @@ jobs:
           const store = 'dist/library-store';
           if (fs.existsSync(store)) {
             for (const key of fs.readdirSync(store)) {
+              if (key.startsWith('U8g2@')) continue; // AVR U8g2 Pages omission (above)
               const src = path.join(store, key, 'pack.tar.br');
               if (!fs.existsSync(src)) continue;
               const dest = path.join('site/packs/lib', key, 'pack.tar.br');
@@ -197,6 +232,7 @@ jobs:
           const byKey = new Map();
           for (const b of runtime.boards ?? []) for (const p of b.packs ?? []) byKey.set(p.key, p);
           const unpublished = [];
+          const deletedPaths = new Set();
           for (const key of policy.keys ?? []) {
             const p = byKey.get(key);
             if (!p) throw new Error(`pages-unpublished: ${key} is not in board-runtime.json`);
@@ -205,9 +241,20 @@ jobs:
             // under packs/family/ may be referenced by published boards and
             // must never be deleted by this policy step.
             if (p.path.includes('packs/family/')) throw new Error(`pages-unpublished: refusing to drop family layer ${key}`);
-            const dest = path.join('site/packs/main', p.path);
-            if (!fs.existsSync(dest)) throw new Error(`pages-unpublished: expected ${dest}`);
-            fs.rmSync(dest);
+            // Several boards share one core key with distinct pack files
+            // (stm32-f1 x4, disco-f407vg x3): delete every file carrying the
+            // key, but publish one availability entry per key.
+            for (const b of runtime.boards ?? []) {
+              for (const pack of b.packs ?? []) {
+                if (pack.key !== key) continue;
+                if (pack.path.includes('packs/family/')) throw new Error(`pages-unpublished: refusing to drop family layer ${pack.path}`);
+                if (deletedPaths.has(pack.path)) continue;
+                deletedPaths.add(pack.path);
+                const dest = path.join('site/packs/main', pack.path);
+                if (!fs.existsSync(dest)) throw new Error(`pages-unpublished: expected ${dest}`);
+                fs.rmSync(dest);
+              }
+            }
             unpublished.push({ key: p.key, fqbn: p.fqbn, bytes: p.bytes, sha256: p.sha256, reason: policy.reason });
           }
           fs.writeFileSync('site/pack-availability.json', JSON.stringify({

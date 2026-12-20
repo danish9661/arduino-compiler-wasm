@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "lib",
+  "name": "Adafruit ILI9341",
+  "version": "1.6.4",
+  "family": "stm32",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F413ZH",
+  "coreVersion": "2.12.0",
+  "flagsHash": "3683fd97a773a230ce1fc18b4c36f76faaec1844b24b613e725708b6f78464e7",
+  "abiFlags": [
+    "-mcpu=cortex-m4",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32F4xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_NUCLEO_F413ZH",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"NUCLEO_F413ZH\"",
+    "-DVARIANT_H=\"variant_NUCLEO_F413ZH.h\"",
+    "-DSTM32F413xx",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "includes": [
+    "include/1",
+    "include/2",
+    "include/3",
+    "include/4",
+    "include/5",
+    "include/6",
+    "include/7",
+    "include/8",
+    "include/9",
+    "include/10",
+    "include/11",
+    "include/12",
+    "include/13",
+    "include/14",
+    "include/15",
+    "include/16",
+    "include/17",
+    "include/18",
+    "include/19",
+    "include/20",
+    "include/21",
+    "include/22",
+    "include/23"
+  ],
+  "source": [
+    "Adafruit_ILI9341.cpp"
+  ],
+  "objects": [
+    "obj/Adafruit ILI9341/Adafruit_ILI9341.cpp.o"
+  ],
+  "artifacts": {
+    "headers": "include/Adafruit ILI9341",
+    "objects": [
+      "obj/Adafruit ILI9341/Adafruit_ILI9341.cpp.o"
+    ]
+  },
+  "steps": [
+    {
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++",
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ]
+    }
+  ],
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F413ZH; headers copied verbatim from the pinned, unmodified library source.",
+    "ABI flags/defines read from NUCLEO_F413ZH core pack plan.json (flagsHash); flagsHash recomputed from the canonical serializer, never hand-added."
+  ]
+}

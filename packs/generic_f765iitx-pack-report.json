@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "generator": "packs/build-core-stm32.mjs",
+  "serializer": "packs/pack-format.mjs",
+  "serializerSha256": "da9ceebd7e4f6ad6382c50400644e9d9e06da8372ca06a818c051dc8031bb2c3",
+  "fqbn": "STMicroelectronics:stm32:GenF7:pnum=GENERIC_F765IITX",
+  "board": "GENERIC_F765IITX",
+  "family": "stm32",
+  "core": "STMicroelectronics:stm32@2.12.0",
+  "target": "cortex-m7",
+  "floatAbi": "hard",
+  "mcu": "cortex-m7",
+  "gccMultilib": "thumb/v7e-m+fp/hard",
+  "sourceDateEpoch": "0",
+  "builtAt": "1970-01-01T00:00:00.000Z",
+  "flagsHash": "87e9c45a64b814c62a4cc7ac497912521828ea5926539c2c6036d147632f5646",
+  "packPath": "dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF7-pnum=GENERIC_F765IITX/87e9c45a64b8/pack.tar.br",
+  "bytes": 2945642,
+  "sha256": "831b4bf7b7dadb4763afd6f00d737b67a624eb02301d44c0008d9999e896f42b",
+  "files": 1583,
+  "counts": {
+    "headers": 1382,
+    "coreArchives": 1,
+    "directObjects": 184,
+    "syslibs": 11,
+    "linkerScripts": 3,
+    "steps": 3
+  },
+  "planSteps": [
+    "sketch:clang",
+    "link:ld.lld",
+    "objcopy:llvm-objcopy"
+  ],
+  "planIncludes": 23,
+  "canary": {
+    "kind": "fallback",
+    "ledBuiltin": "PNUM_NOT_DEFINED",
+    "reason": "LED_BUILTIN is PNUM_NOT_DEFINED in variant header"
+  },
+  "verify": {
+    "ok": true,
+    "errors": [],
+    "stats": {
+      "files": 1583,
+      "bytes": 2945642,
+      "flagsHash": "87e9c45a64b814c62a4cc7ac497912521828ea5926539c2c6036d147632f5646"
+    }
+  },
+  "ready": false,
+  "l1Only": true
+}

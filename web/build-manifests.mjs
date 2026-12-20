@@ -97,11 +97,16 @@ function addPack(file, kind, key, fqbnOverride) {
 // board needs its own key (the old single `stm32-f1` key silently collided for
 // Nucleo-64/144 packs and made the pruned pack land on the wrong board).
 function coreKeyForDir(dir) {
-  if (dir.startsWith('STMicroelectronics-stm32-GenF1')) return 'stm32-f1';
+  // GenF1/Disco keys must be unique per board: several boards share the
+  // family (F103C8/CB x4, Disco x3) and a shared key collides in pack-files
+  // and at the published /packs/core/<key>/ route.
+  const genf1 = /GenF1-pnum=([A-Za-z0-9_]+)/.exec(dir);
+  if (genf1) return `stm32-f1-${genf1[1].toLowerCase()}`;
   if (dir.endsWith('NUCLEO_F411RE')) return 'stm32-f411';
   if (dir.endsWith('NUCLEO_F401RE')) return 'stm32-f401re';
   if (dir.endsWith('NUCLEO_F429ZI')) return 'stm32-f429zi';
-  if (dir.startsWith('STMicroelectronics-stm32-Disco-')) return 'disco-f407vg';
+  const discop = /Disco-pnum=([A-Za-z0-9_]+)/.exec(dir);
+  if (discop) return `disco-${discop[1].toLowerCase()}`;
   const genf4 = /GenF4-pnum=([A-Za-z0-9_]+)/.exec(dir);
   if (genf4) return `stm32-${genf4[1].toLowerCase()}`;
   if (dir.startsWith('arduino-avr-')) {
@@ -127,7 +132,8 @@ for (const f of coreFiles.filter((f) => f.includes('/esp32/'))) {
   const flags = parts[parts.length - 2].slice(0, 12);
   // Only the cb661e variant has the GCC-only flags removed from its plan
   // (see web/toolchain.js / ESP32-BROWSER.md); the 5f781b variant is not used.
-  if (flags === 'cb661e7bf54c' && board) {
+  // h2/p4 packs (build-core-esp32.mjs) carry their own flagsHash dirs.
+  if ((flags === 'cb661e7bf54c' || board === 'esp32h2' || board === 'esp32p4') && board) {
     addPack(f, 'core', `esp32-${board}`, `esp32:esp32:${board}`);
   }
 }
@@ -297,6 +303,26 @@ const STM = [
   ['STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZITX', 'STM32H745 Generic', 'generic-h745zitx', 'stm32', 'stm32-canary'],
   ['STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZGTX', 'STM32H745 Generic ZG', 'generic-h745zgtx', 'stm32', 'stm32-canary'],
   ['STMicroelectronics:stm32:GenF2:pnum=GENERIC_F207VGTX', 'STM32F207 Generic', 'generic-f207vgtx', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F767ZI', 'STM32F767ZI Nucleo-144', 'nucleo-f767zi', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F413ZH', 'STM32F413ZH Nucleo-144', 'nucleo-f413zh', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC', 'STM32L432KC Nucleo-32', 'nucleo-l432kc', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_G431KB', 'STM32G431KB Nucleo-32', 'nucleo-g431kb', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:GenF4:pnum=GENERIC_F405RGTX', 'STM32F405 Generic', 'generic-f405rgtx', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_WB09KE', 'STM32WB09KE Nucleo-64', 'nucleo-wb09ke', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:GenWB0:pnum=GENERIC_WB05KZVX', 'STM32WB05 Generic', 'generic-wb05kzvx', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:GenG4:pnum=GENERIC_G491RETX', 'STM32G491 Generic', 'generic-g491retx', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:GenG4:pnum=GENERIC_G431KBTX', 'STM32G431 Generic', 'generic-g431kbtx', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:GenF7:pnum=GENERIC_F765IITX', 'STM32F765 Generic', 'generic-f765iitx', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:GenH7:pnum=GENERIC_H742IITX', 'STM32H742 Generic', 'generic-h742iitx', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX', 'STM32H750VB WeAct Mini', 'weactminih750vbtx', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_U575ZI_Q', 'STM32U575ZI Nucleo-144', 'nucleo-u575zi-q', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H563ZI', 'STM32H563ZI Nucleo-144', 'nucleo-h563zi', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_L552ZE_Q', 'STM32L552ZE Nucleo-144', 'nucleo-l552ze-q', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F756ZG', 'STM32F756ZG Nucleo-144', 'nucleo-f756zg', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:GenF0:pnum=GENERIC_F042F6PX', 'STM32F042 Generic (CANtact)', 'generic-f042f6px', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F072RB', 'STM32F072 Nucleo-64', 'nucleo-f072rb', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_G071RB', 'STM32G071 Nucleo-64', 'nucleo-g071rb', 'stm32', 'stm32-canary'],
+  ['STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8', 'STM32F030 Nucleo-64', 'nucleo-f030r8', 'stm32', 'stm32-canary'],
 ];
 const RENESAS = [
   ['arduino:renesas_uno:minima', 'Arduino Uno R4 Minima', 'minima', 'generic-renesas', 'renesas-blink'],
@@ -307,6 +333,8 @@ const ESP = [
   ['esp32:esp32:esp32c3', 'ESP32-C3 (RISC-V)', 'c3', 'esp32c3', 'esp32-canary'],
   ['esp32:esp32:esp32s3', 'ESP32-S3 (Xtensa)', 's3', 'esp32-s3', 'esp32-canary'],
   ['esp32:esp32:esp32c6', 'ESP32-C6 (RISC-V)', 'c6', 'esp32-c6', 'esp32-canary'],
+  ['esp32:esp32:esp32h2', 'ESP32-H2 (RISC-V)', 'h2', 'esp32-h2', 'esp32-canary'],
+  ['esp32:esp32:esp32p4', 'ESP32-P4 (RISC-V)', 'p4', 'esp32-p4', 'esp32-canary'],
 ];
 
 const ESP_ASSETS = (() => {
@@ -318,7 +346,7 @@ const ESP_ASSETS = (() => {
   return JSON.parse(m[1].replace(/assetUrl\("([^"]*)"\)/g, '"$1"'));
 })();
 function espAssets(board) {
-  const riscv = board === 'c3' || board === 'c6';
+  const riscv = board === 'c3' || board === 'c6' || board === 'h2' || board === 'p4';
   const out = [{ key: riscv ? 'rv32-sysroot' : 'x32-sysroot', ...ESP_ASSETS[riscv ? 'rv32-sysroot' : 'x32-sysroot'] }];
   // Board-specific lld overlays and the LEDC (PWM) overlay are part of the
   // shipped building blocks; a regenerated overlay must keep them or PWM builds

@@ -23,7 +23,7 @@ const USER_DIR = path.join(ROOT, 'scratch');
 const LIB_DIR = path.join(USER_DIR, 'libraries');
 const LEDGER_DIR = path.join(USER_DIR, 'ledger');
 const CORE_ROOT = '/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10';
-const SLUGS = ['esp32-esp32-esp32', 'esp32-esp32-esp32s3', 'esp32-esp32-esp32c3', 'esp32-esp32-esp32c6'];
+const SLUGS = ['esp32-esp32-esp32', 'esp32-esp32-esp32s3', 'esp32-esp32-esp32c3', 'esp32-esp32-esp32c6', 'esp32-esp32-esp32h2', 'esp32-esp32-esp32p4'];
 // Core-bundled library dependency closure per board/library. Only the classic
 // Bluedroid BLE build compiles Preferences (NVS persistence in BLE2902.cpp);
 // the NimBLE boards do not, so they carry no extra dependency.
@@ -32,6 +32,8 @@ const BUNDLED_DEPS = {
   'esp32-esp32-esp32s3': { WiFi: ['Network'] },
   'esp32-esp32-esp32c3': { WiFi: ['Network'] },
   'esp32-esp32-esp32c6': { WiFi: ['Network'] },
+  'esp32-esp32-esp32h2': {},
+  'esp32-esp32-esp32p4': {},
 };
 const CLICK_ENV = { ...process.env, ARDUINO_DIRECTORIES_USER: USER_DIR };
 
@@ -44,6 +46,7 @@ function args() {
     const a = process.argv[i + 2];
     if (a === '--install') o.mode = 'install';
     else if (a === '--build') o.mode = 'build';
+    else if (a === '--finalize') o.mode = 'finalize';
     else if (a === '--slug') o.slug = process.argv[++i + 2];
     else if (a === '--shard') {
       const m = /^(\d+)\/(\d+)$/.exec(process.argv[++i + 2] || '');
@@ -56,7 +59,7 @@ function args() {
   return o;
 }
 const opts = args();
-if (!opts.mode || (opts.mode === 'build' && !SLUGS.includes(opts.slug))) throw new Error('mode --install or --build --slug <one of ' + SLUGS.join(', ') + '>');
+if (!opts.mode || ((opts.mode === 'build' || opts.mode === 'finalize') && !SLUGS.includes(opts.slug))) throw new Error('mode --install, --build/--finalize --slug <one of ' + SLUGS.join(', ') + '>');
 fs.mkdirSync(LEDGER_DIR, { recursive: true });
 
 function manifest(slug) {
@@ -140,6 +143,161 @@ if (opts.mode === 'install') {
   process.exit(0);
 }
 
+// ---------- finalizer: canonical manifest + eval report ----------------------
+// Reads the rebuilt manifest (or a skelton manifest for a new board) plus every
+// resumable shard ledger for the slug, re-opens and re-verifies each packed
+// row's real pack file, writes data/fqbns/<slug>/libraries.json and
+// eval/pack100/<slug>.json, and updates the board's registry counts. Never
+// edits pack bytes or invents hashes; a missing ledger result stays a named
+// installable-not-packed failure.
+if (opts.mode === 'finalize') {
+  const slug = opts.slug;
+  const mf = manifest(slug);
+  const flagsHash = mf.coreFlagsHash;
+  const ledgers = fs.readdirSync(LEDGER_DIR)
+    .filter((f) => f.startsWith(`${slug}.shard`) && f.endsWith('.json'))
+    .sort();
+  const ledgerByName = {};
+  for (const f of ledgers) {
+    const j = readJSON(path.join(LEDGER_DIR, f), { entries: {} });
+    for (const [name, e] of Object.entries(j.entries || {})) {
+      if (!ledgerByName[name] || e.status === 'packed' || ledgerByName[name].status !== 'packed') {
+        if (ledgerByName[name]?.status === 'packed' && e.status !== 'packed') continue;
+        ledgerByName[name] = e;
+      }
+    }
+  }
+  const rows = [];
+  for (const original of mf.rows) {
+    const row = { ...original };
+    if (row.status === 'not-applicable-to-family') {
+      row.pack = null;
+      rows.push(row);
+      continue;
+    }
+    if (row.status === 'packed' && row.pack) {
+      // Already-collected family manifest (old ESP32 boards): keep the row,
+      // but verify the referenced pack still exists.
+      const abs = path.resolve(ROOT, row.pack.repoPath || row.pack.path);
+      if (!fs.existsSync(abs)) throw new Error(`${slug}/${row.name}: packed row references missing file ${abs}`);
+      rows.push(row);
+      continue;
+    }
+    const e = ledgerByName[row.name];
+    const expectedVersion = row.evidence?.version || null;
+    if (!e || e.status !== 'packed') {
+      const reason = e?.reason
+        || `installed ${row.name}@${expectedVersion ?? 'unknown'} but no canary result was recorded for ${mf.fqbn}`;
+      row.status = 'installable-not-packed';
+      row.pack = null;
+      row.reason = reason;
+      rows.push(row);
+      continue;
+    }
+    const repoPath = e.repoPath;
+    const abs = path.resolve(ROOT, repoPath);
+    if (!fs.existsSync(abs)) throw new Error(`${slug}/${row.name}: ledger pack missing at ${abs}`);
+    const buf = fs.readFileSync(abs);
+    if (buf.length !== e.bytes) throw new Error(`${slug}/${row.name}: pack bytes drift`);
+    if (sha256(buf) !== e.sha256) throw new Error(`${slug}/${row.name}: pack sha256 drift`);
+    const v = verifyPackBuffer(buf, { expectedFlagsHash: flagsHash });
+    if (!v.ok) throw new Error(`${slug}/${row.name}: pack verification failed: ${v.errors.join('; ')}`);
+    const d = deserializePack(buf);
+    const version = d.meta.version;
+    if (d.meta.name !== row.name || d.meta.fqbn !== mf.fqbn || d.meta.flagsHash !== flagsHash)
+      throw new Error(`${slug}/${row.name}: embedded pack identity mismatch`);
+    const sourceFiles = {};
+    for (const k of Object.keys(d.files).filter((k) => k.startsWith(`include/${row.name}/`)).sort()) {
+      sourceFiles[k] = sha256(d.files[k]);
+    }
+    const sourceSha256 = sha256(canonicalJSON(sourceFiles));
+    if (sourceSha256 !== e.sourceSha256)
+      throw new Error(`${slug}/${row.name}: sourceSha256 mismatch (${sourceSha256} vs ${e.sourceSha256})`);
+    const objects = Object.keys(d.files).filter((k) => k.startsWith('obj/') && k.endsWith('.o')).length;
+    row.status = 'packed';
+    row.pack = {
+      path: repoPath,
+      repoPath,
+      sha256: e.sha256,
+      bytes: e.bytes,
+      version,
+      flagsHash,
+      verified: true,
+      fqbn: mf.fqbn,
+      coreVersion: mf.coreVersion,
+      sourceSha256,
+      sourceFiles,
+      objects: e.objects ?? objects,
+      header: e.header,
+    };
+    row.reason = e.reason || `real arduino-cli GCC canary pack built from unmodified ${row.name}@${version} for ${mf.fqbn}`;
+    rows.push(row);
+  }
+  const statuses = ['packed', 'installable-not-packed', 'not-applicable-to-family'];
+  const counts = { packed: 0, 'installable-not-packed': 0, 'not-applicable-to-family': 0 };
+  for (const r of rows) counts[r.status]++;
+  const extensions = mf.extensions ?? [];
+  const extensionCounts = { packed: 0, 'installable-not-packed': 0, 'not-applicable-to-family': 0 };
+  for (const r of extensions) extensionCounts[r.status]++;
+  const outManifest = {
+    ...mf,
+    schema: 1,
+    fqbn: mf.fqbn,
+    family: 'esp32',
+    board: mf.board,
+    count: 100,
+    generatedAt: new Date().toISOString(),
+    source: 'read-only main data/fqbns/<slug>/libraries.json (canonical names/order and pinned versions) + real verified packs built in this worktree',
+    canonicalManifest: 'data/top-100-libraries.json',
+    fqbnRegistry: 'data/fqbns.json',
+    coreVersion: mf.coreVersion,
+    coreFlagsHash: flagsHash,
+    statuses,
+    counts,
+    note: 'Evaluation manifest only. packed rows were re-read and verified from real files in this worktree. No runtime/browser/L2/ready claim.',
+    rows,
+    extensions,
+    extensionCount: extensions.length,
+    extensionCounts,
+  };
+  writeJSON(path.join(ROOT, 'data/fqbns', slug, 'libraries.json'), outManifest);
+
+  const reportRows = rows.map((row) => {
+    if (row.status === 'packed' && row.pack) {
+      return { rank: row.rank, name: row.name, status: 'packed', reason: row.reason,
+        version: row.pack.version, bytes: row.pack.bytes, sha256: row.pack.sha256,
+        flagsHash: row.pack.flagsHash, sourceSha256: row.pack.sourceSha256, repoPath: row.pack.repoPath };
+    }
+    return { rank: row.rank, name: row.name, status: row.status, reason: row.reason,
+      version: null, bytes: null, sha256: null, flagsHash: null, sourceSha256: null, repoPath: null };
+  });
+  const packedBytes = reportRows.filter((r) => r.status === 'packed').reduce((a, r) => a + r.bytes, 0);
+  const report = {
+    schema: 1, slug, fqbn: mf.fqbn, coreFlagsHash: flagsHash,
+    note: 'Evaluation only. Every hash/byte count below is recomputed from a real pack file; no fabricated hashes; no L2/ready claim.',
+    counts, packedBytes, rows: reportRows,
+    failures: reportRows.filter((r) => r.status === 'installable-not-packed')
+      .map((r) => ({ rank: r.rank, name: r.name, reason: r.reason })),
+  };
+  writeJSON(path.join(ROOT, 'eval/pack100', `${slug}.json`), report);
+
+  // Update this board's per-board counters in the registry (aggregate totals
+  // are recomputed separately after all lanes finish).
+  const regPath = path.join(MAIN_ROOT, 'data/fqbns.json');
+  if (fs.existsSync(regPath)) {
+    const reg = readJSON(regPath, null);
+    const board = reg?.fqbns?.find((b) => b.slug === slug);
+    if (board) {
+      board.libraryManifestCounts = counts;
+      board.libraryManifestExtensionCounts = extensionCounts;
+      board.libraryManifestTotalRows = rows.length + extensions.length;
+      writeJSON(regPath, reg);
+    }
+  }
+  console.log(`${slug}: finalized rows=${rows.length} packed=${counts.packed} not-packed=${counts['installable-not-packed']} na=${counts['not-applicable-to-family']} ext=${extensions.length} bytes=${packedBytes} ledgers=${ledgers.length}`);
+  process.exit(0);
+}
+
 // ---------- phase 2: real canary builds + packs ------------------------------
 const slug = opts.slug;
 const mf = manifest(slug);
@@ -195,23 +353,30 @@ for (const row of rows) {
   ])].slice(0, 8);
   if (!headerCandidates.length) { fail(`no C/C++ header found in ${sourceDir}; no canary possible`, { version }); continue; }
 
-  const canaryDir = path.join(USER_DIR, 'canary', slug, libSlug);
-  fs.rmSync(canaryDir, { recursive: true, force: true });
-  fs.mkdirSync(canaryDir, { recursive: true });
-  const workDir = path.join(USER_DIR, 'build', slug, libSlug);
-  fs.rmSync(workDir, { recursive: true, force: true });
-  fs.mkdirSync(workDir, { recursive: true });
+  const shared = process.env.PACK100_SHARED_BUILD === '1';
+  const canaryDir = path.join(USER_DIR, 'canary', slug, shared ? 'canary' : libSlug);
+  if (!shared) {
+    fs.rmSync(canaryDir, { recursive: true, force: true });
+    fs.mkdirSync(canaryDir, { recursive: true });
+  } else fs.mkdirSync(canaryDir, { recursive: true });
+  const workDir = path.join(USER_DIR, 'build', slug, shared ? 'canary' : libSlug);
+  if (!shared) {
+    fs.rmSync(workDir, { recursive: true, force: true });
+    fs.mkdirSync(workDir, { recursive: true });
+  } else fs.mkdirSync(workDir, { recursive: true });
   let built = null, lastError = '';
   for (let hi = 0; hi < headerCandidates.length; hi++) {
     const header = headerCandidates[hi];
-    const sketch = path.join(canaryDir, `${libSlug}.ino`);
+    const sketch = path.join(canaryDir, `${shared ? 'canary' : libSlug}.ino`);
     fs.writeFileSync(sketch, `#include <${header}>\nvoid setup() {}\nvoid loop() {}\n`);
     const r = spawnSync(CLI, ['compile', '-b', mf.fqbn, sketch, '--build-path', workDir, '--warnings', 'none'],
       { encoding: 'utf8', env: CLICK_ENV, timeout: 420000 });
     if (r.status === 0) { built = { header, sketch, workDir }; break; }
     lastError = tail(r, 4);
-    fs.rmSync(workDir, { recursive: true, force: true });
-    fs.mkdirSync(workDir, { recursive: true });
+    if (!shared) {
+      fs.rmSync(workDir, { recursive: true, force: true });
+      fs.mkdirSync(workDir, { recursive: true });
+    }
   }
   if (!built) {
     fail(`installed ${name}@${version} but no canary header compiled for ${mf.fqbn} (${headerCandidates.join(', ')}): ${lastError.slice(0, 400)}`, { version, headers: headerCandidates });

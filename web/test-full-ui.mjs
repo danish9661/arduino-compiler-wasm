@@ -91,6 +91,26 @@ const demoNeedles = {
   'rp2040:rp2040:rpipico2:arch=riscv': 'LED_BUILTIN',
   'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8': 'F1SWEEP_TICK',
   'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE': 'NUCLEO_F411RE',
+  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F767ZI': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F413ZH': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_G431KB': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F405RGTX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_WB09KE': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenWB0:pnum=GENERIC_WB05KZVX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenG4:pnum=GENERIC_G491RETX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenG4:pnum=GENERIC_G431KBTX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF7:pnum=GENERIC_F765IITX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenH7:pnum=GENERIC_H742IITX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_U575ZI_Q': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H563ZI': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_L552ZE_Q': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F756ZG': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:GenF0:pnum=GENERIC_F042F6PX': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F072RB': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_G071RB': 'BLINK_INTERVAL_MS',
+  'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8': 'BLINK_INTERVAL_MS',
   'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE': 'BLINK_INTERVAL_MS',
   'STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX': 'BLINK_INTERVAL_MS',
   'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CC': 'BLINK_INTERVAL_MS',
@@ -126,6 +146,8 @@ const demoNeedles = {
   'esp32:esp32:esp32s3': 'M0_ESP32_CANARY',
   'esp32:esp32:esp32c3': 'M0_ESP32_CANARY',
   'esp32:esp32:esp32c6': 'M0_ESP32_CANARY',
+  'esp32:esp32:esp32h2': 'M0_ESP32_CANARY',
+  'esp32:esp32:esp32p4': 'M0_ESP32_CANARY',
 };
 
 const server = spawn(process.execPath, [path.join(WEB, 'dev-server.mjs'), '--port', String(PORT)], {
@@ -146,8 +168,8 @@ try {
   check('dev server healthy with reference toolchain', health.ok, `clang-v3 sha=${health.toolchain.files['clang.wasm'].sha256.slice(0, 12)}…`);
 
   const served = await (await fetch(BASE + 'fqbns.json')).json();
-  check('registry served from read-only main', served.fqbnCount === 46 && served.totalLibraryRows === 4600
-    && served.totalPackedRows === 1552 // canonical packed after PACKSPEC + new-board lanes
+  check('registry served from read-only main', served.fqbnCount === 68 && served.totalLibraryRows === 6800
+    && served.totalPackedRows === 4720 // canonical packed: 68 boards after STM32-51 + ESP32-H2/P4 lanes
     && served.fqbns.length === registry.fqbns.length,
     `${served.fqbnCount} FQBNs · ${served.totalLibraryRows} library rows · ${served.totalPackedRows} packed`);
 
@@ -162,7 +184,7 @@ try {
 
   const options = await page.locator('#fqbn option').allTextContents();
   const values = await page.locator('#fqbn option').evaluateAll((els) => els.map((e) => e.value));
-  check('FQBN dropdown has all 46 verified FQBNs', options.length === 46
+  check('FQBN dropdown has all 68 verified FQBNs', options.length === 68
     && values.slice().sort().join('|') === registry.fqbns.map((b) => b.fqbn).sort().join('|'),
     `${values.length} options, no invented FQBN`);
   check('honesty banner present (no L2 / no ready)',
