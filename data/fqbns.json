@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-16T02:13:35.780Z",
+  "generatedAt": "2026-12-20T06:30:48.495Z",
   "source": "Read-only main: data/top-100-libraries*.json, dist/packs (cores + library stores), eval/m0, docs. Every hash/byte count is recomputed from a real file; no pack is fabricated.",
   "note": "Evaluation registry only. No L2/ready claim. Browser downloads only the packs selected for the board the user picks; a 100-row manifest is not a 100-pack download.",
   "canonicalLibraryManifest": "data/top-100-libraries.json",
   "canonicalLibraryCount": 100,
-  "fqbnCount": 68,
-  "totalLibraryRows": 6800,
-  "totalPackedRows": 4720,
+  "fqbnCount": 70,
+  "totalLibraryRows": 7000,
+  "totalPackedRows": 4860,
   "fqbns": [
     {
       "fqbn": "arduino:avr:uno",
@@ -2273,6 +2273,72 @@
         "not-applicable-to-family": 17
       },
       "libraryFlagsHash": "ecc4a5f6f5e3d8a9830a9c95309e125a20cb4532ef1cd72d64c89f14c6fb23f4",
+      "libraryManifestTotalRows": 100,
+      "libraryManifestExtensionCounts": {
+        "packed": 0,
+        "installable-not-packed": 0,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c5",
+      "slug": "esp32-esp32-esp32c5",
+      "family": "esp32",
+      "board": "ESP32C5 (RISC-V)",
+      "coreVersion": "3.3.10",
+      "noCorePackReason": null,
+      "support": {
+        "firmwareSupported": true,
+        "simulatorSupported": null,
+        "evidence": "packs/esp32-c5-pack-report.json"
+      },
+      "corePack": {
+        "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c5/dab77c7e74fe/pack.tar.br",
+        "repoPath": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c5/dab77c7e74fe/pack.tar.br",
+        "bytes": 44011408,
+        "sha256": "46a76d4b5136420109054e2aaaf56ae394f70c4fd5cb48ea121c7e89d85a3e55",
+        "flagsHash": "dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f"
+      },
+      "libraryManifest": "data/fqbns/esp32-esp32-esp32c5/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 71,
+        "installable-not-packed": 12,
+        "not-applicable-to-family": 17
+      },
+      "libraryFlagsHash": "dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f",
+      "libraryManifestTotalRows": 100,
+      "libraryManifestExtensionCounts": {
+        "packed": 0,
+        "installable-not-packed": 0,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s31",
+      "slug": "esp32-esp32-esp32s31",
+      "family": "esp32",
+      "board": "ESP32S31 (RISC-V)",
+      "coreVersion": "4.0.0",
+      "noCorePackReason": null,
+      "support": {
+        "firmwareSupported": true,
+        "simulatorSupported": null,
+        "evidence": "packs/esp32-s31-pack-report.json"
+      },
+      "corePack": {
+        "path": "dist/packs/cores/esp32/4.0.0/esp32-esp32-esp32s31/c922a3726d0b/pack.tar.br",
+        "repoPath": "dist/packs/cores/esp32/4.0.0/esp32-esp32-esp32s31/c922a3726d0b/pack.tar.br",
+        "bytes": 57368213,
+        "sha256": "a282e865c709a72050942505687f49045d1a4062aef5f9d839c1ba240c83c0ac",
+        "flagsHash": "c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0"
+      },
+      "libraryManifest": "data/fqbns/esp32-esp32-esp32s31/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 69,
+        "installable-not-packed": 14,
+        "not-applicable-to-family": 17
+      },
+      "libraryFlagsHash": "c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0",
       "libraryManifestTotalRows": 100,
       "libraryManifestExtensionCounts": {
         "packed": 0,

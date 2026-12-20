@@ -133,7 +133,8 @@ for (const f of coreFiles.filter((f) => f.includes('/esp32/'))) {
   // Only the cb661e variant has the GCC-only flags removed from its plan
   // (see web/toolchain.js / ESP32-BROWSER.md); the 5f781b variant is not used.
   // h2/p4 packs (build-core-esp32.mjs) carry their own flagsHash dirs.
-  if ((flags === 'cb661e7bf54c' || board === 'esp32h2' || board === 'esp32p4') && board) {
+  if ((flags === 'cb661e7bf54c' || board === 'esp32h2' || board === 'esp32p4'
+    || board === 'esp32c5' || board === 'esp32s31') && board) {
     addPack(f, 'core', `esp32-${board}`, `esp32:esp32:${board}`);
   }
 }
@@ -335,6 +336,8 @@ const ESP = [
   ['esp32:esp32:esp32c6', 'ESP32-C6 (RISC-V)', 'c6', 'esp32-c6', 'esp32-canary'],
   ['esp32:esp32:esp32h2', 'ESP32-H2 (RISC-V)', 'h2', 'esp32-h2', 'esp32-canary'],
   ['esp32:esp32:esp32p4', 'ESP32-P4 (RISC-V)', 'p4', 'esp32-p4', 'esp32-canary'],
+  ['esp32:esp32:esp32c5', 'ESP32-C5 (RISC-V)', 'c5', 'esp32-c5', 'esp32-canary'],
+  ['esp32:esp32:esp32s31', 'ESP32-S31 (RISC-V)', 's31', 'esp32-s31', 'esp32-canary'],
 ];
 
 const ESP_ASSETS = (() => {
@@ -346,8 +349,10 @@ const ESP_ASSETS = (() => {
   return JSON.parse(m[1].replace(/assetUrl\("([^"]*)"\)/g, '"$1"'));
 })();
 function espAssets(board) {
-  const riscv = board === 'c3' || board === 'c6' || board === 'h2' || board === 'p4';
-  const out = [{ key: riscv ? 'rv32-sysroot' : 'x32-sysroot', ...ESP_ASSETS[riscv ? 'rv32-sysroot' : 'x32-sysroot'] }];
+  const riscv = board === 'c3' || board === 'c6' || board === 'h2' || board === 'p4'
+    || board === 'c5' || board === 's31';
+  const sysrootKey = board === 's31' ? 'rv32-s31-sysroot' : (riscv ? 'rv32-sysroot' : 'x32-sysroot');
+  const out = [{ key: sysrootKey, ...ESP_ASSETS[sysrootKey] }];
   // Board-specific lld overlays and the LEDC (PWM) overlay are part of the
   // shipped building blocks; a regenerated overlay must keep them or PWM builds
   // silently lose their patched archives.

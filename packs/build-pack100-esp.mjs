@@ -23,7 +23,11 @@ const USER_DIR = path.join(ROOT, 'scratch');
 const LIB_DIR = path.join(USER_DIR, 'libraries');
 const LEDGER_DIR = path.join(USER_DIR, 'ledger');
 const CORE_ROOT = '/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10';
-const SLUGS = ['esp32-esp32-esp32', 'esp32-esp32-esp32s3', 'esp32-esp32-esp32c3', 'esp32-esp32-esp32c6', 'esp32-esp32-esp32h2', 'esp32-esp32-esp32p4'];
+const S31_CORE_ROOT = '/tmp/opencode/a15/packages/esp32/hardware/esp32/4.0.0';
+const S31_CLI_CONFIG = '/tmp/opencode/a15/arduino-cli.yaml';
+const SLUGS = ['esp32-esp32-esp32', 'esp32-esp32-esp32s3', 'esp32-esp32-esp32c3', 'esp32-esp32-esp32c6', 'esp32-esp32-esp32h2', 'esp32-esp32-esp32p4', 'esp32-esp32-esp32c5', 'esp32-esp32-esp32s31'];
+function coreRootFor(slug) { return slug === 'esp32-esp32-esp32s31' ? S31_CORE_ROOT : CORE_ROOT; }
+function cliFor(slug) { return slug === 'esp32-esp32-esp32s31' ? ['--config-file', S31_CLI_CONFIG] : []; }
 // Core-bundled library dependency closure per board/library. Only the classic
 // Bluedroid BLE build compiles Preferences (NVS persistence in BLE2902.cpp);
 // the NimBLE boards do not, so they carry no extra dependency.
@@ -34,6 +38,8 @@ const BUNDLED_DEPS = {
   'esp32-esp32-esp32c6': { WiFi: ['Network'] },
   'esp32-esp32-esp32h2': {},
   'esp32-esp32-esp32p4': {},
+  'esp32-esp32-esp32c5': {},
+  'esp32-esp32-esp32s31': {},
 };
 const CLICK_ENV = { ...process.env, ARDUINO_DIRECTORIES_USER: USER_DIR };
 
@@ -103,17 +109,22 @@ function installedLibraries() {
 
 // ---------- phase 1: pinned installs into worktree scratch -------------------
 if (opts.mode === 'install') {
-  const rows = manifest(SLUGS[0]).rows.filter((r) => r.status === 'installable-not-packed');
+  const byName = new Map();
+  for (const slug of SLUGS) {
+    for (const r of manifest(slug).rows) if (r.status === 'installable-not-packed') {
+      const prev = byName.get(r.name);
+      if (!prev || (!prev.evidence?.version && r.evidence?.version)) byName.set(r.name, r);
+    }
+  }
+  const rows = [...byName.values()];
   const ledger = readJSON(path.join(LEDGER_DIR, 'install.json'), { schema: 1, entries: {} });
   for (const row of rows) {
     const name = row.name;
     if (ledger.entries[name]?.status === 'installed' || ledger.entries[name]?.status === 'core') continue;
     if (row.evidence?.source === 'installed-core') {
-      const dir = path.join(CORE_ROOT, 'libraries', name);
-      if (!fs.existsSync(dir)) { ledger.entries[name] = { status: 'failed', reason: `bundled ESP32 core library ${name} not found at ${dir}` }; }
-      else ledger.entries[name] = { status: 'core', version: '3.3.10', dir, reason: 'unmodified bundled ESP32 core library' };
+      ledger.entries[name] = { status: 'core', reason: 'unmodified bundled ESP32 core library; resolved per board from its core root at build time' };
       writeJSON(path.join(LEDGER_DIR, 'install.json'), ledger);
-      console.log(`${name.padEnd(40)} core ${dir}`);
+      console.log(`${name.padEnd(40)} core (bundled)`);
       continue;
     }
     const version = row.evidence?.version;
@@ -302,7 +313,7 @@ if (opts.mode === 'finalize') {
 const slug = opts.slug;
 const mf = manifest(slug);
 const flagsHash = mf.coreFlagsHash;
-const coreDir = path.join(MAIN_ROOT, 'dist/packs/cores/esp32/3.3.10', slug, flagsHash.slice(0, 12));
+const coreDir = path.join(MAIN_ROOT, `dist/packs/cores/esp32/${mf.coreVersion}`, slug, flagsHash.slice(0, 12));
 const corePack = path.join(coreDir, 'pack.tar.br');
 if (!fs.existsSync(corePack)) throw new Error(`core pack missing: ${corePack}`);
 const core = deserializePack(fs.readFileSync(corePack));
@@ -328,21 +339,28 @@ for (const row of rows) {
   if (shardLedger.entries[name] && (shardLedger.entries[name].status === 'packed'
       || shardLedger.entries[name].status === 'installable-not-packed')) continue;
   const libSlug = name.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
-  const inst = installLedger[name];
+  const inst = row.evidence?.source === 'installed-core' ? null : installLedger[name];
   const fail = (reason, extra = {}) => {
     shardLedger.entries[name] = { status: 'installable-not-packed', reason, ...extra };
     writeJSON(shardLedgerPath, shardLedger);
     console.log(`${name.padEnd(40)} FAIL ${reason.slice(0, 160)}`);
     n++;
   };
-  if (!inst || inst.status === 'failed') {
-    fail(`pinned library could not be installed into worktree scratch: ${inst?.reason || 'no install ledger entry'}`, { version: inst?.version ?? null });
-    continue;
+  let dir, version;
+  if (row.evidence?.source === 'installed-core') {
+    dir = path.join(coreRootFor(slug), 'libraries', name);
+    if (!fs.existsSync(dir)) { fail(`bundled ESP32 core library ${name} not found at ${dir} for ${mf.fqbn}`, { version: null }); continue; }
+    version = mf.coreVersion;
+  } else {
+    if (!inst || inst.status === 'failed') {
+      fail(`pinned library could not be installed into worktree scratch: ${inst?.reason || 'no install ledger entry'}`, { version: inst?.version ?? null });
+      continue;
+    }
+    dir = inst.dir;
+    if (!dir || !fs.existsSync(dir)) { fail(`installed source directory missing: ${dir}`, { version: inst.version }); continue; }
+    version = properties(dir).version || inst.version;
   }
-  const dir = inst.dir;
-  if (!dir || !fs.existsSync(dir)) { fail(`installed source directory missing: ${dir}`, { version: inst.version }); continue; }
   const props = properties(dir);
-  const version = props.version || inst.version;
   const sourceDir = fs.existsSync(path.join(dir, 'src')) ? path.join(dir, 'src') : dir;
   const lib = installedLibraries().get(name);
   const headerCandidates = [...new Set([
@@ -369,7 +387,8 @@ for (const row of rows) {
     const header = headerCandidates[hi];
     const sketch = path.join(canaryDir, `${shared ? 'canary' : libSlug}.ino`);
     fs.writeFileSync(sketch, `#include <${header}>\nvoid setup() {}\nvoid loop() {}\n`);
-    const r = spawnSync(CLI, ['compile', '-b', mf.fqbn, sketch, '--build-path', workDir, '--warnings', 'none'],
+    const r = spawnSync(CLI, [...cliFor(slug), 'compile', '-b', mf.fqbn, sketch, '--build-path', workDir, '--warnings', 'none',
+      ...(process.env.PACK100_JOBS ? ['-j', process.env.PACK100_JOBS] : [])],
       { encoding: 'utf8', env: CLICK_ENV, timeout: 420000 });
     if (r.status === 0) { built = { header, sketch, workDir }; break; }
     lastError = tail(r, 4);
@@ -391,7 +410,7 @@ for (const row of rows) {
   const bundledDeps = BUNDLED_DEPS[slug]?.[name] ?? [];
   const files = allFiles(sourceDir, `include/${name}`);
   for (const dep of bundledDeps) {
-    const depDir = path.join(CORE_ROOT, 'libraries', dep);
+    const depDir = path.join(coreRootFor(slug), 'libraries', dep);
     if (!fs.existsSync(depDir)) throw new Error(`[${name}] bundled dependency ${dep} missing at ${depDir}`);
     const depSrc = fs.existsSync(path.join(depDir, 'src')) ? path.join(depDir, 'src') : depDir;
     Object.assign(files, allFiles(depSrc, `include/${dep}`));
@@ -450,7 +469,7 @@ for (const row of rows) {
     ...(bundledDeps.length ? { bundledLibraries: bundledDeps } : {}),
   }, null, 2) + '\n';
   files['NOTICE'] = [
-    `Library pack ${name} ${version} for esp32:esp32@3.3.10 / ${mf.fqbn}.`,
+    `Library pack ${name} ${version} for esp32:esp32@${mf.coreVersion} / ${mf.fqbn}.`,
     'Sources/headers copied byte-for-byte from the arduino-cli installed library; no upstream source edit.',
     ...(bundledDeps.length
       ? [`Bundled core libraries (unmodified, same core version): ${bundledDeps.join(', ')}.`]

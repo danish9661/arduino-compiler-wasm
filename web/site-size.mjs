@@ -123,11 +123,14 @@ const dropped = [
 // (same patterns below) omits the next-largest duplicated groups (STM32 tail
 // libs, RP2040 IRremote/SdFat/..., ESP32 TM1637/MQTT/Adafruit sensors) after
 // the H2/P4 pruned packs were archive-thinned; measured by web/site-size.mjs.
+// Dec-20: C5/S31 add two more ESP32 boards; the ESP32 glob also omits the
+// next-largest duplicated library packs (BearSSL/NimBLE/GFX/SdFat/WiFi*/
+// IoTCloud/BLE/TinyGSM/MCP9808/IRremote/AsyncMqtt/WebSockets/Ethernet).
 const droppedPatterns = [
   /^packs100\/stm32\/[^/]+\/(u8g2|tftespi|fastled|arduinobearssl|wifi|adafruitgfxlibrary|sdfat|irremote|neopixelbusbymakuna|tinygsm|ws2812fx|adafruitgpslibrary|wifiesp|ethernet|arduinoeccx08|arduinohttpclient|websockets|adafruitfonalibrary|wifimanager|accelstepper|arduinomqttclient|adafruitdotstar|adafruitbme680library)\//,
   /^pack100\/rp2040-[^/]+\/(U8g2|FastLED|EnableInterrupt|lvgl|IRremote|SdFat|NeoPixelBus_by_Makuna|TinyGSM|WS2812FX|ThingSpeak)\//,
   /^pack100\/arduino-renesas-[^/]+\/(U8g2|FastLED)\//,
-  /^packs\/libs\/esp32\/[^/]+\/(U8g2|FastLED|TFT_eSPI|Adafruit_BNO055|TM1637|Adafruit_MQTT_Library|Adafruit_BME680_Library|Adafruit_BMP280_Library|Adafruit_BME280_Library|Adafruit_SHT31_Library|Adafruit_LIS3DH|Adafruit_MPU6050|Adafruit_APDS9960_Library)\//,
+  /^packs\/libs\/esp32\/[^/]+\/(U8g2|FastLED|TFT_eSPI|Adafruit_BNO055|TM1637|Adafruit_MQTT_Library|Adafruit_BME680_Library|Adafruit_BMP280_Library|Adafruit_BME280_Library|Adafruit_SHT31_Library|Adafruit_LIS3DH|Adafruit_MPU6050|Adafruit_APDS9960_Library|ArduinoBearSSL|NimBLE_Arduino|Adafruit_GFX_Library|SdFat|WiFiManager|ArduinoIoTCloud|ArduinoBLE|TinyGSM|Adafruit_MCP9808_Library|IRremote|AsyncMqttClient|WebSockets|Ethernet)\//,
   /^library-store\/U8g2@/,
 ];
 // Full core packs the Pages deployment deliberately does not publish. This is

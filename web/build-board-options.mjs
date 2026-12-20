@@ -121,6 +121,8 @@ const BOARD_KEYS = {
   'esp32:esp32:esp32c6': 'esp32c6',
   'esp32:esp32:esp32h2': 'esp32h2',
   'esp32:esp32:esp32p4': 'esp32p4',
+  'esp32:esp32:esp32c5': 'esp32c5',
+  'esp32:esp32:esp32s31': 'esp32s31',
 };
 const IMAGE_PROPS = new Set(['build.flash_mode', 'build.flash_size', 'build.flash_freq',
   'build.partitions', 'build.boot', 'build.psram_type']);
@@ -129,6 +131,10 @@ const LIMIT_PROPS = new Set(['upload.maximum_size', 'upload.maximum_data_size'])
 // No token may be borrowed from another family: an AVR plan's -DF_CPU=16000000L or
 // crtatmega*.o is never a valid ESP32 argv element (audit bugs 2 and 3).
 const ESP32_PLATFORM = '/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/platform.txt';
+const ESP32_CORE_40 = '/tmp/opencode/a15/packages/esp32/hardware/esp32/4.0.0';
+function espCoreFile(fqbn) { return fqbn === 'esp32:esp32:esp32s31' ? `${ESP32_CORE_40}/boards.txt` : CORE.esp32; }
+function espPlatformFile(fqbn) { return fqbn === 'esp32:esp32:esp32s31' ? `${ESP32_CORE_40}/platform.txt` : ESP32_PLATFORM; }
+function espCoreLabel(fqbn) { return fqbn === 'esp32:esp32:esp32s31' ? 'esp32@4.0.0' : 'esp32@3.3.10'; }
 const sha256File = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const numberedLines = (file) => fs.readFileSync(file, 'utf8').split(/\r?\n/);
 const findRule = (file, needle) => {
@@ -207,13 +213,12 @@ function parseBoards(file) {
 // the literal boards.txt value or the exact platform.txt expansion of that
 // value; the file sha256 and line number travel with it. An empty property
 // value never matches a token (that is how AVR defines leaked in before).
-function esp32Evidence(boardKey, menuId, opt) {
-  const boardsFile = CORE.esp32;
+function esp32Evidence(boardKey, menuId, opt, boardsFile, platformFile, coreLabel) {
   const lines = numberedLines(boardsFile);
   const boardsSha = sha256File(boardsFile);
-  const ruleFcpu = findRule(ESP32_PLATFORM, '-DF_CPU={build.f_cpu}');
-  const ruleDebug = findRule(ESP32_PLATFORM, '-DCORE_DEBUG_LEVEL={build.code_debug}');
-  const ruleDefines = findRule(ESP32_PLATFORM, '{build.defines}');
+  const ruleFcpu = findRule(platformFile, '-DF_CPU={build.f_cpu}');
+  const ruleDebug = findRule(platformFile, '-DCORE_DEBUG_LEVEL={build.code_debug}');
+  const ruleDefines = findRule(platformFile, '{build.defines}');
   const planInputs = [];
   const add = (token, property, value, rule) => {
     const prefix = `${boardKey}.menu.${menuId}.${opt.value}.${property}=${value}`;
@@ -222,7 +227,7 @@ function esp32Evidence(boardKey, menuId, opt) {
     planInputs.push({
       property, value, token,
       kind: rule?.kind ?? 'boards.txt',
-      source: `esp32@3.3.10/boards.txt:${lineNo}${rule ? ` + platform.txt:${rule.no}` : ''}`,
+      source: `${coreLabel}/boards.txt:${lineNo}${rule ? ` + platform.txt:${rule.no}` : ''}`,
       sha256: boardsSha,
       ...(rule?.sha256 ? { ruleSha256: rule.sha256 } : {}),
     });
@@ -260,8 +265,8 @@ function esp32Evidence(boardKey, menuId, opt) {
   return { planInputs, harvested: hasEvidence || noPsramDefines };
 }
 
-function optionsFor(family, boardKey, menuId, label, fqbnDefaults) {
-  const parsed = parseBoards(CORE[family]);
+function optionsFor(family, boardKey, menuId, label, fqbnDefaults, boardsFile = CORE[family], platformFile = ESP32_PLATFORM, coreLabel = 'esp32@3.3.10') {
+  const parsed = parseBoards(boardsFile);
   const prefix = `${boardKey}.menu.${menuId}.`;
   const found = new Map();
   for (const line of parsed.lines) {
@@ -279,7 +284,7 @@ function optionsFor(family, boardKey, menuId, label, fqbnDefaults) {
   if (!found.size) {
     return {
       id: menuId, label, available: false,
-      reason: `no ${boardKey}.menu.${menuId}.* entry in installed ${path.basename(path.dirname(CORE[family]))}/${path.basename(CORE[family])} boards.txt; option does not exist for this FQBN`,
+      reason: `no ${boardKey}.menu.${menuId}.* entry in installed ${path.basename(path.dirname(boardsFile))}/${path.basename(boardsFile)} boards.txt; option does not exist for this FQBN`,
       options: [],
     };
   }
@@ -304,7 +309,7 @@ function optionsFor(family, boardKey, menuId, label, fqbnDefaults) {
       || Object.keys(limits).length > 0;
     let reason;
     if (family === 'esp32') {
-      const ev = esp32Evidence(boardKey, menuId, o);
+      const ev = esp32Evidence(boardKey, menuId, o, boardsFile, platformFile, coreLabel);
       planInputs = ev.planInputs;
       harvested = ev.harvested;
       reason = ev.reason;
@@ -334,11 +339,14 @@ const boards = registry.fqbns.map((b) => {
     const kv = /^([^=]+)=(.*)$/.exec(part);
     if (kv) defaults.set(kv[1], kv[2]);
   }
+  const boardsFile = family === 'esp32' ? espCoreFile(b.fqbn) : CORE[family];
+  const platformFile = family === 'esp32' ? espPlatformFile(b.fqbn) : ESP32_PLATFORM;
+  const coreLabel = family === 'esp32' ? espCoreLabel(b.fqbn) : 'esp32@3.3.10';
   const menus = (CHECKLIST[family] ?? []).map(([id, label]) =>
-    optionsFor(family, boardKey, id, label, defaults));
+    optionsFor(family, boardKey, id, label, defaults, boardsFile, platformFile, coreLabel));
   return {
     fqbn: b.fqbn, slug: b.slug, family, boardKey,
-    boardsTxt: CORE[family],
+    boardsTxt: boardsFile,
     supportedMenuCount: menus.filter((m) => m.available).length,
     unavailableMenuCount: menus.filter((m) => !m.available).length,
     menus,
@@ -347,7 +355,7 @@ const boards = registry.fqbns.map((b) => {
 const manifest = {
   schema: 1,
   generatedAt: new Date().toISOString(),
-  provenance: `Generated from installed cores' boards.txt + read-only main eval/m0 plans/compile_commands; ESP32 argv tokens expanded from esp32@3.3.10 boards.txt (sha256 ${sha256File(CORE.esp32)}) + platform.txt (sha256 ${sha256File(ESP32_PLATFORM)}) only. Files: ${Object.values(CORE).join(', ')}.`,
+  provenance: `Generated from installed cores' boards.txt + read-only main eval/m0 plans/compile_commands; ESP32 argv tokens expanded from esp32@3.3.10 boards.txt (sha256 ${sha256File(CORE.esp32)}) + platform.txt (sha256 ${sha256File(ESP32_PLATFORM)}) and esp32@4.0.0 boards.txt (sha256 ${sha256File(`${ESP32_CORE_40}/boards.txt`)}) + platform.txt (sha256 ${sha256File(`${ESP32_CORE_40}/platform.txt`)}) only. Files: ${[...Object.values(CORE), `${ESP32_CORE_40}/boards.txt`, `${ESP32_CORE_40}/platform.txt`].join(', ')}.`,
   honesty: 'Menu options are evidence-backed only. Unavailable items are named, never invented. Unharvested ESP32 partition schemes carry a named refusal reason; no partition blob is fabricated. Upload Speed is informational. No L2 / ready claim.',
   boards,
 };

@@ -28,12 +28,34 @@ const EVAL = path.join(ROOT, 'eval/m0/esp32');
 const HOME = process.env.HOME;
 const CLANGXX = '/usr/bin/clang++';
 const LLD = `${HOME}/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld`;
+const A15 = '/tmp/opencode/a15/packages/esp32';
 const PROFILES = {
   'esp32:esp32:esp32c3': {
     build: 'build/c3', variant: 'esp32c3', arch: 'riscv32-esp-elf',
     triple: 'riscv32-unknown-elf', libsDir: 'esp32c3-libs',
     gcc: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601`,
-    lldMap: 'link-lld/c3-proposed.map',
+    gccVersion: '14.2.0', coreVersion: '3.3.10',
+    coreRoot: `${HOME}/.arduino15/packages/esp32/hardware/esp32/3.3.10`,
+    idfRoot: `${HOME}/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.10`,
+    qioDir: 'qio_qspi', lldMap: 'link-lld/c3-proposed.map',
+  },
+  'esp32:esp32:esp32c5': {
+    build: 'build/c5', variant: 'esp32c5', arch: 'riscv32-esp-elf',
+    triple: 'riscv32-unknown-elf', libsDir: 'esp32c5-libs',
+    gcc: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601`,
+    gccVersion: '14.2.0', coreVersion: '3.3.10',
+    coreRoot: `${HOME}/.arduino15/packages/esp32/hardware/esp32/3.3.10`,
+    idfRoot: `${HOME}/.arduino15/packages/esp32/tools/esp32c5-libs/3.3.10`,
+    qioDir: 'qio_qspi', lldMap: null,
+  },
+  'esp32:esp32:esp32s31': {
+    build: 'build/s31', variant: 'esp32s31', arch: 'riscv32-esp-elf',
+    triple: 'riscv32-unknown-elf', libsDir: 'esp32s31-libs',
+    gcc: `${A15}/tools/esp-rv32/2512`,
+    gccVersion: '15.2.0', coreVersion: '4.0.0',
+    coreRoot: `${A15}/hardware/esp32/4.0.0`,
+    idfRoot: `${A15}/tools/esp32s31-libs/4.0.0`,
+    qioDir: 'qio_opi', lldMap: null,
   },
   'esp32:esp32:esp32c6': {
     build: 'build/c6', variant: 'esp32c6', arch: 'riscv32-esp-elf',
@@ -66,6 +88,13 @@ const PROFILES = {
     lldMap: 'link-lld/esp32-probe.map',
   },
 };
+for (const [fqbn, p] of Object.entries(PROFILES)) {
+  if (!p.gccVersion) p.gccVersion = '14.2.0';
+  if (!p.coreVersion) p.coreVersion = '3.3.10';
+  if (!p.coreRoot) p.coreRoot = `${HOME}/.arduino15/packages/esp32/hardware/esp32/${p.coreVersion}`;
+  if (!p.idfRoot) p.idfRoot = `${HOME}/.arduino15/packages/esp32/tools/${p.libsDir}/${p.coreVersion}`;
+  if (!p.qioDir) p.qioDir = 'qio_qspi';
+}
 
 function run(argv, opts = {}) {
   const r = spawnSync(argv[0], argv.slice(1), { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024, ...opts });
@@ -88,19 +117,19 @@ function payloadFiles(d) {
   delete out['meta.json']; delete out['plan.json'];
   return out;
 }
-function sysrootHeaderDirs(gcc, arch) {
+function sysrootHeaderDirs(gcc, arch, gccVersion) {
   return [
     path.join(gcc, `${arch}/include`),
-    path.join(gcc, `${arch}/include/c++/14.2.0`),
-    path.join(gcc, `${arch}/include/c++/14.2.0/${arch}`),
-    path.join(gcc, 'lib/gcc', arch, '14.2.0/include'),
-    path.join(gcc, 'lib/gcc', arch, '14.2.0/include-fixed'),
+    path.join(gcc, `${arch}/include/c++/${gccVersion}`),
+    path.join(gcc, `${arch}/include/c++/${gccVersion}/${arch}`),
+    path.join(gcc, 'lib/gcc', arch, `${gccVersion}/include`),
+    path.join(gcc, 'lib/gcc', arch, `${gccVersion}/include-fixed`),
   ].filter((d) => fs.existsSync(d));
 }
-function augmentSysroot(files, gcc, arch) {
+function augmentSysroot(files, gcc, arch, gccVersion) {
   const out = { ...files };
   const added = [];
-  for (const dir of sysrootHeaderDirs(gcc, arch)) {
+  for (const dir of sysrootHeaderDirs(gcc, arch, gccVersion)) {
     const visit = (d) => {
       for (const e of fs.readdirSync(d, { withFileTypes: true })) {
         const p = path.join(d, e.name);
@@ -133,20 +162,20 @@ function compileArgvForReach(plan, fqbn, source, depFile) {
   }
   const sys = `${profile.gcc}/${profile.arch}`;
   argv.push(`--sysroot=${sys}`,
-    '-isystem', `${sys}/include/c++/14.2.0`,
-    '-isystem', `${sys}/include/c++/14.2.0/${profile.arch}`,
+    '-isystem', `${sys}/include/c++/${profile.gccVersion}`,
+    '-isystem', `${sys}/include/c++/${profile.gccVersion}/${profile.arch}`,
     ...t.includes, '-M', '-MF', depFile, source);
   return argv;
 }
 function mapDepToPack(abs, gcc, profile, variant) {
-  const core = `${HOME}/.arduino15/packages/esp32/hardware/esp32/3.3.10`;
-  const idf = `${HOME}/.arduino15/packages/esp32/tools/${profile.libsDir}/3.3.10`;
+  const core = profile.coreRoot;
+  const idf = profile.idfRoot;
   const map = [
     [path.join(gcc) + path.sep, 'inc/gcc/'],
     [path.join(core, 'cores/esp32') + path.sep, 'inc/core/'],
     [path.join(core, 'variants', variant) + path.sep, 'inc/variant/'],
     [path.join(idf, 'include') + path.sep, 'inc/idf/'],
-    [path.join(idf, 'qio_qspi/include') + path.sep, 'inc/qio/'],
+    [path.join(idf, profile.qioDir, 'include') + path.sep, 'inc/qio/'],
   ];
   for (const [prefix, dest] of map) {
     if (abs.startsWith(prefix)) return dest + path.relative(prefix, abs).split(path.sep).join('/');
@@ -163,7 +192,7 @@ export function pruneEsp32Pack({ fqbn = 'esp32:esp32:esp32c3', inPack, outPack, 
   const unpacked = deserializePack(original);
   const oldMeta = unpacked.meta;
   const files = payloadFiles(unpacked);
-  const augmented = augmentSysroot(files, profile.gcc, profile.arch);
+  const augmented = augmentSysroot(files, profile.gcc, profile.arch, profile.gccVersion);
   const work = { ...augmented.files };
   const tmp = fs.mkdtempSync('/tmp/opencode/esp32-prune-graph-');
   try {
@@ -303,8 +332,8 @@ export function proveEsp32Pack({ packBuf, workDir, fqbn = 'esp32:esp32:esp32c3',
   const t = plan.targets[fqbn];
   const compile = ['-target', profile.triple, '-c'];
   const sys = `${profile.gcc}/${profile.arch}`;
-  compile.push(`--sysroot=${sys}`, '-isystem', `${sys}/include/c++/14.2.0`,
-    '-isystem', `${sys}/include/c++/14.2.0/${profile.arch}`,
+  compile.push(`--sysroot=${sys}`, '-isystem', `${sys}/include/c++/${profile.gccVersion}`,
+    '-isystem', `${sys}/include/c++/${profile.gccVersion}/${profile.arch}`,
     ...t.compile.argv.filter((x) => !['-c', '{{IN}}', '{{OUT}}', '{{INCLUDES}}'].includes(x)),
     ...t.includes, cpp, '-o', obj);
   run([CLANGXX, ...compile], { cwd: workDir });

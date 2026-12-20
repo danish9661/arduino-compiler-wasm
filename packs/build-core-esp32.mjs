@@ -26,26 +26,58 @@ import { spawnSync } from 'node:child_process';
 const ROOT = resolve(dirname(new URL(import.meta.url).pathname), '..');
 const HOME = process.env.HOME || '/home/danish1075';
 const CLI = '/home/danish1075/bin/arduino-cli';
-const CORE_VERSION = '3.3.10';
+const DEFAULT_CORE_VERSION = '3.3.10';
 const { serializePack, verifyPackObjectsDeclared, verifyPackBuffer, deserializePack, fileHashes, planBytes, flagsHash: computeFlagsHash, sha256 } =
   await import(join(ROOT, 'packs/pack-format.mjs'));
 
+const A15 = '/tmp/opencode/a15';
 const PROFILES = {
   esp32h2: {
     fqbn: 'esp32:esp32:esp32h2', board: 'h2', variant: 'esp32h2',
-    idfLibs: `${HOME}/.arduino15/packages/esp32/tools/esp32h2-libs/${CORE_VERSION}`,
+    coreVersion: DEFAULT_CORE_VERSION,
+    coreRoot: `${HOME}/.arduino15/packages/esp32/hardware/esp32/${DEFAULT_CORE_VERSION}`,
+    idfLibs: `${HOME}/.arduino15/packages/esp32/tools/esp32h2-libs/${DEFAULT_CORE_VERSION}`,
     sysroot: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601/riscv32-esp-elf`,
     gccRoot: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601`,
     libgccDir: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601/lib/gcc/riscv32-esp-elf/14.2.0`,
+    gccVersion: '14.2.0', qioDir: 'qio_qspi',
     bootloaderOffset: '0x0000',
   },
   esp32p4: {
     fqbn: 'esp32:esp32:esp32p4', board: 'p4', variant: 'esp32p4',
-    idfLibs: `${HOME}/.arduino15/packages/esp32/tools/esp32p4-libs/${CORE_VERSION}`,
+    coreVersion: DEFAULT_CORE_VERSION,
+    coreRoot: `${HOME}/.arduino15/packages/esp32/hardware/esp32/${DEFAULT_CORE_VERSION}`,
+    idfLibs: `${HOME}/.arduino15/packages/esp32/tools/esp32p4-libs/${DEFAULT_CORE_VERSION}`,
     sysroot: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601/riscv32-esp-elf`,
     gccRoot: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601`,
     libgccDir: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601/lib/gcc/riscv32-esp-elf/14.2.0`,
+    gccVersion: '14.2.0', qioDir: 'qio_qspi',
     bootloaderOffset: '0x0000',
+  },
+  esp32c5: {
+    fqbn: 'esp32:esp32:esp32c5', board: 'c5', variant: 'esp32c5',
+    coreVersion: DEFAULT_CORE_VERSION,
+    coreRoot: `${HOME}/.arduino15/packages/esp32/hardware/esp32/${DEFAULT_CORE_VERSION}`,
+    idfLibs: `${HOME}/.arduino15/packages/esp32/tools/esp32c5-libs/${DEFAULT_CORE_VERSION}`,
+    sysroot: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601/riscv32-esp-elf`,
+    gccRoot: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601`,
+    libgccDir: `${HOME}/.arduino15/packages/esp32/tools/esp-rv32/2601/lib/gcc/riscv32-esp-elf/14.2.0`,
+    gccVersion: '14.2.0', qioDir: 'qio_qspi',
+    multilib: 'rv32imac_zicsr_zifencei/ilp32',
+    bootloaderOffset: '0x2000',
+  },
+  esp32s31: {
+    fqbn: 'esp32:esp32:esp32s31', board: 's31', variant: 'esp32s31',
+    coreVersion: '4.0.0',
+    coreRoot: `${A15}/packages/esp32/hardware/esp32/4.0.0`,
+    idfLibs: `${A15}/packages/esp32/tools/esp32s31-libs/4.0.0`,
+    cliConfig: `${A15}/arduino-cli.yaml`,
+    sysroot: `${A15}/packages/esp32/tools/esp-rv32/2512/riscv32-esp-elf`,
+    gccRoot: `${A15}/packages/esp32/tools/esp-rv32/2512`,
+    libgccDir: `${A15}/packages/esp32/tools/esp-rv32/2512/lib/gcc/riscv32-esp-elf/15.2.0`,
+    gccVersion: '15.2.0', qioDir: 'qio_opi', stripXesp: false,
+    multilib: 'rv32imafc_zicsr_zifencei_zaamo_zalrsc/ilp32f',
+    bootloaderOffset: '0x2000',
   },
 };
 function must(c, m) { if (!c) throw new Error(m); }
@@ -92,7 +124,8 @@ for (const key of Object.keys(PROFILES)) {
       ? '#include <Arduino.h>\nvoid setup(){Serial.begin(115200);}\nvoid loop(){delay(500);}\n'
       : '#include <Arduino.h>\nvoid setup(){pinMode(LED_BUILTIN,OUTPUT);}\nvoid loop(){digitalWrite(LED_BUILTIN,!digitalRead(LED_BUILTIN));delay(500);}\n';
     writeFileSync(join(sketchDir, 'sketch.ino'), canarySrc);
-    const ref = run(CLI, ['compile', '-b', P.fqbn, '--build-path', build, '--verbose', '--warnings', 'none', sketchDir],
+    const ref = run(CLI, [...(P.cliConfig ? ['--config-file', P.cliConfig] : []),
+      'compile', '-b', P.fqbn, '--build-path', build, '--verbose', '--warnings', 'none', sketchDir],
       { env: { ...process.env, TMPDIR: join(ROOT, 'scratch/tmpdir') } });
     writeFileSync(join(har, 'compile.log'), ref.out);
     must(ref.status === 0, `arduino-cli compile failed:\n${ref.out.split('\n').filter(l => /error[: ]/i.test(l)).slice(-6).join('\n')}`);
@@ -107,7 +140,7 @@ for (const key of Object.keys(PROFILES)) {
     const expandArgs = (args) => args.flatMap((x) => {
       if (!x.startsWith('@')) return [x];
       return expandArgs(readFileSync(x.slice(1), 'utf8').trim().split(/\s+/));
-    }).map((x) => (x.startsWith('-march=') ? x.replace(/_xesp[a-z0-9]*/gi, '') : x));
+    }).map((x) => (P.stripXesp !== false && x.startsWith('-march=') ? x.replace(/_xesp[a-z0-9]*/gi, '') : x));
     const argv = expandArgs(sketchEntry.arguments.slice(1));
     // The real link line is the g++ -Wl,--Map invocation; a later esptool
     // elf2image line also matches /-o .*\.elf/ and must not be harvested.
@@ -121,15 +154,15 @@ for (const key of Object.keys(PROFILES)) {
     // include/ tree under inc/idf/ (single -iprefix root in the plan, like
     // the proven packs); qio_qspi + ld/ under inc/qio and lnk/ scripts.
     const files = {};
-    const pkRoot = `${HOME}/.arduino15/packages/esp32/hardware/esp32/${CORE_VERSION}`;
+    const pkRoot = P.coreRoot;
     const addTree = (srcDir, packDir) => { Object.assign(files, walk(srcDir, packDir)); };
     addTree(join(pkRoot, 'cores/esp32'), 'inc/core');
     addTree(join(pkRoot, 'variants', P.variant), 'inc/variant');
     addTree(join(P.idfLibs, 'include'), 'inc/idf');
-    // Flatten qio_qspi/include/ into inc/qio/ (cb661e layout: the worker
-    // remaps -I.../qio_qspi/include to -I/inc/qio, so sdkconfig.h must sit
-    // directly under inc/qio/).
-    if (existsSync(join(P.idfLibs, 'qio_qspi', 'include'))) addTree(join(P.idfLibs, 'qio_qspi', 'include'), 'inc/qio');
+    // Flatten the qio include dir into inc/qio/ (the worker remaps
+    // -I.../qio_*/include to -I/inc/qio, so sdkconfig.h must sit directly
+    // under inc/qio/).
+    if (existsSync(join(P.idfLibs, P.qioDir || 'qio_qspi', 'include'))) addTree(join(P.idfLibs, P.qioDir || 'qio_qspi', 'include'), 'inc/qio');
     const coreA = join(build, 'core', 'core.a');
     must(existsSync(coreA), 'core.a missing from reference build');
     files['obj/core.a'] = readFileSync(coreA);
@@ -138,9 +171,16 @@ for (const key of Object.keys(PROFILES)) {
     // ship the union link set; bake-esp32-idf-libs later completes it).
     const libTokens = lt.filter(a => a.startsWith('-l'));
     const locate = (name) => {
-      for (const d of [join(P.idfLibs, 'lib'), join(P.idfLibs, 'ld'), join(P.idfLibs, 'qio_qspi'), P.libgccDir,
-        join(P.sysroot, 'lib'), join(P.sysroot, 'lib', 'rv32imc_zicsr_zifencei', 'ilp32'),
-        join(P.sysroot, 'lib', 'rv32imc_zicsr_zifencei', 'ilp32f')]) {
+      const dirs = [join(P.idfLibs, 'lib'), join(P.idfLibs, 'ld'), join(P.idfLibs, P.qioDir || 'qio_qspi')];
+      if (P.multilib) {
+        dirs.push(join(P.libgccDir, P.multilib), join(P.sysroot, 'lib', P.multilib));
+      }
+      dirs.push(P.libgccDir, join(P.sysroot, 'lib'),
+        join(P.sysroot, 'lib', 'rv32imc_zicsr_zifencei', 'ilp32'),
+        join(P.sysroot, 'lib', 'rv32imc_zicsr_zifencei', 'ilp32f'),
+        join(P.sysroot, 'riscv32-esp-elf', 'lib'),
+        join(P.sysroot, 'riscv32-esp-elf', 'lib', 'rv32imac_zicsr_zifencei', 'ilp32'));
+      for (const d of dirs) {
         const p = join(d, name);
         if (existsSync(p)) return p;
       }
@@ -188,7 +228,7 @@ for (const key of Object.keys(PROFILES)) {
     // ("different floating-point ABI"). Patch the FP-ABI bits (mask 0x6) of
     // every archive member in-place to single-float (0x2) — code unchanged,
     // archive sizes/indexes unchanged (GNU ar member data is contiguous).
-    if (P.variant === 'esp32p4') {
+    if (P.variant === 'esp32p4' || P.variant === 'esp32s31') {
       const patchArchive = (buf) => {
         let off = 8;
         if (buf.subarray(0, 8).toString() !== '!<arch>\n') return;
@@ -206,6 +246,8 @@ for (const key of Object.keys(PROFILES)) {
         }
       };
       for (const k of Object.keys(files)) if (k.endsWith('.a')) patchArchive(files[k]);
+    }
+    if (P.variant === 'esp32p4' || P.variant === 'esp32c5' || P.variant === 'esp32s31') {
       // CLIC vector table entry 0 is a JAL to _panic_handler in RTC RAM
       // (0x4ff00100), out of JAL range from flash. GNU ld relaxes it to a
       // CALL; ld.lld errors. Rewrite entry 0 as AUIPC+JALR with a
@@ -334,7 +376,8 @@ for (const key of Object.keys(PROFILES)) {
     }
     const harvested = ['', ...argv.slice(1).filter(a => !a.startsWith('-I') && !a.startsWith('-iprefix') && !a.startsWith('-iwithprefixbefore') && a !== '-MMD' && !/\.ino\.cpp$/.test(a) && !a.endsWith('.o')), ...linkFlagsHarvested, ...planLibs, linkOutputPath].filter(x => x !== null && x !== undefined);
     const harvestedFlags = [...new Set(harvested)];
-    const DROP_EMIT = new Set(['-mlongcalls', '-mdisable-hardware-atomics', '-mfix-esp32-psram-cache-issue', '-mfix-esp32-psram-cache-strategy=memw', '-fstrict-volatile-bitfields', '-fno-tree-switch-conversion']);
+    const DROP_EMIT = new Set(['-mlongcalls', '-mdisable-hardware-atomics', '-mfix-esp32-psram-cache-issue', '-mfix-esp32-psram-cache-strategy=memw', '-fstrict-volatile-bitfields', '-fno-tree-switch-conversion',
+      '-mtune=esp-base', '-fzero-init-padding-bits=all', '-fno-malloc-dce']);
     // DROP_EMIT tokens (GCC-only flags clang-wasm rejects) stay out of the
     // hashed abiFlags too, mirroring the cb661e packs.
     const canonicalFlags = [...new Set(harvestedFlags.filter((f) => !DROP_EMIT.has(f)))].sort();
@@ -357,7 +400,7 @@ for (const key of Object.keys(PROFILES)) {
     const linkStepArr = [...linkFlagsHarvested.filter(a => !a.startsWith('-l')), '{{OBJS}}', '{{LIBS}}', '-o', '{{OUT}}'];
     const plan = {
       schema: 1, kind: 'family-plan', family: 'esp32',
-      arduinoCli: '1.5.1', coreVersion: CORE_VERSION,
+      arduinoCli: '1.5.1', coreVersion: P.coreVersion,
       placeholders: ['{{IN}}', '{{OUT}}', '{{INCLUDES}}', '{{OBJS}}', '{{LIBS}}'],
       flagsHash: flagsHashVal,
       abiDefines,
@@ -368,7 +411,7 @@ for (const key of Object.keys(PROFILES)) {
       defines: abiDefines,
       targets: {
         [P.fqbn]: {
-          fqbn: P.fqbn, coreVersion: CORE_VERSION, compiler: argv[0],
+          fqbn: P.fqbn, coreVersion: P.coreVersion, compiler: argv[0],
           compile: { argv: compileStepArr },
           link: { argv: linkStepArr },
           harvestedFlags,
@@ -380,8 +423,8 @@ for (const key of Object.keys(PROFILES)) {
     };
     const planB = planBytes(plan);
     const meta = {
-      schema: 1, kind: 'core', name: `esp32-${P.board}-core`, version: CORE_VERSION,
-      family: 'esp32', fqbn: P.fqbn, board: P.board, coreVersion: CORE_VERSION,
+      schema: 1, kind: 'core', name: `esp32-${P.board}-core`, version: P.coreVersion,
+      family: 'esp32', fqbn: P.fqbn, board: P.board, coreVersion: P.coreVersion,
       arduinoCliVersion: '1.5.1', target: P.variant === 'esp32p4' ? 'riscv64' : 'riscv32', floatAbi: (argv.find(a => a.startsWith('-mfloat-abi=')) || '-mfloat-abi=hard').slice(14),
       flagsHash: flagsHashVal, builtAt: '1970-01-01T00:00:00.000Z', sourceDateEpoch: '0',
       bootloaderOffset: P.bootloaderOffset,
@@ -396,7 +439,7 @@ for (const key of Object.keys(PROFILES)) {
     const decl = verifyPackObjectsDeclared(plan, files);
     must(decl.ok, `objects not declared: undeclared=${decl.undeclared.slice(0, 3)} phantom=${decl.phantom.slice(0, 3)}`);
     const slug = P.fqbn.replace(/:/g, '-');
-    const packDir = join(ROOT, 'dist/packs/cores/esp32', CORE_VERSION, slug, flagsHashVal.slice(0, 12));
+    const packDir = join(ROOT, 'dist/packs/cores/esp32', P.coreVersion, slug, flagsHashVal.slice(0, 12));
     mkdirSync(packDir, { recursive: true });
     writeFileSync(join(packDir, 'pack.tar.br'), buf);
     writeFileSync(join(packDir, 'meta.json'), Buffer.from(JSON.stringify(meta, null, 2) + '\n'));

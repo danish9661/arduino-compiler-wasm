@@ -2,7 +2,7 @@
 // Pruned-only proof for EVERY board (no fallback allowed).
 //
 // The downstream integration cannot use the full-pack fallback, so for each of
-// 68 boards this test loads the UI in strict mode (`?strictPacks=1`, i.e.
+// 70 boards this test loads the UI in strict mode (`?strictPacks=1`, i.e.
 // cfg.allowFullFallback:false) and builds the board's shipped demo exactly as
 // the UI loads it. It requires:
 //   - the build succeeds with no `fallback` field,
@@ -43,7 +43,7 @@ function expectedMachine(board) {
   if (board.family === 'avr') return 83;
   if (board.family === 'stm32' || board.family === 'renesas') return 40;
   if (board.family === 'rp2040') return board.board === 'pico2-riscv' ? 243 : 40;
-  if (board.family === 'esp32') return ['c3', 'c6', 'h2', 'p4'].includes(board.board) ? 243 : 94;
+  if (board.family === 'esp32') return ['c3', 'c6', 'h2', 'p4', 'c5', 's31'].includes(board.board) ? 243 : 94;
   return null;
 }
 

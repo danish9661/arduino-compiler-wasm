@@ -410,6 +410,12 @@
       "sha256": "10454f37abad063bcea32b27132211efb5913143d0cb835d893d0d5c4277c25a",
       "name": "esp32:esp32:esp32c3"
     },
+    "esp32-esp32c5": {
+      "file": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c5/dab77c7e74fe/pack.tar.br",
+      "bytes": 44011408,
+      "sha256": "46a76d4b5136420109054e2aaaf56ae394f70c4fd5cb48ea121c7e89d85a3e55",
+      "name": "esp32:esp32:esp32c5"
+    },
     "esp32-esp32c6": {
       "file": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br",
       "bytes": 43264720,
@@ -433,6 +439,12 @@
       "bytes": 41096165,
       "sha256": "641985b889948754ea71a000ab17c6786a8041b57f43ef0481936cec39980ab4",
       "name": "esp32:esp32:esp32s3"
+    },
+    "esp32-esp32s31": {
+      "file": "dist/packs/cores/esp32/4.0.0/esp32-esp32-esp32s31/c922a3726d0b/pack.tar.br",
+      "bytes": 57368213,
+      "sha256": "a282e865c709a72050942505687f49045d1a4062aef5f9d839c1ba240c83c0ac",
+      "name": "esp32:esp32:esp32s31"
     },
     "avr-leonardo-pruned": {
       "file": "dist/packs/pruned/avr/1.8.8/arduino-avr-leonardo/5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284/pack.tar.br",
@@ -470,6 +482,12 @@
       "sha256": "db601bac176fbe6035b4fca473c2dd4d09b773f2160a24688b277c48361fa359",
       "name": "esp32:esp32:esp32c3"
     },
+    "esp32-esp32-esp32c5-pruned": {
+      "file": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32c5/dab77c7e74fe/pack.tar.br",
+      "bytes": 8443581,
+      "sha256": "11357c5630f75c1b752f8249749d48ae5577e1d6087d413de62d9abe71485c4b",
+      "name": "esp32:esp32:esp32c5"
+    },
     "esp32-esp32-esp32c6-pruned": {
       "file": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br",
       "bytes": 13111687,
@@ -493,6 +511,12 @@
       "bytes": 17012868,
       "sha256": "cbe1b279f8b487264f17add5ea5d2c0d94e17e7317024aee18b2fa8c8d6eb9a6",
       "name": "esp32:esp32:esp32s3"
+    },
+    "esp32-esp32-esp32s31-pruned": {
+      "file": "dist/packs/pruned/esp32/4.0.0/esp32-esp32-esp32s31/c922a3726d0b/pack.tar.br",
+      "bytes": 10236207,
+      "sha256": "9fbca28fe6c5bd2f08806da5b22589ebe80a05cc9d24237729d4f1a847d512e0",
+      "name": "esp32:esp32:esp32s31"
     },
     "arduino-renesas-uno-minima-pruned": {
       "file": "dist/packs/pruned/renesas_uno/1.6.0/arduino-renesas-uno-minima/34390aa7293e/pack.tar.br",
@@ -9926,6 +9950,846 @@
       "sha256": "f1845ae9eca7c6c2c3876dcfa134c9e0011f88d13dde19c4b1f84c7db19d09f2",
       "name": "Adafruit VEML7700 Library"
     },
+    "EEPROM@3.3.10@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/EEPROM/3.3.10/dab77c7e74fe/pack.tar.br",
+      "bytes": 21302,
+      "sha256": "a198078307888440a382c5edf386aec7c76b5059b8d9714a8c8399955f18cdb0",
+      "name": "EEPROM"
+    },
+    "SPI@3.3.10@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/SPI/3.3.10/dab77c7e74fe/pack.tar.br",
+      "bytes": 16023,
+      "sha256": "b9a40a03957f0e5f2da0b7ad315c23bbeaf6311532721ce06c969e2c45af173f",
+      "name": "SPI"
+    },
+    "Wire@3.3.10@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Wire/3.3.10/dab77c7e74fe/pack.tar.br",
+      "bytes": 22445,
+      "sha256": "852a4c7e191e335b701bfe59f575a5fdc9ebe5546c3b18cb2770c45a24bd9089",
+      "name": "Wire"
+    },
+    "LiquidCrystal@1.0.7@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/LiquidCrystal/1.0.7/dab77c7e74fe/pack.tar.br",
+      "bytes": 15661,
+      "sha256": "30589ef3983f58489a9ce383a4d562950cbe979373995bdaef8e5373ebc1b458",
+      "name": "LiquidCrystal"
+    },
+    "Stepper@1.1.3@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Stepper/1.1.3/dab77c7e74fe/pack.tar.br",
+      "bytes": 11821,
+      "sha256": "8da8e1bfad98e7015b18face07eb13b9aa6718ccc3a7f95bb4efcd9cdd03a4c3",
+      "name": "Stepper"
+    },
+    "SD@1.3.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/SD/1.3.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 71112,
+      "sha256": "eb3c2610a849618d596a6ab99f9b9e745e1a88e7525ed970fdebd52a552ddda7",
+      "name": "SD"
+    },
+    "FastLED@3.10.10@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/FastLED/3.10.10/dab77c7e74fe/pack.tar.br",
+      "bytes": 14249399,
+      "sha256": "24d76d565476b6881ee27a93020063d12e3dcb74bab7b7fcdaf08efb6166fbdd",
+      "name": "FastLED"
+    },
+    "Adafruit NeoPixel@1.16.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_NeoPixel/1.16.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 70281,
+      "sha256": "4c73e97f85fb31b9812c862f629dfee2888aa24be4896205b666eb31377f6e2b",
+      "name": "Adafruit NeoPixel"
+    },
+    "Adafruit GFX Library@2.0.1@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_GFX_Library/2.0.1/dab77c7e74fe/pack.tar.br",
+      "bytes": 411075,
+      "sha256": "e733d3b532cf6ecf9abd10b2654148a2141f9a1fc2af837c45df07b8167ea9be",
+      "name": "Adafruit GFX Library"
+    },
+    "Adafruit SSD1306@2.5.18@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_SSD1306/2.5.18/dab77c7e74fe/pack.tar.br",
+      "bytes": 42161,
+      "sha256": "c80dfad3e2d820bf9ede8c9d5d322e61dd88ca9db2137e36d7eb56898804e642",
+      "name": "Adafruit SSD1306"
+    },
+    "Adafruit BusIO@1.17.4@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_BusIO/1.17.4/dab77c7e74fe/pack.tar.br",
+      "bytes": 37268,
+      "sha256": "a441d3bd47c95df85118d0946473d8155d6c8c3b900e46a22636388b7a3e7371",
+      "name": "Adafruit BusIO"
+    },
+    "Adafruit Unified Sensor@1.2.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_Unified_Sensor/1.2.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 20358,
+      "sha256": "fa6d001be2ce54ed661e1f7cded0f8c781d86f96c4da795ce5b43bdf13a627ef",
+      "name": "Adafruit Unified Sensor"
+    },
+    "DHT sensor library@1.4.7@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/DHT_sensor_library/1.4.7/dab77c7e74fe/pack.tar.br",
+      "bytes": 30942,
+      "sha256": "bace3d712badc78dc46a39de0f020b5bcabc2d2149074f4f9981036a64f06c11",
+      "name": "DHT sensor library"
+    },
+    "ArduinoJson@7.4.3@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/ArduinoJson/7.4.3/dab77c7e74fe/pack.tar.br",
+      "bytes": 66535,
+      "sha256": "6a46971d3ab018de738e4bc0637721a08f5b1fbc8858a2202315811f8a0696a7",
+      "name": "ArduinoJson"
+    },
+    "PubSubClient@2.8@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/PubSubClient/2.8/dab77c7e74fe/pack.tar.br",
+      "bytes": 35886,
+      "sha256": "f02f0ad0b826d84e5f39c6914c2d91b1801c59bbb91b01426d35d4109a2afabe",
+      "name": "PubSubClient"
+    },
+    "IRremote@4.7.1@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/IRremote/4.7.1/dab77c7e74fe/pack.tar.br",
+      "bytes": 133188,
+      "sha256": "558743fb9046ab9180d7134449329526519a57be2b12b993bfe96b31280005c6",
+      "name": "IRremote"
+    },
+    "U8g2@2.36.19@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/U8g2/2.36.19/dab77c7e74fe/pack.tar.br",
+      "bytes": 17899344,
+      "sha256": "e07d0e9de880a7a1a6eb68b025306eb428a6cb4d49f040a033da0563ca2c7d8d",
+      "name": "U8g2"
+    },
+    "Adafruit BME280 Library@2.3.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_BME280_Library/2.3.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 466431,
+      "sha256": "aacf7a399937e8c5dde2989498c7c4af15d110b1764f937dafd73fb324894ed7",
+      "name": "Adafruit BME280 Library"
+    },
+    "Adafruit BMP280 Library@3.0.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_BMP280_Library/3.0.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 485084,
+      "sha256": "2dcfbfef15fb1cefef7fd2374cc6a5b12d1127e2d5a0dd49cc0222fef0f1d434",
+      "name": "Adafruit BMP280 Library"
+    },
+    "Adafruit SHT31 Library@2.2.2@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_SHT31_Library/2.2.2/dab77c7e74fe/pack.tar.br",
+      "bytes": 445280,
+      "sha256": "c86dfc806f69533595e8d1bb9a0f07014146374e552d69a0caaabe34b7114d45",
+      "name": "Adafruit SHT31 Library"
+    },
+    "Adafruit MCP9808 Library@2.0.2@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_MCP9808_Library/2.0.2/dab77c7e74fe/pack.tar.br",
+      "bytes": 153025,
+      "sha256": "b75bd617366bbc9aca2bb3f1a27d133c176bade1c2637936c34325cde5c61847",
+      "name": "Adafruit MCP9808 Library"
+    },
+    "Adafruit ADS1X15@2.6.2@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_ADS1X15/2.6.2/dab77c7e74fe/pack.tar.br",
+      "bytes": 18236,
+      "sha256": "6a322f9e4133e81e476e395df9a8c39633f2a2fb6af4737246035b990f98523d",
+      "name": "Adafruit ADS1X15"
+    },
+    "NewPing@1.9.7@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/NewPing/1.9.7/dab77c7e74fe/pack.tar.br",
+      "bytes": 17587,
+      "sha256": "33ac10069cb7869c219ac2e65e90f9ada575ea482e16dc38c4230518c1135b3a",
+      "name": "NewPing"
+    },
+    "RTClib@2.1.4@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/RTClib/2.1.4/dab77c7e74fe/pack.tar.br",
+      "bytes": 48373,
+      "sha256": "b02b6504a2ecee4688c2a8aaa8da8d259f48198e0f13871122db192280e3009a",
+      "name": "RTClib"
+    },
+    "Time@1.6.1@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Time/1.6.1/dab77c7e74fe/pack.tar.br",
+      "bytes": 31941,
+      "sha256": "6d3b108e8804aa684783a22555b902e2ff3fd6d8fee7b3a9752eebeed10a5f70",
+      "name": "Time"
+    },
+    "ArduinoHttpClient@0.6.2@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/ArduinoHttpClient/0.6.2/dab77c7e74fe/pack.tar.br",
+      "bytes": 55776,
+      "sha256": "8d2f8537e892f3a0a3b9428055048f9998e110450722763fa9015f0a2d4a9848",
+      "name": "ArduinoHttpClient"
+    },
+    "Adafruit ILI9341@1.7.1@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_ILI9341/1.7.1/dab77c7e74fe/pack.tar.br",
+      "bytes": 36772,
+      "sha256": "218a2ff18f42a46767372499d3e62b11e2459ed32b4b804be6d342f0d1697bc2",
+      "name": "Adafruit ILI9341"
+    },
+    "Adafruit ST7735 and ST7789 Library@1.12.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_ST7735_and_ST7789_Library/1.12.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 48406,
+      "sha256": "75517a583c91fc4ab0ff60df9c0b15bcf0f1d190808b5b3b7120ca8ad6f50b00",
+      "name": "Adafruit ST7735 and ST7789 Library"
+    },
+    "Adafruit RGB LCD Shield Library@1.2.2@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_RGB_LCD_Shield_Library/1.2.2/dab77c7e74fe/pack.tar.br",
+      "bytes": 25794,
+      "sha256": "6cfadf334ef4e34d53be1f48a988d6221d2972e2011753b327ee1c88baf6fc88",
+      "name": "Adafruit RGB LCD Shield Library"
+    },
+    "Adafruit VS1053 Library@1.4.5@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_VS1053_Library/1.4.5/dab77c7e74fe/pack.tar.br",
+      "bytes": 53551,
+      "sha256": "a7abf2866269e5330d04d9ab5bfaf9cd6a28e8c776ba419637b1790b252b5c2b",
+      "name": "Adafruit VS1053 Library"
+    },
+    "SparkFun BME280@2.0.11@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/SparkFun_BME280/2.0.11/dab77c7e74fe/pack.tar.br",
+      "bytes": 26797,
+      "sha256": "aac8e1de731dbdad8379a3513e6668779ebe1f8bb30e9bda470a1d93cebb34f0",
+      "name": "SparkFun BME280"
+    },
+    "WiFi@1.2.7@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/WiFi/1.2.7/dab77c7e74fe/pack.tar.br",
+      "bytes": 86020,
+      "sha256": "6250abda46dbb2b7553e9c7d59d42f2a38a16a08003992ff3051045245fe01da",
+      "name": "WiFi"
+    },
+    "Ethernet@2.0.2@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Ethernet/2.0.2/dab77c7e74fe/pack.tar.br",
+      "bytes": 82987,
+      "sha256": "d91ccd6de579b326b163eb93de8acfee5cf06f239d60eddd19f8176d3e2c3e17",
+      "name": "Ethernet"
+    },
+    "ArduinoBLE@2.1.1@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/ArduinoBLE/2.1.1/dab77c7e74fe/pack.tar.br",
+      "bytes": 243400,
+      "sha256": "cdef994d106f7988e8dd1db607dbfc1cc86355fac1fe07615b4ddb8cd61a1105",
+      "name": "ArduinoBLE"
+    },
+    "ArduinoMqttClient@0.1.8@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/ArduinoMqttClient/0.1.8/dab77c7e74fe/pack.tar.br",
+      "bytes": 32101,
+      "sha256": "d5fba81124c30b1fcf1e029c194df6cc292c8de39692103e5bc2227ad83d5b77",
+      "name": "ArduinoMqttClient"
+    },
+    "WiFi101@0.16.1@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/WiFi101/0.16.1/dab77c7e74fe/pack.tar.br",
+      "bytes": 138092,
+      "sha256": "209202cdeb7045d28021c0237d6f58d50e92bb918cdc16a22bb1513b8c294158",
+      "name": "WiFi101"
+    },
+    "WiFiManager@2.0.17@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/WiFiManager/2.0.17/dab77c7e74fe/pack.tar.br",
+      "bytes": 319276,
+      "sha256": "6c1ace35e036a3fe55bb434268b44a7c8b4c30ff66bce949b04295b47f7f8117",
+      "name": "WiFiManager"
+    },
+    "TinyGSM@0.13.0-rc.1@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/TinyGSM/0.13.0-rc.1/dab77c7e74fe/pack.tar.br",
+      "bytes": 153240,
+      "sha256": "3d46ca57bbe12ddf89c27a1adf66928f1c1bf342a0ee327af2bc35a2dc39f648",
+      "name": "TinyGSM"
+    },
+    "ArduinoIoTCloud@2.10.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/ArduinoIoTCloud/2.10.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 214660,
+      "sha256": "4e69d412db35784fa31267de5421c7ef74425b19e973cfe30fc3064201ee31ea",
+      "name": "ArduinoIoTCloud"
+    },
+    "ArduinoECCX08@1.4.1@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/ArduinoECCX08/1.4.1/dab77c7e74fe/pack.tar.br",
+      "bytes": 67202,
+      "sha256": "325b5bdf93c631d8a4305e5a83dab18705f1748add47d033905e8a2c581cecb4",
+      "name": "ArduinoECCX08"
+    },
+    "ArduinoBearSSL@1.8.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/ArduinoBearSSL/1.8.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 765495,
+      "sha256": "fa2538f3952e53c5d416bf6c434570bc8be930069d1754f1015ee59f83304aa2",
+      "name": "ArduinoBearSSL"
+    },
+    "WebSockets@2.7.2@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/WebSockets/2.7.2/dab77c7e74fe/pack.tar.br",
+      "bytes": 114109,
+      "sha256": "9ca860bb6f2a9d945902e0b8621bb30add82109d093a21ef2a86797f207e0a56",
+      "name": "WebSockets"
+    },
+    "AsyncTCP@1.1.4@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/AsyncTCP/1.1.4/dab77c7e74fe/pack.tar.br",
+      "bytes": 44870,
+      "sha256": "2012b85ff573eb357d64f3925e855a34b37b3dcddd1ba07242dc57c5300a9ac9",
+      "name": "AsyncTCP"
+    },
+    "AsyncMqttClient@0.9.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/AsyncMqttClient/0.9.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 109035,
+      "sha256": "cd8365de7b65d68d4f8fd07a74a95cc53e3c7b55ca1b246729bc298ad100c4bf",
+      "name": "AsyncMqttClient"
+    },
+    "ThingSpeak@2.1.1@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/ThingSpeak/2.1.1/dab77c7e74fe/pack.tar.br",
+      "bytes": 18303,
+      "sha256": "33d785e2f6760bf00e0c61b80853f6dc680447da1c738c79dbe3ad2d8219af30",
+      "name": "ThingSpeak"
+    },
+    "Adafruit MQTT Library@3.0.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_MQTT_Library/3.0.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 928758,
+      "sha256": "968697723c49ed468b4882347cfb962627bae3dedff79d23b3149b2298b2f6da",
+      "name": "Adafruit MQTT Library"
+    },
+    "Adafruit FONA Library@2.0.6@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_FONA_Library/2.0.6/dab77c7e74fe/pack.tar.br",
+      "bytes": 81575,
+      "sha256": "540dc70bf52f97d2df261d76d924df2bd744f025d4c0bf284a14e3dc740f16a8",
+      "name": "Adafruit FONA Library"
+    },
+    "Adafruit GPS Library@1.9.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_GPS_Library/1.9.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 104756,
+      "sha256": "77e26b8d9a031dd793d07129770e783c69916033c5d0fce8167ad82e8379b20c",
+      "name": "Adafruit GPS Library"
+    },
+    "TinyGPSPlus@1.0.3@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/TinyGPSPlus/1.0.3/dab77c7e74fe/pack.tar.br",
+      "bytes": 22125,
+      "sha256": "1a782b14cd357e11d015e7136cfdb5983d6e459ae9bc250023c23512abaa6af2",
+      "name": "TinyGPSPlus"
+    },
+    "NeoGPS@4.2.9@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/NeoGPS/4.2.9/dab77c7e74fe/pack.tar.br",
+      "bytes": 89909,
+      "sha256": "de1f451cdbf83ee332613befb461f37108cf45f74ca60bcf19a51cede3e598c4",
+      "name": "NeoGPS"
+    },
+    "ArduinoOTA@1.1.1@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/ArduinoOTA/1.1.1/dab77c7e74fe/pack.tar.br",
+      "bytes": 45950,
+      "sha256": "7a907960bc625a87d670d253b3280a471230250006ade35c99d41b87784211e0",
+      "name": "ArduinoOTA"
+    },
+    "SdFat@2.3.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/SdFat/2.3.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 334248,
+      "sha256": "e9f18cfac67f7755e498eb1c37b773f574094e1c9a8d9e074626ad8df10388d5",
+      "name": "SdFat"
+    },
+    "DS3231@1.2.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/DS3231/1.2.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 65377,
+      "sha256": "b6f0ca5f75d6d3a5e54b536e0856e93cd706d8f4f3d88029e4c67088c1eb34b1",
+      "name": "DS3231"
+    },
+    "SimpleTimer@1.0.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/SimpleTimer/1.0.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 8637,
+      "sha256": "9484f6b4f086470067a261c0bca74b91d8be7b8cdded95db3f6c806784c191e7",
+      "name": "SimpleTimer"
+    },
+    "AccelStepper@1.64@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/AccelStepper/1.64/dab77c7e74fe/pack.tar.br",
+      "bytes": 35686,
+      "sha256": "cf49032a43b89ab6a252a018a4950889b638d756cda5259e816381a21b1559c4",
+      "name": "AccelStepper"
+    },
+    "Adafruit PWM Servo Driver Library@3.0.3@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_PWM_Servo_Driver_Library/3.0.3/dab77c7e74fe/pack.tar.br",
+      "bytes": 20340,
+      "sha256": "36966aefb32ff56513ccb4cf5bf9b7fcaa01036ebf516deb92e50636778e7ea2",
+      "name": "Adafruit PWM Servo Driver Library"
+    },
+    "Keypad@3.1.1@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Keypad/3.1.1/dab77c7e74fe/pack.tar.br",
+      "bytes": 16784,
+      "sha256": "1ead9b6cf2b93e8a6be44c982a9f7c6bf589a81c72d73d30d195140edac79de3",
+      "name": "Keypad"
+    },
+    "Encoder@1.4.4@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Encoder/1.4.4/dab77c7e74fe/pack.tar.br",
+      "bytes": 17458,
+      "sha256": "943c177e3552b3913fe900e822af4d8f5959b150a0d7aa7d6e294f9c7bde62b5",
+      "name": "Encoder"
+    },
+    "Bounce2@2.71@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Bounce2/2.71/dab77c7e74fe/pack.tar.br",
+      "bytes": 12766,
+      "sha256": "b1ec7ca0443572ebbc116ac0d7b13133b74f06136ee7e46a25aef556b836889d",
+      "name": "Bounce2"
+    },
+    "TM1637@1.2.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/TM1637/1.2.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 1225466,
+      "sha256": "cada16ec123e3427ce598b8f245da627e74adc4f3aaa82e6a89bff1af7fe584b",
+      "name": "TM1637"
+    },
+    "Streaming@6.3.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Streaming/6.3.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 9711,
+      "sha256": "2d12bde30dad27f75e9b072ed059a8816b1bfdc2b3ba6ce82bc50d197f3e5d6c",
+      "name": "Streaming"
+    },
+    "CircularBuffer@1.4.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/CircularBuffer/1.4.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 48433,
+      "sha256": "b4a757b67dcb5500b173ac61af4a54d5acb5e34fd1c6b41e83e18aa2c7fe2e3a",
+      "name": "CircularBuffer"
+    },
+    "Adafruit DotStar@1.2.5@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_DotStar/1.2.5/dab77c7e74fe/pack.tar.br",
+      "bytes": 40961,
+      "sha256": "902110a4c382c490c9616f0abc7a5f66fd61dac2c8ed692fd34e62af91fd9fc9",
+      "name": "Adafruit DotStar"
+    },
+    "WS2812FX@1.4.7@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/WS2812FX/1.4.7/dab77c7e74fe/pack.tar.br",
+      "bytes": 86132,
+      "sha256": "d13c3a0d3fed699a845302b99d747972e07bdb243620c2315ee5f3059721a972",
+      "name": "WS2812FX"
+    },
+    "Adafruit MPU6050@2.2.9@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_MPU6050/2.2.9/dab77c7e74fe/pack.tar.br",
+      "bytes": 355757,
+      "sha256": "dc449f9068895483b2150ea0c501c54c775c8775bc1b55dc81ef8f73b4b3e719",
+      "name": "Adafruit MPU6050"
+    },
+    "Adafruit LIS3DH@1.3.0@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_LIS3DH/1.3.0/dab77c7e74fe/pack.tar.br",
+      "bytes": 486614,
+      "sha256": "19e6a4f90b8e4582ba8ffd3b850fbc0e4106cc5e9d0fb4c6a2055cb2b49eae0a",
+      "name": "Adafruit LIS3DH"
+    },
+    "Adafruit TSL2591 Library@1.4.5@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_TSL2591_Library/1.4.5/dab77c7e74fe/pack.tar.br",
+      "bytes": 22540,
+      "sha256": "08319b4b8635b61138f734db47d7cda779193d3852087919b992ecefe9e1ccd8",
+      "name": "Adafruit TSL2591 Library"
+    },
+    "Adafruit APDS9960 Library@1.3.1@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_APDS9960_Library/1.3.1/dab77c7e74fe/pack.tar.br",
+      "bytes": 322553,
+      "sha256": "5834dbea8a2666f0848ac0d105ed52bc39268ae7a7246402eca3bdbdee3e02d4",
+      "name": "Adafruit APDS9960 Library"
+    },
+    "Adafruit BNO055@1.6.4@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_BNO055/1.6.4/dab77c7e74fe/pack.tar.br",
+      "bytes": 4684635,
+      "sha256": "818ee2ed21620be4f59721fb06583e1a31a6ad29cd9f8b7ea3bedada8ef1a863",
+      "name": "Adafruit BNO055"
+    },
+    "Adafruit BME680 Library@2.0.6@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_BME680_Library/2.0.6/dab77c7e74fe/pack.tar.br",
+      "bytes": 767827,
+      "sha256": "2c5887b92bf88bf108437b7d3a54f5bc8c77595ce2331f9744a2ad8a76c7ee35",
+      "name": "Adafruit BME680 Library"
+    },
+    "Adafruit VEML7700 Library@2.1.6@esp32@dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32c5/Adafruit_VEML7700_Library/2.1.6/dab77c7e74fe/pack.tar.br",
+      "bytes": 21516,
+      "sha256": "a0ffc30fe15696d56825a94b0a84cb48d07d1a344af9fc099b324a70aae081ea",
+      "name": "Adafruit VEML7700 Library"
+    },
+    "EEPROM@4.0.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/EEPROM/4.0.0/c922a3726d0b/pack.tar.br",
+      "bytes": 23368,
+      "sha256": "7401a0acd51d375c04d5a5a495b0bfb6fb181f363e6b5099243dd1992e2a0a56",
+      "name": "EEPROM"
+    },
+    "SPI@4.0.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/SPI/4.0.0/c922a3726d0b/pack.tar.br",
+      "bytes": 18495,
+      "sha256": "40504be8f89757540d6689165814f8f03fde458f72c8397da22bbe8b1aebf73e",
+      "name": "SPI"
+    },
+    "Wire@4.0.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Wire/4.0.0/c922a3726d0b/pack.tar.br",
+      "bytes": 26894,
+      "sha256": "098389557ce13c200e660902e90bf638353e896fd4617d93b4770a983728ec54",
+      "name": "Wire"
+    },
+    "LiquidCrystal@1.0.7@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/LiquidCrystal/1.0.7/c922a3726d0b/pack.tar.br",
+      "bytes": 18685,
+      "sha256": "d8d43700ddf9189150c19a46d2d3fda14e7f403cf005b50c6f1b8c0a0ac9e341",
+      "name": "LiquidCrystal"
+    },
+    "Stepper@1.1.3@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Stepper/1.1.3/c922a3726d0b/pack.tar.br",
+      "bytes": 14164,
+      "sha256": "ea66948ce0af1f39cec31e12a7df326b04536dab138fa3d43e69a56320df87b3",
+      "name": "Stepper"
+    },
+    "SD@1.3.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/SD/1.3.0/c922a3726d0b/pack.tar.br",
+      "bytes": 77421,
+      "sha256": "118316e3f0e8c3c7682138c35661687425049a69bd9e2c5a023f0767aa7540c6",
+      "name": "SD"
+    },
+    "Adafruit NeoPixel@1.16.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_NeoPixel/1.16.0/c922a3726d0b/pack.tar.br",
+      "bytes": 73777,
+      "sha256": "2ada29a4e16d223e929422cbde18bec198fdc3cca9e1a75f1196436900e0199b",
+      "name": "Adafruit NeoPixel"
+    },
+    "Adafruit GFX Library@2.0.1@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_GFX_Library/2.0.1/c922a3726d0b/pack.tar.br",
+      "bytes": 426484,
+      "sha256": "d00960769c45718bd1783e76901790224b429e119e0ab9c80d8e7291d5f2c4b8",
+      "name": "Adafruit GFX Library"
+    },
+    "Adafruit SSD1306@2.5.18@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_SSD1306/2.5.18/c922a3726d0b/pack.tar.br",
+      "bytes": 47961,
+      "sha256": "b10ebbf0a4e3351f5b74ab099283de6e74fd6dc1eba2154433dad3cb726d3d02",
+      "name": "Adafruit SSD1306"
+    },
+    "Adafruit BusIO@1.17.4@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_BusIO/1.17.4/c922a3726d0b/pack.tar.br",
+      "bytes": 41676,
+      "sha256": "64ff0db227936abd626efac1afadc32fdde832e9b4669956871b07b17251eb7c",
+      "name": "Adafruit BusIO"
+    },
+    "Adafruit Unified Sensor@1.2.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_Unified_Sensor/1.2.0/c922a3726d0b/pack.tar.br",
+      "bytes": 22109,
+      "sha256": "d73f4de28448526f130d9e8e73a34f2c7519373291cc904ae65557c26f76e648",
+      "name": "Adafruit Unified Sensor"
+    },
+    "DHT sensor library@1.4.7@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/DHT_sensor_library/1.4.7/c922a3726d0b/pack.tar.br",
+      "bytes": 34054,
+      "sha256": "59e6d3a2ee0f3a9e4d12d991b106fb1b63291d057a4b175684fbcc7ae202d63a",
+      "name": "DHT sensor library"
+    },
+    "ArduinoJson@7.4.3@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/ArduinoJson/7.4.3/c922a3726d0b/pack.tar.br",
+      "bytes": 67600,
+      "sha256": "85f59e53e98fecb6b63d613f05fbff221668f57e6fe0f77fe7d432eb9e2df773",
+      "name": "ArduinoJson"
+    },
+    "PubSubClient@2.8@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/PubSubClient/2.8/c922a3726d0b/pack.tar.br",
+      "bytes": 45214,
+      "sha256": "f64b222464cfa80eb45658bc25d58fd1c5745f573039146e223b5ee1e7a345e7",
+      "name": "PubSubClient"
+    },
+    "IRremote@4.7.1@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/IRremote/4.7.1/c922a3726d0b/pack.tar.br",
+      "bytes": 134922,
+      "sha256": "38f3a0d2c12bfa6193eac995e5180f18e3e4648fc305dcd7ce69cac0f161dc3a",
+      "name": "IRremote"
+    },
+    "U8g2@2.36.19@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/U8g2/2.36.19/c922a3726d0b/pack.tar.br",
+      "bytes": 18033735,
+      "sha256": "3a440fc234655667cd87a1bf2b00398e7aeccd63701ba9562c4c10d8c9be67a7",
+      "name": "U8g2"
+    },
+    "Adafruit BME280 Library@2.3.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_BME280_Library/2.3.0/c922a3726d0b/pack.tar.br",
+      "bytes": 471357,
+      "sha256": "16263bc553687e20442a5a7db9e0e3e17d4c47d1f06900ff69b4ab8083a323c3",
+      "name": "Adafruit BME280 Library"
+    },
+    "Adafruit BMP280 Library@3.0.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_BMP280_Library/3.0.0/c922a3726d0b/pack.tar.br",
+      "bytes": 489444,
+      "sha256": "f6033663fa594aab3db441ae39b04b8f45a70c99025e7717329002fb06bca8d8",
+      "name": "Adafruit BMP280 Library"
+    },
+    "Adafruit SHT31 Library@2.2.2@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_SHT31_Library/2.2.2/c922a3726d0b/pack.tar.br",
+      "bytes": 447142,
+      "sha256": "1c5bd0654b8b9f81e9a720a40a81a8abdea84470683a8babbea84067ba3e528e",
+      "name": "Adafruit SHT31 Library"
+    },
+    "Adafruit MCP9808 Library@2.0.2@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_MCP9808_Library/2.0.2/c922a3726d0b/pack.tar.br",
+      "bytes": 155002,
+      "sha256": "0d6ea6da067532bed1f4b830ccb7e7b0b0fbba1eb1bf54539d310a48311cd99e",
+      "name": "Adafruit MCP9808 Library"
+    },
+    "Adafruit ADS1X15@2.6.2@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_ADS1X15/2.6.2/c922a3726d0b/pack.tar.br",
+      "bytes": 20122,
+      "sha256": "c084fb9d15bb75b6142f6031e7b714b12a9390a931dde4a5f20704063922af6c",
+      "name": "Adafruit ADS1X15"
+    },
+    "NewPing@1.9.7@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/NewPing/1.9.7/c922a3726d0b/pack.tar.br",
+      "bytes": 19392,
+      "sha256": "58a13b9abee917acc4b44e37b1724769129b844d6ee3e6bc1e853c7fd8161b8b",
+      "name": "NewPing"
+    },
+    "RTClib@2.1.4@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/RTClib/2.1.4/c922a3726d0b/pack.tar.br",
+      "bytes": 57283,
+      "sha256": "d3e150440ad8270df86726265dc5e9b66a543985a36402bdbb2c02294a189064",
+      "name": "RTClib"
+    },
+    "Time@1.6.1@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Time/1.6.1/c922a3726d0b/pack.tar.br",
+      "bytes": 34497,
+      "sha256": "63116a046526328c9f329a55ba83641afb5502079a3c6e39a7d42a28e061a487",
+      "name": "Time"
+    },
+    "ArduinoHttpClient@0.6.2@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/ArduinoHttpClient/0.6.2/c922a3726d0b/pack.tar.br",
+      "bytes": 65023,
+      "sha256": "591e2bea7e344f23a1e18cbdc28d9abfdb244084ccd7456ef05255fe5640599a",
+      "name": "ArduinoHttpClient"
+    },
+    "Adafruit ILI9341@1.7.1@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_ILI9341/1.7.1/c922a3726d0b/pack.tar.br",
+      "bytes": 38797,
+      "sha256": "5ff9c925651c85ad4d881048480c30a0f842272b0d59fd4d9a1703fc5b03bddc",
+      "name": "Adafruit ILI9341"
+    },
+    "Adafruit ST7735 and ST7789 Library@1.12.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_ST7735_and_ST7789_Library/1.12.0/c922a3726d0b/pack.tar.br",
+      "bytes": 51989,
+      "sha256": "2d5879fe2dba5a4b6017b9fce613c177431e2ce47cb791009b8770faf7d5732f",
+      "name": "Adafruit ST7735 and ST7789 Library"
+    },
+    "Adafruit RGB LCD Shield Library@1.2.2@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_RGB_LCD_Shield_Library/1.2.2/c922a3726d0b/pack.tar.br",
+      "bytes": 29485,
+      "sha256": "595aacfa4b529b178b3015ae3b917ad7b2432bd132dbc6c2d7e200de7da7a5f6",
+      "name": "Adafruit RGB LCD Shield Library"
+    },
+    "Adafruit VS1053 Library@1.4.5@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_VS1053_Library/1.4.5/c922a3726d0b/pack.tar.br",
+      "bytes": 59666,
+      "sha256": "12a523ecda291af4eee73dbc4aecfb323b61cbaf97d2cad4acbe36b5f0334ecf",
+      "name": "Adafruit VS1053 Library"
+    },
+    "SparkFun BME280@2.0.11@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/SparkFun_BME280/2.0.11/c922a3726d0b/pack.tar.br",
+      "bytes": 31595,
+      "sha256": "9bfc473cb93ca64ab76462b47a1fe57cdae8884c1c72bb3bb0dfe0f8395b833b",
+      "name": "SparkFun BME280"
+    },
+    "WiFi@1.2.7@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/WiFi/1.2.7/c922a3726d0b/pack.tar.br",
+      "bytes": 100398,
+      "sha256": "0a0bf11aed3ebc8f41bc1ac47ef4b7c7bf4280a0c7edf059098eaa76545c3233",
+      "name": "WiFi"
+    },
+    "Ethernet@2.0.2@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Ethernet/2.0.2/c922a3726d0b/pack.tar.br",
+      "bytes": 97543,
+      "sha256": "8f4974469287a2ce56b08d6bf5a8803cf63762b9eca961167090cfe5f9d44d57",
+      "name": "Ethernet"
+    },
+    "ArduinoMqttClient@0.1.8@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/ArduinoMqttClient/0.1.8/c922a3726d0b/pack.tar.br",
+      "bytes": 39326,
+      "sha256": "67d7aae5e7a9521334e1902af5e4038c92e1b2fcd6e6f0cef3d5dfa207a0ccb9",
+      "name": "ArduinoMqttClient"
+    },
+    "WiFi101@0.16.1@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/WiFi101/0.16.1/c922a3726d0b/pack.tar.br",
+      "bytes": 139177,
+      "sha256": "eeccd4633d00d67e6da6665d087264cdc34ec8215fb50532874ee5c7e2d2b224",
+      "name": "WiFi101"
+    },
+    "WiFiManager@2.0.17@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/WiFiManager/2.0.17/c922a3726d0b/pack.tar.br",
+      "bytes": 381397,
+      "sha256": "033ab5a70b29ef4d3e0c6eb2b641f1784bfc367edf32a951a278cfc708a72b57",
+      "name": "WiFiManager"
+    },
+    "TinyGSM@0.13.0-rc.1@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/TinyGSM/0.13.0-rc.1/c922a3726d0b/pack.tar.br",
+      "bytes": 154336,
+      "sha256": "f6ce1aaa3a4eb90f00e13ae6e39fd5f538e450c6045038312bd17489329760e0",
+      "name": "TinyGSM"
+    },
+    "ArduinoIoTCloud@2.10.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/ArduinoIoTCloud/2.10.0/c922a3726d0b/pack.tar.br",
+      "bytes": 246416,
+      "sha256": "02197ca46ab249d00542952e695798c358dbce2dcb9879bcad6e78f244a15272",
+      "name": "ArduinoIoTCloud"
+    },
+    "ArduinoECCX08@1.4.1@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/ArduinoECCX08/1.4.1/c922a3726d0b/pack.tar.br",
+      "bytes": 78854,
+      "sha256": "f31980470ed23ce817906fded281d8b831f6e718bfb100608b1ef83af2ebc67d",
+      "name": "ArduinoECCX08"
+    },
+    "ArduinoBearSSL@1.8.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/ArduinoBearSSL/1.8.0/c922a3726d0b/pack.tar.br",
+      "bytes": 897855,
+      "sha256": "84399dff4a32846a0c53781ca18ef78278582eb6f39ef75c4e20927e58e6cf3a",
+      "name": "ArduinoBearSSL"
+    },
+    "WebSockets@2.7.2@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/WebSockets/2.7.2/c922a3726d0b/pack.tar.br",
+      "bytes": 135977,
+      "sha256": "1416de9843908d3248fd817f6fd571e288f09b101a1dcb587bc2d04d8f7aa557",
+      "name": "WebSockets"
+    },
+    "AsyncTCP@1.1.4@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/AsyncTCP/1.1.4/c922a3726d0b/pack.tar.br",
+      "bytes": 55976,
+      "sha256": "4c81644a335bef07b8c9058d24f9dbfe830d7542e0fb6a28969af352bacee5c8",
+      "name": "AsyncTCP"
+    },
+    "AsyncMqttClient@0.9.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/AsyncMqttClient/0.9.0/c922a3726d0b/pack.tar.br",
+      "bytes": 145539,
+      "sha256": "170f22d1f9089a35009fe6797e30c2308e9753c20ffb89ccb54f2bad0e96b919",
+      "name": "AsyncMqttClient"
+    },
+    "ThingSpeak@2.1.1@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/ThingSpeak/2.1.1/c922a3726d0b/pack.tar.br",
+      "bytes": 19649,
+      "sha256": "3bd6c4e1bc41cbc3432370ba5b269228ae3834c0f4d94af2b61abb6534bf8149",
+      "name": "ThingSpeak"
+    },
+    "Adafruit MQTT Library@3.0.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_MQTT_Library/3.0.0/c922a3726d0b/pack.tar.br",
+      "bytes": 935756,
+      "sha256": "f1f13b24072f6b53147528bc7a101824eca8516b1fd5602a165c551fe01a213a",
+      "name": "Adafruit MQTT Library"
+    },
+    "Adafruit FONA Library@2.0.6@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_FONA_Library/2.0.6/c922a3726d0b/pack.tar.br",
+      "bytes": 90966,
+      "sha256": "486161bf4ab43a402ef6e8629147239598b1537fdccee89e23f132328152d9fa",
+      "name": "Adafruit FONA Library"
+    },
+    "Adafruit GPS Library@1.9.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_GPS_Library/1.9.0/c922a3726d0b/pack.tar.br",
+      "bytes": 120007,
+      "sha256": "6a14cd8d8502d221679667115cea5007bd452b264cf5410835bf7b11d6d1f9c9",
+      "name": "Adafruit GPS Library"
+    },
+    "TinyGPSPlus@1.0.3@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/TinyGPSPlus/1.0.3/c922a3726d0b/pack.tar.br",
+      "bytes": 25336,
+      "sha256": "9044fbf46fff2654cb39b19a4c35aa07dc996fe27c8443095786bcbe9a71ae48",
+      "name": "TinyGPSPlus"
+    },
+    "NeoGPS@4.2.9@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/NeoGPS/4.2.9/c922a3726d0b/pack.tar.br",
+      "bytes": 99851,
+      "sha256": "cc586875e51b86945ed58e14c82be88c6911c471203c2447410f763c1c9e07f4",
+      "name": "NeoGPS"
+    },
+    "ArduinoOTA@1.1.1@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/ArduinoOTA/1.1.1/c922a3726d0b/pack.tar.br",
+      "bytes": 53275,
+      "sha256": "3b4e0d0bdb4f80e395a10d10f7925390b98fe2b75c2aa340bff5819dce41136b",
+      "name": "ArduinoOTA"
+    },
+    "SdFat@2.3.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/SdFat/2.3.0/c922a3726d0b/pack.tar.br",
+      "bytes": 386527,
+      "sha256": "86d923b46fbef3db5c976a523cec133c3109702b92930634945dfd0c68e064d5",
+      "name": "SdFat"
+    },
+    "DS3231@1.2.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/DS3231/1.2.0/c922a3726d0b/pack.tar.br",
+      "bytes": 71680,
+      "sha256": "96fa684a75acbd3bf1358c57d9691fecc7133fc936bc30d75f7f8dbdb2b415c1",
+      "name": "DS3231"
+    },
+    "SimpleTimer@1.0.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/SimpleTimer/1.0.0/c922a3726d0b/pack.tar.br",
+      "bytes": 9784,
+      "sha256": "93aed9d090e47822b19b3bf62b5c17768423c0314106d7a14abc5388b9a577ca",
+      "name": "SimpleTimer"
+    },
+    "AccelStepper@1.64@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/AccelStepper/1.64/c922a3726d0b/pack.tar.br",
+      "bytes": 38999,
+      "sha256": "ea6003b9a0a92d83ac7dfb8ddd747f340ae9bd40c8a0cd33a4991615dc656f49",
+      "name": "AccelStepper"
+    },
+    "Adafruit PWM Servo Driver Library@3.0.3@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_PWM_Servo_Driver_Library/3.0.3/c922a3726d0b/pack.tar.br",
+      "bytes": 22217,
+      "sha256": "2021edc60bd03945b6f48b842613565a3de9c5fa3bfe8b30052b70998ffa0488",
+      "name": "Adafruit PWM Servo Driver Library"
+    },
+    "Keypad@3.1.1@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Keypad/3.1.1/c922a3726d0b/pack.tar.br",
+      "bytes": 18909,
+      "sha256": "cbb2055599827be2bf75cb3bc894c6d5fea9c968657b8604025becd8db408207",
+      "name": "Keypad"
+    },
+    "Encoder@1.4.4@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Encoder/1.4.4/c922a3726d0b/pack.tar.br",
+      "bytes": 18619,
+      "sha256": "ef3854a0c06e68c2355c4dc222474819a4b303234c4ed55e54179d52600cbdcb",
+      "name": "Encoder"
+    },
+    "Bounce2@2.71@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Bounce2/2.71/c922a3726d0b/pack.tar.br",
+      "bytes": 14550,
+      "sha256": "2442c446de368d324281f4b6c9b8187fb5cedb1a72cddb17cc83dc72beb9b558",
+      "name": "Bounce2"
+    },
+    "TM1637@1.2.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/TM1637/1.2.0/c922a3726d0b/pack.tar.br",
+      "bytes": 1227638,
+      "sha256": "6720cd7299402dcd4d69e435db7be02dac461d19053832ac28dcb53bf0ce5f85",
+      "name": "TM1637"
+    },
+    "Streaming@6.3.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Streaming/6.3.0/c922a3726d0b/pack.tar.br",
+      "bytes": 10789,
+      "sha256": "263294e8c7ce190c550da3ba51da15d3f645caef6217a2fa9da13ad0ebd9e9b3",
+      "name": "Streaming"
+    },
+    "CircularBuffer@1.4.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/CircularBuffer/1.4.0/c922a3726d0b/pack.tar.br",
+      "bytes": 49510,
+      "sha256": "c16b7c8a201f37a210811c2acbde2928af187c12f14681908127a1fa37c3dbf5",
+      "name": "CircularBuffer"
+    },
+    "Adafruit DotStar@1.2.5@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_DotStar/1.2.5/c922a3726d0b/pack.tar.br",
+      "bytes": 43546,
+      "sha256": "dc9b8c227bb34e914cd8f29ee542cee19cecec8b19420b8162559d8765ff4d50",
+      "name": "Adafruit DotStar"
+    },
+    "WS2812FX@1.4.7@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/WS2812FX/1.4.7/c922a3726d0b/pack.tar.br",
+      "bytes": 100545,
+      "sha256": "6071bd85cde051d89d8393649d9b8b1ef15a78f799a1a975250dfb7491dd40f5",
+      "name": "WS2812FX"
+    },
+    "Adafruit MPU6050@2.2.9@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_MPU6050/2.2.9/c922a3726d0b/pack.tar.br",
+      "bytes": 359799,
+      "sha256": "ef0b818513cabf8175d1b10372acd4e6130384c1a384cd2d1e42b9ba2f5d7761",
+      "name": "Adafruit MPU6050"
+    },
+    "Adafruit LIS3DH@1.3.0@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_LIS3DH/1.3.0/c922a3726d0b/pack.tar.br",
+      "bytes": 489521,
+      "sha256": "ef1bf4de7286f8ec028e75a0c5c006a9227f0a637c8f2f7899886b8e5ab2d85e",
+      "name": "Adafruit LIS3DH"
+    },
+    "Adafruit TSL2591 Library@1.4.5@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_TSL2591_Library/1.4.5/c922a3726d0b/pack.tar.br",
+      "bytes": 24950,
+      "sha256": "50198ed528777004f370ef834bc121f0ee33f57f63a478ead9ad339840f53d7b",
+      "name": "Adafruit TSL2591 Library"
+    },
+    "Adafruit APDS9960 Library@1.3.1@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_APDS9960_Library/1.3.1/c922a3726d0b/pack.tar.br",
+      "bytes": 325596,
+      "sha256": "44e30043038991b82cbff0eabe35ec23c169772f3e4902e5469e955d9ad5de9e",
+      "name": "Adafruit APDS9960 Library"
+    },
+    "Adafruit BNO055@1.6.4@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_BNO055/1.6.4/c922a3726d0b/pack.tar.br",
+      "bytes": 4688574,
+      "sha256": "82696ee8ed24f968437f95025888f87b0609902b4ca85d530c62696922ef26e2",
+      "name": "Adafruit BNO055"
+    },
+    "Adafruit BME680 Library@2.0.6@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_BME680_Library/2.0.6/c922a3726d0b/pack.tar.br",
+      "bytes": 775859,
+      "sha256": "4315d3e2b81b5061bd59b8ffa05a64f3dcd69972d1fa51a84956de1492da07b3",
+      "name": "Adafruit BME680 Library"
+    },
+    "Adafruit VEML7700 Library@2.1.6@esp32@c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0": {
+      "file": "dist/packs/libs/esp32/esp32-esp32-esp32s31/Adafruit_VEML7700_Library/2.1.6/c922a3726d0b/pack.tar.br",
+      "bytes": 24163,
+      "sha256": "a0e2583cff883a1c05e3578d93bee8510d38a56ef79704f46626974cf830622e",
+      "name": "Adafruit VEML7700 Library"
+    },
     "x32-sysroot": {
       "file": "web/assets/esp32/x32-sysroot.tar.br",
       "bytes": 1404110,
@@ -9955,6 +10819,12 @@
       "bytes": 11722,
       "sha256": "f84bd1aa39168249d67b47100bb5389d9fab3156dc6dd199abbecad72901bbc2",
       "name": "s3-overlay"
+    },
+    "rv32-s31-sysroot": {
+      "file": "web/assets/esp32/rv32-s31-sysroot.tar.br",
+      "bytes": 1469538,
+      "sha256": "95cfc71e416eb890d2be3d27286c75e5c6e32b826a3795416c201a87c28b7d00",
+      "name": "rv32-s31-sysroot"
     }
   }
 }

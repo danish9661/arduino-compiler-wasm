@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "web/board-runtime.json",
-  "reason": "GitHub Pages caps a published site at 1 GB, and static Pages republishes every .tar.br as a larger .tar.gz. These full core packs are the largest single files on the site; the pruned strict packs are proven to build every shipped demo without them. The Pages deployment therefore omits every non-AVR full core pack (all STM32, RP2040, ESP32 incl. H2/P4, Renesas), marks the boards strict-only in the UI, and publishes no route that could 404. AVR full cores stay published (demo fallback). The full packs stay in git and on the dev server, so the fallback path remains available in every deployment that hosts them them.",
+  "reason": "GitHub Pages caps a published site at 1 GB, and static Pages republishes every .tar.br as a larger .tar.gz. These full core packs are the largest single files on the site; the pruned strict packs are proven to build every shipped demo without them. The Pages deployment therefore omits every non-AVR full core pack (all STM32, RP2040, ESP32 incl. H2/P4/C5/S31, Renesas), marks the boards strict-only in the UI, and publishes no route that could 404. AVR full cores stay published (demo fallback). The full packs stay in git and on the dev server, so the fallback path remains available in every deployment that hosts them them.",
   "keys": [
     "STMicroelectronics-stm32-GenF0-pnum=GENERIC_F042F6PX",
     "STMicroelectronics-stm32-GenF2-pnum=GENERIC_F207VGTX",
@@ -41,10 +41,12 @@
     "disco-disco_f429zi",
     "esp32-esp32",
     "esp32-esp32c3",
+    "esp32-esp32c5",
     "esp32-esp32c6",
     "esp32-esp32h2",
     "esp32-esp32p4",
     "esp32-esp32s3",
+    "esp32-esp32s31",
     "rp2040-rpipico",
     "rp2040-rpipico2",
     "rp2040-rpipico2-riscv",

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-19T15:13:33.992Z",
+  "generatedAt": "2026-12-20T07:07:22.680Z",
   "provenance": "Generated from main dist/packs, dist/library-store, data/top-50-libraries*.json, eval/m0 reference logs and the installed real cores. No invented FQBN, pack, version or hash.",
   "honesty": "Compile artifacts only. No engine run, no L2 verification, no family-ready claim.",
   "boards": [
@@ -3391,6 +3391,120 @@
           "sha256": "746d0ca227068aa735d6f1f70dd6d428f7e8efd2141c5db0dbb667be6637831d",
           "unpackedSha256": "21d93b76cd12afe7757529408cc063ca0825c6f3de0f2a95f8ddd1c88abdeb3d",
           "files": 1231
+        }
+      ]
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c5",
+      "label": "ESP32-C5 (RISC-V)",
+      "board": "c5",
+      "family": "esp32",
+      "mode": "esp32-c5",
+      "demo": "esp32-canary",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "esp32-esp32c5",
+          "kind": "core",
+          "fqbn": "esp32:esp32:esp32c5",
+          "family": "esp32",
+          "path": "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c5/dab77c7e74fe/pack.tar.br",
+          "bytes": 44011408,
+          "sha256": "46a76d4b5136420109054e2aaaf56ae394f70c4fd5cb48ea121c7e89d85a3e55",
+          "flagsHash": "dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f",
+          "target": null,
+          "mcu": null,
+          "url": "/packs/core/esp32-esp32c5/pack.tar.br",
+          "coreVersion": "3.3.10"
+        },
+        {
+          "key": "esp32-esp32-esp32c5-pruned",
+          "kind": "pruned",
+          "fqbn": "esp32:esp32:esp32c5",
+          "family": "esp32",
+          "path": "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32c5/dab77c7e74fe/pack.tar.br",
+          "bytes": 8443581,
+          "sha256": "11357c5630f75c1b752f8249749d48ae5577e1d6087d413de62d9abe71485c4b",
+          "flagsHash": "dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f",
+          "target": null,
+          "mcu": null,
+          "url": "/packs/core/esp32-esp32-esp32c5-pruned/pack.tar.br",
+          "coreVersion": "3.3.10"
+        }
+      ],
+      "flagsHash": "dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f",
+      "libraryFlagsHash": "dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f",
+      "limits": null,
+      "evidence": [
+        "dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c5/dab77c7e74fe/pack.tar.br",
+        "dist/packs/pruned/esp32/3.3.10/esp32-esp32-esp32c5/dab77c7e74fe/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "auxPacks": [
+        {
+          "key": "rv32-sysroot",
+          "url": "/packs/esp32/rv32-sysroot.tar.br",
+          "bytes": 1407166,
+          "sha256": "746d0ca227068aa735d6f1f70dd6d428f7e8efd2141c5db0dbb667be6637831d",
+          "unpackedSha256": "21d93b76cd12afe7757529408cc063ca0825c6f3de0f2a95f8ddd1c88abdeb3d",
+          "files": 1231
+        }
+      ]
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s31",
+      "label": "ESP32-S31 (RISC-V)",
+      "board": "s31",
+      "family": "esp32",
+      "mode": "esp32-s31",
+      "demo": "esp32-canary",
+      "status": "pack",
+      "packs": [
+        {
+          "key": "esp32-esp32s31",
+          "kind": "core",
+          "fqbn": "esp32:esp32:esp32s31",
+          "family": "esp32",
+          "path": "dist/packs/cores/esp32/4.0.0/esp32-esp32-esp32s31/c922a3726d0b/pack.tar.br",
+          "bytes": 57368213,
+          "sha256": "a282e865c709a72050942505687f49045d1a4062aef5f9d839c1ba240c83c0ac",
+          "flagsHash": "c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0",
+          "target": null,
+          "mcu": null,
+          "url": "/packs/core/esp32-esp32s31/pack.tar.br",
+          "coreVersion": "4.0.0"
+        },
+        {
+          "key": "esp32-esp32-esp32s31-pruned",
+          "kind": "pruned",
+          "fqbn": "esp32:esp32:esp32s31",
+          "family": "esp32",
+          "path": "dist/packs/pruned/esp32/4.0.0/esp32-esp32-esp32s31/c922a3726d0b/pack.tar.br",
+          "bytes": 10236207,
+          "sha256": "9fbca28fe6c5bd2f08806da5b22589ebe80a05cc9d24237729d4f1a847d512e0",
+          "flagsHash": "c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0",
+          "target": null,
+          "mcu": null,
+          "url": "/packs/core/esp32-esp32-esp32s31-pruned/pack.tar.br",
+          "coreVersion": "4.0.0"
+        }
+      ],
+      "flagsHash": "c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0",
+      "libraryFlagsHash": "c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0",
+      "limits": null,
+      "evidence": [
+        "dist/packs/cores/esp32/4.0.0/esp32-esp32-esp32s31/c922a3726d0b/pack.tar.br",
+        "dist/packs/pruned/esp32/4.0.0/esp32-esp32-esp32s31/c922a3726d0b/pack.tar.br"
+      ],
+      "note": "Real immutable CI core pack from main dist/packs; compile artifact only — no engine run, no L2, no ready claim. No board-specific lld overlay was built; a link failure is reported with exact stderr, never hidden.",
+      "auxPacks": [
+        {
+          "key": "rv32-s31-sysroot",
+          "url": "/packs/esp32/rv32-s31-sysroot.tar.br",
+          "bytes": 1469538,
+          "sha256": "95cfc71e416eb890d2be3d27286c75e5c6e32b826a3795416c201a87c28b7d00",
+          "unpackedSha256": "ec66231b4f803b44b565cfcb2acc9c6776c2566759064b9fa082d64fa79020d0",
+          "files": 1290
         }
       ]
     },

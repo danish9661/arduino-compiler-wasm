@@ -4,10 +4,10 @@ Every number in this file is read from the cited evidence file. Anything not in 
 **not** claimed. There is **no hardware L3** and **no `ready` board** here; all L2 rows are
 simulator evidence.
 
-## 1. FQBN registry (68 boards)
+## 1. FQBN registry (70 boards)
 
-Source: `data/fqbns.json` (`fqbnCount: 68`, `canonicalLibraryCount: 100`,
-`totalLibraryRows: 6800`, `totalPackedRows: 4720`, `totalExtensionRows: 570`, `libraries/index.json`: `5,202` packed entries).
+Source: `data/fqbns.json` (`fqbnCount: 70`, `canonicalLibraryCount: 100`,
+`totalLibraryRows: 7000`, `totalPackedRows: 4860`, `totalExtensionRows: 570`, `libraries/index.json`: `5,342` packed entries).
 Each FQBN has a 100-row canonical library manifest (`rows`); the "packed" column counts
 canonical rows with a real hash-pinned library pack. Family- and board-specific core-bundled
 libraries (plus ESP32 `NimBLE-Arduino` and `ESP32 HID Keyboard` on the four cb661e boards;
@@ -84,7 +84,9 @@ ESP32-H2/P4 carry no extension rows) live in each board's
 | 66 | `STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8` | stm32 / NUCLEO_F030R8 (Nucleo_64) | 2.12.0 | 2,602,463 | 68 / 32 / 0 | — |
 | 67 | `esp32:esp32:esp32h2` | esp32 / ESP32H2 (RISC-V) | 3.3.10 | 40,611,842 | 68 / 15 / 17 | — |
 | 68 | `esp32:esp32:esp32p4` | esp32 / ESP32P4 (RISC-V) | 3.3.10 | 46,277,068 | 68 / 15 / 17 | — |
-| | | | | | **68 × 100 =** | **6,800 canonical rows** | **570 extension rows (5,202 total packed)** |
+| 69 | `esp32:esp32:esp32c5` | esp32 / ESP32C5 (RISC-V) | 3.3.10 | 44,011,408 | 71 / 12 / 17 | — |
+| 70 | `esp32:esp32:esp32s31` | esp32 / ESP32S31 (RISC-V) | 4.0.0 | 57,368,213 | 69 / 14 / 17 | — |
+| | | | | | **70 × 100 =** | **7,000 canonical rows** | **570 extension rows (5,342 total packed)** |
 
 ## 2. Cross-board browser firmware matrix — 39/40
 

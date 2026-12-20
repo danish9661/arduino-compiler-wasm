@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 // PACK100_ROOT overrides where repo-relative pack paths are resolved (default main).
 const DATA_ROOT = process.argv.includes('--main') ? MAIN_ROOT : ROOT;
 const RESOLVE_ROOT = process.env.PACK100_ROOT ? path.resolve(process.env.PACK100_ROOT) : MAIN_ROOT;
-const SLUGS = ['esp32-esp32-esp32', 'esp32-esp32-esp32s3', 'esp32-esp32-esp32c3', 'esp32-esp32-esp32c6', 'esp32-esp32-esp32h2', 'esp32-esp32-esp32p4'];
+const SLUGS = ['esp32-esp32-esp32', 'esp32-esp32-esp32s3', 'esp32-esp32-esp32c3', 'esp32-esp32-esp32c6', 'esp32-esp32-esp32h2', 'esp32-esp32-esp32p4', 'esp32-esp32-esp32c5', 'esp32-esp32-esp32s31'];
 // Classic/S3/C3/C6 share the cb661e family flagsHash; H2 and P4 were built
 // with their own (eb63ca2bdd19 / ecc4a5f6f5e3).
 const EXPECTED_FLAGS = {
@@ -24,6 +24,8 @@ const EXPECTED_FLAGS = {
   'esp32-esp32-esp32c6': 'cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2',
   'esp32-esp32-esp32h2': 'eb63ca2bdd196a55097f70878955bba973a15a410520b2401690d58369452713',
   'esp32-esp32-esp32p4': 'ecc4a5f6f5e3d8a9830a9c95309e125a20cb4532ef1cd72d64c89f14c6fb23f4',
+  'esp32-esp32-esp32c5': 'dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f',
+  'esp32-esp32-esp32s31': 'c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0',
 };
 const pf = await import(pathToFileURL(path.join(MAIN_ROOT, 'packs/pack-format.mjs')).href);
 const { sha256, canonicalJSON, deserializePack, verifyPackFile } = pf;
@@ -32,7 +34,7 @@ const canonical = JSON.parse(fs.readFileSync(path.join(MAIN_ROOT, 'data/top-100-
 const totals = { boards: 0, rows: 0, packed: 0, notPacked: 0, na: 0, bytes: 0, packsVerified: 0, failures: 0 };
 for (const slug of SLUGS) {
   const reg = JSON.parse(fs.readFileSync(path.join(MAIN_ROOT, 'data/fqbns.json'), 'utf8')).fqbnCount;
-  assert.equal(reg, 68, 'FQBN registry count');
+  assert.equal(reg, 70, 'FQBN registry count');
   const mf = JSON.parse(fs.readFileSync(path.join(DATA_ROOT, 'data/fqbns', slug, 'libraries.json'), 'utf8'));
   const report = JSON.parse(fs.readFileSync(path.join(DATA_ROOT, 'eval/pack100', `${slug}.json`), 'utf8'));
   assert.equal(mf.count, 100, `${slug}: manifest count`);
@@ -91,5 +93,5 @@ for (const slug of SLUGS) {
   }
   totals.boards++;
 }
-assert.equal(totals.rows, 600);
+assert.equal(totals.rows, 800);
 console.log(`PASS pack100-esp [${DATA_ROOT === MAIN_ROOT ? 'main' : 'worktree'} manifests, resolved from ${RESOLVE_ROOT}]: ${totals.boards} boards, ${totals.rows} rows, ${totals.packed} packed (${totals.packsVerified} files re-verified), ${totals.notPacked} named failures, ${totals.na} not-applicable, ${totals.bytes} bytes`);

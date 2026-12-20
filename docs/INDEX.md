@@ -22,7 +22,7 @@ Start with [README.md](../README.md) for the claim boundary and commands, then
 
 - `.github/workflows/pages.yml` builds the static site, fetches and verifies the
   hash-pinned toolchain (`clang.wasm` + `include.tgz`), transcodes `.tar.br` packs
-  to `.tar.gz`, applies the site size policy (`web/pages-unpublished.json`, 958 MB
+  to `.tar.gz`, applies the site size policy (`web/pages-unpublished.json`, 974 MB
   under the 1,000 MB ceiling), and deploys via GitHub Pages from `main`.
 - `.github/workflows/publish.yml` runs the test/index gate on release publish or
   `workflow_dispatch`, publishes the trimmed npm tarball (provenance) and GitHub

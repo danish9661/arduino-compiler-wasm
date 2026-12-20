@@ -10,9 +10,9 @@ This repository keeps **one canonical copy** of every file (no duplicate build f
 |---|---|---|---|
 | Browser UI, Worker, WASI host, preprocessor, diagnostics | `web/` | Yes | Excludes `web/node_modules/` |
 | Engine API (`createEngine`, boards, catalog, policy) + `.d.ts` | `src/engine/` | Yes | Entry points defined in `package.json` `exports` |
-| Board registry & core library policy | `data/fqbns.json`, `data/core-libraries.json` | Yes | 68 FQBNs |
-| Per-board library manifests (100 canonical + extensions) | `data/fqbns/<slug>/libraries.json` | Yes | 6,800 canonical rows + 570 extension rows |
-| Unified library catalog | `libraries/index.json` | Yes | 5,202 packed entries |
+| Board registry & core library policy | `data/fqbns.json`, `data/core-libraries.json` | Yes | 70 FQBNs |
+| Per-board library manifests (100 canonical + extensions) | `data/fqbns/<slug>/libraries.json` | Yes | 7,000 canonical rows + 570 extension rows |
+| Unified library catalog | `libraries/index.json` | Yes | 5,342 packed entries |
 | WebAssembly compiler + Clang resource headers | `toolchain/clang-v3/clang.wasm`, `toolchain/clang-v3/include.tgz` | **No** (too large; fetched at runtime) | Served from GitHub Pages mirror or your CDN; licenses in `toolchain/` |
 | Precompiled core packs | `dist/packs/` | **No** (fetched at runtime) | Brotli `.tar.br` (or `.tar.gz` on GitHub Pages) |
 | Precompiled library & extension packs | `dist/packs/libs/` | **No** (fetched at runtime) | Hash-pinned `pack.tar.br` archives (`meta.json`, `plan.json`, `include/**`, `obj/**`) |
@@ -23,7 +23,7 @@ This repository keeps **one canonical copy** of every file (no duplicate build f
 
 ## 2. Hosting on your own website or CDN (with GitHub as backup)
 
-GitHub remains the source of truth and GitHub Pages acts as a built-in fallback. To serve the heavy binary assets (published site ~958 MB, under the 1,000 MB Pages ceiling; the full repo also keeps unpublished full core packs) from your own backend/frontend or a CDN (e.g., Cloudflare R2):
+GitHub remains the source of truth and GitHub Pages acts as a built-in fallback. To serve the heavy binary assets (published site ~974 MB, under the 1,000 MB Pages ceiling; the full repo also keeps unpublished full core packs) from your own backend/frontend or a CDN (e.g., Cloudflare R2):
 
 ### Option A: Assemble a single deploy folder on demand
 Run:

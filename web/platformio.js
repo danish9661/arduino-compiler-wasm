@@ -3,7 +3,7 @@
  * arduino-compiler-wasm. Maps `[env:*]` settings (`board`, `framework`,
  * `build_flags`, `build_unflags`, `lib_deps`, `lib_ignore`, `board_build.*`,
  * `board_upload.*`, `monitor_speed`, `upload_speed`), `src/`/`include/` TUs,
- * and `data/` filesystem firmware files to our 68 FQBNs, Arduino/SDK mode,
+ * and `data/` filesystem firmware files to our 70 FQBNs, Arduino/SDK mode,
  * board options, and packed library names.
  */
 

@@ -1770,20 +1770,25 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     if (tok.startsWith('-D') && tok.includes('\\"')) return tok.replaceAll('\\"', '"');
     if (tok === idfPrefix) return '/inc/idf/';
     if (tok.startsWith(idfPrefix)) return '/inc/idf/' + tok.slice(idfPrefix.length);
-    if (tok.startsWith('-I/tmp/')) return '-I/project';
-    if (tok.includes('/qio_qspi/include')) return '-I/inc/qio';
+    // Firmware include roots installed under /tmp (ESP32-S31 core 4.0.0 in the
+    // pinned build tree) must be remapped before the generic project check.
+    if (tok.includes('/qio_qspi/include') || tok.includes('/qio_opi/include')) return '-I/inc/qio';
     if (tok.includes('/cores/esp32')) return '-I/inc/core';
     if (tok.includes('/variants/')) return '-I/inc/variant';
+    if (tok.startsWith('-I/tmp/')) return '-I/project';
     return tok;
   };
   const arch = cfg.arch;
+  // ESP32-S31 (core 4.0.0) ships GCC 15.2.0 headers; every other ESP32 board
+  // uses the pinned 14.2.0 toolchain. Both sysroot packs keep the same layout.
+  const gccVersion = cfg.gccVersion ?? (cfg.board === 's31' ? '15.2.0' : '14.2.0');
   const preamble = [
     '-target', cfg.triple, '-fintegrated-as', '-nostdinc++',
     `--sysroot=/sysroot/${arch}`,
-    '-isystem', `/sysroot/${arch}/include/c++/14.2.0`,
-    '-isystem', `/sysroot/${arch}/include/c++/14.2.0/${arch}`,
-    '-isystem', `/sysroot/lib/gcc/${arch}/14.2.0/include`,
-    '-isystem', `/sysroot/lib/gcc/${arch}/14.2.0/include-fixed`,
+    '-isystem', `/sysroot/${arch}/include/c++/${gccVersion}`,
+    '-isystem', `/sysroot/${arch}/include/c++/${gccVersion}/${arch}`,
+    '-isystem', `/sysroot/lib/gcc/${arch}/${gccVersion}/include`,
+    '-isystem', `/sysroot/lib/gcc/${arch}/${gccVersion}/include-fixed`,
   ];
   // Uploaded ZIP libraries: mount real headers and compile source TUs with
   // the same plan argv (exactly like planBuild/stmBuild).
@@ -1877,7 +1882,7 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     '-nostartfiles', '-fno-rtti', '-fno-lto', '-Wno-frame-address', '--cref',
     '--no-warn-rwx-segments', '--warn-common', '-EL', '-mlongcalls',
     '-mdisable-hardware-atomics', '-mfix-esp32-psram-cache-issue',
-    '-mfix-esp32-psram-cache-strategy=memw',
+    '-mfix-esp32-psram-cache-strategy=memw', '-mno-cm-popret',
   ]);
   // Harvested link lines repeat each -l several times (588 tokens / 143
   // unique on classic); inside --start-group/--end-group repeats make lld
@@ -1904,7 +1909,16 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
     // the RISC-V ISA/ABI, so drop only these driver tokens — never invent a
     // replacement emulation.
     if (DRIVER_ONLY.has(tok) || tok.startsWith('-fno-builtin-') || tok.startsWith('-L')
-      || tok === '-o' || tok.startsWith('-march=') || tok.startsWith('-mabi=')) continue;
+      || tok === '-o' || tok.startsWith('-march=') || tok.startsWith('-mabi=')
+      || tok.startsWith('-mtune=')) continue;
+    // ESP32-S31 core 4.0.0's harvested link line asks for --orphan-handling=error.
+    // The pinned vanilla ld.lld reports its own synthetic .symtab/.strtab
+    // sections as orphans there; the boards that link today pass =warn. Use the
+    // same diagnostic level and let unresolved symbols still fail by name.
+    if (tok === '--orphan-handling=error' && cfg.board === 's31') {
+      linkArgv.push('--orphan-handling=warn');
+      continue;
+    }
     if (tok === '-T') { linkArgv.push('-T', '/lnk/' + la[++i]); continue; }
     if (tok === '{{OBJS}}') { linkArgv.push(...(hasSketch ? [OBJ] : []), ...tuObjects, '/obj/core.a', ...libObjects, ...zipTus.map((_, i) => `/build/zip${i}.o`)); continue; }
     if (tok === '{{LIBS}}') { linkArgv.push(...libs); continue; }
@@ -1916,7 +1930,8 @@ async function espBuild(ctx, state, cfg, corePacks, libPacks = [], auxResultsPro
   // __init_array_start/__init_array_end bracket (KEEP .init_array), so clang's
   // global constructor actually runs. See web/build-classic-ctor-overlay.mjs
   // and packs/test-esp32-global-ctors.mjs (30/30, static bracket proof).
-  if (cfg.board === 'c6' || cfg.board === 'h2' || cfg.board === 'p4') {
+  if (cfg.board === 'c6' || cfg.board === 'h2' || cfg.board === 'p4'
+    || cfg.board === 'c5' || cfg.board === 's31') {
     // ESP32-C6/H2/P4 compatibility shim, NOT an IDF script. The real arduino-cli GNU
     // ld map (evidence: eval/pack100/esp-fini.json) shows every `.fini_array`
     // input discarded by --gc-sections (address 0x0): the harvested IDF

@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-20T03:42:06.000Z",
+  "generatedAt": "2026-12-20T07:20:05.131Z",
   "test": "web/site-size.mjs",
   "ceilingMB": 1000,
-  "fileBytes": 930035510,
-  "files": 10502,
-  "directories": 12205,
-  "duEstimateMB": 958,
+  "fileBytes": 947002667,
+  "files": 10530,
+  "directories": 12284,
+  "duEstimateMB": 974,
   "packBytes": {
-    "brotli": 498091944,
-    "gzip": 774628606,
-    "packs": 4295
+    "brotli": 500890906,
+    "gzip": 788415913,
+    "packs": 4321
   },
   "unpublished": {
     "source": "web/pages-unpublished.json",
-    "reason": "GitHub Pages caps a published site at 1 GB, and static Pages republishes every .tar.br as a larger .tar.gz. These full core packs are the largest single files on the site; the pruned strict packs are proven to build every shipped demo without them. The Pages deployment therefore omits every non-AVR full core pack (all STM32, RP2040, ESP32 incl. H2/P4, Renesas), marks the boards strict-only in the UI, and publishes no route that could 404. AVR full cores stay published (demo fallback). The full packs stay in git and on the dev server, so the fallback path remains available in every deployment that hosts them them.",
+    "reason": "GitHub Pages caps a published site at 1 GB, and static Pages republishes every .tar.br as a larger .tar.gz. These full core packs are the largest single files on the site; the pruned strict packs are proven to build every shipped demo without them. The Pages deployment therefore omits every non-AVR full core pack (all STM32, RP2040, ESP32 incl. H2/P4/C5/S31, Renesas), marks the boards strict-only in the UI, and publishes no route that could 404. AVR full cores stay published (demo fallback). The full packs stay in git and on the dev server, so the fallback path remains available in every deployment that hosts them them.",
     "packs": [
       {
         "key": "STMicroelectronics-stm32-GenF0-pnum=GENERIC_F042F6PX",
@@ -245,6 +245,12 @@
         "gzip": 67764632
       },
       {
+        "key": "esp32-esp32c5",
+        "fqbn": "esp32:esp32:esp32c5",
+        "bytes": 44011408,
+        "gzip": 73634281
+      },
+      {
         "key": "esp32-esp32c6",
         "fqbn": "esp32:esp32:esp32c6",
         "bytes": 43264720,
@@ -267,6 +273,12 @@
         "fqbn": "esp32:esp32:esp32s3",
         "bytes": 41096165,
         "gzip": 61416505
+      },
+      {
+        "key": "esp32-esp32s31",
+        "fqbn": "esp32:esp32:esp32s31",
+        "bytes": 57368213,
+        "gzip": 105730607
       },
       {
         "key": "rp2040-rpipico",
@@ -401,7 +413,7 @@
         "gzip": 7420282
       }
     ],
-    "gzipBytes": 881975669
+    "gzipBytes": 1061340557
   },
   "overByMB": 0,
   "largestPacks": [
@@ -426,6 +438,11 @@
       "gzip": 20612690
     },
     {
+      "dest": "packs/core/esp32-esp32-esp32s31-pruned/pack.tar.br",
+      "brotli": 10236207,
+      "gzip": 18634998
+    },
+    {
       "dest": "packs/main/dist/packs/family/esp32/3.3.10/esp32-sub-riscv32-pruned-3b718f65/pack.tar.br",
       "brotli": 10029748,
       "gzip": 17327555
@@ -441,6 +458,11 @@
       "gzip": 14289185
     },
     {
+      "dest": "packs/core/esp32-esp32-esp32c5-pruned/pack.tar.br",
+      "brotli": 8443581,
+      "gzip": 14018703
+    },
+    {
       "dest": "packs/core/arduino-renesas-uno-minima-pruned/pack.tar.br",
       "brotli": 4751229,
       "gzip": 13028982
@@ -454,16 +476,6 @@
       "dest": "packs/main/dist/packs/family/rp2040/6.0.0/rp2040-family-pruned-0234787f/pack.tar.br",
       "brotli": 7610025,
       "gzip": 11861047
-    },
-    {
-      "dest": "packs/core/esp32-esp32-esp32p4-pruned/pack.tar.br",
-      "brotli": 6934461,
-      "gzip": 11719084
-    },
-    {
-      "dest": "packs/core/esp32-esp32-esp32h2-pruned/pack.tar.br",
-      "brotli": 6850913,
-      "gzip": 11337693
     }
   ],
   "failures": 0

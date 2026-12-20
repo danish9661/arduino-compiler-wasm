@@ -34,6 +34,14 @@ export const ESP32_ASSETS = Object.freeze({
     "unpackedBytes": 90624,
     "unpackedSha256": "1c52afe7aa18d7bc0bd5fdcfa707546a8f20d03094732dfa777015adce5a1f38"
   },
+  "rv32-s31-sysroot": {
+    "url": assetUrl("/packs/esp32/rv32-s31-sysroot.tar.br"),
+    "bytes": 1469538,
+    "sha256": "95cfc71e416eb890d2be3d27286c75e5c6e32b826a3795416c201a87c28b7d00",
+    "files": 1290,
+    "unpackedBytes": 17561600,
+    "unpackedSha256": "ec66231b4f803b44b565cfcb2acc9c6776c2566759064b9fa082d64fa79020d0"
+  },
   "esp32-ledc-overlay": {
     "url": assetUrl("/packs/esp32/esp32-ledc-overlay.tar.br"),
     "bytes": 61445,

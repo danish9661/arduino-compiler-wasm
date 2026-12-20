@@ -20,7 +20,7 @@ This document is the complete technical handover for the next agent or maintaine
 
 ---
 
-## 2. Current Board & Library Coverage (68 FQBNs)
+## 2. Current Board & Library Coverage (70 FQBNs)
 
 Registry: [data/fqbns.json](data/fqbns.json) | Unified catalog: [libraries/index.json](libraries/index.json) | Docs: [docs/DEVICE-MATRIX.md](docs/DEVICE-MATRIX.md)
 
@@ -30,16 +30,49 @@ Registry: [data/fqbns.json](data/fqbns.json) | Unified catalog: [libraries/index
 | **RP2040 / RP2350** | `arduino-pico` `6.0.0` (on Pico-SDK) | 5: `rpipico`, `rpipicow` (BLE `ipbtstack=ipv4btcble`), `rpipico2`, `rpipico2w`, `rpipico2:arch=riscv` |
 | **STM32** | `Arduino_Core_STM32` `2.12.0` (CMSIS + HAL) | 51 boards across F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L4/U5/WB/WL and more; exact FQBNs are in `data/fqbns.json` and [docs/DEVICE-MATRIX.md](docs/DEVICE-MATRIX.md) §1 |
 | **Renesas Uno R4** | `arduino:renesas_uno` `1.6.0` (RA4M1 + FSP; WiFi board adds ESP32-S3 module libs) | 2: `arduino:renesas_uno:minima`, `arduino:renesas_uno:unor4wifi` |
-| **ESP32** | `arduino-esp32` `3.3.10` (on ESP-IDF) | 6: `esp32:esp32:esp32`, `esp32:esp32:esp32s3`, `esp32:esp32:esp32c3`, `esp32:esp32:esp32c6`, `esp32:esp32:esp32h2`, `esp32:esp32:esp32p4` |
+| **ESP32** | `arduino-esp32` `3.3.10` (7 boards) / `4.0.0` (1 board) on ESP-IDF | 8: `esp32:esp32:esp32`, `esp32:esp32:esp32s3`, `esp32:esp32:esp32c3`, `esp32:esp32:esp32c6`, `esp32:esp32:esp32h2`, `esp32:esp32:esp32p4` (3.3.10); `esp32:esp32:esp32c5` (3.3.10); `esp32:esp32:esp32s31` (4.0.0) |
 
-- **Canonical library rows:** **6,800** (`68 × 100` in `data/fqbns/<slug>/libraries.json`)
+- **Canonical library rows:** **7,000** (`70 × 100` in `data/fqbns/<slug>/libraries.json`)
 - **Core-bundled & wireless/HID extension rows:** **570** across ESP32 (four cb661e boards carry the core-bundled IDF libraries plus `WiFi`/`BLE`/`USB`/`NimBLE-Arduino`/`HID`; H2/P4 have 100 canonical rows and no extension rows), RP2040 and STM32, and Renesas Uno R4
-- **Total packed entries in `libraries/index.json`:** **5,202** (canonical packed **4,720** + extension packed rows; all hash-verified pack paths)
-- **Pruned core packs:** all **68** boards have a pruned pack (`packs/test-pruned-coverage.mjs` **889/889 PASS**)
+- **Total packed entries in `libraries/index.json`:** **5,342** (canonical packed **4,860** + extension packed rows; all hash-verified pack paths)
+- **Pruned core packs:** all **70** boards have a pruned pack (`packs/test-pruned-coverage.mjs` **PASS**)
 
 ---
 
 ## 3. Recently Added Features & Fixes (Commit `d74ad036` and preceding `main` commits)
+
+### Dec 20, 2026 — ESP32-C5 and ESP32-S31 (70-board registry)
+
+- **Two new ESP32 RISC-V boards:** `esp32:esp32:esp32c5` from the installed
+  `arduino-esp32` `3.3.10` core (toolchain `esp-rv32/2512`, GCC 14.2.0, libs
+  `esp32c5-libs/3.3.10`, bootloader offset `0x2000`, flash dio/80m/4MB) and
+  `esp32:esp32:esp32s31` from `arduino-esp32` `4.0.0` (GCC 15.2.0,
+  `esp32s31-libs/4.0.0`, bootloader `0x2000`, qio dir `qio_opi`).
+- **Core packs:** C5 `46a76d4b…` 44,011,408 B (4,101 files, flagsHash
+  `dab77c7e…`); S31 `a282e865…` 57,368,213 B (7,069 files, flagsHash
+  `c922a372…`). `packs/build-core-esp32.mjs` gained multilib archive selection
+  (C5 `rv32imac_zicsr_zifencei/ilp32`, S31
+  `rv32imafc_zicsr_zifencei_zaamo_zalrsc/ilp32f`), S31 FP-ABI ELF patch
+  (`0x6` → `0x2`), CLIC entry-0 `R_RISCV_CALL_PLT` fix, and `qio_qspi`/
+  `qio_opi` handling. S31 adds a `rv32-s31-sysroot.tar.br` asset (1,469,538 B).
+- **Pruned packs (repaired for real browser Wire/I2C and std::function links):**
+  C5 `11357c56…` 8,443,581 B adds `libesp_driver_i2c.a`,
+  `libhal.a(i2c_hal.c.obj)` and `libsoc.a(i2c_periph.c.obj)`; S31 `9fbca28f…`
+  10,236,207 B adds `functional.o` to thin `libstdc++.a`. Both are verified
+  browser links from pruned packs alone with GCC-selected multilib archives.
+- **100-row library manifests:** C5 **71 packed / 12 installable-not-packed**;
+  S31 **69 packed / 14 installable-not-packed** (17 not-applicable-to-family per
+  board). Failures are concrete named build failures, not fabricated rows.
+  Registry totals: **70 FQBNs**, **7,000** canonical rows, **4,860** canonical
+  packed rows, **5,342** catalog entries.
+- **Browser runtime:** `web/full-worker.js` now selects per-board GCC version,
+  qio directory, `DRIVER_ONLY`, S31 `--orphan-handling=warn`, and C5/S31
+  fini/CLIC link shims; C5/S31 return honestly ELF-only artifacts (no harvested
+  image path yet). `web/test-esp32-browser.mjs` covers both boards' pruned-only
+  and library builds.
+- **Pages policy:** non-AVR full core packs for C5/S31 are in
+  `web/pages-unpublished.json`; `web/site-size.mjs` measured **974 MB** vs the
+  1,000 MB ceiling after policy trims.
 
 ### Dec 13–19, 2026 — 68-board expansion (STM32 ×51, Uno R4 ×2, ESP32-H2/P4)
 
@@ -82,8 +115,8 @@ packed entries; pruned-core coverage **889/889** over 68 boards.
     P4 link a real RISC-V ELF in the browser. There is **no harvested image/merge path**
     for H2/P4 yet, so the worker returns an honest **ELF-only** artifact with a visible
     note (no fabricated `.bin`).
-- **Pages publication trim & size policy:** `web/pages-unpublished.json` omits the 64
-  non-AVR full core packs from the Pages site; `web/site-size.mjs` measured **958 MB** vs
+- **Pages publication trim & size policy:** `web/pages-unpublished.json` omits the non-AVR
+  full core packs from the Pages site; `web/site-size.mjs` measured **958 MB** vs
   the **1,000 MB** ceiling after policy-tier omissions (U8g2/FastLED/TFT_eSPI/BearSSL/
   WiFi/lvgl/tail STM32 libs/RP2040 libs/ESP32 libs and AVR U8g2 library-store). Full core
   packs remain in the repo but are not published to Pages; the browser uses pruned packs
@@ -305,7 +338,7 @@ Registry **15 → 22 FQBNs**; canonical rows **1500 → 2200**, packed rows
 ### Recommended Thorough Test Plan for the Next Agent
 1. **Run full browser UI & multi-file suites:**
    ```bash
-   node web/test-full-ui.mjs      # checks across all 68 FQBNs
+   node web/test-full-ui.mjs      # checks across all 70 FQBNs
    node web/test-multifile.mjs     # 14/14 multi-tab & diagnostic checks
    node web/test-ble-extension.mjs
    node web/test-pruned-only-all.mjs
@@ -325,7 +358,7 @@ Registry **15 → 22 FQBNs**; canonical rows **1500 → 2200**, packed rows
 6. **Verify `npm pack --dry-run` & TypeScript typecheck:**
    - Run `npm pack --dry-run` and `npx tsc --noEmit` (if `typescript` is installed) against `src/engine/index.d.ts`.
 7. **Verify GitHub Pages workflow & site size:**
-   - Check `.github/workflows/pages.yml` on GitHub Actions to ensure the deployed `site/` stays under the 1,000 MB limit with all 68 boards and 570 extension rows (the Pages policy now targets 958 MB < 1,000 MB ceiling).
+   - Check `.github/workflows/pages.yml` on GitHub Actions to ensure the deployed `site/` stays under the 1,000 MB limit with all 70 boards and 570 extension rows (the Pages policy targets 974 MB < 1,000 MB ceiling).
 
 ---
 

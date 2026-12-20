@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-19T15:16:26.126Z",
-  "provenance": "Generated from installed cores' boards.txt + read-only main eval/m0 plans/compile_commands; ESP32 argv tokens expanded from esp32@3.3.10 boards.txt (sha256 cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72) + platform.txt (sha256 f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae) only. Files: /home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/boards.txt, /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/boards.txt, /home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/boards.txt, /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/boards.txt, /home/danish1075/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/boards.txt.",
+  "generatedAt": "2026-12-20T06:33:05.843Z",
+  "provenance": "Generated from installed cores' boards.txt + read-only main eval/m0 plans/compile_commands; ESP32 argv tokens expanded from esp32@3.3.10 boards.txt (sha256 cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72) + platform.txt (sha256 f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae) and esp32@4.0.0 boards.txt (sha256 7f62b00b5ff7a410ef83bc893052cab02e73c7438dbfa53da8d5e0b19a77840c) + platform.txt (sha256 c696354e11f462d6f4d88d1687ab18b79ed0fea9bc0bbc4d9ffe77aca7c7e3de) only. Files: /home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/boards.txt, /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/boards.txt, /home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/boards.txt, /home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/boards.txt, /home/danish1075/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/boards.txt, /tmp/opencode/a15/packages/esp32/hardware/esp32/4.0.0/boards.txt, /tmp/opencode/a15/packages/esp32/hardware/esp32/4.0.0/platform.txt.",
   "honesty": "Menu options are evidence-backed only. Unavailable items are named, never invented. Unharvested ESP32 partition schemes carry a named refusal reason; no partition blob is fabricated. Upload Speed is informational. No L2 / ready claim.",
   "boards": [
     {
@@ -156157,6 +156157,1827 @@
                   "source": "esp32@3.3.10/boards.txt:577 + platform.txt:105",
                   "sha256": "cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72",
                   "ruleSha256": "f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+                }
+              ],
+              "harvested": true
+            }
+          ]
+        },
+        {
+          "id": "UploadSpeed",
+          "label": "Upload Speed",
+          "available": true,
+          "informational": true,
+          "note": "Upload/flash-time only: no compile flag, define or artifact change.",
+          "options": [
+            {
+              "value": "921600",
+              "label": "921600",
+              "properties": {
+                "upload.speed": "921600"
+              },
+              "default": true,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [],
+              "harvested": false
+            },
+            {
+              "value": "115200",
+              "label": "115200",
+              "properties": {
+                "upload.speed": "115200"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [],
+              "harvested": false
+            },
+            {
+              "value": "256000",
+              "label": "256000",
+              "properties": {
+                "windows": "256000",
+                "upload.speed": "256000"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [],
+              "harvested": false
+            },
+            {
+              "value": "230400",
+              "label": "230400",
+              "properties": {
+                "windows.upload.speed": "256000",
+                "upload.speed": "230400"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [],
+              "harvested": false
+            },
+            {
+              "value": "460800",
+              "label": "460800",
+              "properties": {
+                "linux": "460800",
+                "macosx": "460800",
+                "upload.speed": "460800"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [],
+              "harvested": false
+            },
+            {
+              "value": "512000",
+              "label": "512000",
+              "properties": {
+                "windows": "512000",
+                "upload.speed": "512000"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [],
+              "harvested": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c5",
+      "slug": "esp32-esp32-esp32c5",
+      "family": "esp32",
+      "boardKey": "esp32c5",
+      "boardsTxt": "/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/boards.txt",
+      "supportedMenuCount": 8,
+      "unavailableMenuCount": 0,
+      "menus": [
+        {
+          "id": "FlashSize",
+          "label": "Flash Size",
+          "available": true,
+          "informational": false,
+          "options": [
+            {
+              "value": "4M",
+              "label": "4MB (32Mb)",
+              "properties": {
+                "build.flash_size": "4MB"
+              },
+              "default": true,
+              "imageConfig": {
+                "flash_size": "4MB"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": true
+            },
+            {
+              "value": "8M",
+              "label": "8MB (64Mb)",
+              "properties": {
+                "build.flash_size": "8MB"
+              },
+              "default": false,
+              "imageConfig": {
+                "flash_size": "8MB"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": true
+            },
+            {
+              "value": "2M",
+              "label": "2MB (16Mb)",
+              "properties": {
+                "build.flash_size": "2MB"
+              },
+              "default": false,
+              "imageConfig": {
+                "flash_size": "2MB"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": true
+            },
+            {
+              "value": "16M",
+              "label": "16MB (128Mb)",
+              "properties": {
+                "build.flash_size": "16MB"
+              },
+              "default": false,
+              "imageConfig": {
+                "flash_size": "16MB"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": true
+            }
+          ]
+        },
+        {
+          "id": "FlashMode",
+          "label": "Flash Mode",
+          "available": true,
+          "informational": false,
+          "options": [
+            {
+              "value": "qio",
+              "label": "QIO",
+              "properties": {
+                "build.flash_mode": "dio",
+                "build.boot": "qio"
+              },
+              "default": true,
+              "imageConfig": {
+                "flash_mode": "dio",
+                "boot": "qio"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": true
+            },
+            {
+              "value": "dio",
+              "label": "DIO",
+              "properties": {
+                "build.flash_mode": "dio",
+                "build.boot": "dio"
+              },
+              "default": false,
+              "imageConfig": {
+                "flash_mode": "dio",
+                "boot": "dio"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": true
+            }
+          ]
+        },
+        {
+          "id": "FlashFreq",
+          "label": "Flash Frequency",
+          "available": true,
+          "informational": false,
+          "options": [
+            {
+              "value": "80",
+              "label": "80MHz",
+              "properties": {
+                "build.flash_freq": "80m"
+              },
+              "default": true,
+              "imageConfig": {
+                "flash_freq": "80m"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": true
+            },
+            {
+              "value": "40",
+              "label": "40MHz",
+              "properties": {
+                "build.flash_freq": "40m"
+              },
+              "default": false,
+              "imageConfig": {
+                "flash_freq": "40m"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": true
+            }
+          ]
+        },
+        {
+          "id": "PartitionScheme",
+          "label": "Partition Scheme",
+          "available": true,
+          "informational": false,
+          "options": [
+            {
+              "value": "default",
+              "label": "Default 4MB with spiffs (1.2MB APP/1.5MB SPIFFS)",
+              "properties": {
+                "build.partitions": "default"
+              },
+              "default": true,
+              "imageConfig": {
+                "partitions": "default"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": true
+            },
+            {
+              "value": "defaultffat",
+              "label": "Default 4MB with ffat (1.2MB APP/1.5MB FATFS)",
+              "properties": {
+                "build.partitions": "default_ffat"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "default_ffat"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for default_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "default_8MB",
+              "label": "8M with spiffs (3MB APP/1.5MB SPIFFS)",
+              "properties": {
+                "build.partitions": "default_8MB",
+                "upload.maximum_size": "3342336"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "default_8MB"
+              },
+              "limits": {
+                "maximum_size": 3342336
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for default_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "minimal",
+              "label": "Minimal (1.3MB APP/700KB SPIFFS)",
+              "properties": {
+                "build.partitions": "minimal"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "minimal"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for minimal in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "no_fs",
+              "label": "No FS 4MB (2MB APP x2)",
+              "properties": {
+                "build.partitions": "no_fs",
+                "upload.maximum_size": "2031616"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "no_fs"
+              },
+              "limits": {
+                "maximum_size": 2031616
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for no_fs in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "no_ota",
+              "label": "No OTA (2MB APP/2MB SPIFFS)",
+              "properties": {
+                "build.partitions": "no_ota",
+                "upload.maximum_size": "2097152"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "no_ota"
+              },
+              "limits": {
+                "maximum_size": 2097152
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for no_ota in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "noota_3g",
+              "label": "No OTA (1MB APP/3MB SPIFFS)",
+              "properties": {
+                "build.partitions": "noota_3g",
+                "upload.maximum_size": "1048576"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "noota_3g"
+              },
+              "limits": {
+                "maximum_size": 1048576
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for noota_3g in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "noota_ffat",
+              "label": "No OTA (2MB APP/2MB FATFS)",
+              "properties": {
+                "build.partitions": "noota_ffat",
+                "upload.maximum_size": "2097152"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "noota_ffat"
+              },
+              "limits": {
+                "maximum_size": 2097152
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for noota_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "noota_3gffat",
+              "label": "No OTA (1MB APP/3MB FATFS)",
+              "properties": {
+                "build.partitions": "noota_3gffat",
+                "upload.maximum_size": "1048576"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "noota_3gffat"
+              },
+              "limits": {
+                "maximum_size": 1048576
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for noota_3gffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "huge_app",
+              "label": "Huge APP (3MB No OTA/1MB SPIFFS)",
+              "properties": {
+                "build.partitions": "huge_app",
+                "upload.maximum_size": "3145728"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "huge_app"
+              },
+              "limits": {
+                "maximum_size": 3145728
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for huge_app in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "min_spiffs",
+              "label": "Minimal SPIFFS (1.9MB APP with OTA/128KB SPIFFS)",
+              "properties": {
+                "build.partitions": "min_spiffs",
+                "upload.maximum_size": "1966080"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "min_spiffs"
+              },
+              "limits": {
+                "maximum_size": 1966080
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for min_spiffs in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "fatflash",
+              "label": "16M Flash (2MB APP/12.5MB FATFS)",
+              "properties": {
+                "build.partitions": "ffat",
+                "upload.maximum_size": "2097152"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "ffat"
+              },
+              "limits": {
+                "maximum_size": 2097152
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "app3M_fat9M_16MB",
+              "label": "16M Flash (3MB APP/9.9MB FATFS)",
+              "properties": {
+                "build.partitions": "app3M_fat9M_16MB",
+                "upload.maximum_size": "3145728"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "app3M_fat9M_16MB"
+              },
+              "limits": {
+                "maximum_size": 3145728
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for app3M_fat9M_16MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "rainmaker",
+              "label": "RainMaker 4MB",
+              "properties": {
+                "build.partitions": "rainmaker",
+                "upload.maximum_size": "1966080"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "rainmaker"
+              },
+              "limits": {
+                "maximum_size": 1966080
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for rainmaker in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "rainmaker_4MB",
+              "label": "RainMaker 4MB No OTA",
+              "properties": {
+                "build.partitions": "rainmaker_4MB_no_ota",
+                "upload.maximum_size": "4038656"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "rainmaker_4MB_no_ota"
+              },
+              "limits": {
+                "maximum_size": 4038656
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for rainmaker_4MB_no_ota in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "rainmaker_8MB",
+              "label": "RainMaker 8MB",
+              "properties": {
+                "build.partitions": "rainmaker_8MB",
+                "upload.maximum_size": "4116480"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "rainmaker_8MB"
+              },
+              "limits": {
+                "maximum_size": 4116480
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for rainmaker_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "zigbee_2MB",
+              "label": "Zigbee 2MB with spiffs",
+              "properties": {
+                "build.partitions": "zigbee_2MB",
+                "upload.maximum_size": "1310720"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "zigbee_2MB"
+              },
+              "limits": {
+                "maximum_size": 1310720
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for zigbee_2MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "zigbee",
+              "label": "Zigbee 4MB with spiffs",
+              "properties": {
+                "build.partitions": "zigbee",
+                "upload.maximum_size": "1310720"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "zigbee"
+              },
+              "limits": {
+                "maximum_size": 1310720
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for zigbee in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "zigbee_8MB",
+              "label": "Zigbee 8MB with spiffs",
+              "properties": {
+                "build.partitions": "zigbee_8MB",
+                "upload.maximum_size": "3407872"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "zigbee_8MB"
+              },
+              "limits": {
+                "maximum_size": 3407872
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for zigbee_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "zigbee_zczr_2MB",
+              "label": "Zigbee ZCZR 2MB with spiffs",
+              "properties": {
+                "build.partitions": "zigbee_zczr_2MB",
+                "upload.maximum_size": "1310720"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "zigbee_zczr_2MB"
+              },
+              "limits": {
+                "maximum_size": 1310720
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for zigbee_zczr_2MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "zigbee_zczr",
+              "label": "Zigbee ZCZR 4MB with spiffs",
+              "properties": {
+                "build.partitions": "zigbee_zczr",
+                "upload.maximum_size": "1310720"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "zigbee_zczr"
+              },
+              "limits": {
+                "maximum_size": 1310720
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for zigbee_zczr in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "zigbee_zczr_8MB",
+              "label": "Zigbee ZCZR 8MB with spiffs",
+              "properties": {
+                "build.partitions": "zigbee_zczr_8MB",
+                "upload.maximum_size": "3407872"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "zigbee_zczr_8MB"
+              },
+              "limits": {
+                "maximum_size": 3407872
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for zigbee_zczr_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "custom",
+              "label": "Custom",
+              "properties": {
+                "build.partitions": "",
+                "upload.maximum_size": "16777216"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": ""
+              },
+              "limits": {
+                "maximum_size": 16777216
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for custom in any ESP32 pack; only default is harvested; no blob was fabricated"
+            }
+          ]
+        },
+        {
+          "id": "CPUFreq",
+          "label": "CPU Frequency",
+          "available": true,
+          "informational": false,
+          "options": [
+            {
+              "value": "240",
+              "label": "240MHz (WiFi)",
+              "properties": {
+                "build.f_cpu": "240000000L"
+              },
+              "default": true,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.f_cpu",
+                  "value": "240000000L",
+                  "token": "-DF_CPU=240000000L",
+                  "kind": "platform.txt:recipe.cpp.o.pattern",
+                  "source": "esp32@3.3.10/boards.txt:296 + platform.txt:150",
+                  "sha256": "cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72",
+                  "ruleSha256": "f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+                }
+              ],
+              "harvested": true
+            },
+            {
+              "value": "120",
+              "label": "120MHz (WiFi)",
+              "properties": {
+                "build.f_cpu": "120000000L"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.f_cpu",
+                  "value": "120000000L",
+                  "token": "-DF_CPU=120000000L",
+                  "kind": "platform.txt:recipe.cpp.o.pattern",
+                  "source": "esp32@3.3.10/boards.txt:298 + platform.txt:150",
+                  "sha256": "cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72",
+                  "ruleSha256": "f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+                }
+              ],
+              "harvested": true
+            },
+            {
+              "value": "80",
+              "label": "80MHz (WiFi)",
+              "properties": {
+                "build.f_cpu": "80000000L"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.f_cpu",
+                  "value": "80000000L",
+                  "token": "-DF_CPU=80000000L",
+                  "kind": "platform.txt:recipe.cpp.o.pattern",
+                  "source": "esp32@3.3.10/boards.txt:300 + platform.txt:150",
+                  "sha256": "cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72",
+                  "ruleSha256": "f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+                }
+              ],
+              "harvested": true
+            },
+            {
+              "value": "40",
+              "label": "40MHz",
+              "properties": {
+                "build.f_cpu": "40000000L"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.f_cpu",
+                  "value": "40000000L",
+                  "token": "-DF_CPU=40000000L",
+                  "kind": "platform.txt:recipe.cpp.o.pattern",
+                  "source": "esp32@3.3.10/boards.txt:302 + platform.txt:150",
+                  "sha256": "cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72",
+                  "ruleSha256": "f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+                }
+              ],
+              "harvested": true
+            },
+            {
+              "value": "20",
+              "label": "20MHz",
+              "properties": {
+                "build.f_cpu": "20000000L"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.f_cpu",
+                  "value": "20000000L",
+                  "token": "-DF_CPU=20000000L",
+                  "kind": "platform.txt:recipe.cpp.o.pattern",
+                  "source": "esp32@3.3.10/boards.txt:304 + platform.txt:150",
+                  "sha256": "cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72",
+                  "ruleSha256": "f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+                }
+              ],
+              "harvested": true
+            },
+            {
+              "value": "10",
+              "label": "10MHz",
+              "properties": {
+                "build.f_cpu": "10000000L"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.f_cpu",
+                  "value": "10000000L",
+                  "token": "-DF_CPU=10000000L",
+                  "kind": "platform.txt:recipe.cpp.o.pattern",
+                  "source": "esp32@3.3.10/boards.txt:306 + platform.txt:150",
+                  "sha256": "cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72",
+                  "ruleSha256": "f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+                }
+              ],
+              "harvested": true
+            }
+          ]
+        },
+        {
+          "id": "PSRAM",
+          "label": "PSRAM",
+          "available": true,
+          "informational": false,
+          "options": [
+            {
+              "value": "disabled",
+              "label": "Disabled",
+              "properties": {
+                "build.defines": ""
+              },
+              "default": true,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [],
+              "harvested": true
+            },
+            {
+              "value": "enabled",
+              "label": "Enabled",
+              "properties": {
+                "build.defines": "-DBOARD_HAS_PSRAM"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.defines",
+                  "value": "-DBOARD_HAS_PSRAM",
+                  "token": "-DBOARD_HAS_PSRAM",
+                  "kind": "platform.txt:build.extra_flags",
+                  "source": "esp32@3.3.10/boards.txt:221 + platform.txt:105",
+                  "sha256": "cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72",
+                  "ruleSha256": "f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+                }
+              ],
+              "harvested": true
+            }
+          ]
+        },
+        {
+          "id": "DebugLevel",
+          "label": "Core Debug Level",
+          "available": true,
+          "informational": false,
+          "options": [
+            {
+              "value": "none",
+              "label": "None",
+              "properties": {
+                "build.code_debug": "0"
+              },
+              "default": true,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.code_debug",
+                  "value": "0",
+                  "token": "-DCORE_DEBUG_LEVEL=0",
+                  "kind": "platform.txt:build.extra_flags",
+                  "source": "esp32@3.3.10/boards.txt:345 + platform.txt:105",
+                  "sha256": "cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72",
+                  "ruleSha256": "f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+                }
+              ],
+              "harvested": true
+            },
+            {
+              "value": "error",
+              "label": "Error",
+              "properties": {
+                "build.code_debug": "1"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.code_debug",
+                  "value": "1",
+                  "token": "-DCORE_DEBUG_LEVEL=1",
+                  "kind": "platform.txt:build.extra_flags",
+                  "source": "esp32@3.3.10/boards.txt:347 + platform.txt:105",
+                  "sha256": "cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72",
+                  "ruleSha256": "f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+                }
+              ],
+              "harvested": true
+            },
+            {
+              "value": "warn",
+              "label": "Warn",
+              "properties": {
+                "build.code_debug": "2"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.code_debug",
+                  "value": "2",
+                  "token": "-DCORE_DEBUG_LEVEL=2",
+                  "kind": "platform.txt:build.extra_flags",
+                  "source": "esp32@3.3.10/boards.txt:349 + platform.txt:105",
+                  "sha256": "cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72",
+                  "ruleSha256": "f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+                }
+              ],
+              "harvested": true
+            },
+            {
+              "value": "info",
+              "label": "Info",
+              "properties": {
+                "build.code_debug": "3"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.code_debug",
+                  "value": "3",
+                  "token": "-DCORE_DEBUG_LEVEL=3",
+                  "kind": "platform.txt:build.extra_flags",
+                  "source": "esp32@3.3.10/boards.txt:351 + platform.txt:105",
+                  "sha256": "cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72",
+                  "ruleSha256": "f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+                }
+              ],
+              "harvested": true
+            },
+            {
+              "value": "debug",
+              "label": "Debug",
+              "properties": {
+                "build.code_debug": "4"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.code_debug",
+                  "value": "4",
+                  "token": "-DCORE_DEBUG_LEVEL=4",
+                  "kind": "platform.txt:build.extra_flags",
+                  "source": "esp32@3.3.10/boards.txt:353 + platform.txt:105",
+                  "sha256": "cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72",
+                  "ruleSha256": "f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+                }
+              ],
+              "harvested": true
+            },
+            {
+              "value": "verbose",
+              "label": "Verbose",
+              "properties": {
+                "build.code_debug": "5"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.code_debug",
+                  "value": "5",
+                  "token": "-DCORE_DEBUG_LEVEL=5",
+                  "kind": "platform.txt:build.extra_flags",
+                  "source": "esp32@3.3.10/boards.txt:355 + platform.txt:105",
+                  "sha256": "cd9f4d6ebc60cc7764689644db89d77c8ebe05452094255d953d28f3cfa1da72",
+                  "ruleSha256": "f69b90abdf7b439d068de41f91583eb4c6aedcfdf2efdd7e6835fc0b695d84ae"
+                }
+              ],
+              "harvested": true
+            }
+          ]
+        },
+        {
+          "id": "UploadSpeed",
+          "label": "Upload Speed",
+          "available": true,
+          "informational": true,
+          "note": "Upload/flash-time only: no compile flag, define or artifact change.",
+          "options": [
+            {
+              "value": "921600",
+              "label": "921600",
+              "properties": {
+                "upload.speed": "921600"
+              },
+              "default": true,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [],
+              "harvested": false
+            },
+            {
+              "value": "115200",
+              "label": "115200",
+              "properties": {
+                "upload.speed": "115200"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [],
+              "harvested": false
+            },
+            {
+              "value": "256000",
+              "label": "256000",
+              "properties": {
+                "windows": "256000",
+                "upload.speed": "256000"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [],
+              "harvested": false
+            },
+            {
+              "value": "230400",
+              "label": "230400",
+              "properties": {
+                "windows.upload.speed": "256000",
+                "upload.speed": "230400"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [],
+              "harvested": false
+            },
+            {
+              "value": "460800",
+              "label": "460800",
+              "properties": {
+                "linux": "460800",
+                "macosx": "460800",
+                "upload.speed": "460800"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [],
+              "harvested": false
+            },
+            {
+              "value": "512000",
+              "label": "512000",
+              "properties": {
+                "windows": "512000",
+                "upload.speed": "512000"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [],
+              "harvested": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s31",
+      "slug": "esp32-esp32-esp32s31",
+      "family": "esp32",
+      "boardKey": "esp32s31",
+      "boardsTxt": "/tmp/opencode/a15/packages/esp32/hardware/esp32/4.0.0/boards.txt",
+      "supportedMenuCount": 4,
+      "unavailableMenuCount": 4,
+      "menus": [
+        {
+          "id": "FlashSize",
+          "label": "Flash Size",
+          "available": true,
+          "informational": false,
+          "options": [
+            {
+              "value": "4M",
+              "label": "4MB (32Mb)",
+              "properties": {
+                "build.flash_size": "4MB"
+              },
+              "default": true,
+              "imageConfig": {
+                "flash_size": "4MB"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": true
+            },
+            {
+              "value": "8M",
+              "label": "8MB (64Mb)",
+              "properties": {
+                "build.flash_size": "8MB"
+              },
+              "default": false,
+              "imageConfig": {
+                "flash_size": "8MB"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": true
+            },
+            {
+              "value": "16M",
+              "label": "16MB (128Mb)",
+              "properties": {
+                "build.flash_size": "16MB"
+              },
+              "default": false,
+              "imageConfig": {
+                "flash_size": "16MB"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": true
+            },
+            {
+              "value": "32M",
+              "label": "32MB (256Mb)",
+              "properties": {
+                "build.flash_size": "32MB"
+              },
+              "default": false,
+              "imageConfig": {
+                "flash_size": "32MB"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": true
+            }
+          ]
+        },
+        {
+          "id": "FlashMode",
+          "label": "Flash Mode",
+          "available": false,
+          "reason": "no esp32s31.menu.FlashMode.* entry in installed 4.0.0/boards.txt boards.txt; option does not exist for this FQBN",
+          "options": []
+        },
+        {
+          "id": "FlashFreq",
+          "label": "Flash Frequency",
+          "available": false,
+          "reason": "no esp32s31.menu.FlashFreq.* entry in installed 4.0.0/boards.txt boards.txt; option does not exist for this FQBN",
+          "options": []
+        },
+        {
+          "id": "PartitionScheme",
+          "label": "Partition Scheme",
+          "available": true,
+          "informational": false,
+          "options": [
+            {
+              "value": "default",
+              "label": "Default 4MB with spiffs (1.2MB APP/1.5MB SPIFFS)",
+              "properties": {
+                "build.partitions": "default"
+              },
+              "default": true,
+              "imageConfig": {
+                "partitions": "default"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": true
+            },
+            {
+              "value": "defaultffat",
+              "label": "Default 4MB with ffat (1.2MB APP/1.5MB FATFS)",
+              "properties": {
+                "build.partitions": "default_ffat"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "default_ffat"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for default_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "default_8MB",
+              "label": "8M with spiffs (3MB APP/1.5MB SPIFFS)",
+              "properties": {
+                "build.partitions": "default_8MB",
+                "upload.maximum_size": "3342336"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "default_8MB"
+              },
+              "limits": {
+                "maximum_size": 3342336
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for default_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "minimal",
+              "label": "Minimal (1.3MB APP/700KB SPIFFS)",
+              "properties": {
+                "build.partitions": "minimal"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "minimal"
+              },
+              "limits": {},
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for minimal in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "no_fs",
+              "label": "No FS 4MB (2MB APP x2)",
+              "properties": {
+                "build.partitions": "no_fs",
+                "upload.maximum_size": "2031616"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "no_fs"
+              },
+              "limits": {
+                "maximum_size": 2031616
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for no_fs in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "no_ota",
+              "label": "No OTA (2MB APP/2MB SPIFFS)",
+              "properties": {
+                "build.partitions": "no_ota",
+                "upload.maximum_size": "2097152"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "no_ota"
+              },
+              "limits": {
+                "maximum_size": 2097152
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for no_ota in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "noota_3g",
+              "label": "No OTA (1MB APP/3MB SPIFFS)",
+              "properties": {
+                "build.partitions": "noota_3g",
+                "upload.maximum_size": "1048576"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "noota_3g"
+              },
+              "limits": {
+                "maximum_size": 1048576
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for noota_3g in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "noota_ffat",
+              "label": "No OTA (2MB APP/2MB FATFS)",
+              "properties": {
+                "build.partitions": "noota_ffat",
+                "upload.maximum_size": "2097152"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "noota_ffat"
+              },
+              "limits": {
+                "maximum_size": 2097152
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for noota_ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "noota_3gffat",
+              "label": "No OTA (1MB APP/3MB FATFS)",
+              "properties": {
+                "build.partitions": "noota_3gffat",
+                "upload.maximum_size": "1048576"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "noota_3gffat"
+              },
+              "limits": {
+                "maximum_size": 1048576
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for noota_3gffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "huge_app",
+              "label": "Huge APP (3MB No OTA/1MB SPIFFS)",
+              "properties": {
+                "build.partitions": "huge_app",
+                "upload.maximum_size": "3145728"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "huge_app"
+              },
+              "limits": {
+                "maximum_size": 3145728
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for huge_app in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "min_spiffs",
+              "label": "Minimal SPIFFS (1.9MB APP with OTA/128KB SPIFFS)",
+              "properties": {
+                "build.partitions": "min_spiffs",
+                "upload.maximum_size": "1966080"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "min_spiffs"
+              },
+              "limits": {
+                "maximum_size": 1966080
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for min_spiffs in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "fatflash",
+              "label": "16M Flash (2MB APP/12.5MB FATFS)",
+              "properties": {
+                "build.partitions": "ffat",
+                "upload.maximum_size": "2097152"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "ffat"
+              },
+              "limits": {
+                "maximum_size": 2097152
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for ffat in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "app3M_fat9M_16MB",
+              "label": "16M Flash (3MB APP/9.9MB FATFS)",
+              "properties": {
+                "build.partitions": "app3M_fat9M_16MB",
+                "upload.maximum_size": "3145728"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "app3M_fat9M_16MB"
+              },
+              "limits": {
+                "maximum_size": 3145728
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for app3M_fat9M_16MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "matter",
+              "label": "Matter 4MB with spiffs",
+              "properties": {
+                "build.partitions": "matter",
+                "upload.maximum_size": "3145728"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "matter"
+              },
+              "limits": {
+                "maximum_size": 3145728
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for matter in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "matter_8MB",
+              "label": "Matter 8MB with spiffs",
+              "properties": {
+                "build.partitions": "matter_8MB",
+                "upload.maximum_size": "3407872"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "matter_8MB"
+              },
+              "limits": {
+                "maximum_size": 3407872
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for matter_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "rainmaker",
+              "label": "RainMaker 4MB",
+              "properties": {
+                "build.partitions": "rainmaker",
+                "upload.maximum_size": "1966080"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "rainmaker"
+              },
+              "limits": {
+                "maximum_size": 1966080
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for rainmaker in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "rainmaker_4MB",
+              "label": "RainMaker 4MB No OTA",
+              "properties": {
+                "build.partitions": "rainmaker_4MB_no_ota",
+                "upload.maximum_size": "4038656"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "rainmaker_4MB_no_ota"
+              },
+              "limits": {
+                "maximum_size": 4038656
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for rainmaker_4MB_no_ota in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "rainmaker_8MB",
+              "label": "RainMaker 8MB",
+              "properties": {
+                "build.partitions": "rainmaker_8MB",
+                "upload.maximum_size": "4096000"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "rainmaker_8MB"
+              },
+              "limits": {
+                "maximum_size": 4096000
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for rainmaker_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "app5M_fat24M_32MB",
+              "label": "32M Flash (4.8MB APP/22MB FATFS)",
+              "properties": {
+                "build.partitions": "large_fat_32MB",
+                "upload.maximum_size": "4718592"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "large_fat_32MB"
+              },
+              "limits": {
+                "maximum_size": 4718592
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for large_fat_32MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "app5M_little24M_32MB",
+              "label": "32M Flash (4.8MB APP/22MB LittleFS)",
+              "properties": {
+                "build.partitions": "large_littlefs_32MB",
+                "upload.maximum_size": "4718592"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "large_littlefs_32MB"
+              },
+              "limits": {
+                "maximum_size": 4718592
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for large_littlefs_32MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "app13M_data7M_32MB",
+              "label": "32M Flash (13MB APP/6.75MB SPIFFS)",
+              "properties": {
+                "build.partitions": "default_32MB",
+                "upload.maximum_size": "13107200"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "default_32MB"
+              },
+              "limits": {
+                "maximum_size": 13107200
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for default_32MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "esp_sr_16",
+              "label": "ESP SR 16M (3MB APP/6MB SPIFFS/3.9MB MODEL)",
+              "properties": {
+                "upload.maximum_size": "3145728",
+                "upload.extra_flags": "0xC10000 {build.path}/srmodels.bin",
+                "build.partitions": "esp_sr_16"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "esp_sr_16"
+              },
+              "limits": {
+                "maximum_size": 3145728
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for esp_sr_16 in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "zigbee",
+              "label": "Zigbee 4MB with spiffs",
+              "properties": {
+                "build.partitions": "zigbee",
+                "upload.maximum_size": "1310720"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "zigbee"
+              },
+              "limits": {
+                "maximum_size": 1310720
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for zigbee in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "zigbee_8MB",
+              "label": "Zigbee 8MB with spiffs",
+              "properties": {
+                "build.partitions": "zigbee_8MB",
+                "upload.maximum_size": "3407872"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "zigbee_8MB"
+              },
+              "limits": {
+                "maximum_size": 3407872
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for zigbee_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "zigbee_16MB",
+              "label": "Zigbee 16MB with spiffs",
+              "properties": {
+                "build.partitions": "zigbee_16MB",
+                "upload.maximum_size": "6553600"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "zigbee_16MB"
+              },
+              "limits": {
+                "maximum_size": 6553600
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for zigbee_16MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "zigbee_zczr",
+              "label": "Zigbee ZCZR 4MB with spiffs",
+              "properties": {
+                "build.partitions": "zigbee_zczr",
+                "upload.maximum_size": "1310720"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "zigbee_zczr"
+              },
+              "limits": {
+                "maximum_size": 1310720
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for zigbee_zczr in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "zigbee_zczr_8MB",
+              "label": "Zigbee ZCZR 8MB with spiffs",
+              "properties": {
+                "build.partitions": "zigbee_zczr_8MB",
+                "upload.maximum_size": "3407872"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "zigbee_zczr_8MB"
+              },
+              "limits": {
+                "maximum_size": 3407872
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for zigbee_zczr_8MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "zigbee_zczr_16MB",
+              "label": "Zigbee ZCZR 16MB with spiffs",
+              "properties": {
+                "build.partitions": "zigbee_zczr_16MB",
+                "upload.maximum_size": "6553600"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": "zigbee_zczr_16MB"
+              },
+              "limits": {
+                "maximum_size": 6553600
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for zigbee_zczr_16MB in any ESP32 pack; only default is harvested; no blob was fabricated"
+            },
+            {
+              "value": "custom",
+              "label": "Custom",
+              "properties": {
+                "build.partitions": "",
+                "upload.maximum_size": "16777216"
+              },
+              "default": false,
+              "imageConfig": {
+                "partitions": ""
+              },
+              "limits": {
+                "maximum_size": 16777216
+              },
+              "planInputs": [],
+              "harvested": false,
+              "reason": "no harvested partition blob for custom in any ESP32 pack; only default is harvested; no blob was fabricated"
+            }
+          ]
+        },
+        {
+          "id": "CPUFreq",
+          "label": "CPU Frequency",
+          "available": false,
+          "reason": "no esp32s31.menu.CPUFreq.* entry in installed 4.0.0/boards.txt boards.txt; option does not exist for this FQBN",
+          "options": []
+        },
+        {
+          "id": "PSRAM",
+          "label": "PSRAM",
+          "available": false,
+          "reason": "no esp32s31.menu.PSRAM.* entry in installed 4.0.0/boards.txt boards.txt; option does not exist for this FQBN",
+          "options": []
+        },
+        {
+          "id": "DebugLevel",
+          "label": "Core Debug Level",
+          "available": true,
+          "informational": false,
+          "options": [
+            {
+              "value": "none",
+              "label": "None",
+              "properties": {
+                "build.code_debug": "0"
+              },
+              "default": true,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.code_debug",
+                  "value": "0",
+                  "token": "-DCORE_DEBUG_LEVEL=0",
+                  "kind": "platform.txt:build.extra_flags",
+                  "source": "esp32@4.0.0/boards.txt:250 + platform.txt:117",
+                  "sha256": "7f62b00b5ff7a410ef83bc893052cab02e73c7438dbfa53da8d5e0b19a77840c",
+                  "ruleSha256": "c696354e11f462d6f4d88d1687ab18b79ed0fea9bc0bbc4d9ffe77aca7c7e3de"
+                }
+              ],
+              "harvested": true
+            },
+            {
+              "value": "error",
+              "label": "Error",
+              "properties": {
+                "build.code_debug": "1"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.code_debug",
+                  "value": "1",
+                  "token": "-DCORE_DEBUG_LEVEL=1",
+                  "kind": "platform.txt:build.extra_flags",
+                  "source": "esp32@4.0.0/boards.txt:252 + platform.txt:117",
+                  "sha256": "7f62b00b5ff7a410ef83bc893052cab02e73c7438dbfa53da8d5e0b19a77840c",
+                  "ruleSha256": "c696354e11f462d6f4d88d1687ab18b79ed0fea9bc0bbc4d9ffe77aca7c7e3de"
+                }
+              ],
+              "harvested": true
+            },
+            {
+              "value": "warn",
+              "label": "Warn",
+              "properties": {
+                "build.code_debug": "2"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.code_debug",
+                  "value": "2",
+                  "token": "-DCORE_DEBUG_LEVEL=2",
+                  "kind": "platform.txt:build.extra_flags",
+                  "source": "esp32@4.0.0/boards.txt:254 + platform.txt:117",
+                  "sha256": "7f62b00b5ff7a410ef83bc893052cab02e73c7438dbfa53da8d5e0b19a77840c",
+                  "ruleSha256": "c696354e11f462d6f4d88d1687ab18b79ed0fea9bc0bbc4d9ffe77aca7c7e3de"
+                }
+              ],
+              "harvested": true
+            },
+            {
+              "value": "info",
+              "label": "Info",
+              "properties": {
+                "build.code_debug": "3"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.code_debug",
+                  "value": "3",
+                  "token": "-DCORE_DEBUG_LEVEL=3",
+                  "kind": "platform.txt:build.extra_flags",
+                  "source": "esp32@4.0.0/boards.txt:256 + platform.txt:117",
+                  "sha256": "7f62b00b5ff7a410ef83bc893052cab02e73c7438dbfa53da8d5e0b19a77840c",
+                  "ruleSha256": "c696354e11f462d6f4d88d1687ab18b79ed0fea9bc0bbc4d9ffe77aca7c7e3de"
+                }
+              ],
+              "harvested": true
+            },
+            {
+              "value": "debug",
+              "label": "Debug",
+              "properties": {
+                "build.code_debug": "4"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.code_debug",
+                  "value": "4",
+                  "token": "-DCORE_DEBUG_LEVEL=4",
+                  "kind": "platform.txt:build.extra_flags",
+                  "source": "esp32@4.0.0/boards.txt:258 + platform.txt:117",
+                  "sha256": "7f62b00b5ff7a410ef83bc893052cab02e73c7438dbfa53da8d5e0b19a77840c",
+                  "ruleSha256": "c696354e11f462d6f4d88d1687ab18b79ed0fea9bc0bbc4d9ffe77aca7c7e3de"
+                }
+              ],
+              "harvested": true
+            },
+            {
+              "value": "verbose",
+              "label": "Verbose",
+              "properties": {
+                "build.code_debug": "5"
+              },
+              "default": false,
+              "imageConfig": {},
+              "limits": {},
+              "planInputs": [
+                {
+                  "property": "build.code_debug",
+                  "value": "5",
+                  "token": "-DCORE_DEBUG_LEVEL=5",
+                  "kind": "platform.txt:build.extra_flags",
+                  "source": "esp32@4.0.0/boards.txt:260 + platform.txt:117",
+                  "sha256": "7f62b00b5ff7a410ef83bc893052cab02e73c7438dbfa53da8d5e0b19a77840c",
+                  "ruleSha256": "c696354e11f462d6f4d88d1687ab18b79ed0fea9bc0bbc4d9ffe77aca7c7e3de"
                 }
               ],
               "harvested": true

@@ -148,6 +148,8 @@ const demoNeedles = {
   'esp32:esp32:esp32c6': 'M0_ESP32_CANARY',
   'esp32:esp32:esp32h2': 'M0_ESP32_CANARY',
   'esp32:esp32:esp32p4': 'M0_ESP32_CANARY',
+  'esp32:esp32:esp32c5': 'M0_ESP32_CANARY',
+  'esp32:esp32:esp32s31': 'M0_ESP32_CANARY',
 };
 
 const server = spawn(process.execPath, [path.join(WEB, 'dev-server.mjs'), '--port', String(PORT)], {
@@ -168,8 +170,8 @@ try {
   check('dev server healthy with reference toolchain', health.ok, `clang-v3 sha=${health.toolchain.files['clang.wasm'].sha256.slice(0, 12)}…`);
 
   const served = await (await fetch(BASE + 'fqbns.json')).json();
-  check('registry served from read-only main', served.fqbnCount === 68 && served.totalLibraryRows === 6800
-    && served.totalPackedRows === 4720 // canonical packed: 68 boards after STM32-51 + ESP32-H2/P4 lanes
+  check('registry served from read-only main', served.fqbnCount === 70 && served.totalLibraryRows === 7000
+    && served.totalPackedRows === 4860 // canonical packed: 70 boards after STM32-51 + ESP32-H2/P4/C5/S31 lanes
     && served.fqbns.length === registry.fqbns.length,
     `${served.fqbnCount} FQBNs · ${served.totalLibraryRows} library rows · ${served.totalPackedRows} packed`);
 
@@ -184,7 +186,7 @@ try {
 
   const options = await page.locator('#fqbn option').allTextContents();
   const values = await page.locator('#fqbn option').evaluateAll((els) => els.map((e) => e.value));
-  check('FQBN dropdown has all 68 verified FQBNs', options.length === 68
+  check('FQBN dropdown has all 70 verified FQBNs', options.length === 70
     && values.slice().sort().join('|') === registry.fqbns.map((b) => b.fqbn).sort().join('|'),
     `${values.length} options, no invented FQBN`);
   check('honesty banner present (no L2 / no ready)',
@@ -286,7 +288,8 @@ try {
   }
   // Selecting a packed row still works; the toggle filters without losing rows.
   await page.selectOption('#fqbn', 'arduino:avr:uno');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
+  await page.waitForFunction(() => window.__fullSelectedFqbn === 'arduino:avr:uno'
+    && window.__fullLibraryRows?.length === 100);
   await page.locator('[data-testid="lib-row"] input[type=checkbox]:not(:disabled)').first().check();
   check('packed library checkbox can be selected for the build',
     await page.evaluate(() => (window.__fullSelectedLibs?.size ?? 0) > 0),
@@ -315,16 +318,19 @@ try {
 
   // --- Custom keeps the editor; switch must not silently overwrite it ---
   await page.selectOption('#fqbn', 'arduino:avr:uno');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
+  await page.waitForFunction(() => window.__fullSelectedFqbn === 'arduino:avr:uno'
+    && window.__fullLibraryRows?.length === 100);
   await page.selectOption('#example', 'custom');
   const customSketch = '// custom draft\n#include <Arduino.h>\nvoid setup() {}\nvoid loop() {}\n';
   await page.fill('#source', customSketch);
   await page.selectOption('#fqbn', 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 109);
+  await page.waitForFunction(() => window.__fullSelectedFqbn === 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8'
+    && window.__fullLibraryRows?.length === 109);
   check('Custom draft survives FQBN switch (no silent overwrite)',
     (await page.inputValue('#source')) === customSketch, 'textarea kept verbatim');
   await page.selectOption('#fqbn', 'arduino:avr:uno');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
+  await page.waitForFunction(() => window.__fullSelectedFqbn === 'arduino:avr:uno'
+    && window.__fullLibraryRows?.length === 100);
   await page.selectOption('#example', 'avr-big');
   check('selecting a demo explicitly loads it',
     (await page.inputValue('#source')).includes('#include <EEPROM.h>'), 'AVR big demo');
@@ -409,7 +415,8 @@ try {
 
   const zipSketch = '#include <Arduino.h>\n#include <SoftwareSerial.h>\nvoid setup() { SoftwareSerial s(2, 3); s.begin(9600); }\nvoid loop() {}\n';
   await page.selectOption('#fqbn', 'arduino:avr:uno');
-  await page.waitForFunction(() => window.__fullLibraryRows?.length === 100);
+  await page.waitForFunction(() => window.__fullSelectedFqbn === 'arduino:avr:uno'
+    && window.__fullLibraryRows?.length === 100);
   await page.selectOption('#example', 'custom');
   await page.fill('#source', zipSketch);
   before = await page.evaluate(() => window.__fullBuildCount || 0);

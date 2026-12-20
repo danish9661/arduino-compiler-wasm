@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Browser acceptance test for ESP32 classic + C3/S3/C6/H2/P4 against the hash-pinned
+// Browser acceptance test for ESP32 classic + C3/S3/C6/H2/P4/C5/S31 against the hash-pinned
 // reference clang.wasm and the REAL CI core packs from main dist/packs.
 //   node web/test-esp32-browser.mjs
 // Writes web/ESP32-BROWSER.md. No engine run, no L2, no ready claim.
@@ -32,6 +32,8 @@ const EXPECT = {
   c6: { machine: 243, machineName: 'RISC-V', packBytes: 28616979 },
   h2: { machine: 243, machineName: 'RISC-V', packBytes: 6159548 },
   p4: { machine: 243, machineName: 'RISC-V', packBytes: 5588483 },
+  c5: { machine: 243, machineName: 'RISC-V', packBytes: 8443581 },
+  s31: { machine: 243, machineName: 'RISC-V', packBytes: 10236207 },
 };
 // Exact ELF hashes for the same esp32-canary sketch built from the FULL core
 // pack (the C3 hash is also recorded in eval/m0/browser-matrix.json). A pruned
@@ -47,9 +49,9 @@ const CANARY_FULL_ELF = {
   // was extended to S3 (full == pruned == this sha with the patch applied).
   s3: '103d002cd4ae522a7bb967cd3676d1d1298243b4e655f7d673b7cf3f3cd19960',
   c6: '03815df752ac3069cde1beeaf1bbf9940425b9cba830ba591e9c4fb96d13588b',
-  // h2/p4 intentionally absent: no full-pack browser canary has been measured
-  // for them yet, so their cases assert a real RISC-V ELF + pruned fetch only,
-  // never byte-identity. Add a sha only after measuring BOTH pack kinds.
+  // h2/p4/c5/s31 intentionally absent: no full-pack browser canary has been
+  // measured for them yet, so their cases assert a real RISC-V ELF + pruned
+  // fetch only, never byte-identity. Add a sha only after measuring BOTH kinds.
 };
 
 const checks = [];
@@ -126,9 +128,9 @@ try {
   check('honest provenance banner (no L2 / no ready)',
     /NOT our build/.test(banner) && /no L2 verification/i.test(banner), banner.trim().slice(0, 120));
   const options = await page.locator('#fqbn option').evaluateAll(els => els.map(e => e.value));
-  check('ESP32 classic + C3/S3/C6/H2/P4 FQBNs present',
+  check('ESP32 classic + C3/S3/C6/H2/P4/C5/S31 FQBNs present',
     ['esp32:esp32:esp32', 'esp32:esp32:esp32c3', 'esp32:esp32:esp32s3', 'esp32:esp32:esp32c6',
-      'esp32:esp32:esp32h2', 'esp32:esp32:esp32p4']
+      'esp32:esp32:esp32h2', 'esp32:esp32:esp32p4', 'esp32:esp32:esp32c5', 'esp32:esp32:esp32s31']
       .every((f) => options.includes(f)),
     options.filter(o => o.startsWith('esp32:')).join(' | '));
 
@@ -192,12 +194,13 @@ try {
   check('edit + Run issues no clang.wasm request', wasmRequests.length === beforeWarm,
     `${wasmRequests.length} wasm request(s)`);
 
-  // 4. C3/S3/C6/H2/P4: new boards, same cached module, real ELF. Each board must
+  // 4. C3/S3/C6/H2/P4/C5/S31: new boards, same cached module, real ELF. Each board must
   //    load ONLY its pruned header-only pack (no full-pack fetch, no fallback)
   //    and produce the exact same ELF as the full pack for the same sketch.
-  //    H2/P4 carry their own flagsHash pack dirs (eb63ca2bdd19 / ecc4a5f6f5e3,
-  //    not cb661e), have 100 library rows (extensions: []), no harvested
-  //    image/merge path yet (ELF-only), and no recorded full-pack canary sha.
+  //    H2/P4/C5/S31 carry their own flagsHash pack dirs (eb63ca2bdd19 /
+  //    ecc4a5f6f5e3 / dab77c7e74fe / c922a3726d0b, not cb661e), have 100
+  //    library rows (extensions: []), no harvested image/merge path yet
+  //    (ELF-only), and no recorded full-pack canary sha.
   const ESP_BOARDS = [
     { key: 'c3', n: 4, fqbn: 'esp32:esp32:esp32c3', label: 'ESP32-C3', expect: EXPECT.c3 },
     { key: 's3', n: 5, fqbn: 'esp32:esp32:esp32s3', label: 'ESP32-S3', expect: EXPECT.s3 },
@@ -206,6 +209,10 @@ try {
       libraryRows: 100, fullFrag: 'esp32-esp32-esp32h2/eb63ca2bdd19', image: false, libName: 'ArduinoJson' },
     { key: 'p4', n: 8, fqbn: 'esp32:esp32:esp32p4', label: 'ESP32-P4', expect: EXPECT.p4,
       libraryRows: 100, fullFrag: 'esp32-esp32-esp32p4/ecc4a5f6f5e3', image: false, libName: 'ArduinoJson' },
+    { key: 'c5', n: 9, fqbn: 'esp32:esp32:esp32c5', label: 'ESP32-C5', expect: EXPECT.c5,
+      libraryRows: 100, fullFrag: 'esp32-esp32-esp32c5/dab77c7e74fe', image: false, libName: 'ArduinoJson' },
+    { key: 's31', n: 10, fqbn: 'esp32:esp32:esp32s31', label: 'ESP32-S31', expect: EXPECT.s31,
+      libraryRows: 100, fullFrag: 'esp32-esp32-esp32s31/c922a3726d0b', image: false, libName: 'ArduinoJson' },
   ];
   for (const b of ESP_BOARDS) {
     const chip = b.fqbn.split(':').pop();
@@ -272,7 +279,7 @@ try {
 
   // 5. Failed build: exact stderr shown, previous artifact dropped.
   await page.fill('#source', 'this is not valid C++;\n');
-  timing.failed = await runBuild(page, 9);
+  timing.failed = await runBuild(page, 11);
   const f = timing.failed.result;
   const stderrShown = await page.locator('[data-testid="stderr"]').count();
   const artifactVisible = await page.locator('#artifact').evaluate(el => el.classList.contains('show'));
@@ -305,7 +312,7 @@ Dev server spawned by the test; \`/api/health\` confirmed the hash-pinned refere
 The toolchain is the **hash-pinned clang-v3 reference** (\`clang.wasm\` sha \`${EXPECT_WASM_SHA}\`),
 **NOT our build**. The core packs are the real CI outputs from main
 \`dist/packs/cores/esp32/3.3.10/{esp32-esp32-esp32,esp32-esp32-esp32c3,esp32-esp32-esp32s3,esp32-esp32-esp32c6}/cb661e7bf54c\`,
-plus \`esp32-esp32-esp32h2/eb63ca2bdd19\` and \`esp32-esp32-esp32p4/ecc4a5f6f5e3\` under their own flagsHashes.
+plus \`esp32-esp32-esp32h2/eb63ca2bdd19\`, \`esp32-esp32-esp32p4/ecc4a5f6f5e3\`, \`esp32-esp32-esp32c5/dab77c7e74fe\` and \`esp32-esp32-esp32s31/c922a3726d0b\` under their own flagsHashes.
 The ELF, 0xE9 app image and 4 MB merged image are **build artifacts only: no engine run,
 no L2 verification, no family-ready claim**. Auxiliary packs (pinned GCC sysroot headers;
 lld-friendly copies of one archive and two linker scripts) are deterministic copies/re-packs of
@@ -324,6 +331,8 @@ pinned inputs — no upstream core source was edited.
 | ${prunedSpec('esp32:esp32:esp32c6').key} (C6, header-only) | ${prunedSpec('esp32:esp32:esp32c6').bytes} | \`${prunedSpec('esp32:esp32:esp32c6').sha256}\` |
 | ${prunedSpec('esp32:esp32:esp32h2').key} (H2, pruned) | ${prunedSpec('esp32:esp32:esp32h2').bytes} | \`${prunedSpec('esp32:esp32:esp32h2').sha256}\` |
 | ${prunedSpec('esp32:esp32:esp32p4').key} (P4, pruned) | ${prunedSpec('esp32:esp32:esp32p4').bytes} | \`${prunedSpec('esp32:esp32:esp32p4').sha256}\` |
+| ${prunedSpec('esp32:esp32:esp32c5').key} (C5, pruned) | ${prunedSpec('esp32:esp32:esp32c5').bytes} | \`${prunedSpec('esp32:esp32:esp32c5').sha256}\` |
+| ${prunedSpec('esp32:esp32:esp32s31').key} (S31, pruned) | ${prunedSpec('esp32:esp32:esp32s31').bytes} | \`${prunedSpec('esp32:esp32:esp32s31').sha256}\` |
 ${Object.entries(ESP32_ASSETS).map(([k, v]) => `| ${k} (on-wire br) | ${v.bytes} | \`${v.sha256}\` |`).join('\n')}
 
 Core packs: \`dist/packs/cores/esp32/3.3.10/{esp32-esp32-esp32,esp32-esp32-esp32c3,esp32-esp32-esp32s3,esp32-esp32-esp32c6}/cb661e7bf54c/pack.tar.br\`;
@@ -334,8 +343,9 @@ pruned pack first and only retries with the full pack when the build fails on co
 omitted (marked \`fallback:true\`). Auxiliary packs are rebuilt deterministically by
 \`node web/build-esp32-assets.mjs\`; the \`cb661e\` pack variant is the family plan whose
 droppedFlags already remove the four GCC-only Xtensa flags, so no ABI flag is added by hand in
-the browser. H2/P4 packs live under their own hash dirs (eb63ca2bdd19 /
-ecc4a5f6f5e3, not cb661e) with 100 library rows each (extensions: []); no
+the browser. H2/P4/C5/S31 packs live under their own hash dirs
+(eb63ca2bdd19 / ecc4a5f6f5e3 / dab77c7e74fe / c922a3726d0b, not cb661e) with
+100 library rows each (extensions: []); no
 full-pack byte-identity is claimed for them in this report, and they have no
 harvested image/merge path yet (ELF-only by design in the worker).
 
@@ -353,6 +363,10 @@ harvested image/merge path yet (ELF-only by design in the worker).
 | ESP32-H2 + ArduinoJson (packed library) | ${timing.h2Lib ? timing.h2Lib.result.totalMs : 'n/a'} ms | ${timing.h2Lib?.wallMs ?? 'n/a'} ms |
 | ESP32-P4 cold (${(prunedSpec('esp32:esp32:esp32p4')?.bytes / 1e6).toFixed(1)} MB pruned pack, module cached) | ${timing.p4Cold ? timing.p4Cold.result.totalMs : 'n/a'} ms | ${timing.p4Cold?.wallMs ?? 'n/a'} ms |
 | ESP32-P4 + ArduinoJson (packed library) | ${timing.p4Lib ? timing.p4Lib.result.totalMs : 'n/a'} ms | ${timing.p4Lib?.wallMs ?? 'n/a'} ms |
+| ESP32-C5 cold (${(prunedSpec('esp32:esp32:esp32c5')?.bytes / 1e6).toFixed(1)} MB pruned pack, module cached) | ${timing.c5Cold ? timing.c5Cold.result.totalMs : 'n/a'} ms | ${timing.c5Cold?.wallMs ?? 'n/a'} ms |
+| ESP32-C5 + ArduinoJson (packed library) | ${timing.c5Lib ? timing.c5Lib.result.totalMs : 'n/a'} ms | ${timing.c5Lib?.wallMs ?? 'n/a'} ms |
+| ESP32-S31 cold (${(prunedSpec('esp32:esp32:esp32s31')?.bytes / 1e6).toFixed(1)} MB pruned pack, module cached) | ${timing.s31Cold ? timing.s31Cold.result.totalMs : 'n/a'} ms | ${timing.s31Cold?.wallMs ?? 'n/a'} ms |
+| ESP32-S31 + ArduinoJson (packed library) | ${timing.s31Lib ? timing.s31Lib.result.totalMs : 'n/a'} ms | ${timing.s31Lib?.wallMs ?? 'n/a'} ms |
 
 Cold classic breakdown: clang.wasm download ${timing.classicCold?.result?.cache?.moduleDownloadMs ?? 'n/a'} ms,
 \`WebAssembly.compileStreaming\` ${timing.classicCold?.result?.cache?.moduleCompileMs ?? 'n/a'} ms;
@@ -373,6 +387,10 @@ Step times: ${(timing.classicCold?.result?.steps ?? []).map(s => `${s.name} ${s.
 | ESP32-H2 + ArduinoJson (RISC-V) | ${art(timing.h2Lib)} | 243 (EM_RISCV) |
 | ESP32-P4 (RISC-V) | ${art(timing.p4Cold)} | 243 (EM_RISCV) |
 | ESP32-P4 + ArduinoJson (RISC-V) | ${art(timing.p4Lib)} | 243 (EM_RISCV) |
+| ESP32-C5 (RISC-V) | ${art(timing.c5Cold)} | 243 (EM_RISCV) |
+| ESP32-C5 + ArduinoJson (RISC-V) | ${art(timing.c5Lib)} | 243 (EM_RISCV) |
+| ESP32-S31 (RISC-V) | ${art(timing.s31Cold)} | 243 (EM_RISCV) |
+| ESP32-S31 + ArduinoJson (RISC-V) | ${art(timing.s31Lib)} | 243 (EM_RISCV) |
 
 ## Assertions
 
@@ -382,7 +400,7 @@ ${rows}
 
 Total: **${pass}/${checks.length} passed, ${failed} failed**.
 Console errors: ${consoleErrors.length}; page errors: ${pageErrors.length}.
-clang.wasm network requests: ${wasmRequests.length} (1 cold, 0 warm/edit/C3/S3/C6/H2/P4/lib).
+clang.wasm network requests: ${wasmRequests.length} (1 cold, 0 warm/edit/C3/S3/C6/H2/P4/C5/S31/lib).
 Pack requests: ${packRequests.length}.
 
 ## Packaging parity
