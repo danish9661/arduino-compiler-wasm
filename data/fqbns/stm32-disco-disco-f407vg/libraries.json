@@ -4,7 +4,7 @@
   "family": "stm32",
   "board": "DISCO_F407VG (Disco)",
   "count": 100,
-  "generatedAt": "2026-12-14T01:19:35.237Z",
+  "generatedAt": "2026-12-20T14:47:39.929Z",
   "source": "data/top-100-libraries.json canonical order; packed rows are real, offline-verified packs built in the pack100-stm worktree; failures keep named reasons.",
   "canonicalManifest": "data/top-100-libraries.json",
   "fqbnRegistry": "data/fqbns.json",
@@ -16,8 +16,8 @@
     "not-applicable-to-family"
   ],
   "counts": {
-    "packed": 63,
-    "installable-not-packed": 19,
+    "packed": 66,
+    "installable-not-packed": 16,
     "not-applicable-to-family": 18
   },
   "note": "Evaluation manifest only. No L2/ready claim. A packed row is backed by a real pack.tar.br with recomputed sha256/bytes and the FQBN flagsHash; it is not a browser download.",
@@ -232,9 +232,27 @@
     {
       "rank": 10,
       "name": "FastLED",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-disco-disco-f407vg/fastled/3.10.10/887b60aa/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f407vg/fastled/3.10.10/887b60aa/pack.tar.br",
+        "sha256": "406261f25c0534300dfeb251b9246cb970b33a476c86fc2944ae3f720210de91",
+        "bytes": 3480328,
+        "version": "3.10.10",
+        "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
+        "objects": 36,
+        "headers": 2438,
+        "sourceSha256": "ec3042d0a80529ecc1331b9f08b7590f21411093c409995186d82087befb2175",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "FastLED-3.10.10.zip",
+        "sourceVersion": "3.10.10",
+        "sourceKind": "arduino-cli@3.10.10 (requested 3.10.10)",
+        "requestedVersion": "3.10.10",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 36 GCC object(s), 2438 verbatim header(s); installed arduino-cli@3.10.10, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG; flagsHash read from DISCO_F407VG core pack plan.json (flagsHash).",
       "failure": {
         "stage": "pack100-stm",
         "message": "all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
@@ -393,9 +411,27 @@
     {
       "rank": 17,
       "name": "ArduinoJson",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-disco-disco-f407vg/arduinojson/7.4.3/887b60aa/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f407vg/arduinojson/7.4.3/887b60aa/pack.tar.br",
+        "sha256": "661b8cca73696d393df9947108c21db6c904f272b774baf24022a000f46a335d",
+        "bytes": 52624,
+        "version": "7.4.3",
+        "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
+        "objects": 0,
+        "headers": 141,
+        "sourceSha256": "cd8d2f7e4f06eb7e215beecb0de5326a82d047a994e84246572ad73ddc52746f",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "ArduinoJson-7.4.3.zip",
+        "sourceVersion": "7.4.3",
+        "sourceKind": "arduino-cli@7.4.3 (requested 7.4.3)",
+        "requestedVersion": "7.4.3",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG; flagsHash read from DISCO_F407VG core pack plan.json (flagsHash).",
       "failure": {
         "stage": "pack100-stm",
         "message": "all header candidates failed: arduino-cli compile failed for header Configuration.hpp: wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
@@ -1676,9 +1712,27 @@
     {
       "rank": 90,
       "name": "Streaming",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-disco-disco-f407vg/streaming/6.3.0/887b60aa/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f407vg/streaming/6.3.0/887b60aa/pack.tar.br",
+        "sha256": "65ced0d4f976a6db14c8455cee6e2f77b47fa280389bb46e6506a540b8b8879f",
+        "bytes": 12119,
+        "version": "6.3.0",
+        "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
+        "objects": 0,
+        "headers": 1,
+        "sourceSha256": "d7d19a0dd38a196b0c33fb7f8e183baa19b19c60971f174229e1874268139913",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Streaming-6.3.0.zip",
+        "sourceVersion": "6.3.0",
+        "sourceKind": "arduino-cli@6.3.0 (requested 6.3.0)",
+        "requestedVersion": "6.3.0",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG; flagsHash read from DISCO_F407VG core pack plan.json (flagsHash).",
       "failure": {
         "stage": "pack100-stm",
         "message": "all header candidates failed: no objects from library for header Arduino.h"

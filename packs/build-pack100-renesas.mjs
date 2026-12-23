@@ -195,6 +195,23 @@ async function resolveSource(row) {
     return { key, ...sourceCache.get(key) };
   }
   const version = pinned.get(name) || ev.version || null;
+  // Core-bundled libraries (EEPROM, HID, SoftwareSerial, SPI, Wire, ...) have
+  // no standalone Library Manager release pin. Use the verbatim copy shipped
+  // with the installed renesas_uno core; no source is invented or patched.
+  const renesasCoreDir = `/home/danish1075/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/libraries/${name}`;
+  if (!version && fs.existsSync(renesasCoreDir) && fs.statSync(renesasCoreDir).isDirectory()) {
+    // Core-bundled legacy-format libraries (HID, SPI, Wire) ship without
+    // library.properties; their source is still the unmodified core copy.
+    const p = props(path.join(renesasCoreDir, 'library.properties'));
+    if (p.version || fs.readdirSync(renesasCoreDir).some(f => /\.(h|hpp|c|cpp)$/i.test(f))) {
+      const key = `core:${renesasCoreDir}`;
+      if (!sourceCache.has(key)) {
+        sourceCache.set(key, { dir: renesasCoreDir, version: p.version || 'core-1.6.0', props: p, kind: 'installed-core', name: p.name || name });
+        saveSources();
+      }
+      return { key, ...sourceCache.get(key) };
+    }
+  }
   if (!version) throw new Error(`no pinned version in canonical manifest or row evidence for ${name}`);
   // A previous batch may have installed this source before the run was interrupted.
   const pre = await cliList();

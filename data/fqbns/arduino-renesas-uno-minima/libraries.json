@@ -9,64 +9,159 @@
   "coreVersion": "1.6.0",
   "coreFlagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
   "counts": {
-    "packed": 69,
-    "installable-not-packed": 31,
+    "packed": 74,
+    "installable-not-packed": 26,
     "not-applicable-to-family": 0
   },
   "rows": [
     {
       "rank": 1,
       "name": "EEPROM",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named source failure: no pinned version in canonical manifest or row evidence for EEPROM",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/arduino-renesas-uno-minima/EEPROM/1.0/34390aa7/pack.tar.br",
+        "bytes": 5463,
+        "sha256": "bf8e10e6b4a757b5fccbe00be3b8a3f5d36c1b46e44ee4b658e59905968bb11d",
+        "version": "1.0",
+        "flagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
+        "verified": true,
+        "fqbn": "arduino:renesas_uno:minima",
+        "coreVersion": "1.6.0",
+        "sourceSha256": "d3eb0964f2e2080ebb8b574fd72e558a1c89da1de6e1f132f8d9e21ed6f36218",
+        "objectCount": 0,
+        "canaryHeader": "EEPROM.h",
+        "canaryOk": true
+      },
+      "reason": "Real header-only library pack from installed-core EEPROM@1.0: arduino-cli canary compiled successfully for arduino:renesas_uno:minima but produced no objects (header-only library); headers verbatim, offline-verified with arduino:renesas_uno:minima core flagsHash; no link/L2 claim.",
       "version": null,
       "evidence": {
-        "buildFailure": "no pinned version in canonical manifest or row evidence for EEPROM"
+        "buildFailure": "no pinned version in canonical manifest or row evidence for EEPROM",
+        "sourceSha256": "d3eb0964f2e2080ebb8b574fd72e558a1c89da1de6e1f132f8d9e21ed6f36218",
+        "sourceKind": "installed-core",
+        "sourcePath": "/home/danish1075/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/libraries/EEPROM",
+        "installedBy": "arduino-cli",
+        "canaryOk": true,
+        "objectCount": 0
       }
     },
     {
       "rank": 2,
       "name": "HID",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named source failure: no pinned version in canonical manifest or row evidence for HID",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/arduino-renesas-uno-minima/HID/core-1.6.0/34390aa7/pack.tar.br",
+        "bytes": 3592,
+        "sha256": "2b2c65410f50c91d319317cf1032548756ae853c89a13649ab3a26b991c4d6ef",
+        "version": "core-1.6.0",
+        "flagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
+        "verified": true,
+        "fqbn": "arduino:renesas_uno:minima",
+        "coreVersion": "1.6.0",
+        "sourceSha256": "34515130fa53c94bee8d84869cad131fa3f38d6fb44618c1ad2a74010e7035c0",
+        "objectCount": 1,
+        "canaryHeader": "HID.h",
+        "canaryOk": true
+      },
+      "reason": "Real GCC-built library pack from installed-core HID@core-1.6.0: 1 canary objects, headers verbatim, offline-verified with arduino:renesas_uno:minima core flagsHash.",
       "version": null,
       "evidence": {
-        "buildFailure": "no pinned version in canonical manifest or row evidence for HID"
+        "buildFailure": "no pinned version in canonical manifest or row evidence for HID",
+        "sourceSha256": "34515130fa53c94bee8d84869cad131fa3f38d6fb44618c1ad2a74010e7035c0",
+        "sourceKind": "installed-core",
+        "sourcePath": "/home/danish1075/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/libraries/HID",
+        "installedBy": "arduino-cli",
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
       "rank": 3,
       "name": "SoftwareSerial",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named source failure: no pinned version in canonical manifest or row evidence for SoftwareSerial",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/arduino-renesas-uno-minima/SoftwareSerial/1.0/34390aa7/pack.tar.br",
+        "bytes": 11372,
+        "sha256": "22dc66ddbecd5381e0d0c682b00f98547c276100b48e48303f955566d91ed591",
+        "version": "1.0",
+        "flagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
+        "verified": true,
+        "fqbn": "arduino:renesas_uno:minima",
+        "coreVersion": "1.6.0",
+        "sourceSha256": "1549d18030041403dcdbfb958b27e6b097ae28d2efcc095afb45e848dc172ade",
+        "objectCount": 1,
+        "canaryHeader": "SoftwareSerial.h",
+        "canaryOk": true
+      },
+      "reason": "Real GCC-built library pack from installed-core SoftwareSerial@1.0: 1 canary objects, headers verbatim, offline-verified with arduino:renesas_uno:minima core flagsHash.",
       "version": null,
       "evidence": {
-        "buildFailure": "no pinned version in canonical manifest or row evidence for SoftwareSerial"
+        "buildFailure": "no pinned version in canonical manifest or row evidence for SoftwareSerial",
+        "sourceSha256": "1549d18030041403dcdbfb958b27e6b097ae28d2efcc095afb45e848dc172ade",
+        "sourceKind": "installed-core",
+        "sourcePath": "/home/danish1075/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/libraries/SoftwareSerial",
+        "installedBy": "arduino-cli",
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
       "rank": 4,
       "name": "SPI",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named source failure: no pinned version in canonical manifest or row evidence for SPI",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/arduino-renesas-uno-minima/SPI/core-1.6.0/34390aa7/pack.tar.br",
+        "bytes": 10327,
+        "sha256": "55d37900ac028afd228ff85e35f437abd8f2db75dab7f6afd08472137dec436f",
+        "version": "core-1.6.0",
+        "flagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
+        "verified": true,
+        "fqbn": "arduino:renesas_uno:minima",
+        "coreVersion": "1.6.0",
+        "sourceSha256": "8aaba9a52f65a47d3d0b19be981e1b36a62fef453c00e3aca8bf221f1d8924b8",
+        "objectCount": 1,
+        "canaryHeader": "SPI.h",
+        "canaryOk": true
+      },
+      "reason": "Real GCC-built library pack from installed-core SPI@core-1.6.0: 1 canary objects, headers verbatim, offline-verified with arduino:renesas_uno:minima core flagsHash.",
       "version": null,
       "evidence": {
-        "buildFailure": "no pinned version in canonical manifest or row evidence for SPI"
+        "buildFailure": "no pinned version in canonical manifest or row evidence for SPI",
+        "sourceSha256": "8aaba9a52f65a47d3d0b19be981e1b36a62fef453c00e3aca8bf221f1d8924b8",
+        "sourceKind": "installed-core",
+        "sourcePath": "/home/danish1075/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/libraries/SPI",
+        "installedBy": "arduino-cli",
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
       "rank": 5,
       "name": "Wire",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named source failure: no pinned version in canonical manifest or row evidence for Wire",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/arduino-renesas-uno-minima/Wire/core-1.6.0/34390aa7/pack.tar.br",
+        "bytes": 12434,
+        "sha256": "67e1d6442f03c3da8852127757665318a32c5956a2250d7a8963034c8fe3fc5c",
+        "version": "core-1.6.0",
+        "flagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
+        "verified": true,
+        "fqbn": "arduino:renesas_uno:minima",
+        "coreVersion": "1.6.0",
+        "sourceSha256": "9c1915908815b309878c882f499946a5069072cf045cb761359f44c50cf68e3e",
+        "objectCount": 1,
+        "canaryHeader": "Wire.h",
+        "canaryOk": true
+      },
+      "reason": "Real GCC-built library pack from installed-core Wire@core-1.6.0: 1 canary objects, headers verbatim, offline-verified with arduino:renesas_uno:minima core flagsHash.",
       "version": null,
       "evidence": {
-        "buildFailure": "no pinned version in canonical manifest or row evidence for Wire"
+        "buildFailure": "no pinned version in canonical manifest or row evidence for Wire",
+        "sourceSha256": "9c1915908815b309878c882f499946a5069072cf045cb761359f44c50cf68e3e",
+        "sourceKind": "installed-core",
+        "sourcePath": "/home/danish1075/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/libraries/Wire",
+        "installedBy": "arduino-cli",
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -3069,5 +3164,5 @@
     "installable-not-packed": 4,
     "not-applicable-to-family": 1
   },
-  "note": " pack100-renesas: 69 packed rows from real offline-verified packs; no browser run, no L2, no ready claim."
+  "note": " pack100-renesas: 69 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-renesas: 71 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-renesas: 74 packed rows from real offline-verified packs; no browser run, no L2, no ready claim."
 }

@@ -6,14 +6,14 @@
   "coreVersion": "2.12.0",
   "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
   "flagsSource": "BLUEPILL_F103CB core pack plan.json (flagsHash)",
-  "generatedAt": "2026-12-14T04:08:36.208Z",
+  "generatedAt": "2026-12-20T15:02:44.136Z",
   "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
   "counts": {
-    "packed": 70,
-    "installable-not-packed": 30,
+    "packed": 73,
+    "installable-not-packed": 27,
     "not-applicable-to-family": 0
   },
-  "packedBytes": 8742377,
+  "packedBytes": 12244639,
   "packedNames": [
     "EEPROM",
     "SoftwareSerial",
@@ -23,12 +23,14 @@
     "LiquidCrystal",
     "Stepper",
     "SD",
+    "FastLED",
     "Adafruit NeoPixel",
     "Adafruit GFX Library",
     "Adafruit SSD1306",
     "Adafruit BusIO",
     "Adafruit Unified Sensor",
     "DHT sensor library",
+    "ArduinoJson",
     "PubSubClient",
     "IRremote",
     "U8g2",
@@ -75,6 +77,7 @@
     "Bounce2",
     "TM1637",
     "LedControl",
+    "Streaming",
     "CircularBuffer",
     "Adafruit DotStar",
     "WS2812FX",
@@ -90,182 +93,137 @@
     {
       "rank": 2,
       "name": "HID",
-      "version": "1.0",
       "reason": "Installed/pinned library exists but no real pack: HID: no Library Manager index entry and no core-bundled library"
-    },
-    {
-      "rank": 10,
-      "name": "FastLED",
-      "version": "3.9.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: ~~^~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/FastLED/src/chipsets.h:528:30: note: in expansion of macro 'DATA_RATE_MHZ'\n  528 |         uint32_t SPI_SPEED = DATA_RATE_MHZ(12)\n      |                              ^~~~~~~~~~~~~\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 17,
-      "name": "ArduinoJson",
-      "version": "7.4.3",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: m-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 20,
       "name": "U8glib",
-      "version": "1.19.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 28,
       "name": "Adafruit Motor Shield V2",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 29,
       "name": "Adafruit Wave Shield",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Wave Shield: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 30,
       "name": "CapacitiveSensor",
-      "version": "0.5.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 31,
       "name": "TimerOne",
-      "version": "1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: ompiler/scratch/sketches/stm32-genf1-bluepill-f103cb/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 32,
       "name": "TimerThree",
-      "version": "1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: ler/scratch/sketches/stm32-genf1-bluepill-f103cb/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 33,
       "name": "EnableInterrupt",
-      "version": "1.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: pill-f103cb/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 40,
       "name": "WiFiNINA",
-      "version": "2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: -compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.h:303:12: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n  303 |     static PinStatus digitalRead(uint8_t pin);\n      |            ^~~~~~~~~\n      |            ITStatus\nError during build: exit status 1\n"
     },
     {
       "rank": 45,
       "name": "Adafruit PN532 Library",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 48,
       "name": "Sensirion SHT31",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 49,
       "name": "Arduino Modbus",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 50,
       "name": "Arduino MQTT",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 53,
       "name": "ArduinoBLE",
-      "version": "2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
     },
     {
       "rank": 55,
       "name": "WiFi101",
-      "version": "0.16.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h"
     },
     {
       "rank": 57,
       "name": "GSM",
-      "version": "1.0.6",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 59,
       "name": "ArduinoIoTCloud",
-      "version": "2.10.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 63,
       "name": "ESPAsyncWebServer",
-      "version": "3.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 64,
       "name": "AsyncTCP",
-      "version": "1.1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 65,
       "name": "AsyncMqttClient",
-      "version": "0.9.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: ketches/stm32-genf1-bluepill-f103cb/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 67,
       "name": "Blynk",
-      "version": "1.4.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: es/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 73,
       "name": "RTCZero",
-      "version": "1.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: ish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 74,
       "name": "Arduino Low Power",
-      "version": "1.2.2",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 79,
       "name": "lvgl",
-      "version": "9.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 80,
       "name": "MsTimer2",
-      "version": "1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 85,
       "name": "Encoder",
-      "version": "1.4.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ictures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 87,
       "name": "AltSoftSerial",
-      "version": "1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: sketches/stm32-genf1-bluepill-f103cb/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 90,
-      "name": "Streaming",
-      "version": "6.3.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h"
     }
   ],
   "rows": [
@@ -273,2041 +231,1212 @@
       "rank": 1,
       "name": "EEPROM",
       "status": "packed",
-      "version": "2.0.1",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "300405cf9f2998bc875033c27f4b08fca8dbd8919522999478f737b849b7956c",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "EEPROM@2.0.1",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/eeprom/2.0.1/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/eeprom/2.0.1/32ea8e25/pack.tar.br",
-        "sha256": "bb2d34dcca8fcf4e5eb93c49df712fd0edf8a88bef4608bd1c8bdec2c8afb062",
         "bytes": 4971,
-        "version": "2.0.1",
+        "sha256": "bb2d34dcca8fcf4e5eb93c49df712fd0edf8a88bef4608bd1c8bdec2c8afb062",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.0.1",
+        "sourceSha256": "7da79753b2673e104cbe53e97a49b5885dc558c7dcf11046e7ef0156bb15ac7e"
+      }
     },
     {
       "rank": 2,
       "name": "HID",
       "status": "installable-not-packed",
-      "version": "1.0",
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: HID: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "HID: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 3,
       "name": "SoftwareSerial",
       "status": "packed",
-      "version": "1.0.0",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "c58ed03bdf8902c3d46b534a2004157eeb52791014d59f615a6a39d6808d60d4",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "SoftwareSerial@1.0.0",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/softwareserial/1.0.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/softwareserial/1.0.0/32ea8e25/pack.tar.br",
-        "sha256": "fb34933d0faebbd1b3a192d375c114ab4010587cdbd807e48aa74d30bf1d997a",
         "bytes": 6181,
-        "version": "1.0.0",
+        "sha256": "fb34933d0faebbd1b3a192d375c114ab4010587cdbd807e48aa74d30bf1d997a",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.0.0",
+        "sourceSha256": "7e503566a9ffe49ca147c98717c2da58ab7734498a67449a3a2f275db465010e"
+      }
     },
     {
       "rank": 4,
       "name": "SPI",
       "status": "packed",
-      "version": "1.1.0",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "827c19c49c3eab1d165c1d20b5f3db73f841a5409134cc8b728111fe4fcfb284",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "SPI@1.1.0",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/spi/1.1.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/spi/1.1.0/32ea8e25/pack.tar.br",
-        "sha256": "e622882aeda1068162b8fdb5f6b26e7fb46d586156f27e49ece5c3581d0285ad",
         "bytes": 6816,
-        "version": "1.1.0",
+        "sha256": "e622882aeda1068162b8fdb5f6b26e7fb46d586156f27e49ece5c3581d0285ad",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.1.0",
+        "sourceSha256": "60309884754cf78f2e547644e40d1c599e8eda4600149ceb745d3abf74512609"
+      }
     },
     {
       "rank": 5,
       "name": "Wire",
       "status": "packed",
-      "version": "1.0.0",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "bb057e9bd2928c198e375a90d11e59aaa1773aacc218fae2ccf8c2d784720621",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "Wire@1.0.0",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/wire/1.0.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/wire/1.0.0/32ea8e25/pack.tar.br",
-        "sha256": "77573ef241338c859a3b3b646c103e635af4a477fe6d0f62827e2db4c9e5dce7",
         "bytes": 9822,
-        "version": "1.0.0",
+        "sha256": "77573ef241338c859a3b3b646c103e635af4a477fe6d0f62827e2db4c9e5dce7",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.0.0",
+        "sourceSha256": "07d7789a09492ffc404d3fd0d6b2d19ec8b345b7f20bdee9dee09101e77d3fe1"
+      }
     },
     {
       "rank": 6,
       "name": "Servo",
       "status": "packed",
-      "version": "1.1.2",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "d0aa1b9b64e9babee7f56d541776eec07d2f32d612709b19854ec938597f8117",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "Servo@1.1.2",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/servo/1.1.2/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/servo/1.1.2/32ea8e25/pack.tar.br",
-        "sha256": "ea54518b3a96bfa0321dab41cdf9aab17772465e937336e5e0f740dd87a27b87",
         "bytes": 5398,
-        "version": "1.1.2",
+        "sha256": "ea54518b3a96bfa0321dab41cdf9aab17772465e937336e5e0f740dd87a27b87",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.1.2",
+        "sourceSha256": "17cacd76aa0f0ad3199b9149220dd3d9ba690f909a217bb0d90bcb2293fc4baa"
+      }
     },
     {
       "rank": 7,
       "name": "LiquidCrystal",
       "status": "packed",
-      "version": "1.0.7",
-      "sourceKind": "arduino-cli@1.0.7",
-      "sourceSha256": "f7b14c42afbbdcfbe66073e6ef1e4cbaa03f5d11f52f9ab91c916b6ccac38434",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "LiquidCrystal-1.0.7.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.7, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/liquidcrystal/1.0.7/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/liquidcrystal/1.0.7/32ea8e25/pack.tar.br",
-        "sha256": "67f7849696e4520675f50f5d28a02fd2e0e8c778b78239b8fd5c8b3f0e6c76fc",
         "bytes": 4782,
-        "version": "1.0.7",
+        "sha256": "67f7849696e4520675f50f5d28a02fd2e0e8c778b78239b8fd5c8b3f0e6c76fc",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.7, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.0.7",
+        "sourceSha256": "c2815b74fefe95d4c2bc2ec33137559989338e4e1fe30016c254a866de228313"
+      }
     },
     {
       "rank": 8,
       "name": "Stepper",
       "status": "packed",
-      "version": "1.1.3",
-      "sourceKind": "arduino-cli@1.1.3",
-      "sourceSha256": "85e91305a7c2a853ce9201d8261f150241be8c840d05a9adaff78412dcf66f7e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Stepper-1.1.3.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/stepper/1.1.3/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/stepper/1.1.3/32ea8e25/pack.tar.br",
-        "sha256": "eef0b8088d16b9af207d88737d7e216b63f39194af0aece15be6f1ccb6081357",
         "bytes": 3850,
-        "version": "1.1.3",
+        "sha256": "eef0b8088d16b9af207d88737d7e216b63f39194af0aece15be6f1ccb6081357",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.1.3",
+        "sourceSha256": "7507a72c7066798cd54a961f8651804ea57fee06d8c38e42e73abf4b59e00962"
+      }
     },
     {
       "rank": 9,
       "name": "SD",
       "status": "packed",
-      "version": "1.3.0",
-      "sourceKind": "arduino-cli@1.3.0",
-      "sourceSha256": "94b030f2ef4b55658e8505dc3043946878e6dc7644cbdcbf2b51bdea8bebff32",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SD-1.3.0.zip",
+      "reason": "Real library pack: 5 GCC object(s), 8 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/sd/1.3.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/sd/1.3.0/32ea8e25/pack.tar.br",
-        "sha256": "2c09f507f8289a8b3ab4befbadfb65f05f4d01efdda7ec519a194ebc35cf258c",
         "bytes": 42022,
-        "version": "1.3.0",
+        "sha256": "2c09f507f8289a8b3ab4befbadfb65f05f4d01efdda7ec519a194ebc35cf258c",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 5,
-        "headers": 8,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 5 GCC object(s), 8 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.3.0",
+        "sourceSha256": "973b2d8ace7d6264f329b401eb0d0691286892851eb7670bba7a462878788eb1"
+      }
     },
     {
       "rank": 10,
       "name": "FastLED",
-      "status": "installable-not-packed",
-      "version": "3.9.0",
-      "sourceKind": "arduino-cli@3.9.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: ~~^~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/FastLED/src/chipsets.h:528:30: note: in expansion of macro 'DATA_RATE_MHZ'\n  528 |         uint32_t SPI_SPEED = DATA_RATE_MHZ(12)\n      |                              ^~~~~~~~~~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header FastLED.h: ~~^~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/FastLED/src/chipsets.h:528:30: note: in expansion of macro 'DATA_RATE_MHZ'\n  528 |         uint32_t SPI_SPEED = DATA_RATE_MHZ(12)\n      |                              ^~~~~~~~~~~~~\nError during build: exit status 1\n"
+      "status": "packed",
+      "reason": "Real library pack: 36 GCC object(s), 2440 verbatim header(s); installed arduino-cli@3.10.10, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/fastled/3.10.10/32ea8e25/pack.tar.br",
+        "bytes": 3437574,
+        "sha256": "1d425f3e5d5797462f739f6cbb826d16a8d7511cb22e381feb7aca7188dfd27a",
+        "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
+        "version": "3.10.10",
+        "sourceSha256": "b11d7b0a0befb940f5c628a52c0c37e87f69f8ae7148eb37b5477eb0135caf75"
       }
     },
     {
       "rank": 11,
       "name": "Adafruit NeoPixel",
       "status": "packed",
-      "version": "1.15.5",
-      "sourceKind": "arduino-cli@1.15.5",
-      "sourceSha256": "3d767caa011ab3078df7fe3c3e0456359ce2bc309eba343932690a2c1612fd16",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_NeoPixel-1.15.5.zip",
+      "reason": "Real library pack: 6 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.15.5, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitneopixel/1.15.5/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitneopixel/1.15.5/32ea8e25/pack.tar.br",
-        "sha256": "5633263158e57e8204fba34a1b3733582d5d7e4ea57c6810a00fbc1211ce1388",
         "bytes": 13043,
-        "version": "1.15.5",
+        "sha256": "5633263158e57e8204fba34a1b3733582d5d7e4ea57c6810a00fbc1211ce1388",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 6,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.15.5, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.15.5",
+        "sourceSha256": "f62f54a43881ff8e8e26c455fd7b2d829314e1256a484d93503372e30bdf34f2"
+      }
     },
     {
       "rank": 12,
       "name": "Adafruit GFX Library",
       "status": "packed",
-      "version": "1.12.6",
-      "sourceKind": "arduino-cli@1.12.6",
-      "sourceSha256": "7d4dc7a7522716d2c88a3b1b9b13521d33cfeeae9ebffa42c2dba0559696a997",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_GFX_Library-1.12.6.zip",
+      "reason": "Real library pack: 4 GCC object(s), 57 verbatim header(s); installed arduino-cli@1.12.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitgfxlibrary/1.12.6/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitgfxlibrary/1.12.6/32ea8e25/pack.tar.br",
-        "sha256": "45135b7eb78711dea8c341b609ccc262d9b82775253b0b9347df2aed441c5862",
         "bytes": 201863,
-        "version": "1.12.6",
+        "sha256": "45135b7eb78711dea8c341b609ccc262d9b82775253b0b9347df2aed441c5862",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 4,
-        "headers": 57,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 4 GCC object(s), 57 verbatim header(s); installed arduino-cli@1.12.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.12.6",
+        "sourceSha256": "9c8a505b336aae2a1fbdb42c367540ee18e91fe191b7b454c272cd13097cdd8e"
+      }
     },
     {
       "rank": 13,
       "name": "Adafruit SSD1306",
       "status": "packed",
-      "version": "2.5.17",
-      "sourceKind": "arduino-cli@2.5.17",
-      "sourceSha256": "9b8a9c29a16576d66bce16ed9f6a731632fecbb477171f38a6bc033fda15dd06",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_SSD1306-2.5.17.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@2.5.17, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitssd1306/2.5.17/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitssd1306/2.5.17/32ea8e25/pack.tar.br",
-        "sha256": "6b985cc46c10d577468e39cd0316a129850c41bb535c7821ae210216fbfaa8ce",
         "bytes": 10680,
-        "version": "2.5.17",
+        "sha256": "6b985cc46c10d577468e39cd0316a129850c41bb535c7821ae210216fbfaa8ce",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@2.5.17, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.5.17",
+        "sourceSha256": "2db0693ae97f665ff10f0e463f2ba417af8798f47219b344cce49bf250e3c626"
+      }
     },
     {
       "rank": 14,
       "name": "Adafruit BusIO",
       "status": "packed",
-      "version": "1.17.4",
-      "sourceKind": "arduino-cli@1.17.4",
-      "sourceSha256": "c7bab1b6c6eee64b50964c8e149b795719a01f1d9dfcdcef170b35daa696349b",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BusIO-1.17.4.zip",
+      "reason": "Real library pack: 4 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.17.4, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitbusio/1.17.4/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitbusio/1.17.4/32ea8e25/pack.tar.br",
-        "sha256": "fef9d5fba50f96fed8f64306bd48f73013671b1c13a728f79459f9aed3fd71cf",
         "bytes": 10079,
-        "version": "1.17.4",
+        "sha256": "fef9d5fba50f96fed8f64306bd48f73013671b1c13a728f79459f9aed3fd71cf",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 4,
-        "headers": 5,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 4 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.17.4, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.17.4",
+        "sourceSha256": "9900e44d1c80b832c9b5d4e0131707c887ffd058a20c75143ad2d8c0a5583de7"
+      }
     },
     {
       "rank": 15,
       "name": "Adafruit Unified Sensor",
       "status": "packed",
-      "version": "1.1.15",
-      "sourceKind": "arduino-cli@1.1.15",
-      "sourceSha256": "d64cdec0b817535f568fc3b8b8d44e7e097749f5ab8040aea573f412a3cbaec6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_Unified_Sensor-1.1.15.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.15, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitunifiedsensor/1.1.15/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitunifiedsensor/1.1.15/32ea8e25/pack.tar.br",
-        "sha256": "c34d287a6d90890ea413ab29ed0bddf67e638c4b46c64e0459ed76a4b8565aa3",
         "bytes": 8187,
-        "version": "1.1.15",
+        "sha256": "c34d287a6d90890ea413ab29ed0bddf67e638c4b46c64e0459ed76a4b8565aa3",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.15, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.1.15",
+        "sourceSha256": "592a269cd183856c0a001989e41c53c9985aa007a72074ef39d142fc5f0eaee5"
+      }
     },
     {
       "rank": 16,
       "name": "DHT sensor library",
       "status": "packed",
-      "version": "1.4.7",
-      "sourceKind": "arduino-cli@1.4.7",
-      "sourceSha256": "5c5d3881b49840c7be98cc0848a48930bbac364fadc7edb7965fe98f9bb1463f",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "DHT_sensor_library-1.4.7.zip",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/dhtsensorlibrary/1.4.7/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/dhtsensorlibrary/1.4.7/32ea8e25/pack.tar.br",
-        "sha256": "f20656754b2417b49686711dc9b5ce294d445c311bd4e6fa5ef7d4ddbfd0d58b",
         "bytes": 7335,
-        "version": "1.4.7",
+        "sha256": "f20656754b2417b49686711dc9b5ce294d445c311bd4e6fa5ef7d4ddbfd0d58b",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.4.7",
+        "sourceSha256": "0d8fdcdb3941f613491c21bfa09004ea2a7ab90574685b50ede5111d9f4d43aa"
+      }
     },
     {
       "rank": 17,
       "name": "ArduinoJson",
-      "status": "installable-not-packed",
-      "version": "7.4.3",
-      "sourceKind": "arduino-cli@7.4.3",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: m-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header Configuration.hpp: m-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      "status": "packed",
+      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/arduinojson/7.4.3/32ea8e25/pack.tar.br",
+        "bytes": 52577,
+        "sha256": "14564be456c922f9114ba74e82094117e9e53515cd2df3570ede08ebbef13f76",
+        "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
+        "version": "7.4.3",
+        "sourceSha256": "3c8464f784e8ca911ee83d10b8051fbd19ac005a98c21baaff4a772e07da60f7"
       }
     },
     {
       "rank": 18,
       "name": "PubSubClient",
       "status": "packed",
-      "version": "2.8",
-      "sourceKind": "arduino-cli@2.8",
-      "sourceSha256": "88d7b1fdf1ea53d26bd252ef1a9c77afdfdf4a04e8c9fd83d31340eb4e0680a4",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "PubSubClient@2.8",
+      "reason": "Real library pack: 1 GCC object(s), 10 verbatim header(s); installed arduino-cli@2.8, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/pubsubclient/2.8/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/pubsubclient/2.8/32ea8e25/pack.tar.br",
-        "sha256": "ddd6c46fd027d7ab62bc6dfcf12dd439c6525c247ae5c6db3237556824dc857e",
         "bytes": 11003,
-        "version": "2.8",
+        "sha256": "ddd6c46fd027d7ab62bc6dfcf12dd439c6525c247ae5c6db3237556824dc857e",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 10,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 10 verbatim header(s); installed arduino-cli@2.8, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.8",
+        "sourceSha256": "ca6397273a048725d82628527ddb32bf784b1b64c8172a6542a948510df96e97"
+      }
     },
     {
       "rank": 19,
       "name": "IRremote",
       "status": "packed",
-      "version": "4.7.1",
-      "sourceKind": "arduino-cli@4.7.1",
-      "sourceSha256": "33d7630e883cc60088b8d81f4fd1129b72bf14894edd56ec3ddbed998b3d4ce1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "IRremote-4.7.1.zip",
+      "reason": "Real library pack: 0 GCC object(s), 39 verbatim header(s); installed arduino-cli@4.7.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/irremote/4.7.1/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/irremote/4.7.1/32ea8e25/pack.tar.br",
-        "sha256": "e38655dcdd81f98476990f50ba5445c9f6b1802e8ac4a2cfb9fecb99a7f7db68",
         "bytes": 110314,
-        "version": "4.7.1",
+        "sha256": "e38655dcdd81f98476990f50ba5445c9f6b1802e8ac4a2cfb9fecb99a7f7db68",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 0,
-        "headers": 39,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 39 verbatim header(s); installed arduino-cli@4.7.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "4.7.1",
+        "sourceSha256": "88a62a438472c22fd55c9c5a4706e4b26e92c49dd0ad5baa7118558f7a765447"
+      }
     },
     {
       "rank": 20,
       "name": "U8glib",
       "status": "installable-not-packed",
-      "version": "1.19.1",
-      "sourceKind": "arduino-cli@1.19.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 21,
       "name": "U8g2",
       "status": "packed",
-      "version": "2.36.19",
-      "sourceKind": "arduino-cli@2.36.19",
-      "sourceSha256": "c9de6e5a5aa2e2884d3296c6a86be4bc2770e27b11d4302ab5134273ccb6a670",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "U8g2-2.36.19.zip",
+      "reason": "Real library pack: 134 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.36.19, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/u8g2/2.36.19/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/u8g2/2.36.19/32ea8e25/pack.tar.br",
-        "sha256": "c537a32d404e0c892f30066ba49b7463dad78eef3b49fabacb1b0a5c848b7760",
         "bytes": 6531521,
-        "version": "2.36.19",
+        "sha256": "c537a32d404e0c892f30066ba49b7463dad78eef3b49fabacb1b0a5c848b7760",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 134,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 134 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.36.19, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.36.19",
+        "sourceSha256": "7d8c17ca4e3ae5113a7604174ff9e960efcc356b9adceec810df3bb9fa8082bd"
+      }
     },
     {
       "rank": 22,
       "name": "NeoPixelBus by Makuna",
       "status": "packed",
-      "version": "2.8.4",
-      "sourceKind": "arduino-cli@2.8.4",
-      "sourceSha256": "35d341c0e49cbf0fabb23feeeaca390ede647b2e1ac7887cf19fcaf994dda005",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "NeoPixelBus_by_Makuna-2.8.4.zip",
+      "reason": "Real library pack: 26 GCC object(s), 132 verbatim header(s); installed arduino-cli@2.8.4, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/neopixelbusbymakuna/2.8.4/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/neopixelbusbymakuna/2.8.4/32ea8e25/pack.tar.br",
-        "sha256": "e1bc1372ff27698028eeaa4880b3cee1eecc8492b1d814a2cdecda5ccd79264c",
         "bytes": 104653,
-        "version": "2.8.4",
+        "sha256": "e1bc1372ff27698028eeaa4880b3cee1eecc8492b1d814a2cdecda5ccd79264c",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 26,
-        "headers": 132,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 26 GCC object(s), 132 verbatim header(s); installed arduino-cli@2.8.4, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.8.4",
+        "sourceSha256": "ba600ef5aa42a0e25b4eb104db4f17b12ad294378bbecdb3f8edfe32baa05a15"
+      }
     },
     {
       "rank": 23,
       "name": "Adafruit BME280 Library",
       "status": "packed",
-      "version": "2.3.0",
-      "sourceKind": "arduino-cli@2.3.0",
-      "sourceSha256": "5aa74162cd944abb85143d2e9daa18b6dbe64f167f54c95d4e9e4f283573cfe5",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BME280_Library-2.3.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitbme280library/2.3.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitbme280library/2.3.0/32ea8e25/pack.tar.br",
-        "sha256": "fd604a209e83207eb363646ebd7ce22f3a3a28627a0f5147eee5028f5af6e532",
         "bytes": 8493,
-        "version": "2.3.0",
+        "sha256": "fd604a209e83207eb363646ebd7ce22f3a3a28627a0f5147eee5028f5af6e532",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.3.0",
+        "sourceSha256": "c78706d0943a75f246bc1d63eba6b25362b2c9b08b23a2dd4fafeb3ada42c8ee"
+      }
     },
     {
       "rank": 24,
       "name": "Adafruit BMP280 Library",
       "status": "packed",
-      "version": "3.0.0",
-      "sourceKind": "arduino-cli@3.0.0",
-      "sourceSha256": "415531a76ae32f65290e23cf41b21360244259e953838dd7c4d5ff571283e02e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BMP280_Library-3.0.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitbmp280library/3.0.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitbmp280library/3.0.0/32ea8e25/pack.tar.br",
-        "sha256": "a7eb86d2359d3fbdb7a389294a597ca9d341a9b46fd2be62926773c2f73283c4",
         "bytes": 7494,
-        "version": "3.0.0",
+        "sha256": "a7eb86d2359d3fbdb7a389294a597ca9d341a9b46fd2be62926773c2f73283c4",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "3.0.0",
+        "sourceSha256": "011cf81061be525f6f5d0c51c802ec5ebaea23962bcdf81c2f798be35e9407db"
+      }
     },
     {
       "rank": 25,
       "name": "Adafruit SHT31 Library",
       "status": "packed",
-      "version": "2.2.2",
-      "sourceKind": "arduino-cli@2.2.2",
-      "sourceSha256": "3b5aad3dabb11d5738d363e41abfc396362305c9dad389e256fee062b2ce4af3",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_SHT31_Library-2.2.2.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitsht31library/2.2.2/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitsht31library/2.2.2/32ea8e25/pack.tar.br",
-        "sha256": "9399d69e94fe04e82dfbf204e34301b6014917221bae45bc7f0d958a3eb1c3b4",
         "bytes": 4308,
-        "version": "2.2.2",
+        "sha256": "9399d69e94fe04e82dfbf204e34301b6014917221bae45bc7f0d958a3eb1c3b4",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.2.2",
+        "sourceSha256": "c2b0a7c1d5cfbc918ca7be711e639f335ecd62e14abaed1348577a2a06c3e9ab"
+      }
     },
     {
       "rank": 26,
       "name": "Adafruit MCP9808 Library",
       "status": "packed",
-      "version": "2.0.2",
-      "sourceKind": "arduino-cli@2.0.2",
-      "sourceSha256": "683d53eb28653ecb97b7a67a5941063fd526bfdafd63159b97d9c35fdf2a9d42",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_MCP9808_Library-2.0.2.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitmcp9808library/2.0.2/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitmcp9808library/2.0.2/32ea8e25/pack.tar.br",
-        "sha256": "8c60da0cf53a55397807872e10725edab9902e6afa14f5cd6aa0308a719cb2d8",
         "bytes": 4828,
-        "version": "2.0.2",
+        "sha256": "8c60da0cf53a55397807872e10725edab9902e6afa14f5cd6aa0308a719cb2d8",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.0.2",
+        "sourceSha256": "c2d0ecf3a343b64540f0d2cce54ba83a9b11250bc345614e24224eeb5a9a6f32"
+      }
     },
     {
       "rank": 27,
       "name": "Adafruit ADS1X15",
       "status": "packed",
-      "version": "2.6.2",
-      "sourceKind": "arduino-cli@2.6.2",
-      "sourceSha256": "a7c0e3c936a98847034ce7e720cab964b6ca651dfd761a62b6d7b55374d9bacb",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_ADS1X15-2.6.2.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitads1x15/2.6.2/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitads1x15/2.6.2/32ea8e25/pack.tar.br",
-        "sha256": "b83b3871abb0650ad5a0de4c5ec8fd4e3f3de007f22d8e2dad64d5805a4569f6",
         "bytes": 5385,
-        "version": "2.6.2",
+        "sha256": "b83b3871abb0650ad5a0de4c5ec8fd4e3f3de007f22d8e2dad64d5805a4569f6",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.6.2",
+        "sourceSha256": "7e6c59c4e06f2aefb449aa614071fad12e191260d50a43fff84496a9226b1797"
+      }
     },
     {
       "rank": 28,
       "name": "Adafruit Motor Shield V2",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 29,
       "name": "Adafruit Wave Shield",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Wave Shield: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit Wave Shield: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 30,
       "name": "CapacitiveSensor",
       "status": "installable-not-packed",
-      "version": "0.5.1",
-      "sourceKind": "arduino-cli@0.5.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 31,
       "name": "TimerOne",
       "status": "installable-not-packed",
-      "version": "1.1.1",
-      "sourceKind": "arduino-cli@1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: ompiler/scratch/sketches/stm32-genf1-bluepill-f103cb/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: ompiler/scratch/sketches/stm32-genf1-bluepill-f103cb/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 32,
       "name": "TimerThree",
       "status": "installable-not-packed",
-      "version": "1.1",
-      "sourceKind": "arduino-cli@1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: ler/scratch/sketches/stm32-genf1-bluepill-f103cb/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: ler/scratch/sketches/stm32-genf1-bluepill-f103cb/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 33,
       "name": "EnableInterrupt",
       "status": "installable-not-packed",
-      "version": "1.1.0",
-      "sourceKind": "arduino-cli@1.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: pill-f103cb/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: pill-f103cb/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 34,
       "name": "NewPing",
       "status": "packed",
-      "version": "1.9.7",
-      "sourceKind": "arduino-cli@1.9.7",
-      "sourceSha256": "7f4c4ef7f39a1ce8a6bf05580717712fc3e669ee5b0c343479569d5e2e374564",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "NewPing-1.9.7.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.9.7, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/newping/1.9.7/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/newping/1.9.7/32ea8e25/pack.tar.br",
-        "sha256": "2e9d78f84a216d2ed19c0318ec488f440beaa3dc73aa69fc1f8882e122d4aefc",
         "bytes": 7196,
-        "version": "1.9.7",
+        "sha256": "2e9d78f84a216d2ed19c0318ec488f440beaa3dc73aa69fc1f8882e122d4aefc",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.9.7, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.9.7",
+        "sourceSha256": "8d8a6ff43e5d866190af2d727ba0bdefe10baf28ec371dac4dcf2c5d7ed0aea8"
+      }
     },
     {
       "rank": 35,
       "name": "OneWire",
       "status": "packed",
-      "version": "2.3.8",
-      "sourceKind": "arduino-cli@2.3.8",
-      "sourceSha256": "dd76d1480a2f4c94348e8c8307ea74206d2936d9c80c73be67783fd200f2be17",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "OneWire-2.3.8.zip",
+      "reason": "Real library pack: 1 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.3.8, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/onewire/2.3.8/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/onewire/2.3.8/32ea8e25/pack.tar.br",
-        "sha256": "f791a54dcc5fd57b40ed6437092d746b3ce844ab86e48f9f5570c96b47853cc3",
         "bytes": 9311,
-        "version": "2.3.8",
+        "sha256": "f791a54dcc5fd57b40ed6437092d746b3ce844ab86e48f9f5570c96b47853cc3",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 3,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.3.8, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.3.8",
+        "sourceSha256": "3c46c6b55589364fae2343290572fd16839c95d99f60954cb57b3df224c27e6f"
+      }
     },
     {
       "rank": 36,
       "name": "DallasTemperature",
       "status": "packed",
-      "version": "4.0.6",
-      "sourceKind": "arduino-cli@4.0.6",
-      "sourceSha256": "fb90dffd2bbd10b8eb5943968e8300ada5e4af17793b0f80c10359702d9de4e4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "DallasTemperature-4.0.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@4.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/dallastemperature/4.0.6/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/dallastemperature/4.0.6/32ea8e25/pack.tar.br",
-        "sha256": "4e84f2d23160c939ca464b536b34b62850a22cfe186f4a16a6e16eda371e0a18",
         "bytes": 8179,
-        "version": "4.0.6",
+        "sha256": "4e84f2d23160c939ca464b536b34b62850a22cfe186f4a16a6e16eda371e0a18",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@4.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "4.0.6",
+        "sourceSha256": "83c9c3443097bef7e479f77fcba2dc650a202343ed0c1a2323c24517ae6d3300"
+      }
     },
     {
       "rank": 37,
       "name": "RTClib",
       "status": "packed",
-      "version": "2.1.4",
-      "sourceKind": "arduino-cli@2.1.4",
-      "sourceSha256": "8dc4bbf8f25e12353533778f13295e9fe12ed6a92d66a8e8c062b24d83fe70dd",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "RTClib-2.1.4.zip",
+      "reason": "Real library pack: 7 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.4, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/rtclib/2.1.4/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/rtclib/2.1.4/32ea8e25/pack.tar.br",
-        "sha256": "917b365e9c3e7cf826c7175ec335936d1e238da46effde8e0d803bc5203fc941",
         "bytes": 13670,
-        "version": "2.1.4",
+        "sha256": "917b365e9c3e7cf826c7175ec335936d1e238da46effde8e0d803bc5203fc941",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 7,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.4, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.1.4",
+        "sourceSha256": "5965ffaa9923901ff0e8e5ab65aea64fd75ebcfb68e697a09a5a6b9ac76849e8"
+      }
     },
     {
       "rank": 38,
       "name": "Time",
       "status": "packed",
-      "version": "1.6.1",
-      "sourceKind": "arduino-cli@1.6.1",
-      "sourceSha256": "09db5897c234f5726523fb45a11e9b6b76e56940dcc0adbbcd32a9490fa09834",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Time-1.6.1.zip",
+      "reason": "Real library pack: 2 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/time/1.6.1/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/time/1.6.1/32ea8e25/pack.tar.br",
-        "sha256": "389bba5b9e74a28c072550b22f5d5d649b46f6eaf89e6da9685edff0e80315fc",
         "bytes": 6911,
-        "version": "1.6.1",
+        "sha256": "389bba5b9e74a28c072550b22f5d5d649b46f6eaf89e6da9685edff0e80315fc",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 2,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.6.1",
+        "sourceSha256": "a0ec59a2eed4710a8902ae3c8d0ff6b86f92600f5552b0958ab7bc1ad6498c13"
+      }
     },
     {
       "rank": 39,
       "name": "ArduinoHttpClient",
       "status": "packed",
-      "version": "0.6.2",
-      "sourceKind": "arduino-cli@0.6.2",
-      "sourceSha256": "4e1f20d155ac1d4f71a324c0a4aa291c69e98ad7dbfaba7fcbccfd7493458954",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoHttpClient-0.6.2.zip",
+      "reason": "Real library pack: 5 GCC object(s), 7 verbatim header(s); installed arduino-cli@0.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/arduinohttpclient/0.6.2/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/arduinohttpclient/0.6.2/32ea8e25/pack.tar.br",
-        "sha256": "3169e5f82f084f90b899e7e47ec46de9d289fbe7ef7de5d0a42a4f7b7ecfd4bf",
         "bytes": 21355,
-        "version": "0.6.2",
+        "sha256": "3169e5f82f084f90b899e7e47ec46de9d289fbe7ef7de5d0a42a4f7b7ecfd4bf",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 5,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 5 GCC object(s), 7 verbatim header(s); installed arduino-cli@0.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "0.6.2",
+        "sourceSha256": "f075e7beed2d12a73fbfc725842d95e99b9e4dfc02396686ba574a7331806c52"
+      }
     },
     {
       "rank": 40,
       "name": "WiFiNINA",
       "status": "installable-not-packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: -compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.h:303:12: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n  303 |     static PinStatus digitalRead(uint8_t pin);\n      |            ^~~~~~~~~\n      |            ITStatus\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: -compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.h:303:12: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n  303 |     static PinStatus digitalRead(uint8_t pin);\n      |            ^~~~~~~~~\n      |            ITStatus\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 41,
       "name": "WiFiEsp",
       "status": "packed",
-      "version": "2.2.2",
-      "sourceKind": "arduino-cli@2.2.2",
-      "sourceSha256": "2e5f01ad857db194de8b57b90a219b1bf7d2852d918493d24ec49d6b762b2be6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WiFiEsp-2.2.2.zip",
+      "reason": "Real library pack: 6 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/wifiesp/2.2.2/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/wifiesp/2.2.2/32ea8e25/pack.tar.br",
-        "sha256": "2935b29c973612269bd412e04e7f4ab92c8560463f73b656aaf34df9da10fe31",
         "bytes": 29397,
-        "version": "2.2.2",
+        "sha256": "2935b29c973612269bd412e04e7f4ab92c8560463f73b656aaf34df9da10fe31",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 6,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.2.2",
+        "sourceSha256": "54b550752ba3bf0d134f44c34a1d20fd132be7f784abbaeb3923bdd9df20a283"
+      }
     },
     {
       "rank": 42,
       "name": "Adafruit ILI9341",
       "status": "packed",
-      "version": "1.6.4",
-      "sourceKind": "arduino-cli@1.6.4",
-      "sourceSha256": "7c9d72720f18ff783895294b7938e8e859ea8441fceae3265c50757f042fc738",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_ILI9341-1.6.4.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitili9341/1.6.4/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitili9341/1.6.4/32ea8e25/pack.tar.br",
-        "sha256": "ae721ee2b9a8f439d8975bbae2db2306e59de91b6c1102dfeaed95b738ffaf43",
         "bytes": 5176,
-        "version": "1.6.4",
+        "sha256": "ae721ee2b9a8f439d8975bbae2db2306e59de91b6c1102dfeaed95b738ffaf43",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.6.4",
+        "sourceSha256": "813985939c64dc2cb99050e89f37a8183abf424bbde2ef85f325140911086af5"
+      }
     },
     {
       "rank": 43,
       "name": "Adafruit ST7735 and ST7789 Library",
       "status": "packed",
-      "version": "1.11.0",
-      "sourceKind": "arduino-cli@1.11.0",
-      "sourceSha256": "caaccddae871e6a46d8a711b63ad07ffc80344bfcbd3218a24c061e5e0e869ad",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_ST7735_and_ST7789_Library-1.11.0.zip",
+      "reason": "Real library pack: 4 GCC object(s), 4 verbatim header(s); installed arduino-cli@1.11.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitst7735andst7789library/1.11.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitst7735andst7789library/1.11.0/32ea8e25/pack.tar.br",
-        "sha256": "299f902abebb3fe23337c4ded9a483f3dd3e7dfd7455ba730ca87883a20275d6",
         "bytes": 8612,
-        "version": "1.11.0",
+        "sha256": "299f902abebb3fe23337c4ded9a483f3dd3e7dfd7455ba730ca87883a20275d6",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 4,
-        "headers": 4,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 4 GCC object(s), 4 verbatim header(s); installed arduino-cli@1.11.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.11.0",
+        "sourceSha256": "86609af523abb9d250be4dd808d36ee43e56a2b3536027aa96c004bc1c93bff9"
+      }
     },
     {
       "rank": 44,
       "name": "Adafruit RGB LCD Shield Library",
       "status": "packed",
-      "version": "1.2.2",
-      "sourceKind": "arduino-cli@1.2.2",
-      "sourceSha256": "a8ce8c9c9e063a66774ba0481b99d0699d71e50ca06c8ef0e0fb4443ef6e82d4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_RGB_LCD_Shield_Library-1.2.2.zip",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitrgblcdshieldlibrary/1.2.2/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitrgblcdshieldlibrary/1.2.2/32ea8e25/pack.tar.br",
-        "sha256": "09f6221000c483c38797971c51f12fd1bb30c7a0e797dd16b97a6c90cf751ae4",
         "bytes": 7976,
-        "version": "1.2.2",
+        "sha256": "09f6221000c483c38797971c51f12fd1bb30c7a0e797dd16b97a6c90cf751ae4",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.2.2",
+        "sourceSha256": "3464bda4cbdde1064dd840c68ca1c24b278871aec7fc1841c107dd7a985dc029"
+      }
     },
     {
       "rank": 45,
       "name": "Adafruit PN532 Library",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 46,
       "name": "Adafruit VS1053 Library",
       "status": "packed",
-      "version": "1.4.5",
-      "sourceKind": "arduino-cli@1.4.5",
-      "sourceSha256": "a17b57db53dbd6fe1335690fce4eb1d3b62432052df39ba69a3d42f02877bc5b",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_VS1053_Library-1.4.5.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitvs1053library/1.4.5/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitvs1053library/1.4.5/32ea8e25/pack.tar.br",
-        "sha256": "e1e40eae977d680dff16c73dae0f5e4ab5fb4c22a0cc46f5018ed6e311634304",
         "bytes": 9758,
-        "version": "1.4.5",
+        "sha256": "e1e40eae977d680dff16c73dae0f5e4ab5fb4c22a0cc46f5018ed6e311634304",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.4.5",
+        "sourceSha256": "4540cbd0b0a9a268ba03f7ec98e4f102bb95d0898a43cef9465f8addfff8af96"
+      }
     },
     {
       "rank": 47,
       "name": "SparkFun BME280",
       "status": "packed",
-      "version": "2.0.11",
-      "sourceKind": "arduino-cli@2.0.11",
-      "sourceSha256": "c46ab286756c5f0b371112e82326a877343aac51ab93a2c2b246006bb2f113b1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SparkFun_BME280-2.0.11.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.11, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/sparkfunbme280/2.0.11/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/sparkfunbme280/2.0.11/32ea8e25/pack.tar.br",
-        "sha256": "37ab7cb8e66416b94c92aef39c987aba0d7f9ce35587ada5006c0f94a0140bd4",
         "bytes": 8183,
-        "version": "2.0.11",
+        "sha256": "37ab7cb8e66416b94c92aef39c987aba0d7f9ce35587ada5006c0f94a0140bd4",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.11, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.0.11",
+        "sourceSha256": "e1c80be6dd37ee0f8b32ea3159df1e3432120495d22cbca380856b80d8458a61"
+      }
     },
     {
       "rank": 48,
       "name": "Sensirion SHT31",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Sensirion SHT31: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 49,
       "name": "Arduino Modbus",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Arduino Modbus: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 50,
       "name": "Arduino MQTT",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Arduino MQTT: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 51,
       "name": "WiFi",
       "status": "packed",
-      "version": "1.2.7",
-      "sourceKind": "arduino-cli@1.2.7",
-      "sourceSha256": "7364d34b37fe5e7e9343c18380a8fec288b3b8ba7115f49a7fe18c5b5cd94889",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WiFi-1.2.7.zip",
+      "reason": "Real library pack: 7 GCC object(s), 159 verbatim header(s); installed arduino-cli@1.2.7, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/wifi/1.2.7/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/wifi/1.2.7/32ea8e25/pack.tar.br",
-        "sha256": "369475aa2e3dfcc7725447b1cbede2f78ca7d0bda7c2d394baf7da4a6cd9767e",
         "bytes": 250556,
-        "version": "1.2.7",
+        "sha256": "369475aa2e3dfcc7725447b1cbede2f78ca7d0bda7c2d394baf7da4a6cd9767e",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 7,
-        "headers": 159,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 159 verbatim header(s); installed arduino-cli@1.2.7, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.2.7",
+        "sourceSha256": "5fa5f0f393f68059d737acb63d8536614f7523f4fa1f6ee58b4a9dbda6ae025b"
+      }
     },
     {
       "rank": 52,
       "name": "Ethernet",
       "status": "packed",
-      "version": "2.0.2",
-      "sourceKind": "arduino-cli@2.0.2",
-      "sourceSha256": "e8688e417039c79d547d005f4deecbdaffde965823cfa79f64a18d67df1112d6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Ethernet-2.0.2.zip",
+      "reason": "Real library pack: 8 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/ethernet/2.0.2/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/ethernet/2.0.2/32ea8e25/pack.tar.br",
-        "sha256": "4b69d9032a0bea574ada58ff0c9bbfa80ae1a620ca98b52ea3a0b1f3193ffd29",
         "bytes": 25295,
-        "version": "2.0.2",
+        "sha256": "4b69d9032a0bea574ada58ff0c9bbfa80ae1a620ca98b52ea3a0b1f3193ffd29",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 8,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 8 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.0.2",
+        "sourceSha256": "2bb8fded2b53b7ca463cb7f67ca7ae58f008296f304593a4c2abc53cbc71e051"
+      }
     },
     {
       "rank": 53,
       "name": "ArduinoBLE",
       "status": "installable-not-packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 54,
       "name": "ArduinoMqttClient",
       "status": "packed",
-      "version": "0.1.8",
-      "sourceKind": "arduino-cli@0.1.8",
-      "sourceSha256": "97a19eab1ecb74bcdd6311cd5873dd15d265bd4f5f8a4a45fa0ac0871847c936",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoMqttClient-0.1.8.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@0.1.8, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/arduinomqttclient/0.1.8/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/arduinomqttclient/0.1.8/32ea8e25/pack.tar.br",
-        "sha256": "3016c094964238a5ec4f87664938859bf3738802c71962ca103c26091a5153b8",
         "bytes": 16208,
-        "version": "0.1.8",
+        "sha256": "3016c094964238a5ec4f87664938859bf3738802c71962ca103c26091a5153b8",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@0.1.8, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "0.1.8",
+        "sourceSha256": "dd4574c1373543ad7bb3f23f2469738ed009189db35a0f031a3fa367d3b23c6c"
+      }
     },
     {
       "rank": 55,
       "name": "WiFi101",
       "status": "installable-not-packed",
-      "version": "0.16.1",
-      "sourceKind": "arduino-cli@0.16.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: no objects from library for header WiFiServer.h"
-      }
+      "pack": null
     },
     {
       "rank": 56,
       "name": "WiFiManager",
       "status": "packed",
-      "version": "2.0.17",
-      "sourceKind": "arduino-cli@2.0.17",
-      "sourceSha256": "88b64b7dd123f30b2e7fec0f96f260abd354507dff347c038b2abfd929ba35e1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WiFiManager-2.0.17.zip",
+      "reason": "Real library pack: 1 GCC object(s), 6 verbatim header(s); installed arduino-cli@2.0.17, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/wifimanager/2.0.17/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/wifimanager/2.0.17/32ea8e25/pack.tar.br",
-        "sha256": "ac113fbc46ec4bab89f361d55be6a8b7bb04e3153233f4a3ca034c06559a8d1c",
         "bytes": 19800,
-        "version": "2.0.17",
+        "sha256": "ac113fbc46ec4bab89f361d55be6a8b7bb04e3153233f4a3ca034c06559a8d1c",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 6,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 6 verbatim header(s); installed arduino-cli@2.0.17, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.0.17",
+        "sourceSha256": "3d01aedd660a17e296803b7cba5f5e05196f099ad7a3bce14f54036e3b50e1d0"
+      }
     },
     {
       "rank": 57,
       "name": "GSM",
       "status": "installable-not-packed",
-      "version": "1.0.6",
-      "sourceKind": "arduino-cli@1.0.6",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 58,
       "name": "TinyGSM",
       "status": "packed",
-      "version": "0.13.0-rc.1",
-      "sourceKind": "arduino-cli@0.13.0-rc.1",
-      "sourceSha256": "a63fb33661edc1e9e9de93f96707d6d46cec1534f03e99075f2a1912ec95e94d",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TinyGSM-0.13.0-rc.1.zip",
+      "reason": "Real library pack: 0 GCC object(s), 30 verbatim header(s); installed arduino-cli@0.13.0-rc.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/tinygsm/0.13.0-rc.1/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/tinygsm/0.13.0-rc.1/32ea8e25/pack.tar.br",
-        "sha256": "13c2ef3e2beca8007e06953307ae939fe6baf1a8d63a0abdce2f19d2d8d858c3",
         "bytes": 92960,
-        "version": "0.13.0-rc.1",
+        "sha256": "13c2ef3e2beca8007e06953307ae939fe6baf1a8d63a0abdce2f19d2d8d858c3",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 0,
-        "headers": 30,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 30 verbatim header(s); installed arduino-cli@0.13.0-rc.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "0.13.0-rc.1",
+        "sourceSha256": "3022fd2e7c19c0abae8d7a582a3044bf816dac50172ae7dc8d94e5f377637246"
+      }
     },
     {
       "rank": 59,
       "name": "ArduinoIoTCloud",
       "status": "installable-not-packed",
-      "version": "2.10.0",
-      "sourceKind": "arduino-cli@2.10.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 60,
       "name": "ArduinoECCX08",
       "status": "packed",
-      "version": "1.4.1",
-      "sourceKind": "arduino-cli@1.4.1",
-      "sourceSha256": "c1f9067fd0ef154534fc15471db7787753f9f87d6ff24e574a90ce66d41b03a8",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoECCX08-1.4.1.zip",
+      "reason": "Real library pack: 7 GCC object(s), 10 verbatim header(s); installed arduino-cli@1.4.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/arduinoeccx08/1.4.1/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/arduinoeccx08/1.4.1/32ea8e25/pack.tar.br",
-        "sha256": "8966a99206b6b0413e183d8f007acc9fe20017f8b1a312a6c3af2a2bdca51210",
         "bytes": 26625,
-        "version": "1.4.1",
+        "sha256": "8966a99206b6b0413e183d8f007acc9fe20017f8b1a312a6c3af2a2bdca51210",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 7,
-        "headers": 10,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 10 verbatim header(s); installed arduino-cli@1.4.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.4.1",
+        "sourceSha256": "96d721d39b62b77af99c8107527edd2decefc363503bf81d4ce85417b42f821d"
+      }
     },
     {
       "rank": 61,
       "name": "ArduinoBearSSL",
       "status": "packed",
-      "version": "1.8.0",
-      "sourceKind": "arduino-cli@1.8.0",
-      "sourceSha256": "f2523797abfb785fb86f2fd94a0048178d70b6dc65aa02afae198578f6f1966a",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoBearSSL-1.8.0.zip",
+      "reason": "Real library pack: 287 GCC object(s), 26 verbatim header(s); installed arduino-cli@1.8.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/arduinobearssl/1.8.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/arduinobearssl/1.8.0/32ea8e25/pack.tar.br",
-        "sha256": "8024360bc02345f34cbb63110b367626cfd19eda4cde5bfc0579013cab04cfde",
         "bytes": 257320,
-        "version": "1.8.0",
+        "sha256": "8024360bc02345f34cbb63110b367626cfd19eda4cde5bfc0579013cab04cfde",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 287,
-        "headers": 26,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 287 GCC object(s), 26 verbatim header(s); installed arduino-cli@1.8.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.8.0",
+        "sourceSha256": "ccf8dbcf1710dc1af52dc452b592d57c4f8b3df276d30daba5186fb0a1bc630b"
+      }
     },
     {
       "rank": 62,
       "name": "WebSockets",
       "status": "packed",
-      "version": "1.3",
-      "sourceKind": "arduino-cli@1.3",
-      "sourceSha256": "be0be26e23aeb306065f16992159ee6c8fab6c583e38e1fabbed019d6a3fd6ba",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "WebSockets@1.3",
+      "reason": "Real library pack: 6 GCC object(s), 6 verbatim header(s); installed arduino-cli@1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/websockets/1.3/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/websockets/1.3/32ea8e25/pack.tar.br",
-        "sha256": "b9abc7ef16a57e2e71ce0fedaeb61c0e37423687c1af030f7433c55b4ba8ec34",
         "bytes": 23206,
-        "version": "1.3",
+        "sha256": "b9abc7ef16a57e2e71ce0fedaeb61c0e37423687c1af030f7433c55b4ba8ec34",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 6,
-        "headers": 6,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 6 verbatim header(s); installed arduino-cli@1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.3",
+        "sourceSha256": "2916087ca3c34a4e09275294544a3c9122a779c4f79d8e2b36c703866ed067bf"
+      }
     },
     {
       "rank": 63,
       "name": "ESPAsyncWebServer",
       "status": "installable-not-packed",
-      "version": "3.1.0",
-      "sourceKind": "arduino-cli@3.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 64,
       "name": "AsyncTCP",
       "status": "installable-not-packed",
-      "version": "1.1.4",
-      "sourceKind": "arduino-cli@1.1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 65,
       "name": "AsyncMqttClient",
       "status": "installable-not-packed",
-      "version": "0.9.0",
-      "sourceKind": "arduino-cli@0.9.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: ketches/stm32-genf1-bluepill-f103cb/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: ketches/stm32-genf1-bluepill-f103cb/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 66,
       "name": "ThingSpeak",
       "status": "packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
-      "sourceSha256": "b3a5c54564687127579beacbd8068962caaec82de8e26878a0dfb315d9c8bba1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ThingSpeak-2.1.1.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/thingspeak/2.1.1/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/thingspeak/2.1.1/32ea8e25/pack.tar.br",
-        "sha256": "6135982f14d8a8e9fd91992795b5ab9d0e425c756865acd15bc2a538947b30e9",
         "bytes": 9511,
-        "version": "2.1.1",
+        "sha256": "6135982f14d8a8e9fd91992795b5ab9d0e425c756865acd15bc2a538947b30e9",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.1.1",
+        "sourceSha256": "65cce67c25b75f73bd49962ae58b63be72d5a72826d2d1819628f8627d4a855d"
+      }
     },
     {
       "rank": 67,
       "name": "Blynk",
       "status": "installable-not-packed",
-      "version": "1.4.0",
-      "sourceKind": "arduino-cli@1.4.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: es/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: es/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 68,
       "name": "Adafruit MQTT Library",
       "status": "packed",
-      "version": "3.0.0",
-      "sourceKind": "arduino-cli@3.0.0",
-      "sourceSha256": "f8347bcb743a8d1109bec9ff98ca56c9aeca7d129e41022d7cf9d4409406dae4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_MQTT_Library-3.0.0.zip",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitmqttlibrary/3.0.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitmqttlibrary/3.0.0/32ea8e25/pack.tar.br",
-        "sha256": "cb68f0016146697d567e04e072d1848e844212065db3242a1190338095666cfe",
         "bytes": 14482,
-        "version": "3.0.0",
+        "sha256": "cb68f0016146697d567e04e072d1848e844212065db3242a1190338095666cfe",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 2,
-        "headers": 3,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "3.0.0",
+        "sourceSha256": "7bdb1c0b8f5b979be8b8cbca00eccfcfc46d07c9d2e04eb9ae78e602fa96a3e1"
+      }
     },
     {
       "rank": 69,
       "name": "Adafruit FONA Library",
       "status": "packed",
-      "version": "2.0.6",
-      "sourceKind": "arduino-cli@2.0.6",
-      "sourceSha256": "4322c3b037c03cfc4de2f2f60925844b8fbdf83ad6d67b4095dfd717b0fa10e9",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_FONA_Library-2.0.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitfonalibrary/2.0.6/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitfonalibrary/2.0.6/32ea8e25/pack.tar.br",
-        "sha256": "df6b795912cf22a7e7ecd44031fea67884c81275b73ea88d4b676a0e3b7fa943",
         "bytes": 18010,
-        "version": "2.0.6",
+        "sha256": "df6b795912cf22a7e7ecd44031fea67884c81275b73ea88d4b676a0e3b7fa943",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 5,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.0.6",
+        "sourceSha256": "82ab4330851bb72920e9364644a678a6033b876097175a7882b28d66b6cba29c"
+      }
     },
     {
       "rank": 70,
       "name": "Adafruit GPS Library",
       "status": "packed",
-      "version": "1.9.0",
-      "sourceKind": "arduino-cli@1.9.0",
-      "sourceSha256": "b7756acb7b3fdde12426b43b29ee32be716800688355cd088a45d44c4f1e4071",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_GPS_Library-1.9.0.zip",
+      "reason": "Real library pack: 6 GCC object(s), 9 verbatim header(s); installed arduino-cli@1.9.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitgpslibrary/1.9.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitgpslibrary/1.9.0/32ea8e25/pack.tar.br",
-        "sha256": "c0a61d11a0fc464ec5087d129f9558d31385db9a3e079ca9be7fbf8c7df74aeb",
         "bytes": 32569,
-        "version": "1.9.0",
+        "sha256": "c0a61d11a0fc464ec5087d129f9558d31385db9a3e079ca9be7fbf8c7df74aeb",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 6,
-        "headers": 9,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 9 verbatim header(s); installed arduino-cli@1.9.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.9.0",
+        "sourceSha256": "930090c417c2d8693d1c472d77258a0629d1529591931c45608520aba1abc0c7"
+      }
     },
     {
       "rank": 71,
       "name": "TinyGPSPlus",
       "status": "packed",
-      "version": "1.0.3",
-      "sourceKind": "arduino-cli@1.0.3",
-      "sourceSha256": "4f057c0dfa1f047a968eb00fb2ee98e33e07448493fbf5209c82c2a8a3281cc2",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TinyGPSPlus-1.0.3.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/tinygpsplus/1.0.3/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/tinygpsplus/1.0.3/32ea8e25/pack.tar.br",
-        "sha256": "10c3916f1223bc5269b41671915f6772c4c4ca503dd7ed2d1c71e9b26ee8718f",
         "bytes": 6876,
-        "version": "1.0.3",
+        "sha256": "10c3916f1223bc5269b41671915f6772c4c4ca503dd7ed2d1c71e9b26ee8718f",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.0.3",
+        "sourceSha256": "d254ed443aa392cce6297c671c08474ece669516970d48c954c94ea6d234a2f2"
+      }
     },
     {
       "rank": 72,
       "name": "NeoGPS",
       "status": "packed",
-      "version": "4.2.9",
-      "sourceKind": "arduino-cli@4.2.9",
-      "sourceSha256": "5cfd3a9737fd8b67959d59c76901155967472e38df8bd806481b8b4f51e40169",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "NeoGPS-4.2.9.zip",
+      "reason": "Real library pack: 10 GCC object(s), 38 verbatim header(s); installed arduino-cli@4.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/neogps/4.2.9/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/neogps/4.2.9/32ea8e25/pack.tar.br",
-        "sha256": "e8b9be28d7fad1130f86de0d2f368d4b3774b9de9ce922c701f03134e001aad2",
         "bytes": 49446,
-        "version": "4.2.9",
+        "sha256": "e8b9be28d7fad1130f86de0d2f368d4b3774b9de9ce922c701f03134e001aad2",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 10,
-        "headers": 38,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 10 GCC object(s), 38 verbatim header(s); installed arduino-cli@4.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "4.2.9",
+        "sourceSha256": "36bf9bfc87e9a691a1924a5dd43b7bcc617f37e57fa99a9a103e57092a555128"
+      }
     },
     {
       "rank": 73,
       "name": "RTCZero",
       "status": "installable-not-packed",
-      "version": "1.6.0",
-      "sourceKind": "arduino-cli@1.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: ish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: ish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 74,
       "name": "Arduino Low Power",
       "status": "installable-not-packed",
-      "version": "1.2.2",
-      "sourceKind": "arduino-cli@1.2.2",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 75,
       "name": "ArduinoOTA",
       "status": "packed",
-      "version": "1.1.1",
-      "sourceKind": "arduino-cli@1.1.1",
-      "sourceSha256": "66df960b2b8631663811968d8513c02fd2681fa4d8523d56c0441c692dcd7241",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoOTA-1.1.1.zip",
+      "reason": "Real library pack: 11 GCC object(s), 15 verbatim header(s); installed arduino-cli@1.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/arduinoota/1.1.1/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/arduinoota/1.1.1/32ea8e25/pack.tar.br",
-        "sha256": "119ec71e68c52b0dcd786c1f6a8b678be6525ef0cd96db715ce684442772b54e",
         "bytes": 19966,
-        "version": "1.1.1",
+        "sha256": "119ec71e68c52b0dcd786c1f6a8b678be6525ef0cd96db715ce684442772b54e",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 11,
-        "headers": 15,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 11 GCC object(s), 15 verbatim header(s); installed arduino-cli@1.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.1.1",
+        "sourceSha256": "defea0aa75559b96bd6f72b1a37a6bdc28c5d22b8b6a075e2a3a7f77f492817b"
+      }
     },
     {
       "rank": 76,
       "name": "SdFat",
       "status": "packed",
-      "version": "2.3.0",
-      "sourceKind": "arduino-cli@2.3.0",
-      "sourceSha256": "44337637960a3fe3d02377fae13d2f5a288197515361ac7f31c9f3d1f3bd579d",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SdFat-2.3.0.zip",
+      "reason": "Real library pack: 45 GCC object(s), 79 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/sdfat/2.3.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/sdfat/2.3.0/32ea8e25/pack.tar.br",
-        "sha256": "731a17006c702bda2034026021c018112cce72547bef06f329e659e0de099d5b",
         "bytes": 120768,
-        "version": "2.3.0",
+        "sha256": "731a17006c702bda2034026021c018112cce72547bef06f329e659e0de099d5b",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 45,
-        "headers": 79,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 45 GCC object(s), 79 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.3.0",
+        "sourceSha256": "a5f45fa82352f8a173b60f84ebac78736fc15149fcfe37b7bcd2b081d51bf115"
+      }
     },
     {
       "rank": 77,
       "name": "DS3231",
       "status": "packed",
-      "version": "1.2.0",
-      "sourceKind": "arduino-cli@1.2.0",
-      "sourceSha256": "23486d557091d1f9662daa78678a0cb5c28acebf8d666218062acd2aff410f65",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "DS3231-1.2.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/ds3231/1.2.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/ds3231/1.2.0/32ea8e25/pack.tar.br",
-        "sha256": "9affd1ca210e37b76527c56e27cc43e9e3829c69c65ac1b4242b902b46dceb50",
         "bytes": 9756,
-        "version": "1.2.0",
+        "sha256": "9affd1ca210e37b76527c56e27cc43e9e3829c69c65ac1b4242b902b46dceb50",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.2.0",
+        "sourceSha256": "74ee47541b6df9b4d79dbca0ffe03ee900f8722b8d93068c92e00187f0998d03"
+      }
     },
     {
       "rank": 78,
       "name": "TFT_eSPI",
       "status": "packed",
-      "version": "2.5.43",
-      "sourceKind": "arduino-cli@2.5.43",
-      "sourceSha256": "277a05b523f839e37309fc4de4dfcf0910d4eb0895b7335d10f4940aaf8e17fc",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TFT_eSPI-2.5.43.zip",
+      "reason": "Real library pack: 1 GCC object(s), 236 verbatim header(s); installed arduino-cli@2.5.43, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/tftespi/2.5.43/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/tftespi/2.5.43/32ea8e25/pack.tar.br",
-        "sha256": "1d99f8a960d3838c535286a8b1efa3eef4e9b43614f825756942610b1ff8a195",
         "bytes": 314237,
-        "version": "2.5.43",
+        "sha256": "1d99f8a960d3838c535286a8b1efa3eef4e9b43614f825756942610b1ff8a195",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 236,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 236 verbatim header(s); installed arduino-cli@2.5.43, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.5.43",
+        "sourceSha256": "c21f11b4131507d10e40476702be29760de9a017123d2998aeee4afb351db89e"
+      }
     },
     {
       "rank": 79,
       "name": "lvgl",
       "status": "installable-not-packed",
-      "version": "9.6.0",
-      "sourceKind": "arduino-cli@9.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 80,
       "name": "MsTimer2",
       "status": "installable-not-packed",
-      "version": "1.1",
-      "sourceKind": "arduino-cli@1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 81,
       "name": "SimpleTimer",
       "status": "packed",
-      "version": "1.0.0",
-      "sourceKind": "arduino-cli@1.0.0",
-      "sourceSha256": "38ad1f4d671f5a85e201bfcfd98fee04a9b5140f766f03c2e61c2a99b1b5f5ec",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SimpleTimer-1.0.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/simpletimer/1.0.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/simpletimer/1.0.0/32ea8e25/pack.tar.br",
-        "sha256": "cb65d008554ba3a7045f08b10aa91d7363be4e319a4c68731c2837e14bf380f4",
         "bytes": 2640,
-        "version": "1.0.0",
+        "sha256": "cb65d008554ba3a7045f08b10aa91d7363be4e319a4c68731c2837e14bf380f4",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.0.0",
+        "sourceSha256": "a7471edd44c7dd5b4ad5635939f57c58eb39188f0a50390eb6da4976be932b97"
+      }
     },
     {
       "rank": 82,
       "name": "AccelStepper",
       "status": "packed",
-      "version": "1.64",
-      "sourceKind": "arduino-cli@1.64",
-      "sourceSha256": "ae284f99d2f169b50e9483f0b8c483c3ad52d3250f31935ab91378f3f3dd8bfc",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "AccelStepper@1.64",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.64, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/accelstepper/1.64/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/accelstepper/1.64/32ea8e25/pack.tar.br",
-        "sha256": "021b561d917e35ea5f3efec1c872df3cbf79459e41b61e43edd1731e22e0637c",
         "bytes": 17096,
-        "version": "1.64",
+        "sha256": "021b561d917e35ea5f3efec1c872df3cbf79459e41b61e43edd1731e22e0637c",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.64, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.64",
+        "sourceSha256": "782b2d6cf6566c487b0aff33d688abbb74f9808ec6d1528e4233ce4919406081"
+      }
     },
     {
       "rank": 83,
       "name": "Adafruit PWM Servo Driver Library",
       "status": "packed",
-      "version": "3.0.3",
-      "sourceKind": "arduino-cli@3.0.3",
-      "sourceSha256": "320902ab529a1cfcf4df35212fa0c30293956a6a456b198820df58de3504dbc6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_PWM_Servo_Driver_Library-3.0.3.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitpwmservodriverlibrary/3.0.3/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitpwmservodriverlibrary/3.0.3/32ea8e25/pack.tar.br",
-        "sha256": "2ada0cad9a79baa1d8fbd892507227fd8b40c2a36791c838b67ccb764c2f3ea2",
         "bytes": 5253,
-        "version": "3.0.3",
+        "sha256": "2ada0cad9a79baa1d8fbd892507227fd8b40c2a36791c838b67ccb764c2f3ea2",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "3.0.3",
+        "sourceSha256": "9ffd3be6f1d43dcf822ee8e97cf558c17e0aa42ac409aad9b6ac93734fa85eae"
+      }
     },
     {
       "rank": 84,
       "name": "Keypad",
       "status": "packed",
-      "version": "3.1.1",
-      "sourceKind": "arduino-cli@3.1.1",
-      "sourceSha256": "816e366073a7ca0353b962a973ba3a7c6852f73f8cc2ccb8a6c5223807e5faf5",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Keypad-3.1.1.zip",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@3.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/keypad/3.1.1/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/keypad/3.1.1/32ea8e25/pack.tar.br",
-        "sha256": "fd7e0aa3f8d14b08623956465da6b4720323195630b3e140b0cae9f2ad941f45",
         "bytes": 15499,
-        "version": "3.1.1",
+        "sha256": "fd7e0aa3f8d14b08623956465da6b4720323195630b3e140b0cae9f2ad941f45",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@3.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "3.1.1",
+        "sourceSha256": "b498b0578d7e88838a83fffeb74c063b1b6f13c609772d49cb9c07d3c93f5603"
+      }
     },
     {
       "rank": 85,
       "name": "Encoder",
       "status": "installable-not-packed",
-      "version": "1.4.4",
-      "sourceKind": "arduino-cli@1.4.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ictures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ictures/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 86,
       "name": "Bounce2",
       "status": "packed",
-      "version": "2.71",
-      "sourceKind": "arduino-cli@2.71",
-      "sourceSha256": "5c5c3540b69911a5c4ba7705c42a4b7f5c895b8255d28af02aa618e09a0e15c1",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "Bounce2@2.71",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.71, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/bounce2/2.71/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/bounce2/2.71/32ea8e25/pack.tar.br",
-        "sha256": "ccc97111fb515648a8667c71637110ca18a0dd275a5a9ccb46bb9d52deb76dd4",
         "bytes": 5196,
-        "version": "2.71",
+        "sha256": "ccc97111fb515648a8667c71637110ca18a0dd275a5a9ccb46bb9d52deb76dd4",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.71, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.71",
+        "sourceSha256": "ec3c02307e8d54870c73dae6d854c04e1639abcf449ceb2d2d88359f02b7873c"
+      }
     },
     {
       "rank": 87,
       "name": "AltSoftSerial",
       "status": "installable-not-packed",
-      "version": "1.4",
-      "sourceKind": "arduino-cli@1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: sketches/stm32-genf1-bluepill-f103cb/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: sketches/stm32-genf1-bluepill-f103cb/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 88,
       "name": "TM1637",
       "status": "packed",
-      "version": "1.2.0",
-      "sourceKind": "arduino-cli@1.2.0",
-      "sourceSha256": "ece036479f5d983d1656ff0a1b1d750a1289e231db6dfec8939473185bf80eb1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TM1637-1.2.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/tm1637/1.2.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/tm1637/1.2.0/32ea8e25/pack.tar.br",
-        "sha256": "30908528023f73bbfabf4d99ecd36c02eaf2ed5d9d6f81e2a4acc8d91646cddf",
         "bytes": 6694,
-        "version": "1.2.0",
+        "sha256": "30908528023f73bbfabf4d99ecd36c02eaf2ed5d9d6f81e2a4acc8d91646cddf",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.2.0",
+        "sourceSha256": "6267e305b2d2d6b8ba275bbd6158a1312be3963a3161ab64896a700c1c102135"
+      }
     },
     {
       "rank": 89,
       "name": "LedControl",
       "status": "packed",
-      "version": "1.0.6",
-      "sourceKind": "arduino-cli@1.0.6",
-      "sourceSha256": "977d48f508021a26d520a92766c03f63d2abe95e41e9e607d241e57015247afa",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "LedControl-1.0.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/ledcontrol/1.0.6/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/ledcontrol/1.0.6/32ea8e25/pack.tar.br",
-        "sha256": "1cfbd7ce5c88fd811da813de78c9eb592ced02aa62569cf200f386c407fe42d0",
         "bytes": 4745,
-        "version": "1.0.6",
+        "sha256": "1cfbd7ce5c88fd811da813de78c9eb592ced02aa62569cf200f386c407fe42d0",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.0.6",
+        "sourceSha256": "ea10a56a7bf066e5c44f5c63f134b55993687e4ffe4521a055940ba68a34522b"
+      }
     },
     {
       "rank": 90,
       "name": "Streaming",
-      "status": "installable-not-packed",
-      "version": "6.3.0",
-      "sourceKind": "arduino-cli@6.3.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: no objects from library for header Arduino.h"
+      "status": "packed",
+      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/streaming/6.3.0/32ea8e25/pack.tar.br",
+        "bytes": 12111,
+        "sha256": "d1dade2d8e23d7c540aa4e1e08db7610e3cb359f5e30b457345fb365662caeaf",
+        "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
+        "version": "6.3.0",
+        "sourceSha256": "21b28ad581fbf34f2c96408694426341e5c25fc0074559c6668ba345c2ab9bf8"
       }
     },
     {
       "rank": 91,
       "name": "CircularBuffer",
       "status": "packed",
-      "version": "1.4.0",
-      "sourceKind": "arduino-cli@1.4.0",
-      "sourceSha256": "3b30610ac51a35d8528d5ea9be16ccfadc4bf32c8e46631d534ced81730f54b4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "CircularBuffer-1.4.0.zip",
+      "reason": "Real library pack: 0 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/circularbuffer/1.4.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/circularbuffer/1.4.0/32ea8e25/pack.tar.br",
-        "sha256": "c570edb3f252157203d47234f8ecf441a373f8e8d727f168425e8acdfedb0577",
         "bytes": 4897,
-        "version": "1.4.0",
+        "sha256": "c570edb3f252157203d47234f8ecf441a373f8e8d727f168425e8acdfedb0577",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 0,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.4.0",
+        "sourceSha256": "ed8ffc1c88b8eb09480ec8af06c15705c20b59d4dfdcfc9ec5037f28da565fef"
+      }
     },
     {
       "rank": 92,
       "name": "Adafruit DotStar",
       "status": "packed",
-      "version": "1.2.5",
-      "sourceKind": "arduino-cli@1.2.5",
-      "sourceSha256": "f801e2f57697c61d00e001b361e9a772c624333e07037d40f678bc99e91d1d41",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_DotStar-1.2.5.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.5, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitdotstar/1.2.5/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitdotstar/1.2.5/32ea8e25/pack.tar.br",
-        "sha256": "8a3dacb9231ac79bf110fa09a5b8f712001caec3cb955e2e83f997cbfaa631df",
         "bytes": 16373,
-        "version": "1.2.5",
+        "sha256": "8a3dacb9231ac79bf110fa09a5b8f712001caec3cb955e2e83f997cbfaa631df",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.5, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.2.5",
+        "sourceSha256": "d30439c931b0ea9deb959bd5d8896f0fe7437938402d894a7bc58e686c9ec097"
+      }
     },
     {
       "rank": 93,
       "name": "WS2812FX",
       "status": "packed",
-      "version": "1.4.7",
-      "sourceKind": "arduino-cli@1.4.7",
-      "sourceSha256": "faa2e7495524ef1f01e17f9da5d9a9cda0dc2d059c2fbaf926e232f0b13fed0f",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WS2812FX-1.4.7.zip",
+      "reason": "Real library pack: 3 GCC object(s), 21 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/ws2812fx/1.4.7/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/ws2812fx/1.4.7/32ea8e25/pack.tar.br",
-        "sha256": "ca6a02d4c7842da973c039f7283704bda705a79dde09adb4be18d3b505f505ae",
         "bytes": 32655,
-        "version": "1.4.7",
+        "sha256": "ca6a02d4c7842da973c039f7283704bda705a79dde09adb4be18d3b505f505ae",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 3,
-        "headers": 21,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 3 GCC object(s), 21 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.4.7",
+        "sourceSha256": "bb8c6939a017a84df3f7bd2b2ceb423558ffc8c4cf63845cfb669c3d89e0d79f"
+      }
     },
     {
       "rank": 94,
       "name": "Adafruit MPU6050",
       "status": "packed",
-      "version": "2.2.9",
-      "sourceKind": "arduino-cli@2.2.9",
-      "sourceSha256": "acaad12ee2399f3225e6725e421d92699b006d7359cdda6ea5281c6b832cfc56",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_MPU6050-2.2.9.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitmpu6050/2.2.9/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitmpu6050/2.2.9/32ea8e25/pack.tar.br",
-        "sha256": "a0d8b3a8baffb699eeb7483efdc477fd9271c586eff73e0fc407945a317a3f38",
         "bytes": 8386,
-        "version": "2.2.9",
+        "sha256": "a0d8b3a8baffb699eeb7483efdc477fd9271c586eff73e0fc407945a317a3f38",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.2.9",
+        "sourceSha256": "c54f3c0729165abc1f9e5fc7c2cdf396bf7ce5878f9e37d20fb73c9f06dbb83b"
+      }
     },
     {
       "rank": 95,
       "name": "Adafruit LIS3DH",
       "status": "packed",
-      "version": "1.3.0",
-      "sourceKind": "arduino-cli@1.3.0",
-      "sourceSha256": "95d652abd0ed616429c124bc6a8287cf59d32af93f258c6bea61dbea3a999850",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_LIS3DH-1.3.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitlis3dh/1.3.0/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitlis3dh/1.3.0/32ea8e25/pack.tar.br",
-        "sha256": "fe9200db99a46f2671335fe0db9d03ce48b5866463a2bbb0740526adf70ef7e7",
         "bytes": 9132,
-        "version": "1.3.0",
+        "sha256": "fe9200db99a46f2671335fe0db9d03ce48b5866463a2bbb0740526adf70ef7e7",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.3.0",
+        "sourceSha256": "38d72498e006c1a532527d6cc44d0e4527d805f57382e97143368cd2c073784d"
+      }
     },
     {
       "rank": 96,
       "name": "Adafruit TSL2591 Library",
       "status": "packed",
-      "version": "1.4.5",
-      "sourceKind": "arduino-cli@1.4.5",
-      "sourceSha256": "f03c8d510c643718a70775e4b25e2fb1bf6158d0b459ee8fe937fdd3c440663e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_TSL2591_Library-1.4.5.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruittsl2591library/1.4.5/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruittsl2591library/1.4.5/32ea8e25/pack.tar.br",
-        "sha256": "b7023f2a30693ffc923ddb3b032428b9420c3a1a86ac1ecf45d27f9de0468cb5",
         "bytes": 5508,
-        "version": "1.4.5",
+        "sha256": "b7023f2a30693ffc923ddb3b032428b9420c3a1a86ac1ecf45d27f9de0468cb5",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.4.5",
+        "sourceSha256": "ef50474d40bc3dffeed5ca433d80e432d456c4831a666c3a57fb0a30e3add2ca"
+      }
     },
     {
       "rank": 97,
       "name": "Adafruit APDS9960 Library",
       "status": "packed",
-      "version": "1.3.1",
-      "sourceKind": "arduino-cli@1.3.1",
-      "sourceSha256": "398ebd20b9eebde98704bcd81d8f17e7751c0e35b449f17d0ec97313df2efc4d",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_APDS9960_Library-1.3.1.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitapds9960library/1.3.1/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitapds9960library/1.3.1/32ea8e25/pack.tar.br",
-        "sha256": "542ddab3e19bb63acebd64d9739bc9228611944e49a04e9ec2b41ed6859152e5",
         "bytes": 9537,
-        "version": "1.3.1",
+        "sha256": "542ddab3e19bb63acebd64d9739bc9228611944e49a04e9ec2b41ed6859152e5",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.3.1",
+        "sourceSha256": "075248b2e4b1453671a9feedf983edb692525609b6df2da71b8b452f71cce04f"
+      }
     },
     {
       "rank": 98,
       "name": "Adafruit BNO055",
       "status": "packed",
-      "version": "1.6.4",
-      "sourceKind": "arduino-cli@1.6.4",
-      "sourceSha256": "5c20e194016faad4c9c90926ec7254e33e68e222fdfd5179283c0d0aa7f43650",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BNO055-1.6.4.zip",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitbno055/1.6.4/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitbno055/1.6.4/32ea8e25/pack.tar.br",
-        "sha256": "d15b6dc02a2a447b1c284c0de9e868c6cd80d73daaec08ebe3f61a83cfc54bd1",
         "bytes": 10601,
-        "version": "1.6.4",
+        "sha256": "d15b6dc02a2a447b1c284c0de9e868c6cd80d73daaec08ebe3f61a83cfc54bd1",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 5,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "1.6.4",
+        "sourceSha256": "f5416ed76c9c5fd266886a77ca6321c1e8018ad468e8f6827b09204226fdcd81"
+      }
     },
     {
       "rank": 99,
       "name": "Adafruit BME680 Library",
       "status": "packed",
-      "version": "2.0.6",
-      "sourceKind": "arduino-cli@2.0.6",
-      "sourceSha256": "824ea4a31716b41cab109e547971ab7ae58e5d24c8b2eea99d22ae15b936996a",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BME680_Library-2.0.6.zip",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitbme680library/2.0.6/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitbme680library/2.0.6/32ea8e25/pack.tar.br",
-        "sha256": "20858f4ef529c7c855e5c716bf4a3633df5a9e154e65ac2739d21371f6c4649c",
         "bytes": 15971,
-        "version": "2.0.6",
+        "sha256": "20858f4ef529c7c855e5c716bf4a3633df5a9e154e65ac2739d21371f6c4649c",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 2,
-        "headers": 3,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.0.6",
+        "sourceSha256": "7427c1f4cfc90772c1c1ca0d117c84d7779c93a8708399b8348f9efebc20eac0"
+      }
     },
     {
       "rank": 100,
       "name": "Adafruit VEML7700 Library",
       "status": "packed",
-      "version": "2.1.6",
-      "sourceKind": "arduino-cli@2.1.6",
-      "sourceSha256": "64d11bcaf18425ebe643c3bab180f74642ca2d9e7003eb44d518d6ee63195497",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_VEML7700_Library-2.1.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitveml7700library/2.1.6/32ea8e25/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/adafruitveml7700library/2.1.6/32ea8e25/pack.tar.br",
-        "sha256": "12fe21b8b67a30d9e2c90ed78d076cf6815506c2017c5b0d824f81604bcee36f",
         "bytes": 5851,
-        "version": "2.1.6",
+        "sha256": "12fe21b8b67a30d9e2c90ed78d076cf6815506c2017c5b0d824f81604bcee36f",
         "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.6, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash)."
+        "version": "2.1.6",
+        "sourceSha256": "9670b139fce706411eef65fee6fbd92a6746a5b3a9621f36815eb3ddb465c3db"
+      }
     }
   ]
 }

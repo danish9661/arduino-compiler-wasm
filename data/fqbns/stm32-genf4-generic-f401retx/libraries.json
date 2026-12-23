@@ -4,13 +4,13 @@
   "family": "stm32",
   "board": "GENERIC_F401RETX (GenF4)",
   "count": 100,
-  "generatedAt": "2026-12-14T01:54:58.937Z",
+  "generatedAt": "2026-12-20T14:54:18.431Z",
   "source": "data/top-100-libraries.json canonical order; packed rows are real, offline-verified packs built in the pack100-stm worktree; failures keep named reasons.",
   "coreVersion": "2.12.0",
   "coreFlagsHash": "df050f7876ca51625c80653556d5c67a44e5d9a551c1c39478d2b34b6349c184",
   "counts": {
-    "packed": 70,
-    "installable-not-packed": 30,
+    "packed": 72,
+    "installable-not-packed": 28,
     "not-applicable-to-family": 0
   },
   "rows": [
@@ -239,11 +239,11 @@
       "name": "FastLED",
       "status": "installable-not-packed",
       "pack": null,
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed/pinned library exists but no real pack: all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "version": "3.10.10",
       "failure": {
         "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+        "message": "all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
       }
     },
     {
@@ -405,9 +405,27 @@
     {
       "rank": 17,
       "name": "ArduinoJson",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: -compiler/scratch/sketches/stm32-genf4-generic-f401retx/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf4-generic-f401retx/arduinojson/7.4.3/df050f78/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-genf4-generic-f401retx/arduinojson/7.4.3/df050f78/pack.tar.br",
+        "sha256": "56d37c866b8c7760cabaa96fa9244884a23ad78a4522d2429c6eb4b6cd4e6e46",
+        "bytes": 52586,
+        "version": "7.4.3",
+        "flagsHash": "df050f7876ca51625c80653556d5c67a44e5d9a551c1c39478d2b34b6349c184",
+        "objects": 0,
+        "headers": 141,
+        "sourceSha256": "cd8d2f7e4f06eb7e215beecb0de5326a82d047a994e84246572ad73ddc52746f",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "ArduinoJson-7.4.3.zip",
+        "sourceVersion": "7.4.3",
+        "sourceKind": "arduino-cli@7.4.3 (requested 7.4.3)",
+        "requestedVersion": "7.4.3",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX; flagsHash read from GENERIC_F401RETX core pack plan.json (flagsHash).",
       "version": "7.4.3",
       "failure": {
         "stage": "pack100-stm",
@@ -1927,9 +1945,27 @@
     {
       "rank": 90,
       "name": "Streaming",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf4-generic-f401retx/streaming/6.3.0/df050f78/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-genf4-generic-f401retx/streaming/6.3.0/df050f78/pack.tar.br",
+        "sha256": "56eb91d2859c898f6c74a363ce6b05c78faca4c45d328d801cbabeea787b5d4d",
+        "bytes": 12136,
+        "version": "6.3.0",
+        "flagsHash": "df050f7876ca51625c80653556d5c67a44e5d9a551c1c39478d2b34b6349c184",
+        "objects": 0,
+        "headers": 1,
+        "sourceSha256": "d7d19a0dd38a196b0c33fb7f8e183baa19b19c60971f174229e1874268139913",
+        "sourceHashKind": "arduino-cli-downloaded-zip",
+        "sourceArtifact": "Streaming-6.3.0.zip",
+        "sourceVersion": "6.3.0",
+        "sourceKind": "arduino-cli@6.3.0 (requested 6.3.0)",
+        "requestedVersion": "6.3.0",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX; flagsHash read from GENERIC_F401RETX core pack plan.json (flagsHash).",
       "version": "6.3.0",
       "failure": {
         "stage": "pack100-stm",

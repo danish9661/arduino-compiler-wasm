@@ -36,10 +36,10 @@ test('real data: 70 boards with unique FQBNs and honest pack status', () => {
   }
 });
 
-test('real data: catalog exposes 5342 packed rows in rank order', () => {
+test('real data: catalog exposes 5489 packed rows in rank order', () => {
   const engine = createEngine({ registry, overlay, policy, catalog });
-  assert.equal(engine.libraries.stats().entries, 5342);
-  assert.equal(engine.libraries.list().length, 5342);
+  assert.equal(engine.libraries.stats().entries, 5489);
+  assert.equal(engine.libraries.list().length, 5489);
   for (const board of engine.boards()) {
     const rows = engine.libraries.rowsFor(board.fqbn);
     const manifest = readJSON(board.libraryManifest);

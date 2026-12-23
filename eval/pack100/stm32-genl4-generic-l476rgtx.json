@@ -6,14 +6,14 @@
   "coreVersion": "2.12.0",
   "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
   "flagsSource": "GENERIC_L476RGTX core pack plan.json (flagsHash)",
-  "generatedAt": "2026-12-14T03:48:36.478Z",
+  "generatedAt": "2026-12-20T15:02:43.892Z",
   "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
   "counts": {
-    "packed": 69,
-    "installable-not-packed": 31,
+    "packed": 71,
+    "installable-not-packed": 29,
     "not-applicable-to-family": 0
   },
-  "packedBytes": 8722069,
+  "packedBytes": 8786845,
   "packedNames": [
     "EEPROM",
     "SoftwareSerial",
@@ -29,6 +29,7 @@
     "Adafruit BusIO",
     "Adafruit Unified Sensor",
     "DHT sensor library",
+    "ArduinoJson",
     "PubSubClient",
     "IRremote",
     "U8g2",
@@ -74,6 +75,7 @@
     "Bounce2",
     "TM1637",
     "LedControl",
+    "Streaming",
     "CircularBuffer",
     "Adafruit DotStar",
     "WS2812FX",
@@ -89,188 +91,148 @@
     {
       "rank": 2,
       "name": "HID",
-      "version": "1.0",
       "reason": "Installed/pinned library exists but no real pack: HID: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 10,
       "name": "FastLED",
       "version": "3.9.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 17,
-      "name": "ArduinoJson",
-      "version": "7.4.3",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: -compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      "reason": "Installed/pinned library exists but no real pack: all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 20,
       "name": "U8glib",
-      "version": "1.19.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 28,
       "name": "Adafruit Motor Shield V2",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 29,
       "name": "Adafruit Wave Shield",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Wave Shield: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 30,
       "name": "CapacitiveSensor",
-      "version": "0.5.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 31,
       "name": "TimerOne",
-      "version": "1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-genl4-generic-l476rgtx/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 32,
       "name": "TimerThree",
-      "version": "1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: er/scratch/sketches/stm32-genl4-generic-l476rgtx/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 33,
       "name": "EnableInterrupt",
-      "version": "1.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: ic-l476rgtx/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 40,
       "name": "WiFiNINA",
-      "version": "2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: -compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.h:303:12: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n  303 |     static PinStatus digitalRead(uint8_t pin);\n      |            ^~~~~~~~~\n      |            ITStatus\nError during build: exit status 1\n"
     },
     {
       "rank": 45,
       "name": "Adafruit PN532 Library",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 48,
       "name": "Sensirion SHT31",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 49,
       "name": "Arduino Modbus",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 50,
       "name": "Arduino MQTT",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 53,
       "name": "ArduinoBLE",
-      "version": "2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
     },
     {
       "rank": 55,
       "name": "WiFi101",
-      "version": "0.16.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h"
     },
     {
       "rank": 57,
       "name": "GSM",
-      "version": "1.0.6",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 59,
       "name": "ArduinoIoTCloud",
-      "version": "2.10.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 63,
       "name": "ESPAsyncWebServer",
-      "version": "3.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 64,
       "name": "AsyncTCP",
-      "version": "1.1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 65,
       "name": "AsyncMqttClient",
-      "version": "0.9.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: etches/stm32-genl4-generic-l476rgtx/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 67,
       "name": "Blynk",
-      "version": "1.4.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: s/wasm-compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 73,
       "name": "RTCZero",
-      "version": "1.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: sh1075/Pictures/wasm-compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 74,
       "name": "Arduino Low Power",
-      "version": "1.2.2",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 75,
       "name": "ArduinoOTA",
-      "version": "1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header InternalStorageESP.h:  'FLASH_TYPEPROGRAM_FAST'?\n   93 |     if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, flashWriteAddress, addressData.u32) != HAL_OK)\n      |                           ^~~~~~~~~~~~~~~~~~~~~~\n      |                           FLASH_TYPEPROGRAM_FAST\nError during build: exit status 1\n"
     },
     {
       "rank": 79,
       "name": "lvgl",
-      "version": "9.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: res/wasm-compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 80,
       "name": "MsTimer2",
-      "version": "1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 85,
       "name": "Encoder",
-      "version": "1.4.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ctures/wasm-compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 87,
       "name": "AltSoftSerial",
-      "version": "1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: ketches/stm32-genl4-generic-l476rgtx/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 90,
-      "name": "Streaming",
-      "version": "6.3.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h"
     }
   ],
   "rows": [
@@ -278,213 +240,120 @@
       "rank": 1,
       "name": "EEPROM",
       "status": "packed",
-      "ok": true,
-      "version": "2.0.1",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "300405cf9f2998bc875033c27f4b08fca8dbd8919522999478f737b849b7956c",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "EEPROM@2.0.1",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/eeprom/2.0.1/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/eeprom/2.0.1/9b9acddb/pack.tar.br",
-        "sha256": "611a440b5772477a80c9ef88708a5149e6c0514b10a236939357e2bf40027221",
         "bytes": 4924,
-        "version": "2.0.1",
+        "sha256": "611a440b5772477a80c9ef88708a5149e6c0514b10a236939357e2bf40027221",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.0.1",
+        "sourceSha256": "2055c1fee9a08c384afdb6264fb2a7a9da49a3434234aeddfea254f9a238ff8b"
+      }
     },
     {
       "rank": 2,
       "name": "HID",
       "status": "installable-not-packed",
-      "version": "1.0",
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: HID: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "HID: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 3,
       "name": "SoftwareSerial",
       "status": "packed",
-      "ok": true,
-      "version": "1.0.0",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "c58ed03bdf8902c3d46b534a2004157eeb52791014d59f615a6a39d6808d60d4",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "SoftwareSerial@1.0.0",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/softwareserial/1.0.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/softwareserial/1.0.0/9b9acddb/pack.tar.br",
-        "sha256": "64b493519d74f68599308c4fa0609a687450e84fed896f8efe9c7afca8477114",
         "bytes": 6162,
-        "version": "1.0.0",
+        "sha256": "64b493519d74f68599308c4fa0609a687450e84fed896f8efe9c7afca8477114",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.0.0",
+        "sourceSha256": "1e33098a8ff12e4d4777c4306eedbd63c609fdbd357b6d5c603f9a1c6ba194df"
+      }
     },
     {
       "rank": 4,
       "name": "SPI",
       "status": "packed",
-      "ok": true,
-      "version": "1.1.0",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "827c19c49c3eab1d165c1d20b5f3db73f841a5409134cc8b728111fe4fcfb284",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "SPI@1.1.0",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/spi/1.1.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/spi/1.1.0/9b9acddb/pack.tar.br",
-        "sha256": "07f9d406d314bfaf2eb57afb6339a4536e89321382d682d18a9d343cd35963d5",
         "bytes": 6806,
-        "version": "1.1.0",
+        "sha256": "07f9d406d314bfaf2eb57afb6339a4536e89321382d682d18a9d343cd35963d5",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.1.0",
+        "sourceSha256": "cb2f8f759682fe6ec8738b4c5917907115558c314a5d05177579c0727006d07b"
+      }
     },
     {
       "rank": 5,
       "name": "Wire",
       "status": "packed",
-      "ok": true,
-      "version": "1.0.0",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "bb057e9bd2928c198e375a90d11e59aaa1773aacc218fae2ccf8c2d784720621",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "Wire@1.0.0",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/wire/1.0.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/wire/1.0.0/9b9acddb/pack.tar.br",
-        "sha256": "98bc2d02f6c6fc1e99ebaa5c8295c33a57b311bd561c78603bb2bdb78d027b00",
         "bytes": 10752,
-        "version": "1.0.0",
+        "sha256": "98bc2d02f6c6fc1e99ebaa5c8295c33a57b311bd561c78603bb2bdb78d027b00",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.0.0",
+        "sourceSha256": "598592385f3e3a8fd814a2fe98611ef503d048c6e5044664dc16a8bfacae08f4"
+      }
     },
     {
       "rank": 6,
       "name": "Servo",
       "status": "packed",
-      "ok": true,
-      "version": "1.1.2",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "d0aa1b9b64e9babee7f56d541776eec07d2f32d612709b19854ec938597f8117",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "Servo@1.1.2",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/servo/1.1.2/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/servo/1.1.2/9b9acddb/pack.tar.br",
-        "sha256": "9980ba725523bf89d7f96b57d4cf17c61c5de3929fd86a3e0e2edee9b378d49b",
         "bytes": 5374,
-        "version": "1.1.2",
+        "sha256": "9980ba725523bf89d7f96b57d4cf17c61c5de3929fd86a3e0e2edee9b378d49b",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.1.2",
+        "sourceSha256": "d10d45f76d7d944e4dbe6f76857dc6b71f0b591530a6d1c9cee8afd5381004f0"
+      }
     },
     {
       "rank": 7,
       "name": "LiquidCrystal",
       "status": "packed",
-      "ok": true,
-      "version": "1.0.7",
-      "sourceKind": "arduino-cli@1.0.7",
-      "sourceSha256": "f7b14c42afbbdcfbe66073e6ef1e4cbaa03f5d11f52f9ab91c916b6ccac38434",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "LiquidCrystal-1.0.7.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.7, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/liquidcrystal/1.0.7/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/liquidcrystal/1.0.7/9b9acddb/pack.tar.br",
-        "sha256": "3d15d8af78d6637bd4c3ee533c4dc07c60e985dbacd52fa6ed237ce8aa910bae",
         "bytes": 4739,
-        "version": "1.0.7",
+        "sha256": "3d15d8af78d6637bd4c3ee533c4dc07c60e985dbacd52fa6ed237ce8aa910bae",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.7, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.0.7",
+        "sourceSha256": "ca7ba202ad3b0c7d597edfed656e8290375578a1e79465494c525da3a93fbac7"
+      }
     },
     {
       "rank": 8,
       "name": "Stepper",
       "status": "packed",
-      "ok": true,
-      "version": "1.1.3",
-      "sourceKind": "arduino-cli@1.1.3",
-      "sourceSha256": "85e91305a7c2a853ce9201d8261f150241be8c840d05a9adaff78412dcf66f7e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Stepper-1.1.3.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/stepper/1.1.3/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/stepper/1.1.3/9b9acddb/pack.tar.br",
-        "sha256": "81094e5c955101fb4e55373184f6507a0d546aca733ef7cef9d7f87efd8d8726",
         "bytes": 3915,
-        "version": "1.1.3",
+        "sha256": "81094e5c955101fb4e55373184f6507a0d546aca733ef7cef9d7f87efd8d8726",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.1.3",
+        "sourceSha256": "8e71d6f5bb9a39701f85ad8244ff885eac1eae23a2cae966d3bd811bf8163dec"
+      }
     },
     {
       "rank": 9,
       "name": "SD",
       "status": "packed",
-      "ok": true,
-      "version": "1.3.0",
-      "sourceKind": "arduino-cli@1.3.0",
-      "sourceSha256": "94b030f2ef4b55658e8505dc3043946878e6dc7644cbdcbf2b51bdea8bebff32",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SD-1.3.0.zip",
+      "reason": "Real library pack: 5 GCC object(s), 8 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/sd/1.3.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/sd/1.3.0/9b9acddb/pack.tar.br",
-        "sha256": "dd9f27c86f2013aa49d4325536c6098941e6bfde53a7bbc1ec4b10286878cf26",
         "bytes": 41950,
-        "version": "1.3.0",
+        "sha256": "dd9f27c86f2013aa49d4325536c6098941e6bfde53a7bbc1ec4b10286878cf26",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 5,
-        "headers": 8,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 5 GCC object(s), 8 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.3.0",
+        "sourceSha256": "e518ac3571907b8b26a9445bfa30819b97162e489158c4fff545059e10655f13"
+      }
     },
     {
       "rank": 10,
@@ -492,1853 +361,1102 @@
       "status": "installable-not-packed",
       "version": "3.9.0",
       "sourceKind": "arduino-cli@3.9.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed/pinned library exists but no real pack: all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "failure": {
         "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+        "message": "all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
       }
     },
     {
       "rank": 11,
       "name": "Adafruit NeoPixel",
       "status": "packed",
-      "ok": true,
-      "version": "1.15.5",
-      "sourceKind": "arduino-cli@1.15.5",
-      "sourceSha256": "3d767caa011ab3078df7fe3c3e0456359ce2bc309eba343932690a2c1612fd16",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_NeoPixel-1.15.5.zip",
+      "reason": "Real library pack: 6 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.15.5, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitneopixel/1.15.5/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitneopixel/1.15.5/9b9acddb/pack.tar.br",
-        "sha256": "e58312dce1da8d6ce76e0621555a9a661aff1e02346329eac8bca6260f8042a8",
         "bytes": 13113,
-        "version": "1.15.5",
+        "sha256": "e58312dce1da8d6ce76e0621555a9a661aff1e02346329eac8bca6260f8042a8",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 6,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.15.5, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.15.5",
+        "sourceSha256": "eb33ab0ad2a76d4894437db18fa2c39829aa3ebbfe2c13f7e37955d205698ca2"
+      }
     },
     {
       "rank": 12,
       "name": "Adafruit GFX Library",
       "status": "packed",
-      "ok": true,
-      "version": "1.12.6",
-      "sourceKind": "arduino-cli@1.12.6",
-      "sourceSha256": "7d4dc7a7522716d2c88a3b1b9b13521d33cfeeae9ebffa42c2dba0559696a997",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_GFX_Library-1.12.6.zip",
+      "reason": "Real library pack: 4 GCC object(s), 57 verbatim header(s); installed arduino-cli@1.12.6, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitgfxlibrary/1.12.6/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitgfxlibrary/1.12.6/9b9acddb/pack.tar.br",
-        "sha256": "a6936d3397b2bf1834d5d4baf29388c9d595eb03f12c24f0c97eeed267d38dc2",
         "bytes": 201904,
-        "version": "1.12.6",
+        "sha256": "a6936d3397b2bf1834d5d4baf29388c9d595eb03f12c24f0c97eeed267d38dc2",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 4,
-        "headers": 57,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 4 GCC object(s), 57 verbatim header(s); installed arduino-cli@1.12.6, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.12.6",
+        "sourceSha256": "d2848ba9c579d44078e5dce72345221c07565752a79ba55e281286e570525246"
+      }
     },
     {
       "rank": 13,
       "name": "Adafruit SSD1306",
       "status": "packed",
-      "ok": true,
-      "version": "2.5.17",
-      "sourceKind": "arduino-cli@2.5.17",
-      "sourceSha256": "9b8a9c29a16576d66bce16ed9f6a731632fecbb477171f38a6bc033fda15dd06",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_SSD1306-2.5.17.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@2.5.17, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitssd1306/2.5.17/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitssd1306/2.5.17/9b9acddb/pack.tar.br",
-        "sha256": "eefcd4346253921cc59e9d95712d43bd4df6a434e44e9c15087ab5f077c6b160",
         "bytes": 10693,
-        "version": "2.5.17",
+        "sha256": "eefcd4346253921cc59e9d95712d43bd4df6a434e44e9c15087ab5f077c6b160",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@2.5.17, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.5.17",
+        "sourceSha256": "c7d915f021b63a837b0101b8bf72da5a34b3f4644c9b3f918a9fa11c25d76301"
+      }
     },
     {
       "rank": 14,
       "name": "Adafruit BusIO",
       "status": "packed",
-      "ok": true,
-      "version": "1.17.4",
-      "sourceKind": "arduino-cli@1.17.4",
-      "sourceSha256": "c7bab1b6c6eee64b50964c8e149b795719a01f1d9dfcdcef170b35daa696349b",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BusIO-1.17.4.zip",
+      "reason": "Real library pack: 4 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.17.4, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitbusio/1.17.4/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitbusio/1.17.4/9b9acddb/pack.tar.br",
-        "sha256": "d2f397a5e1db38d942776c7f4f8268773fe1f1f911a12e805c0866600c090e23",
         "bytes": 10162,
-        "version": "1.17.4",
+        "sha256": "d2f397a5e1db38d942776c7f4f8268773fe1f1f911a12e805c0866600c090e23",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 4,
-        "headers": 5,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 4 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.17.4, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.17.4",
+        "sourceSha256": "5604cf4d90162ffcef22033374b2442fe39382c16c066876b58c6a25b7360e8f"
+      }
     },
     {
       "rank": 15,
       "name": "Adafruit Unified Sensor",
       "status": "packed",
-      "ok": true,
-      "version": "1.1.15",
-      "sourceKind": "arduino-cli@1.1.15",
-      "sourceSha256": "d64cdec0b817535f568fc3b8b8d44e7e097749f5ab8040aea573f412a3cbaec6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_Unified_Sensor-1.1.15.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.15, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitunifiedsensor/1.1.15/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitunifiedsensor/1.1.15/9b9acddb/pack.tar.br",
-        "sha256": "abcb38a54779eae92e5dd17e09405ee4b4430ed9b26d39da5f407a3f0db4b406",
         "bytes": 8195,
-        "version": "1.1.15",
+        "sha256": "abcb38a54779eae92e5dd17e09405ee4b4430ed9b26d39da5f407a3f0db4b406",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.15, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.1.15",
+        "sourceSha256": "ed8497ecc542bd9193a8c01015fe082a50c280dcdd6d00f6272ec4f34db8c4b0"
+      }
     },
     {
       "rank": 16,
       "name": "DHT sensor library",
       "status": "packed",
-      "ok": true,
-      "version": "1.4.7",
-      "sourceKind": "arduino-cli@1.4.7",
-      "sourceSha256": "5c5d3881b49840c7be98cc0848a48930bbac364fadc7edb7965fe98f9bb1463f",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "DHT_sensor_library-1.4.7.zip",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/dhtsensorlibrary/1.4.7/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/dhtsensorlibrary/1.4.7/9b9acddb/pack.tar.br",
-        "sha256": "fc1f4931bc1815f1af63ca6fc5b629291963fd45f760dd4dcb45e67754f04944",
         "bytes": 7431,
-        "version": "1.4.7",
+        "sha256": "fc1f4931bc1815f1af63ca6fc5b629291963fd45f760dd4dcb45e67754f04944",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.4.7",
+        "sourceSha256": "0650ae990c778bd6eb28d6219a622cffed18c1000240aa496442ec3c92324ae3"
+      }
     },
     {
       "rank": 17,
       "name": "ArduinoJson",
-      "status": "installable-not-packed",
+      "status": "packed",
       "version": "7.4.3",
       "sourceKind": "arduino-cli@7.4.3",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: -compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header Configuration.hpp: -compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "sourceSha256": "cd8d2f7e4f06eb7e215beecb0de5326a82d047a994e84246572ad73ddc52746f",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "ArduinoJson-7.4.3.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/arduinojson/7.4.3/9b9acddb/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/arduinojson/7.4.3/9b9acddb/pack.tar.br",
+        "sha256": "d44105985520958a3556e9d4c4e674baaa5bce85c3e59169f15007c1000f68ff",
+        "bytes": 52641,
+        "version": "7.4.3",
+        "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
+        "objects": 0,
+        "headers": 141,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
     },
     {
       "rank": 18,
       "name": "PubSubClient",
       "status": "packed",
-      "ok": true,
-      "version": "2.8",
-      "sourceKind": "arduino-cli@2.8",
-      "sourceSha256": "88d7b1fdf1ea53d26bd252ef1a9c77afdfdf4a04e8c9fd83d31340eb4e0680a4",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "PubSubClient@2.8",
+      "reason": "Real library pack: 1 GCC object(s), 10 verbatim header(s); installed arduino-cli@2.8, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/pubsubclient/2.8/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/pubsubclient/2.8/9b9acddb/pack.tar.br",
-        "sha256": "b833a2cea98641cf32cb080612b7404f93a90dbda500bb15db7de8b518d4f43d",
         "bytes": 10861,
-        "version": "2.8",
+        "sha256": "b833a2cea98641cf32cb080612b7404f93a90dbda500bb15db7de8b518d4f43d",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 10,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 10 verbatim header(s); installed arduino-cli@2.8, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.8",
+        "sourceSha256": "64c6d8702bccf77b00602886bec8b3f1c29c0a2ff52e5175ca1a003c61fbb9cf"
+      }
     },
     {
       "rank": 19,
       "name": "IRremote",
       "status": "packed",
-      "ok": true,
-      "version": "4.7.1",
-      "sourceKind": "arduino-cli@4.7.1",
-      "sourceSha256": "33d7630e883cc60088b8d81f4fd1129b72bf14894edd56ec3ddbed998b3d4ce1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "IRremote-4.7.1.zip",
+      "reason": "Real library pack: 0 GCC object(s), 39 verbatim header(s); installed arduino-cli@4.7.1, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/irremote/4.7.1/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/irremote/4.7.1/9b9acddb/pack.tar.br",
-        "sha256": "db7f087f921f0b56a52df50be6ebaf3f33a005029d4d99471dd0fc9b8e7f2ed5",
         "bytes": 110271,
-        "version": "4.7.1",
+        "sha256": "db7f087f921f0b56a52df50be6ebaf3f33a005029d4d99471dd0fc9b8e7f2ed5",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 0,
-        "headers": 39,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 39 verbatim header(s); installed arduino-cli@4.7.1, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "4.7.1",
+        "sourceSha256": "88a62a438472c22fd55c9c5a4706e4b26e92c49dd0ad5baa7118558f7a765447"
+      }
     },
     {
       "rank": 20,
       "name": "U8glib",
       "status": "installable-not-packed",
-      "version": "1.19.1",
-      "sourceKind": "arduino-cli@1.19.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 21,
       "name": "U8g2",
       "status": "packed",
-      "ok": true,
-      "version": "2.36.19",
-      "sourceKind": "arduino-cli@2.36.19",
-      "sourceSha256": "c9de6e5a5aa2e2884d3296c6a86be4bc2770e27b11d4302ab5134273ccb6a670",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "U8g2-2.36.19.zip",
+      "reason": "Real library pack: 134 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.36.19, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/u8g2/2.36.19/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/u8g2/2.36.19/9b9acddb/pack.tar.br",
-        "sha256": "0dbbe258d706eba6e35b93030d8307519e3f356a341fc2310d0c10bb52e69c4b",
         "bytes": 6531028,
-        "version": "2.36.19",
+        "sha256": "0dbbe258d706eba6e35b93030d8307519e3f356a341fc2310d0c10bb52e69c4b",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 134,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 134 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.36.19, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.36.19",
+        "sourceSha256": "5f6fc1cd069b6f806d113c04d0b30e86e51deed509bdb6583150f616fe496b37"
+      }
     },
     {
       "rank": 22,
       "name": "NeoPixelBus by Makuna",
       "status": "packed",
-      "ok": true,
-      "version": "2.8.4",
-      "sourceKind": "arduino-cli@2.8.4",
-      "sourceSha256": "35d341c0e49cbf0fabb23feeeaca390ede647b2e1ac7887cf19fcaf994dda005",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "NeoPixelBus_by_Makuna-2.8.4.zip",
+      "reason": "Real library pack: 26 GCC object(s), 132 verbatim header(s); installed arduino-cli@2.8.4, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/neopixelbusbymakuna/2.8.4/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/neopixelbusbymakuna/2.8.4/9b9acddb/pack.tar.br",
-        "sha256": "61b60e4d0ba75244d290258296494b999b5e29feb781d6945e6778ff99de592f",
         "bytes": 103073,
-        "version": "2.8.4",
+        "sha256": "61b60e4d0ba75244d290258296494b999b5e29feb781d6945e6778ff99de592f",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 26,
-        "headers": 132,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 26 GCC object(s), 132 verbatim header(s); installed arduino-cli@2.8.4, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.8.4",
+        "sourceSha256": "64ddb1406dc5d5695779681340e54aa8ebb27cec358731bf1b24dc31c5cc232f"
+      }
     },
     {
       "rank": 23,
       "name": "Adafruit BME280 Library",
       "status": "packed",
-      "ok": true,
-      "version": "2.3.0",
-      "sourceKind": "arduino-cli@2.3.0",
-      "sourceSha256": "5aa74162cd944abb85143d2e9daa18b6dbe64f167f54c95d4e9e4f283573cfe5",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BME280_Library-2.3.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitbme280library/2.3.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitbme280library/2.3.0/9b9acddb/pack.tar.br",
-        "sha256": "ab70542979c676e1bb0e0d014ed163d75456abcaae397cb40e0e53d5567f2f80",
         "bytes": 8566,
-        "version": "2.3.0",
+        "sha256": "ab70542979c676e1bb0e0d014ed163d75456abcaae397cb40e0e53d5567f2f80",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.3.0",
+        "sourceSha256": "6d2317fb517e23603f7354af2085a53fc500816c5a9ed01f79503e044f18f965"
+      }
     },
     {
       "rank": 24,
       "name": "Adafruit BMP280 Library",
       "status": "packed",
-      "ok": true,
-      "version": "3.0.0",
-      "sourceKind": "arduino-cli@3.0.0",
-      "sourceSha256": "415531a76ae32f65290e23cf41b21360244259e953838dd7c4d5ff571283e02e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BMP280_Library-3.0.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitbmp280library/3.0.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitbmp280library/3.0.0/9b9acddb/pack.tar.br",
-        "sha256": "59935a1f947dea3c21f9cdf29f0a1ffddfc5496ce211b810521151d2a0d4736b",
         "bytes": 7581,
-        "version": "3.0.0",
+        "sha256": "59935a1f947dea3c21f9cdf29f0a1ffddfc5496ce211b810521151d2a0d4736b",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "3.0.0",
+        "sourceSha256": "2581c1d9a343a6ade1cc7a43cf6f42dc8019c4b760afe16c4cacdcc4354b6c4f"
+      }
     },
     {
       "rank": 25,
       "name": "Adafruit SHT31 Library",
       "status": "packed",
-      "ok": true,
-      "version": "2.2.2",
-      "sourceKind": "arduino-cli@2.2.2",
-      "sourceSha256": "3b5aad3dabb11d5738d363e41abfc396362305c9dad389e256fee062b2ce4af3",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_SHT31_Library-2.2.2.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitsht31library/2.2.2/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitsht31library/2.2.2/9b9acddb/pack.tar.br",
-        "sha256": "0b14fa68782d8b2e60f8b858515fc78c4179531d946552006d02fcf329f614c3",
         "bytes": 4280,
-        "version": "2.2.2",
+        "sha256": "0b14fa68782d8b2e60f8b858515fc78c4179531d946552006d02fcf329f614c3",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.2.2",
+        "sourceSha256": "839227739956e31eb87fb8ffeb098e4810559bdb22ad1f11e928f33ac873d498"
+      }
     },
     {
       "rank": 26,
       "name": "Adafruit MCP9808 Library",
       "status": "packed",
-      "ok": true,
-      "version": "2.0.2",
-      "sourceKind": "arduino-cli@2.0.2",
-      "sourceSha256": "683d53eb28653ecb97b7a67a5941063fd526bfdafd63159b97d9c35fdf2a9d42",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_MCP9808_Library-2.0.2.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitmcp9808library/2.0.2/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitmcp9808library/2.0.2/9b9acddb/pack.tar.br",
-        "sha256": "840b97b629a69be4eca0875901a1f7bace77b885078c567f07d3603e99d9067f",
         "bytes": 4839,
-        "version": "2.0.2",
+        "sha256": "840b97b629a69be4eca0875901a1f7bace77b885078c567f07d3603e99d9067f",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.0.2",
+        "sourceSha256": "fc8bad3860f3257cf18c2c35f6042efaff0f06264937da5528e90cb823b58897"
+      }
     },
     {
       "rank": 27,
       "name": "Adafruit ADS1X15",
       "status": "packed",
-      "ok": true,
-      "version": "2.6.2",
-      "sourceKind": "arduino-cli@2.6.2",
-      "sourceSha256": "a7c0e3c936a98847034ce7e720cab964b6ca651dfd761a62b6d7b55374d9bacb",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_ADS1X15-2.6.2.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitads1x15/2.6.2/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitads1x15/2.6.2/9b9acddb/pack.tar.br",
-        "sha256": "3b4ab692bd29a8c5e672511a08e31c69c4cb294991f5a96c3725223e6e9b79c5",
         "bytes": 5464,
-        "version": "2.6.2",
+        "sha256": "3b4ab692bd29a8c5e672511a08e31c69c4cb294991f5a96c3725223e6e9b79c5",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.6.2",
+        "sourceSha256": "429b70d9e825f8b331e748ebb28b7e5787035255c78bd16f6903a0147e845dc5"
+      }
     },
     {
       "rank": 28,
       "name": "Adafruit Motor Shield V2",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 29,
       "name": "Adafruit Wave Shield",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Wave Shield: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit Wave Shield: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 30,
       "name": "CapacitiveSensor",
       "status": "installable-not-packed",
-      "version": "0.5.1",
-      "sourceKind": "arduino-cli@0.5.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 31,
       "name": "TimerOne",
       "status": "installable-not-packed",
-      "version": "1.1.1",
-      "sourceKind": "arduino-cli@1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-genl4-generic-l476rgtx/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-genl4-generic-l476rgtx/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 32,
       "name": "TimerThree",
       "status": "installable-not-packed",
-      "version": "1.1",
-      "sourceKind": "arduino-cli@1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: er/scratch/sketches/stm32-genl4-generic-l476rgtx/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: er/scratch/sketches/stm32-genl4-generic-l476rgtx/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 33,
       "name": "EnableInterrupt",
       "status": "installable-not-packed",
-      "version": "1.1.0",
-      "sourceKind": "arduino-cli@1.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: ic-l476rgtx/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: ic-l476rgtx/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 34,
       "name": "NewPing",
       "status": "packed",
-      "ok": true,
-      "version": "1.9.7",
-      "sourceKind": "arduino-cli@1.9.7",
-      "sourceSha256": "7f4c4ef7f39a1ce8a6bf05580717712fc3e669ee5b0c343479569d5e2e374564",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "NewPing-1.9.7.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.9.7, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/newping/1.9.7/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/newping/1.9.7/9b9acddb/pack.tar.br",
-        "sha256": "04f325ac041d4a61d9834b453f518fd49df9ad2fb3621a9e7ad0faaf74a13a7e",
         "bytes": 7223,
-        "version": "1.9.7",
+        "sha256": "04f325ac041d4a61d9834b453f518fd49df9ad2fb3621a9e7ad0faaf74a13a7e",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.9.7, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.9.7",
+        "sourceSha256": "8afc16c629ec205888a0f5c4bbc0c3d54e9c54d8bbc1786d1b792091e8766ec0"
+      }
     },
     {
       "rank": 35,
       "name": "OneWire",
       "status": "packed",
-      "ok": true,
-      "version": "2.3.8",
-      "sourceKind": "arduino-cli@2.3.8",
-      "sourceSha256": "dd76d1480a2f4c94348e8c8307ea74206d2936d9c80c73be67783fd200f2be17",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "OneWire-2.3.8.zip",
+      "reason": "Real library pack: 1 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.3.8, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/onewire/2.3.8/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/onewire/2.3.8/9b9acddb/pack.tar.br",
-        "sha256": "f839550ea8cd32944766400ee02f7e494beee2b5c16d2cd10eceffdb2fa95fad",
         "bytes": 9368,
-        "version": "2.3.8",
+        "sha256": "f839550ea8cd32944766400ee02f7e494beee2b5c16d2cd10eceffdb2fa95fad",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 3,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.3.8, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.3.8",
+        "sourceSha256": "0c1daf3d53fb441e9bd72a2ba462b8d9edbcadce9f694fa7875b197a98e3c22b"
+      }
     },
     {
       "rank": 36,
       "name": "DallasTemperature",
       "status": "packed",
-      "ok": true,
-      "version": "4.0.6",
-      "sourceKind": "arduino-cli@4.0.6",
-      "sourceSha256": "fb90dffd2bbd10b8eb5943968e8300ada5e4af17793b0f80c10359702d9de4e4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "DallasTemperature-4.0.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@4.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/dallastemperature/4.0.6/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/dallastemperature/4.0.6/9b9acddb/pack.tar.br",
-        "sha256": "85d0cc2d9336c74a16db88c175677297e9003a6698b2a7cc04bec99625ab02af",
         "bytes": 8114,
-        "version": "4.0.6",
+        "sha256": "85d0cc2d9336c74a16db88c175677297e9003a6698b2a7cc04bec99625ab02af",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@4.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "4.0.6",
+        "sourceSha256": "888584a145629c090dbfc1e360de1bb00944e7a37149aea09f469910c37a266a"
+      }
     },
     {
       "rank": 37,
       "name": "RTClib",
       "status": "packed",
-      "ok": true,
-      "version": "2.1.4",
-      "sourceKind": "arduino-cli@2.1.4",
-      "sourceSha256": "8dc4bbf8f25e12353533778f13295e9fe12ed6a92d66a8e8c062b24d83fe70dd",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "RTClib-2.1.4.zip",
+      "reason": "Real library pack: 7 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.4, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/rtclib/2.1.4/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/rtclib/2.1.4/9b9acddb/pack.tar.br",
-        "sha256": "e43e536d84bbef2e7fecdbfddb1715ebdc0363e9f067b15d75cf80ecbbdea9cd",
         "bytes": 13721,
-        "version": "2.1.4",
+        "sha256": "e43e536d84bbef2e7fecdbfddb1715ebdc0363e9f067b15d75cf80ecbbdea9cd",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 7,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.4, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.1.4",
+        "sourceSha256": "7e41b188246782387181ee61105a94fee91b31034650d192e09ebd843955f956"
+      }
     },
     {
       "rank": 38,
       "name": "Time",
       "status": "packed",
-      "ok": true,
-      "version": "1.6.1",
-      "sourceKind": "arduino-cli@1.6.1",
-      "sourceSha256": "09db5897c234f5726523fb45a11e9b6b76e56940dcc0adbbcd32a9490fa09834",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Time-1.6.1.zip",
+      "reason": "Real library pack: 2 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.1, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/time/1.6.1/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/time/1.6.1/9b9acddb/pack.tar.br",
-        "sha256": "1f90714fa244d27396e786bf5bb0549ec0638deabc5925bda0f38c608f37ddb2",
         "bytes": 6933,
-        "version": "1.6.1",
+        "sha256": "1f90714fa244d27396e786bf5bb0549ec0638deabc5925bda0f38c608f37ddb2",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 2,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.1, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.6.1",
+        "sourceSha256": "f94f58527b6521ee7e4c5dd60ae678db273f239d56151c084e79da3f9d853c3a"
+      }
     },
     {
       "rank": 39,
       "name": "ArduinoHttpClient",
       "status": "packed",
-      "ok": true,
-      "version": "0.6.2",
-      "sourceKind": "arduino-cli@0.6.2",
-      "sourceSha256": "4e1f20d155ac1d4f71a324c0a4aa291c69e98ad7dbfaba7fcbccfd7493458954",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoHttpClient-0.6.2.zip",
+      "reason": "Real library pack: 5 GCC object(s), 7 verbatim header(s); installed arduino-cli@0.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/arduinohttpclient/0.6.2/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/arduinohttpclient/0.6.2/9b9acddb/pack.tar.br",
-        "sha256": "60f033bad58ecef423f2819eac44001673d807558123d5fc447bbfc06e15d478",
         "bytes": 21405,
-        "version": "0.6.2",
+        "sha256": "60f033bad58ecef423f2819eac44001673d807558123d5fc447bbfc06e15d478",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 5,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 5 GCC object(s), 7 verbatim header(s); installed arduino-cli@0.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "0.6.2",
+        "sourceSha256": "64234a274f9f05118c63d8a6bc5e52d97d9be72b97c5abd1c43b02bb8c45a4d6"
+      }
     },
     {
       "rank": 40,
       "name": "WiFiNINA",
       "status": "installable-not-packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: -compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.h:303:12: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n  303 |     static PinStatus digitalRead(uint8_t pin);\n      |            ^~~~~~~~~\n      |            ITStatus\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: -compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.h:303:12: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n  303 |     static PinStatus digitalRead(uint8_t pin);\n      |            ^~~~~~~~~\n      |            ITStatus\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 41,
       "name": "WiFiEsp",
       "status": "packed",
-      "ok": true,
-      "version": "2.2.2",
-      "sourceKind": "arduino-cli@2.2.2",
-      "sourceSha256": "2e5f01ad857db194de8b57b90a219b1bf7d2852d918493d24ec49d6b762b2be6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WiFiEsp-2.2.2.zip",
+      "reason": "Real library pack: 6 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/wifiesp/2.2.2/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/wifiesp/2.2.2/9b9acddb/pack.tar.br",
-        "sha256": "b824f7ee18dcbc91deaacc35690697556f40e516f728e56fed94b4aea2ab3ce9",
         "bytes": 29235,
-        "version": "2.2.2",
+        "sha256": "b824f7ee18dcbc91deaacc35690697556f40e516f728e56fed94b4aea2ab3ce9",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 6,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.2.2",
+        "sourceSha256": "4239a5de7ff955866e0e01755b35a72741795a5d4dfd33948977a405f6582f88"
+      }
     },
     {
       "rank": 42,
       "name": "Adafruit ILI9341",
       "status": "packed",
-      "ok": true,
-      "version": "1.6.4",
-      "sourceKind": "arduino-cli@1.6.4",
-      "sourceSha256": "7c9d72720f18ff783895294b7938e8e859ea8441fceae3265c50757f042fc738",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_ILI9341-1.6.4.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitili9341/1.6.4/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitili9341/1.6.4/9b9acddb/pack.tar.br",
-        "sha256": "85a2822fb38533c70568ef2e1c4f80bc92d85612020dda3fe0bf4c2b13d73f25",
         "bytes": 5197,
-        "version": "1.6.4",
+        "sha256": "85a2822fb38533c70568ef2e1c4f80bc92d85612020dda3fe0bf4c2b13d73f25",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.6.4",
+        "sourceSha256": "daa2a71c11a71515ad78b1c4877e18324545268f945b265f8c4456c833bea4ba"
+      }
     },
     {
       "rank": 43,
       "name": "Adafruit ST7735 and ST7789 Library",
       "status": "packed",
-      "ok": true,
-      "version": "1.11.0",
-      "sourceKind": "arduino-cli@1.11.0",
-      "sourceSha256": "caaccddae871e6a46d8a711b63ad07ffc80344bfcbd3218a24c061e5e0e869ad",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_ST7735_and_ST7789_Library-1.11.0.zip",
+      "reason": "Real library pack: 4 GCC object(s), 4 verbatim header(s); installed arduino-cli@1.11.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitst7735andst7789library/1.11.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitst7735andst7789library/1.11.0/9b9acddb/pack.tar.br",
-        "sha256": "fb1ad6ed0e3d16531c56c43ba5bda675adee816a93f941c39256a1ff2edef508",
         "bytes": 8606,
-        "version": "1.11.0",
+        "sha256": "fb1ad6ed0e3d16531c56c43ba5bda675adee816a93f941c39256a1ff2edef508",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 4,
-        "headers": 4,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 4 GCC object(s), 4 verbatim header(s); installed arduino-cli@1.11.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.11.0",
+        "sourceSha256": "e253d8b66036e74eef97c53d8deffa9f05de787c336088e1edefe6afa94e7bac"
+      }
     },
     {
       "rank": 44,
       "name": "Adafruit RGB LCD Shield Library",
       "status": "packed",
-      "ok": true,
-      "version": "1.2.2",
-      "sourceKind": "arduino-cli@1.2.2",
-      "sourceSha256": "a8ce8c9c9e063a66774ba0481b99d0699d71e50ca06c8ef0e0fb4443ef6e82d4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_RGB_LCD_Shield_Library-1.2.2.zip",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitrgblcdshieldlibrary/1.2.2/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitrgblcdshieldlibrary/1.2.2/9b9acddb/pack.tar.br",
-        "sha256": "822c2b9d03f85750121b424a46b7f014ca23c84f28af337d23971b63fbf62901",
         "bytes": 8007,
-        "version": "1.2.2",
+        "sha256": "822c2b9d03f85750121b424a46b7f014ca23c84f28af337d23971b63fbf62901",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.2.2",
+        "sourceSha256": "9876c85cbab60f1c5e90d5e3db531aa8c0ef549af8cde320d4e89b038a2ea8cc"
+      }
     },
     {
       "rank": 45,
       "name": "Adafruit PN532 Library",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 46,
       "name": "Adafruit VS1053 Library",
       "status": "packed",
-      "ok": true,
-      "version": "1.4.5",
-      "sourceKind": "arduino-cli@1.4.5",
-      "sourceSha256": "a17b57db53dbd6fe1335690fce4eb1d3b62432052df39ba69a3d42f02877bc5b",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_VS1053_Library-1.4.5.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitvs1053library/1.4.5/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitvs1053library/1.4.5/9b9acddb/pack.tar.br",
-        "sha256": "0befe2a37f3e4cd057b5ac7063d0001b98bf90cd726ec3b71f2e6ed0af8fd696",
         "bytes": 9780,
-        "version": "1.4.5",
+        "sha256": "0befe2a37f3e4cd057b5ac7063d0001b98bf90cd726ec3b71f2e6ed0af8fd696",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.4.5",
+        "sourceSha256": "de55c7fa9fbd6647e78a4c7dee670b3bb3d321babd9023c685b9b3069fc0803a"
+      }
     },
     {
       "rank": 47,
       "name": "SparkFun BME280",
       "status": "packed",
-      "ok": true,
-      "version": "2.0.11",
-      "sourceKind": "arduino-cli@2.0.11",
-      "sourceSha256": "c46ab286756c5f0b371112e82326a877343aac51ab93a2c2b246006bb2f113b1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SparkFun_BME280-2.0.11.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.11, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/sparkfunbme280/2.0.11/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/sparkfunbme280/2.0.11/9b9acddb/pack.tar.br",
-        "sha256": "9619ec184aec5064f046b991cacc38825f34880c9156bf00ead85321b351c645",
         "bytes": 8319,
-        "version": "2.0.11",
+        "sha256": "9619ec184aec5064f046b991cacc38825f34880c9156bf00ead85321b351c645",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.11, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.0.11",
+        "sourceSha256": "73f14832fd7de647154ce85baa1ea522c06f42acb7de6fee2affc7c05e773562"
+      }
     },
     {
       "rank": 48,
       "name": "Sensirion SHT31",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Sensirion SHT31: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 49,
       "name": "Arduino Modbus",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Arduino Modbus: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 50,
       "name": "Arduino MQTT",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Arduino MQTT: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 51,
       "name": "WiFi",
       "status": "packed",
-      "ok": true,
-      "version": "1.2.7",
-      "sourceKind": "arduino-cli@1.2.7",
-      "sourceSha256": "7364d34b37fe5e7e9343c18380a8fec288b3b8ba7115f49a7fe18c5b5cd94889",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WiFi-1.2.7.zip",
+      "reason": "Real library pack: 7 GCC object(s), 159 verbatim header(s); installed arduino-cli@1.2.7, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/wifi/1.2.7/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/wifi/1.2.7/9b9acddb/pack.tar.br",
-        "sha256": "1f53f2188b7b54c7b1d27f95a90fc5b147c51096cfc017ea1deac6e6c56ec4ff",
         "bytes": 250527,
-        "version": "1.2.7",
+        "sha256": "1f53f2188b7b54c7b1d27f95a90fc5b147c51096cfc017ea1deac6e6c56ec4ff",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 7,
-        "headers": 159,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 159 verbatim header(s); installed arduino-cli@1.2.7, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.2.7",
+        "sourceSha256": "7cbfccf8ff16b9d41184a435c2f1ba62f9bcdc7d52b2ea01e11a426fd14198b4"
+      }
     },
     {
       "rank": 52,
       "name": "Ethernet",
       "status": "packed",
-      "ok": true,
-      "version": "2.0.2",
-      "sourceKind": "arduino-cli@2.0.2",
-      "sourceSha256": "e8688e417039c79d547d005f4deecbdaffde965823cfa79f64a18d67df1112d6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Ethernet-2.0.2.zip",
+      "reason": "Real library pack: 8 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/ethernet/2.0.2/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/ethernet/2.0.2/9b9acddb/pack.tar.br",
-        "sha256": "94ea87ec4cdce83d75775362571cbebe1f49c83a360577f42ba73d454b971da2",
         "bytes": 25271,
-        "version": "2.0.2",
+        "sha256": "94ea87ec4cdce83d75775362571cbebe1f49c83a360577f42ba73d454b971da2",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 8,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 8 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.0.2",
+        "sourceSha256": "4c2cba7709b4fd60dd213b3bc18259732ff8f217841e5e095e3c7c9bf22d2235"
+      }
     },
     {
       "rank": 53,
       "name": "ArduinoBLE",
       "status": "installable-not-packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 54,
       "name": "ArduinoMqttClient",
       "status": "packed",
-      "ok": true,
-      "version": "0.1.8",
-      "sourceKind": "arduino-cli@0.1.8",
-      "sourceSha256": "97a19eab1ecb74bcdd6311cd5873dd15d265bd4f5f8a4a45fa0ac0871847c936",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoMqttClient-0.1.8.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@0.1.8, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/arduinomqttclient/0.1.8/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/arduinomqttclient/0.1.8/9b9acddb/pack.tar.br",
-        "sha256": "13dc60873e74ba7be1c8c2eccd5fcfbf4f1c8e27477002b1e0f3b638dae9c4ae",
         "bytes": 16200,
-        "version": "0.1.8",
+        "sha256": "13dc60873e74ba7be1c8c2eccd5fcfbf4f1c8e27477002b1e0f3b638dae9c4ae",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@0.1.8, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "0.1.8",
+        "sourceSha256": "4dd979be5225e2500c7ca2b6a61e49b8cc931eed8f6c985bb2fc770a626dc24a"
+      }
     },
     {
       "rank": 55,
       "name": "WiFi101",
       "status": "installable-not-packed",
-      "version": "0.16.1",
-      "sourceKind": "arduino-cli@0.16.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: no objects from library for header WiFiServer.h"
-      }
+      "pack": null
     },
     {
       "rank": 56,
       "name": "WiFiManager",
       "status": "packed",
-      "version": "2.0.17",
-      "sourceKind": "arduino-cli@2.0.17",
-      "sourceSha256": "88b64b7dd123f30b2e7fec0f96f260abd354507dff347c038b2abfd929ba35e1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WiFiManager-2.0.17.zip",
+      "reason": "Real library pack: 1 GCC object(s), 6 verbatim header(s); installed arduino-cli@2.0.17, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/wifimanager/2.0.17/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/wifimanager/2.0.17/9b9acddb/pack.tar.br",
-        "sha256": "254e601a14ff64c5e1ac4773c82aa6c035b4d64804adee644823a9e427a2a0af",
         "bytes": 19809,
-        "version": "2.0.17",
+        "sha256": "254e601a14ff64c5e1ac4773c82aa6c035b4d64804adee644823a9e427a2a0af",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 6,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 6 verbatim header(s); installed arduino-cli@2.0.17, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.0.17",
+        "sourceSha256": "995b73bc2e29d9ed8caedfdc90c69dee356c13a452a147cd95fefd9800bb93c9"
+      }
     },
     {
       "rank": 57,
       "name": "GSM",
       "status": "installable-not-packed",
-      "version": "1.0.6",
-      "sourceKind": "arduino-cli@1.0.6",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 58,
       "name": "TinyGSM",
       "status": "packed",
-      "version": "0.13.0-rc.1",
-      "sourceKind": "arduino-cli@0.13.0-rc.1",
-      "sourceSha256": "a63fb33661edc1e9e9de93f96707d6d46cec1534f03e99075f2a1912ec95e94d",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TinyGSM-0.13.0-rc.1.zip",
+      "reason": "Real library pack: 0 GCC object(s), 30 verbatim header(s); installed arduino-cli@0.13.0-rc.1, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/tinygsm/0.13.0-rc.1/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/tinygsm/0.13.0-rc.1/9b9acddb/pack.tar.br",
-        "sha256": "dcac20278327f89ce0cae4a2fd3f47b81d6d15d7f0cb0ba4e06f88cc0984959f",
         "bytes": 93021,
-        "version": "0.13.0-rc.1",
+        "sha256": "dcac20278327f89ce0cae4a2fd3f47b81d6d15d7f0cb0ba4e06f88cc0984959f",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 0,
-        "headers": 30,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 30 verbatim header(s); installed arduino-cli@0.13.0-rc.1, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "0.13.0-rc.1",
+        "sourceSha256": "3022fd2e7c19c0abae8d7a582a3044bf816dac50172ae7dc8d94e5f377637246"
+      }
     },
     {
       "rank": 59,
       "name": "ArduinoIoTCloud",
       "status": "installable-not-packed",
-      "version": "2.10.0",
-      "sourceKind": "arduino-cli@2.10.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 60,
       "name": "ArduinoECCX08",
       "status": "packed",
-      "version": "1.4.1",
-      "sourceKind": "arduino-cli@1.4.1",
-      "sourceSha256": "c1f9067fd0ef154534fc15471db7787753f9f87d6ff24e574a90ce66d41b03a8",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoECCX08-1.4.1.zip",
+      "reason": "Real library pack: 7 GCC object(s), 10 verbatim header(s); installed arduino-cli@1.4.1, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/arduinoeccx08/1.4.1/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/arduinoeccx08/1.4.1/9b9acddb/pack.tar.br",
-        "sha256": "cd3fa2880105904524997b5543e35267626374eb9cec1451dfc98422e30bec13",
         "bytes": 26533,
-        "version": "1.4.1",
+        "sha256": "cd3fa2880105904524997b5543e35267626374eb9cec1451dfc98422e30bec13",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 7,
-        "headers": 10,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 10 verbatim header(s); installed arduino-cli@1.4.1, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.4.1",
+        "sourceSha256": "01527f10195f5a7a1829af265dcfa01ba1d675221c249410ff394caf57ed69b3"
+      }
     },
     {
       "rank": 61,
       "name": "ArduinoBearSSL",
       "status": "packed",
-      "version": "1.8.0",
-      "sourceKind": "arduino-cli@1.8.0",
-      "sourceSha256": "f2523797abfb785fb86f2fd94a0048178d70b6dc65aa02afae198578f6f1966a",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoBearSSL-1.8.0.zip",
+      "reason": "Real library pack: 287 GCC object(s), 26 verbatim header(s); installed arduino-cli@1.8.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/arduinobearssl/1.8.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/arduinobearssl/1.8.0/9b9acddb/pack.tar.br",
-        "sha256": "3c6aeaca188a273c3e4982de0b334e5d440643432d87dcdb21ae14d9d2da7c37",
         "bytes": 256970,
-        "version": "1.8.0",
+        "sha256": "3c6aeaca188a273c3e4982de0b334e5d440643432d87dcdb21ae14d9d2da7c37",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 287,
-        "headers": 26,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 287 GCC object(s), 26 verbatim header(s); installed arduino-cli@1.8.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.8.0",
+        "sourceSha256": "2f55b0cae884e58c941f75efad064412114fe9920b7f7d3bb771f575bc598ecd"
+      }
     },
     {
       "rank": 62,
       "name": "WebSockets",
       "status": "packed",
-      "version": "1.3",
-      "sourceKind": "arduino-cli@1.3",
-      "sourceSha256": "be0be26e23aeb306065f16992159ee6c8fab6c583e38e1fabbed019d6a3fd6ba",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "WebSockets@1.3",
+      "reason": "Real library pack: 6 GCC object(s), 6 verbatim header(s); installed arduino-cli@1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/websockets/1.3/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/websockets/1.3/9b9acddb/pack.tar.br",
-        "sha256": "bf05490345046332afbb49b55c35f81df0e1cd6ac0736de3fc2516c19271c86b",
         "bytes": 23201,
-        "version": "1.3",
+        "sha256": "bf05490345046332afbb49b55c35f81df0e1cd6ac0736de3fc2516c19271c86b",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 6,
-        "headers": 6,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 6 verbatim header(s); installed arduino-cli@1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.3",
+        "sourceSha256": "c27316e0c63ccf150eced83a80e2c6396fdc7c2f72f3101b342bb3a0062e92c2"
+      }
     },
     {
       "rank": 63,
       "name": "ESPAsyncWebServer",
       "status": "installable-not-packed",
-      "version": "3.1.0",
-      "sourceKind": "arduino-cli@3.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 64,
       "name": "AsyncTCP",
       "status": "installable-not-packed",
-      "version": "1.1.4",
-      "sourceKind": "arduino-cli@1.1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 65,
       "name": "AsyncMqttClient",
       "status": "installable-not-packed",
-      "version": "0.9.0",
-      "sourceKind": "arduino-cli@0.9.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: etches/stm32-genl4-generic-l476rgtx/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: etches/stm32-genl4-generic-l476rgtx/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 66,
       "name": "ThingSpeak",
       "status": "packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
-      "sourceSha256": "b3a5c54564687127579beacbd8068962caaec82de8e26878a0dfb315d9c8bba1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ThingSpeak-2.1.1.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/thingspeak/2.1.1/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/thingspeak/2.1.1/9b9acddb/pack.tar.br",
-        "sha256": "a112559a4a704949afb574e1af54635355b265fea8963804cfd426fe8d82c7cb",
         "bytes": 9555,
-        "version": "2.1.1",
+        "sha256": "a112559a4a704949afb574e1af54635355b265fea8963804cfd426fe8d82c7cb",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.1.1",
+        "sourceSha256": "0c6164fc569be8d4f265ae64efac435f4f73cd1ec0a50cfacbf555a7266b7daa"
+      }
     },
     {
       "rank": 67,
       "name": "Blynk",
       "status": "installable-not-packed",
-      "version": "1.4.0",
-      "sourceKind": "arduino-cli@1.4.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: s/wasm-compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: s/wasm-compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 68,
       "name": "Adafruit MQTT Library",
       "status": "packed",
-      "version": "3.0.0",
-      "sourceKind": "arduino-cli@3.0.0",
-      "sourceSha256": "f8347bcb743a8d1109bec9ff98ca56c9aeca7d129e41022d7cf9d4409406dae4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_MQTT_Library-3.0.0.zip",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitmqttlibrary/3.0.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitmqttlibrary/3.0.0/9b9acddb/pack.tar.br",
-        "sha256": "29856d72e9f085392ad86644018f776adaa1dba02f1bd747bddda98b46c227a6",
         "bytes": 14489,
-        "version": "3.0.0",
+        "sha256": "29856d72e9f085392ad86644018f776adaa1dba02f1bd747bddda98b46c227a6",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 2,
-        "headers": 3,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "3.0.0",
+        "sourceSha256": "410c7e13fe0d83d31078fbdb3c6a85d51cf4da6e58d796a8ec578b8be0a609e7"
+      }
     },
     {
       "rank": 69,
       "name": "Adafruit FONA Library",
       "status": "packed",
-      "version": "2.0.6",
-      "sourceKind": "arduino-cli@2.0.6",
-      "sourceSha256": "4322c3b037c03cfc4de2f2f60925844b8fbdf83ad6d67b4095dfd717b0fa10e9",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_FONA_Library-2.0.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitfonalibrary/2.0.6/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitfonalibrary/2.0.6/9b9acddb/pack.tar.br",
-        "sha256": "ef009667ce8e61d72246ad4a2d3833d17c7eeb51f3bd1a09be0a9056656b25a6",
         "bytes": 18215,
-        "version": "2.0.6",
+        "sha256": "ef009667ce8e61d72246ad4a2d3833d17c7eeb51f3bd1a09be0a9056656b25a6",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 5,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.0.6",
+        "sourceSha256": "0a45c0acdb94be460d7edc50a3388a3149cdba53042e1623f94c439d8c87d4ee"
+      }
     },
     {
       "rank": 70,
       "name": "Adafruit GPS Library",
       "status": "packed",
-      "version": "1.9.0",
-      "sourceKind": "arduino-cli@1.9.0",
-      "sourceSha256": "b7756acb7b3fdde12426b43b29ee32be716800688355cd088a45d44c4f1e4071",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_GPS_Library-1.9.0.zip",
+      "reason": "Real library pack: 6 GCC object(s), 9 verbatim header(s); installed arduino-cli@1.9.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitgpslibrary/1.9.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitgpslibrary/1.9.0/9b9acddb/pack.tar.br",
-        "sha256": "7d236bfab93c7021e5a36d28d229b6b4a47a81a40f9ae25238e155c1beed75f1",
         "bytes": 32517,
-        "version": "1.9.0",
+        "sha256": "7d236bfab93c7021e5a36d28d229b6b4a47a81a40f9ae25238e155c1beed75f1",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 6,
-        "headers": 9,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 9 verbatim header(s); installed arduino-cli@1.9.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.9.0",
+        "sourceSha256": "cf08317c9e7de826fb83756d900c9c5adb29e63528f7ea8cd8b403ac72c24eb2"
+      }
     },
     {
       "rank": 71,
       "name": "TinyGPSPlus",
       "status": "packed",
-      "version": "1.0.3",
-      "sourceKind": "arduino-cli@1.0.3",
-      "sourceSha256": "4f057c0dfa1f047a968eb00fb2ee98e33e07448493fbf5209c82c2a8a3281cc2",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TinyGPSPlus-1.0.3.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/tinygpsplus/1.0.3/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/tinygpsplus/1.0.3/9b9acddb/pack.tar.br",
-        "sha256": "cceac4a1b73c7a91404a3c12c3be23cbe5c90c8bfb3c9eb5e260d862aa606658",
         "bytes": 6976,
-        "version": "1.0.3",
+        "sha256": "cceac4a1b73c7a91404a3c12c3be23cbe5c90c8bfb3c9eb5e260d862aa606658",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.0.3",
+        "sourceSha256": "716de4f5ed25bbfb19c73433dc6ec36292155873cb854b06792f291ee9086320"
+      }
     },
     {
       "rank": 72,
       "name": "NeoGPS",
       "status": "packed",
-      "version": "4.2.9",
-      "sourceKind": "arduino-cli@4.2.9",
-      "sourceSha256": "5cfd3a9737fd8b67959d59c76901155967472e38df8bd806481b8b4f51e40169",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "NeoGPS-4.2.9.zip",
+      "reason": "Real library pack: 10 GCC object(s), 38 verbatim header(s); installed arduino-cli@4.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/neogps/4.2.9/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/neogps/4.2.9/9b9acddb/pack.tar.br",
-        "sha256": "cfad1ac150c6c77ebc10ba47f9ed619db51437e1015efca63ee7ac7659f0c02e",
         "bytes": 49526,
-        "version": "4.2.9",
+        "sha256": "cfad1ac150c6c77ebc10ba47f9ed619db51437e1015efca63ee7ac7659f0c02e",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 10,
-        "headers": 38,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 10 GCC object(s), 38 verbatim header(s); installed arduino-cli@4.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "4.2.9",
+        "sourceSha256": "f6a412e3de97af16499f2bf8e5a6c0bfa9a323b4f9adc96b5e958da4157c333f"
+      }
     },
     {
       "rank": 73,
       "name": "RTCZero",
       "status": "installable-not-packed",
-      "version": "1.6.0",
-      "sourceKind": "arduino-cli@1.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: sh1075/Pictures/wasm-compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: sh1075/Pictures/wasm-compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 74,
       "name": "Arduino Low Power",
       "status": "installable-not-packed",
-      "version": "1.2.2",
-      "sourceKind": "arduino-cli@1.2.2",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 75,
       "name": "ArduinoOTA",
       "status": "installable-not-packed",
-      "version": "1.1.1",
-      "sourceKind": "arduino-cli@1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header InternalStorageESP.h:  'FLASH_TYPEPROGRAM_FAST'?\n   93 |     if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, flashWriteAddress, addressData.u32) != HAL_OK)\n      |                           ^~~~~~~~~~~~~~~~~~~~~~\n      |                           FLASH_TYPEPROGRAM_FAST\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header InternalStorageESP.h:  'FLASH_TYPEPROGRAM_FAST'?\n   93 |     if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, flashWriteAddress, addressData.u32) != HAL_OK)\n      |                           ^~~~~~~~~~~~~~~~~~~~~~\n      |                           FLASH_TYPEPROGRAM_FAST\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 76,
       "name": "SdFat",
       "status": "packed",
-      "version": "2.3.0",
-      "sourceKind": "arduino-cli@2.3.0",
-      "sourceSha256": "44337637960a3fe3d02377fae13d2f5a288197515361ac7f31c9f3d1f3bd579d",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SdFat-2.3.0.zip",
+      "reason": "Real library pack: 45 GCC object(s), 79 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/sdfat/2.3.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/sdfat/2.3.0/9b9acddb/pack.tar.br",
-        "sha256": "b01acceed7a3fab6e90ee4fb3262f4d12252f0e908146f857e30f0fd46338ddb",
         "bytes": 120834,
-        "version": "2.3.0",
+        "sha256": "b01acceed7a3fab6e90ee4fb3262f4d12252f0e908146f857e30f0fd46338ddb",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 45,
-        "headers": 79,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 45 GCC object(s), 79 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.3.0",
+        "sourceSha256": "dbedf0866140e8461abd6ff471e779109f663c4db8fd2032223ef5009fa9b623"
+      }
     },
     {
       "rank": 77,
       "name": "DS3231",
       "status": "packed",
-      "version": "1.2.0",
-      "sourceKind": "arduino-cli@1.2.0",
-      "sourceSha256": "23486d557091d1f9662daa78678a0cb5c28acebf8d666218062acd2aff410f65",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "DS3231-1.2.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/ds3231/1.2.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/ds3231/1.2.0/9b9acddb/pack.tar.br",
-        "sha256": "a9d1cc53a337e776d4f35a4e2d9343cbac5b94a078be205da529d625f47a1fa3",
         "bytes": 9732,
-        "version": "1.2.0",
+        "sha256": "a9d1cc53a337e776d4f35a4e2d9343cbac5b94a078be205da529d625f47a1fa3",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.2.0",
+        "sourceSha256": "3943cc3f49a736e6d8c4205a1316bca9c32ce516ca85f512bd3b6ac8afa97fac"
+      }
     },
     {
       "rank": 78,
       "name": "TFT_eSPI",
       "status": "packed",
-      "version": "2.5.43",
-      "sourceKind": "arduino-cli@2.5.43",
-      "sourceSha256": "277a05b523f839e37309fc4de4dfcf0910d4eb0895b7335d10f4940aaf8e17fc",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TFT_eSPI-2.5.43.zip",
+      "reason": "Real library pack: 1 GCC object(s), 236 verbatim header(s); installed arduino-cli@2.5.43, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/tftespi/2.5.43/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/tftespi/2.5.43/9b9acddb/pack.tar.br",
-        "sha256": "f922d421962073ae456c348a245482001f9904e61ba758cac46a93017b7fcfff",
         "bytes": 314286,
-        "version": "2.5.43",
+        "sha256": "f922d421962073ae456c348a245482001f9904e61ba758cac46a93017b7fcfff",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 236,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 236 verbatim header(s); installed arduino-cli@2.5.43, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.5.43",
+        "sourceSha256": "c99ac923680e4203d80efcbb4dbf3c46d7f6d31860484fc8d19a7648dfe45477"
+      }
     },
     {
       "rank": 79,
       "name": "lvgl",
       "status": "installable-not-packed",
-      "version": "9.6.0",
-      "sourceKind": "arduino-cli@9.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: res/wasm-compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: res/wasm-compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 80,
       "name": "MsTimer2",
       "status": "installable-not-packed",
-      "version": "1.1",
-      "sourceKind": "arduino-cli@1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 81,
       "name": "SimpleTimer",
       "status": "packed",
-      "version": "1.0.0",
-      "sourceKind": "arduino-cli@1.0.0",
-      "sourceSha256": "38ad1f4d671f5a85e201bfcfd98fee04a9b5140f766f03c2e61c2a99b1b5f5ec",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SimpleTimer-1.0.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/simpletimer/1.0.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/simpletimer/1.0.0/9b9acddb/pack.tar.br",
-        "sha256": "7b1b95c016fedf085824be554af895c719aa5693406a841d6c9497b63d93ea36",
         "bytes": 2730,
-        "version": "1.0.0",
+        "sha256": "7b1b95c016fedf085824be554af895c719aa5693406a841d6c9497b63d93ea36",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.0.0",
+        "sourceSha256": "5b60c8d34890399b210179ccd048109c4e14f60350a5c17fd4426b1b8486ad79"
+      }
     },
     {
       "rank": 82,
       "name": "AccelStepper",
       "status": "packed",
-      "version": "1.64",
-      "sourceKind": "arduino-cli@1.64",
-      "sourceSha256": "ae284f99d2f169b50e9483f0b8c483c3ad52d3250f31935ab91378f3f3dd8bfc",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "AccelStepper@1.64",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.64, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/accelstepper/1.64/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/accelstepper/1.64/9b9acddb/pack.tar.br",
-        "sha256": "fb18d2b690db79bf587591150d44d89b33350b8a9d627512ec203df7523f7a79",
         "bytes": 17189,
-        "version": "1.64",
+        "sha256": "fb18d2b690db79bf587591150d44d89b33350b8a9d627512ec203df7523f7a79",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.64, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.64",
+        "sourceSha256": "d22fc2667495e3a06f2976e8cf878e8864d69aecbecf25bc2e6c37f62dd9c16a"
+      }
     },
     {
       "rank": 83,
       "name": "Adafruit PWM Servo Driver Library",
       "status": "packed",
-      "version": "3.0.3",
-      "sourceKind": "arduino-cli@3.0.3",
-      "sourceSha256": "320902ab529a1cfcf4df35212fa0c30293956a6a456b198820df58de3504dbc6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_PWM_Servo_Driver_Library-3.0.3.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitpwmservodriverlibrary/3.0.3/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitpwmservodriverlibrary/3.0.3/9b9acddb/pack.tar.br",
-        "sha256": "447b4fedd580211d8c04e09c2ef884fd61fecc7cbc52dab96608cd9834bacf7b",
         "bytes": 5327,
-        "version": "3.0.3",
+        "sha256": "447b4fedd580211d8c04e09c2ef884fd61fecc7cbc52dab96608cd9834bacf7b",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "3.0.3",
+        "sourceSha256": "a57dfa86bab706b90554a879a3af26685a2c9572058a4b09d8d67633f870d97a"
+      }
     },
     {
       "rank": 84,
       "name": "Keypad",
       "status": "packed",
-      "version": "3.1.1",
-      "sourceKind": "arduino-cli@3.1.1",
-      "sourceSha256": "816e366073a7ca0353b962a973ba3a7c6852f73f8cc2ccb8a6c5223807e5faf5",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Keypad-3.1.1.zip",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@3.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/keypad/3.1.1/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/keypad/3.1.1/9b9acddb/pack.tar.br",
-        "sha256": "8e4cd608b6276a64aff15e5ee8195f291394fc54534ab1c83adfb8845b2da4a1",
         "bytes": 15546,
-        "version": "3.1.1",
+        "sha256": "8e4cd608b6276a64aff15e5ee8195f291394fc54534ab1c83adfb8845b2da4a1",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@3.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "3.1.1",
+        "sourceSha256": "f40544d89ffafd69ea87600cbc5aed2849e1dd6e974aafa759a94c081821f6eb"
+      }
     },
     {
       "rank": 85,
       "name": "Encoder",
       "status": "installable-not-packed",
-      "version": "1.4.4",
-      "sourceKind": "arduino-cli@1.4.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ctures/wasm-compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ctures/wasm-compiler/scratch/sketches/stm32-genl4-generic-l476rgtx/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 86,
       "name": "Bounce2",
       "status": "packed",
-      "version": "2.71",
-      "sourceKind": "arduino-cli@2.71",
-      "sourceSha256": "5c5c3540b69911a5c4ba7705c42a4b7f5c895b8255d28af02aa618e09a0e15c1",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "Bounce2@2.71",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.71, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/bounce2/2.71/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/bounce2/2.71/9b9acddb/pack.tar.br",
-        "sha256": "d048de61358fea785631e0d9c0c044295b50204942035f0f1a7265622f4f491c",
         "bytes": 5225,
-        "version": "2.71",
+        "sha256": "d048de61358fea785631e0d9c0c044295b50204942035f0f1a7265622f4f491c",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.71, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.71",
+        "sourceSha256": "5952dd6df24fa1da762f174b6ce9ffd95f278dae1b164ee6d465dad47fcf3138"
+      }
     },
     {
       "rank": 87,
       "name": "AltSoftSerial",
       "status": "installable-not-packed",
-      "version": "1.4",
-      "sourceKind": "arduino-cli@1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: ketches/stm32-genl4-generic-l476rgtx/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: ketches/stm32-genl4-generic-l476rgtx/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 88,
       "name": "TM1637",
       "status": "packed",
-      "version": "1.2.0",
-      "sourceKind": "arduino-cli@1.2.0",
-      "sourceSha256": "ece036479f5d983d1656ff0a1b1d750a1289e231db6dfec8939473185bf80eb1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TM1637-1.2.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/tm1637/1.2.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/tm1637/1.2.0/9b9acddb/pack.tar.br",
-        "sha256": "ee64ac479ba59b67d6c5cfaa00c518c34fce3ba3b6da771eb2823d06188d27fc",
         "bytes": 6726,
-        "version": "1.2.0",
+        "sha256": "ee64ac479ba59b67d6c5cfaa00c518c34fce3ba3b6da771eb2823d06188d27fc",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.2.0",
+        "sourceSha256": "a374a72b1408d6ee628ac7a94b0570ee397ba4357964327df188dbc53ecb1f74"
+      }
     },
     {
       "rank": 89,
       "name": "LedControl",
       "status": "packed",
-      "version": "1.0.6",
-      "sourceKind": "arduino-cli@1.0.6",
-      "sourceSha256": "977d48f508021a26d520a92766c03f63d2abe95e41e9e607d241e57015247afa",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "LedControl-1.0.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/ledcontrol/1.0.6/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/ledcontrol/1.0.6/9b9acddb/pack.tar.br",
-        "sha256": "6957492325e9935877defdf7bca8b1e9c9845e3363ddebcc691756834d2e6b44",
         "bytes": 4750,
-        "version": "1.0.6",
+        "sha256": "6957492325e9935877defdf7bca8b1e9c9845e3363ddebcc691756834d2e6b44",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
+        "version": "1.0.6",
+        "sourceSha256": "0ebc1e9b4dc3c5c599183bb4d9273f6cb4de88edc26326bb0f605a77c08d38c9"
+      }
+    },
+    {
+      "rank": 90,
+      "name": "Streaming",
+      "status": "packed",
+      "version": "6.3.0",
+      "sourceKind": "arduino-cli@6.3.0",
+      "sourceSha256": "d7d19a0dd38a196b0c33fb7f8e183baa19b19c60971f174229e1874268139913",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "Streaming-6.3.0.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/streaming/6.3.0/9b9acddb/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/streaming/6.3.0/9b9acddb/pack.tar.br",
+        "sha256": "200e6a026fc7e591cade6f400b832230ab62db017c0e272066f9686fe013d102",
+        "bytes": 12135,
+        "version": "6.3.0",
+        "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
+        "objects": 0,
         "headers": 1,
         "verified": true,
         "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
         "coreVersion": "2.12.0"
       },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
-    },
-    {
-      "rank": 90,
-      "name": "Streaming",
-      "status": "installable-not-packed",
-      "version": "6.3.0",
-      "sourceKind": "arduino-cli@6.3.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: no objects from library for header Arduino.h"
-      }
+      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
     },
     {
       "rank": 91,
       "name": "CircularBuffer",
       "status": "packed",
-      "version": "1.4.0",
-      "sourceKind": "arduino-cli@1.4.0",
-      "sourceSha256": "3b30610ac51a35d8528d5ea9be16ccfadc4bf32c8e46631d534ced81730f54b4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "CircularBuffer-1.4.0.zip",
+      "reason": "Real library pack: 0 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/circularbuffer/1.4.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/circularbuffer/1.4.0/9b9acddb/pack.tar.br",
-        "sha256": "e7ee2ddecc5882453f67823767da391300ef944ada2eb59c5e4f80ca39324ce6",
         "bytes": 4931,
-        "version": "1.4.0",
+        "sha256": "e7ee2ddecc5882453f67823767da391300ef944ada2eb59c5e4f80ca39324ce6",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 0,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.4.0",
+        "sourceSha256": "ed8ffc1c88b8eb09480ec8af06c15705c20b59d4dfdcfc9ec5037f28da565fef"
+      }
     },
     {
       "rank": 92,
       "name": "Adafruit DotStar",
       "status": "packed",
-      "version": "1.2.5",
-      "sourceKind": "arduino-cli@1.2.5",
-      "sourceSha256": "f801e2f57697c61d00e001b361e9a772c624333e07037d40f678bc99e91d1d41",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_DotStar-1.2.5.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.5, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitdotstar/1.2.5/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitdotstar/1.2.5/9b9acddb/pack.tar.br",
-        "sha256": "131bc01fa4de48099248dc136362dc37042bdc8fa8978e62c1bc1f3dd828498f",
         "bytes": 16429,
-        "version": "1.2.5",
+        "sha256": "131bc01fa4de48099248dc136362dc37042bdc8fa8978e62c1bc1f3dd828498f",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.5, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.2.5",
+        "sourceSha256": "de0558423adbc3405d6e9fa160b7df5b4e38fbab8447078678025d51947efdcc"
+      }
     },
     {
       "rank": 93,
       "name": "WS2812FX",
       "status": "packed",
-      "version": "1.4.7",
-      "sourceKind": "arduino-cli@1.4.7",
-      "sourceSha256": "faa2e7495524ef1f01e17f9da5d9a9cda0dc2d059c2fbaf926e232f0b13fed0f",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WS2812FX-1.4.7.zip",
+      "reason": "Real library pack: 3 GCC object(s), 21 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/ws2812fx/1.4.7/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/ws2812fx/1.4.7/9b9acddb/pack.tar.br",
-        "sha256": "cb8c4153d7dd34afb7de450bc6263c4af670a1cfd6e36cd423c86329b183e5aa",
         "bytes": 32660,
-        "version": "1.4.7",
+        "sha256": "cb8c4153d7dd34afb7de450bc6263c4af670a1cfd6e36cd423c86329b183e5aa",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 3,
-        "headers": 21,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 3 GCC object(s), 21 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.4.7",
+        "sourceSha256": "d31b14338cf21b461b26b308c14f539a38108bd7edef8acd6fffe3b9fcdecb2f"
+      }
     },
     {
       "rank": 94,
       "name": "Adafruit MPU6050",
       "status": "packed",
-      "version": "2.2.9",
-      "sourceKind": "arduino-cli@2.2.9",
-      "sourceSha256": "acaad12ee2399f3225e6725e421d92699b006d7359cdda6ea5281c6b832cfc56",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_MPU6050-2.2.9.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitmpu6050/2.2.9/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitmpu6050/2.2.9/9b9acddb/pack.tar.br",
-        "sha256": "5e67c309f9c77556742d6c0167994d91bd17066a986e4600978d2ee5d2b9b6ee",
         "bytes": 8338,
-        "version": "2.2.9",
+        "sha256": "5e67c309f9c77556742d6c0167994d91bd17066a986e4600978d2ee5d2b9b6ee",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.2.9",
+        "sourceSha256": "ddbf0bf3743394fc14cf12fa0178bfeac6599c0a726542a037b35004f956379a"
+      }
     },
     {
       "rank": 95,
       "name": "Adafruit LIS3DH",
       "status": "packed",
-      "version": "1.3.0",
-      "sourceKind": "arduino-cli@1.3.0",
-      "sourceSha256": "95d652abd0ed616429c124bc6a8287cf59d32af93f258c6bea61dbea3a999850",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_LIS3DH-1.3.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitlis3dh/1.3.0/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitlis3dh/1.3.0/9b9acddb/pack.tar.br",
-        "sha256": "31c0f3772adcaebf329a10c262044ffde3ade11da3fdf7a8447767746e8da069",
         "bytes": 9025,
-        "version": "1.3.0",
+        "sha256": "31c0f3772adcaebf329a10c262044ffde3ade11da3fdf7a8447767746e8da069",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.3.0",
+        "sourceSha256": "1b67eb965d48b33ec8d92b0c1d81521b1ba8837d4c4811dbfd5dca25669d46b3"
+      }
     },
     {
       "rank": 96,
       "name": "Adafruit TSL2591 Library",
       "status": "packed",
-      "version": "1.4.5",
-      "sourceKind": "arduino-cli@1.4.5",
-      "sourceSha256": "f03c8d510c643718a70775e4b25e2fb1bf6158d0b459ee8fe937fdd3c440663e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_TSL2591_Library-1.4.5.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruittsl2591library/1.4.5/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruittsl2591library/1.4.5/9b9acddb/pack.tar.br",
-        "sha256": "6f816f6e983e77933e4c1f17c6b902cc9c3922222954b87e6cede18727c793d1",
         "bytes": 5562,
-        "version": "1.4.5",
+        "sha256": "6f816f6e983e77933e4c1f17c6b902cc9c3922222954b87e6cede18727c793d1",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.4.5",
+        "sourceSha256": "28fd462fb37dc45aa8ca7c2eadc470bbb5fc86dd2bf21815aedd5d7ba59253a1"
+      }
     },
     {
       "rank": 97,
       "name": "Adafruit APDS9960 Library",
       "status": "packed",
-      "version": "1.3.1",
-      "sourceKind": "arduino-cli@1.3.1",
-      "sourceSha256": "398ebd20b9eebde98704bcd81d8f17e7751c0e35b449f17d0ec97313df2efc4d",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_APDS9960_Library-1.3.1.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.1, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitapds9960library/1.3.1/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitapds9960library/1.3.1/9b9acddb/pack.tar.br",
-        "sha256": "09a1448bb0a69f13b82f8b10abdeeeab930eaee775a604964191a225780046f8",
         "bytes": 9586,
-        "version": "1.3.1",
+        "sha256": "09a1448bb0a69f13b82f8b10abdeeeab930eaee775a604964191a225780046f8",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.1, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.3.1",
+        "sourceSha256": "a5ab360e35de7090d3acfe66cf0543e65b7383be6ec6e95a9c3347bc136155dd"
+      }
     },
     {
       "rank": 98,
       "name": "Adafruit BNO055",
       "status": "packed",
-      "version": "1.6.4",
-      "sourceKind": "arduino-cli@1.6.4",
-      "sourceSha256": "5c20e194016faad4c9c90926ec7254e33e68e222fdfd5179283c0d0aa7f43650",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BNO055-1.6.4.zip",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitbno055/1.6.4/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitbno055/1.6.4/9b9acddb/pack.tar.br",
-        "sha256": "94bf312a29dee0d1198bff15a8b1b61ac5c53f4b51617f0f57e28118bafe6b94",
         "bytes": 10582,
-        "version": "1.6.4",
+        "sha256": "94bf312a29dee0d1198bff15a8b1b61ac5c53f4b51617f0f57e28118bafe6b94",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 5,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "1.6.4",
+        "sourceSha256": "d9a09f4e9e9ffb1af274e7f4d4e6caa497dcfa5d318c732083cc12c19cdd471a"
+      }
     },
     {
       "rank": 99,
       "name": "Adafruit BME680 Library",
       "status": "packed",
-      "version": "2.0.6",
-      "sourceKind": "arduino-cli@2.0.6",
-      "sourceSha256": "824ea4a31716b41cab109e547971ab7ae58e5d24c8b2eea99d22ae15b936996a",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BME680_Library-2.0.6.zip",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitbme680library/2.0.6/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitbme680library/2.0.6/9b9acddb/pack.tar.br",
-        "sha256": "90bf404c810eeb1d7dc1ada44243d1eb5af692d93aa8b12010db4b63a2977d2a",
         "bytes": 15900,
-        "version": "2.0.6",
+        "sha256": "90bf404c810eeb1d7dc1ada44243d1eb5af692d93aa8b12010db4b63a2977d2a",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 2,
-        "headers": 3,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.0.6",
+        "sourceSha256": "eface293a0a20b5f443744dc79c9c9004662b435722139860ca2351c0ecd31f4"
+      }
     },
     {
       "rank": 100,
       "name": "Adafruit VEML7700 Library",
       "status": "packed",
-      "version": "2.1.6",
-      "sourceKind": "arduino-cli@2.1.6",
-      "sourceSha256": "64d11bcaf18425ebe643c3bab180f74642ca2d9e7003eb44d518d6ee63195497",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_VEML7700_Library-2.1.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.6, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitveml7700library/2.1.6/9b9acddb/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genl4-generic-l476rgtx/adafruitveml7700library/2.1.6/9b9acddb/pack.tar.br",
-        "sha256": "776ae5c0f603de5526378f353d3ef976ea7de9b4a00589d82190b1e6e9722684",
         "bytes": 5910,
-        "version": "2.1.6",
+        "sha256": "776ae5c0f603de5526378f353d3ef976ea7de9b4a00589d82190b1e6e9722684",
         "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.6, compiled by arduino-cli for STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX; flagsHash read from GENERIC_L476RGTX core pack plan.json (flagsHash)."
+        "version": "2.1.6",
+        "sourceSha256": "6f5a7be32f25338bb3ad84b1f7c5f431aed882d049ee504288d3439a91074509"
+      }
     }
   ]
 }

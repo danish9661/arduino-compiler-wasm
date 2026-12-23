@@ -6,14 +6,14 @@
   "coreVersion": "2.12.0",
   "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
   "flagsSource": "DISCO_F407VG core pack plan.json (flagsHash)",
-  "generatedAt": "2026-12-14T01:19:35.238Z",
+  "generatedAt": "2026-12-20T14:47:39.930Z",
   "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
   "counts": {
-    "packed": 63,
-    "installable-not-packed": 19,
+    "packed": 66,
+    "installable-not-packed": 16,
     "not-applicable-to-family": 18
   },
-  "packedBytes": 8587116,
+  "packedBytes": 12132187,
   "packedNames": [
     "EEPROM",
     "SoftwareSerial",
@@ -23,12 +23,14 @@
     "LiquidCrystal",
     "Stepper",
     "SD",
+    "FastLED",
     "Adafruit NeoPixel",
     "Adafruit GFX Library",
     "Adafruit SSD1306",
     "Adafruit BusIO",
     "Adafruit Unified Sensor",
     "DHT sensor library",
+    "ArduinoJson",
     "PubSubClient",
     "IRremote",
     "U8g2",
@@ -68,6 +70,7 @@
     "Bounce2",
     "TM1637",
     "LedControl",
+    "Streaming",
     "CircularBuffer",
     "Adafruit DotStar",
     "WS2812FX",
@@ -81,118 +84,84 @@
   ],
   "failures": [
     {
-      "rank": 10,
-      "name": "FastLED",
-      "version": "3.9.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 17,
-      "name": "ArduinoJson",
-      "version": "7.4.3",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
       "rank": 20,
       "name": "U8glib",
-      "version": "1.19.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 30,
       "name": "CapacitiveSensor",
-      "version": "0.5.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 31,
       "name": "TimerOne",
-      "version": "1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: m-compiler/scratch/sketches/stm32-disco-disco-f407vg/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 32,
       "name": "TimerThree",
-      "version": "1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-disco-disco-f407vg/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 33,
       "name": "EnableInterrupt",
-      "version": "1.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: isco-f407vg/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 45,
       "name": "Adafruit PN532 Library",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 48,
       "name": "Sensirion SHT31",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 49,
       "name": "Arduino Modbus",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 50,
       "name": "Arduino MQTT",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 53,
       "name": "ArduinoBLE",
-      "version": "2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
     },
     {
       "rank": 55,
       "name": "WiFi101",
-      "version": "0.16.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h"
     },
     {
       "rank": 59,
       "name": "ArduinoIoTCloud",
-      "version": "2.10.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 67,
       "name": "Blynk",
-      "version": "1.4.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: tures/wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 79,
       "name": "lvgl",
-      "version": "9.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 80,
       "name": "MsTimer2",
-      "version": "1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 85,
       "name": "Encoder",
-      "version": "1.4.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: 5/Pictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 90,
-      "name": "Streaming",
-      "version": "6.3.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h"
     }
   ],
   "rows": [
@@ -318,14 +287,26 @@
     {
       "rank": 10,
       "name": "FastLED",
-      "status": "installable-not-packed",
-      "version": "3.9.0",
-      "sourceKind": "arduino-cli@3.9.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "status": "packed",
+      "version": "3.10.10",
+      "sourceKind": "arduino-cli@3.10.10",
+      "sourceSha256": "ec3042d0a80529ecc1331b9f08b7590f21411093c409995186d82087befb2175",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "FastLED-3.10.10.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-disco-disco-f407vg/fastled/3.10.10/887b60aa/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f407vg/fastled/3.10.10/887b60aa/pack.tar.br",
+        "sha256": "406261f25c0534300dfeb251b9246cb970b33a476c86fc2944ae3f720210de91",
+        "bytes": 3480328,
+        "version": "3.10.10",
+        "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
+        "objects": 36,
+        "headers": 2438,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 36 GCC object(s), 2438 verbatim header(s); installed arduino-cli@3.10.10, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG; flagsHash read from DISCO_F407VG core pack plan.json (flagsHash)."
     },
     {
       "rank": 11,
@@ -414,14 +395,26 @@
     {
       "rank": 17,
       "name": "ArduinoJson",
-      "status": "installable-not-packed",
+      "status": "packed",
       "version": "7.4.3",
       "sourceKind": "arduino-cli@7.4.3",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header Configuration.hpp: wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "sourceSha256": "cd8d2f7e4f06eb7e215beecb0de5326a82d047a994e84246572ad73ddc52746f",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "ArduinoJson-7.4.3.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-disco-disco-f407vg/arduinojson/7.4.3/887b60aa/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f407vg/arduinojson/7.4.3/887b60aa/pack.tar.br",
+        "sha256": "661b8cca73696d393df9947108c21db6c904f272b774baf24022a000f46a335d",
+        "bytes": 52624,
+        "version": "7.4.3",
+        "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
+        "objects": 0,
+        "headers": 141,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG; flagsHash read from DISCO_F407VG core pack plan.json (flagsHash)."
     },
     {
       "rank": 18,
@@ -455,13 +448,8 @@
       "rank": 20,
       "name": "U8glib",
       "status": "installable-not-packed",
-      "version": "1.19.1",
-      "sourceKind": "arduino-cli@1.19.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 21,
@@ -579,49 +567,29 @@
       "rank": 30,
       "name": "CapacitiveSensor",
       "status": "installable-not-packed",
-      "version": "0.5.1",
-      "sourceKind": "arduino-cli@0.5.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 31,
       "name": "TimerOne",
       "status": "installable-not-packed",
-      "version": "1.1.1",
-      "sourceKind": "arduino-cli@1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: m-compiler/scratch/sketches/stm32-disco-disco-f407vg/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: m-compiler/scratch/sketches/stm32-disco-disco-f407vg/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 32,
       "name": "TimerThree",
       "status": "installable-not-packed",
-      "version": "1.1",
-      "sourceKind": "arduino-cli@1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-disco-disco-f407vg/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-disco-disco-f407vg/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 33,
       "name": "EnableInterrupt",
       "status": "installable-not-packed",
-      "version": "1.1.0",
-      "sourceKind": "arduino-cli@1.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: isco-f407vg/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: isco-f407vg/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 34,
@@ -760,13 +728,8 @@
       "rank": 45,
       "name": "Adafruit PN532 Library",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 46,
@@ -793,37 +756,22 @@
       "rank": 48,
       "name": "Sensirion SHT31",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Sensirion SHT31: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 49,
       "name": "Arduino Modbus",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Arduino Modbus: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 50,
       "name": "Arduino MQTT",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Arduino MQTT: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 51,
@@ -857,13 +805,8 @@
       "rank": 53,
       "name": "ArduinoBLE",
       "status": "installable-not-packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 54,
@@ -883,13 +826,8 @@
       "rank": 55,
       "name": "WiFi101",
       "status": "installable-not-packed",
-      "version": "0.16.1",
-      "sourceKind": "arduino-cli@0.16.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: no objects from library for header WiFiServer.h"
-      }
+      "pack": null
     },
     {
       "rank": 56,
@@ -923,13 +861,8 @@
       "rank": 59,
       "name": "ArduinoIoTCloud",
       "status": "installable-not-packed",
-      "version": "2.10.0",
-      "sourceKind": "arduino-cli@2.10.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 60,
@@ -998,13 +931,8 @@
       "rank": 67,
       "name": "Blynk",
       "status": "installable-not-packed",
-      "version": "1.4.0",
-      "sourceKind": "arduino-cli@1.4.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: tures/wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: tures/wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 68,
@@ -1143,25 +1071,15 @@
       "rank": 79,
       "name": "lvgl",
       "status": "installable-not-packed",
-      "version": "9.6.0",
-      "sourceKind": "arduino-cli@9.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: ictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 80,
       "name": "MsTimer2",
       "status": "installable-not-packed",
-      "version": "1.1",
-      "sourceKind": "arduino-cli@1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 81,
@@ -1223,13 +1141,8 @@
       "rank": 85,
       "name": "Encoder",
       "status": "installable-not-packed",
-      "version": "1.4.4",
-      "sourceKind": "arduino-cli@1.4.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: 5/Pictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: 5/Pictures/wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 86,
@@ -1283,14 +1196,26 @@
     {
       "rank": 90,
       "name": "Streaming",
-      "status": "installable-not-packed",
+      "status": "packed",
       "version": "6.3.0",
       "sourceKind": "arduino-cli@6.3.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: no objects from library for header Arduino.h"
-      }
+      "sourceSha256": "d7d19a0dd38a196b0c33fb7f8e183baa19b19c60971f174229e1874268139913",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "Streaming-6.3.0.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-disco-disco-f407vg/streaming/6.3.0/887b60aa/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f407vg/streaming/6.3.0/887b60aa/pack.tar.br",
+        "sha256": "65ced0d4f976a6db14c8455cee6e2f77b47fa280389bb46e6506a540b8b8879f",
+        "bytes": 12119,
+        "version": "6.3.0",
+        "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
+        "objects": 0,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG; flagsHash read from DISCO_F407VG core pack plan.json (flagsHash)."
     },
     {
       "rank": 91,

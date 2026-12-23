@@ -2,15 +2,15 @@
   "schema": 1,
   "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
   "slug": "rp2040-rp2040-rpipico2-arch-riscv",
-  "generatedAt": "2026-12-09T13:51:10.755Z",
+  "generatedAt": "2026-12-20T15:08:22.119Z",
   "banner": "FILESystem/ABI EVIDENCE ONLY — no browser run, no serial trace, no L2, no ready claim",
   "coreFlagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
   "corePack": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2-arch-riscv/4eb5501e/pack.tar.br",
   "noCorePackReason": null,
   "counts": {
-    "packed": 62,
-    "installable-not-packed": 15,
-    "not-applicable-to-family": 23
+    "packed": 64,
+    "installable-not-packed": 12,
+    "not-applicable-to-family": 24
   },
   "rowCount": 100,
   "packedRows": [
@@ -96,6 +96,18 @@
       "sourceSha256": "efee98508e554a3099c3a07106363cad95794180505643642a603d51831cdae8",
       "path": "dist/pack100/rp2040-rp2040-rpipico2-arch-riscv/SD/1.3.0/4eb5501e/pack.tar.br",
       "objectCount": 1,
+      "canaryOk": true
+    },
+    {
+      "rank": 10,
+      "name": "FastLED",
+      "version": "3.9.0",
+      "bytes": 591056,
+      "sha256": "a9ab98afd997cc10e14cc9f8bcbb12d3e5234076749ab68d10ede790471dc132",
+      "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
+      "sourceSha256": "f1ca2d0f13f580ad3b7d484b1e5d364651f60c3bedeb50357a728276604afc9a",
+      "path": "dist/pack100/rp2040-rp2040-rpipico2-arch-riscv/FastLED/3.9.0/4eb5501e/pack.tar.br",
+      "objectCount": 52,
       "canaryOk": true
     },
     {
@@ -507,6 +519,18 @@
       "canaryOk": true
     },
     {
+      "rank": 75,
+      "name": "ArduinoOTA",
+      "version": "1.1.1",
+      "bytes": 75319,
+      "sha256": "09a316ea506c44f897b3b9addc44373ddb7407ad2c5d90ddcb107f21e0f07e63",
+      "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
+      "sourceSha256": "b72aa84bd14c4f805985586c385f00cdde5c061295bac64b0510eacba8f5f4fe",
+      "path": "dist/pack100/rp2040-rp2040-rpipico2-arch-riscv/ArduinoOTA/1.1.1/4eb5501e/pack.tar.br",
+      "objectCount": 1,
+      "canaryOk": true
+    },
+    {
       "rank": 76,
       "name": "SdFat",
       "version": "2.3.0",
@@ -761,11 +785,6 @@
   ],
   "failures": [
     {
-      "rank": 10,
-      "name": "FastLED",
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: FastLED.h, FastLED.cpp.hpp, fastled_config.h, fastled_delay.cpp.hpp, fastled_delay.h, fastled_progmem.h, fl/fx/wled/ifastled.h, fl/system/fastled.h, fl/system/fastled_internal.cpp.hpp, platforms/apollo3/fastled_apollo3.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/FastLED/src/platforms/arm/rp/isr_rp.hpp:40: Error: unrecognized opcode `cpsid i'"
-    },
-    {
       "rank": 30,
       "name": "CapacitiveSensor",
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: CapacitiveSensor.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:222:9: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_SET_TYPE'?"
@@ -796,11 +815,6 @@
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: Adafruit_VS1053.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/SD/src/utility/Sd2PinMap.h:527:2: error: #error Architecture or board not supported."
     },
     {
-      "rank": 51,
-      "name": "WiFi",
-      "reason": "Named build failure: canary header 'WiFiClient.h' compiled a different library (header collision); no objects for WiFi were produced for rp2040:rp2040:rpipico2:arch=riscv"
-    },
-    {
       "rank": 53,
       "name": "ArduinoBLE",
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: ArduinoBLE.h, BLEAdvertisingData.h, BLECharacteristic.h, BLEDescriptor.h): collect2: error: ld returned 1 exit status"
@@ -814,11 +828,6 @@
       "rank": 67,
       "name": "Blynk",
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: Blynk.h, Adapters/BlynkArduinoClient.h, Adapters/BlynkArduinoGSM.h, Adapters/BlynkArduinoNB.h, Adapters/BlynkBLEPeripheralSerial.h, Adapters/BlynkCC3000.h, Adapters/BlynkEthernet.h, Adapters/BlynkGsmClient.h, Adapters/BlynkParticle.h, Adapters/BlynkParticleBearSSL.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
-    },
-    {
-      "rank": 75,
-      "name": "ArduinoOTA",
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: ArduinoOTA.h, InternalStorage.h, InternalStorageAVR.h, InternalStorageESP.h): /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/ArduinoOTA/src/ArduinoOTA.cpp:30:10: fatal error: include/UdpContext.h: No such file or directory"
     },
     {
       "rank": 79,
@@ -836,6 +845,6 @@
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: Encoder.h, utility/direct_pin_read.h, utility/interrupt_config.h, utility/interrupt_pins.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\""
     }
   ],
-  "totalPackedBytes": 16600820,
+  "totalPackedBytes": 17267195,
   "cliVersion": "arduino-cli  Version: 1.5.1 Commit: 01f3d4f2b Date: 2026-06-05T10:22:17Z"
 }

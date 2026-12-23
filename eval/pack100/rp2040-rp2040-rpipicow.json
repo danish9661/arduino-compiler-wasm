@@ -2,15 +2,15 @@
   "schema": 1,
   "fqbn": "rp2040:rp2040:rpipicow",
   "slug": "rp2040-rp2040-rpipicow",
-  "generatedAt": "2026-12-09T13:45:39.994Z",
+  "generatedAt": "2026-12-20T14:52:11.861Z",
   "banner": "FILESystem/ABI EVIDENCE ONLY — no browser run, no serial trace, no L2, no ready claim",
   "coreFlagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
   "corePack": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipicow/390fb53f/pack.tar.br",
   "noCorePackReason": null,
   "counts": {
-    "packed": 66,
-    "installable-not-packed": 11,
-    "not-applicable-to-family": 23
+    "packed": 67,
+    "installable-not-packed": 9,
+    "not-applicable-to-family": 24
   },
   "rowCount": 100,
   "packedRows": [
@@ -483,6 +483,18 @@
       "canaryOk": true
     },
     {
+      "rank": 62,
+      "name": "WebSockets",
+      "version": "2.7.2",
+      "bytes": 62563,
+      "sha256": "3cc64606f85f9b819f1902b5675b980127cd085677a9f5bbeb215e6c0e9ef046",
+      "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
+      "sourceSha256": "65413a0c5c58f532ccf01aba78126fbfca7afb0877b97bff6d5bb7993ddd59d7",
+      "path": "dist/pack100/rp2040-rp2040-rpipicow/WebSockets/2.7.2/390fb53f/pack.tar.br",
+      "objectCount": 7,
+      "canaryOk": true
+    },
+    {
       "rank": 66,
       "name": "ThingSpeak",
       "version": "2.1.1",
@@ -829,19 +841,9 @@
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipicow with the board's real flags (headers tried: WiFiEsp.h, WiFiEspClient.h, WiFiEspServer.h, WiFiEspUdp.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp:47:1: error: no return statement in function returning non-void [-Werror=return-type]"
     },
     {
-      "rank": 51,
-      "name": "WiFi",
-      "reason": "Named build failure: canary header 'WiFiClient.h' compiled a different library (header collision); no objects for WiFi were produced for rp2040:rp2040:rpipicow"
-    },
-    {
       "rank": 53,
       "name": "ArduinoBLE",
       "reason": "Named build failure: canary header 'BLECharacteristic.h' compiled a different library (header collision); no objects for ArduinoBLE were produced for rp2040:rp2040:rpipicow"
-    },
-    {
-      "rank": 62,
-      "name": "WebSockets",
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipicow with the board's real flags (headers tried: WebSockets.h, WebSockets4WebServer.h, WebSocketsClient.h, WebSocketsNetworkClient.h, WebSocketsNetworkClientSecure.h, WebSocketsServer.h, WebSocketsVersion.h, SocketIOclient.h): /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/wl_definitions.h:54:20: error: 'WL_NO_SHIELD' conflicts with a previous declaration"
     },
     {
       "rank": 67,
@@ -864,6 +866,6 @@
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipicow with the board's real flags (headers tried: Encoder.h, utility/direct_pin_read.h, utility/interrupt_config.h, utility/interrupt_pins.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\""
     }
   ],
-  "totalPackedBytes": 23710828,
+  "totalPackedBytes": 23773391,
   "cliVersion": "arduino-cli  Version: 1.5.1 Commit: 01f3d4f2b Date: 2026-06-05T10:22:17Z"
 }

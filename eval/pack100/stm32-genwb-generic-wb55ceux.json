@@ -6,14 +6,14 @@
   "coreVersion": "2.12.0",
   "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
   "flagsSource": "GENERIC_WB55CEUX core pack plan.json (flagsHash)",
-  "generatedAt": "2026-12-13T19:33:32.593Z",
+  "generatedAt": "2026-12-20T15:00:26.260Z",
   "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
   "counts": {
-    "packed": 69,
-    "installable-not-packed": 31,
+    "packed": 71,
+    "installable-not-packed": 29,
     "not-applicable-to-family": 0
   },
-  "packedBytes": 8721983,
+  "packedBytes": 8786718,
   "packedNames": [
     "EEPROM",
     "SoftwareSerial",
@@ -29,6 +29,7 @@
     "Adafruit BusIO",
     "Adafruit Unified Sensor",
     "DHT sensor library",
+    "ArduinoJson",
     "PubSubClient",
     "IRremote",
     "U8g2",
@@ -74,6 +75,7 @@
     "Bounce2",
     "TM1637",
     "LedControl",
+    "Streaming",
     "CircularBuffer",
     "Adafruit DotStar",
     "WS2812FX",
@@ -89,188 +91,148 @@
     {
       "rank": 2,
       "name": "HID",
-      "version": "1.0",
       "reason": "Installed/pinned library exists but no real pack: HID: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 10,
       "name": "FastLED",
       "version": "3.9.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 17,
-      "name": "ArduinoJson",
-      "version": "7.4.3",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: -compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      "reason": "Installed/pinned library exists but no real pack: all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 20,
       "name": "U8glib",
-      "version": "1.19.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 28,
       "name": "Adafruit Motor Shield V2",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 29,
       "name": "Adafruit Wave Shield",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Wave Shield: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 30,
       "name": "CapacitiveSensor",
-      "version": "0.5.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 31,
       "name": "TimerOne",
-      "version": "1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-genwb-generic-wb55ceux/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 32,
       "name": "TimerThree",
-      "version": "1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: er/scratch/sketches/stm32-genwb-generic-wb55ceux/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 33,
       "name": "EnableInterrupt",
-      "version": "1.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: ic-wb55ceux/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 40,
       "name": "WiFiNINA",
-      "version": "2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: anish1075/Pictures/wasm-compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.cpp:1147:1: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n 1147 | PinStatus WiFiDrv::digitalRead(uint8_t pin)\n      | ^~~~~~~~~\n      | ITStatus\nError during build: exit status 1\n"
     },
     {
       "rank": 45,
       "name": "Adafruit PN532 Library",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 48,
       "name": "Sensirion SHT31",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 49,
       "name": "Arduino Modbus",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 50,
       "name": "Arduino MQTT",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 53,
       "name": "ArduinoBLE",
-      "version": "2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
     },
     {
       "rank": 55,
       "name": "WiFi101",
-      "version": "0.16.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h"
     },
     {
       "rank": 57,
       "name": "GSM",
-      "version": "1.0.6",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 59,
       "name": "ArduinoIoTCloud",
-      "version": "2.10.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 63,
       "name": "ESPAsyncWebServer",
-      "version": "3.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 64,
       "name": "AsyncTCP",
-      "version": "1.1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 65,
       "name": "AsyncMqttClient",
-      "version": "0.9.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: etches/stm32-genwb-generic-wb55ceux/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 67,
       "name": "Blynk",
-      "version": "1.4.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: s/wasm-compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 73,
       "name": "RTCZero",
-      "version": "1.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: sh1075/Pictures/wasm-compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 74,
       "name": "Arduino Low Power",
-      "version": "1.2.2",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 75,
       "name": "ArduinoOTA",
-      "version": "1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header InternalStorageESP.h:  'FLASH_TYPEPROGRAM_FAST'?\n   93 |     if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, flashWriteAddress, addressData.u32) != HAL_OK)\n      |                           ^~~~~~~~~~~~~~~~~~~~~~\n      |                           FLASH_TYPEPROGRAM_FAST\nError during build: exit status 1\n"
     },
     {
       "rank": 79,
       "name": "lvgl",
-      "version": "9.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: res/wasm-compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 80,
       "name": "MsTimer2",
-      "version": "1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 85,
       "name": "Encoder",
-      "version": "1.4.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ctures/wasm-compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 87,
       "name": "AltSoftSerial",
-      "version": "1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: ketches/stm32-genwb-generic-wb55ceux/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 90,
-      "name": "Streaming",
-      "version": "6.3.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h"
     }
   ],
   "rows": [
@@ -278,205 +240,120 @@
       "rank": 1,
       "name": "EEPROM",
       "status": "packed",
-      "version": "2.0.1",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "300405cf9f2998bc875033c27f4b08fca8dbd8919522999478f737b849b7956c",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "EEPROM@2.0.1",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/eeprom/2.0.1/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/eeprom/2.0.1/3b7dd4e9/pack.tar.br",
-        "sha256": "b1ac066b8f1cb2978d9cc95e821d89b29bf211635ef21460a2b9fd2215046c94",
         "bytes": 4998,
-        "version": "2.0.1",
+        "sha256": "b1ac066b8f1cb2978d9cc95e821d89b29bf211635ef21460a2b9fd2215046c94",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.0.1",
+        "sourceSha256": "7a49a56fcc57dcd273d708e45c1ea31fd61df4e92b17fff45dc1fabf3c0ab023"
+      }
     },
     {
       "rank": 2,
       "name": "HID",
       "status": "installable-not-packed",
-      "version": "1.0",
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: HID: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "HID: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 3,
       "name": "SoftwareSerial",
       "status": "packed",
-      "version": "1.0.0",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "c58ed03bdf8902c3d46b534a2004157eeb52791014d59f615a6a39d6808d60d4",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "SoftwareSerial@1.0.0",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/softwareserial/1.0.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/softwareserial/1.0.0/3b7dd4e9/pack.tar.br",
-        "sha256": "7f0e4d65e5882638f3dde6e5f2741fc63f921f9c493337e4b1ba79f30e27ded0",
         "bytes": 6160,
-        "version": "1.0.0",
+        "sha256": "7f0e4d65e5882638f3dde6e5f2741fc63f921f9c493337e4b1ba79f30e27ded0",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.0.0",
+        "sourceSha256": "ffb3b9049f01959dcfa81c77bb7955044d19d85639154ab1250e7fce69c34d00"
+      }
     },
     {
       "rank": 4,
       "name": "SPI",
       "status": "packed",
-      "version": "1.1.0",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "827c19c49c3eab1d165c1d20b5f3db73f841a5409134cc8b728111fe4fcfb284",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "SPI@1.1.0",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/spi/1.1.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/spi/1.1.0/3b7dd4e9/pack.tar.br",
-        "sha256": "b02fdf681d5061a9c5fc64052ec80aa368c3e847354d991e0cf7d3d68bd301d3",
         "bytes": 6783,
-        "version": "1.1.0",
+        "sha256": "b02fdf681d5061a9c5fc64052ec80aa368c3e847354d991e0cf7d3d68bd301d3",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.1.0",
+        "sourceSha256": "be28494a9b2a833907859cbddbe91244b055dce04f9697fb81b050511b2b6851"
+      }
     },
     {
       "rank": 5,
       "name": "Wire",
       "status": "packed",
-      "version": "1.0.0",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "bb057e9bd2928c198e375a90d11e59aaa1773aacc218fae2ccf8c2d784720621",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "Wire@1.0.0",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/wire/1.0.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/wire/1.0.0/3b7dd4e9/pack.tar.br",
-        "sha256": "870392564bf3ffe1a766895315bb6cd2804af467e2a297e6e4d9de53d938583d",
         "bytes": 10648,
-        "version": "1.0.0",
+        "sha256": "870392564bf3ffe1a766895315bb6cd2804af467e2a297e6e4d9de53d938583d",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.0.0",
+        "sourceSha256": "4074d9880a8dd1c850b1094fc23856c45cd257e7bf02d467cd7bf2e4e8909180"
+      }
     },
     {
       "rank": 6,
       "name": "Servo",
       "status": "packed",
-      "version": "1.1.2",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "d0aa1b9b64e9babee7f56d541776eec07d2f32d612709b19854ec938597f8117",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "Servo@1.1.2",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/servo/1.1.2/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/servo/1.1.2/3b7dd4e9/pack.tar.br",
-        "sha256": "1600a5322a7debbc48ce102eafc02e407c01a9e59f05cb103c2b0adec7967bfe",
         "bytes": 5388,
-        "version": "1.1.2",
+        "sha256": "1600a5322a7debbc48ce102eafc02e407c01a9e59f05cb103c2b0adec7967bfe",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.1.2",
+        "sourceSha256": "603dc2b77da5616e39c1d1327eaaa4bfaa32adbb9a5d93720fb145748ecffc0d"
+      }
     },
     {
       "rank": 7,
       "name": "LiquidCrystal",
       "status": "packed",
-      "version": "1.0.7",
-      "sourceKind": "arduino-cli@1.0.7",
-      "sourceSha256": "f7b14c42afbbdcfbe66073e6ef1e4cbaa03f5d11f52f9ab91c916b6ccac38434",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "LiquidCrystal-1.0.7.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.7, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/liquidcrystal/1.0.7/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/liquidcrystal/1.0.7/3b7dd4e9/pack.tar.br",
-        "sha256": "d1592bbbb315705702b2bf414185bc948ceeb6cb178e4cf78187f19e07b14f42",
         "bytes": 4761,
-        "version": "1.0.7",
+        "sha256": "d1592bbbb315705702b2bf414185bc948ceeb6cb178e4cf78187f19e07b14f42",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.7, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.0.7",
+        "sourceSha256": "ca7ba202ad3b0c7d597edfed656e8290375578a1e79465494c525da3a93fbac7"
+      }
     },
     {
       "rank": 8,
       "name": "Stepper",
       "status": "packed",
-      "version": "1.1.3",
-      "sourceKind": "arduino-cli@1.1.3",
-      "sourceSha256": "85e91305a7c2a853ce9201d8261f150241be8c840d05a9adaff78412dcf66f7e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Stepper-1.1.3.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/stepper/1.1.3/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/stepper/1.1.3/3b7dd4e9/pack.tar.br",
-        "sha256": "89fdb45264c6135a26019211fb1b885c78799a3187b6253ef3e16333d8dc49e6",
         "bytes": 3914,
-        "version": "1.1.3",
+        "sha256": "89fdb45264c6135a26019211fb1b885c78799a3187b6253ef3e16333d8dc49e6",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.1.3",
+        "sourceSha256": "8e71d6f5bb9a39701f85ad8244ff885eac1eae23a2cae966d3bd811bf8163dec"
+      }
     },
     {
       "rank": 9,
       "name": "SD",
       "status": "packed",
-      "version": "1.3.0",
-      "sourceKind": "arduino-cli@1.3.0",
-      "sourceSha256": "94b030f2ef4b55658e8505dc3043946878e6dc7644cbdcbf2b51bdea8bebff32",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SD-1.3.0.zip",
+      "reason": "Real library pack: 5 GCC object(s), 8 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/sd/1.3.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/sd/1.3.0/3b7dd4e9/pack.tar.br",
-        "sha256": "7d4d2494b7539b2c4583fddb131f2c098370bcdee688d402b1d93a5d81c739a2",
         "bytes": 42017,
-        "version": "1.3.0",
+        "sha256": "7d4d2494b7539b2c4583fddb131f2c098370bcdee688d402b1d93a5d81c739a2",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 5,
-        "headers": 8,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 5 GCC object(s), 8 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.3.0",
+        "sourceSha256": "fbc1c83cd29261737550d0e216b2c517ef9156679051016e752da438d0b23440"
+      }
     },
     {
       "rank": 10,
@@ -484,1823 +361,1102 @@
       "status": "installable-not-packed",
       "version": "3.9.0",
       "sourceKind": "arduino-cli@3.9.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed/pinned library exists but no real pack: all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "failure": {
         "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+        "message": "all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
       }
     },
     {
       "rank": 11,
       "name": "Adafruit NeoPixel",
       "status": "packed",
-      "version": "1.15.5",
-      "sourceKind": "arduino-cli@1.15.5",
-      "sourceSha256": "3d767caa011ab3078df7fe3c3e0456359ce2bc309eba343932690a2c1612fd16",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_NeoPixel-1.15.5.zip",
+      "reason": "Real library pack: 6 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.15.5, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitneopixel/1.15.5/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitneopixel/1.15.5/3b7dd4e9/pack.tar.br",
-        "sha256": "1b609f008a70e889ce92bcb9cc7c3bea1ea7d80938d90bc59e186641f225e916",
         "bytes": 13097,
-        "version": "1.15.5",
+        "sha256": "1b609f008a70e889ce92bcb9cc7c3bea1ea7d80938d90bc59e186641f225e916",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 6,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.15.5, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.15.5",
+        "sourceSha256": "8e54e2dac192bbf6fc2cc9307f67aba9f9149756de770f2e8b5910df2741b1d3"
+      }
     },
     {
       "rank": 12,
       "name": "Adafruit GFX Library",
       "status": "packed",
-      "version": "1.12.6",
-      "sourceKind": "arduino-cli@1.12.6",
-      "sourceSha256": "7d4dc7a7522716d2c88a3b1b9b13521d33cfeeae9ebffa42c2dba0559696a997",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_GFX_Library-1.12.6.zip",
+      "reason": "Real library pack: 4 GCC object(s), 57 verbatim header(s); installed arduino-cli@1.12.6, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitgfxlibrary/1.12.6/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitgfxlibrary/1.12.6/3b7dd4e9/pack.tar.br",
-        "sha256": "4c9c1686cd377d0c0ca08ca1c1551a2b081077296434618204aa8e4dc275bd74",
         "bytes": 201884,
-        "version": "1.12.6",
+        "sha256": "4c9c1686cd377d0c0ca08ca1c1551a2b081077296434618204aa8e4dc275bd74",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 4,
-        "headers": 57,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 4 GCC object(s), 57 verbatim header(s); installed arduino-cli@1.12.6, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.12.6",
+        "sourceSha256": "d2848ba9c579d44078e5dce72345221c07565752a79ba55e281286e570525246"
+      }
     },
     {
       "rank": 13,
       "name": "Adafruit SSD1306",
       "status": "packed",
-      "version": "2.5.17",
-      "sourceKind": "arduino-cli@2.5.17",
-      "sourceSha256": "9b8a9c29a16576d66bce16ed9f6a731632fecbb477171f38a6bc033fda15dd06",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_SSD1306-2.5.17.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@2.5.17, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitssd1306/2.5.17/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitssd1306/2.5.17/3b7dd4e9/pack.tar.br",
-        "sha256": "3eeaa2acd8d3a955297b0086647504c63aa0bc7bede0073c553c10f38a43057d",
         "bytes": 10800,
-        "version": "2.5.17",
+        "sha256": "3eeaa2acd8d3a955297b0086647504c63aa0bc7bede0073c553c10f38a43057d",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@2.5.17, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.5.17",
+        "sourceSha256": "cc8ac54161c7c9902ca1d0090b84245045d5908c70a5f07cf2e7f9927a576cab"
+      }
     },
     {
       "rank": 14,
       "name": "Adafruit BusIO",
       "status": "packed",
-      "version": "1.17.4",
-      "sourceKind": "arduino-cli@1.17.4",
-      "sourceSha256": "c7bab1b6c6eee64b50964c8e149b795719a01f1d9dfcdcef170b35daa696349b",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BusIO-1.17.4.zip",
+      "reason": "Real library pack: 4 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.17.4, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitbusio/1.17.4/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitbusio/1.17.4/3b7dd4e9/pack.tar.br",
-        "sha256": "56a4aedac2c942299b41b3b1c04dcdabe0884020b4977f95399480633f42a4cb",
         "bytes": 10182,
-        "version": "1.17.4",
+        "sha256": "56a4aedac2c942299b41b3b1c04dcdabe0884020b4977f95399480633f42a4cb",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 4,
-        "headers": 5,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 4 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.17.4, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.17.4",
+        "sourceSha256": "a08ba390ee6e36fed78149484d81663c4b56ecfac156d430c13217d0d6217501"
+      }
     },
     {
       "rank": 15,
       "name": "Adafruit Unified Sensor",
       "status": "packed",
-      "version": "1.1.15",
-      "sourceKind": "arduino-cli@1.1.15",
-      "sourceSha256": "d64cdec0b817535f568fc3b8b8d44e7e097749f5ab8040aea573f412a3cbaec6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_Unified_Sensor-1.1.15.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.15, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitunifiedsensor/1.1.15/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitunifiedsensor/1.1.15/3b7dd4e9/pack.tar.br",
-        "sha256": "20e5ca966379ebb5a19a91ab77cf9f46c6e28eda792b6a403585c70ad335ef0e",
         "bytes": 8218,
-        "version": "1.1.15",
+        "sha256": "20e5ca966379ebb5a19a91ab77cf9f46c6e28eda792b6a403585c70ad335ef0e",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.15, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.1.15",
+        "sourceSha256": "6195102bab0a9bf0573cdfc3338dfcfde387117cc0021eaf90fc33613ca6b81c"
+      }
     },
     {
       "rank": 16,
       "name": "DHT sensor library",
       "status": "packed",
-      "version": "1.4.7",
-      "sourceKind": "arduino-cli@1.4.7",
-      "sourceSha256": "5c5d3881b49840c7be98cc0848a48930bbac364fadc7edb7965fe98f9bb1463f",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "DHT_sensor_library-1.4.7.zip",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/dhtsensorlibrary/1.4.7/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/dhtsensorlibrary/1.4.7/3b7dd4e9/pack.tar.br",
-        "sha256": "0d727ea9298974d67395dc6fdb637f74e5a09bb8dcc0763eb45b9e1676646de8",
         "bytes": 7455,
-        "version": "1.4.7",
+        "sha256": "0d727ea9298974d67395dc6fdb637f74e5a09bb8dcc0763eb45b9e1676646de8",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.4.7",
+        "sourceSha256": "0650ae990c778bd6eb28d6219a622cffed18c1000240aa496442ec3c92324ae3"
+      }
     },
     {
       "rank": 17,
       "name": "ArduinoJson",
-      "status": "installable-not-packed",
+      "status": "packed",
       "version": "7.4.3",
       "sourceKind": "arduino-cli@7.4.3",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: -compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header Configuration.hpp: -compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "sourceSha256": "cd8d2f7e4f06eb7e215beecb0de5326a82d047a994e84246572ad73ddc52746f",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "ArduinoJson-7.4.3.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/arduinojson/7.4.3/3b7dd4e9/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/arduinojson/7.4.3/3b7dd4e9/pack.tar.br",
+        "sha256": "8139e039f0ec8255cd812a0d00746cc99559672042a4dd1765709b228d515f92",
+        "bytes": 52576,
+        "version": "7.4.3",
+        "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
+        "objects": 0,
+        "headers": 141,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
     },
     {
       "rank": 18,
       "name": "PubSubClient",
       "status": "packed",
-      "version": "2.8",
-      "sourceKind": "arduino-cli@2.8",
-      "sourceSha256": "88d7b1fdf1ea53d26bd252ef1a9c77afdfdf4a04e8c9fd83d31340eb4e0680a4",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "PubSubClient@2.8",
+      "reason": "Real library pack: 1 GCC object(s), 10 verbatim header(s); installed arduino-cli@2.8, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/pubsubclient/2.8/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/pubsubclient/2.8/3b7dd4e9/pack.tar.br",
-        "sha256": "74ee478d99c2106091d1511d1ec43c4d2858000d49aa6fbd290b006b244a2f0f",
         "bytes": 10908,
-        "version": "2.8",
+        "sha256": "74ee478d99c2106091d1511d1ec43c4d2858000d49aa6fbd290b006b244a2f0f",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 10,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 10 verbatim header(s); installed arduino-cli@2.8, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.8",
+        "sourceSha256": "64c6d8702bccf77b00602886bec8b3f1c29c0a2ff52e5175ca1a003c61fbb9cf"
+      }
     },
     {
       "rank": 19,
       "name": "IRremote",
       "status": "packed",
-      "version": "4.7.1",
-      "sourceKind": "arduino-cli@4.7.1",
-      "sourceSha256": "33d7630e883cc60088b8d81f4fd1129b72bf14894edd56ec3ddbed998b3d4ce1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "IRremote-4.7.1.zip",
+      "reason": "Real library pack: 0 GCC object(s), 39 verbatim header(s); installed arduino-cli@4.7.1, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/irremote/4.7.1/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/irremote/4.7.1/3b7dd4e9/pack.tar.br",
-        "sha256": "ac31a940ecb90b7761234327c18599a46f9eddfcba1b9d1147fe8daa6a247d15",
         "bytes": 110260,
-        "version": "4.7.1",
+        "sha256": "ac31a940ecb90b7761234327c18599a46f9eddfcba1b9d1147fe8daa6a247d15",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 0,
-        "headers": 39,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 39 verbatim header(s); installed arduino-cli@4.7.1, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "4.7.1",
+        "sourceSha256": "88a62a438472c22fd55c9c5a4706e4b26e92c49dd0ad5baa7118558f7a765447"
+      }
     },
     {
       "rank": 20,
       "name": "U8glib",
       "status": "installable-not-packed",
-      "version": "1.19.1",
-      "sourceKind": "arduino-cli@1.19.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 21,
       "name": "U8g2",
       "status": "packed",
-      "version": "2.36.19",
-      "sourceKind": "arduino-cli@2.36.19",
-      "sourceSha256": "c9de6e5a5aa2e2884d3296c6a86be4bc2770e27b11d4302ab5134273ccb6a670",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "U8g2-2.36.19.zip",
+      "reason": "Real library pack: 134 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.36.19, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/u8g2/2.36.19/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/u8g2/2.36.19/3b7dd4e9/pack.tar.br",
-        "sha256": "883124cdec7d43ac1fdee501255dfcd64535364b85e92e3d80a4c1b38adf1605",
         "bytes": 6530794,
-        "version": "2.36.19",
+        "sha256": "883124cdec7d43ac1fdee501255dfcd64535364b85e92e3d80a4c1b38adf1605",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 134,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 134 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.36.19, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.36.19",
+        "sourceSha256": "5f6fc1cd069b6f806d113c04d0b30e86e51deed509bdb6583150f616fe496b37"
+      }
     },
     {
       "rank": 22,
       "name": "NeoPixelBus by Makuna",
       "status": "packed",
-      "version": "2.8.4",
-      "sourceKind": "arduino-cli@2.8.4",
-      "sourceSha256": "35d341c0e49cbf0fabb23feeeaca390ede647b2e1ac7887cf19fcaf994dda005",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "NeoPixelBus_by_Makuna-2.8.4.zip",
+      "reason": "Real library pack: 26 GCC object(s), 132 verbatim header(s); installed arduino-cli@2.8.4, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/neopixelbusbymakuna/2.8.4/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/neopixelbusbymakuna/2.8.4/3b7dd4e9/pack.tar.br",
-        "sha256": "81b5479c44a39714463bdddc31959e6b64aa3a0b7e99b56a3acdea71b5578689",
         "bytes": 103575,
-        "version": "2.8.4",
+        "sha256": "81b5479c44a39714463bdddc31959e6b64aa3a0b7e99b56a3acdea71b5578689",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 26,
-        "headers": 132,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 26 GCC object(s), 132 verbatim header(s); installed arduino-cli@2.8.4, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.8.4",
+        "sourceSha256": "ca5841c6128cd75e574f7e89c72117622e9d83b843872aebf529fc1381a5a859"
+      }
     },
     {
       "rank": 23,
       "name": "Adafruit BME280 Library",
       "status": "packed",
-      "version": "2.3.0",
-      "sourceKind": "arduino-cli@2.3.0",
-      "sourceSha256": "5aa74162cd944abb85143d2e9daa18b6dbe64f167f54c95d4e9e4f283573cfe5",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BME280_Library-2.3.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitbme280library/2.3.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitbme280library/2.3.0/3b7dd4e9/pack.tar.br",
-        "sha256": "aa3b26df75a59fa357a959ff99405f1074905e552f87c5be6ad7f43a25dc7ba0",
         "bytes": 8557,
-        "version": "2.3.0",
+        "sha256": "aa3b26df75a59fa357a959ff99405f1074905e552f87c5be6ad7f43a25dc7ba0",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.3.0",
+        "sourceSha256": "6d2317fb517e23603f7354af2085a53fc500816c5a9ed01f79503e044f18f965"
+      }
     },
     {
       "rank": 24,
       "name": "Adafruit BMP280 Library",
       "status": "packed",
-      "version": "3.0.0",
-      "sourceKind": "arduino-cli@3.0.0",
-      "sourceSha256": "415531a76ae32f65290e23cf41b21360244259e953838dd7c4d5ff571283e02e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BMP280_Library-3.0.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitbmp280library/3.0.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitbmp280library/3.0.0/3b7dd4e9/pack.tar.br",
-        "sha256": "2611607acd6a768992d39a14f46f5fdec73de5cc9b4305661b9d83d0d6cd8134",
         "bytes": 7539,
-        "version": "3.0.0",
+        "sha256": "2611607acd6a768992d39a14f46f5fdec73de5cc9b4305661b9d83d0d6cd8134",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "3.0.0",
+        "sourceSha256": "2581c1d9a343a6ade1cc7a43cf6f42dc8019c4b760afe16c4cacdcc4354b6c4f"
+      }
     },
     {
       "rank": 25,
       "name": "Adafruit SHT31 Library",
       "status": "packed",
-      "version": "2.2.2",
-      "sourceKind": "arduino-cli@2.2.2",
-      "sourceSha256": "3b5aad3dabb11d5738d363e41abfc396362305c9dad389e256fee062b2ce4af3",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_SHT31_Library-2.2.2.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitsht31library/2.2.2/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitsht31library/2.2.2/3b7dd4e9/pack.tar.br",
-        "sha256": "25564bfc0926cb0f6f0e462100f9ce2da179c64882ac93591a306322d999df11",
         "bytes": 4283,
-        "version": "2.2.2",
+        "sha256": "25564bfc0926cb0f6f0e462100f9ce2da179c64882ac93591a306322d999df11",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.2.2",
+        "sourceSha256": "839227739956e31eb87fb8ffeb098e4810559bdb22ad1f11e928f33ac873d498"
+      }
     },
     {
       "rank": 26,
       "name": "Adafruit MCP9808 Library",
       "status": "packed",
-      "version": "2.0.2",
-      "sourceKind": "arduino-cli@2.0.2",
-      "sourceSha256": "683d53eb28653ecb97b7a67a5941063fd526bfdafd63159b97d9c35fdf2a9d42",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_MCP9808_Library-2.0.2.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitmcp9808library/2.0.2/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitmcp9808library/2.0.2/3b7dd4e9/pack.tar.br",
-        "sha256": "07d926effa56b4641d18576fb9cd51405f0bb4b9193174ddfd649f66f9cf113a",
         "bytes": 4870,
-        "version": "2.0.2",
+        "sha256": "07d926effa56b4641d18576fb9cd51405f0bb4b9193174ddfd649f66f9cf113a",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.0.2",
+        "sourceSha256": "fc8bad3860f3257cf18c2c35f6042efaff0f06264937da5528e90cb823b58897"
+      }
     },
     {
       "rank": 27,
       "name": "Adafruit ADS1X15",
       "status": "packed",
-      "version": "2.6.2",
-      "sourceKind": "arduino-cli@2.6.2",
-      "sourceSha256": "a7c0e3c936a98847034ce7e720cab964b6ca651dfd761a62b6d7b55374d9bacb",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_ADS1X15-2.6.2.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitads1x15/2.6.2/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitads1x15/2.6.2/3b7dd4e9/pack.tar.br",
-        "sha256": "d115bd996cbe42e099d323ba0eca4e5eac7a7939f0b84f0928a62398479e71b0",
         "bytes": 5468,
-        "version": "2.6.2",
+        "sha256": "d115bd996cbe42e099d323ba0eca4e5eac7a7939f0b84f0928a62398479e71b0",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.6.2",
+        "sourceSha256": "429b70d9e825f8b331e748ebb28b7e5787035255c78bd16f6903a0147e845dc5"
+      }
     },
     {
       "rank": 28,
       "name": "Adafruit Motor Shield V2",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 29,
       "name": "Adafruit Wave Shield",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Wave Shield: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit Wave Shield: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 30,
       "name": "CapacitiveSensor",
       "status": "installable-not-packed",
-      "version": "0.5.1",
-      "sourceKind": "arduino-cli@0.5.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 31,
       "name": "TimerOne",
       "status": "installable-not-packed",
-      "version": "1.1.1",
-      "sourceKind": "arduino-cli@1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-genwb-generic-wb55ceux/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: mpiler/scratch/sketches/stm32-genwb-generic-wb55ceux/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 32,
       "name": "TimerThree",
       "status": "installable-not-packed",
-      "version": "1.1",
-      "sourceKind": "arduino-cli@1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: er/scratch/sketches/stm32-genwb-generic-wb55ceux/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: er/scratch/sketches/stm32-genwb-generic-wb55ceux/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 33,
       "name": "EnableInterrupt",
       "status": "installable-not-packed",
-      "version": "1.1.0",
-      "sourceKind": "arduino-cli@1.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: ic-wb55ceux/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: ic-wb55ceux/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 34,
       "name": "NewPing",
       "status": "packed",
-      "version": "1.9.7",
-      "sourceKind": "arduino-cli@1.9.7",
-      "sourceSha256": "7f4c4ef7f39a1ce8a6bf05580717712fc3e669ee5b0c343479569d5e2e374564",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "NewPing-1.9.7.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.9.7, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/newping/1.9.7/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/newping/1.9.7/3b7dd4e9/pack.tar.br",
-        "sha256": "36583a2751eab3adfc3177adb3d574c426ab9379a6521e06a3687236e7881695",
         "bytes": 7237,
-        "version": "1.9.7",
+        "sha256": "36583a2751eab3adfc3177adb3d574c426ab9379a6521e06a3687236e7881695",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.9.7, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.9.7",
+        "sourceSha256": "8afc16c629ec205888a0f5c4bbc0c3d54e9c54d8bbc1786d1b792091e8766ec0"
+      }
     },
     {
       "rank": 35,
       "name": "OneWire",
       "status": "packed",
-      "version": "2.3.8",
-      "sourceKind": "arduino-cli@2.3.8",
-      "sourceSha256": "dd76d1480a2f4c94348e8c8307ea74206d2936d9c80c73be67783fd200f2be17",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "OneWire-2.3.8.zip",
+      "reason": "Real library pack: 1 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.3.8, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/onewire/2.3.8/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/onewire/2.3.8/3b7dd4e9/pack.tar.br",
-        "sha256": "9f78eecc285c8a572af20fafd5f5cc1728984b4e83e71a2427400f07d07bf1b4",
         "bytes": 9336,
-        "version": "2.3.8",
+        "sha256": "9f78eecc285c8a572af20fafd5f5cc1728984b4e83e71a2427400f07d07bf1b4",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 3,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.3.8, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.3.8",
+        "sourceSha256": "9b1f0db20200e428226851ad9d52b922d4b5196aac881b5f6ce77251e56cbbad"
+      }
     },
     {
       "rank": 36,
       "name": "DallasTemperature",
       "status": "packed",
-      "version": "4.0.6",
-      "sourceKind": "arduino-cli@4.0.6",
-      "sourceSha256": "fb90dffd2bbd10b8eb5943968e8300ada5e4af17793b0f80c10359702d9de4e4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "DallasTemperature-4.0.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@4.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/dallastemperature/4.0.6/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/dallastemperature/4.0.6/3b7dd4e9/pack.tar.br",
-        "sha256": "4ac8cde57749b7f2d2aac7b04639ff57aa55cb2fb2de3952a71b2c9240908d2e",
         "bytes": 8121,
-        "version": "4.0.6",
+        "sha256": "4ac8cde57749b7f2d2aac7b04639ff57aa55cb2fb2de3952a71b2c9240908d2e",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@4.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "4.0.6",
+        "sourceSha256": "888584a145629c090dbfc1e360de1bb00944e7a37149aea09f469910c37a266a"
+      }
     },
     {
       "rank": 37,
       "name": "RTClib",
       "status": "packed",
-      "version": "2.1.4",
-      "sourceKind": "arduino-cli@2.1.4",
-      "sourceSha256": "8dc4bbf8f25e12353533778f13295e9fe12ed6a92d66a8e8c062b24d83fe70dd",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "RTClib-2.1.4.zip",
+      "reason": "Real library pack: 7 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.4, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/rtclib/2.1.4/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/rtclib/2.1.4/3b7dd4e9/pack.tar.br",
-        "sha256": "ad1fb5e27fea78736e7bbe5de0ca389d0e130ede0aa9d42cf4d2de7c6223996b",
         "bytes": 13764,
-        "version": "2.1.4",
+        "sha256": "ad1fb5e27fea78736e7bbe5de0ca389d0e130ede0aa9d42cf4d2de7c6223996b",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 7,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.4, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.1.4",
+        "sourceSha256": "7e41b188246782387181ee61105a94fee91b31034650d192e09ebd843955f956"
+      }
     },
     {
       "rank": 38,
       "name": "Time",
       "status": "packed",
-      "version": "1.6.1",
-      "sourceKind": "arduino-cli@1.6.1",
-      "sourceSha256": "09db5897c234f5726523fb45a11e9b6b76e56940dcc0adbbcd32a9490fa09834",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Time-1.6.1.zip",
+      "reason": "Real library pack: 2 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.1, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/time/1.6.1/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/time/1.6.1/3b7dd4e9/pack.tar.br",
-        "sha256": "0cff3d18ae9cdf7327c48668510d3e80875a72458f035780424ec872ba78f831",
         "bytes": 6956,
-        "version": "1.6.1",
+        "sha256": "0cff3d18ae9cdf7327c48668510d3e80875a72458f035780424ec872ba78f831",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 2,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.1, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.6.1",
+        "sourceSha256": "f94f58527b6521ee7e4c5dd60ae678db273f239d56151c084e79da3f9d853c3a"
+      }
     },
     {
       "rank": 39,
       "name": "ArduinoHttpClient",
       "status": "packed",
-      "version": "0.6.2",
-      "sourceKind": "arduino-cli@0.6.2",
-      "sourceSha256": "4e1f20d155ac1d4f71a324c0a4aa291c69e98ad7dbfaba7fcbccfd7493458954",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoHttpClient-0.6.2.zip",
+      "reason": "Real library pack: 5 GCC object(s), 7 verbatim header(s); installed arduino-cli@0.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/arduinohttpclient/0.6.2/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/arduinohttpclient/0.6.2/3b7dd4e9/pack.tar.br",
-        "sha256": "13a36e0af145d3b29fd9f6afd7593e39df0a27a9ce2e4134eaf85c8f3c0dae33",
         "bytes": 21323,
-        "version": "0.6.2",
+        "sha256": "13a36e0af145d3b29fd9f6afd7593e39df0a27a9ce2e4134eaf85c8f3c0dae33",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 5,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 5 GCC object(s), 7 verbatim header(s); installed arduino-cli@0.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "0.6.2",
+        "sourceSha256": "64234a274f9f05118c63d8a6bc5e52d97d9be72b97c5abd1c43b02bb8c45a4d6"
+      }
     },
     {
       "rank": 40,
       "name": "WiFiNINA",
       "status": "installable-not-packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: anish1075/Pictures/wasm-compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.cpp:1147:1: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n 1147 | PinStatus WiFiDrv::digitalRead(uint8_t pin)\n      | ^~~~~~~~~\n      | ITStatus\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: anish1075/Pictures/wasm-compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.cpp:1147:1: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n 1147 | PinStatus WiFiDrv::digitalRead(uint8_t pin)\n      | ^~~~~~~~~\n      | ITStatus\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 41,
       "name": "WiFiEsp",
       "status": "packed",
-      "version": "2.2.2",
-      "sourceKind": "arduino-cli@2.2.2",
-      "sourceSha256": "2e5f01ad857db194de8b57b90a219b1bf7d2852d918493d24ec49d6b762b2be6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WiFiEsp-2.2.2.zip",
+      "reason": "Real library pack: 6 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/wifiesp/2.2.2/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/wifiesp/2.2.2/3b7dd4e9/pack.tar.br",
-        "sha256": "4075ffac1ad94029855a6132fb380df538f3e7f4e8f43bfc2d5c0510262544a8",
         "bytes": 29276,
-        "version": "2.2.2",
+        "sha256": "4075ffac1ad94029855a6132fb380df538f3e7f4e8f43bfc2d5c0510262544a8",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 6,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.2.2",
+        "sourceSha256": "45c62094d803bffdac4c44a8173436fd03b7b1209e2fc07ad1140ff4e6be8482"
+      }
     },
     {
       "rank": 42,
       "name": "Adafruit ILI9341",
       "status": "packed",
-      "version": "1.6.4",
-      "sourceKind": "arduino-cli@1.6.4",
-      "sourceSha256": "7c9d72720f18ff783895294b7938e8e859ea8441fceae3265c50757f042fc738",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_ILI9341-1.6.4.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitili9341/1.6.4/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitili9341/1.6.4/3b7dd4e9/pack.tar.br",
-        "sha256": "cb010bc2e9099f9bd7a4324dd489e9359e9023f97deb0046807a0df330e635cc",
         "bytes": 5194,
-        "version": "1.6.4",
+        "sha256": "cb010bc2e9099f9bd7a4324dd489e9359e9023f97deb0046807a0df330e635cc",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.6.4",
+        "sourceSha256": "daa2a71c11a71515ad78b1c4877e18324545268f945b265f8c4456c833bea4ba"
+      }
     },
     {
       "rank": 43,
       "name": "Adafruit ST7735 and ST7789 Library",
       "status": "packed",
-      "version": "1.11.0",
-      "sourceKind": "arduino-cli@1.11.0",
-      "sourceSha256": "caaccddae871e6a46d8a711b63ad07ffc80344bfcbd3218a24c061e5e0e869ad",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_ST7735_and_ST7789_Library-1.11.0.zip",
+      "reason": "Real library pack: 4 GCC object(s), 4 verbatim header(s); installed arduino-cli@1.11.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitst7735andst7789library/1.11.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitst7735andst7789library/1.11.0/3b7dd4e9/pack.tar.br",
-        "sha256": "0b273359cfea72b33a82d202fce8eeb5d278e76694bec27326ebfbbaab30274d",
         "bytes": 8698,
-        "version": "1.11.0",
+        "sha256": "0b273359cfea72b33a82d202fce8eeb5d278e76694bec27326ebfbbaab30274d",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 4,
-        "headers": 4,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 4 GCC object(s), 4 verbatim header(s); installed arduino-cli@1.11.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.11.0",
+        "sourceSha256": "87a4e27625863363a306f01c5f81501991d370bf0f75db4dfc3bd58a616a9ee9"
+      }
     },
     {
       "rank": 44,
       "name": "Adafruit RGB LCD Shield Library",
       "status": "packed",
-      "version": "1.2.2",
-      "sourceKind": "arduino-cli@1.2.2",
-      "sourceSha256": "a8ce8c9c9e063a66774ba0481b99d0699d71e50ca06c8ef0e0fb4443ef6e82d4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_RGB_LCD_Shield_Library-1.2.2.zip",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitrgblcdshieldlibrary/1.2.2/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitrgblcdshieldlibrary/1.2.2/3b7dd4e9/pack.tar.br",
-        "sha256": "cdd60b5c23de136fce39a40e2e7f53f9d3cc896bcb8858af4ce3ca84a1b3645b",
         "bytes": 8063,
-        "version": "1.2.2",
+        "sha256": "cdd60b5c23de136fce39a40e2e7f53f9d3cc896bcb8858af4ce3ca84a1b3645b",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.2.2",
+        "sourceSha256": "9876c85cbab60f1c5e90d5e3db531aa8c0ef549af8cde320d4e89b038a2ea8cc"
+      }
     },
     {
       "rank": 45,
       "name": "Adafruit PN532 Library",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 46,
       "name": "Adafruit VS1053 Library",
       "status": "packed",
-      "version": "1.4.5",
-      "sourceKind": "arduino-cli@1.4.5",
-      "sourceSha256": "a17b57db53dbd6fe1335690fce4eb1d3b62432052df39ba69a3d42f02877bc5b",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_VS1053_Library-1.4.5.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitvs1053library/1.4.5/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitvs1053library/1.4.5/3b7dd4e9/pack.tar.br",
-        "sha256": "d5a5b01ea9d0761eedf17f6edd4c582d57106e9f39f8d2ea531eb11508593dec",
         "bytes": 9720,
-        "version": "1.4.5",
+        "sha256": "d5a5b01ea9d0761eedf17f6edd4c582d57106e9f39f8d2ea531eb11508593dec",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.4.5",
+        "sourceSha256": "08c10a0410b671897499b76f9e4610323b0d19eb640664a869f69e15c5686561"
+      }
     },
     {
       "rank": 47,
       "name": "SparkFun BME280",
       "status": "packed",
-      "version": "2.0.11",
-      "sourceKind": "arduino-cli@2.0.11",
-      "sourceSha256": "c46ab286756c5f0b371112e82326a877343aac51ab93a2c2b246006bb2f113b1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SparkFun_BME280-2.0.11.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.11, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/sparkfunbme280/2.0.11/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/sparkfunbme280/2.0.11/3b7dd4e9/pack.tar.br",
-        "sha256": "587610310db2827369de0edc0cd81843db05cbd1006671de8ff6c3f005c5e0c6",
         "bytes": 8302,
-        "version": "2.0.11",
+        "sha256": "587610310db2827369de0edc0cd81843db05cbd1006671de8ff6c3f005c5e0c6",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.11, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.0.11",
+        "sourceSha256": "73f14832fd7de647154ce85baa1ea522c06f42acb7de6fee2affc7c05e773562"
+      }
     },
     {
       "rank": 48,
       "name": "Sensirion SHT31",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Sensirion SHT31: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 49,
       "name": "Arduino Modbus",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Arduino Modbus: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 50,
       "name": "Arduino MQTT",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Arduino MQTT: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 51,
       "name": "WiFi",
       "status": "packed",
-      "version": "1.2.7",
-      "sourceKind": "arduino-cli@1.2.7",
-      "sourceSha256": "7364d34b37fe5e7e9343c18380a8fec288b3b8ba7115f49a7fe18c5b5cd94889",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WiFi-1.2.7.zip",
+      "reason": "Real library pack: 7 GCC object(s), 159 verbatim header(s); installed arduino-cli@1.2.7, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/wifi/1.2.7/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/wifi/1.2.7/3b7dd4e9/pack.tar.br",
-        "sha256": "c2ca244ae0c0100fa268fe1da16634e9c4f3ef9a4b52010722d1618682880ddd",
         "bytes": 250508,
-        "version": "1.2.7",
+        "sha256": "c2ca244ae0c0100fa268fe1da16634e9c4f3ef9a4b52010722d1618682880ddd",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 7,
-        "headers": 159,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 159 verbatim header(s); installed arduino-cli@1.2.7, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.2.7",
+        "sourceSha256": "681091504f767f09184462519d3285cb8e9dd3e0ca725e8300e052cea9c9414d"
+      }
     },
     {
       "rank": 52,
       "name": "Ethernet",
       "status": "packed",
-      "version": "2.0.2",
-      "sourceKind": "arduino-cli@2.0.2",
-      "sourceSha256": "e8688e417039c79d547d005f4deecbdaffde965823cfa79f64a18d67df1112d6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Ethernet-2.0.2.zip",
+      "reason": "Real library pack: 8 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/ethernet/2.0.2/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/ethernet/2.0.2/3b7dd4e9/pack.tar.br",
-        "sha256": "452cfae4a75b081d749c3c976722a9385c653b839bf941fc68357247644b9f44",
         "bytes": 25291,
-        "version": "2.0.2",
+        "sha256": "452cfae4a75b081d749c3c976722a9385c653b839bf941fc68357247644b9f44",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 8,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 8 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.0.2",
+        "sourceSha256": "4c2cba7709b4fd60dd213b3bc18259732ff8f217841e5e095e3c7c9bf22d2235"
+      }
     },
     {
       "rank": 53,
       "name": "ArduinoBLE",
       "status": "installable-not-packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 54,
       "name": "ArduinoMqttClient",
       "status": "packed",
-      "version": "0.1.8",
-      "sourceKind": "arduino-cli@0.1.8",
-      "sourceSha256": "97a19eab1ecb74bcdd6311cd5873dd15d265bd4f5f8a4a45fa0ac0871847c936",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoMqttClient-0.1.8.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@0.1.8, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/arduinomqttclient/0.1.8/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/arduinomqttclient/0.1.8/3b7dd4e9/pack.tar.br",
-        "sha256": "8f99cc5be1d46f6cca9cb9aab2cf4475bd0a3b899b29f5662b12bcf85ea76be5",
         "bytes": 16257,
-        "version": "0.1.8",
+        "sha256": "8f99cc5be1d46f6cca9cb9aab2cf4475bd0a3b899b29f5662b12bcf85ea76be5",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@0.1.8, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "0.1.8",
+        "sourceSha256": "4dd979be5225e2500c7ca2b6a61e49b8cc931eed8f6c985bb2fc770a626dc24a"
+      }
     },
     {
       "rank": 55,
       "name": "WiFi101",
       "status": "installable-not-packed",
-      "version": "0.16.1",
-      "sourceKind": "arduino-cli@0.16.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: no objects from library for header WiFiServer.h"
-      }
+      "pack": null
     },
     {
       "rank": 56,
       "name": "WiFiManager",
       "status": "packed",
-      "version": "2.0.17",
-      "sourceKind": "arduino-cli@2.0.17",
-      "sourceSha256": "88b64b7dd123f30b2e7fec0f96f260abd354507dff347c038b2abfd929ba35e1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WiFiManager-2.0.17.zip",
+      "reason": "Real library pack: 1 GCC object(s), 6 verbatim header(s); installed arduino-cli@2.0.17, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/wifimanager/2.0.17/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/wifimanager/2.0.17/3b7dd4e9/pack.tar.br",
-        "sha256": "b4f2b398d904b3d08c2e3df5a669628c5fe6ed6bc2fc6829516fed38f763cf13",
         "bytes": 19819,
-        "version": "2.0.17",
+        "sha256": "b4f2b398d904b3d08c2e3df5a669628c5fe6ed6bc2fc6829516fed38f763cf13",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 6,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 6 verbatim header(s); installed arduino-cli@2.0.17, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.0.17",
+        "sourceSha256": "995b73bc2e29d9ed8caedfdc90c69dee356c13a452a147cd95fefd9800bb93c9"
+      }
     },
     {
       "rank": 57,
       "name": "GSM",
       "status": "installable-not-packed",
-      "version": "1.0.6",
-      "sourceKind": "arduino-cli@1.0.6",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 58,
       "name": "TinyGSM",
       "status": "packed",
-      "version": "0.13.0-rc.1",
-      "sourceKind": "arduino-cli@0.13.0-rc.1",
-      "sourceSha256": "a63fb33661edc1e9e9de93f96707d6d46cec1534f03e99075f2a1912ec95e94d",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TinyGSM-0.13.0-rc.1.zip",
+      "reason": "Real library pack: 0 GCC object(s), 30 verbatim header(s); installed arduino-cli@0.13.0-rc.1, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/tinygsm/0.13.0-rc.1/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/tinygsm/0.13.0-rc.1/3b7dd4e9/pack.tar.br",
-        "sha256": "457b6819453df4e1f6d140aedc579234fc8a191705cedbc24c77c8214f041539",
         "bytes": 92996,
-        "version": "0.13.0-rc.1",
+        "sha256": "457b6819453df4e1f6d140aedc579234fc8a191705cedbc24c77c8214f041539",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 0,
-        "headers": 30,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 30 verbatim header(s); installed arduino-cli@0.13.0-rc.1, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "0.13.0-rc.1",
+        "sourceSha256": "3022fd2e7c19c0abae8d7a582a3044bf816dac50172ae7dc8d94e5f377637246"
+      }
     },
     {
       "rank": 59,
       "name": "ArduinoIoTCloud",
       "status": "installable-not-packed",
-      "version": "2.10.0",
-      "sourceKind": "arduino-cli@2.10.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 60,
       "name": "ArduinoECCX08",
       "status": "packed",
-      "version": "1.4.1",
-      "sourceKind": "arduino-cli@1.4.1",
-      "sourceSha256": "c1f9067fd0ef154534fc15471db7787753f9f87d6ff24e574a90ce66d41b03a8",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoECCX08-1.4.1.zip",
+      "reason": "Real library pack: 7 GCC object(s), 10 verbatim header(s); installed arduino-cli@1.4.1, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/arduinoeccx08/1.4.1/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/arduinoeccx08/1.4.1/3b7dd4e9/pack.tar.br",
-        "sha256": "72f5ccc44a9e42f5c7db06a70c122705bb9602444f037702ced3c0d3c9b131e5",
         "bytes": 26563,
-        "version": "1.4.1",
+        "sha256": "72f5ccc44a9e42f5c7db06a70c122705bb9602444f037702ced3c0d3c9b131e5",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 7,
-        "headers": 10,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 10 verbatim header(s); installed arduino-cli@1.4.1, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.4.1",
+        "sourceSha256": "01527f10195f5a7a1829af265dcfa01ba1d675221c249410ff394caf57ed69b3"
+      }
     },
     {
       "rank": 61,
       "name": "ArduinoBearSSL",
       "status": "packed",
-      "version": "1.8.0",
-      "sourceKind": "arduino-cli@1.8.0",
-      "sourceSha256": "f2523797abfb785fb86f2fd94a0048178d70b6dc65aa02afae198578f6f1966a",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoBearSSL-1.8.0.zip",
+      "reason": "Real library pack: 287 GCC object(s), 26 verbatim header(s); installed arduino-cli@1.8.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/arduinobearssl/1.8.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/arduinobearssl/1.8.0/3b7dd4e9/pack.tar.br",
-        "sha256": "efd2c5dc6247e6b8a8754507120b784fe47f68de8fea7ccfc26087e09f2a6d6b",
         "bytes": 256864,
-        "version": "1.8.0",
+        "sha256": "efd2c5dc6247e6b8a8754507120b784fe47f68de8fea7ccfc26087e09f2a6d6b",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 287,
-        "headers": 26,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 287 GCC object(s), 26 verbatim header(s); installed arduino-cli@1.8.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.8.0",
+        "sourceSha256": "2f55b0cae884e58c941f75efad064412114fe9920b7f7d3bb771f575bc598ecd"
+      }
     },
     {
       "rank": 62,
       "name": "WebSockets",
       "status": "packed",
-      "version": "1.3",
-      "sourceKind": "arduino-cli@1.3",
-      "sourceSha256": "be0be26e23aeb306065f16992159ee6c8fab6c583e38e1fabbed019d6a3fd6ba",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "WebSockets@1.3",
+      "reason": "Real library pack: 6 GCC object(s), 6 verbatim header(s); installed arduino-cli@1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/websockets/1.3/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/websockets/1.3/3b7dd4e9/pack.tar.br",
-        "sha256": "cade4e10d143d2d55f823420fa62c07638c1fa34d9c2eef408996992ce6e42db",
         "bytes": 23083,
-        "version": "1.3",
+        "sha256": "cade4e10d143d2d55f823420fa62c07638c1fa34d9c2eef408996992ce6e42db",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 6,
-        "headers": 6,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 6 verbatim header(s); installed arduino-cli@1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.3",
+        "sourceSha256": "c27316e0c63ccf150eced83a80e2c6396fdc7c2f72f3101b342bb3a0062e92c2"
+      }
     },
     {
       "rank": 63,
       "name": "ESPAsyncWebServer",
       "status": "installable-not-packed",
-      "version": "3.1.0",
-      "sourceKind": "arduino-cli@3.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 64,
       "name": "AsyncTCP",
       "status": "installable-not-packed",
-      "version": "1.1.4",
-      "sourceKind": "arduino-cli@1.1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 65,
       "name": "AsyncMqttClient",
       "status": "installable-not-packed",
-      "version": "0.9.0",
-      "sourceKind": "arduino-cli@0.9.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: etches/stm32-genwb-generic-wb55ceux/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: etches/stm32-genwb-generic-wb55ceux/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 66,
       "name": "ThingSpeak",
       "status": "packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
-      "sourceSha256": "b3a5c54564687127579beacbd8068962caaec82de8e26878a0dfb315d9c8bba1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ThingSpeak-2.1.1.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/thingspeak/2.1.1/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/thingspeak/2.1.1/3b7dd4e9/pack.tar.br",
-        "sha256": "a07e107293f3ab02fef5c1a413aa392275a1b66526f4529fec3d9a28685b0c9f",
         "bytes": 9519,
-        "version": "2.1.1",
+        "sha256": "a07e107293f3ab02fef5c1a413aa392275a1b66526f4529fec3d9a28685b0c9f",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.1.1",
+        "sourceSha256": "0c6164fc569be8d4f265ae64efac435f4f73cd1ec0a50cfacbf555a7266b7daa"
+      }
     },
     {
       "rank": 67,
       "name": "Blynk",
       "status": "installable-not-packed",
-      "version": "1.4.0",
-      "sourceKind": "arduino-cli@1.4.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: s/wasm-compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: s/wasm-compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 68,
       "name": "Adafruit MQTT Library",
       "status": "packed",
-      "version": "3.0.0",
-      "sourceKind": "arduino-cli@3.0.0",
-      "sourceSha256": "f8347bcb743a8d1109bec9ff98ca56c9aeca7d129e41022d7cf9d4409406dae4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_MQTT_Library-3.0.0.zip",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitmqttlibrary/3.0.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitmqttlibrary/3.0.0/3b7dd4e9/pack.tar.br",
-        "sha256": "828b388f98ca4a807bc2ce80ccaf933b4a82f12f4e4d15f8ad34c61a5e7ab4ce",
         "bytes": 14468,
-        "version": "3.0.0",
+        "sha256": "828b388f98ca4a807bc2ce80ccaf933b4a82f12f4e4d15f8ad34c61a5e7ab4ce",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 2,
-        "headers": 3,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "3.0.0",
+        "sourceSha256": "76ef77824d785b996b62c36bdce346347ada3eaf0a766772f64d21e7ea5904f8"
+      }
     },
     {
       "rank": 69,
       "name": "Adafruit FONA Library",
       "status": "packed",
-      "version": "2.0.6",
-      "sourceKind": "arduino-cli@2.0.6",
-      "sourceSha256": "4322c3b037c03cfc4de2f2f60925844b8fbdf83ad6d67b4095dfd717b0fa10e9",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_FONA_Library-2.0.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitfonalibrary/2.0.6/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitfonalibrary/2.0.6/3b7dd4e9/pack.tar.br",
-        "sha256": "721cb4c670b6243989dc33d3ac3629b24c57fedb45062373992b91bbefeb1dc6",
         "bytes": 18137,
-        "version": "2.0.6",
+        "sha256": "721cb4c670b6243989dc33d3ac3629b24c57fedb45062373992b91bbefeb1dc6",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 5,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.0.6",
+        "sourceSha256": "bc18c994f39e13a301bf3faf83410772e519183f816bdb36dc0fd98f5182d5b0"
+      }
     },
     {
       "rank": 70,
       "name": "Adafruit GPS Library",
       "status": "packed",
-      "version": "1.9.0",
-      "sourceKind": "arduino-cli@1.9.0",
-      "sourceSha256": "b7756acb7b3fdde12426b43b29ee32be716800688355cd088a45d44c4f1e4071",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_GPS_Library-1.9.0.zip",
+      "reason": "Real library pack: 6 GCC object(s), 9 verbatim header(s); installed arduino-cli@1.9.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitgpslibrary/1.9.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitgpslibrary/1.9.0/3b7dd4e9/pack.tar.br",
-        "sha256": "d588b1a0f1a6d1da4500905aab91765a873ed2bd3ddf20ebd1face636c5d74fe",
         "bytes": 32537,
-        "version": "1.9.0",
+        "sha256": "d588b1a0f1a6d1da4500905aab91765a873ed2bd3ddf20ebd1face636c5d74fe",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 6,
-        "headers": 9,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 9 verbatim header(s); installed arduino-cli@1.9.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.9.0",
+        "sourceSha256": "eeb37d56e442bfe722ed807c7d14540447547cbe6245d0e5175f572e67a325dd"
+      }
     },
     {
       "rank": 71,
       "name": "TinyGPSPlus",
       "status": "packed",
-      "version": "1.0.3",
-      "sourceKind": "arduino-cli@1.0.3",
-      "sourceSha256": "4f057c0dfa1f047a968eb00fb2ee98e33e07448493fbf5209c82c2a8a3281cc2",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TinyGPSPlus-1.0.3.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/tinygpsplus/1.0.3/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/tinygpsplus/1.0.3/3b7dd4e9/pack.tar.br",
-        "sha256": "1c96c6653df13e2de3ee0cb08fbf3c5635ef3d92fec38d4e212dfc6416c50980",
         "bytes": 6978,
-        "version": "1.0.3",
+        "sha256": "1c96c6653df13e2de3ee0cb08fbf3c5635ef3d92fec38d4e212dfc6416c50980",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.0.3",
+        "sourceSha256": "716de4f5ed25bbfb19c73433dc6ec36292155873cb854b06792f291ee9086320"
+      }
     },
     {
       "rank": 72,
       "name": "NeoGPS",
       "status": "packed",
-      "version": "4.2.9",
-      "sourceKind": "arduino-cli@4.2.9",
-      "sourceSha256": "5cfd3a9737fd8b67959d59c76901155967472e38df8bd806481b8b4f51e40169",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "NeoGPS-4.2.9.zip",
+      "reason": "Real library pack: 10 GCC object(s), 38 verbatim header(s); installed arduino-cli@4.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/neogps/4.2.9/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/neogps/4.2.9/3b7dd4e9/pack.tar.br",
-        "sha256": "f4e4810cda2bea834dc439de498b7012806328397080759b1186b955a8d8b234",
         "bytes": 49516,
-        "version": "4.2.9",
+        "sha256": "f4e4810cda2bea834dc439de498b7012806328397080759b1186b955a8d8b234",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 10,
-        "headers": 38,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 10 GCC object(s), 38 verbatim header(s); installed arduino-cli@4.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "4.2.9",
+        "sourceSha256": "f6a412e3de97af16499f2bf8e5a6c0bfa9a323b4f9adc96b5e958da4157c333f"
+      }
     },
     {
       "rank": 73,
       "name": "RTCZero",
       "status": "installable-not-packed",
-      "version": "1.6.0",
-      "sourceKind": "arduino-cli@1.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: sh1075/Pictures/wasm-compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: sh1075/Pictures/wasm-compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 74,
       "name": "Arduino Low Power",
       "status": "installable-not-packed",
-      "version": "1.2.2",
-      "sourceKind": "arduino-cli@1.2.2",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 75,
       "name": "ArduinoOTA",
       "status": "installable-not-packed",
-      "version": "1.1.1",
-      "sourceKind": "arduino-cli@1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header InternalStorageESP.h:  'FLASH_TYPEPROGRAM_FAST'?\n   93 |     if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, flashWriteAddress, addressData.u32) != HAL_OK)\n      |                           ^~~~~~~~~~~~~~~~~~~~~~\n      |                           FLASH_TYPEPROGRAM_FAST\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header InternalStorageESP.h:  'FLASH_TYPEPROGRAM_FAST'?\n   93 |     if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, flashWriteAddress, addressData.u32) != HAL_OK)\n      |                           ^~~~~~~~~~~~~~~~~~~~~~\n      |                           FLASH_TYPEPROGRAM_FAST\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 76,
       "name": "SdFat",
       "status": "packed",
-      "version": "2.3.0",
-      "sourceKind": "arduino-cli@2.3.0",
-      "sourceSha256": "44337637960a3fe3d02377fae13d2f5a288197515361ac7f31c9f3d1f3bd579d",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SdFat-2.3.0.zip",
+      "reason": "Real library pack: 45 GCC object(s), 79 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/sdfat/2.3.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/sdfat/2.3.0/3b7dd4e9/pack.tar.br",
-        "sha256": "07352c8bb0aad055dba003b0a268b68fd11fb3a3c2a70ccd8cdaa381c15fd879",
         "bytes": 120513,
-        "version": "2.3.0",
+        "sha256": "07352c8bb0aad055dba003b0a268b68fd11fb3a3c2a70ccd8cdaa381c15fd879",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 45,
-        "headers": 79,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 45 GCC object(s), 79 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.3.0",
+        "sourceSha256": "dbedf0866140e8461abd6ff471e779109f663c4db8fd2032223ef5009fa9b623"
+      }
     },
     {
       "rank": 77,
       "name": "DS3231",
       "status": "packed",
-      "version": "1.2.0",
-      "sourceKind": "arduino-cli@1.2.0",
-      "sourceSha256": "23486d557091d1f9662daa78678a0cb5c28acebf8d666218062acd2aff410f65",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "DS3231-1.2.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/ds3231/1.2.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/ds3231/1.2.0/3b7dd4e9/pack.tar.br",
-        "sha256": "f7ca4ac57b4f06f9e3acc867acdcaa30651f54269fb14f57a9fb14be66017b9b",
         "bytes": 9729,
-        "version": "1.2.0",
+        "sha256": "f7ca4ac57b4f06f9e3acc867acdcaa30651f54269fb14f57a9fb14be66017b9b",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.2.0",
+        "sourceSha256": "3943cc3f49a736e6d8c4205a1316bca9c32ce516ca85f512bd3b6ac8afa97fac"
+      }
     },
     {
       "rank": 78,
       "name": "TFT_eSPI",
       "status": "packed",
-      "version": "2.5.43",
-      "sourceKind": "arduino-cli@2.5.43",
-      "sourceSha256": "277a05b523f839e37309fc4de4dfcf0910d4eb0895b7335d10f4940aaf8e17fc",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TFT_eSPI-2.5.43.zip",
+      "reason": "Real library pack: 1 GCC object(s), 236 verbatim header(s); installed arduino-cli@2.5.43, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/tftespi/2.5.43/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/tftespi/2.5.43/3b7dd4e9/pack.tar.br",
-        "sha256": "770bd9dc17eb846307c5f5d4c7b09964c7fe71bc8b6f114f6c55f60bc64379d9",
         "bytes": 314221,
-        "version": "2.5.43",
+        "sha256": "770bd9dc17eb846307c5f5d4c7b09964c7fe71bc8b6f114f6c55f60bc64379d9",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 236,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 236 verbatim header(s); installed arduino-cli@2.5.43, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.5.43",
+        "sourceSha256": "c99ac923680e4203d80efcbb4dbf3c46d7f6d31860484fc8d19a7648dfe45477"
+      }
     },
     {
       "rank": 79,
       "name": "lvgl",
       "status": "installable-not-packed",
-      "version": "9.6.0",
-      "sourceKind": "arduino-cli@9.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: res/wasm-compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: res/wasm-compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 80,
       "name": "MsTimer2",
       "status": "installable-not-packed",
-      "version": "1.1",
-      "sourceKind": "arduino-cli@1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 81,
       "name": "SimpleTimer",
       "status": "packed",
-      "version": "1.0.0",
-      "sourceKind": "arduino-cli@1.0.0",
-      "sourceSha256": "38ad1f4d671f5a85e201bfcfd98fee04a9b5140f766f03c2e61c2a99b1b5f5ec",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SimpleTimer-1.0.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/simpletimer/1.0.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/simpletimer/1.0.0/3b7dd4e9/pack.tar.br",
-        "sha256": "4525667c7ee3883eab3ec17262dc178b249d0327773f3f8c5f26bb2fe6a62e47",
         "bytes": 2711,
-        "version": "1.0.0",
+        "sha256": "4525667c7ee3883eab3ec17262dc178b249d0327773f3f8c5f26bb2fe6a62e47",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.0.0",
+        "sourceSha256": "5b60c8d34890399b210179ccd048109c4e14f60350a5c17fd4426b1b8486ad79"
+      }
     },
     {
       "rank": 82,
       "name": "AccelStepper",
       "status": "packed",
-      "version": "1.64",
-      "sourceKind": "arduino-cli@1.64",
-      "sourceSha256": "ae284f99d2f169b50e9483f0b8c483c3ad52d3250f31935ab91378f3f3dd8bfc",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "AccelStepper@1.64",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.64, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/accelstepper/1.64/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/accelstepper/1.64/3b7dd4e9/pack.tar.br",
-        "sha256": "d25d3c9285679cce7740ad0f72090d49299f7020ed318a54eccc33ca5f9ddb92",
         "bytes": 17146,
-        "version": "1.64",
+        "sha256": "d25d3c9285679cce7740ad0f72090d49299f7020ed318a54eccc33ca5f9ddb92",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.64, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.64",
+        "sourceSha256": "d22fc2667495e3a06f2976e8cf878e8864d69aecbecf25bc2e6c37f62dd9c16a"
+      }
     },
     {
       "rank": 83,
       "name": "Adafruit PWM Servo Driver Library",
       "status": "packed",
-      "version": "3.0.3",
-      "sourceKind": "arduino-cli@3.0.3",
-      "sourceSha256": "320902ab529a1cfcf4df35212fa0c30293956a6a456b198820df58de3504dbc6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_PWM_Servo_Driver_Library-3.0.3.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitpwmservodriverlibrary/3.0.3/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitpwmservodriverlibrary/3.0.3/3b7dd4e9/pack.tar.br",
-        "sha256": "52d146600e82c39a22a325e04a612c15350b7ee8a50c62cfcc4cfb970cdaa6c0",
         "bytes": 5283,
-        "version": "3.0.3",
+        "sha256": "52d146600e82c39a22a325e04a612c15350b7ee8a50c62cfcc4cfb970cdaa6c0",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "3.0.3",
+        "sourceSha256": "a57dfa86bab706b90554a879a3af26685a2c9572058a4b09d8d67633f870d97a"
+      }
     },
     {
       "rank": 84,
       "name": "Keypad",
       "status": "packed",
-      "version": "3.1.1",
-      "sourceKind": "arduino-cli@3.1.1",
-      "sourceSha256": "816e366073a7ca0353b962a973ba3a7c6852f73f8cc2ccb8a6c5223807e5faf5",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Keypad-3.1.1.zip",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@3.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/keypad/3.1.1/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/keypad/3.1.1/3b7dd4e9/pack.tar.br",
-        "sha256": "b923854ff5040c51ae383a9065f33168a8b3a02bed587342d27fedf8f054e971",
         "bytes": 15560,
-        "version": "3.1.1",
+        "sha256": "b923854ff5040c51ae383a9065f33168a8b3a02bed587342d27fedf8f054e971",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@3.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "3.1.1",
+        "sourceSha256": "f40544d89ffafd69ea87600cbc5aed2849e1dd6e974aafa759a94c081821f6eb"
+      }
     },
     {
       "rank": 85,
       "name": "Encoder",
       "status": "installable-not-packed",
-      "version": "1.4.4",
-      "sourceKind": "arduino-cli@1.4.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ctures/wasm-compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ctures/wasm-compiler/scratch/sketches/stm32-genwb-generic-wb55ceux/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 86,
       "name": "Bounce2",
       "status": "packed",
-      "version": "2.71",
-      "sourceKind": "arduino-cli@2.71",
-      "sourceSha256": "5c5c3540b69911a5c4ba7705c42a4b7f5c895b8255d28af02aa618e09a0e15c1",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "Bounce2@2.71",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.71, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/bounce2/2.71/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/bounce2/2.71/3b7dd4e9/pack.tar.br",
-        "sha256": "4bba5eea99d393d6bdd77e2b6f3f784984e72c82cdba12c2874362dcb84d393c",
         "bytes": 5296,
-        "version": "2.71",
+        "sha256": "4bba5eea99d393d6bdd77e2b6f3f784984e72c82cdba12c2874362dcb84d393c",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.71, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.71",
+        "sourceSha256": "5952dd6df24fa1da762f174b6ce9ffd95f278dae1b164ee6d465dad47fcf3138"
+      }
     },
     {
       "rank": 87,
       "name": "AltSoftSerial",
       "status": "installable-not-packed",
-      "version": "1.4",
-      "sourceKind": "arduino-cli@1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: ketches/stm32-genwb-generic-wb55ceux/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: ketches/stm32-genwb-generic-wb55ceux/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 88,
       "name": "TM1637",
       "status": "packed",
-      "version": "1.2.0",
-      "sourceKind": "arduino-cli@1.2.0",
-      "sourceSha256": "ece036479f5d983d1656ff0a1b1d750a1289e231db6dfec8939473185bf80eb1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TM1637-1.2.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/tm1637/1.2.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/tm1637/1.2.0/3b7dd4e9/pack.tar.br",
-        "sha256": "7b46ed270c960c483bf966e68d2fd9849549c123b37ae0e2801f1ff9b6386fa6",
         "bytes": 6699,
-        "version": "1.2.0",
+        "sha256": "7b46ed270c960c483bf966e68d2fd9849549c123b37ae0e2801f1ff9b6386fa6",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.2.0",
+        "sourceSha256": "a374a72b1408d6ee628ac7a94b0570ee397ba4357964327df188dbc53ecb1f74"
+      }
     },
     {
       "rank": 89,
       "name": "LedControl",
       "status": "packed",
-      "version": "1.0.6",
-      "sourceKind": "arduino-cli@1.0.6",
-      "sourceSha256": "977d48f508021a26d520a92766c03f63d2abe95e41e9e607d241e57015247afa",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "LedControl-1.0.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/ledcontrol/1.0.6/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/ledcontrol/1.0.6/3b7dd4e9/pack.tar.br",
-        "sha256": "48895f0ca54d6304a88d48e8cc8b6bfdc2abde173442e25ddc99295809e16e2f",
         "bytes": 4784,
-        "version": "1.0.6",
+        "sha256": "48895f0ca54d6304a88d48e8cc8b6bfdc2abde173442e25ddc99295809e16e2f",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
+        "version": "1.0.6",
+        "sourceSha256": "0ebc1e9b4dc3c5c599183bb4d9273f6cb4de88edc26326bb0f605a77c08d38c9"
+      }
+    },
+    {
+      "rank": 90,
+      "name": "Streaming",
+      "status": "packed",
+      "version": "6.3.0",
+      "sourceKind": "arduino-cli@6.3.0",
+      "sourceSha256": "d7d19a0dd38a196b0c33fb7f8e183baa19b19c60971f174229e1874268139913",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "Streaming-6.3.0.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/streaming/6.3.0/3b7dd4e9/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/streaming/6.3.0/3b7dd4e9/pack.tar.br",
+        "sha256": "1ca13091f28c9991c7cd76fefa83befa82b865621348051a4ace3d24b56ab56a",
+        "bytes": 12159,
+        "version": "6.3.0",
+        "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
+        "objects": 0,
         "headers": 1,
         "verified": true,
         "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
         "coreVersion": "2.12.0"
       },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
-    },
-    {
-      "rank": 90,
-      "name": "Streaming",
-      "status": "installable-not-packed",
-      "version": "6.3.0",
-      "sourceKind": "arduino-cli@6.3.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: no objects from library for header Arduino.h"
-      }
+      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
     },
     {
       "rank": 91,
       "name": "CircularBuffer",
       "status": "packed",
-      "version": "1.4.0",
-      "sourceKind": "arduino-cli@1.4.0",
-      "sourceSha256": "3b30610ac51a35d8528d5ea9be16ccfadc4bf32c8e46631d534ced81730f54b4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "CircularBuffer-1.4.0.zip",
+      "reason": "Real library pack: 0 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/circularbuffer/1.4.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/circularbuffer/1.4.0/3b7dd4e9/pack.tar.br",
-        "sha256": "d9f00d6ac5c6467d19019eaa59ab37841ed4f8fd6ff4a97ccd963697a9229596",
         "bytes": 4926,
-        "version": "1.4.0",
+        "sha256": "d9f00d6ac5c6467d19019eaa59ab37841ed4f8fd6ff4a97ccd963697a9229596",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 0,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.4.0",
+        "sourceSha256": "ed8ffc1c88b8eb09480ec8af06c15705c20b59d4dfdcfc9ec5037f28da565fef"
+      }
     },
     {
       "rank": 92,
       "name": "Adafruit DotStar",
       "status": "packed",
-      "version": "1.2.5",
-      "sourceKind": "arduino-cli@1.2.5",
-      "sourceSha256": "f801e2f57697c61d00e001b361e9a772c624333e07037d40f678bc99e91d1d41",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_DotStar-1.2.5.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.5, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitdotstar/1.2.5/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitdotstar/1.2.5/3b7dd4e9/pack.tar.br",
-        "sha256": "0afd52ddcf1b3b182b5f599a84219dd45fe87dea5990b4a6913d303e7125ab33",
         "bytes": 16354,
-        "version": "1.2.5",
+        "sha256": "0afd52ddcf1b3b182b5f599a84219dd45fe87dea5990b4a6913d303e7125ab33",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.5, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.2.5",
+        "sourceSha256": "de0558423adbc3405d6e9fa160b7df5b4e38fbab8447078678025d51947efdcc"
+      }
     },
     {
       "rank": 93,
       "name": "WS2812FX",
       "status": "packed",
-      "version": "1.4.7",
-      "sourceKind": "arduino-cli@1.4.7",
-      "sourceSha256": "faa2e7495524ef1f01e17f9da5d9a9cda0dc2d059c2fbaf926e232f0b13fed0f",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WS2812FX-1.4.7.zip",
+      "reason": "Real library pack: 3 GCC object(s), 21 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/ws2812fx/1.4.7/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/ws2812fx/1.4.7/3b7dd4e9/pack.tar.br",
-        "sha256": "9b61be4222d043ad24b33fd9d98830de514442c456e8c4e26e74508ea4d047c9",
         "bytes": 32583,
-        "version": "1.4.7",
+        "sha256": "9b61be4222d043ad24b33fd9d98830de514442c456e8c4e26e74508ea4d047c9",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 3,
-        "headers": 21,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 3 GCC object(s), 21 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.4.7",
+        "sourceSha256": "d31b14338cf21b461b26b308c14f539a38108bd7edef8acd6fffe3b9fcdecb2f"
+      }
     },
     {
       "rank": 94,
       "name": "Adafruit MPU6050",
       "status": "packed",
-      "version": "2.2.9",
-      "sourceKind": "arduino-cli@2.2.9",
-      "sourceSha256": "acaad12ee2399f3225e6725e421d92699b006d7359cdda6ea5281c6b832cfc56",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_MPU6050-2.2.9.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitmpu6050/2.2.9/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitmpu6050/2.2.9/3b7dd4e9/pack.tar.br",
-        "sha256": "d4819b9c38a33d849314a43cd5e911797759f1eca83359424542996d8ab16e96",
         "bytes": 8343,
-        "version": "2.2.9",
+        "sha256": "d4819b9c38a33d849314a43cd5e911797759f1eca83359424542996d8ab16e96",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.2.9",
+        "sourceSha256": "ddbf0bf3743394fc14cf12fa0178bfeac6599c0a726542a037b35004f956379a"
+      }
     },
     {
       "rank": 95,
       "name": "Adafruit LIS3DH",
       "status": "packed",
-      "version": "1.3.0",
-      "sourceKind": "arduino-cli@1.3.0",
-      "sourceSha256": "95d652abd0ed616429c124bc6a8287cf59d32af93f258c6bea61dbea3a999850",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_LIS3DH-1.3.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitlis3dh/1.3.0/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitlis3dh/1.3.0/3b7dd4e9/pack.tar.br",
-        "sha256": "65aa50355f67926ed5c73d1901a2100a0836d7375afcc3db4f7093228ac7d71f",
         "bytes": 9148,
-        "version": "1.3.0",
+        "sha256": "65aa50355f67926ed5c73d1901a2100a0836d7375afcc3db4f7093228ac7d71f",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.3.0",
+        "sourceSha256": "1b67eb965d48b33ec8d92b0c1d81521b1ba8837d4c4811dbfd5dca25669d46b3"
+      }
     },
     {
       "rank": 96,
       "name": "Adafruit TSL2591 Library",
       "status": "packed",
-      "version": "1.4.5",
-      "sourceKind": "arduino-cli@1.4.5",
-      "sourceSha256": "f03c8d510c643718a70775e4b25e2fb1bf6158d0b459ee8fe937fdd3c440663e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_TSL2591_Library-1.4.5.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruittsl2591library/1.4.5/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruittsl2591library/1.4.5/3b7dd4e9/pack.tar.br",
-        "sha256": "f219a0e48cfdf41b57d63b7859ab973f837c1133484e23236c3321def5e3b86a",
         "bytes": 5545,
-        "version": "1.4.5",
+        "sha256": "f219a0e48cfdf41b57d63b7859ab973f837c1133484e23236c3321def5e3b86a",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.4.5",
+        "sourceSha256": "28fd462fb37dc45aa8ca7c2eadc470bbb5fc86dd2bf21815aedd5d7ba59253a1"
+      }
     },
     {
       "rank": 97,
       "name": "Adafruit APDS9960 Library",
       "status": "packed",
-      "version": "1.3.1",
-      "sourceKind": "arduino-cli@1.3.1",
-      "sourceSha256": "398ebd20b9eebde98704bcd81d8f17e7751c0e35b449f17d0ec97313df2efc4d",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_APDS9960_Library-1.3.1.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.1, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitapds9960library/1.3.1/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitapds9960library/1.3.1/3b7dd4e9/pack.tar.br",
-        "sha256": "838b192642ce6955dc0334895219ce15e72a0122373fc4b53bb4032b3e0b2d15",
         "bytes": 9570,
-        "version": "1.3.1",
+        "sha256": "838b192642ce6955dc0334895219ce15e72a0122373fc4b53bb4032b3e0b2d15",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.1, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.3.1",
+        "sourceSha256": "a5ab360e35de7090d3acfe66cf0543e65b7383be6ec6e95a9c3347bc136155dd"
+      }
     },
     {
       "rank": 98,
       "name": "Adafruit BNO055",
       "status": "packed",
-      "version": "1.6.4",
-      "sourceKind": "arduino-cli@1.6.4",
-      "sourceSha256": "5c20e194016faad4c9c90926ec7254e33e68e222fdfd5179283c0d0aa7f43650",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BNO055-1.6.4.zip",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitbno055/1.6.4/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitbno055/1.6.4/3b7dd4e9/pack.tar.br",
-        "sha256": "316519f9b9c855531489509116f908cc3d2e1d9d98e177f7858ac3d7ac09b2c8",
         "bytes": 10640,
-        "version": "1.6.4",
+        "sha256": "316519f9b9c855531489509116f908cc3d2e1d9d98e177f7858ac3d7ac09b2c8",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 5,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "1.6.4",
+        "sourceSha256": "d9a09f4e9e9ffb1af274e7f4d4e6caa497dcfa5d318c732083cc12c19cdd471a"
+      }
     },
     {
       "rank": 99,
       "name": "Adafruit BME680 Library",
       "status": "packed",
-      "version": "2.0.6",
-      "sourceKind": "arduino-cli@2.0.6",
-      "sourceSha256": "824ea4a31716b41cab109e547971ab7ae58e5d24c8b2eea99d22ae15b936996a",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BME680_Library-2.0.6.zip",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitbme680library/2.0.6/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitbme680library/2.0.6/3b7dd4e9/pack.tar.br",
-        "sha256": "bdf6843d56e7701517c9125af23e660e7501df03c0dcc747dcdf85801724bbcb",
         "bytes": 15904,
-        "version": "2.0.6",
+        "sha256": "bdf6843d56e7701517c9125af23e660e7501df03c0dcc747dcdf85801724bbcb",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 2,
-        "headers": 3,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.0.6",
+        "sourceSha256": "eface293a0a20b5f443744dc79c9c9004662b435722139860ca2351c0ecd31f4"
+      }
     },
     {
       "rank": 100,
       "name": "Adafruit VEML7700 Library",
       "status": "packed",
-      "version": "2.1.6",
-      "sourceKind": "arduino-cli@2.1.6",
-      "sourceSha256": "64d11bcaf18425ebe643c3bab180f74642ca2d9e7003eb44d518d6ee63195497",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_VEML7700_Library-2.1.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.6, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitveml7700library/2.1.6/3b7dd4e9/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genwb-generic-wb55ceux/adafruitveml7700library/2.1.6/3b7dd4e9/pack.tar.br",
-        "sha256": "856cec0335f3aee98e8adcce855c48cfddfceddd0acae4d0d618d6e242ea1f59",
         "bytes": 5943,
-        "version": "2.1.6",
+        "sha256": "856cec0335f3aee98e8adcce855c48cfddfceddd0acae4d0d618d6e242ea1f59",
         "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.6, compiled by arduino-cli for STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX; flagsHash read from GENERIC_WB55CEUX core pack plan.json (flagsHash)."
+        "version": "2.1.6",
+        "sourceSha256": "6f5a7be32f25338bb3ad84b1f7c5f431aed882d049ee504288d3439a91074509"
+      }
     }
   ]
 }

@@ -64,7 +64,7 @@ const EXPECTED_FQBNS = [
   'esp32:esp32:esp32c5', 'esp32:esp32:esp32s31',
 ];
 const EXPECTED_ROWS_PER_FQBN = 100;
-const EXPECTED_PACKED = 4860; // canonical packed rows: PACKSPEC dispositions + 51-board STM32 lane + ESP32-H2/P4/C5/S31 (see packs/mark-*.mjs)
+const EXPECTED_PACKED = 5011; // canonical packed rows: PACKSPEC dispositions + 51-board STM32 lane + ESP32-H2/P4/C5/S31 (see packs/mark-*.mjs)
 
 /** Read meta.json / plan.json from a real brotli tar pack. */
 function packDocs(p) {

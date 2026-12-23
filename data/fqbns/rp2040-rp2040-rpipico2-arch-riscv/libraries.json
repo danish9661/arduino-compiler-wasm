@@ -16,11 +16,11 @@
     "not-applicable-to-family"
   ],
   "counts": {
-    "packed": 62,
-    "installable-not-packed": 14,
+    "packed": 64,
+    "installable-not-packed": 12,
     "not-applicable-to-family": 24
   },
-  "note": "Evaluation manifest only. packed rows are backed by real verified pack files; no runtime/browser/L2/ready claim. Not-applicable is an honest status, not a missing row. pack100-rp: 0 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 64 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 62 packed rows from real offline-verified packs; no browser run, no L2, no ready claim.",
+  "note": "Evaluation manifest only. packed rows are backed by real verified pack files; no runtime/browser/L2/ready claim. Not-applicable is an honest status, not a missing row. pack100-rp: 0 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 64 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 62 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 63 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 64 packed rows from real offline-verified packs; no browser run, no L2, no ready claim.",
   "rows": [
     {
       "rank": 1,
@@ -288,9 +288,22 @@
     {
       "rank": 10,
       "name": "FastLED",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: FastLED.h, FastLED.cpp.hpp, fastled_config.h, fastled_delay.cpp.hpp, fastled_delay.h, fastled_progmem.h, fl/fx/wled/ifastled.h, fl/system/fastled.h, fl/system/fastled_internal.cpp.hpp, platforms/apollo3/fastled_apollo3.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/FastLED/src/platforms/arm/rp/isr_rp.hpp:40: Error: unrecognized opcode `cpsid i'",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/rp2040-rp2040-rpipico2-arch-riscv/FastLED/3.9.0/4eb5501e/pack.tar.br",
+        "bytes": 591056,
+        "sha256": "a9ab98afd997cc10e14cc9f8bcbb12d3e5234076749ab68d10ede790471dc132",
+        "version": "3.9.0",
+        "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
+        "verified": true,
+        "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+        "coreVersion": "6.0.0",
+        "sourceSha256": "f1ca2d0f13f580ad3b7d484b1e5d364651f60c3bedeb50357a728276604afc9a",
+        "objectCount": 52,
+        "canaryHeader": "FastLED.h",
+        "canaryOk": true
+      },
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install FastLED@3.9.0: 52 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipico2:arch=riscv core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "FastLED",
@@ -299,7 +312,13 @@
         ],
         "version": "3.1.6",
         "index": "/home/danish1075/.arduino15/library_index.json",
-        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/FastLED/src/platforms/arm/rp/isr_rp.hpp:40: Error: unrecognized opcode `cpsid i'"
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/FastLED/src/platforms/arm/rp/isr_rp.hpp:40: Error: unrecognized opcode `cpsid i'",
+        "sourceSha256": "f1ca2d0f13f580ad3b7d484b1e5d364651f60c3bedeb50357a728276604afc9a",
+        "sourceKind": "arduino-cli-lib-install",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/FastLED",
+        "installedBy": "arduino-cli",
+        "canaryOk": true,
+        "objectCount": 52
       }
     },
     {
@@ -2007,9 +2026,22 @@
     {
       "rank": 75,
       "name": "ArduinoOTA",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: ArduinoOTA.h, InternalStorage.h, InternalStorageAVR.h, InternalStorageESP.h): /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/ArduinoOTA/src/ArduinoOTA.cpp:30:10: fatal error: include/UdpContext.h: No such file or directory",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/rp2040-rp2040-rpipico2-arch-riscv/ArduinoOTA/1.1.1/4eb5501e/pack.tar.br",
+        "bytes": 75319,
+        "sha256": "09a316ea506c44f897b3b9addc44373ddb7407ad2c5d90ddcb107f21e0f07e63",
+        "version": "1.1.1",
+        "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
+        "verified": true,
+        "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+        "coreVersion": "6.0.0",
+        "sourceSha256": "b72aa84bd14c4f805985586c385f00cdde5c061295bac64b0510eacba8f5f4fe",
+        "objectCount": 1,
+        "canaryHeader": "ArduinoOTA.h",
+        "canaryOk": true
+      },
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install ArduinoOTA@1.1.1: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipico2:arch=riscv core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "ArduinoOTA",
@@ -2018,7 +2050,13 @@
           "*"
         ],
         "category": "Other",
-        "buildFailure": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/ArduinoOTA/src/ArduinoOTA.cpp:30:10: fatal error: include/UdpContext.h: No such file or directory"
+        "buildFailure": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/ArduinoOTA/src/ArduinoOTA.cpp:30:10: fatal error: include/UdpContext.h: No such file or directory",
+        "sourceSha256": "b72aa84bd14c4f805985586c385f00cdde5c061295bac64b0510eacba8f5f4fe",
+        "sourceKind": "arduino-cli-lib-install",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoOTA",
+        "installedBy": "arduino-cli",
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {

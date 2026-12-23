@@ -6,14 +6,14 @@
   "coreVersion": "2.12.0",
   "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
   "flagsSource": "WeActMiniH750VBTX core pack plan.json (flagsHash)",
-  "generatedAt": "2026-12-15T18:04:17.111Z",
+  "generatedAt": "2026-12-20T15:18:46.324Z",
   "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
   "counts": {
-    "packed": 64,
-    "installable-not-packed": 36,
+    "packed": 71,
+    "installable-not-packed": 29,
     "not-applicable-to-family": 0
   },
-  "packedBytes": 8476076,
+  "packedBytes": 8805242,
   "packedNames": [
     "EEPROM",
     "SoftwareSerial",
@@ -24,9 +24,12 @@
     "Stepper",
     "SD",
     "Adafruit NeoPixel",
+    "Adafruit GFX Library",
+    "Adafruit SSD1306",
     "Adafruit BusIO",
     "Adafruit Unified Sensor",
     "DHT sensor library",
+    "ArduinoJson",
     "PubSubClient",
     "IRremote",
     "U8g2",
@@ -43,6 +46,8 @@
     "Time",
     "ArduinoHttpClient",
     "WiFiEsp",
+    "Adafruit ILI9341",
+    "Adafruit ST7735 and ST7789 Library",
     "Adafruit RGB LCD Shield Library",
     "Adafruit VS1053 Library",
     "SparkFun BME280",
@@ -53,6 +58,7 @@
     "TinyGSM",
     "ArduinoECCX08",
     "ArduinoBearSSL",
+    "WebSockets",
     "ThingSpeak",
     "Adafruit MQTT Library",
     "Adafruit FONA Library",
@@ -69,6 +75,7 @@
     "Bounce2",
     "TM1637",
     "LedControl",
+    "Streaming",
     "CircularBuffer",
     "Adafruit DotStar",
     "WS2812FX",
@@ -84,218 +91,148 @@
     {
       "rank": 2,
       "name": "HID",
-      "version": "1.0",
       "reason": "Installed/pinned library exists but no real pack: HID: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 10,
       "name": "FastLED",
       "version": "3.9.0",
-      "reason": "Installed/pinned library exists but no real pack: arduino-cli lib install FastLED@3.9.0 failed: Error installing FastLED: No valid dependencies solution found\n"
-    },
-    {
-      "rank": 12,
-      "name": "Adafruit GFX Library",
-      "version": "1.12.6",
-      "reason": "Installed/pinned library exists but no real pack: arduino-cli lib install Adafruit GFX Library@1.12.6 failed: Error installing Adafruit GFX Library: No valid dependencies solution found\n"
-    },
-    {
-      "rank": 13,
-      "name": "Adafruit SSD1306",
-      "version": "2.5.17",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header splash.h: 8.rdPortClr = SPITFT_CLR_REG(rd);\n      |                      ^~~~~~~~~~~~~~\nMultiple libraries were found for \"splash.h\"\n  Used: /home/danish1075/Arduino/libraries/Adafruit_SH110X\n  Not used: /home/danish1075/Arduino/libraries/Adafruit_SSD1306\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 17,
-      "name": "ArduinoJson",
-      "version": "7.4.3",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: ures/wasm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      "reason": "Installed/pinned library exists but no real pack: all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 20,
       "name": "U8glib",
-      "version": "1.19.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 28,
       "name": "Adafruit Motor Shield V2",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 29,
       "name": "Adafruit Wave Shield",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Wave Shield: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 30,
       "name": "CapacitiveSensor",
-      "version": "0.5.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 31,
       "name": "TimerOne",
-      "version": "1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: -compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 32,
       "name": "TimerThree",
-      "version": "1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: -compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 33,
       "name": "EnableInterrupt",
-      "version": "1.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 40,
       "name": "WiFiNINA",
-      "version": "2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: -compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.h:303:12: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n  303 |     static PinStatus digitalRead(uint8_t pin);\n      |            ^~~~~~~~~\n      |            ITStatus\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 42,
-      "name": "Adafruit ILI9341",
-      "version": "1.6.4",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Adafruit_ILI9341.h: me/danish1075/Pictures/wasm-compiler/scratch/libraries/Adafruit_GFX_Library/src/Adafruit_SPITFT.cpp:442:22: note: in expansion of macro 'SPITFT_CLR_REG'\n  442 |     tft8.rdPortClr = SPITFT_CLR_REG(rd);\n      |                      ^~~~~~~~~~~~~~\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 43,
-      "name": "Adafruit ST7735 and ST7789 Library",
-      "version": "1.11.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Adafruit_ST77xx.h: me/danish1075/Pictures/wasm-compiler/scratch/libraries/Adafruit_GFX_Library/src/Adafruit_SPITFT.cpp:442:22: note: in expansion of macro 'SPITFT_CLR_REG'\n  442 |     tft8.rdPortClr = SPITFT_CLR_REG(rd);\n      |                      ^~~~~~~~~~~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 45,
       "name": "Adafruit PN532 Library",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 48,
       "name": "Sensirion SHT31",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 49,
       "name": "Arduino Modbus",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 50,
       "name": "Arduino MQTT",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 53,
       "name": "ArduinoBLE",
-      "version": "2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
     },
     {
       "rank": 55,
       "name": "WiFi101",
-      "version": "0.16.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h"
     },
     {
       "rank": 57,
       "name": "GSM",
-      "version": "1.0.6",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 59,
       "name": "ArduinoIoTCloud",
-      "version": "2.10.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 62,
-      "name": "WebSockets",
-      "version": "1.3",
-      "reason": "Installed/pinned library exists but no real pack: arduino-cli lib install WebSockets@1.3 failed: Error installing WebSockets: No valid dependencies solution found\n"
     },
     {
       "rank": 63,
       "name": "ESPAsyncWebServer",
-      "version": "3.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 64,
       "name": "AsyncTCP",
-      "version": "1.1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: nary/canary.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 65,
       "name": "AsyncMqttClient",
-      "version": "0.9.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: mpiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 67,
       "name": "Blynk",
-      "version": "1.4.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: asm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 73,
       "name": "RTCZero",
-      "version": "1.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: ish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 74,
       "name": "Arduino Low Power",
-      "version": "1.2.2",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 75,
       "name": "ArduinoOTA",
-      "version": "1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header InternalStorageESP.h: PEPROGRAM_FLASHWORD'?\n   93 |     if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, flashWriteAddress, addressData.u32) != HAL_OK)\n      |                           ^~~~~~~~~~~~~~~~~~~~~~\n      |                           FLASH_TYPEPROGRAM_FLASHWORD\nError during build: exit status 1\n"
     },
     {
       "rank": 79,
       "name": "lvgl",
-      "version": "9.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: asm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 80,
       "name": "MsTimer2",
-      "version": "1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: x/canary/canary.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 85,
       "name": "Encoder",
-      "version": "1.4.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ictures/wasm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 87,
       "name": "AltSoftSerial",
-      "version": "1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: ler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 90,
-      "name": "Streaming",
-      "version": "6.3.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h"
     }
   ],
   "rows": [
@@ -303,1969 +240,1273 @@
       "rank": 1,
       "name": "EEPROM",
       "status": "packed",
-      "version": "2.0.1",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "300405cf9f2998bc875033c27f4b08fca8dbd8919522999478f737b849b7956c",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "EEPROM@2.0.1",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/eeprom/2.0.1/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/eeprom/2.0.1/1fbc96e6/pack.tar.br",
-        "sha256": "4834fb639008494efbb0f7d0d74b769023a297373509d3daf778c3b30eda8dba",
         "bytes": 4948,
-        "version": "2.0.1",
+        "sha256": "4834fb639008494efbb0f7d0d74b769023a297373509d3daf778c3b30eda8dba",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.0.1",
+        "sourceSha256": "ec341836f4c0f49a68eda6c917f92cced03141b359632bcff22be6cdb58b5e42"
+      }
     },
     {
       "rank": 2,
       "name": "HID",
       "status": "installable-not-packed",
-      "version": "1.0",
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: HID: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "HID: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 3,
       "name": "SoftwareSerial",
       "status": "packed",
-      "version": "1.0.0",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "c58ed03bdf8902c3d46b534a2004157eeb52791014d59f615a6a39d6808d60d4",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "SoftwareSerial@1.0.0",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/softwareserial/1.0.0/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/softwareserial/1.0.0/1fbc96e6/pack.tar.br",
-        "sha256": "ce415e3efade3655bbc63028ca4527a0adf7f5435af4f00182be2770b44b9b05",
         "bytes": 6194,
-        "version": "1.0.0",
+        "sha256": "ce415e3efade3655bbc63028ca4527a0adf7f5435af4f00182be2770b44b9b05",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.0.0",
+        "sourceSha256": "a4ceaef33e7063cdcf33b68d5a4e30cedac1d74e9f9d99c1276d3585bf15eac7"
+      }
     },
     {
       "rank": 4,
       "name": "SPI",
       "status": "packed",
-      "version": "1.1.0",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "827c19c49c3eab1d165c1d20b5f3db73f841a5409134cc8b728111fe4fcfb284",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "SPI@1.1.0",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/spi/1.1.0/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/spi/1.1.0/1fbc96e6/pack.tar.br",
-        "sha256": "e07325000bc5a8456e8f8641fad9fec247f8150f4fbbb4ca78924fe757c042a4",
         "bytes": 7074,
-        "version": "1.1.0",
+        "sha256": "e07325000bc5a8456e8f8641fad9fec247f8150f4fbbb4ca78924fe757c042a4",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.1.0",
+        "sourceSha256": "0eb5baca4e99ac9cbbf4482cec57b12f5676db2025c77f75c0e42aee3706aa1b"
+      }
     },
     {
       "rank": 5,
       "name": "Wire",
       "status": "packed",
-      "version": "1.0.0",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "bb057e9bd2928c198e375a90d11e59aaa1773aacc218fae2ccf8c2d784720621",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "Wire@1.0.0",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/wire/1.0.0/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/wire/1.0.0/1fbc96e6/pack.tar.br",
-        "sha256": "58892014a40a186d3d69b3e98a5997ac97a6f942c7a29a735233c90311bd8536",
         "bytes": 10985,
-        "version": "1.0.0",
+        "sha256": "58892014a40a186d3d69b3e98a5997ac97a6f942c7a29a735233c90311bd8536",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.0.0",
+        "sourceSha256": "ac28199707a4465e659c84ed96917aeae2d7d4dc17f1a2a7ac3ea763f1e0a048"
+      }
     },
     {
       "rank": 6,
       "name": "Servo",
       "status": "packed",
-      "version": "1.1.2",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "d0aa1b9b64e9babee7f56d541776eec07d2f32d612709b19854ec938597f8117",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "Servo@1.1.2",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/servo/1.1.2/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/servo/1.1.2/1fbc96e6/pack.tar.br",
-        "sha256": "95c95688f2bc99248d169e1b86a5dd95fb0547d704eb4f9c3f65996465f5f0cf",
         "bytes": 5403,
-        "version": "1.1.2",
+        "sha256": "95c95688f2bc99248d169e1b86a5dd95fb0547d704eb4f9c3f65996465f5f0cf",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.1.2",
+        "sourceSha256": "df039a9834205e48f37239263debd9b6a7524ce60c9c3f46332b68ceb608c4a5"
+      }
     },
     {
       "rank": 7,
       "name": "LiquidCrystal",
       "status": "packed",
-      "version": "1.0.7",
-      "sourceKind": "arduino-cli@1.0.7",
-      "sourceSha256": "f7b14c42afbbdcfbe66073e6ef1e4cbaa03f5d11f52f9ab91c916b6ccac38434",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "LiquidCrystal-1.0.7.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.7, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/liquidcrystal/1.0.7/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/liquidcrystal/1.0.7/1fbc96e6/pack.tar.br",
-        "sha256": "4ee7810e66974994b7d745a8db1f0d2b661aa7cb069d2ced1a30d595032f489c",
         "bytes": 4771,
-        "version": "1.0.7",
+        "sha256": "4ee7810e66974994b7d745a8db1f0d2b661aa7cb069d2ced1a30d595032f489c",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.7, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.0.7",
+        "sourceSha256": "1947f0e01cc52294c6fc0603cb13a16fa424a66f00d53ad837e7fc98f5a39f0a"
+      }
     },
     {
       "rank": 8,
       "name": "Stepper",
       "status": "packed",
-      "version": "1.1.3",
-      "sourceKind": "arduino-cli@1.1.3",
-      "sourceSha256": "85e91305a7c2a853ce9201d8261f150241be8c840d05a9adaff78412dcf66f7e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Stepper-1.1.3.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/stepper/1.1.3/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/stepper/1.1.3/1fbc96e6/pack.tar.br",
-        "sha256": "48484bb328581c593647313db428472b90c179187a0692e6cebf15c29be1bd27",
         "bytes": 3833,
-        "version": "1.1.3",
+        "sha256": "48484bb328581c593647313db428472b90c179187a0692e6cebf15c29be1bd27",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.3, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.1.3",
+        "sourceSha256": "8f6926abacd171e893f0854eab7e1600e8879d5aa52cd445150b2cf1016c779f"
+      }
     },
     {
       "rank": 9,
       "name": "SD",
       "status": "packed",
-      "version": "1.3.0",
-      "sourceKind": "arduino-cli@1.3.0",
-      "sourceSha256": "94b030f2ef4b55658e8505dc3043946878e6dc7644cbdcbf2b51bdea8bebff32",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SD-1.3.0.zip",
+      "reason": "Real library pack: 5 GCC object(s), 8 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/sd/1.3.0/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/sd/1.3.0/1fbc96e6/pack.tar.br",
-        "sha256": "dad7d38271e9e571f8b96c42dbb19b184bd277c3c7d4527367404be7c2cf9aab",
         "bytes": 41990,
-        "version": "1.3.0",
+        "sha256": "dad7d38271e9e571f8b96c42dbb19b184bd277c3c7d4527367404be7c2cf9aab",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 5,
-        "headers": 8,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 5 GCC object(s), 8 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.3.0",
+        "sourceSha256": "d4eee7168ecc4bde463a1674c8b4fbb850dfcf03b1539c5b7b8159052da93bb8"
+      }
     },
     {
       "rank": 10,
       "name": "FastLED",
       "status": "installable-not-packed",
       "version": "3.9.0",
-      "sourceKind": null,
-      "reason": "Installed/pinned library exists but no real pack: arduino-cli lib install FastLED@3.9.0 failed: Error installing FastLED: No valid dependencies solution found\n",
+      "sourceKind": "arduino-cli@3.9.0",
+      "reason": "Installed/pinned library exists but no real pack: all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "failure": {
         "stage": "pack100-stm",
-        "message": "arduino-cli lib install FastLED@3.9.0 failed: Error installing FastLED: No valid dependencies solution found\n"
+        "message": "all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
       }
     },
     {
       "rank": 11,
       "name": "Adafruit NeoPixel",
       "status": "packed",
-      "version": "1.15.5",
-      "sourceKind": "arduino-cli@1.15.5",
-      "sourceSha256": "3d767caa011ab3078df7fe3c3e0456359ce2bc309eba343932690a2c1612fd16",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_NeoPixel-1.15.5.zip",
+      "reason": "Real library pack: 6 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.15.5, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitneopixel/1.15.5/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitneopixel/1.15.5/1fbc96e6/pack.tar.br",
-        "sha256": "5c7b12df7d208d2ce746c631e6e2a8a4c12ded62ac61659357103077faaf848e",
         "bytes": 13167,
-        "version": "1.15.5",
+        "sha256": "5c7b12df7d208d2ce746c631e6e2a8a4c12ded62ac61659357103077faaf848e",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 6,
+        "version": "1.15.5",
+        "sourceSha256": "b713ddf55e48a5dd5e4446c8abbda1cc7f2378d70a4b042186a06389e76154c7"
+      }
+    },
+    {
+      "rank": 12,
+      "name": "Adafruit GFX Library",
+      "status": "packed",
+      "version": "1.12.6",
+      "sourceKind": "arduino-cli@1.12.6",
+      "sourceSha256": "7d4dc7a7522716d2c88a3b1b9b13521d33cfeeae9ebffa42c2dba0559696a997",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "Adafruit_GFX_Library-1.12.6.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitgfxlibrary/1.12.6/1fbc96e6/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitgfxlibrary/1.12.6/1fbc96e6/pack.tar.br",
+        "sha256": "cb28f9c51730bd727ed7d791a2029c78b5298a3c5c287485d1f9fb0c54b7fa85",
+        "bytes": 202027,
+        "version": "1.12.6",
+        "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
+        "objects": 4,
+        "headers": 57,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 4 GCC object(s), 57 verbatim header(s); installed arduino-cli@1.12.6, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+    },
+    {
+      "rank": 13,
+      "name": "Adafruit SSD1306",
+      "status": "packed",
+      "version": "2.5.18",
+      "sourceKind": "arduino-cli@2.5.18",
+      "sourceSha256": "a10def273f62ebb915a4803c0280d64323f325b2d805efcba890983c1e0d4a9c",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "Adafruit_SSD1306-2.5.18.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitssd1306/2.5.18/1fbc96e6/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitssd1306/2.5.18/1fbc96e6/pack.tar.br",
+        "sha256": "13b7eacc46c6bcc3f0d75a1953ab241bdf1216204900fe4663d398febefc07ea",
+        "bytes": 10687,
+        "version": "2.5.18",
+        "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
+        "objects": 1,
         "headers": 2,
         "verified": true,
         "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
         "coreVersion": "2.12.0"
       },
-      "reason": "Real library pack: 6 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.15.5, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
-    },
-    {
-      "rank": 12,
-      "name": "Adafruit GFX Library",
-      "status": "installable-not-packed",
-      "version": "1.12.6",
-      "sourceKind": null,
-      "reason": "Installed/pinned library exists but no real pack: arduino-cli lib install Adafruit GFX Library@1.12.6 failed: Error installing Adafruit GFX Library: No valid dependencies solution found\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "arduino-cli lib install Adafruit GFX Library@1.12.6 failed: Error installing Adafruit GFX Library: No valid dependencies solution found\n"
-      }
-    },
-    {
-      "rank": 13,
-      "name": "Adafruit SSD1306",
-      "status": "installable-not-packed",
-      "version": "2.5.17",
-      "sourceKind": "arduino-cli@2.5.17",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header splash.h: 8.rdPortClr = SPITFT_CLR_REG(rd);\n      |                      ^~~~~~~~~~~~~~\nMultiple libraries were found for \"splash.h\"\n  Used: /home/danish1075/Arduino/libraries/Adafruit_SH110X\n  Not used: /home/danish1075/Arduino/libraries/Adafruit_SSD1306\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header splash.h: 8.rdPortClr = SPITFT_CLR_REG(rd);\n      |                      ^~~~~~~~~~~~~~\nMultiple libraries were found for \"splash.h\"\n  Used: /home/danish1075/Arduino/libraries/Adafruit_SH110X\n  Not used: /home/danish1075/Arduino/libraries/Adafruit_SSD1306\nError during build: exit status 1\n"
-      }
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@2.5.18, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
     },
     {
       "rank": 14,
       "name": "Adafruit BusIO",
       "status": "packed",
-      "version": "1.17.4",
-      "sourceKind": "arduino-cli@1.17.4",
-      "sourceSha256": "c7bab1b6c6eee64b50964c8e149b795719a01f1d9dfcdcef170b35daa696349b",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BusIO-1.17.4.zip",
+      "reason": "Real library pack: 4 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.17.4, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitbusio/1.17.4/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitbusio/1.17.4/1fbc96e6/pack.tar.br",
-        "sha256": "6cdb67b3bd8a0d78219d1178c74201fa934a45ff34fef55438acb6da56eaa525",
         "bytes": 10168,
-        "version": "1.17.4",
+        "sha256": "6cdb67b3bd8a0d78219d1178c74201fa934a45ff34fef55438acb6da56eaa525",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 4,
-        "headers": 5,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 4 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.17.4, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.17.4",
+        "sourceSha256": "0e5f7afd4f98107a856db632dd5b44a8e980b2a5f9d0b8b72d88c1c8f94f1862"
+      }
     },
     {
       "rank": 15,
       "name": "Adafruit Unified Sensor",
       "status": "packed",
-      "version": "1.1.15",
-      "sourceKind": "arduino-cli@1.1.15",
-      "sourceSha256": "d64cdec0b817535f568fc3b8b8d44e7e097749f5ab8040aea573f412a3cbaec6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_Unified_Sensor-1.1.15.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.15, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitunifiedsensor/1.1.15/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitunifiedsensor/1.1.15/1fbc96e6/pack.tar.br",
-        "sha256": "1e7d2b3601a32a2a37e7f08b7dbe1586ce959f2e38c9dba6873cdda88f70089a",
         "bytes": 8216,
-        "version": "1.1.15",
+        "sha256": "1e7d2b3601a32a2a37e7f08b7dbe1586ce959f2e38c9dba6873cdda88f70089a",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.15, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.1.15",
+        "sourceSha256": "09a035a77c1a1a223d5cba122f3f5f996b10f1778eb0c3b5f3f88ad6df4b880e"
+      }
     },
     {
       "rank": 16,
       "name": "DHT sensor library",
       "status": "packed",
-      "version": "1.4.7",
-      "sourceKind": "arduino-cli@1.4.7",
-      "sourceSha256": "5c5d3881b49840c7be98cc0848a48930bbac364fadc7edb7965fe98f9bb1463f",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "DHT_sensor_library-1.4.7.zip",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/dhtsensorlibrary/1.4.7/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/dhtsensorlibrary/1.4.7/1fbc96e6/pack.tar.br",
-        "sha256": "6d21798e73f5a3a047f6a2fee782ff4da21c3ae7d1476357e6d5d08cf0d20721",
         "bytes": 7443,
-        "version": "1.4.7",
+        "sha256": "6d21798e73f5a3a047f6a2fee782ff4da21c3ae7d1476357e6d5d08cf0d20721",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.4.7",
+        "sourceSha256": "ca38c2a70831f29a2c9e6b1183852b79cb8b104dc045f7b1b16552b4868c4e76"
+      }
     },
     {
       "rank": 17,
       "name": "ArduinoJson",
-      "status": "installable-not-packed",
+      "status": "packed",
       "version": "7.4.3",
       "sourceKind": "arduino-cli@7.4.3",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: ures/wasm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header Configuration.hpp: ures/wasm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "sourceSha256": "cd8d2f7e4f06eb7e215beecb0de5326a82d047a994e84246572ad73ddc52746f",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "ArduinoJson-7.4.3.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/arduinojson/7.4.3/1fbc96e6/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/arduinojson/7.4.3/1fbc96e6/pack.tar.br",
+        "sha256": "c9f4e694dd4ec21fd61f3fcaf0c4b3b1be4fb58c0840e9e24be0766b88f554a8",
+        "bytes": 52649,
+        "version": "7.4.3",
+        "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
+        "objects": 0,
+        "headers": 141,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
     },
     {
       "rank": 18,
       "name": "PubSubClient",
       "status": "packed",
-      "version": "2.8",
-      "sourceKind": "arduino-cli@2.8",
-      "sourceSha256": "88d7b1fdf1ea53d26bd252ef1a9c77afdfdf4a04e8c9fd83d31340eb4e0680a4",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "PubSubClient@2.8",
+      "reason": "Real library pack: 1 GCC object(s), 10 verbatim header(s); installed arduino-cli@2.8, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/pubsubclient/2.8/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/pubsubclient/2.8/1fbc96e6/pack.tar.br",
-        "sha256": "0047274f4e1f46ab85979028f47e07d357909fe0f391000bbbdb59c5d3378329",
         "bytes": 10920,
-        "version": "2.8",
+        "sha256": "0047274f4e1f46ab85979028f47e07d357909fe0f391000bbbdb59c5d3378329",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 10,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 10 verbatim header(s); installed arduino-cli@2.8, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.8",
+        "sourceSha256": "a6b704f8d8c17dbb0195d8f4e4040927cd4860996cd931d45987b4bd48749b72"
+      }
     },
     {
       "rank": 19,
       "name": "IRremote",
       "status": "packed",
-      "version": "4.7.1",
-      "sourceKind": "arduino-cli@4.7.1",
-      "sourceSha256": "33d7630e883cc60088b8d81f4fd1129b72bf14894edd56ec3ddbed998b3d4ce1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "IRremote-4.7.1.zip",
+      "reason": "Real library pack: 0 GCC object(s), 39 verbatim header(s); installed arduino-cli@4.7.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/irremote/4.7.1/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/irremote/4.7.1/1fbc96e6/pack.tar.br",
-        "sha256": "4cd4a07829b9d69028e2e86806cd4619eb4c14a51a602585502a1f61e7ce1af9",
         "bytes": 110208,
-        "version": "4.7.1",
+        "sha256": "4cd4a07829b9d69028e2e86806cd4619eb4c14a51a602585502a1f61e7ce1af9",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 0,
-        "headers": 39,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 39 verbatim header(s); installed arduino-cli@4.7.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "4.7.1",
+        "sourceSha256": "88a62a438472c22fd55c9c5a4706e4b26e92c49dd0ad5baa7118558f7a765447"
+      }
     },
     {
       "rank": 20,
       "name": "U8glib",
       "status": "installable-not-packed",
-      "version": "1.19.1",
-      "sourceKind": "arduino-cli@1.19.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 21,
       "name": "U8g2",
       "status": "packed",
-      "version": "2.36.19",
-      "sourceKind": "arduino-cli@2.36.19",
-      "sourceSha256": "c9de6e5a5aa2e2884d3296c6a86be4bc2770e27b11d4302ab5134273ccb6a670",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "U8g2-2.36.19.zip",
+      "reason": "Real library pack: 134 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.36.19, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/u8g2/2.36.19/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/u8g2/2.36.19/1fbc96e6/pack.tar.br",
-        "sha256": "19806c350a8d744a118d01d1f9aaa31ead84c938d723dee095efcec06f64473b",
         "bytes": 6532057,
-        "version": "2.36.19",
+        "sha256": "19806c350a8d744a118d01d1f9aaa31ead84c938d723dee095efcec06f64473b",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 134,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 134 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.36.19, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.36.19",
+        "sourceSha256": "df6b687eefac15f2284389a7564d35393eb25ece8a4aac4939e594de4b3e8bd2"
+      }
     },
     {
       "rank": 22,
       "name": "NeoPixelBus by Makuna",
       "status": "packed",
-      "version": "2.8.4",
-      "sourceKind": "arduino-cli@2.8.4",
-      "sourceSha256": "35d341c0e49cbf0fabb23feeeaca390ede647b2e1ac7887cf19fcaf994dda005",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "NeoPixelBus_by_Makuna-2.8.4.zip",
+      "reason": "Real library pack: 26 GCC object(s), 132 verbatim header(s); installed arduino-cli@2.8.4, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/neopixelbusbymakuna/2.8.4/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/neopixelbusbymakuna/2.8.4/1fbc96e6/pack.tar.br",
-        "sha256": "31eb722d1511d5769de82b2412b5779056097c6c1c77c1ac0970515003bfc96b",
         "bytes": 103552,
-        "version": "2.8.4",
+        "sha256": "31eb722d1511d5769de82b2412b5779056097c6c1c77c1ac0970515003bfc96b",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 26,
-        "headers": 132,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 26 GCC object(s), 132 verbatim header(s); installed arduino-cli@2.8.4, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.8.4",
+        "sourceSha256": "e7b2185d80e42cbaa8a64563ca497c44550055da57c43b45ef2a76c55dd015e6"
+      }
     },
     {
       "rank": 23,
       "name": "Adafruit BME280 Library",
       "status": "packed",
-      "version": "2.3.0",
-      "sourceKind": "arduino-cli@2.3.0",
-      "sourceSha256": "5aa74162cd944abb85143d2e9daa18b6dbe64f167f54c95d4e9e4f283573cfe5",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BME280_Library-2.3.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitbme280library/2.3.0/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitbme280library/2.3.0/1fbc96e6/pack.tar.br",
-        "sha256": "97219cc4621c1f0092eb48b4709afa915d870d23e99a408954b4a4cf7a5d63c6",
         "bytes": 8558,
-        "version": "2.3.0",
+        "sha256": "97219cc4621c1f0092eb48b4709afa915d870d23e99a408954b4a4cf7a5d63c6",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.3.0",
+        "sourceSha256": "91d245d8b89ba941afe94cbd9db4d5e87ba74e4305298fcbcfe9c97f86a917dc"
+      }
     },
     {
       "rank": 24,
       "name": "Adafruit BMP280 Library",
       "status": "packed",
-      "version": "3.0.0",
-      "sourceKind": "arduino-cli@3.0.0",
-      "sourceSha256": "415531a76ae32f65290e23cf41b21360244259e953838dd7c4d5ff571283e02e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BMP280_Library-3.0.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitbmp280library/3.0.0/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitbmp280library/3.0.0/1fbc96e6/pack.tar.br",
-        "sha256": "61bce6890f72786dce6578b70fa39cba6061beae815d52f56ee327a1d32a2a44",
         "bytes": 7567,
-        "version": "3.0.0",
+        "sha256": "61bce6890f72786dce6578b70fa39cba6061beae815d52f56ee327a1d32a2a44",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "3.0.0",
+        "sourceSha256": "84a97233a640dcf948ae88c3fe26b7ab18441a5105e105b9d7ee897a1259fd25"
+      }
     },
     {
       "rank": 25,
       "name": "Adafruit SHT31 Library",
       "status": "packed",
-      "version": "2.2.2",
-      "sourceKind": "arduino-cli@2.2.2",
-      "sourceSha256": "3b5aad3dabb11d5738d363e41abfc396362305c9dad389e256fee062b2ce4af3",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_SHT31_Library-2.2.2.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitsht31library/2.2.2/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitsht31library/2.2.2/1fbc96e6/pack.tar.br",
-        "sha256": "ef6ed9e7a53eb38e0bfcc8d1894ce36eea45a8428ec3213757f4d52b1580989d",
         "bytes": 4300,
-        "version": "2.2.2",
+        "sha256": "ef6ed9e7a53eb38e0bfcc8d1894ce36eea45a8428ec3213757f4d52b1580989d",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.2.2",
+        "sourceSha256": "058436d010fc697580beec1bffc9ed8fcde259d613e9a1ccd8f3de47035f4996"
+      }
     },
     {
       "rank": 26,
       "name": "Adafruit MCP9808 Library",
       "status": "packed",
-      "version": "2.0.2",
-      "sourceKind": "arduino-cli@2.0.2",
-      "sourceSha256": "683d53eb28653ecb97b7a67a5941063fd526bfdafd63159b97d9c35fdf2a9d42",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_MCP9808_Library-2.0.2.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitmcp9808library/2.0.2/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitmcp9808library/2.0.2/1fbc96e6/pack.tar.br",
-        "sha256": "bcd0ce2bd4913dc0a9ce6c7dd68f590830a977efc1adcfbad990eb4e41b1e22f",
         "bytes": 4866,
-        "version": "2.0.2",
+        "sha256": "bcd0ce2bd4913dc0a9ce6c7dd68f590830a977efc1adcfbad990eb4e41b1e22f",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.0.2",
+        "sourceSha256": "e1c3c6565395f4bbf4447157152544b956db72a1878d3beb33c52d8d7a4075fb"
+      }
     },
     {
       "rank": 27,
       "name": "Adafruit ADS1X15",
       "status": "packed",
-      "version": "2.6.2",
-      "sourceKind": "arduino-cli@2.6.2",
-      "sourceSha256": "a7c0e3c936a98847034ce7e720cab964b6ca651dfd761a62b6d7b55374d9bacb",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_ADS1X15-2.6.2.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitads1x15/2.6.2/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitads1x15/2.6.2/1fbc96e6/pack.tar.br",
-        "sha256": "5306d4c95a614e71860912eaaea2978d5599ef3774611baf312140877e14d896",
         "bytes": 5497,
-        "version": "2.6.2",
+        "sha256": "5306d4c95a614e71860912eaaea2978d5599ef3774611baf312140877e14d896",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.6.2",
+        "sourceSha256": "6fd251339ef2bca975e24f7e6f622053c8d7f7887aab8f34a8cdb2c2e3ba7b07"
+      }
     },
     {
       "rank": 28,
       "name": "Adafruit Motor Shield V2",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 29,
       "name": "Adafruit Wave Shield",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Wave Shield: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit Wave Shield: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 30,
       "name": "CapacitiveSensor",
       "status": "installable-not-packed",
-      "version": "0.5.1",
-      "sourceKind": "arduino-cli@0.5.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 31,
       "name": "TimerOne",
       "status": "installable-not-packed",
-      "version": "1.1.1",
-      "sourceKind": "arduino-cli@1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: -compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: -compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 32,
       "name": "TimerThree",
       "status": "installable-not-packed",
-      "version": "1.1",
-      "sourceKind": "arduino-cli@1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: -compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: -compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 33,
       "name": "EnableInterrupt",
       "status": "installable-not-packed",
-      "version": "1.1.0",
-      "sourceKind": "arduino-cli@1.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 34,
       "name": "NewPing",
       "status": "packed",
-      "version": "1.9.7",
-      "sourceKind": "arduino-cli@1.9.7",
-      "sourceSha256": "7f4c4ef7f39a1ce8a6bf05580717712fc3e669ee5b0c343479569d5e2e374564",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "NewPing-1.9.7.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.9.7, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/newping/1.9.7/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/newping/1.9.7/1fbc96e6/pack.tar.br",
-        "sha256": "6a58ef9d6298fff49302c8b0238e0ec6eb4cf7135286de50680c8770cafe09bb",
         "bytes": 7256,
-        "version": "1.9.7",
+        "sha256": "6a58ef9d6298fff49302c8b0238e0ec6eb4cf7135286de50680c8770cafe09bb",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.9.7, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.9.7",
+        "sourceSha256": "eabce816496762dadb5ab071549719ab14303c9453f362d777f590d1e96e991d"
+      }
     },
     {
       "rank": 35,
       "name": "OneWire",
       "status": "packed",
-      "version": "2.3.8",
-      "sourceKind": "arduino-cli@2.3.8",
-      "sourceSha256": "dd76d1480a2f4c94348e8c8307ea74206d2936d9c80c73be67783fd200f2be17",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "OneWire-2.3.8.zip",
+      "reason": "Real library pack: 1 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.3.8, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/onewire/2.3.8/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/onewire/2.3.8/1fbc96e6/pack.tar.br",
-        "sha256": "1499cbbb91adc52c7714fd3619fd4ff21915332423301daefcbfad89e301ed17",
         "bytes": 9366,
-        "version": "2.3.8",
+        "sha256": "1499cbbb91adc52c7714fd3619fd4ff21915332423301daefcbfad89e301ed17",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 3,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.3.8, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.3.8",
+        "sourceSha256": "ed33cee6f6a2754f37aa2e33aaca8fa1521309f5a5d245723e39f704a27582e3"
+      }
     },
     {
       "rank": 36,
       "name": "DallasTemperature",
       "status": "packed",
-      "version": "4.0.6",
-      "sourceKind": "arduino-cli@4.0.6",
-      "sourceSha256": "fb90dffd2bbd10b8eb5943968e8300ada5e4af17793b0f80c10359702d9de4e4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "DallasTemperature-4.0.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@4.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/dallastemperature/4.0.6/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/dallastemperature/4.0.6/1fbc96e6/pack.tar.br",
-        "sha256": "e7a01077e56f2b2e9221407756555de3423b5ee60398eb952733604225852c96",
         "bytes": 8128,
-        "version": "4.0.6",
+        "sha256": "e7a01077e56f2b2e9221407756555de3423b5ee60398eb952733604225852c96",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@4.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "4.0.6",
+        "sourceSha256": "9de85de569851cdf61c8ed70b8134521e5a6b50e9ed1680f5698e392399b4010"
+      }
     },
     {
       "rank": 37,
       "name": "RTClib",
       "status": "packed",
-      "version": "2.1.4",
-      "sourceKind": "arduino-cli@2.1.4",
-      "sourceSha256": "8dc4bbf8f25e12353533778f13295e9fe12ed6a92d66a8e8c062b24d83fe70dd",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "RTClib-2.1.4.zip",
+      "reason": "Real library pack: 7 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.4, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/rtclib/2.1.4/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/rtclib/2.1.4/1fbc96e6/pack.tar.br",
-        "sha256": "9f88fd38a6a266601f04cc46e774ee3dbb926f62f5af012f46a11bc3de48681c",
         "bytes": 13781,
-        "version": "2.1.4",
+        "sha256": "9f88fd38a6a266601f04cc46e774ee3dbb926f62f5af012f46a11bc3de48681c",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 7,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.4, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.1.4",
+        "sourceSha256": "e9c2aed84d9f9638866886882b42e92e0e70329ea06e8fc2c333ab369bf6083b"
+      }
     },
     {
       "rank": 38,
       "name": "Time",
       "status": "packed",
-      "version": "1.6.1",
-      "sourceKind": "arduino-cli@1.6.1",
-      "sourceSha256": "09db5897c234f5726523fb45a11e9b6b76e56940dcc0adbbcd32a9490fa09834",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Time-1.6.1.zip",
+      "reason": "Real library pack: 2 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/time/1.6.1/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/time/1.6.1/1fbc96e6/pack.tar.br",
-        "sha256": "d6f8793824a47e7d6a068d7c4928c25a6db2a6c28303708fad1bbe9f4a1c98f2",
         "bytes": 6956,
-        "version": "1.6.1",
+        "sha256": "d6f8793824a47e7d6a068d7c4928c25a6db2a6c28303708fad1bbe9f4a1c98f2",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 2,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.6.1",
+        "sourceSha256": "d0b9100bbefd50c292023c4b49ed7482525f0041c414b79de7c6e86ece4fa7cd"
+      }
     },
     {
       "rank": 39,
       "name": "ArduinoHttpClient",
       "status": "packed",
-      "version": "0.6.2",
-      "sourceKind": "arduino-cli@0.6.2",
-      "sourceSha256": "4e1f20d155ac1d4f71a324c0a4aa291c69e98ad7dbfaba7fcbccfd7493458954",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoHttpClient-0.6.2.zip",
+      "reason": "Real library pack: 5 GCC object(s), 7 verbatim header(s); installed arduino-cli@0.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/arduinohttpclient/0.6.2/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/arduinohttpclient/0.6.2/1fbc96e6/pack.tar.br",
-        "sha256": "ec0d0bd33784255e9509fe0804dc270a31818950bd702af34b6517aae9a02ff1",
         "bytes": 21342,
-        "version": "0.6.2",
+        "sha256": "ec0d0bd33784255e9509fe0804dc270a31818950bd702af34b6517aae9a02ff1",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 5,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 5 GCC object(s), 7 verbatim header(s); installed arduino-cli@0.6.2, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "0.6.2",
+        "sourceSha256": "9f25afabe77e1b322fc29fb251b97922c6b82b48d93da15fb33dfd2c78d37419"
+      }
     },
     {
       "rank": 40,
       "name": "WiFiNINA",
       "status": "installable-not-packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: -compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.h:303:12: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n  303 |     static PinStatus digitalRead(uint8_t pin);\n      |            ^~~~~~~~~\n      |            ITStatus\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: -compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.h:303:12: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n  303 |     static PinStatus digitalRead(uint8_t pin);\n      |            ^~~~~~~~~\n      |            ITStatus\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 41,
       "name": "WiFiEsp",
       "status": "packed",
-      "version": "2.2.2",
-      "sourceKind": "arduino-cli@2.2.2",
-      "sourceSha256": "2e5f01ad857db194de8b57b90a219b1bf7d2852d918493d24ec49d6b762b2be6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WiFiEsp-2.2.2.zip",
+      "reason": "Real library pack: 6 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/wifiesp/2.2.2/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/wifiesp/2.2.2/1fbc96e6/pack.tar.br",
-        "sha256": "36b6516c34a7e7fa328eec17dc82118c4d7ea9907957fdbbe8fcad7fd76509bf",
         "bytes": 29294,
-        "version": "2.2.2",
+        "sha256": "36b6516c34a7e7fa328eec17dc82118c4d7ea9907957fdbbe8fcad7fd76509bf",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 6,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.2.2",
+        "sourceSha256": "6df35275b97b0deb59bf0b78289021182d35bff8c1b954730cb50c79595809e8"
+      }
     },
     {
       "rank": 42,
       "name": "Adafruit ILI9341",
-      "status": "installable-not-packed",
-      "version": "1.6.4",
-      "sourceKind": "arduino-cli@1.6.4",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Adafruit_ILI9341.h: me/danish1075/Pictures/wasm-compiler/scratch/libraries/Adafruit_GFX_Library/src/Adafruit_SPITFT.cpp:442:22: note: in expansion of macro 'SPITFT_CLR_REG'\n  442 |     tft8.rdPortClr = SPITFT_CLR_REG(rd);\n      |                      ^~~~~~~~~~~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header Adafruit_ILI9341.h: me/danish1075/Pictures/wasm-compiler/scratch/libraries/Adafruit_GFX_Library/src/Adafruit_SPITFT.cpp:442:22: note: in expansion of macro 'SPITFT_CLR_REG'\n  442 |     tft8.rdPortClr = SPITFT_CLR_REG(rd);\n      |                      ^~~~~~~~~~~~~~\nError during build: exit status 1\n"
-      }
+      "status": "packed",
+      "version": "1.7.1",
+      "sourceKind": "arduino-cli@1.7.1",
+      "sourceSha256": "8bcb7b9c520919d5e919f374a36c8a08f3afb1dda301bced90aee9227964eb81",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "Adafruit_ILI9341-1.7.1.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitili9341/1.7.1/1fbc96e6/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitili9341/1.7.1/1fbc96e6/pack.tar.br",
+        "sha256": "f5e83ae7707bb78229849db6e09e5c6177701ba8f594cee114fb9f4977547581",
+        "bytes": 5217,
+        "version": "1.7.1",
+        "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
+        "objects": 1,
+        "headers": 1,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.7.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
     },
     {
       "rank": 43,
       "name": "Adafruit ST7735 and ST7789 Library",
-      "status": "installable-not-packed",
-      "version": "1.11.0",
-      "sourceKind": "arduino-cli@1.11.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Adafruit_ST77xx.h: me/danish1075/Pictures/wasm-compiler/scratch/libraries/Adafruit_GFX_Library/src/Adafruit_SPITFT.cpp:442:22: note: in expansion of macro 'SPITFT_CLR_REG'\n  442 |     tft8.rdPortClr = SPITFT_CLR_REG(rd);\n      |                      ^~~~~~~~~~~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header Adafruit_ST77xx.h: me/danish1075/Pictures/wasm-compiler/scratch/libraries/Adafruit_GFX_Library/src/Adafruit_SPITFT.cpp:442:22: note: in expansion of macro 'SPITFT_CLR_REG'\n  442 |     tft8.rdPortClr = SPITFT_CLR_REG(rd);\n      |                      ^~~~~~~~~~~~~~\nError during build: exit status 1\n"
-      }
+      "status": "packed",
+      "version": "1.12.0",
+      "sourceKind": "arduino-cli@1.12.0",
+      "sourceSha256": "60a88b11a026559712154df97488cc7512b72d5ac1b8ec91c8cace9c2ef853a8",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "Adafruit_ST7735_and_ST7789_Library-1.12.0.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitst7735andst7789library/1.12.0/1fbc96e6/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitst7735andst7789library/1.12.0/1fbc96e6/pack.tar.br",
+        "sha256": "68c40aec600e624d309eb12826f3e979b60d131ecc980ffc5a42d891597046d1",
+        "bytes": 8755,
+        "version": "1.12.0",
+        "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
+        "objects": 4,
+        "headers": 4,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 4 GCC object(s), 4 verbatim header(s); installed arduino-cli@1.12.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
     },
     {
       "rank": 44,
       "name": "Adafruit RGB LCD Shield Library",
       "status": "packed",
-      "version": "1.2.2",
-      "sourceKind": "arduino-cli@1.2.2",
-      "sourceSha256": "a8ce8c9c9e063a66774ba0481b99d0699d71e50ca06c8ef0e0fb4443ef6e82d4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_RGB_LCD_Shield_Library-1.2.2.zip",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitrgblcdshieldlibrary/1.2.2/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitrgblcdshieldlibrary/1.2.2/1fbc96e6/pack.tar.br",
-        "sha256": "cfde476206cb393db5d583c59a3450e4bcca51340c6a1cd06e7023342b28391c",
         "bytes": 7990,
-        "version": "1.2.2",
+        "sha256": "cfde476206cb393db5d583c59a3450e4bcca51340c6a1cd06e7023342b28391c",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.2, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.2.2",
+        "sourceSha256": "fd2c2b18b6389f75faa7f5e76515e2c7e083a76eaa829682df63605b9ab6f5e3"
+      }
     },
     {
       "rank": 45,
       "name": "Adafruit PN532 Library",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 46,
       "name": "Adafruit VS1053 Library",
       "status": "packed",
-      "version": "1.4.5",
-      "sourceKind": "arduino-cli@1.4.5",
-      "sourceSha256": "a17b57db53dbd6fe1335690fce4eb1d3b62432052df39ba69a3d42f02877bc5b",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_VS1053_Library-1.4.5.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitvs1053library/1.4.5/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitvs1053library/1.4.5/1fbc96e6/pack.tar.br",
-        "sha256": "8a500994162cc06436bd6e7469c7884da21dcf55e4572576b93171f3090b48f1",
         "bytes": 9798,
-        "version": "1.4.5",
+        "sha256": "8a500994162cc06436bd6e7469c7884da21dcf55e4572576b93171f3090b48f1",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.4.5",
+        "sourceSha256": "b68e0c258dfb8d333ae73f00d6cea599696293e2e4d35a6aa4d152fac2fb0b54"
+      }
     },
     {
       "rank": 47,
       "name": "SparkFun BME280",
       "status": "packed",
-      "version": "2.0.11",
-      "sourceKind": "arduino-cli@2.0.11",
-      "sourceSha256": "c46ab286756c5f0b371112e82326a877343aac51ab93a2c2b246006bb2f113b1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SparkFun_BME280-2.0.11.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.11, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/sparkfunbme280/2.0.11/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/sparkfunbme280/2.0.11/1fbc96e6/pack.tar.br",
-        "sha256": "15b3cf3c8fa637d418dd65664ddd89c2e83313b83751b658444d602681abc1e8",
         "bytes": 8364,
-        "version": "2.0.11",
+        "sha256": "15b3cf3c8fa637d418dd65664ddd89c2e83313b83751b658444d602681abc1e8",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.11, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.0.11",
+        "sourceSha256": "669886c8faaccb9a93ec9903ea61eda2e8115c3046347f7b314b18deb21b12a1"
+      }
     },
     {
       "rank": 48,
       "name": "Sensirion SHT31",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Sensirion SHT31: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 49,
       "name": "Arduino Modbus",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Arduino Modbus: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 50,
       "name": "Arduino MQTT",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Arduino MQTT: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 51,
       "name": "WiFi",
       "status": "packed",
-      "version": "1.2.7",
-      "sourceKind": "arduino-cli@1.2.7",
-      "sourceSha256": "7364d34b37fe5e7e9343c18380a8fec288b3b8ba7115f49a7fe18c5b5cd94889",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WiFi-1.2.7.zip",
+      "reason": "Real library pack: 7 GCC object(s), 159 verbatim header(s); installed arduino-cli@1.2.7, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/wifi/1.2.7/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/wifi/1.2.7/1fbc96e6/pack.tar.br",
-        "sha256": "5496612d10ddd69e0beb03eb89a36655463094a82452a21048466ba47620ce82",
         "bytes": 250563,
-        "version": "1.2.7",
+        "sha256": "5496612d10ddd69e0beb03eb89a36655463094a82452a21048466ba47620ce82",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 7,
-        "headers": 159,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 159 verbatim header(s); installed arduino-cli@1.2.7, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.2.7",
+        "sourceSha256": "0af707c3ed6ba7527f64d16258187509fadaef5aaf3e46997c7abfe2a0e4d014"
+      }
     },
     {
       "rank": 52,
       "name": "Ethernet",
       "status": "packed",
-      "version": "2.0.2",
-      "sourceKind": "arduino-cli@2.0.2",
-      "sourceSha256": "e8688e417039c79d547d005f4deecbdaffde965823cfa79f64a18d67df1112d6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Ethernet-2.0.2.zip",
+      "reason": "Real library pack: 8 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/ethernet/2.0.2/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/ethernet/2.0.2/1fbc96e6/pack.tar.br",
-        "sha256": "a79405dfb6e935daa93083883f4bf29fa9dc28d0f548d94a57e91ae639b2c7c7",
         "bytes": 25297,
-        "version": "2.0.2",
+        "sha256": "a79405dfb6e935daa93083883f4bf29fa9dc28d0f548d94a57e91ae639b2c7c7",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 8,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 8 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.0.2",
+        "sourceSha256": "67bd477a6be0aaa660fcbfab2e2f4cf2a2a67f0fa7b84b8cc6943c775a3e7055"
+      }
     },
     {
       "rank": 53,
       "name": "ArduinoBLE",
       "status": "installable-not-packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 54,
       "name": "ArduinoMqttClient",
       "status": "packed",
-      "version": "0.1.8",
-      "sourceKind": "arduino-cli@0.1.8",
-      "sourceSha256": "97a19eab1ecb74bcdd6311cd5873dd15d265bd4f5f8a4a45fa0ac0871847c936",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoMqttClient-0.1.8.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@0.1.8, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/arduinomqttclient/0.1.8/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/arduinomqttclient/0.1.8/1fbc96e6/pack.tar.br",
-        "sha256": "7cec569d10d580a99a28bf8320d020ff8c58233a24f41dbf98e322591864441e",
         "bytes": 16241,
-        "version": "0.1.8",
+        "sha256": "7cec569d10d580a99a28bf8320d020ff8c58233a24f41dbf98e322591864441e",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@0.1.8, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "0.1.8",
+        "sourceSha256": "888b6b997cfb8f979cbeecf7580ae69cb4542ed676cdf8807bb08e6f685cc4e9"
+      }
     },
     {
       "rank": 55,
       "name": "WiFi101",
       "status": "installable-not-packed",
-      "version": "0.16.1",
-      "sourceKind": "arduino-cli@0.16.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: no objects from library for header WiFiServer.h"
-      }
+      "pack": null
     },
     {
       "rank": 56,
       "name": "WiFiManager",
       "status": "packed",
-      "version": "2.0.17",
-      "sourceKind": "arduino-cli@2.0.17",
-      "sourceSha256": "88b64b7dd123f30b2e7fec0f96f260abd354507dff347c038b2abfd929ba35e1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WiFiManager-2.0.17.zip",
+      "reason": "Real library pack: 1 GCC object(s), 6 verbatim header(s); installed arduino-cli@2.0.17, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/wifimanager/2.0.17/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/wifimanager/2.0.17/1fbc96e6/pack.tar.br",
-        "sha256": "d8ec94bca4d67d867779db525b416b8ce721253b788ab61bfeba87487e7e5864",
         "bytes": 19829,
-        "version": "2.0.17",
+        "sha256": "d8ec94bca4d67d867779db525b416b8ce721253b788ab61bfeba87487e7e5864",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 6,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 6 verbatim header(s); installed arduino-cli@2.0.17, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.0.17",
+        "sourceSha256": "995b73bc2e29d9ed8caedfdc90c69dee356c13a452a147cd95fefd9800bb93c9"
+      }
     },
     {
       "rank": 57,
       "name": "GSM",
       "status": "installable-not-packed",
-      "version": "1.0.6",
-      "sourceKind": "arduino-cli@1.0.6",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 58,
       "name": "TinyGSM",
       "status": "packed",
-      "version": "0.13.0-rc.1",
-      "sourceKind": "arduino-cli@0.13.0-rc.1",
-      "sourceSha256": "a63fb33661edc1e9e9de93f96707d6d46cec1534f03e99075f2a1912ec95e94d",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TinyGSM-0.13.0-rc.1.zip",
+      "reason": "Real library pack: 0 GCC object(s), 30 verbatim header(s); installed arduino-cli@0.13.0-rc.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/tinygsm/0.13.0-rc.1/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/tinygsm/0.13.0-rc.1/1fbc96e6/pack.tar.br",
-        "sha256": "5353a9d529f4f816774d76fb243cbb8f9c1ff96adc475df6c06c275bd3592a52",
         "bytes": 93101,
-        "version": "0.13.0-rc.1",
+        "sha256": "5353a9d529f4f816774d76fb243cbb8f9c1ff96adc475df6c06c275bd3592a52",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 0,
-        "headers": 30,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 30 verbatim header(s); installed arduino-cli@0.13.0-rc.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "0.13.0-rc.1",
+        "sourceSha256": "3022fd2e7c19c0abae8d7a582a3044bf816dac50172ae7dc8d94e5f377637246"
+      }
     },
     {
       "rank": 59,
       "name": "ArduinoIoTCloud",
       "status": "installable-not-packed",
-      "version": "2.10.0",
-      "sourceKind": "arduino-cli@2.10.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 60,
       "name": "ArduinoECCX08",
       "status": "packed",
-      "version": "1.4.1",
-      "sourceKind": "arduino-cli@1.4.1",
-      "sourceSha256": "c1f9067fd0ef154534fc15471db7787753f9f87d6ff24e574a90ce66d41b03a8",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoECCX08-1.4.1.zip",
+      "reason": "Real library pack: 7 GCC object(s), 10 verbatim header(s); installed arduino-cli@1.4.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/arduinoeccx08/1.4.1/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/arduinoeccx08/1.4.1/1fbc96e6/pack.tar.br",
-        "sha256": "b62b0c2d29b934de8fe035b1ce7e88ef6ea227736d44fa719151f0780993cdd3",
         "bytes": 26496,
-        "version": "1.4.1",
+        "sha256": "b62b0c2d29b934de8fe035b1ce7e88ef6ea227736d44fa719151f0780993cdd3",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 7,
-        "headers": 10,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 10 verbatim header(s); installed arduino-cli@1.4.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.4.1",
+        "sourceSha256": "9e767817c71cf68484ef0f5e4cbea9fd45146db0671dfb66fb13e5045025f524"
+      }
     },
     {
       "rank": 61,
       "name": "ArduinoBearSSL",
       "status": "packed",
-      "version": "1.8.0",
-      "sourceKind": "arduino-cli@1.8.0",
-      "sourceSha256": "f2523797abfb785fb86f2fd94a0048178d70b6dc65aa02afae198578f6f1966a",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoBearSSL-1.8.0.zip",
+      "reason": "Real library pack: 287 GCC object(s), 26 verbatim header(s); installed arduino-cli@1.8.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/arduinobearssl/1.8.0/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/arduinobearssl/1.8.0/1fbc96e6/pack.tar.br",
-        "sha256": "a382daa6a553a7208948049806adcab6dddedaa18afb4381c3b3d8099fbc36ac",
         "bytes": 257485,
-        "version": "1.8.0",
+        "sha256": "a382daa6a553a7208948049806adcab6dddedaa18afb4381c3b3d8099fbc36ac",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 287,
-        "headers": 26,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 287 GCC object(s), 26 verbatim header(s); installed arduino-cli@1.8.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.8.0",
+        "sourceSha256": "87b05dd8436674573adb6486730c688946c3f92c88662a5026bb949565a0e420"
+      }
     },
     {
       "rank": 62,
       "name": "WebSockets",
-      "status": "installable-not-packed",
-      "version": "1.3",
-      "sourceKind": null,
-      "reason": "Installed/pinned library exists but no real pack: arduino-cli lib install WebSockets@1.3 failed: Error installing WebSockets: No valid dependencies solution found\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "arduino-cli lib install WebSockets@1.3 failed: Error installing WebSockets: No valid dependencies solution found\n"
-      }
+      "status": "packed",
+      "version": "2.7.2",
+      "sourceKind": "arduino-cli@2.7.2",
+      "sourceSha256": "cace4969401d5a015d3558fd501c7449a946beaa90b7313cc5b262014b54ae7e",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "WebSockets-2.7.2.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/websockets/2.7.2/1fbc96e6/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/websockets/2.7.2/1fbc96e6/pack.tar.br",
+        "sha256": "569ac41d558416df8d3c251d5d7efd1886af60bb0c7b77414c5771bceddba9f1",
+        "bytes": 37661,
+        "version": "2.7.2",
+        "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
+        "objects": 7,
+        "headers": 11,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 7 GCC object(s), 11 verbatim header(s); installed arduino-cli@2.7.2, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
     },
     {
       "rank": 63,
       "name": "ESPAsyncWebServer",
       "status": "installable-not-packed",
-      "version": "3.1.0",
-      "sourceKind": "arduino-cli@3.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 64,
       "name": "AsyncTCP",
       "status": "installable-not-packed",
-      "version": "1.1.4",
-      "sourceKind": "arduino-cli@1.1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: nary/canary.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: nary/canary.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 65,
       "name": "AsyncMqttClient",
       "status": "installable-not-packed",
-      "version": "0.9.0",
-      "sourceKind": "arduino-cli@0.9.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: mpiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: mpiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 66,
       "name": "ThingSpeak",
       "status": "packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
-      "sourceSha256": "b3a5c54564687127579beacbd8068962caaec82de8e26878a0dfb315d9c8bba1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ThingSpeak-2.1.1.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/thingspeak/2.1.1/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/thingspeak/2.1.1/1fbc96e6/pack.tar.br",
-        "sha256": "9db96494a192b906469db17f4251d0e0e6c47f296b63cfe21945ebfac901d4d8",
         "bytes": 9539,
-        "version": "2.1.1",
+        "sha256": "9db96494a192b906469db17f4251d0e0e6c47f296b63cfe21945ebfac901d4d8",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.1.1",
+        "sourceSha256": "3958bdd20e14b5cce3f2b10d6168d9b2205d78246a9d3278f32249c47cc3e2f8"
+      }
     },
     {
       "rank": 67,
       "name": "Blynk",
       "status": "installable-not-packed",
-      "version": "1.4.0",
-      "sourceKind": "arduino-cli@1.4.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: asm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: asm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 68,
       "name": "Adafruit MQTT Library",
       "status": "packed",
-      "version": "3.0.0",
-      "sourceKind": "arduino-cli@3.0.0",
-      "sourceSha256": "f8347bcb743a8d1109bec9ff98ca56c9aeca7d129e41022d7cf9d4409406dae4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_MQTT_Library-3.0.0.zip",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitmqttlibrary/3.0.0/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitmqttlibrary/3.0.0/1fbc96e6/pack.tar.br",
-        "sha256": "085325ceef8d0d4f15350c3a1ab63370726f65dbaa8a706b9ececb71890e2286",
         "bytes": 14469,
-        "version": "3.0.0",
+        "sha256": "085325ceef8d0d4f15350c3a1ab63370726f65dbaa8a706b9ececb71890e2286",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 2,
-        "headers": 3,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "3.0.0",
+        "sourceSha256": "363d73a483580657a45fc6afe49b67e3eff4edf9e7c00f4fe893ce18ee12a952"
+      }
     },
     {
       "rank": 69,
       "name": "Adafruit FONA Library",
       "status": "packed",
-      "version": "2.0.6",
-      "sourceKind": "arduino-cli@2.0.6",
-      "sourceSha256": "4322c3b037c03cfc4de2f2f60925844b8fbdf83ad6d67b4095dfd717b0fa10e9",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_FONA_Library-2.0.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitfonalibrary/2.0.6/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitfonalibrary/2.0.6/1fbc96e6/pack.tar.br",
-        "sha256": "4f2ec31d10d0807b25bdb9160263704fa4d0594deb252751f6fa0750071b99f0",
         "bytes": 18294,
-        "version": "2.0.6",
+        "sha256": "4f2ec31d10d0807b25bdb9160263704fa4d0594deb252751f6fa0750071b99f0",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 5,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.0.6",
+        "sourceSha256": "c85318ce859be3febd48e99604bcd4bf35dcd2f7b65239081d633fe487656759"
+      }
     },
     {
       "rank": 70,
       "name": "Adafruit GPS Library",
       "status": "packed",
-      "version": "1.9.0",
-      "sourceKind": "arduino-cli@1.9.0",
-      "sourceSha256": "b7756acb7b3fdde12426b43b29ee32be716800688355cd088a45d44c4f1e4071",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_GPS_Library-1.9.0.zip",
+      "reason": "Real library pack: 6 GCC object(s), 9 verbatim header(s); installed arduino-cli@1.9.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitgpslibrary/1.9.0/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitgpslibrary/1.9.0/1fbc96e6/pack.tar.br",
-        "sha256": "89a7e2de82fa3605465e086c6ecf5a6c64e63f591062896c170e5746bedfc5ec",
         "bytes": 32557,
-        "version": "1.9.0",
+        "sha256": "89a7e2de82fa3605465e086c6ecf5a6c64e63f591062896c170e5746bedfc5ec",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 6,
-        "headers": 9,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 9 verbatim header(s); installed arduino-cli@1.9.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.9.0",
+        "sourceSha256": "3bb19fac264fd56a457564badf68b20b12d833ded8bd3163a359a19e71dd3081"
+      }
     },
     {
       "rank": 71,
       "name": "TinyGPSPlus",
       "status": "packed",
-      "version": "1.0.3",
-      "sourceKind": "arduino-cli@1.0.3",
-      "sourceSha256": "4f057c0dfa1f047a968eb00fb2ee98e33e07448493fbf5209c82c2a8a3281cc2",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TinyGPSPlus-1.0.3.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/tinygpsplus/1.0.3/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/tinygpsplus/1.0.3/1fbc96e6/pack.tar.br",
-        "sha256": "dc48aec35bcdfda0957a569db0984dffda1cecc77403e215b5577ae2a32bd2b0",
         "bytes": 6970,
-        "version": "1.0.3",
+        "sha256": "dc48aec35bcdfda0957a569db0984dffda1cecc77403e215b5577ae2a32bd2b0",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.0.3",
+        "sourceSha256": "ff7d41ce3e13f2c1afb4d38188e67c3c55b39271724d034d9beea9efafc04684"
+      }
     },
     {
       "rank": 72,
       "name": "NeoGPS",
       "status": "packed",
-      "version": "4.2.9",
-      "sourceKind": "arduino-cli@4.2.9",
-      "sourceSha256": "5cfd3a9737fd8b67959d59c76901155967472e38df8bd806481b8b4f51e40169",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "NeoGPS-4.2.9.zip",
+      "reason": "Real library pack: 10 GCC object(s), 38 verbatim header(s); installed arduino-cli@4.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/neogps/4.2.9/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/neogps/4.2.9/1fbc96e6/pack.tar.br",
-        "sha256": "48fd6906de260bfe77a00daa2d7e70d97f1bd9332ae6536c2202dcdaa8e8710a",
         "bytes": 49522,
-        "version": "4.2.9",
+        "sha256": "48fd6906de260bfe77a00daa2d7e70d97f1bd9332ae6536c2202dcdaa8e8710a",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 10,
-        "headers": 38,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 10 GCC object(s), 38 verbatim header(s); installed arduino-cli@4.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "4.2.9",
+        "sourceSha256": "4200aed830a2245cd51dba78428d6ac4ae6c99e8171539324723119e11c1dceb"
+      }
     },
     {
       "rank": 73,
       "name": "RTCZero",
       "status": "installable-not-packed",
-      "version": "1.6.0",
-      "sourceKind": "arduino-cli@1.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: ish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: ish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 74,
       "name": "Arduino Low Power",
       "status": "installable-not-packed",
-      "version": "1.2.2",
-      "sourceKind": "arduino-cli@1.2.2",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 75,
       "name": "ArduinoOTA",
       "status": "installable-not-packed",
-      "version": "1.1.1",
-      "sourceKind": "arduino-cli@1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header InternalStorageESP.h: PEPROGRAM_FLASHWORD'?\n   93 |     if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, flashWriteAddress, addressData.u32) != HAL_OK)\n      |                           ^~~~~~~~~~~~~~~~~~~~~~\n      |                           FLASH_TYPEPROGRAM_FLASHWORD\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header InternalStorageESP.h: PEPROGRAM_FLASHWORD'?\n   93 |     if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, flashWriteAddress, addressData.u32) != HAL_OK)\n      |                           ^~~~~~~~~~~~~~~~~~~~~~\n      |                           FLASH_TYPEPROGRAM_FLASHWORD\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 76,
       "name": "SdFat",
       "status": "packed",
-      "version": "2.3.0",
-      "sourceKind": "arduino-cli@2.3.0",
-      "sourceSha256": "44337637960a3fe3d02377fae13d2f5a288197515361ac7f31c9f3d1f3bd579d",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SdFat-2.3.0.zip",
+      "reason": "Real library pack: 45 GCC object(s), 79 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/sdfat/2.3.0/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/sdfat/2.3.0/1fbc96e6/pack.tar.br",
-        "sha256": "4e7b9f542924377e282114f69c1e742948669c35df42b0ff704728f043dbd1e0",
         "bytes": 120747,
-        "version": "2.3.0",
+        "sha256": "4e7b9f542924377e282114f69c1e742948669c35df42b0ff704728f043dbd1e0",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 45,
-        "headers": 79,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 45 GCC object(s), 79 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.3.0",
+        "sourceSha256": "294face70e85e5c1292be82115d782fe048a72076f080fce67448fcc007a2c78"
+      }
     },
     {
       "rank": 77,
       "name": "DS3231",
       "status": "packed",
-      "version": "1.2.0",
-      "sourceKind": "arduino-cli@1.2.0",
-      "sourceSha256": "23486d557091d1f9662daa78678a0cb5c28acebf8d666218062acd2aff410f65",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "DS3231-1.2.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/ds3231/1.2.0/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/ds3231/1.2.0/1fbc96e6/pack.tar.br",
-        "sha256": "0bb0ce429c85ac449f5da91e264fc3e20db332411eec02a7ce218a06b13c7ddf",
         "bytes": 9773,
-        "version": "1.2.0",
+        "sha256": "0bb0ce429c85ac449f5da91e264fc3e20db332411eec02a7ce218a06b13c7ddf",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.2.0",
+        "sourceSha256": "0a2ae6e390c524e74f3a77d17c4f4c5e4f51aaadd2d18418b3f16de496d392e5"
+      }
     },
     {
       "rank": 78,
       "name": "TFT_eSPI",
       "status": "packed",
-      "version": "2.5.43",
-      "sourceKind": "arduino-cli@2.5.43",
-      "sourceSha256": "277a05b523f839e37309fc4de4dfcf0910d4eb0895b7335d10f4940aaf8e17fc",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TFT_eSPI-2.5.43.zip",
+      "reason": "Real library pack: 1 GCC object(s), 236 verbatim header(s); installed arduino-cli@2.5.43, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/tftespi/2.5.43/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/tftespi/2.5.43/1fbc96e6/pack.tar.br",
-        "sha256": "7f6731be8942da51d4e252d86b007e6ee55d8aae3ce499a81ffa478b34258f78",
         "bytes": 314566,
-        "version": "2.5.43",
+        "sha256": "7f6731be8942da51d4e252d86b007e6ee55d8aae3ce499a81ffa478b34258f78",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 236,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 236 verbatim header(s); installed arduino-cli@2.5.43, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.5.43",
+        "sourceSha256": "ef02fdc4845d555cb70d91f21ce843abf3173af22dc764eab3402c48d478d039"
+      }
     },
     {
       "rank": 79,
       "name": "lvgl",
       "status": "installable-not-packed",
-      "version": "9.6.0",
-      "sourceKind": "arduino-cli@9.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: asm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: asm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 80,
       "name": "MsTimer2",
       "status": "installable-not-packed",
-      "version": "1.1",
-      "sourceKind": "arduino-cli@1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: x/canary/canary.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header MsTimer2.h: x/canary/canary.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 81,
       "name": "SimpleTimer",
       "status": "packed",
-      "version": "1.0.0",
-      "sourceKind": "arduino-cli@1.0.0",
-      "sourceSha256": "38ad1f4d671f5a85e201bfcfd98fee04a9b5140f766f03c2e61c2a99b1b5f5ec",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SimpleTimer-1.0.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/simpletimer/1.0.0/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/simpletimer/1.0.0/1fbc96e6/pack.tar.br",
-        "sha256": "1c571d2f28385ee2dc8cf8b84e17ee250b9301379b9edb40c3b4d2c6b0c221d5",
         "bytes": 2705,
-        "version": "1.0.0",
+        "sha256": "1c571d2f28385ee2dc8cf8b84e17ee250b9301379b9edb40c3b4d2c6b0c221d5",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.0.0",
+        "sourceSha256": "43f5d088c53d1def2c3f4b634dd5555848d4cf5faa05e8d9b3c50bd4eb6fad07"
+      }
     },
     {
       "rank": 82,
       "name": "AccelStepper",
       "status": "packed",
-      "version": "1.64",
-      "sourceKind": "arduino-cli@1.64",
-      "sourceSha256": "ae284f99d2f169b50e9483f0b8c483c3ad52d3250f31935ab91378f3f3dd8bfc",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "AccelStepper@1.64",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.64, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/accelstepper/1.64/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/accelstepper/1.64/1fbc96e6/pack.tar.br",
-        "sha256": "ceeef64b9d10df86422e85535031bc35df27eae0ae29ee1e9257e1ca99cb2a6a",
         "bytes": 17135,
-        "version": "1.64",
+        "sha256": "ceeef64b9d10df86422e85535031bc35df27eae0ae29ee1e9257e1ca99cb2a6a",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.64, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.64",
+        "sourceSha256": "67ae77e6d325465c37143346bfb46b0c25177827597400e2fc95dc3520770c01"
+      }
     },
     {
       "rank": 83,
       "name": "Adafruit PWM Servo Driver Library",
       "status": "packed",
-      "version": "3.0.3",
-      "sourceKind": "arduino-cli@3.0.3",
-      "sourceSha256": "320902ab529a1cfcf4df35212fa0c30293956a6a456b198820df58de3504dbc6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_PWM_Servo_Driver_Library-3.0.3.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitpwmservodriverlibrary/3.0.3/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitpwmservodriverlibrary/3.0.3/1fbc96e6/pack.tar.br",
-        "sha256": "d4fc1a5d134e9e9e9f67d7af233dcf25f0c0ea65ebaa03dec0c5c7afa8e97f00",
         "bytes": 5298,
-        "version": "3.0.3",
+        "sha256": "d4fc1a5d134e9e9e9f67d7af233dcf25f0c0ea65ebaa03dec0c5c7afa8e97f00",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.3, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "3.0.3",
+        "sourceSha256": "bc7422a3b97c8b5afde06086e656c0f93fd25120088b488c0d8556283a5377c1"
+      }
     },
     {
       "rank": 84,
       "name": "Keypad",
       "status": "packed",
-      "version": "3.1.1",
-      "sourceKind": "arduino-cli@3.1.1",
-      "sourceSha256": "816e366073a7ca0353b962a973ba3a7c6852f73f8cc2ccb8a6c5223807e5faf5",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Keypad-3.1.1.zip",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@3.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/keypad/3.1.1/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/keypad/3.1.1/1fbc96e6/pack.tar.br",
-        "sha256": "c6dc9c9d981765b74e75691af67df3a42ca2ecfab068885802b08036540db924",
         "bytes": 15614,
-        "version": "3.1.1",
+        "sha256": "c6dc9c9d981765b74e75691af67df3a42ca2ecfab068885802b08036540db924",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@3.1.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "3.1.1",
+        "sourceSha256": "3e2a638d4f91affe27e44194b451f8bcbe179966e236969e3bed53f53960c4de"
+      }
     },
     {
       "rank": 85,
       "name": "Encoder",
       "status": "installable-not-packed",
-      "version": "1.4.4",
-      "sourceKind": "arduino-cli@1.4.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ictures/wasm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ictures/wasm-compiler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 86,
       "name": "Bounce2",
       "status": "packed",
-      "version": "2.71",
-      "sourceKind": "arduino-cli@2.71",
-      "sourceSha256": "5c5c3540b69911a5c4ba7705c42a4b7f5c895b8255d28af02aa618e09a0e15c1",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "Bounce2@2.71",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.71, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/bounce2/2.71/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/bounce2/2.71/1fbc96e6/pack.tar.br",
-        "sha256": "12f60bea2277acebc7a399c41667b42273fa802098bead2ac5e6733c656d5126",
         "bytes": 5310,
-        "version": "2.71",
+        "sha256": "12f60bea2277acebc7a399c41667b42273fa802098bead2ac5e6733c656d5126",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.71, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.71",
+        "sourceSha256": "a0329180bc3a2475591da36434550f17d6d44c1c0b1d1f7df145eb09527bd337"
+      }
     },
     {
       "rank": 87,
       "name": "AltSoftSerial",
       "status": "installable-not-packed",
-      "version": "1.4",
-      "sourceKind": "arduino-cli@1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: ler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: ler/scratch/sketches/stm32-genh7-weactminih750vbtx/canary/canary.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 88,
       "name": "TM1637",
       "status": "packed",
-      "version": "1.2.0",
-      "sourceKind": "arduino-cli@1.2.0",
-      "sourceSha256": "ece036479f5d983d1656ff0a1b1d750a1289e231db6dfec8939473185bf80eb1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TM1637-1.2.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/tm1637/1.2.0/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/tm1637/1.2.0/1fbc96e6/pack.tar.br",
-        "sha256": "8cfb1ff88d4d501737a5c593b00e24174214c51bb65ac5cf74de9424001e9fca",
         "bytes": 6739,
-        "version": "1.2.0",
+        "sha256": "8cfb1ff88d4d501737a5c593b00e24174214c51bb65ac5cf74de9424001e9fca",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.2.0",
+        "sourceSha256": "f6658437b8509237a22592a4ed2858556928c4849353a22d593afe01e845a056"
+      }
     },
     {
       "rank": 89,
       "name": "LedControl",
       "status": "packed",
-      "version": "1.0.6",
-      "sourceKind": "arduino-cli@1.0.6",
-      "sourceSha256": "977d48f508021a26d520a92766c03f63d2abe95e41e9e607d241e57015247afa",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "LedControl-1.0.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/ledcontrol/1.0.6/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/ledcontrol/1.0.6/1fbc96e6/pack.tar.br",
-        "sha256": "80ca473329405e4dd6621ad8b5d727ce00b2fb47cc0139490a1d8584b74f69f3",
         "bytes": 4810,
-        "version": "1.0.6",
+        "sha256": "80ca473329405e4dd6621ad8b5d727ce00b2fb47cc0139490a1d8584b74f69f3",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
+        "version": "1.0.6",
+        "sourceSha256": "f8760773e3d38eb1d95674f1cc933de34abdcd5de066adeeebe7c20d7a425efe"
+      }
+    },
+    {
+      "rank": 90,
+      "name": "Streaming",
+      "status": "packed",
+      "version": "6.3.0",
+      "sourceKind": "arduino-cli@6.3.0",
+      "sourceSha256": "d7d19a0dd38a196b0c33fb7f8e183baa19b19c60971f174229e1874268139913",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "Streaming-6.3.0.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/streaming/6.3.0/1fbc96e6/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/streaming/6.3.0/1fbc96e6/pack.tar.br",
+        "sha256": "6231e728477dd44b5d7b89824dfc53e82b6811118927793adf2d199829375131",
+        "bytes": 12170,
+        "version": "6.3.0",
+        "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
+        "objects": 0,
         "headers": 1,
         "verified": true,
         "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
         "coreVersion": "2.12.0"
       },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
-    },
-    {
-      "rank": 90,
-      "name": "Streaming",
-      "status": "installable-not-packed",
-      "version": "6.3.0",
-      "sourceKind": "arduino-cli@6.3.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: no objects from library for header Arduino.h"
-      }
+      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
     },
     {
       "rank": 91,
       "name": "CircularBuffer",
       "status": "packed",
-      "version": "1.4.0",
-      "sourceKind": "arduino-cli@1.4.0",
-      "sourceSha256": "3b30610ac51a35d8528d5ea9be16ccfadc4bf32c8e46631d534ced81730f54b4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "CircularBuffer-1.4.0.zip",
+      "reason": "Real library pack: 0 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/circularbuffer/1.4.0/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/circularbuffer/1.4.0/1fbc96e6/pack.tar.br",
-        "sha256": "f9bc61a28c000af15bd468cbf46b6fa27b3953f943c1e965a5ccd9dce9a16e98",
         "bytes": 4953,
-        "version": "1.4.0",
+        "sha256": "f9bc61a28c000af15bd468cbf46b6fa27b3953f943c1e965a5ccd9dce9a16e98",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 0,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.4.0",
+        "sourceSha256": "ed8ffc1c88b8eb09480ec8af06c15705c20b59d4dfdcfc9ec5037f28da565fef"
+      }
     },
     {
       "rank": 92,
       "name": "Adafruit DotStar",
       "status": "packed",
-      "version": "1.2.5",
-      "sourceKind": "arduino-cli@1.2.5",
-      "sourceSha256": "f801e2f57697c61d00e001b361e9a772c624333e07037d40f678bc99e91d1d41",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_DotStar-1.2.5.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.5, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitdotstar/1.2.5/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitdotstar/1.2.5/1fbc96e6/pack.tar.br",
-        "sha256": "ee3f909370a1e4a96d7f5e9995b11ebd6405096496c86a82e65eb5a88abe478f",
         "bytes": 16401,
-        "version": "1.2.5",
+        "sha256": "ee3f909370a1e4a96d7f5e9995b11ebd6405096496c86a82e65eb5a88abe478f",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.5, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.2.5",
+        "sourceSha256": "fc05f151557c9008ef3a855ff400b3e7486055cec7fcf47e349dd6f7e8dce227"
+      }
     },
     {
       "rank": 93,
       "name": "WS2812FX",
       "status": "packed",
-      "version": "1.4.7",
-      "sourceKind": "arduino-cli@1.4.7",
-      "sourceSha256": "faa2e7495524ef1f01e17f9da5d9a9cda0dc2d059c2fbaf926e232f0b13fed0f",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WS2812FX-1.4.7.zip",
+      "reason": "Real library pack: 3 GCC object(s), 21 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/ws2812fx/1.4.7/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/ws2812fx/1.4.7/1fbc96e6/pack.tar.br",
-        "sha256": "972c8a792935f302763cce3165e050da9e7f720cbba232e77a4d44ce34934ea0",
         "bytes": 32649,
-        "version": "1.4.7",
+        "sha256": "972c8a792935f302763cce3165e050da9e7f720cbba232e77a4d44ce34934ea0",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 3,
-        "headers": 21,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 3 GCC object(s), 21 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.4.7",
+        "sourceSha256": "a3ae416d9772bee7ee4f28992cb7bd96cb4ec3e8f50ad7dfeb8aaba8aea5d09c"
+      }
     },
     {
       "rank": 94,
       "name": "Adafruit MPU6050",
       "status": "packed",
-      "version": "2.2.9",
-      "sourceKind": "arduino-cli@2.2.9",
-      "sourceSha256": "acaad12ee2399f3225e6725e421d92699b006d7359cdda6ea5281c6b832cfc56",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_MPU6050-2.2.9.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitmpu6050/2.2.9/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitmpu6050/2.2.9/1fbc96e6/pack.tar.br",
-        "sha256": "b4aa8dd394109cb4aa174f37ab432194ec69bddcd7ea16ee5ba009a54994310c",
         "bytes": 8375,
-        "version": "2.2.9",
+        "sha256": "b4aa8dd394109cb4aa174f37ab432194ec69bddcd7ea16ee5ba009a54994310c",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.9, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.2.9",
+        "sourceSha256": "4c04bb501a3c274e55b332f8fed6792c7eaa7266b908c2601115b03be8277fcf"
+      }
     },
     {
       "rank": 95,
       "name": "Adafruit LIS3DH",
       "status": "packed",
-      "version": "1.3.0",
-      "sourceKind": "arduino-cli@1.3.0",
-      "sourceSha256": "95d652abd0ed616429c124bc6a8287cf59d32af93f258c6bea61dbea3a999850",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_LIS3DH-1.3.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitlis3dh/1.3.0/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitlis3dh/1.3.0/1fbc96e6/pack.tar.br",
-        "sha256": "cd43316a733ae7677e1249cab64e70528567a015e8b82d8e306449faf3d5a6c2",
         "bytes": 9061,
-        "version": "1.3.0",
+        "sha256": "cd43316a733ae7677e1249cab64e70528567a015e8b82d8e306449faf3d5a6c2",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.3.0",
+        "sourceSha256": "1d347684ae0c8d371a5aa0051b8f71f545549af8190db3e874180b95da3898d4"
+      }
     },
     {
       "rank": 96,
       "name": "Adafruit TSL2591 Library",
       "status": "packed",
-      "version": "1.4.5",
-      "sourceKind": "arduino-cli@1.4.5",
-      "sourceSha256": "f03c8d510c643718a70775e4b25e2fb1bf6158d0b459ee8fe937fdd3c440663e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_TSL2591_Library-1.4.5.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruittsl2591library/1.4.5/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruittsl2591library/1.4.5/1fbc96e6/pack.tar.br",
-        "sha256": "53f2fbab0d657d46ebcb104929764fac0ad677ea59d98ff229bb8a19dc9622c0",
         "bytes": 5490,
-        "version": "1.4.5",
+        "sha256": "53f2fbab0d657d46ebcb104929764fac0ad677ea59d98ff229bb8a19dc9622c0",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.4.5",
+        "sourceSha256": "927c7d6beebb48862583795958a1ebb3cdf44792e7228af566f803b9b0670a06"
+      }
     },
     {
       "rank": 97,
       "name": "Adafruit APDS9960 Library",
       "status": "packed",
-      "version": "1.3.1",
-      "sourceKind": "arduino-cli@1.3.1",
-      "sourceSha256": "398ebd20b9eebde98704bcd81d8f17e7751c0e35b449f17d0ec97313df2efc4d",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_APDS9960_Library-1.3.1.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitapds9960library/1.3.1/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitapds9960library/1.3.1/1fbc96e6/pack.tar.br",
-        "sha256": "ebfffe5c139354219f6fec8a6039b4970e67278af00036e65177a82ff2b36fb4",
         "bytes": 9540,
-        "version": "1.3.1",
+        "sha256": "ebfffe5c139354219f6fec8a6039b4970e67278af00036e65177a82ff2b36fb4",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.3.1",
+        "sourceSha256": "f547b0a8291cd98bf4e33ad945b35b5b9671aad3aeb9f23c8eb642a73cbc2c4e"
+      }
     },
     {
       "rank": 98,
       "name": "Adafruit BNO055",
       "status": "packed",
-      "version": "1.6.4",
-      "sourceKind": "arduino-cli@1.6.4",
-      "sourceSha256": "5c20e194016faad4c9c90926ec7254e33e68e222fdfd5179283c0d0aa7f43650",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BNO055-1.6.4.zip",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitbno055/1.6.4/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitbno055/1.6.4/1fbc96e6/pack.tar.br",
-        "sha256": "b8092387ab9d70c5d5caa643bbe8b161a4aa98974470787b1e5ab8e81a59a88e",
         "bytes": 10737,
-        "version": "1.6.4",
+        "sha256": "b8092387ab9d70c5d5caa643bbe8b161a4aa98974470787b1e5ab8e81a59a88e",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 5,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "1.6.4",
+        "sourceSha256": "c8e6858cab329712a1b04efecbb93d838ced436eb3de933f8247f2c251c6f1ef"
+      }
     },
     {
       "rank": 99,
       "name": "Adafruit BME680 Library",
       "status": "packed",
-      "version": "2.0.6",
-      "sourceKind": "arduino-cli@2.0.6",
-      "sourceSha256": "824ea4a31716b41cab109e547971ab7ae58e5d24c8b2eea99d22ae15b936996a",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BME680_Library-2.0.6.zip",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitbme680library/2.0.6/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitbme680library/2.0.6/1fbc96e6/pack.tar.br",
-        "sha256": "5476ac5a2e98365b4ee2a5565341c01683b88cc17cf52a9237b30736622ba15f",
         "bytes": 15932,
-        "version": "2.0.6",
+        "sha256": "5476ac5a2e98365b4ee2a5565341c01683b88cc17cf52a9237b30736622ba15f",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 2,
-        "headers": 3,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.0.6",
+        "sourceSha256": "8160ddcd8f335195d2d48c2d6834de5b77249085635c438f83d9c1c7f77f86ec"
+      }
     },
     {
       "rank": 100,
       "name": "Adafruit VEML7700 Library",
       "status": "packed",
-      "version": "2.1.6",
-      "sourceKind": "arduino-cli@2.1.6",
-      "sourceSha256": "64d11bcaf18425ebe643c3bab180f74642ca2d9e7003eb44d518d6ee63195497",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_VEML7700_Library-2.1.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.6, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitveml7700library/2.1.6/1fbc96e6/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genh7-weactminih750vbtx/adafruitveml7700library/2.1.6/1fbc96e6/pack.tar.br",
-        "sha256": "33cff37c9be8672f03ad8ca8b2410e77b04a1e31b1d8308d5b46dd843d99707a",
         "bytes": 5886,
-        "version": "2.1.6",
+        "sha256": "33cff37c9be8672f03ad8ca8b2410e77b04a1e31b1d8308d5b46dd843d99707a",
         "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.6, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; flagsHash read from WeActMiniH750VBTX core pack plan.json (flagsHash)."
+        "version": "2.1.6",
+        "sourceSha256": "a2fc8cd202bd7cd5e2635ba94e62331cd3c8c935bafecb3971672d6cd37d14a1"
+      }
     }
   ]
 }

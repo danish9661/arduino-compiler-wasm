@@ -6,14 +6,14 @@
   "coreVersion": "2.12.0",
   "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
   "flagsSource": "NUCLEO_H743ZI2 core pack plan.json (flagsHash)",
-  "generatedAt": "2026-12-14T17:07:11.431Z",
+  "generatedAt": "2026-12-20T15:07:46.478Z",
   "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
   "counts": {
-    "packed": 69,
-    "installable-not-packed": 31,
+    "packed": 71,
+    "installable-not-packed": 29,
     "not-applicable-to-family": 0
   },
-  "packedBytes": 8722886,
+  "packedBytes": 8787660,
   "packedNames": [
     "EEPROM",
     "SoftwareSerial",
@@ -29,6 +29,7 @@
     "Adafruit BusIO",
     "Adafruit Unified Sensor",
     "DHT sensor library",
+    "ArduinoJson",
     "PubSubClient",
     "IRremote",
     "U8g2",
@@ -74,6 +75,7 @@
     "Bounce2",
     "TM1637",
     "LedControl",
+    "Streaming",
     "CircularBuffer",
     "Adafruit DotStar",
     "WS2812FX",
@@ -89,188 +91,148 @@
     {
       "rank": 2,
       "name": "HID",
-      "version": "1.0",
       "reason": "Installed/pinned library exists but no real pack: HID: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 10,
       "name": "FastLED",
       "version": "3.9.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 17,
-      "name": "ArduinoJson",
-      "version": "7.4.3",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: ompiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+      "reason": "Installed/pinned library exists but no real pack: all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 20,
       "name": "U8glib",
-      "version": "1.19.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 28,
       "name": "Adafruit Motor Shield V2",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 29,
       "name": "Adafruit Wave Shield",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Wave Shield: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 30,
       "name": "CapacitiveSensor",
-      "version": "0.5.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 31,
       "name": "TimerOne",
-      "version": "1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: iler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 32,
       "name": "TimerThree",
-      "version": "1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: /scratch/sketches/stm32-nucleo144-nucleo-h743zi2/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 33,
       "name": "EnableInterrupt",
-      "version": "1.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: leo-h743zi2/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 40,
       "name": "WiFiNINA",
-      "version": "2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: anish1075/Pictures/wasm-compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.cpp:1147:1: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n 1147 | PinStatus WiFiDrv::digitalRead(uint8_t pin)\n      | ^~~~~~~~~\n      | ITStatus\nError during build: exit status 1\n"
     },
     {
       "rank": 45,
       "name": "Adafruit PN532 Library",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 48,
       "name": "Sensirion SHT31",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 49,
       "name": "Arduino Modbus",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 50,
       "name": "Arduino MQTT",
-      "version": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library"
     },
     {
       "rank": 53,
       "name": "ArduinoBLE",
-      "version": "2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
     },
     {
       "rank": 55,
       "name": "WiFi101",
-      "version": "0.16.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h"
     },
     {
       "rank": 57,
       "name": "GSM",
-      "version": "1.0.6",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 59,
       "name": "ArduinoIoTCloud",
-      "version": "2.10.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 63,
       "name": "ESPAsyncWebServer",
-      "version": "3.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 64,
       "name": "AsyncTCP",
-      "version": "1.1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 65,
       "name": "AsyncMqttClient",
-      "version": "0.9.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: ches/stm32-nucleo144-nucleo-h743zi2/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 67,
       "name": "Blynk",
-      "version": "1.4.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: wasm-compiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 73,
       "name": "RTCZero",
-      "version": "1.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: 1075/Pictures/wasm-compiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 74,
       "name": "Arduino Low Power",
-      "version": "1.2.2",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 75,
       "name": "ArduinoOTA",
-      "version": "1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header InternalStorageESP.h: PEPROGRAM_FLASHWORD'?\n   93 |     if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, flashWriteAddress, addressData.u32) != HAL_OK)\n      |                           ^~~~~~~~~~~~~~~~~~~~~~\n      |                           FLASH_TYPEPROGRAM_FLASHWORD\nError during build: exit status 1\n"
     },
     {
       "rank": 79,
       "name": "lvgl",
-      "version": "9.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: s/wasm-compiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 80,
       "name": "MsTimer2",
-      "version": "1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
     },
     {
       "rank": 85,
       "name": "Encoder",
-      "version": "1.4.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ures/wasm-compiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 87,
       "name": "AltSoftSerial",
-      "version": "1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: tches/stm32-nucleo144-nucleo-h743zi2/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 90,
-      "name": "Streaming",
-      "version": "6.3.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h"
     }
   ],
   "rows": [
@@ -278,205 +240,120 @@
       "rank": 1,
       "name": "EEPROM",
       "status": "packed",
-      "version": "2.0.1",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "300405cf9f2998bc875033c27f4b08fca8dbd8919522999478f737b849b7956c",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "EEPROM@2.0.1",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/eeprom/2.0.1/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/eeprom/2.0.1/3dad2a87/pack.tar.br",
-        "sha256": "532fc1a4c65b5aa5a5f16a5a514e7a26cc4e9fa5e9ef5bf22c32edf006138d08",
         "bytes": 4936,
-        "version": "2.0.1",
+        "sha256": "532fc1a4c65b5aa5a5f16a5a514e7a26cc4e9fa5e9ef5bf22c32edf006138d08",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.0.1",
+        "sourceSha256": "062b871296b9ff116fce72eff855704ad8308f0a9491baac08d16106e14439ff"
+      }
     },
     {
       "rank": 2,
       "name": "HID",
       "status": "installable-not-packed",
-      "version": "1.0",
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: HID: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "HID: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 3,
       "name": "SoftwareSerial",
       "status": "packed",
-      "version": "1.0.0",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "c58ed03bdf8902c3d46b534a2004157eeb52791014d59f615a6a39d6808d60d4",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "SoftwareSerial@1.0.0",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/softwareserial/1.0.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/softwareserial/1.0.0/3dad2a87/pack.tar.br",
-        "sha256": "a62375cf142509f6e0449c07087cc22b0f5b641f1f86246d498d6f513d5c8be6",
         "bytes": 6159,
-        "version": "1.0.0",
+        "sha256": "a62375cf142509f6e0449c07087cc22b0f5b641f1f86246d498d6f513d5c8be6",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.0.0",
+        "sourceSha256": "1846869fe34d837c6e6664096e78f776fb3e7ed83cae6c99239184f394f0f84a"
+      }
     },
     {
       "rank": 4,
       "name": "SPI",
       "status": "packed",
-      "version": "1.1.0",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "827c19c49c3eab1d165c1d20b5f3db73f841a5409134cc8b728111fe4fcfb284",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "SPI@1.1.0",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/spi/1.1.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/spi/1.1.0/3dad2a87/pack.tar.br",
-        "sha256": "51dd93bac545ce3d0976e7edab83e5af176ceb6a5f52e1705d9660f2b8c12d0a",
         "bytes": 7082,
-        "version": "1.1.0",
+        "sha256": "51dd93bac545ce3d0976e7edab83e5af176ceb6a5f52e1705d9660f2b8c12d0a",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.1.0",
+        "sourceSha256": "4bd1e82790db21c6746f6c6fae714667d3f9c8ec0978f1278a43706551eb6895"
+      }
     },
     {
       "rank": 5,
       "name": "Wire",
       "status": "packed",
-      "version": "1.0.0",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "bb057e9bd2928c198e375a90d11e59aaa1773aacc218fae2ccf8c2d784720621",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "Wire@1.0.0",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/wire/1.0.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/wire/1.0.0/3dad2a87/pack.tar.br",
-        "sha256": "b1d684408ec56bd99faabefef7a71788d35d377d13f509f512120c0916ea7dbc",
         "bytes": 10995,
-        "version": "1.0.0",
+        "sha256": "b1d684408ec56bd99faabefef7a71788d35d377d13f509f512120c0916ea7dbc",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.0.0",
+        "sourceSha256": "f2bda39ced65c7bd639be5df20a5226639f13532d6a0193df99c5a4df4734508"
+      }
     },
     {
       "rank": 6,
       "name": "Servo",
       "status": "packed",
-      "version": "1.1.2",
-      "sourceKind": "core-bundled@2.12.0",
-      "sourceSha256": "d0aa1b9b64e9babee7f56d541776eec07d2f32d612709b19854ec938597f8117",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "Servo@1.1.2",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/servo/1.1.2/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/servo/1.1.2/3dad2a87/pack.tar.br",
-        "sha256": "ba57a842b1ad97b1f1751aec4f5ca28beda3ececc6dd0c625bfaeb3fff00228b",
         "bytes": 5419,
-        "version": "1.1.2",
+        "sha256": "ba57a842b1ad97b1f1751aec4f5ca28beda3ececc6dd0c625bfaeb3fff00228b",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed core-bundled@2.12.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.1.2",
+        "sourceSha256": "df039a9834205e48f37239263debd9b6a7524ce60c9c3f46332b68ceb608c4a5"
+      }
     },
     {
       "rank": 7,
       "name": "LiquidCrystal",
       "status": "packed",
-      "version": "1.0.7",
-      "sourceKind": "arduino-cli@1.0.7",
-      "sourceSha256": "f7b14c42afbbdcfbe66073e6ef1e4cbaa03f5d11f52f9ab91c916b6ccac38434",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "LiquidCrystal-1.0.7.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/liquidcrystal/1.0.7/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/liquidcrystal/1.0.7/3dad2a87/pack.tar.br",
-        "sha256": "39b11c3e02bdc9a1a46ba2ff41c82b8e41654c186166e0eace0c83522ded5234",
         "bytes": 4758,
-        "version": "1.0.7",
+        "sha256": "39b11c3e02bdc9a1a46ba2ff41c82b8e41654c186166e0eace0c83522ded5234",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.0.7",
+        "sourceSha256": "1947f0e01cc52294c6fc0603cb13a16fa424a66f00d53ad837e7fc98f5a39f0a"
+      }
     },
     {
       "rank": 8,
       "name": "Stepper",
       "status": "packed",
-      "version": "1.1.3",
-      "sourceKind": "arduino-cli@1.1.3",
-      "sourceSha256": "85e91305a7c2a853ce9201d8261f150241be8c840d05a9adaff78412dcf66f7e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Stepper-1.1.3.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/stepper/1.1.3/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/stepper/1.1.3/3dad2a87/pack.tar.br",
-        "sha256": "96bfd80212ecbd713c7af3991fdd9e513576e808335b9de1de19b5718208dc74",
         "bytes": 3878,
-        "version": "1.1.3",
+        "sha256": "96bfd80212ecbd713c7af3991fdd9e513576e808335b9de1de19b5718208dc74",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.1.3",
+        "sourceSha256": "8f6926abacd171e893f0854eab7e1600e8879d5aa52cd445150b2cf1016c779f"
+      }
     },
     {
       "rank": 9,
       "name": "SD",
       "status": "packed",
-      "version": "1.3.0",
-      "sourceKind": "arduino-cli@1.3.0",
-      "sourceSha256": "94b030f2ef4b55658e8505dc3043946878e6dc7644cbdcbf2b51bdea8bebff32",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SD-1.3.0.zip",
+      "reason": "Real library pack: 5 GCC object(s), 8 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/sd/1.3.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/sd/1.3.0/3dad2a87/pack.tar.br",
-        "sha256": "e3b9370bab75449a1dd1d8d0c2aa273cfa811236c1337ff1817d2dd4b4ed134e",
         "bytes": 41977,
-        "version": "1.3.0",
+        "sha256": "e3b9370bab75449a1dd1d8d0c2aa273cfa811236c1337ff1817d2dd4b4ed134e",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 5,
-        "headers": 8,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 5 GCC object(s), 8 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.3.0",
+        "sourceSha256": "f6d73762e18e71f189a3f495d0d6fe2c9b5fe3351551d5d4ad28a375f1b1edf0"
+      }
     },
     {
       "rank": 10,
@@ -484,1823 +361,1102 @@
       "status": "installable-not-packed",
       "version": "3.9.0",
       "sourceKind": "arduino-cli@3.9.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "reason": "Installed/pinned library exists but no real pack: all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
       "failure": {
         "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
+        "message": "all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
       }
     },
     {
       "rank": 11,
       "name": "Adafruit NeoPixel",
       "status": "packed",
-      "version": "1.15.5",
-      "sourceKind": "arduino-cli@1.15.5",
-      "sourceSha256": "3d767caa011ab3078df7fe3c3e0456359ce2bc309eba343932690a2c1612fd16",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_NeoPixel-1.15.5.zip",
+      "reason": "Real library pack: 6 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.15.5, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitneopixel/1.15.5/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitneopixel/1.15.5/3dad2a87/pack.tar.br",
-        "sha256": "24a3c533269d717e2e5e9d7d3c9348305a4ba48e681db3d7aaa168a39970b6f5",
         "bytes": 13269,
-        "version": "1.15.5",
+        "sha256": "24a3c533269d717e2e5e9d7d3c9348305a4ba48e681db3d7aaa168a39970b6f5",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 6,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.15.5, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.15.5",
+        "sourceSha256": "e6a7cf1a9def3531c0cf6b2a546df558f59308a5828f321114497c5b972443ff"
+      }
     },
     {
       "rank": 12,
       "name": "Adafruit GFX Library",
       "status": "packed",
-      "version": "1.12.6",
-      "sourceKind": "arduino-cli@1.12.6",
-      "sourceSha256": "7d4dc7a7522716d2c88a3b1b9b13521d33cfeeae9ebffa42c2dba0559696a997",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_GFX_Library-1.12.6.zip",
+      "reason": "Real library pack: 4 GCC object(s), 57 verbatim header(s); installed arduino-cli@1.12.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitgfxlibrary/1.12.6/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitgfxlibrary/1.12.6/3dad2a87/pack.tar.br",
-        "sha256": "20c02b08f137304fd56ec85a494473e70e6bbae68f4ecd8738af9072f7ef9655",
         "bytes": 202105,
-        "version": "1.12.6",
+        "sha256": "20c02b08f137304fd56ec85a494473e70e6bbae68f4ecd8738af9072f7ef9655",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 4,
-        "headers": 57,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 4 GCC object(s), 57 verbatim header(s); installed arduino-cli@1.12.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.12.6",
+        "sourceSha256": "50570c7c8f4ecdf1cf32575465a85f514ce44c0edefd543004b71453a4d18e7f"
+      }
     },
     {
       "rank": 13,
       "name": "Adafruit SSD1306",
       "status": "packed",
-      "version": "2.5.17",
-      "sourceKind": "arduino-cli@2.5.17",
-      "sourceSha256": "9b8a9c29a16576d66bce16ed9f6a731632fecbb477171f38a6bc033fda15dd06",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_SSD1306-2.5.17.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@2.5.17, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitssd1306/2.5.17/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitssd1306/2.5.17/3dad2a87/pack.tar.br",
-        "sha256": "d4e37948c40e6e9c53bee8f826b0a8e22ceb37be340b0bb929f4576c5efbda5c",
         "bytes": 10757,
-        "version": "2.5.17",
+        "sha256": "d4e37948c40e6e9c53bee8f826b0a8e22ceb37be340b0bb929f4576c5efbda5c",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@2.5.17, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.5.17",
+        "sourceSha256": "0f31e571c5d4cd05ad9dc99212f94cd419dd755301cae8d4f922df91dcac7385"
+      }
     },
     {
       "rank": 14,
       "name": "Adafruit BusIO",
       "status": "packed",
-      "version": "1.17.4",
-      "sourceKind": "arduino-cli@1.17.4",
-      "sourceSha256": "c7bab1b6c6eee64b50964c8e149b795719a01f1d9dfcdcef170b35daa696349b",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BusIO-1.17.4.zip",
+      "reason": "Real library pack: 4 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.17.4, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitbusio/1.17.4/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitbusio/1.17.4/3dad2a87/pack.tar.br",
-        "sha256": "8647168c461578c3bbd9f72c37fae0513508c1066037c5c595e6f8b91f016a37",
         "bytes": 10097,
-        "version": "1.17.4",
+        "sha256": "8647168c461578c3bbd9f72c37fae0513508c1066037c5c595e6f8b91f016a37",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 4,
-        "headers": 5,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 4 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.17.4, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.17.4",
+        "sourceSha256": "5dbfc2dfe0f59ef43c08bb51ed61584c8da3c37b9469ed0dd3edfe51310d2d68"
+      }
     },
     {
       "rank": 15,
       "name": "Adafruit Unified Sensor",
       "status": "packed",
-      "version": "1.1.15",
-      "sourceKind": "arduino-cli@1.1.15",
-      "sourceSha256": "d64cdec0b817535f568fc3b8b8d44e7e097749f5ab8040aea573f412a3cbaec6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_Unified_Sensor-1.1.15.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.15, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitunifiedsensor/1.1.15/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitunifiedsensor/1.1.15/3dad2a87/pack.tar.br",
-        "sha256": "0acfb5cc6e27bc63f89ccc66bbbb9e670cfa9cc3574ecd94607af91d75b08df4",
         "bytes": 8248,
-        "version": "1.1.15",
+        "sha256": "0acfb5cc6e27bc63f89ccc66bbbb9e670cfa9cc3574ecd94607af91d75b08df4",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.1.15, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.1.15",
+        "sourceSha256": "3290cf31b3d48bdcf88dbc697b090be5b0677792acc23635c59b819ae9923e66"
+      }
     },
     {
       "rank": 16,
       "name": "DHT sensor library",
       "status": "packed",
-      "version": "1.4.7",
-      "sourceKind": "arduino-cli@1.4.7",
-      "sourceSha256": "5c5d3881b49840c7be98cc0848a48930bbac364fadc7edb7965fe98f9bb1463f",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "DHT_sensor_library-1.4.7.zip",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/dhtsensorlibrary/1.4.7/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/dhtsensorlibrary/1.4.7/3dad2a87/pack.tar.br",
-        "sha256": "cc45d54c774cfbe4611776a3ad1341b08113b9aeec175affe32709e6c2df698b",
         "bytes": 7475,
-        "version": "1.4.7",
+        "sha256": "cc45d54c774cfbe4611776a3ad1341b08113b9aeec175affe32709e6c2df698b",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.4.7",
+        "sourceSha256": "ca38c2a70831f29a2c9e6b1183852b79cb8b104dc045f7b1b16552b4868c4e76"
+      }
     },
     {
       "rank": 17,
       "name": "ArduinoJson",
-      "status": "installable-not-packed",
+      "status": "packed",
       "version": "7.4.3",
       "sourceKind": "arduino-cli@7.4.3",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header Configuration.hpp: ompiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header Configuration.hpp: ompiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/arduinojson/arduinojson.ino:3:10: fatal error: Configuration.hpp: No such file or directory\n    3 | #include <Configuration.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "sourceSha256": "cd8d2f7e4f06eb7e215beecb0de5326a82d047a994e84246572ad73ddc52746f",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "ArduinoJson-7.4.3.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/arduinojson/7.4.3/3dad2a87/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/arduinojson/7.4.3/3dad2a87/pack.tar.br",
+        "sha256": "0c98d28192cc3b5a70608c0a77cafe3f16b1901d5b9ad327d0778268b5c07b5c",
+        "bytes": 52620,
+        "version": "7.4.3",
+        "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
+        "objects": 0,
+        "headers": 141,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
     },
     {
       "rank": 18,
       "name": "PubSubClient",
       "status": "packed",
-      "version": "2.8",
-      "sourceKind": "arduino-cli@2.8",
-      "sourceSha256": "88d7b1fdf1ea53d26bd252ef1a9c77afdfdf4a04e8c9fd83d31340eb4e0680a4",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "PubSubClient@2.8",
+      "reason": "Real library pack: 1 GCC object(s), 10 verbatim header(s); installed arduino-cli@2.8, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/pubsubclient/2.8/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/pubsubclient/2.8/3dad2a87/pack.tar.br",
-        "sha256": "88c0d7bfdb422f17bacdb0d8f060684132d996ca61930d3eceadb3b961c9c62c",
         "bytes": 10923,
-        "version": "2.8",
+        "sha256": "88c0d7bfdb422f17bacdb0d8f060684132d996ca61930d3eceadb3b961c9c62c",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 10,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 10 verbatim header(s); installed arduino-cli@2.8, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.8",
+        "sourceSha256": "a6b704f8d8c17dbb0195d8f4e4040927cd4860996cd931d45987b4bd48749b72"
+      }
     },
     {
       "rank": 19,
       "name": "IRremote",
       "status": "packed",
-      "version": "4.7.1",
-      "sourceKind": "arduino-cli@4.7.1",
-      "sourceSha256": "33d7630e883cc60088b8d81f4fd1129b72bf14894edd56ec3ddbed998b3d4ce1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "IRremote-4.7.1.zip",
+      "reason": "Real library pack: 0 GCC object(s), 39 verbatim header(s); installed arduino-cli@4.7.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/irremote/4.7.1/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/irremote/4.7.1/3dad2a87/pack.tar.br",
-        "sha256": "92fabee48faa350e3d322686923f479de39a4baa632b9e5671d0a2289d6b8078",
         "bytes": 110276,
-        "version": "4.7.1",
+        "sha256": "92fabee48faa350e3d322686923f479de39a4baa632b9e5671d0a2289d6b8078",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 0,
-        "headers": 39,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 39 verbatim header(s); installed arduino-cli@4.7.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "4.7.1",
+        "sourceSha256": "88a62a438472c22fd55c9c5a4706e4b26e92c49dd0ad5baa7118558f7a765447"
+      }
     },
     {
       "rank": 20,
       "name": "U8glib",
       "status": "installable-not-packed",
-      "version": "1.19.1",
-      "sourceKind": "arduino-cli@1.19.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header u8g.h: /home/danish1075/Pictures/wasm-compiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/u8glib/u8glib.ino:3:10: fatal error: u8g.h: No such file or directory\n    3 | #include <u8g.h>\n      |          ^~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 21,
       "name": "U8g2",
       "status": "packed",
-      "version": "2.36.19",
-      "sourceKind": "arduino-cli@2.36.19",
-      "sourceSha256": "c9de6e5a5aa2e2884d3296c6a86be4bc2770e27b11d4302ab5134273ccb6a670",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "U8g2-2.36.19.zip",
+      "reason": "Real library pack: 134 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.36.19, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/u8g2/2.36.19/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/u8g2/2.36.19/3dad2a87/pack.tar.br",
-        "sha256": "5a35ca6fb5a2aae1765592afbe4f881de7ea8d9dd3466013ae82aab8fd8a1875",
         "bytes": 6529661,
-        "version": "2.36.19",
+        "sha256": "5a35ca6fb5a2aae1765592afbe4f881de7ea8d9dd3466013ae82aab8fd8a1875",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 134,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 134 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.36.19, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.36.19",
+        "sourceSha256": "df6b687eefac15f2284389a7564d35393eb25ece8a4aac4939e594de4b3e8bd2"
+      }
     },
     {
       "rank": 22,
       "name": "NeoPixelBus by Makuna",
       "status": "packed",
-      "version": "2.8.4",
-      "sourceKind": "arduino-cli@2.8.4",
-      "sourceSha256": "35d341c0e49cbf0fabb23feeeaca390ede647b2e1ac7887cf19fcaf994dda005",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "NeoPixelBus_by_Makuna-2.8.4.zip",
+      "reason": "Real library pack: 26 GCC object(s), 132 verbatim header(s); installed arduino-cli@2.8.4, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/neopixelbusbymakuna/2.8.4/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/neopixelbusbymakuna/2.8.4/3dad2a87/pack.tar.br",
-        "sha256": "405d8de08fb72f9e7c12df737d10db3c2434ab7c682e1e5dd439f2868d1343eb",
         "bytes": 103501,
-        "version": "2.8.4",
+        "sha256": "405d8de08fb72f9e7c12df737d10db3c2434ab7c682e1e5dd439f2868d1343eb",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 26,
-        "headers": 132,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 26 GCC object(s), 132 verbatim header(s); installed arduino-cli@2.8.4, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.8.4",
+        "sourceSha256": "e7b2185d80e42cbaa8a64563ca497c44550055da57c43b45ef2a76c55dd015e6"
+      }
     },
     {
       "rank": 23,
       "name": "Adafruit BME280 Library",
       "status": "packed",
-      "version": "2.3.0",
-      "sourceKind": "arduino-cli@2.3.0",
-      "sourceSha256": "5aa74162cd944abb85143d2e9daa18b6dbe64f167f54c95d4e9e4f283573cfe5",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BME280_Library-2.3.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitbme280library/2.3.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitbme280library/2.3.0/3dad2a87/pack.tar.br",
-        "sha256": "0d9e33fc5ed93bd16cde0e312ea7c0c997185443cdcdc2afdc6606b289a24b81",
         "bytes": 8588,
-        "version": "2.3.0",
+        "sha256": "0d9e33fc5ed93bd16cde0e312ea7c0c997185443cdcdc2afdc6606b289a24b81",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.3.0",
+        "sourceSha256": "91d245d8b89ba941afe94cbd9db4d5e87ba74e4305298fcbcfe9c97f86a917dc"
+      }
     },
     {
       "rank": 24,
       "name": "Adafruit BMP280 Library",
       "status": "packed",
-      "version": "3.0.0",
-      "sourceKind": "arduino-cli@3.0.0",
-      "sourceSha256": "415531a76ae32f65290e23cf41b21360244259e953838dd7c4d5ff571283e02e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BMP280_Library-3.0.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitbmp280library/3.0.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitbmp280library/3.0.0/3dad2a87/pack.tar.br",
-        "sha256": "7b1793eecd17a8421e968627ccea0ba6b99c30f148a78dd9373ca0e9e6815006",
         "bytes": 7562,
-        "version": "3.0.0",
+        "sha256": "7b1793eecd17a8421e968627ccea0ba6b99c30f148a78dd9373ca0e9e6815006",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "3.0.0",
+        "sourceSha256": "84a97233a640dcf948ae88c3fe26b7ab18441a5105e105b9d7ee897a1259fd25"
+      }
     },
     {
       "rank": 25,
       "name": "Adafruit SHT31 Library",
       "status": "packed",
-      "version": "2.2.2",
-      "sourceKind": "arduino-cli@2.2.2",
-      "sourceSha256": "3b5aad3dabb11d5738d363e41abfc396362305c9dad389e256fee062b2ce4af3",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_SHT31_Library-2.2.2.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitsht31library/2.2.2/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitsht31library/2.2.2/3dad2a87/pack.tar.br",
-        "sha256": "f96b891c5769ebd6fe2e8e57c7026d69c80055f72cf16fcd9ef65e695f85aa88",
         "bytes": 4282,
-        "version": "2.2.2",
+        "sha256": "f96b891c5769ebd6fe2e8e57c7026d69c80055f72cf16fcd9ef65e695f85aa88",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.2.2",
+        "sourceSha256": "058436d010fc697580beec1bffc9ed8fcde259d613e9a1ccd8f3de47035f4996"
+      }
     },
     {
       "rank": 26,
       "name": "Adafruit MCP9808 Library",
       "status": "packed",
-      "version": "2.0.2",
-      "sourceKind": "arduino-cli@2.0.2",
-      "sourceSha256": "683d53eb28653ecb97b7a67a5941063fd526bfdafd63159b97d9c35fdf2a9d42",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_MCP9808_Library-2.0.2.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitmcp9808library/2.0.2/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitmcp9808library/2.0.2/3dad2a87/pack.tar.br",
-        "sha256": "33cc4d81e3838f57aa8331dc6c7ba653360eb998c53f24befda581196eed7f21",
         "bytes": 4887,
-        "version": "2.0.2",
+        "sha256": "33cc4d81e3838f57aa8331dc6c7ba653360eb998c53f24befda581196eed7f21",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.0.2",
+        "sourceSha256": "e1c3c6565395f4bbf4447157152544b956db72a1878d3beb33c52d8d7a4075fb"
+      }
     },
     {
       "rank": 27,
       "name": "Adafruit ADS1X15",
       "status": "packed",
-      "version": "2.6.2",
-      "sourceKind": "arduino-cli@2.6.2",
-      "sourceSha256": "a7c0e3c936a98847034ce7e720cab964b6ca651dfd761a62b6d7b55374d9bacb",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_ADS1X15-2.6.2.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.6.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitads1x15/2.6.2/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitads1x15/2.6.2/3dad2a87/pack.tar.br",
-        "sha256": "7397870c9604a01aea91c965aa58f16be6b01c9b1485c36aa55c5d82ad5ded8e",
         "bytes": 5489,
-        "version": "2.6.2",
+        "sha256": "7397870c9604a01aea91c965aa58f16be6b01c9b1485c36aa55c5d82ad5ded8e",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.6.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.6.2",
+        "sourceSha256": "6fd251339ef2bca975e24f7e6f622053c8d7f7887aab8f34a8cdb2c2e3ba7b07"
+      }
     },
     {
       "rank": 28,
       "name": "Adafruit Motor Shield V2",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit Motor Shield V2: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 29,
       "name": "Adafruit Wave Shield",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit Wave Shield: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit Wave Shield: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 30,
       "name": "CapacitiveSensor",
       "status": "installable-not-packed",
-      "version": "0.5.1",
-      "sourceKind": "arduino-cli@0.5.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header CapacitiveSensor.h:          ^~~~~~~~~~~\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/CapacitiveSensor/CapacitiveSensor.h:225:18: error: 'IO_REG_TYPE' does not name a type\n  225 |         volatile IO_REG_TYPE *rReg;\n      |                  ^~~~~~~~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 31,
       "name": "TimerOne",
       "status": "installable-not-packed",
-      "version": "1.1.1",
-      "sourceKind": "arduino-cli@1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: iler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: iler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/timerone/timerone.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 32,
       "name": "TimerThree",
       "status": "installable-not-packed",
-      "version": "1.1",
-      "sourceKind": "arduino-cli@1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: /scratch/sketches/stm32-nucleo144-nucleo-h743zi2/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header known_16bit_timers.h: /scratch/sketches/stm32-nucleo144-nucleo-h743zi2/timerthree/timerthree.ino:3:10: fatal error: known_16bit_timers.h: No such file or directory\n    3 | #include <known_16bit_timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 33,
       "name": "EnableInterrupt",
       "status": "installable-not-packed",
-      "version": "1.1.0",
-      "sourceKind": "arduino-cli@1.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: leo-h743zi2/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header utility/ei_ExternalLeonardo.h: leo-h743zi2/enableinterrupt/enableinterrupt.ino:3:10: fatal error: utility/ei_ExternalLeonardo.h: No such file or directory\n    3 | #include <utility/ei_ExternalLeonardo.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 34,
       "name": "NewPing",
       "status": "packed",
-      "version": "1.9.7",
-      "sourceKind": "arduino-cli@1.9.7",
-      "sourceSha256": "7f4c4ef7f39a1ce8a6bf05580717712fc3e669ee5b0c343479569d5e2e374564",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "NewPing-1.9.7.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.9.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/newping/1.9.7/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/newping/1.9.7/3dad2a87/pack.tar.br",
-        "sha256": "015964022a9ad48e63fccfbe77be6e09138baae4629086d303f4b35aa6253dfb",
         "bytes": 7196,
-        "version": "1.9.7",
+        "sha256": "015964022a9ad48e63fccfbe77be6e09138baae4629086d303f4b35aa6253dfb",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.9.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.9.7",
+        "sourceSha256": "eabce816496762dadb5ab071549719ab14303c9453f362d777f590d1e96e991d"
+      }
     },
     {
       "rank": 35,
       "name": "OneWire",
       "status": "packed",
-      "version": "2.3.8",
-      "sourceKind": "arduino-cli@2.3.8",
-      "sourceSha256": "dd76d1480a2f4c94348e8c8307ea74206d2936d9c80c73be67783fd200f2be17",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "OneWire-2.3.8.zip",
+      "reason": "Real library pack: 1 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.3.8, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/onewire/2.3.8/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/onewire/2.3.8/3dad2a87/pack.tar.br",
-        "sha256": "487e0dc367a55d3446ba59cd73354bef23fa858d0d88b29e4fcbafac9e4ac344",
         "bytes": 9286,
-        "version": "2.3.8",
+        "sha256": "487e0dc367a55d3446ba59cd73354bef23fa858d0d88b29e4fcbafac9e4ac344",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 3,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.3.8, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.3.8",
+        "sourceSha256": "cbee48e356c0ed5d63188615297563847bfb703c135343830ad22e7245d8b185"
+      }
     },
     {
       "rank": 36,
       "name": "DallasTemperature",
       "status": "packed",
-      "version": "4.0.6",
-      "sourceKind": "arduino-cli@4.0.6",
-      "sourceSha256": "fb90dffd2bbd10b8eb5943968e8300ada5e4af17793b0f80c10359702d9de4e4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "DallasTemperature-4.0.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@4.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/dallastemperature/4.0.6/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/dallastemperature/4.0.6/3dad2a87/pack.tar.br",
-        "sha256": "094e035759af516b6e70a47a213f08d9050f0ad7962c4b485087edede3af80f5",
         "bytes": 8142,
-        "version": "4.0.6",
+        "sha256": "094e035759af516b6e70a47a213f08d9050f0ad7962c4b485087edede3af80f5",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@4.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "4.0.6",
+        "sourceSha256": "9de85de569851cdf61c8ed70b8134521e5a6b50e9ed1680f5698e392399b4010"
+      }
     },
     {
       "rank": 37,
       "name": "RTClib",
       "status": "packed",
-      "version": "2.1.4",
-      "sourceKind": "arduino-cli@2.1.4",
-      "sourceSha256": "8dc4bbf8f25e12353533778f13295e9fe12ed6a92d66a8e8c062b24d83fe70dd",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "RTClib-2.1.4.zip",
+      "reason": "Real library pack: 7 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.4, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/rtclib/2.1.4/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/rtclib/2.1.4/3dad2a87/pack.tar.br",
-        "sha256": "2da077ef89428feb4d2798356ce4875b090b21ed7e399cf7438d8ab2776e4eaf",
         "bytes": 13824,
-        "version": "2.1.4",
+        "sha256": "2da077ef89428feb4d2798356ce4875b090b21ed7e399cf7438d8ab2776e4eaf",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 7,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.4, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.1.4",
+        "sourceSha256": "e9c2aed84d9f9638866886882b42e92e0e70329ea06e8fc2c333ab369bf6083b"
+      }
     },
     {
       "rank": 38,
       "name": "Time",
       "status": "packed",
-      "version": "1.6.1",
-      "sourceKind": "arduino-cli@1.6.1",
-      "sourceSha256": "09db5897c234f5726523fb45a11e9b6b76e56940dcc0adbbcd32a9490fa09834",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Time-1.6.1.zip",
+      "reason": "Real library pack: 2 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/time/1.6.1/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/time/1.6.1/3dad2a87/pack.tar.br",
-        "sha256": "97c360a8a19dea1cba54d951c4e0f012fb83248e9e3ade742f380d1588c4b0c6",
         "bytes": 6925,
-        "version": "1.6.1",
+        "sha256": "97c360a8a19dea1cba54d951c4e0f012fb83248e9e3ade742f380d1588c4b0c6",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 2,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.6.1",
+        "sourceSha256": "d0b9100bbefd50c292023c4b49ed7482525f0041c414b79de7c6e86ece4fa7cd"
+      }
     },
     {
       "rank": 39,
       "name": "ArduinoHttpClient",
       "status": "packed",
-      "version": "0.6.2",
-      "sourceKind": "arduino-cli@0.6.2",
-      "sourceSha256": "4e1f20d155ac1d4f71a324c0a4aa291c69e98ad7dbfaba7fcbccfd7493458954",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoHttpClient-0.6.2.zip",
+      "reason": "Real library pack: 5 GCC object(s), 7 verbatim header(s); installed arduino-cli@0.6.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/arduinohttpclient/0.6.2/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/arduinohttpclient/0.6.2/3dad2a87/pack.tar.br",
-        "sha256": "1356308bf9184af157717a97a2d7f26f85f895588ada190c73f506f66db46156",
         "bytes": 21548,
-        "version": "0.6.2",
+        "sha256": "1356308bf9184af157717a97a2d7f26f85f895588ada190c73f506f66db46156",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 5,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 5 GCC object(s), 7 verbatim header(s); installed arduino-cli@0.6.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "0.6.2",
+        "sourceSha256": "9f25afabe77e1b322fc29fb251b97922c6b82b48d93da15fb33dfd2c78d37419"
+      }
     },
     {
       "rank": 40,
       "name": "WiFiNINA",
       "status": "installable-not-packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: anish1075/Pictures/wasm-compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.cpp:1147:1: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n 1147 | PinStatus WiFiDrv::digitalRead(uint8_t pin)\n      | ^~~~~~~~~\n      | ITStatus\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header WiFiPreferences.h: anish1075/Pictures/wasm-compiler/scratch/libraries/WiFiNINA/src/utility/wifi_drv.cpp:1147:1: error: 'PinStatus' does not name a type; did you mean 'ITStatus'?\n 1147 | PinStatus WiFiDrv::digitalRead(uint8_t pin)\n      | ^~~~~~~~~\n      | ITStatus\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 41,
       "name": "WiFiEsp",
       "status": "packed",
-      "version": "2.2.2",
-      "sourceKind": "arduino-cli@2.2.2",
-      "sourceSha256": "2e5f01ad857db194de8b57b90a219b1bf7d2852d918493d24ec49d6b762b2be6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WiFiEsp-2.2.2.zip",
+      "reason": "Real library pack: 6 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/wifiesp/2.2.2/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/wifiesp/2.2.2/3dad2a87/pack.tar.br",
-        "sha256": "4191036d1081abf1e788488b0b6d79c33f5773d7961cad23ba9c07a252cec51a",
         "bytes": 29399,
-        "version": "2.2.2",
+        "sha256": "4191036d1081abf1e788488b0b6d79c33f5773d7961cad23ba9c07a252cec51a",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 6,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.2.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.2.2",
+        "sourceSha256": "82efe7a26f78d29fd9403acc48106a6eb95dadddae945489981c62c3fa121c7d"
+      }
     },
     {
       "rank": 42,
       "name": "Adafruit ILI9341",
       "status": "packed",
-      "version": "1.6.4",
-      "sourceKind": "arduino-cli@1.6.4",
-      "sourceSha256": "7c9d72720f18ff783895294b7938e8e859ea8441fceae3265c50757f042fc738",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_ILI9341-1.6.4.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitili9341/1.6.4/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitili9341/1.6.4/3dad2a87/pack.tar.br",
-        "sha256": "1ba3f2860359d758d7c2bee17016c571d4400b9613609e14aeaf69308347fb4f",
         "bytes": 5201,
-        "version": "1.6.4",
+        "sha256": "1ba3f2860359d758d7c2bee17016c571d4400b9613609e14aeaf69308347fb4f",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.6.4",
+        "sourceSha256": "4fbe374e1b97b0c31dd208e0981e3d27db8b5abfe85150394cd20fdb6678d12e"
+      }
     },
     {
       "rank": 43,
       "name": "Adafruit ST7735 and ST7789 Library",
       "status": "packed",
-      "version": "1.11.0",
-      "sourceKind": "arduino-cli@1.11.0",
-      "sourceSha256": "caaccddae871e6a46d8a711b63ad07ffc80344bfcbd3218a24c061e5e0e869ad",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_ST7735_and_ST7789_Library-1.11.0.zip",
+      "reason": "Real library pack: 4 GCC object(s), 4 verbatim header(s); installed arduino-cli@1.11.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitst7735andst7789library/1.11.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitst7735andst7789library/1.11.0/3dad2a87/pack.tar.br",
-        "sha256": "d9dc202df033f410e7a34bf1fac17d0052a3cd1cb4bd9461ec5e3a52fa955dad",
         "bytes": 8639,
-        "version": "1.11.0",
+        "sha256": "d9dc202df033f410e7a34bf1fac17d0052a3cd1cb4bd9461ec5e3a52fa955dad",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 4,
-        "headers": 4,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 4 GCC object(s), 4 verbatim header(s); installed arduino-cli@1.11.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.11.0",
+        "sourceSha256": "1780eb067d80f0db1710eae343c0549cb0d022cb56304f37c46ed927fb656e8a"
+      }
     },
     {
       "rank": 44,
       "name": "Adafruit RGB LCD Shield Library",
       "status": "packed",
-      "version": "1.2.2",
-      "sourceKind": "arduino-cli@1.2.2",
-      "sourceSha256": "a8ce8c9c9e063a66774ba0481b99d0699d71e50ca06c8ef0e0fb4443ef6e82d4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_RGB_LCD_Shield_Library-1.2.2.zip",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitrgblcdshieldlibrary/1.2.2/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitrgblcdshieldlibrary/1.2.2/3dad2a87/pack.tar.br",
-        "sha256": "470a62af69e0fb5a2b0b6703362822525b58d203a5b42656fdac1d816446f301",
         "bytes": 8007,
-        "version": "1.2.2",
+        "sha256": "470a62af69e0fb5a2b0b6703362822525b58d203a5b42656fdac1d816446f301",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.2.2",
+        "sourceSha256": "fd2c2b18b6389f75faa7f5e76515e2c7e083a76eaa829682df63605b9ab6f5e3"
+      }
     },
     {
       "rank": 45,
       "name": "Adafruit PN532 Library",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Adafruit PN532 Library: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Adafruit PN532 Library: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 46,
       "name": "Adafruit VS1053 Library",
       "status": "packed",
-      "version": "1.4.5",
-      "sourceKind": "arduino-cli@1.4.5",
-      "sourceSha256": "a17b57db53dbd6fe1335690fce4eb1d3b62432052df39ba69a3d42f02877bc5b",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_VS1053_Library-1.4.5.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitvs1053library/1.4.5/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitvs1053library/1.4.5/3dad2a87/pack.tar.br",
-        "sha256": "a35337e61c5a4d569ac7d24efa34c28c20442336354349b19258aa32ff951302",
         "bytes": 9850,
-        "version": "1.4.5",
+        "sha256": "a35337e61c5a4d569ac7d24efa34c28c20442336354349b19258aa32ff951302",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.4.5",
+        "sourceSha256": "8386fe123cc3bc7b686301919754b8ebdf1e28e836dd45409317f8947b49714d"
+      }
     },
     {
       "rank": 47,
       "name": "SparkFun BME280",
       "status": "packed",
-      "version": "2.0.11",
-      "sourceKind": "arduino-cli@2.0.11",
-      "sourceSha256": "c46ab286756c5f0b371112e82326a877343aac51ab93a2c2b246006bb2f113b1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SparkFun_BME280-2.0.11.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.11, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/sparkfunbme280/2.0.11/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/sparkfunbme280/2.0.11/3dad2a87/pack.tar.br",
-        "sha256": "c8fb6f0fc5e93e5a83aee795da36c7548c21eb44e5c2042a3cb3db4d262b796c",
         "bytes": 8292,
-        "version": "2.0.11",
+        "sha256": "c8fb6f0fc5e93e5a83aee795da36c7548c21eb44e5c2042a3cb3db4d262b796c",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.0.11, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.0.11",
+        "sourceSha256": "669886c8faaccb9a93ec9903ea61eda2e8115c3046347f7b314b18deb21b12a1"
+      }
     },
     {
       "rank": 48,
       "name": "Sensirion SHT31",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Sensirion SHT31: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Sensirion SHT31: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 49,
       "name": "Arduino Modbus",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino Modbus: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Arduino Modbus: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 50,
       "name": "Arduino MQTT",
       "status": "installable-not-packed",
-      "version": null,
-      "sourceKind": null,
       "reason": "Installed/pinned library exists but no real pack: Arduino MQTT: no Library Manager index entry and no core-bundled library",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "Arduino MQTT: no Library Manager index entry and no core-bundled library"
-      }
+      "pack": null
     },
     {
       "rank": 51,
       "name": "WiFi",
       "status": "packed",
-      "version": "1.2.7",
-      "sourceKind": "arduino-cli@1.2.7",
-      "sourceSha256": "7364d34b37fe5e7e9343c18380a8fec288b3b8ba7115f49a7fe18c5b5cd94889",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WiFi-1.2.7.zip",
+      "reason": "Real library pack: 7 GCC object(s), 159 verbatim header(s); installed arduino-cli@1.2.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/wifi/1.2.7/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/wifi/1.2.7/3dad2a87/pack.tar.br",
-        "sha256": "f1f4838f1c95b04dcb148d214ddb5f462d3b1ab36cfad99f8e551e67fdc7d2a2",
         "bytes": 250507,
-        "version": "1.2.7",
+        "sha256": "f1f4838f1c95b04dcb148d214ddb5f462d3b1ab36cfad99f8e551e67fdc7d2a2",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 7,
-        "headers": 159,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 159 verbatim header(s); installed arduino-cli@1.2.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.2.7",
+        "sourceSha256": "8a928f4473c124c8150d158429daba3080bc03970f17c4f935fcc86e59f0e33b"
+      }
     },
     {
       "rank": 52,
       "name": "Ethernet",
       "status": "packed",
-      "version": "2.0.2",
-      "sourceKind": "arduino-cli@2.0.2",
-      "sourceSha256": "e8688e417039c79d547d005f4deecbdaffde965823cfa79f64a18d67df1112d6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Ethernet-2.0.2.zip",
+      "reason": "Real library pack: 8 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/ethernet/2.0.2/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/ethernet/2.0.2/3dad2a87/pack.tar.br",
-        "sha256": "544bcde17b8b7e4385d26190fe4db4530e366fce9c18292299eca56915a96ee8",
         "bytes": 25236,
-        "version": "2.0.2",
+        "sha256": "544bcde17b8b7e4385d26190fe4db4530e366fce9c18292299eca56915a96ee8",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 8,
-        "headers": 7,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 8 GCC object(s), 7 verbatim header(s); installed arduino-cli@2.0.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.0.2",
+        "sourceSha256": "de9af143f7cda35eb85fa56a127053d04dfed36aa2935bca03f11072d103ec4a"
+      }
     },
     {
       "rank": 53,
       "name": "ArduinoBLE",
       "status": "installable-not-packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header BLEDescriptor.h: rduinoBLE/utility/objs.a(HCI.cpp.o): in function `HCIClass::sendCommand(unsigned short, unsigned char, void*)':\nHCI.cpp:(.text._ZN8HCIClass11sendCommandEthPv+0x9c): undefined reference to `HCITransport'\ncollect2: error: ld returned 1 exit status\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 54,
       "name": "ArduinoMqttClient",
       "status": "packed",
-      "version": "0.1.8",
-      "sourceKind": "arduino-cli@0.1.8",
-      "sourceSha256": "97a19eab1ecb74bcdd6311cd5873dd15d265bd4f5f8a4a45fa0ac0871847c936",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoMqttClient-0.1.8.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@0.1.8, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/arduinomqttclient/0.1.8/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/arduinomqttclient/0.1.8/3dad2a87/pack.tar.br",
-        "sha256": "c8c0e92b19f57e886b4b16176fde650f37edf9f30cb720a9b4a8b8fbc481011a",
         "bytes": 16239,
-        "version": "0.1.8",
+        "sha256": "c8c0e92b19f57e886b4b16176fde650f37edf9f30cb720a9b4a8b8fbc481011a",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@0.1.8, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "0.1.8",
+        "sourceSha256": "888b6b997cfb8f979cbeecf7580ae69cb4542ed676cdf8807bb08e6f685cc4e9"
+      }
     },
     {
       "rank": 55,
       "name": "WiFi101",
       "status": "installable-not-packed",
-      "version": "0.16.1",
-      "sourceKind": "arduino-cli@0.16.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header WiFiServer.h",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: no objects from library for header WiFiServer.h"
-      }
+      "pack": null
     },
     {
       "rank": 56,
       "name": "WiFiManager",
       "status": "packed",
-      "version": "2.0.17",
-      "sourceKind": "arduino-cli@2.0.17",
-      "sourceSha256": "88b64b7dd123f30b2e7fec0f96f260abd354507dff347c038b2abfd929ba35e1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WiFiManager-2.0.17.zip",
+      "reason": "Real library pack: 1 GCC object(s), 6 verbatim header(s); installed arduino-cli@2.0.17, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/wifimanager/2.0.17/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/wifimanager/2.0.17/3dad2a87/pack.tar.br",
-        "sha256": "dac0ecfe666d5f7bb87ab78bd996a9c83318b7f336a651549109d126719f7576",
         "bytes": 19832,
-        "version": "2.0.17",
+        "sha256": "dac0ecfe666d5f7bb87ab78bd996a9c83318b7f336a651549109d126719f7576",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 6,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 6 verbatim header(s); installed arduino-cli@2.0.17, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.0.17",
+        "sourceSha256": "995b73bc2e29d9ed8caedfdc90c69dee356c13a452a147cd95fefd9800bb93c9"
+      }
     },
     {
       "rank": 57,
       "name": "GSM",
       "status": "installable-not-packed",
-      "version": "1.0.6",
-      "sourceKind": "arduino-cli@1.0.6",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header GSM3MobileAccessProvider.h: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/GSM/src/GSM3SoftSerial.cpp:36:10: fatal error: avr/interrupt.h: No such file or directory\n   36 | #include <avr/interrupt.h>\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 58,
       "name": "TinyGSM",
       "status": "packed",
-      "version": "0.13.0-rc.1",
-      "sourceKind": "arduino-cli@0.13.0-rc.1",
-      "sourceSha256": "a63fb33661edc1e9e9de93f96707d6d46cec1534f03e99075f2a1912ec95e94d",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TinyGSM-0.13.0-rc.1.zip",
+      "reason": "Real library pack: 0 GCC object(s), 30 verbatim header(s); installed arduino-cli@0.13.0-rc.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/tinygsm/0.13.0-rc.1/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/tinygsm/0.13.0-rc.1/3dad2a87/pack.tar.br",
-        "sha256": "cdf7c777c36cdd046c9ba28cd0daf32cbbd24544414a0ba0c57ce61147fbe2df",
         "bytes": 93034,
-        "version": "0.13.0-rc.1",
+        "sha256": "cdf7c777c36cdd046c9ba28cd0daf32cbbd24544414a0ba0c57ce61147fbe2df",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 0,
-        "headers": 30,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 30 verbatim header(s); installed arduino-cli@0.13.0-rc.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "0.13.0-rc.1",
+        "sourceSha256": "3022fd2e7c19c0abae8d7a582a3044bf816dac50172ae7dc8d94e5f377637246"
+      }
     },
     {
       "rank": 59,
       "name": "ArduinoIoTCloud",
       "status": "installable-not-packed",
-      "version": "2.10.0",
-      "sourceKind": "arduino-cli@2.10.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 60,
       "name": "ArduinoECCX08",
       "status": "packed",
-      "version": "1.4.1",
-      "sourceKind": "arduino-cli@1.4.1",
-      "sourceSha256": "c1f9067fd0ef154534fc15471db7787753f9f87d6ff24e574a90ce66d41b03a8",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoECCX08-1.4.1.zip",
+      "reason": "Real library pack: 7 GCC object(s), 10 verbatim header(s); installed arduino-cli@1.4.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/arduinoeccx08/1.4.1/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/arduinoeccx08/1.4.1/3dad2a87/pack.tar.br",
-        "sha256": "6575e7f8252c44d362d22a53a9f26ac94189ce138202ddf0eb33fbd0bee8fee7",
         "bytes": 26507,
-        "version": "1.4.1",
+        "sha256": "6575e7f8252c44d362d22a53a9f26ac94189ce138202ddf0eb33fbd0bee8fee7",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 7,
-        "headers": 10,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 10 verbatim header(s); installed arduino-cli@1.4.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.4.1",
+        "sourceSha256": "9e767817c71cf68484ef0f5e4cbea9fd45146db0671dfb66fb13e5045025f524"
+      }
     },
     {
       "rank": 61,
       "name": "ArduinoBearSSL",
       "status": "packed",
-      "version": "1.8.0",
-      "sourceKind": "arduino-cli@1.8.0",
-      "sourceSha256": "f2523797abfb785fb86f2fd94a0048178d70b6dc65aa02afae198578f6f1966a",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoBearSSL-1.8.0.zip",
+      "reason": "Real library pack: 287 GCC object(s), 26 verbatim header(s); installed arduino-cli@1.8.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/arduinobearssl/1.8.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/arduinobearssl/1.8.0/3dad2a87/pack.tar.br",
-        "sha256": "31614bf89f015937bf23a1d3ca8c6dd7f4bb8f814b67bd2e569b77729e756d1f",
         "bytes": 257352,
-        "version": "1.8.0",
+        "sha256": "31614bf89f015937bf23a1d3ca8c6dd7f4bb8f814b67bd2e569b77729e756d1f",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 287,
-        "headers": 26,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 287 GCC object(s), 26 verbatim header(s); installed arduino-cli@1.8.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.8.0",
+        "sourceSha256": "87b05dd8436674573adb6486730c688946c3f92c88662a5026bb949565a0e420"
+      }
     },
     {
       "rank": 62,
       "name": "WebSockets",
       "status": "packed",
-      "version": "1.3",
-      "sourceKind": "arduino-cli@1.3",
-      "sourceSha256": "be0be26e23aeb306065f16992159ee6c8fab6c583e38e1fabbed019d6a3fd6ba",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "WebSockets@1.3",
+      "reason": "Real library pack: 6 GCC object(s), 6 verbatim header(s); installed arduino-cli@1.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/websockets/1.3/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/websockets/1.3/3dad2a87/pack.tar.br",
-        "sha256": "eb3a06d843a5d6f3af8375d79dbf098698622e6ef418d47ad9e54a95d9fb3a66",
         "bytes": 23061,
-        "version": "1.3",
+        "sha256": "eb3a06d843a5d6f3af8375d79dbf098698622e6ef418d47ad9e54a95d9fb3a66",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 6,
-        "headers": 6,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 6 verbatim header(s); installed arduino-cli@1.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.3",
+        "sourceSha256": "bb51637ec8dbc70d2518546d35fe215963167ea95591c24b963d27ee06f43876"
+      }
     },
     {
       "rank": 63,
       "name": "ESPAsyncWebServer",
       "status": "installable-not-packed",
-      "version": "3.1.0",
-      "sourceKind": "arduino-cli@3.1.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header AsyncWebSocket.h: o:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/ESPAsyncTCP/src/ESPAsyncTCP.h:31:14: fatal error: lwip/init.h: No such file or directory\n   31 |     #include \"lwip/init.h\"\n      |              ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 64,
       "name": "AsyncTCP",
       "status": "installable-not-packed",
-      "version": "1.1.4",
-      "sourceKind": "arduino-cli@1.1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header AsyncTCP.h: cp/asynctcp.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/AsyncTCP/src/AsyncTCP.h:26:10: fatal error: sdkconfig.h: No such file or directory\n   26 | #include \"sdkconfig.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 65,
       "name": "AsyncMqttClient",
       "status": "installable-not-packed",
-      "version": "0.9.0",
-      "sourceKind": "arduino-cli@0.9.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: ches/stm32-nucleo144-nucleo-h743zi2/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: ches/stm32-nucleo144-nucleo-h743zi2/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 66,
       "name": "ThingSpeak",
       "status": "packed",
-      "version": "2.1.1",
-      "sourceKind": "arduino-cli@2.1.1",
-      "sourceSha256": "b3a5c54564687127579beacbd8068962caaec82de8e26878a0dfb315d9c8bba1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ThingSpeak-2.1.1.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/thingspeak/2.1.1/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/thingspeak/2.1.1/3dad2a87/pack.tar.br",
-        "sha256": "a151a861f5dd928bc18a63615c480c7732cc2244f45ec79a7f014829064bca28",
         "bytes": 9558,
-        "version": "2.1.1",
+        "sha256": "a151a861f5dd928bc18a63615c480c7732cc2244f45ec79a7f014829064bca28",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.1.1",
+        "sourceSha256": "3958bdd20e14b5cce3f2b10d6168d9b2205d78246a9d3278f32249c47cc3e2f8"
+      }
     },
     {
       "rank": 67,
       "name": "Blynk",
       "status": "installable-not-packed",
-      "version": "1.4.0",
-      "sourceKind": "arduino-cli@1.4.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: wasm-compiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: wasm-compiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 68,
       "name": "Adafruit MQTT Library",
       "status": "packed",
-      "version": "3.0.0",
-      "sourceKind": "arduino-cli@3.0.0",
-      "sourceSha256": "f8347bcb743a8d1109bec9ff98ca56c9aeca7d129e41022d7cf9d4409406dae4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_MQTT_Library-3.0.0.zip",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitmqttlibrary/3.0.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitmqttlibrary/3.0.0/3dad2a87/pack.tar.br",
-        "sha256": "dbea965944d397a143dea2ba4761ed5f9da07796a9993c52a50914596e5dbc95",
         "bytes": 14443,
-        "version": "3.0.0",
+        "sha256": "dbea965944d397a143dea2ba4761ed5f9da07796a9993c52a50914596e5dbc95",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 2,
-        "headers": 3,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@3.0.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "3.0.0",
+        "sourceSha256": "de2629fb63d4fc7b41608113460e8e194b0a04bd1ea097a67baaf2f879975e7b"
+      }
     },
     {
       "rank": 69,
       "name": "Adafruit FONA Library",
       "status": "packed",
-      "version": "2.0.6",
-      "sourceKind": "arduino-cli@2.0.6",
-      "sourceSha256": "4322c3b037c03cfc4de2f2f60925844b8fbdf83ad6d67b4095dfd717b0fa10e9",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_FONA_Library-2.0.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitfonalibrary/2.0.6/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitfonalibrary/2.0.6/3dad2a87/pack.tar.br",
-        "sha256": "0d7cbf6737b897a8d942c3f56e56a7d194b2c764ecbba8c6728804eb104108b5",
         "bytes": 18184,
-        "version": "2.0.6",
+        "sha256": "0d7cbf6737b897a8d942c3f56e56a7d194b2c764ecbba8c6728804eb104108b5",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 5,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.0.6",
+        "sourceSha256": "3418776b23d2863a0a28fe7b0a57aac252ddd140a662c1aaeaa573c8cbb9dec7"
+      }
     },
     {
       "rank": 70,
       "name": "Adafruit GPS Library",
       "status": "packed",
-      "version": "1.9.0",
-      "sourceKind": "arduino-cli@1.9.0",
-      "sourceSha256": "b7756acb7b3fdde12426b43b29ee32be716800688355cd088a45d44c4f1e4071",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_GPS_Library-1.9.0.zip",
+      "reason": "Real library pack: 6 GCC object(s), 9 verbatim header(s); installed arduino-cli@1.9.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitgpslibrary/1.9.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitgpslibrary/1.9.0/3dad2a87/pack.tar.br",
-        "sha256": "9449526ef16e37b9d2fb1b6ee8ab4cd8ff237c87ecb1c76132c3157c55aaaf12",
         "bytes": 32585,
-        "version": "1.9.0",
+        "sha256": "9449526ef16e37b9d2fb1b6ee8ab4cd8ff237c87ecb1c76132c3157c55aaaf12",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 6,
-        "headers": 9,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 6 GCC object(s), 9 verbatim header(s); installed arduino-cli@1.9.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.9.0",
+        "sourceSha256": "f5b61fc4f5740e9da409176e1b676ed2622e9b63d9acd29ab84f25e6c986e021"
+      }
     },
     {
       "rank": 71,
       "name": "TinyGPSPlus",
       "status": "packed",
-      "version": "1.0.3",
-      "sourceKind": "arduino-cli@1.0.3",
-      "sourceSha256": "4f057c0dfa1f047a968eb00fb2ee98e33e07448493fbf5209c82c2a8a3281cc2",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TinyGPSPlus-1.0.3.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.0.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/tinygpsplus/1.0.3/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/tinygpsplus/1.0.3/3dad2a87/pack.tar.br",
-        "sha256": "457beede79aaadf1d3b9f36bf115124db3d0aea9a92a173a74c2b95d865dfb24",
         "bytes": 6981,
-        "version": "1.0.3",
+        "sha256": "457beede79aaadf1d3b9f36bf115124db3d0aea9a92a173a74c2b95d865dfb24",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.0.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.0.3",
+        "sourceSha256": "ff7d41ce3e13f2c1afb4d38188e67c3c55b39271724d034d9beea9efafc04684"
+      }
     },
     {
       "rank": 72,
       "name": "NeoGPS",
       "status": "packed",
-      "version": "4.2.9",
-      "sourceKind": "arduino-cli@4.2.9",
-      "sourceSha256": "5cfd3a9737fd8b67959d59c76901155967472e38df8bd806481b8b4f51e40169",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "NeoGPS-4.2.9.zip",
+      "reason": "Real library pack: 10 GCC object(s), 38 verbatim header(s); installed arduino-cli@4.2.9, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/neogps/4.2.9/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/neogps/4.2.9/3dad2a87/pack.tar.br",
-        "sha256": "a5d5c35bce74fe39af8e800891551c7e2b953981984d66b4da55bd8d3655f50b",
         "bytes": 49549,
-        "version": "4.2.9",
+        "sha256": "a5d5c35bce74fe39af8e800891551c7e2b953981984d66b4da55bd8d3655f50b",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 10,
-        "headers": 38,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 10 GCC object(s), 38 verbatim header(s); installed arduino-cli@4.2.9, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "4.2.9",
+        "sourceSha256": "4200aed830a2245cd51dba78428d6ac4ae6c99e8171539324723119e11c1dceb"
+      }
     },
     {
       "rank": 73,
       "name": "RTCZero",
       "status": "installable-not-packed",
-      "version": "1.6.0",
-      "sourceKind": "arduino-cli@1.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: 1075/Pictures/wasm-compiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: 1075/Pictures/wasm-compiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/rtczero/rtczero.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 74,
       "name": "Arduino Low Power",
       "status": "installable-not-packed",
-      "version": "1.2.2",
-      "sourceKind": "arduino-cli@1.2.2",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 75,
       "name": "ArduinoOTA",
       "status": "installable-not-packed",
-      "version": "1.1.1",
-      "sourceKind": "arduino-cli@1.1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header InternalStorageESP.h: PEPROGRAM_FLASHWORD'?\n   93 |     if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, flashWriteAddress, addressData.u32) != HAL_OK)\n      |                           ^~~~~~~~~~~~~~~~~~~~~~\n      |                           FLASH_TYPEPROGRAM_FLASHWORD\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header InternalStorageESP.h: PEPROGRAM_FLASHWORD'?\n   93 |     if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, flashWriteAddress, addressData.u32) != HAL_OK)\n      |                           ^~~~~~~~~~~~~~~~~~~~~~\n      |                           FLASH_TYPEPROGRAM_FLASHWORD\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 76,
       "name": "SdFat",
       "status": "packed",
-      "version": "2.3.0",
-      "sourceKind": "arduino-cli@2.3.0",
-      "sourceSha256": "44337637960a3fe3d02377fae13d2f5a288197515361ac7f31c9f3d1f3bd579d",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SdFat-2.3.0.zip",
+      "reason": "Real library pack: 45 GCC object(s), 79 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/sdfat/2.3.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/sdfat/2.3.0/3dad2a87/pack.tar.br",
-        "sha256": "d8e8f60e802919790189bc8790afe7f961b2c01fdf7a212b2666c59a6e4c587e",
         "bytes": 120758,
-        "version": "2.3.0",
+        "sha256": "d8e8f60e802919790189bc8790afe7f961b2c01fdf7a212b2666c59a6e4c587e",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 45,
-        "headers": 79,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 45 GCC object(s), 79 verbatim header(s); installed arduino-cli@2.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.3.0",
+        "sourceSha256": "294face70e85e5c1292be82115d782fe048a72076f080fce67448fcc007a2c78"
+      }
     },
     {
       "rank": 77,
       "name": "DS3231",
       "status": "packed",
-      "version": "1.2.0",
-      "sourceKind": "arduino-cli@1.2.0",
-      "sourceSha256": "23486d557091d1f9662daa78678a0cb5c28acebf8d666218062acd2aff410f65",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "DS3231-1.2.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/ds3231/1.2.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/ds3231/1.2.0/3dad2a87/pack.tar.br",
-        "sha256": "685b2083822384b9c85282a5d5863d9fadca10d00810c957d3612c9d75fb9188",
         "bytes": 9708,
-        "version": "1.2.0",
+        "sha256": "685b2083822384b9c85282a5d5863d9fadca10d00810c957d3612c9d75fb9188",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.2.0",
+        "sourceSha256": "0a2ae6e390c524e74f3a77d17c4f4c5e4f51aaadd2d18418b3f16de496d392e5"
+      }
     },
     {
       "rank": 78,
       "name": "TFT_eSPI",
       "status": "packed",
-      "version": "2.5.43",
-      "sourceKind": "arduino-cli@2.5.43",
-      "sourceSha256": "277a05b523f839e37309fc4de4dfcf0910d4eb0895b7335d10f4940aaf8e17fc",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TFT_eSPI-2.5.43.zip",
+      "reason": "Real library pack: 1 GCC object(s), 236 verbatim header(s); installed arduino-cli@2.5.43, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/tftespi/2.5.43/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/tftespi/2.5.43/3dad2a87/pack.tar.br",
-        "sha256": "868003aca3c1a0379bc21ee4b1654606eaa3a019fe7de944b75517c5997fde33",
         "bytes": 314315,
-        "version": "2.5.43",
+        "sha256": "868003aca3c1a0379bc21ee4b1654606eaa3a019fe7de944b75517c5997fde33",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 236,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 236 verbatim header(s); installed arduino-cli@2.5.43, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.5.43",
+        "sourceSha256": "ef02fdc4845d555cb70d91f21ce843abf3173af22dc764eab3402c48d478d039"
+      }
     },
     {
       "rank": 79,
       "name": "lvgl",
       "status": "installable-not-packed",
-      "version": "9.6.0",
-      "sourceKind": "arduino-cli@9.6.0",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: s/wasm-compiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header include/lvgl/lvgl.h: s/wasm-compiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/lvgl/lvgl.ino:3:10: fatal error: include/lvgl/lvgl.h: No such file or directory\n    3 | #include <include/lvgl/lvgl.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 80,
       "name": "MsTimer2",
       "status": "installable-not-packed",
-      "version": "1.1",
-      "sourceKind": "arduino-cli@1.1",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header MsTimer2.h: timer2/mstimer2.ino:3:\n/home/danish1075/Pictures/wasm-compiler/scratch/libraries/MsTimer2/MsTimer2.h:9:2: error: #error MsTimer2 library only works on AVR architecture\n    9 | #error MsTimer2 library only works on AVR architecture\n      |  ^~~~~\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 81,
       "name": "SimpleTimer",
       "status": "packed",
-      "version": "1.0.0",
-      "sourceKind": "arduino-cli@1.0.0",
-      "sourceSha256": "38ad1f4d671f5a85e201bfcfd98fee04a9b5140f766f03c2e61c2a99b1b5f5ec",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "SimpleTimer-1.0.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/simpletimer/1.0.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/simpletimer/1.0.0/3dad2a87/pack.tar.br",
-        "sha256": "3132cb47d2dd10a0120ce00173b59646855c3720e596d1a38eb9b56207691dc5",
         "bytes": 2739,
-        "version": "1.0.0",
+        "sha256": "3132cb47d2dd10a0120ce00173b59646855c3720e596d1a38eb9b56207691dc5",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.0.0",
+        "sourceSha256": "43f5d088c53d1def2c3f4b634dd5555848d4cf5faa05e8d9b3c50bd4eb6fad07"
+      }
     },
     {
       "rank": 82,
       "name": "AccelStepper",
       "status": "packed",
-      "version": "1.64",
-      "sourceKind": "arduino-cli@1.64",
-      "sourceSha256": "ae284f99d2f169b50e9483f0b8c483c3ad52d3250f31935ab91378f3f3dd8bfc",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "AccelStepper@1.64",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.64, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/accelstepper/1.64/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/accelstepper/1.64/3dad2a87/pack.tar.br",
-        "sha256": "127c160e09c81753c8b2175ff6df14c56188ce356900187d4efcafe60654c36b",
         "bytes": 17129,
-        "version": "1.64",
+        "sha256": "127c160e09c81753c8b2175ff6df14c56188ce356900187d4efcafe60654c36b",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.64, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.64",
+        "sourceSha256": "67ae77e6d325465c37143346bfb46b0c25177827597400e2fc95dc3520770c01"
+      }
     },
     {
       "rank": 83,
       "name": "Adafruit PWM Servo Driver Library",
       "status": "packed",
-      "version": "3.0.3",
-      "sourceKind": "arduino-cli@3.0.3",
-      "sourceSha256": "320902ab529a1cfcf4df35212fa0c30293956a6a456b198820df58de3504dbc6",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_PWM_Servo_Driver_Library-3.0.3.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitpwmservodriverlibrary/3.0.3/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitpwmservodriverlibrary/3.0.3/3dad2a87/pack.tar.br",
-        "sha256": "de23fced8437fad406c1efaa827a7c1843e06ddbe0929bf8a949ea0cd19c6adb",
         "bytes": 5261,
-        "version": "3.0.3",
+        "sha256": "de23fced8437fad406c1efaa827a7c1843e06ddbe0929bf8a949ea0cd19c6adb",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@3.0.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "3.0.3",
+        "sourceSha256": "bc7422a3b97c8b5afde06086e656c0f93fd25120088b488c0d8556283a5377c1"
+      }
     },
     {
       "rank": 84,
       "name": "Keypad",
       "status": "packed",
-      "version": "3.1.1",
-      "sourceKind": "arduino-cli@3.1.1",
-      "sourceSha256": "816e366073a7ca0353b962a973ba3a7c6852f73f8cc2ccb8a6c5223807e5faf5",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Keypad-3.1.1.zip",
+      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@3.1.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/keypad/3.1.1/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/keypad/3.1.1/3dad2a87/pack.tar.br",
-        "sha256": "e108b3203655008e72ab81b6f2151e38fd9ecee52798f8cb62fb11ba7e541063",
         "bytes": 15581,
-        "version": "3.1.1",
+        "sha256": "e108b3203655008e72ab81b6f2151e38fd9ecee52798f8cb62fb11ba7e541063",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 2,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 2 verbatim header(s); installed arduino-cli@3.1.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "3.1.1",
+        "sourceSha256": "3e2a638d4f91affe27e44194b451f8bcbe179966e236969e3bed53f53960c4de"
+      }
     },
     {
       "rank": 85,
       "name": "Encoder",
       "status": "installable-not-packed",
-      "version": "1.4.4",
-      "sourceKind": "arduino-cli@1.4.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ures/wasm-compiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header interrupt_pins.h: ures/wasm-compiler/scratch/sketches/stm32-nucleo144-nucleo-h743zi2/encoder/encoder.ino:3:10: fatal error: interrupt_pins.h: No such file or directory\n    3 | #include <interrupt_pins.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 86,
       "name": "Bounce2",
       "status": "packed",
-      "version": "2.71",
-      "sourceKind": "arduino-cli@2.71",
-      "sourceSha256": "5c5c3540b69911a5c4ba7705c42a4b7f5c895b8255d28af02aa618e09a0e15c1",
-      "sourceHashKind": "installed-source-tree",
-      "sourceArtifact": "Bounce2@2.71",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.71, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/bounce2/2.71/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/bounce2/2.71/3dad2a87/pack.tar.br",
-        "sha256": "c69e8b47c6309fcd8315653a173358de46832c6310c9d37d51a2fcafebd4ef6b",
         "bytes": 5301,
-        "version": "2.71",
+        "sha256": "c69e8b47c6309fcd8315653a173358de46832c6310c9d37d51a2fcafebd4ef6b",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.71, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.71",
+        "sourceSha256": "a0329180bc3a2475591da36434550f17d6d44c1c0b1d1f7df145eb09527bd337"
+      }
     },
     {
       "rank": 87,
       "name": "AltSoftSerial",
       "status": "installable-not-packed",
-      "version": "1.4",
-      "sourceKind": "arduino-cli@1.4",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: tches/stm32-nucleo144-nucleo-h743zi2/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: arduino-cli compile failed for header AltSoftSerial_Timers.h: tches/stm32-nucleo144-nucleo-h743zi2/altsoftserial/altsoftserial.ino:3:10: fatal error: AltSoftSerial_Timers.h: No such file or directory\n    3 | #include <AltSoftSerial_Timers.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 88,
       "name": "TM1637",
       "status": "packed",
-      "version": "1.2.0",
-      "sourceKind": "arduino-cli@1.2.0",
-      "sourceSha256": "ece036479f5d983d1656ff0a1b1d750a1289e231db6dfec8939473185bf80eb1",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "TM1637-1.2.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/tm1637/1.2.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/tm1637/1.2.0/3dad2a87/pack.tar.br",
-        "sha256": "2a1d86fcf7de1aa1be410358739c6ccedbf7bb7c07d449d10be4c13016b0e2ee",
         "bytes": 6748,
-        "version": "1.2.0",
+        "sha256": "2a1d86fcf7de1aa1be410358739c6ccedbf7bb7c07d449d10be4c13016b0e2ee",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.2.0",
+        "sourceSha256": "f6658437b8509237a22592a4ed2858556928c4849353a22d593afe01e845a056"
+      }
     },
     {
       "rank": 89,
       "name": "LedControl",
       "status": "packed",
-      "version": "1.0.6",
-      "sourceKind": "arduino-cli@1.0.6",
-      "sourceSha256": "977d48f508021a26d520a92766c03f63d2abe95e41e9e607d241e57015247afa",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "LedControl-1.0.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/ledcontrol/1.0.6/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/ledcontrol/1.0.6/3dad2a87/pack.tar.br",
-        "sha256": "8919c4d9745a4630117d24417e4e888eaa189d03b7fb44909d9ef2a04734275f",
         "bytes": 4772,
-        "version": "1.0.6",
+        "sha256": "8919c4d9745a4630117d24417e4e888eaa189d03b7fb44909d9ef2a04734275f",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
+        "version": "1.0.6",
+        "sourceSha256": "f8760773e3d38eb1d95674f1cc933de34abdcd5de066adeeebe7c20d7a425efe"
+      }
+    },
+    {
+      "rank": 90,
+      "name": "Streaming",
+      "status": "packed",
+      "version": "6.3.0",
+      "sourceKind": "arduino-cli@6.3.0",
+      "sourceSha256": "d7d19a0dd38a196b0c33fb7f8e183baa19b19c60971f174229e1874268139913",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "Streaming-6.3.0.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/streaming/6.3.0/3dad2a87/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/streaming/6.3.0/3dad2a87/pack.tar.br",
+        "sha256": "729b24d4d549f23bdfbc85c62380c214f79cb997aac57f5fd3b841861171a535",
+        "bytes": 12154,
+        "version": "6.3.0",
+        "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
+        "objects": 0,
         "headers": 1,
         "verified": true,
         "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
         "coreVersion": "2.12.0"
       },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
-    },
-    {
-      "rank": 90,
-      "name": "Streaming",
-      "status": "installable-not-packed",
-      "version": "6.3.0",
-      "sourceKind": "arduino-cli@6.3.0",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: no objects from library for header Arduino.h",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all header candidates failed: no objects from library for header Arduino.h"
-      }
+      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
     },
     {
       "rank": 91,
       "name": "CircularBuffer",
       "status": "packed",
-      "version": "1.4.0",
-      "sourceKind": "arduino-cli@1.4.0",
-      "sourceSha256": "3b30610ac51a35d8528d5ea9be16ccfadc4bf32c8e46631d534ced81730f54b4",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "CircularBuffer-1.4.0.zip",
+      "reason": "Real library pack: 0 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/circularbuffer/1.4.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/circularbuffer/1.4.0/3dad2a87/pack.tar.br",
-        "sha256": "1db61c1de46874b3ca0118a4cd7ebe0f34971e6e31d92a9780d1c22899f2d84e",
         "bytes": 4939,
-        "version": "1.4.0",
+        "sha256": "1db61c1de46874b3ca0118a4cd7ebe0f34971e6e31d92a9780d1c22899f2d84e",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 0,
-        "headers": 2,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 2 verbatim header(s); installed arduino-cli@1.4.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.4.0",
+        "sourceSha256": "ed8ffc1c88b8eb09480ec8af06c15705c20b59d4dfdcfc9ec5037f28da565fef"
+      }
     },
     {
       "rank": 92,
       "name": "Adafruit DotStar",
       "status": "packed",
-      "version": "1.2.5",
-      "sourceKind": "arduino-cli@1.2.5",
-      "sourceSha256": "f801e2f57697c61d00e001b361e9a772c624333e07037d40f678bc99e91d1d41",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_DotStar-1.2.5.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.5, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitdotstar/1.2.5/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitdotstar/1.2.5/3dad2a87/pack.tar.br",
-        "sha256": "089460f139f5fce9ae1020226254d775f313f86998f21a977c5dccec84a4d06b",
         "bytes": 16381,
-        "version": "1.2.5",
+        "sha256": "089460f139f5fce9ae1020226254d775f313f86998f21a977c5dccec84a4d06b",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.2.5, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.2.5",
+        "sourceSha256": "fc05f151557c9008ef3a855ff400b3e7486055cec7fcf47e349dd6f7e8dce227"
+      }
     },
     {
       "rank": 93,
       "name": "WS2812FX",
       "status": "packed",
-      "version": "1.4.7",
-      "sourceKind": "arduino-cli@1.4.7",
-      "sourceSha256": "faa2e7495524ef1f01e17f9da5d9a9cda0dc2d059c2fbaf926e232f0b13fed0f",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WS2812FX-1.4.7.zip",
+      "reason": "Real library pack: 3 GCC object(s), 21 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/ws2812fx/1.4.7/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/ws2812fx/1.4.7/3dad2a87/pack.tar.br",
-        "sha256": "d173c405bdb4980892d0afd120aea235c5bea7fda293a973806727bdb5df7837",
         "bytes": 32675,
-        "version": "1.4.7",
+        "sha256": "d173c405bdb4980892d0afd120aea235c5bea7fda293a973806727bdb5df7837",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 3,
-        "headers": 21,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 3 GCC object(s), 21 verbatim header(s); installed arduino-cli@1.4.7, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.4.7",
+        "sourceSha256": "a3ae416d9772bee7ee4f28992cb7bd96cb4ec3e8f50ad7dfeb8aaba8aea5d09c"
+      }
     },
     {
       "rank": 94,
       "name": "Adafruit MPU6050",
       "status": "packed",
-      "version": "2.2.9",
-      "sourceKind": "arduino-cli@2.2.9",
-      "sourceSha256": "acaad12ee2399f3225e6725e421d92699b006d7359cdda6ea5281c6b832cfc56",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_MPU6050-2.2.9.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.9, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitmpu6050/2.2.9/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitmpu6050/2.2.9/3dad2a87/pack.tar.br",
-        "sha256": "f60221a014203d087e3bbef1c6a8b1d9f09cde05e0ff8159366ca5ab85072723",
         "bytes": 8360,
-        "version": "2.2.9",
+        "sha256": "f60221a014203d087e3bbef1c6a8b1d9f09cde05e0ff8159366ca5ab85072723",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.2.9, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.2.9",
+        "sourceSha256": "4c04bb501a3c274e55b332f8fed6792c7eaa7266b908c2601115b03be8277fcf"
+      }
     },
     {
       "rank": 95,
       "name": "Adafruit LIS3DH",
       "status": "packed",
-      "version": "1.3.0",
-      "sourceKind": "arduino-cli@1.3.0",
-      "sourceSha256": "95d652abd0ed616429c124bc6a8287cf59d32af93f258c6bea61dbea3a999850",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_LIS3DH-1.3.0.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitlis3dh/1.3.0/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitlis3dh/1.3.0/3dad2a87/pack.tar.br",
-        "sha256": "cd056b8ba0bf4e781d3b2fcdae5800fa4148adf292639598e68cda3bfa2eef18",
         "bytes": 9023,
-        "version": "1.3.0",
+        "sha256": "cd056b8ba0bf4e781d3b2fcdae5800fa4148adf292639598e68cda3bfa2eef18",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.3.0",
+        "sourceSha256": "1d347684ae0c8d371a5aa0051b8f71f545549af8190db3e874180b95da3898d4"
+      }
     },
     {
       "rank": 96,
       "name": "Adafruit TSL2591 Library",
       "status": "packed",
-      "version": "1.4.5",
-      "sourceKind": "arduino-cli@1.4.5",
-      "sourceSha256": "f03c8d510c643718a70775e4b25e2fb1bf6158d0b459ee8fe937fdd3c440663e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_TSL2591_Library-1.4.5.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruittsl2591library/1.4.5/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruittsl2591library/1.4.5/3dad2a87/pack.tar.br",
-        "sha256": "a11136ffe306d28ecd799422a8d4ffaa4e03a42db4368d8afe44c40e62a612c6",
         "bytes": 5539,
-        "version": "1.4.5",
+        "sha256": "a11136ffe306d28ecd799422a8d4ffaa4e03a42db4368d8afe44c40e62a612c6",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.4.5, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.4.5",
+        "sourceSha256": "927c7d6beebb48862583795958a1ebb3cdf44792e7228af566f803b9b0670a06"
+      }
     },
     {
       "rank": 97,
       "name": "Adafruit APDS9960 Library",
       "status": "packed",
-      "version": "1.3.1",
-      "sourceKind": "arduino-cli@1.3.1",
-      "sourceSha256": "398ebd20b9eebde98704bcd81d8f17e7751c0e35b449f17d0ec97313df2efc4d",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_APDS9960_Library-1.3.1.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitapds9960library/1.3.1/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitapds9960library/1.3.1/3dad2a87/pack.tar.br",
-        "sha256": "0f7a7e7d3eadcffaa2ed79bfa6943c837b90521b9a800631fbe20452b97be340",
         "bytes": 9554,
-        "version": "1.3.1",
+        "sha256": "0f7a7e7d3eadcffaa2ed79bfa6943c837b90521b9a800631fbe20452b97be340",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@1.3.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.3.1",
+        "sourceSha256": "f547b0a8291cd98bf4e33ad945b35b5b9671aad3aeb9f23c8eb642a73cbc2c4e"
+      }
     },
     {
       "rank": 98,
       "name": "Adafruit BNO055",
       "status": "packed",
-      "version": "1.6.4",
-      "sourceKind": "arduino-cli@1.6.4",
-      "sourceSha256": "5c20e194016faad4c9c90926ec7254e33e68e222fdfd5179283c0d0aa7f43650",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BNO055-1.6.4.zip",
+      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitbno055/1.6.4/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitbno055/1.6.4/3dad2a87/pack.tar.br",
-        "sha256": "ef6d0c71c624b466335c34819c81fc673aefe960573ac964b58d2a812e9139ee",
         "bytes": 10631,
-        "version": "1.6.4",
+        "sha256": "ef6d0c71c624b466335c34819c81fc673aefe960573ac964b58d2a812e9139ee",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 5,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 5 verbatim header(s); installed arduino-cli@1.6.4, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "1.6.4",
+        "sourceSha256": "c8e6858cab329712a1b04efecbb93d838ced436eb3de933f8247f2c251c6f1ef"
+      }
     },
     {
       "rank": 99,
       "name": "Adafruit BME680 Library",
       "status": "packed",
-      "version": "2.0.6",
-      "sourceKind": "arduino-cli@2.0.6",
-      "sourceSha256": "824ea4a31716b41cab109e547971ab7ae58e5d24c8b2eea99d22ae15b936996a",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_BME680_Library-2.0.6.zip",
+      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitbme680library/2.0.6/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitbme680library/2.0.6/3dad2a87/pack.tar.br",
-        "sha256": "0cf181981cc7db5bda2f9d4b4fce19a70315f5852af32524a9cef13c7c670a2e",
         "bytes": 15917,
-        "version": "2.0.6",
+        "sha256": "0cf181981cc7db5bda2f9d4b4fce19a70315f5852af32524a9cef13c7c670a2e",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 2,
-        "headers": 3,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 2 GCC object(s), 3 verbatim header(s); installed arduino-cli@2.0.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.0.6",
+        "sourceSha256": "8160ddcd8f335195d2d48c2d6834de5b77249085635c438f83d9c1c7f77f86ec"
+      }
     },
     {
       "rank": 100,
       "name": "Adafruit VEML7700 Library",
       "status": "packed",
-      "version": "2.1.6",
-      "sourceKind": "arduino-cli@2.1.6",
-      "sourceSha256": "64d11bcaf18425ebe643c3bab180f74642ca2d9e7003eb44d518d6ee63195497",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_VEML7700_Library-2.1.6.zip",
+      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitveml7700library/2.1.6/3dad2a87/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo144-nucleo-h743zi2/adafruitveml7700library/2.1.6/3dad2a87/pack.tar.br",
-        "sha256": "c681458cac46acf46d874365921a3d329875b68f640b74f16d01da6e510f6725",
         "bytes": 5854,
-        "version": "2.1.6",
+        "sha256": "c681458cac46acf46d874365921a3d329875b68f640b74f16d01da6e510f6725",
         "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
-        "objects": 1,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 1 GCC object(s), 1 verbatim header(s); installed arduino-cli@2.1.6, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2; flagsHash read from NUCLEO_H743ZI2 core pack plan.json (flagsHash)."
+        "version": "2.1.6",
+        "sourceSha256": "a2fc8cd202bd7cd5e2635ba94e62331cd3c8c935bafecb3971672d6cd37d14a1"
+      }
     }
   ]
 }

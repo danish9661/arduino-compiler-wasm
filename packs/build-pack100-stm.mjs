@@ -525,20 +525,64 @@ function documentedPins() {
   const p = path.join(MAIN, 'web/libraries.json');
   if (!fs.existsSync(p)) return out;
   for (const e of readJson(p).entries || []) {
-    if (e.name && e.version && !out.has(e.name)) out.set(e.name, e.version);
+    if (!e.name || !e.version) continue;
+    const cur = out.get(e.name) || { any: null, byFamily: new Map(), byFlags: new Map() };
+    if (!cur.any) cur.any = e.version;
+    const list = cur.byFamily.get(e.family) || [];
+    if (!list.includes(e.version)) list.push(e.version);
+    cur.byFamily.set(e.family, list);
+    if (e.flagsHash) cur.byFlags.set(e.flagsHash, e.version);
+    out.set(e.name, cur);
   }
+  return out;
+}
+
+function compareSemver(a, b) {
+  const key = (v) => String(v).split('-')[0].split('.').map((n) => parseInt(n, 10) || 0);
+  const x = key(a), y = key(b);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
+  }
+  return 0;
+}
+
+function semverMax(versions) {
+  return [...versions].sort(compareSemver).pop();
+}
+
+function pinCandidates(name, rowVersion, spec, pins, indexInfo, versionSets) {
+  const valid = versionSets.get(name) || new Set();
+  const out = [];
+  const add = (v) => { if (v && valid.has(v) && !out.includes(v)) out.push(v); };
+  add(rowVersion);
+  const p = pins.get(name);
+  if (p) {
+    if (p.byFlags.has(spec.expectedFlagsHash)) add(p.byFlags.get(spec.expectedFlagsHash));
+    const fam = p.byFamily.get(spec.family);
+    if (fam && fam.length) {
+      for (const v of [...fam].sort(compareSemver).reverse()) add(v);
+    }
+    add(p.any);
+  }
+  if (indexInfo?.version) add(indexInfo.version);
   return out;
 }
 
 function libraryIndex() {
   const idx = readJson(LIBRARY_INDEX);
   const map = new Map();
+  const versions = new Map();
   for (const l of idx.libraries || []) {
     if (!l.name) continue;
     // The index lists a library's releases oldest -> newest; the last entry is
-    // the pinned (newest indexed) version. Never compare version strings.
+    // the newest indexed release. Keep the full version set for real pins.
     map.set(l.name, l);
+    if (l.version) {
+      if (!versions.has(l.name)) versions.set(l.name, new Set());
+      versions.get(l.name).add(l.version);
+    }
   }
+  map.versions = versions;
   return map;
 }
 
@@ -557,7 +601,7 @@ function walk(dir, exts) {
   const out = [];
   const go = (d) => {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-      if (e.name === 'examples' || e.name === 'fontconvert' || e.name === '.git') continue;
+      if (['examples', 'extras', 'tests', 'test', 'fontconvert', '.git'].includes(e.name)) continue;
       const p = path.join(d, e.name);
       if (e.isDirectory()) go(p);
       else if (!exts || exts.some((x) => e.name.toLowerCase().endsWith(x))) out.push(p);
@@ -645,6 +689,11 @@ export function compileCanary(spec, key, dir, header) {
   }
   fs.mkdirSync(sketchDir, { recursive: true });
   fs.mkdirSync(buildDir, { recursive: true });
+  if (shared) {
+    // A shared build reuses the board's core artifacts, but this library's
+    // cached objects must be rebuilt when a fallback pin version is installed.
+    fs.rmSync(path.join(buildDir, 'libraries', path.basename(dir)), { recursive: true, force: true });
+  }
   fs.writeFileSync(path.join(sketchDir, `${sketchName}.ino`),
     `// pack100-stm real canary for ${key} (unmodified installed library).\n` +
     `#include <Arduino.h>\n#include <${header}>\nvoid setup() {}\nvoid loop() {}\n`);
@@ -778,7 +827,7 @@ function installPinned(name, version, indexByName) {
   const info = indexByName.get(name);
   if (!info) return { ok: false, reason: `no Library Manager index entry for ${name}@${version}` };
   if (!info.url || !info.archiveFileName) return { ok: false, reason: `index entry for ${name}@${version} has no download URL` };
-  const r = spawnSync(CLI, ['--config-file', CONFIG, 'lib', 'install', '--no-overwrite', `${name}@${version}`],
+  const r = spawnSync(CLI, ['--config-file', CONFIG, 'lib', 'install', '--no-deps', `${name}@${version}`],
     { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 180000 });
   if (r.status !== 0) {
     const text = String(r.stderr || r.stdout || '').slice(-280);
@@ -797,13 +846,16 @@ const LIMIT = parseInt(process.env.PACK100_LIMIT || '0', 10) || 0;
 const START = parseInt(process.env.PACK100_START || '0', 10) || 0;
 // In chunk mode only packs + progress are written; a final full run writes the
 // manifests/reports from the accumulated progress.
-const CHUNK = Boolean(ONLY || LIMIT || START);
+// PACK100_WRITE=1 lets a selective retry (PACK100_ONLY/SLUGS) still write the
+// updated manifests/reports; a full build writes them without it.
+const CHUNK = Boolean(ONLY || LIMIT || START) && process.env.PACK100_WRITE !== '1';
 
 function buildAll() {
   fs.mkdirSync(SCRATCH, { recursive: true });
   fs.mkdirSync(path.join(SCRATCH, 'libraries'), { recursive: true });
   if (!fs.existsSync(CONFIG)) throw new Error(`missing scratch config ${CONFIG}`);
   const indexByName = libraryIndex();
+  const versionSets = indexByName.versions || new Map();
   const pins = documentedPins();
   const progressPath = process.env.PACK100_PROGRESS || path.join(SCRATCH, 'pack100-progress.json');
   const progress = fs.existsSync(progressPath) ? readJson(progressPath) : {};
@@ -867,14 +919,16 @@ function buildAll() {
         console.log(`  RESUME-FAIL ${row.name}`);
         continue;
       }
-      let version = pins.get(row.name);
       const indexed = indexByName.get(row.name);
-      if (!version) version = indexed ? indexed.version : null;
+      const versions = indexByName.versions || new Map();
+      const coreBundled = !indexed || CORE_BUNDLED.has(row.name);
+      let candidates = coreBundled ? [null] : pinCandidates(row.name, row.version, spec, pins, indexed, versions);
+      let version = candidates[0];
       let dir = null;
       let sourceKind = null;
       let failure = null;
       try {
-        if (!indexed || CORE_BUNDLED.has(row.name)) {
+        if (coreBundled) {
           // Core-bundled libraries are pinned to the installed STM32 core (the
           // same versions main's real F411 store uses). Use the real core
           // source directly. Do NOT copy into scratch/libraries: the core copy
@@ -884,22 +938,28 @@ function buildAll() {
           dir = coreDir;
           sourceKind = 'core-bundled@2.12.0';
           version = props(path.join(coreDir, 'library.properties')).version || 'core-2.12.0';
-        } else {
-          const got = installPinned(row.name, version, indexByName);
-          if (!got.ok) throw new Error(got.reason);
-          dir = got.dir;
-          sourceKind = `arduino-cli@${version}`;
         }
-        const headers = candidateHeaders(dir, row.name);
-        if (!headers.length) throw new Error('no header found in installed library source');
+        if (!candidates.length) throw new Error(`no real pinned version for ${row.name}`);
         let compiled = null;
         let lastError = '';
-        for (const h of headers) {
-          const r = compileCanary(spec, key, dir, h);
-          if (r.ok) { compiled = r; break; }
-          lastError = r.error;
+        for (const cand of candidates) {
+          if (!coreBundled) {
+            version = cand;
+            const got = installPinned(row.name, version, indexByName);
+            if (!got.ok) { lastError = got.reason; continue; }
+            dir = got.dir;
+            sourceKind = `arduino-cli@${version}`;
+          }
+          const headers = candidateHeaders(dir, row.name);
+          if (!headers.length) { lastError = 'no header found in installed library source'; continue; }
+          for (const h of headers) {
+            const r = compileCanary(spec, key, dir, h);
+            if (r.ok) { compiled = r; break; }
+            lastError = r.error;
+          }
+          if (compiled) break;
         }
-        if (!compiled) throw new Error(`all header candidates failed: ${lastError}`);
+        if (!compiled) throw new Error(candidates.length > 1 ? `all versions/header candidates failed (${candidates.join(', ')}): ${lastError}` : `all header candidates failed: ${lastError}`);
         // Record the version actually installed in scratch (a dependency pin may
         // have installed a different version than the requested one).
         const installedVersion = props(path.join(dir, 'library.properties')).version || version;
@@ -965,7 +1025,7 @@ function buildAll() {
         failures: failures.map((r) => ({ name: r.name, reason: r.reason })) });
     }
   }
-  if (!CHUNK) {
+  if (!CHUNK && !process.env.PACK100_ONLY) {
     writeJson(path.join(OUT, 'eval/pack100/summary.json'), {
       schema: 1, generatedAt: new Date().toISOString(),
       claim: 'No L2/ready claim. Filesystem/ABI evidence only.',

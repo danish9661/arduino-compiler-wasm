@@ -14,7 +14,7 @@ import {
 } from './gcc-fallback.mjs';
 import { verifyPackBuffer, deserializePack, sha256 } from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
 
-const LIB_DIR = path.join(ROOT, 'scratch/arduino-user/libraries/FastLED');
+const LIB_DIR = '/home/danish1075/Arduino/libraries/FastLED';
 const CATALOG = path.join(ROOT, 'dist/gcc-fallback/catalog.json');
 const NAME = 'FastLED', VERSION = '3.10.10', FAMILY = 'avr';
 const KEY = keyOf({ name: NAME, version: VERSION, family: FAMILY, flagsHash: AVR_UNO_FLAGS_HASH });

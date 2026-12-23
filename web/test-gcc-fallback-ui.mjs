@@ -15,7 +15,7 @@ import { sourceTreeSha256FromDir } from '/home/danish1075/Pictures/wasm-compiler
 
 const WEB = path.dirname(fileURLToPath(import.meta.url));
 const MAIN = '/home/danish1075/Pictures/wasm-compiler';
-const LIB_DIR = path.join(MAIN, 'scratch/arduino-user/libraries/FastLED');
+const LIB_DIR = '/home/danish1075/Arduino/libraries/FastLED';
 const CATALOG = JSON.parse(fs.readFileSync(path.join(MAIN, 'dist/gcc-fallback/catalog.json'), 'utf8'));
 const KEY = 'FastLED@3.10.10@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03';
 const ENTRY = CATALOG.entries[KEY];

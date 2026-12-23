@@ -16,7 +16,7 @@ import { WASIHost, createWasiImports, WasiExitError } from '/home/danish1075/Pic
 const MAIN = '/home/danish1075/Pictures/wasm-compiler';
 const REF = '/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const LIB = path.join(ROOT, 'scratch/arduino-user/libraries/FastLED');
+const LIB = '/home/danish1075/Arduino/libraries/FastLED';
 const TU = 'src/fl/build/src.cpp'; // real arduino-cli unity TU: includes hsv2rgb.cpp.hpp AVR asm
 const OUT = path.join(ROOT, 'scratch/logs');
 const CORE_FLAGS_HASH = 'c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03';

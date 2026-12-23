@@ -2,18 +2,78 @@
   "schema": 1,
   "fqbn": "arduino:renesas_uno:unor4wifi",
   "slug": "arduino-renesas-uno-unor4wifi",
-  "generatedAt": "2026-12-12T19:27:11.507Z",
+  "generatedAt": "2026-12-20T14:49:01.367Z",
   "banner": "FILESystem/ABI EVIDENCE ONLY — no browser run, no serial trace, no L2, no ready claim",
   "coreFlagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
   "corePack": "dist/packs/cores/renesas_uno/1.6.0/arduino-renesas-uno-unor4wifi/beebe5bdb921/pack.tar.br",
   "noCorePackReason": null,
   "counts": {
-    "packed": 70,
-    "installable-not-packed": 30,
+    "packed": 75,
+    "installable-not-packed": 25,
     "not-applicable-to-family": 0
   },
   "rowCount": 100,
   "packedRows": [
+    {
+      "rank": 1,
+      "name": "EEPROM",
+      "version": "1.0",
+      "bytes": 5514,
+      "sha256": "62bbb56c165d209ffbe7367652a30158ec7ee2a30f2e91fa6f9f6c9ea0dc74fb",
+      "flagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
+      "sourceSha256": "d3eb0964f2e2080ebb8b574fd72e558a1c89da1de6e1f132f8d9e21ed6f36218",
+      "path": "dist/pack100/arduino-renesas-uno-unor4wifi/EEPROM/1.0/beebe5bd/pack.tar.br",
+      "objectCount": 0,
+      "canaryOk": true
+    },
+    {
+      "rank": 2,
+      "name": "HID",
+      "version": "core-1.6.0",
+      "bytes": 3623,
+      "sha256": "ad86fc148c52649d63201948b3977a68676c6267d37ce8a44e8b35fe11d9c2f5",
+      "flagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
+      "sourceSha256": "34515130fa53c94bee8d84869cad131fa3f38d6fb44618c1ad2a74010e7035c0",
+      "path": "dist/pack100/arduino-renesas-uno-unor4wifi/HID/core-1.6.0/beebe5bd/pack.tar.br",
+      "objectCount": 1,
+      "canaryOk": true
+    },
+    {
+      "rank": 3,
+      "name": "SoftwareSerial",
+      "version": "1.0",
+      "bytes": 11326,
+      "sha256": "21a30b2c79a50df83a5141e3e716563f4057a777491ea0fb1e02052d8a7ebfc5",
+      "flagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
+      "sourceSha256": "1549d18030041403dcdbfb958b27e6b097ae28d2efcc095afb45e848dc172ade",
+      "path": "dist/pack100/arduino-renesas-uno-unor4wifi/SoftwareSerial/1.0/beebe5bd/pack.tar.br",
+      "objectCount": 1,
+      "canaryOk": true
+    },
+    {
+      "rank": 4,
+      "name": "SPI",
+      "version": "core-1.6.0",
+      "bytes": 10362,
+      "sha256": "c38119c8d5ddf0b6fa4a7e8005a593631c9031f880c9ac243b5ba56716255ed5",
+      "flagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
+      "sourceSha256": "8aaba9a52f65a47d3d0b19be981e1b36a62fef453c00e3aca8bf221f1d8924b8",
+      "path": "dist/pack100/arduino-renesas-uno-unor4wifi/SPI/core-1.6.0/beebe5bd/pack.tar.br",
+      "objectCount": 1,
+      "canaryOk": true
+    },
+    {
+      "rank": 5,
+      "name": "Wire",
+      "version": "core-1.6.0",
+      "bytes": 12492,
+      "sha256": "1879ef1117e01935494da7a57b381dcdf317e3de606fdea2864cb261fdc1a143",
+      "flagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
+      "sourceSha256": "9c1915908815b309878c882f499946a5069072cf045cb761359f44c50cf68e3e",
+      "path": "dist/pack100/arduino-renesas-uno-unor4wifi/Wire/core-1.6.0/beebe5bd/pack.tar.br",
+      "objectCount": 1,
+      "canaryOk": true
+    },
     {
       "rank": 6,
       "name": "Servo",
@@ -857,31 +917,6 @@
   ],
   "failures": [
     {
-      "rank": 1,
-      "name": "EEPROM",
-      "reason": "Named source failure: no pinned version in canonical manifest or row evidence for EEPROM"
-    },
-    {
-      "rank": 2,
-      "name": "HID",
-      "reason": "Named source failure: no pinned version in canonical manifest or row evidence for HID"
-    },
-    {
-      "rank": 3,
-      "name": "SoftwareSerial",
-      "reason": "Named source failure: no pinned version in canonical manifest or row evidence for SoftwareSerial"
-    },
-    {
-      "rank": 4,
-      "name": "SPI",
-      "reason": "Named source failure: no pinned version in canonical manifest or row evidence for SPI"
-    },
-    {
-      "rank": 5,
-      "name": "Wire",
-      "reason": "Named source failure: no pinned version in canonical manifest or row evidence for Wire"
-    },
-    {
       "rank": 20,
       "name": "U8glib",
       "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:unor4wifi with the board's real flags (headers tried: U8glib.h, clib/u8g.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/U8glib/src/clib/u8g_com_arduino_st7920_custom.c:59:10: fatal error: wiring_private.h: No such file or directory"
@@ -1007,6 +1042,6 @@
       "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:unor4wifi with the board's real flags (headers tried: AltSoftSerial.h, config/AltSoftSerial_Boards.h, config/AltSoftSerial_Timers.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/AltSoftSerial/config/AltSoftSerial_Boards.h:136:2: error: #error \"Please define your board timer and pins\""
     }
   ],
-  "totalPackedBytes": 23896966,
+  "totalPackedBytes": 23940283,
   "cliVersion": "arduino-cli  Version: 1.5.1 Commit: 01f3d4f2b Date: 2026-06-05T10:22:17Z"
 }

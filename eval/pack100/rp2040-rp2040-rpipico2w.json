@@ -2,15 +2,15 @@
   "schema": 1,
   "fqbn": "rp2040:rp2040:rpipico2w",
   "slug": "rp2040-rp2040-rpipico2w",
-  "generatedAt": "2026-12-09T13:44:09.970Z",
+  "generatedAt": "2026-12-20T15:04:39.866Z",
   "banner": "FILESystem/ABI EVIDENCE ONLY — no browser run, no serial trace, no L2, no ready claim",
   "coreFlagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
   "corePack": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2w/a3dbce9e/pack.tar.br",
   "noCorePackReason": null,
   "counts": {
-    "packed": 64,
-    "installable-not-packed": 13,
-    "not-applicable-to-family": 23
+    "packed": 67,
+    "installable-not-packed": 9,
+    "not-applicable-to-family": 24
   },
   "rowCount": 100,
   "packedRows": [
@@ -96,6 +96,18 @@
       "sourceSha256": "efee98508e554a3099c3a07106363cad95794180505643642a603d51831cdae8",
       "path": "dist/pack100/rp2040-rp2040-rpipico2w/SD/1.3.0/a3dbce9e/pack.tar.br",
       "objectCount": 1,
+      "canaryOk": true
+    },
+    {
+      "rank": 10,
+      "name": "FastLED",
+      "version": "3.10.10",
+      "bytes": 5848730,
+      "sha256": "7841e5087a8cfb1ef3b7aede0d1be6a0ec53faaf9d10a72e889e0de8fcb7b393",
+      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
+      "sourceSha256": "d064b645e7a239de7fe8fba2c9caa328f21270897fce72cd361d11458041872b",
+      "path": "dist/pack100/rp2040-rp2040-rpipico2w/FastLED/3.10.10/a3dbce9e/pack.tar.br",
+      "objectCount": 36,
       "canaryOk": true
     },
     {
@@ -471,6 +483,18 @@
       "canaryOk": true
     },
     {
+      "rank": 62,
+      "name": "WebSockets",
+      "version": "2.7.2",
+      "bytes": 62380,
+      "sha256": "9e41ecfed1883cbf3db8bb648d245eb55778735c8dd504b33da1ad8ae4d64b12",
+      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
+      "sourceSha256": "65413a0c5c58f532ccf01aba78126fbfca7afb0877b97bff6d5bb7993ddd59d7",
+      "path": "dist/pack100/rp2040-rp2040-rpipico2w/WebSockets/2.7.2/a3dbce9e/pack.tar.br",
+      "objectCount": 7,
+      "canaryOk": true
+    },
+    {
       "rank": 66,
       "name": "ThingSpeak",
       "version": "2.1.1",
@@ -527,6 +551,18 @@
       "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
       "sourceSha256": "5d15a2c2bfe0eb16fb7dc801ff9d27d64ff9a6dd4b6c85e4e3642000c04111c8",
       "path": "dist/pack100/rp2040-rp2040-rpipico2w/TinyGPSPlus/1.0.3/a3dbce9e/pack.tar.br",
+      "objectCount": 1,
+      "canaryOk": true
+    },
+    {
+      "rank": 75,
+      "name": "ArduinoOTA",
+      "version": "1.1.1",
+      "bytes": 57779,
+      "sha256": "782a72aa7087cfd50ac051939be5baf9aff47cc5db0f57c0f7ab17b60e365161",
+      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
+      "sourceSha256": "b72aa84bd14c4f805985586c385f00cdde5c061295bac64b0510eacba8f5f4fe",
+      "path": "dist/pack100/rp2040-rp2040-rpipico2w/ArduinoOTA/1.1.1/a3dbce9e/pack.tar.br",
       "objectCount": 1,
       "canaryOk": true
     },
@@ -785,11 +821,6 @@
   ],
   "failures": [
     {
-      "rank": 10,
-      "name": "FastLED",
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2w with the board's real flags (headers tried: FastLED.h, FastLED.cpp.hpp, fastled_config.h, fastled_delay.cpp.hpp, fastled_delay.h, fastled_progmem.h, fl/fx/wled/ifastled.h, fl/system/fastled.h, fl/system/fastled_internal.cpp.hpp, platforms/apollo3/fastled_apollo3.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/FastLED/src/platforms/arm/rp/wifi_rp.cpp.hpp:40:14: error: 'class WiFiClass' has no member named 'isConnected'"
-    },
-    {
       "rank": 30,
       "name": "CapacitiveSensor",
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2w with the board's real flags (headers tried: CapacitiveSensor.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/CapacitiveSensor/CapacitiveSensor.h:222:9: error: 'IO_REG_TYPE' does not name a type; did you mean 'IP_SET_TYPE'?"
@@ -810,29 +841,14 @@
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2w with the board's real flags (headers tried: WiFiEsp.h, WiFiEspClient.h, WiFiEspServer.h, WiFiEspUdp.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WiFiEsp/src/WiFiEspClient.cpp:47:1: error: no return statement in function returning non-void [-Werror=return-type]"
     },
     {
-      "rank": 51,
-      "name": "WiFi",
-      "reason": "Named build failure: canary header 'WiFiClient.h' compiled a different library (header collision); no objects for WiFi were produced for rp2040:rp2040:rpipico2w"
-    },
-    {
       "rank": 53,
       "name": "ArduinoBLE",
       "reason": "Named build failure: canary header 'BLECharacteristic.h' compiled a different library (header collision); no objects for ArduinoBLE were produced for rp2040:rp2040:rpipico2w"
     },
     {
-      "rank": 62,
-      "name": "WebSockets",
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2w with the board's real flags (headers tried: WebSockets.h, WebSockets4WebServer.h, WebSocketsClient.h, WebSocketsNetworkClient.h, WebSocketsNetworkClientSecure.h, WebSocketsServer.h, WebSocketsVersion.h, SocketIOclient.h): /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/wl_definitions.h:54:20: error: 'WL_NO_SHIELD' conflicts with a previous declaration"
-    },
-    {
       "rank": 67,
       "name": "Blynk",
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2w with the board's real flags (headers tried: Blynk.h, Adapters/BlynkArduinoClient.h, Adapters/BlynkArduinoGSM.h, Adapters/BlynkArduinoNB.h, Adapters/BlynkBLEPeripheralSerial.h, Adapters/BlynkCC3000.h, Adapters/BlynkEthernet.h, Adapters/BlynkGsmClient.h, Adapters/BlynkParticle.h, Adapters/BlynkParticleBearSSL.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
-    },
-    {
-      "rank": 75,
-      "name": "ArduinoOTA",
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2w with the board's real flags (headers tried: ArduinoOTA.h, InternalStorage.h, InternalStorageAVR.h, InternalStorageESP.h): /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/ArduinoOTA/src/ArduinoOTA.cpp:30:10: fatal error: include/UdpContext.h: No such file or directory"
     },
     {
       "rank": 79,
@@ -850,6 +866,6 @@
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2w with the board's real flags (headers tried: Encoder.h, utility/direct_pin_read.h, utility/interrupt_config.h, utility/interrupt_pins.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\""
     }
   ],
-  "totalPackedBytes": 17767500,
+  "totalPackedBytes": 23736389,
   "cliVersion": "arduino-cli  Version: 1.5.1 Commit: 01f3d4f2b Date: 2026-06-05T10:22:17Z"
 }

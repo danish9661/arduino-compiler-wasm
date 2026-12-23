@@ -16,11 +16,11 @@
     "not-applicable-to-family"
   ],
   "counts": {
-    "packed": 64,
-    "installable-not-packed": 12,
+    "packed": 67,
+    "installable-not-packed": 9,
     "not-applicable-to-family": 24
   },
-  "note": "Evaluation manifest only. packed rows are backed by real verified pack files; no runtime/browser/L2/ready claim. Not-applicable is an honest status, not a missing row. pack100-rp: 10 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 20 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 30 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 40 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 50 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 60 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 65 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 71 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 0 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 52 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 62 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 67 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 64 packed rows from real offline-verified packs; no browser run, no L2, no ready claim.",
+  "note": "Evaluation manifest only. packed rows are backed by real verified pack files; no runtime/browser/L2/ready claim. Not-applicable is an honest status, not a missing row. pack100-rp: 10 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 20 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 30 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 40 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 50 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 60 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 65 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 71 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 0 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 52 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 62 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 67 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 64 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 65 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 66 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 67 packed rows from real offline-verified packs; no browser run, no L2, no ready claim.",
   "rows": [
     {
       "rank": 1,
@@ -296,9 +296,22 @@
     {
       "rank": 10,
       "name": "FastLED",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2w with the board's real flags (headers tried: FastLED.h, FastLED.cpp.hpp, fastled_config.h, fastled_delay.cpp.hpp, fastled_delay.h, fastled_progmem.h, fl/fx/wled/ifastled.h, fl/system/fastled.h, fl/system/fastled_internal.cpp.hpp, platforms/apollo3/fastled_apollo3.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/FastLED/src/platforms/arm/rp/wifi_rp.cpp.hpp:40:14: error: 'class WiFiClass' has no member named 'isConnected'",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/rp2040-rp2040-rpipico2w/FastLED/3.10.10/a3dbce9e/pack.tar.br",
+        "bytes": 5848730,
+        "sha256": "7841e5087a8cfb1ef3b7aede0d1be6a0ec53faaf9d10a72e889e0de8fcb7b393",
+        "version": "3.10.10",
+        "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
+        "verified": true,
+        "fqbn": "rp2040:rp2040:rpipico2w",
+        "coreVersion": "6.0.0",
+        "sourceSha256": "d064b645e7a239de7fe8fba2c9caa328f21270897fce72cd361d11458041872b",
+        "objectCount": 36,
+        "canaryHeader": "FastLED.h",
+        "canaryOk": true
+      },
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install FastLED@3.10.10: 36 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipico2w core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "FastLED",
@@ -309,10 +322,10 @@
         "index": "/home/danish1075/.arduino15/library_index.json",
         "sourceSha256": "d064b645e7a239de7fe8fba2c9caa328f21270897fce72cd361d11458041872b",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/FastLED",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/FastLED",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0,
+        "canaryOk": true,
+        "objectCount": 36,
         "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/FastLED/src/platforms/arm/rp/wifi_rp.cpp.hpp:40:14: error: 'class WiFiClass' has no member named 'isConnected'"
       }
     },
@@ -1794,9 +1807,22 @@
     {
       "rank": 62,
       "name": "WebSockets",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2w with the board's real flags (headers tried: WebSockets.h, WebSockets4WebServer.h, WebSocketsClient.h, WebSocketsNetworkClient.h, WebSocketsNetworkClientSecure.h, WebSocketsServer.h, WebSocketsVersion.h, SocketIOclient.h): /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/wl_definitions.h:54:20: error: 'WL_NO_SHIELD' conflicts with a previous declaration",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/rp2040-rp2040-rpipico2w/WebSockets/2.7.2/a3dbce9e/pack.tar.br",
+        "bytes": 62380,
+        "sha256": "9e41ecfed1883cbf3db8bb648d245eb55778735c8dd504b33da1ad8ae4d64b12",
+        "version": "2.7.2",
+        "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
+        "verified": true,
+        "fqbn": "rp2040:rp2040:rpipico2w",
+        "coreVersion": "6.0.0",
+        "sourceSha256": "65413a0c5c58f532ccf01aba78126fbfca7afb0877b97bff6d5bb7993ddd59d7",
+        "objectCount": 7,
+        "canaryHeader": "WebSockets.h",
+        "canaryOk": true
+      },
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install WebSockets@2.7.2: 7 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipico2w core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "WebSockets",
@@ -1807,10 +1833,10 @@
         "category": "Communication",
         "sourceSha256": "65413a0c5c58f532ccf01aba78126fbfca7afb0877b97bff6d5bb7993ddd59d7",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/WebSockets",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WebSockets",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0,
+        "canaryOk": true,
+        "objectCount": 7,
         "buildFailure": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/wl_definitions.h:54:20: error: 'WL_NO_SHIELD' conflicts with a previous declaration"
       }
     },
@@ -2128,9 +2154,22 @@
     {
       "rank": 75,
       "name": "ArduinoOTA",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2w with the board's real flags (headers tried: ArduinoOTA.h, InternalStorage.h, InternalStorageAVR.h, InternalStorageESP.h): /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/ArduinoOTA/src/ArduinoOTA.cpp:30:10: fatal error: include/UdpContext.h: No such file or directory",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/rp2040-rp2040-rpipico2w/ArduinoOTA/1.1.1/a3dbce9e/pack.tar.br",
+        "bytes": 57779,
+        "sha256": "782a72aa7087cfd50ac051939be5baf9aff47cc5db0f57c0f7ab17b60e365161",
+        "version": "1.1.1",
+        "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
+        "verified": true,
+        "fqbn": "rp2040:rp2040:rpipico2w",
+        "coreVersion": "6.0.0",
+        "sourceSha256": "b72aa84bd14c4f805985586c385f00cdde5c061295bac64b0510eacba8f5f4fe",
+        "objectCount": 1,
+        "canaryHeader": "ArduinoOTA.h",
+        "canaryOk": true
+      },
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install ArduinoOTA@1.1.1: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipico2w core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "ArduinoOTA",
@@ -2141,10 +2180,10 @@
         "category": "Other",
         "sourceSha256": "b72aa84bd14c4f805985586c385f00cdde5c061295bac64b0510eacba8f5f4fe",
         "sourceKind": "arduino-cli-lib-install",
-        "sourcePath": "/home/danish1075/Arduino/libraries/ArduinoOTA",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoOTA",
         "installedBy": "arduino-cli",
-        "canaryOk": false,
-        "objectCount": 0,
+        "canaryOk": true,
+        "objectCount": 1,
         "buildFailure": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/ArduinoOTA/src/ArduinoOTA.cpp:30:10: fatal error: include/UdpContext.h: No such file or directory"
       }
     },
