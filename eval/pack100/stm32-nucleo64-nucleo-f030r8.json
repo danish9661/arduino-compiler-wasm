@@ -6,14 +6,14 @@
   "coreVersion": "2.12.0",
   "flagsHash": "57b760d3315779e86d2a75b21c56fd0ebb94307dd4896b19343b13916e87f12c",
   "flagsSource": "NUCLEO_F030R8 core pack plan.json (flagsHash)",
-  "generatedAt": "2026-12-20T15:27:01.567Z",
+  "generatedAt": "2026-12-23T13:47:34.907Z",
   "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
   "counts": {
-    "packed": 72,
-    "installable-not-packed": 28,
+    "packed": 73,
+    "installable-not-packed": 27,
     "not-applicable-to-family": 0
   },
-  "packedBytes": 8867960,
+  "packedBytes": 8923992,
   "packedNames": [
     "EEPROM",
     "SoftwareSerial",
@@ -60,6 +60,7 @@
     "ArduinoBearSSL",
     "WebSockets",
     "ThingSpeak",
+    "Blynk",
     "Adafruit MQTT Library",
     "Adafruit FONA Library",
     "Adafruit GPS Library",
@@ -97,7 +98,6 @@
     {
       "rank": 10,
       "name": "FastLED",
-      "version": "3.9.0",
       "reason": "Installed/pinned library exists but no real pack: all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
@@ -194,11 +194,6 @@
       "rank": 65,
       "name": "AsyncMqttClient",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: ompiler/scratch/sketches/stm32-nucleo64-nucleo-f030r8/canary/canary.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 67,
-      "name": "Blynk",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: wasm-compiler/scratch/sketches/stm32-nucleo64-nucleo-f030r8/canary/canary.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 73,
@@ -355,13 +350,8 @@
       "rank": 10,
       "name": "FastLED",
       "status": "installable-not-packed",
-      "version": "3.9.0",
-      "sourceKind": "arduino-cli@3.9.0",
       "reason": "Installed/pinned library exists but no real pack: all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 11,
@@ -381,25 +371,15 @@
       "rank": 12,
       "name": "Adafruit GFX Library",
       "status": "packed",
-      "version": "2.0.0",
-      "sourceKind": "arduino-cli@2.0.0",
-      "sourceSha256": "a59af928d26fd3cd4c319c07bb60aceeff6a52531ec5549bf6c4f2e3119469a7",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Adafruit_GFX_Library-2.0.0.zip",
+      "reason": "Real library pack: 4 GCC object(s), 75 verbatim header(s); installed arduino-cli@2.0.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8; flagsHash read from NUCLEO_F030R8 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo64-nucleo-f030r8/adafruitgfxlibrary/2.0.0/57b760d3/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f030r8/adafruitgfxlibrary/2.0.0/57b760d3/pack.tar.br",
-        "sha256": "f1045cdcfdde84ba993f3b2a3a3a45bfeeecb1be28629d55c0dc52d1a6fadad6",
         "bytes": 233577,
-        "version": "2.0.0",
+        "sha256": "f1045cdcfdde84ba993f3b2a3a3a45bfeeecb1be28629d55c0dc52d1a6fadad6",
         "flagsHash": "57b760d3315779e86d2a75b21c56fd0ebb94307dd4896b19343b13916e87f12c",
-        "objects": 4,
-        "headers": 75,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 4 GCC object(s), 75 verbatim header(s); installed arduino-cli@2.0.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8; flagsHash read from NUCLEO_F030R8 core pack plan.json (flagsHash)."
+        "version": "2.0.0",
+        "sourceSha256": "f2733ca61b32e7215a4fb5874a3657a52b2f6fca6bab77715117fdeda44f2076"
+      }
     },
     {
       "rank": 13,
@@ -461,25 +441,15 @@
       "rank": 17,
       "name": "ArduinoJson",
       "status": "packed",
-      "version": "7.4.3",
-      "sourceKind": "arduino-cli@7.4.3",
-      "sourceSha256": "cd8d2f7e4f06eb7e215beecb0de5326a82d047a994e84246572ad73ddc52746f",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoJson-7.4.3.zip",
+      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8; flagsHash read from NUCLEO_F030R8 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo64-nucleo-f030r8/arduinojson/7.4.3/57b760d3/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f030r8/arduinojson/7.4.3/57b760d3/pack.tar.br",
-        "sha256": "33a3f8a4a8e53bee0faf3610ea301cbda3a48329ac17409c35adcaca212c6624",
         "bytes": 52599,
-        "version": "7.4.3",
+        "sha256": "33a3f8a4a8e53bee0faf3610ea301cbda3a48329ac17409c35adcaca212c6624",
         "flagsHash": "57b760d3315779e86d2a75b21c56fd0ebb94307dd4896b19343b13916e87f12c",
-        "objects": 0,
-        "headers": 141,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8; flagsHash read from NUCLEO_F030R8 core pack plan.json (flagsHash)."
+        "version": "7.4.3",
+        "sourceSha256": "3c8464f784e8ca911ee83d10b8051fbd19ac005a98c21baaff4a772e07da60f7"
+      }
     },
     {
       "rank": 18,
@@ -989,25 +959,15 @@
       "rank": 62,
       "name": "WebSockets",
       "status": "packed",
-      "version": "2.7.2",
-      "sourceKind": "arduino-cli@2.7.2",
-      "sourceSha256": "cace4969401d5a015d3558fd501c7449a946beaa90b7313cc5b262014b54ae7e",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "WebSockets-2.7.2.zip",
+      "reason": "Real library pack: 7 GCC object(s), 11 verbatim header(s); installed arduino-cli@2.7.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8; flagsHash read from NUCLEO_F030R8 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo64-nucleo-f030r8/websockets/2.7.2/57b760d3/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f030r8/websockets/2.7.2/57b760d3/pack.tar.br",
-        "sha256": "d37c51aae2d3bec3250f5afd615836d2fabd73f8d0cddf4efce3721fa10060c9",
         "bytes": 37975,
-        "version": "2.7.2",
+        "sha256": "d37c51aae2d3bec3250f5afd615836d2fabd73f8d0cddf4efce3721fa10060c9",
         "flagsHash": "57b760d3315779e86d2a75b21c56fd0ebb94307dd4896b19343b13916e87f12c",
-        "objects": 7,
-        "headers": 11,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 7 GCC object(s), 11 verbatim header(s); installed arduino-cli@2.7.2, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8; flagsHash read from NUCLEO_F030R8 core pack plan.json (flagsHash)."
+        "version": "2.7.2",
+        "sourceSha256": "d50563b32646e57f36114120e358cfdca9383ce2321141ad378aede9ca6fe938"
+      }
     },
     {
       "rank": 63,
@@ -1047,9 +1007,16 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: wasm-compiler/scratch/sketches/stm32-nucleo64-nucleo-f030r8/canary/canary.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "pack": null
+      "status": "packed",
+      "reason": "Real library pack: 4 GCC object(s), 96 verbatim header(s); installed arduino-cli@0.6.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8; flagsHash read from NUCLEO_F030R8 core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f030r8/blynk/0.6.1/57b760d3/pack.tar.br",
+        "bytes": 56032,
+        "sha256": "eb6505a9cd87ffa8c3b56dd36d8e860bd9f84e53fec72337cddfd48728758fca",
+        "flagsHash": "57b760d3315779e86d2a75b21c56fd0ebb94307dd4896b19343b13916e87f12c",
+        "version": "0.6.1",
+        "sourceSha256": "a7f890c6f12115860a7b5374e6b41cce427da304eec625756de388dacb4cd042"
+      }
     },
     {
       "rank": 68,
@@ -1321,25 +1288,15 @@
       "rank": 90,
       "name": "Streaming",
       "status": "packed",
-      "version": "6.3.0",
-      "sourceKind": "arduino-cli@6.3.0",
-      "sourceSha256": "d7d19a0dd38a196b0c33fb7f8e183baa19b19c60971f174229e1874268139913",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Streaming-6.3.0.zip",
+      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8; flagsHash read from NUCLEO_F030R8 core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo64-nucleo-f030r8/streaming/6.3.0/57b760d3/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f030r8/streaming/6.3.0/57b760d3/pack.tar.br",
-        "sha256": "12db3e651d48a2c11e5a6288044dcc933e586a6bd6a8d6a8efc047a1e06d01cb",
         "bytes": 12120,
-        "version": "6.3.0",
+        "sha256": "12db3e651d48a2c11e5a6288044dcc933e586a6bd6a8d6a8efc047a1e06d01cb",
         "flagsHash": "57b760d3315779e86d2a75b21c56fd0ebb94307dd4896b19343b13916e87f12c",
-        "objects": 0,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8; flagsHash read from NUCLEO_F030R8 core pack plan.json (flagsHash)."
+        "version": "6.3.0",
+        "sourceSha256": "21b28ad581fbf34f2c96408694426341e5c25fc0074559c6668ba345c2ab9bf8"
+      }
     },
     {
       "rank": 91,

@@ -171,7 +171,7 @@ try {
 
   const served = await (await fetch(BASE + 'fqbns.json')).json();
   check('registry served from read-only main', served.fqbnCount === 70 && served.totalLibraryRows === 7000
-    && served.totalPackedRows === 4860 // canonical packed: 70 boards after STM32-51 + ESP32-H2/P4/C5/S31 lanes
+    && served.totalPackedRows === 5102 // canonical packed: 70 boards after STM32-51 + ESP32-H2/P4/C5/S31 lanes
     && served.fqbns.length === registry.fqbns.length,
     `${served.fqbnCount} FQBNs · ${served.totalLibraryRows} library rows · ${served.totalPackedRows} packed`);
 

@@ -2,14 +2,14 @@
   "schema": 1,
   "fqbn": "arduino:renesas_uno:unor4wifi",
   "slug": "arduino-renesas-uno-unor4wifi",
-  "generatedAt": "2026-12-20T14:49:01.367Z",
+  "generatedAt": "2026-12-23T13:23:25.679Z",
   "banner": "FILESystem/ABI EVIDENCE ONLY — no browser run, no serial trace, no L2, no ready claim",
   "coreFlagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
   "corePack": "dist/packs/cores/renesas_uno/1.6.0/arduino-renesas-uno-unor4wifi/beebe5bdb921/pack.tar.br",
   "noCorePackReason": null,
   "counts": {
-    "packed": 75,
-    "installable-not-packed": 25,
+    "packed": 77,
+    "installable-not-packed": 23,
     "not-applicable-to-family": 0
   },
   "rowCount": 100,
@@ -531,6 +531,18 @@
       "canaryOk": true
     },
     {
+      "rank": 59,
+      "name": "ArduinoIoTCloud",
+      "version": "2.10.0",
+      "bytes": 109962,
+      "sha256": "cf447652ef1d79a29128d9f19c87604c804f754f5ae00b22842538be771db189",
+      "flagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
+      "sourceSha256": "738bbbf58574db54a74861db5d745caceaca146ac0dd145256219be031f450df",
+      "path": "dist/pack100/arduino-renesas-uno-unor4wifi/ArduinoIoTCloud/2.10.0/beebe5bd/pack.tar.br",
+      "objectCount": 25,
+      "canaryOk": true
+    },
+    {
       "rank": 60,
       "name": "ArduinoECCX08",
       "version": "1.4.1",
@@ -576,6 +588,18 @@
       "sourceSha256": "9704c16a74d91a24ce3da8ad7ec72b85788727d6bce57dba5ef7de5461258b4e",
       "path": "dist/pack100/arduino-renesas-uno-unor4wifi/ThingSpeak/2.1.1/beebe5bd/pack.tar.br",
       "objectCount": 1,
+      "canaryOk": true
+    },
+    {
+      "rank": 67,
+      "name": "Blynk",
+      "version": "0.6.1",
+      "bytes": 112515,
+      "sha256": "a88008c1cdebea16b0c5b8d8925df1eaee6b5f16f8ef4a41c7f815c35366d34f",
+      "flagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
+      "sourceSha256": "1bb8ff84bef0e83c5fe4999c283afebd445513a28392f8fc4b830c16e8ec38ed",
+      "path": "dist/pack100/arduino-renesas-uno-unor4wifi/Blynk/0.6.1/beebe5bd/pack.tar.br",
+      "objectCount": 4,
       "canaryOk": true
     },
     {
@@ -992,11 +1016,6 @@
       "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:unor4wifi with the board's real flags (headers tried: GSM.h, GSM3CircularBuffer.h, GSM3IO.h, GSM3MobileAccessProvider.h, GSM3MobileCellManagement.h, GSM3MobileClientProvider.h, GSM3MobileClientService.h, GSM3MobileDataNetworkProvider.h, GSM3MobileMockupProvider.h, GSM3MobileNetworkProvider.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/GSM/src/GSM3MobileClientService.h:42:1: error: expected class-name before '{' token"
     },
     {
-      "rank": 59,
-      "name": "ArduinoIoTCloud",
-      "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:unor4wifi with the board's real flags (headers tried: ArduinoIoTCloud.h, ArduinoIoTCloudDevice.h, ArduinoIoTCloudLPWAN.h, ArduinoIoTCloudTCP.h, ArduinoIoTCloudThing.h, AIoTC_Config.h, AIoTC_Const.h, ArduinoBearSSLConfig.h, ArduinoECCX08Config.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoIoTCloud/src/ArduinoIoTCloud.h:20:10: fatal error: Arduino_ConnectionHandler.h: No such file or directory"
-    },
-    {
       "rank": 63,
       "name": "ESPAsyncWebServer",
       "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:unor4wifi with the board's real flags (headers tried: ESPAsyncWebServer.h, AsyncEventSource.h, AsyncJson.h, AsyncWebSocket.h, AsyncWebSynchronization.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ESPAsyncWebServer/src/ESPAsyncWebServer.h:27:10: fatal error: FS.h: No such file or directory"
@@ -1010,11 +1029,6 @@
       "rank": 65,
       "name": "AsyncMqttClient",
       "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:unor4wifi with the board's real flags (headers tried: AsyncMqttClient.h, AsyncMqttClient.hpp, AsyncMqttClient/Callbacks.hpp, AsyncMqttClient/DisconnectReasons.hpp): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/AsyncMqttClient/src/AsyncMqttClient.hpp:18:2: error: #error Platform not supported"
-    },
-    {
-      "rank": 67,
-      "name": "Blynk",
-      "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:unor4wifi with the board's real flags (headers tried: Blynk.h, Adapters/BlynkArduinoClient.h, Adapters/BlynkArduinoGSM.h, Adapters/BlynkArduinoNB.h, Adapters/BlynkBLEPeripheralSerial.h, Adapters/BlynkCC3000.h, Adapters/BlynkEthernet.h, Adapters/BlynkGsmClient.h, Adapters/BlynkParticle.h, Adapters/BlynkParticleBearSSL.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
     },
     {
       "rank": 73,
@@ -1042,6 +1056,6 @@
       "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:unor4wifi with the board's real flags (headers tried: AltSoftSerial.h, config/AltSoftSerial_Boards.h, config/AltSoftSerial_Timers.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/AltSoftSerial/config/AltSoftSerial_Boards.h:136:2: error: #error \"Please define your board timer and pins\""
     }
   ],
-  "totalPackedBytes": 23940283,
+  "totalPackedBytes": 24162760,
   "cliVersion": "arduino-cli  Version: 1.5.1 Commit: 01f3d4f2b Date: 2026-06-05T10:22:17Z"
 }

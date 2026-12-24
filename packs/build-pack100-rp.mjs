@@ -191,7 +191,7 @@ function saveSources() {
 // Pico 2 W and RISC-V Pico 2 do not expose; the exact Library Manager release
 // FastLED@3.9.0 compiles for those boards. Try the canonical pin first, then
 // this documented fallback version (same library name, never a substitute).
-const FALLBACK_VERSIONS = { FastLED: ['3.9.0'] };
+const FALLBACK_VERSIONS = { FastLED: ['3.9.0'], Blynk: ['0.6.1'] };
 function candidateVersions(name, primary) {
   const out = [];
   for (const v of [primary, ...(FALLBACK_VERSIONS[name] || [])]) {
@@ -225,12 +225,22 @@ async function resolveSource(row, requested = null) {
     }
   }
   const key = `${name}@${version}`;
-  if (sourceCache.has(key) && fs.existsSync(sourceCache.get(key).dir)) return { key, ...sourceCache.get(key) };
+  const cached = sourceCache.get(key);
+  if (cached && fs.existsSync(cached.dir)) {
+    // The same scratch path can be overwritten by another exact-name version.
+    // Never label stale bytes as the requested release.
+    const actual = props(path.join(cached.dir, 'library.properties')).version || cached.version;
+    if (String(actual) === String(version)) return { key, ...cached };
+    sourceCache.delete(key);
+  }
   const before = await cliList();
   const hit = before.get(name);
   let installFailed = null;
   if (!hit || String(hit.version) !== String(version)) {
-    const ins = await run([CLI, '--config-file', CONFIG_FILE, 'lib', 'install', '--no-deps', `${name}@${version}`], { timeout: 600000 });
+    // Let arduino-cli install the library's declared dependencies too; source
+    // bytes for every library stay unmodified. arduino-cli resolves them from
+    // the configured user directory during compilation.
+    const ins = await run([CLI, '--config-file', CONFIG_FILE, 'lib', 'install', `${name}@${version}`], { timeout: 600000 });
     if (ins.status !== 0) installFailed = `arduino-cli lib install ${name}@${version} failed: ${tail(ins.stderr || ins.stdout)}`;
   }
   // Core-bundled libraries (SPI, Wire, EEPROM, Servo, …) may not exist as a
@@ -273,17 +283,11 @@ async function canaryCompile(spec, src) {
   const sketchDir = path.join(SKETCHES, spec.variant, slugOf(src.name));
   fs.mkdirSync(sketchDir, { recursive: true });
   for (const f of fs.readdirSync(sketchDir)) if (f.endsWith('.ino')) fs.rmSync(path.join(sketchDir, f));
-  // Dependencies installed into this worktree scratch by earlier arduino-cli runs
-  // are declared as extra include roots. This is a compile-only aid; no source
-  // is edited and no ABI flag is added.
+  // arduino-cli resolves installed dependency libraries from the configured
+  // user directory on demand. Adding every installed library as a global -I
+  // root caused unrelated header collisions, so no broad extra include roots
+  // are injected here.
   const depIncludes = [];
-  if (fs.existsSync(USER_LIBS)) {
-    for (const d of fs.readdirSync(USER_LIBS, { withFileTypes: true })) {
-      if (!d.isDirectory() || d.name === path.basename(src.dir)) continue;
-      const inc = fs.existsSync(path.join(USER_LIBS, d.name, 'src')) ? path.join(USER_LIBS, d.name, 'src') : path.join(USER_LIBS, d.name);
-      depIncludes.push(inc);
-    }
-  }
   let lastError = '', firstError = '', fallback = null;
   const candidates = headerCandidates(src);
   for (let i = 0; i < candidates.length; i++) {

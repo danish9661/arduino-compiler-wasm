@@ -6,14 +6,14 @@
   "coreVersion": "2.12.0",
   "flagsHash": "2717b16bebd5460f1bd154d5ab70c1f7675eb1156623ec36dd6554da1d71ac9f",
   "flagsSource": "GENERIC_H742IITX core pack plan.json (flagsHash)",
-  "generatedAt": "2026-12-20T15:16:32.646Z",
+  "generatedAt": "2026-12-23T13:44:57.112Z",
   "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
   "counts": {
-    "packed": 71,
-    "installable-not-packed": 29,
+    "packed": 73,
+    "installable-not-packed": 27,
     "not-applicable-to-family": 0
   },
-  "packedBytes": 8802547,
+  "packedBytes": 8876655,
   "packedNames": [
     "EEPROM",
     "SoftwareSerial",
@@ -60,11 +60,13 @@
     "ArduinoBearSSL",
     "WebSockets",
     "ThingSpeak",
+    "Blynk",
     "Adafruit MQTT Library",
     "Adafruit FONA Library",
     "Adafruit GPS Library",
     "TinyGPSPlus",
     "NeoGPS",
+    "ArduinoOTA",
     "SdFat",
     "DS3231",
     "TFT_eSPI",
@@ -96,7 +98,6 @@
     {
       "rank": 10,
       "name": "FastLED",
-      "version": "3.9.0",
       "reason": "Installed/pinned library exists but no real pack: all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
@@ -195,11 +196,6 @@
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: ompiler/scratch/sketches/stm32-genh7-generic-h742iitx/canary/canary.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
-      "rank": 67,
-      "name": "Blynk",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: wasm-compiler/scratch/sketches/stm32-genh7-generic-h742iitx/canary/canary.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
       "rank": 73,
       "name": "RTCZero",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header src/RTCZero.h: nish1075/Pictures/wasm-compiler/scratch/sketches/stm32-genh7-generic-h742iitx/canary/canary.ino:3:10: fatal error: src/RTCZero.h: No such file or directory\n    3 | #include <src/RTCZero.h>\n      |          ^~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
@@ -208,11 +204,6 @@
       "rank": 74,
       "name": "Arduino Low Power",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoLowPower.h: duinoLowPower.h:68:58: error: 'voidFuncPtr' has not been declared\n   68 |                 void attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode);\n      |                                                          ^~~~~~~~~~~\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 75,
-      "name": "ArduinoOTA",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header InternalStorageESP.h: PEPROGRAM_FLASHWORD'?\n   93 |     if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, flashWriteAddress, addressData.u32) != HAL_OK)\n      |                           ^~~~~~~~~~~~~~~~~~~~~~\n      |                           FLASH_TYPEPROGRAM_FLASHWORD\nError during build: exit status 1\n"
     },
     {
       "rank": 79,
@@ -359,13 +350,8 @@
       "rank": 10,
       "name": "FastLED",
       "status": "installable-not-packed",
-      "version": "3.9.0",
-      "sourceKind": "arduino-cli@3.9.0",
       "reason": "Installed/pinned library exists but no real pack: all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 11,
@@ -1021,9 +1007,16 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: wasm-compiler/scratch/sketches/stm32-genh7-generic-h742iitx/canary/canary.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "pack": null
+      "status": "packed",
+      "reason": "Real library pack: 4 GCC object(s), 96 verbatim header(s); installed arduino-cli@0.6.1, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=GENERIC_H742IITX; flagsHash read from GENERIC_H742IITX core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genh7-generic-h742iitx/blynk/0.6.1/2717b16b/pack.tar.br",
+        "bytes": 56014,
+        "sha256": "55b5e00ffbb4a18e903b7e2d495978bacdf193f50f89c4fb49c5e162657b93c4",
+        "flagsHash": "2717b16bebd5460f1bd154d5ab70c1f7675eb1156623ec36dd6554da1d71ac9f",
+        "version": "0.6.1",
+        "sourceSha256": "316caab9f333256b62aa9f698ad0660978c301b5c3bf8211b22b771022e06e74"
+      }
     },
     {
       "rank": 68,
@@ -1112,9 +1105,26 @@
     {
       "rank": 75,
       "name": "ArduinoOTA",
-      "status": "installable-not-packed",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header InternalStorageESP.h: PEPROGRAM_FLASHWORD'?\n   93 |     if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, flashWriteAddress, addressData.u32) != HAL_OK)\n      |                           ^~~~~~~~~~~~~~~~~~~~~~\n      |                           FLASH_TYPEPROGRAM_FLASHWORD\nError during build: exit status 1\n",
-      "pack": null
+      "status": "packed",
+      "version": "1.0.8",
+      "sourceKind": "arduino-cli@1.0.8",
+      "sourceSha256": "d36504623df593ea79db03ec6eb2601c45055ba0583414fced02b1c16ff7a779",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "ArduinoOTA-1.0.8.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genh7-generic-h742iitx/arduinoota/1.0.8/2717b16b/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-genh7-generic-h742iitx/arduinoota/1.0.8/2717b16b/pack.tar.br",
+        "sha256": "c4ed53fe202dad6e40f3a6bb2686f10d4b60a024e5f64b48f0f6c2c5a51be16f",
+        "bytes": 18094,
+        "version": "1.0.8",
+        "flagsHash": "2717b16bebd5460f1bd154d5ab70c1f7675eb1156623ec36dd6554da1d71ac9f",
+        "objects": 9,
+        "headers": 13,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:GenH7:pnum=GENERIC_H742IITX",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 9 GCC object(s), 13 verbatim header(s); installed arduino-cli@1.0.8, compiled by arduino-cli for STMicroelectronics:stm32:GenH7:pnum=GENERIC_H742IITX; flagsHash read from GENERIC_H742IITX core pack plan.json (flagsHash)."
     },
     {
       "rank": 76,

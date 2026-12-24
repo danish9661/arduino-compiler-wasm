@@ -9,8 +9,8 @@
   "coreVersion": "1.6.0",
   "coreFlagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
   "counts": {
-    "packed": 75,
-    "installable-not-packed": 25,
+    "packed": 77,
+    "installable-not-packed": 23,
     "not-applicable-to-family": 0
   },
   "rows": [
@@ -1437,12 +1437,31 @@
     {
       "rank": 59,
       "name": "ArduinoIoTCloud",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:unor4wifi with the board's real flags (headers tried: ArduinoIoTCloud.h, ArduinoIoTCloudDevice.h, ArduinoIoTCloudLPWAN.h, ArduinoIoTCloudTCP.h, ArduinoIoTCloudThing.h, AIoTC_Config.h, AIoTC_Const.h, ArduinoBearSSLConfig.h, ArduinoECCX08Config.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoIoTCloud/src/ArduinoIoTCloud.h:20:10: fatal error: Arduino_ConnectionHandler.h: No such file or directory",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/arduino-renesas-uno-unor4wifi/ArduinoIoTCloud/2.10.0/beebe5bd/pack.tar.br",
+        "bytes": 109962,
+        "sha256": "cf447652ef1d79a29128d9f19c87604c804f754f5ae00b22842538be771db189",
+        "version": "2.10.0",
+        "flagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
+        "verified": true,
+        "fqbn": "arduino:renesas_uno:unor4wifi",
+        "coreVersion": "1.6.0",
+        "sourceSha256": "738bbbf58574db54a74861db5d745caceaca146ac0dd145256219be031f450df",
+        "objectCount": 25,
+        "canaryHeader": "ArduinoIoTCloud.h",
+        "canaryOk": true
+      },
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install ArduinoIoTCloud@2.10.0: 25 canary objects, headers verbatim, offline-verified with arduino:renesas_uno:unor4wifi core flagsHash.",
       "version": "2.10.0",
       "evidence": {
-        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoIoTCloud/src/ArduinoIoTCloud.h:20:10: fatal error: Arduino_ConnectionHandler.h: No such file or directory"
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoIoTCloud/src/ArduinoIoTCloud.h:20:10: fatal error: Arduino_ConnectionHandler.h: No such file or directory",
+        "sourceSha256": "738bbbf58574db54a74861db5d745caceaca146ac0dd145256219be031f450df",
+        "sourceKind": "arduino-cli-lib-install",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoIoTCloud",
+        "installedBy": "arduino-cli",
+        "canaryOk": true,
+        "objectCount": 25
       }
     },
     {
@@ -1597,12 +1616,31 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:unor4wifi with the board's real flags (headers tried: Blynk.h, Adapters/BlynkArduinoClient.h, Adapters/BlynkArduinoGSM.h, Adapters/BlynkArduinoNB.h, Adapters/BlynkBLEPeripheralSerial.h, Adapters/BlynkCC3000.h, Adapters/BlynkEthernet.h, Adapters/BlynkGsmClient.h, Adapters/BlynkParticle.h, Adapters/BlynkParticleBearSSL.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\"",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/arduino-renesas-uno-unor4wifi/Blynk/0.6.1/beebe5bd/pack.tar.br",
+        "bytes": 112515,
+        "sha256": "a88008c1cdebea16b0c5b8d8925df1eaee6b5f16f8ef4a41c7f815c35366d34f",
+        "version": "0.6.1",
+        "flagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
+        "verified": true,
+        "fqbn": "arduino:renesas_uno:unor4wifi",
+        "coreVersion": "1.6.0",
+        "sourceSha256": "1bb8ff84bef0e83c5fe4999c283afebd445513a28392f8fc4b830c16e8ec38ed",
+        "objectCount": 4,
+        "canaryHeader": "Blynk.h",
+        "canaryOk": true
+      },
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Blynk@0.6.1: 4 canary objects, headers verbatim, offline-verified with arduino:renesas_uno:unor4wifi core flagsHash.",
       "version": "1.4.0",
       "evidence": {
-        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\"",
+        "sourceSha256": "1bb8ff84bef0e83c5fe4999c283afebd445513a28392f8fc4b830c16e8ec38ed",
+        "sourceKind": "arduino-cli-lib-install",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk",
+        "installedBy": "arduino-cli",
+        "canaryOk": true,
+        "objectCount": 4
       }
     },
     {
@@ -3267,5 +3305,5 @@
     "installable-not-packed": 1,
     "not-applicable-to-family": 0
   },
-  "note": " pack100-renesas: 70 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-renesas: 72 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-renesas: 75 packed rows from real offline-verified packs; no browser run, no L2, no ready claim."
+  "note": " pack100-renesas: 70 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-renesas: 72 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-renesas: 75 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-renesas: 77 packed rows from real offline-verified packs; no browser run, no L2, no ready claim."
 }

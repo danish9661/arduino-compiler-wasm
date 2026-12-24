@@ -6,14 +6,14 @@
   "coreVersion": "2.12.0",
   "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
   "flagsSource": "docs/stm32-top50-store.md (library store flagsHash)",
-  "generatedAt": "2026-12-20T14:46:20.883Z",
+  "generatedAt": "2026-12-23T13:36:13.377Z",
   "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
   "counts": {
-    "packed": 66,
-    "installable-not-packed": 16,
+    "packed": 67,
+    "installable-not-packed": 15,
     "not-applicable-to-family": 18
   },
-  "packedBytes": 12495119,
+  "packedBytes": 12551548,
   "packedNames": [
     "EEPROM",
     "SoftwareSerial",
@@ -55,6 +55,7 @@
     "TinyGSM",
     "ArduinoBearSSL",
     "WebSockets",
+    "Blynk",
     "Adafruit MQTT Library",
     "Adafruit FONA Library",
     "Adafruit GPS Library",
@@ -142,11 +143,6 @@
       "rank": 59,
       "name": "ArduinoIoTCloud",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 67,
-      "name": "Blynk",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: s/wasm-compiler/scratch/sketches/stm32-nucleo64-nucleo-f411re/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 79,
@@ -904,9 +900,16 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: s/wasm-compiler/scratch/sketches/stm32-nucleo64-nucleo-f411re/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "pack": null
+      "status": "packed",
+      "reason": "Real library pack: 4 GCC object(s), 96 verbatim header(s); installed arduino-cli@0.6.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE; flagsHash read from docs/stm32-top50-store.md (library store flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/blynk/0.6.1/7cea0993/pack.tar.br",
+        "bytes": 56429,
+        "sha256": "1aaaf82d7284b6c410cc72708c507b92c222d76c41bdbcd5973af169d149bea4",
+        "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+        "version": "0.6.1",
+        "sourceSha256": "0a9b7767fabc2d6cecaecaa2202a27ce46c3502c4393c95dc423e78c52b275d7"
+      }
     },
     {
       "rank": 68,

@@ -6,14 +6,14 @@
   "coreVersion": "2.12.0",
   "flagsHash": "76f1d1c5f585ad77e2aea4761119711e13a84ca37e296db1ef20725097b919c2",
   "flagsSource": "NUCLEO_F401RE core pack plan.json (flagsHash)",
-  "generatedAt": "2026-12-20T14:53:29.917Z",
+  "generatedAt": "2026-12-23T13:36:53.929Z",
   "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
   "counts": {
-    "packed": 73,
-    "installable-not-packed": 27,
+    "packed": 74,
+    "installable-not-packed": 26,
     "not-applicable-to-family": 0
   },
-  "packedBytes": 12286932,
+  "packedBytes": 12342971,
   "packedNames": [
     "EEPROM",
     "SoftwareSerial",
@@ -61,6 +61,7 @@
     "ArduinoBearSSL",
     "WebSockets",
     "ThingSpeak",
+    "Blynk",
     "Adafruit MQTT Library",
     "Adafruit FONA Library",
     "Adafruit GPS Library",
@@ -189,11 +190,6 @@
       "rank": 65,
       "name": "AsyncMqttClient",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: etches/stm32-nucleo64-nucleo-f401re/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 67,
-      "name": "Blynk",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: s/wasm-compiler/scratch/sketches/stm32-nucleo64-nucleo-f401re/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 73,
@@ -350,25 +346,15 @@
       "rank": 10,
       "name": "FastLED",
       "status": "packed",
-      "version": "3.10.10",
-      "sourceKind": "arduino-cli@3.10.10",
-      "sourceSha256": "ec3042d0a80529ecc1331b9f08b7590f21411093c409995186d82087befb2175",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "FastLED-3.10.10.zip",
+      "reason": "Real library pack: 36 GCC object(s), 2438 verbatim header(s); installed arduino-cli@3.10.10, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE; flagsHash read from NUCLEO_F401RE core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo64-nucleo-f401re/fastled/3.10.10/76f1d1c5/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f401re/fastled/3.10.10/76f1d1c5/pack.tar.br",
-        "sha256": "0aa755c204b4cec647763a4ca41ca6899508dd13d03fb8662772d4fb833ed975",
         "bytes": 3482420,
-        "version": "3.10.10",
+        "sha256": "0aa755c204b4cec647763a4ca41ca6899508dd13d03fb8662772d4fb833ed975",
         "flagsHash": "76f1d1c5f585ad77e2aea4761119711e13a84ca37e296db1ef20725097b919c2",
-        "objects": 36,
-        "headers": 2438,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 36 GCC object(s), 2438 verbatim header(s); installed arduino-cli@3.10.10, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE; flagsHash read from NUCLEO_F401RE core pack plan.json (flagsHash)."
+        "version": "3.10.10",
+        "sourceSha256": "914e1a30a72811331f97c8fd67e770f0501e03654cdd3e0621c28b181527e2d8"
+      }
     },
     {
       "rank": 11,
@@ -458,25 +444,15 @@
       "rank": 17,
       "name": "ArduinoJson",
       "status": "packed",
-      "version": "7.4.3",
-      "sourceKind": "arduino-cli@7.4.3",
-      "sourceSha256": "cd8d2f7e4f06eb7e215beecb0de5326a82d047a994e84246572ad73ddc52746f",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoJson-7.4.3.zip",
+      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE; flagsHash read from NUCLEO_F401RE core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo64-nucleo-f401re/arduinojson/7.4.3/76f1d1c5/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f401re/arduinojson/7.4.3/76f1d1c5/pack.tar.br",
-        "sha256": "e1d04de02fabf095d10f0fd5daee8ae16cb6beefc8aac539880847d5ff373d7c",
         "bytes": 52629,
-        "version": "7.4.3",
+        "sha256": "e1d04de02fabf095d10f0fd5daee8ae16cb6beefc8aac539880847d5ff373d7c",
         "flagsHash": "76f1d1c5f585ad77e2aea4761119711e13a84ca37e296db1ef20725097b919c2",
-        "objects": 0,
-        "headers": 141,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE; flagsHash read from NUCLEO_F401RE core pack plan.json (flagsHash)."
+        "version": "7.4.3",
+        "sourceSha256": "3c8464f784e8ca911ee83d10b8051fbd19ac005a98c21baaff4a772e07da60f7"
+      }
     },
     {
       "rank": 18,
@@ -1034,9 +1010,26 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: s/wasm-compiler/scratch/sketches/stm32-nucleo64-nucleo-f401re/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "pack": null
+      "status": "packed",
+      "version": "0.6.1",
+      "sourceKind": "arduino-cli@0.6.1",
+      "sourceSha256": "6795f495c6eb53f0e257df276b28e15317f732e861167176b1f24af8e5d5bb5c",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "Blynk-0.6.1.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo64-nucleo-f401re/blynk/0.6.1/76f1d1c5/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f401re/blynk/0.6.1/76f1d1c5/pack.tar.br",
+        "sha256": "9101b96adbae9b1c61cc15a50cac91ff51e06224896b40419a863717dcaeec41",
+        "bytes": 56039,
+        "version": "0.6.1",
+        "flagsHash": "76f1d1c5f585ad77e2aea4761119711e13a84ca37e296db1ef20725097b919c2",
+        "objects": 4,
+        "headers": 96,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 4 GCC object(s), 96 verbatim header(s); installed arduino-cli@0.6.1, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE; flagsHash read from NUCLEO_F401RE core pack plan.json (flagsHash)."
     },
     {
       "rank": 68,
@@ -1308,25 +1301,15 @@
       "rank": 90,
       "name": "Streaming",
       "status": "packed",
-      "version": "6.3.0",
-      "sourceKind": "arduino-cli@6.3.0",
-      "sourceSha256": "d7d19a0dd38a196b0c33fb7f8e183baa19b19c60971f174229e1874268139913",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Streaming-6.3.0.zip",
+      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE; flagsHash read from NUCLEO_F401RE core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-nucleo64-nucleo-f401re/streaming/6.3.0/76f1d1c5/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f401re/streaming/6.3.0/76f1d1c5/pack.tar.br",
-        "sha256": "564a0019b341373a69292f26ebc11dcd129c3f6eca604e3c17e7101c4520b6db",
         "bytes": 12129,
-        "version": "6.3.0",
+        "sha256": "564a0019b341373a69292f26ebc11dcd129c3f6eca604e3c17e7101c4520b6db",
         "flagsHash": "76f1d1c5f585ad77e2aea4761119711e13a84ca37e296db1ef20725097b919c2",
-        "objects": 0,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE; flagsHash read from NUCLEO_F401RE core pack plan.json (flagsHash)."
+        "version": "6.3.0",
+        "sourceSha256": "21b28ad581fbf34f2c96408694426341e5c25fc0074559c6668ba345c2ab9bf8"
+      }
     },
     {
       "rank": 91,

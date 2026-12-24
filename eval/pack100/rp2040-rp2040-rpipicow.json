@@ -2,14 +2,14 @@
   "schema": 1,
   "fqbn": "rp2040:rp2040:rpipicow",
   "slug": "rp2040-rp2040-rpipicow",
-  "generatedAt": "2026-12-20T14:52:11.861Z",
+  "generatedAt": "2026-12-23T13:23:51.597Z",
   "banner": "FILESystem/ABI EVIDENCE ONLY — no browser run, no serial trace, no L2, no ready claim",
   "coreFlagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
   "corePack": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipicow/390fb53f/pack.tar.br",
   "noCorePackReason": null,
   "counts": {
-    "packed": 67,
-    "installable-not-packed": 9,
+    "packed": 68,
+    "installable-not-packed": 8,
     "not-applicable-to-family": 24
   },
   "rowCount": 100,
@@ -507,6 +507,18 @@
       "canaryOk": true
     },
     {
+      "rank": 67,
+      "name": "Blynk",
+      "version": "0.6.1",
+      "bytes": 113688,
+      "sha256": "059849d32c302ab4ada21635dbce13671afaefd83cfb867285b19ddbd2ad88cc",
+      "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
+      "sourceSha256": "1bb8ff84bef0e83c5fe4999c283afebd445513a28392f8fc4b830c16e8ec38ed",
+      "path": "dist/pack100/rp2040-rp2040-rpipicow/Blynk/0.6.1/390fb53f/pack.tar.br",
+      "objectCount": 4,
+      "canaryOk": true
+    },
+    {
       "rank": 68,
       "name": "Adafruit MQTT Library",
       "version": "3.0.0",
@@ -846,11 +858,6 @@
       "reason": "Named build failure: canary header 'BLECharacteristic.h' compiled a different library (header collision); no objects for ArduinoBLE were produced for rp2040:rp2040:rpipicow"
     },
     {
-      "rank": 67,
-      "name": "Blynk",
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipicow with the board's real flags (headers tried: Blynk.h, Adapters/BlynkArduinoClient.h, Adapters/BlynkArduinoGSM.h, Adapters/BlynkArduinoNB.h, Adapters/BlynkBLEPeripheralSerial.h, Adapters/BlynkCC3000.h, Adapters/BlynkEthernet.h, Adapters/BlynkGsmClient.h, Adapters/BlynkParticle.h, Adapters/BlynkParticleBearSSL.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
-    },
-    {
       "rank": 79,
       "name": "lvgl",
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipicow with the board's real flags (headers tried: lvgl.h, lvgl_private.h, lvgl_public.h, core/lv_global.h, core/lv_group.h, core/lv_group_private.h, core/lv_obj.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory"
@@ -866,6 +873,6 @@
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipicow with the board's real flags (headers tried: Encoder.h, utility/direct_pin_read.h, utility/interrupt_config.h, utility/interrupt_pins.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\""
     }
   ],
-  "totalPackedBytes": 23773391,
+  "totalPackedBytes": 23887079,
   "cliVersion": "arduino-cli  Version: 1.5.1 Commit: 01f3d4f2b Date: 2026-06-05T10:22:17Z"
 }

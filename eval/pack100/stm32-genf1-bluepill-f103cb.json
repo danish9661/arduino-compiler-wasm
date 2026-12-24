@@ -6,14 +6,14 @@
   "coreVersion": "2.12.0",
   "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
   "flagsSource": "BLUEPILL_F103CB core pack plan.json (flagsHash)",
-  "generatedAt": "2026-12-20T15:02:44.136Z",
+  "generatedAt": "2026-12-23T13:39:17.121Z",
   "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
   "counts": {
-    "packed": 73,
-    "installable-not-packed": 27,
+    "packed": 74,
+    "installable-not-packed": 26,
     "not-applicable-to-family": 0
   },
-  "packedBytes": 12244639,
+  "packedBytes": 12300583,
   "packedNames": [
     "EEPROM",
     "SoftwareSerial",
@@ -61,6 +61,7 @@
     "ArduinoBearSSL",
     "WebSockets",
     "ThingSpeak",
+    "Blynk",
     "Adafruit MQTT Library",
     "Adafruit FONA Library",
     "Adafruit GPS Library",
@@ -189,11 +190,6 @@
       "rank": 65,
       "name": "AsyncMqttClient",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: ketches/stm32-genf1-bluepill-f103cb/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 67,
-      "name": "Blynk",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: es/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 73,
@@ -1014,9 +1010,16 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: es/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103cb/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "pack": null
+      "status": "packed",
+      "reason": "Real library pack: 4 GCC object(s), 96 verbatim header(s); installed arduino-cli@0.6.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB; flagsHash read from BLUEPILL_F103CB core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103cb/blynk/0.6.1/32ea8e25/pack.tar.br",
+        "bytes": 55944,
+        "sha256": "7b85fb8a27e853616289d84b48a4aa9e5e7dbbdd6d718d86c2dcad4d133f11b3",
+        "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
+        "version": "0.6.1",
+        "sourceSha256": "cd473e2585c816466fb5ed04814a231a0d47a76b1d9680b9eea3539a057690b5"
+      }
     },
     {
       "rank": 68,

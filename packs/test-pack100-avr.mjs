@@ -22,7 +22,7 @@ import path from 'node:path';
 import { verifyPackBuffer, deserializePack, sha256 } from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
 
 const MAIN = '/home/danish1075/Pictures/wasm-compiler';
-const WT = '/home/danish1075/Pictures/wasm-worktrees/pack100-avr';
+const WT = MAIN;
 const SLUGS = [
   'arduino-avr-uno',
   'arduino-avr-nano-cpu-atmega328old',

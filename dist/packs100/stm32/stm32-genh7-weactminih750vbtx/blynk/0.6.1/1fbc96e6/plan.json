@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "kind": "lib",
+  "name": "Blynk",
+  "version": "0.6.1",
+  "family": "stm32",
+  "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
+  "coreVersion": "2.12.0",
+  "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
+  "abiFlags": [
+    "-mcpu=cortex-m7",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-mthumb",
+    "-Os",
+    "-std=gnu++17",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-threadsafe-statics",
+    "-fno-rtti",
+    "-fno-exceptions"
+  ],
+  "defines": [
+    "-DVECT_TAB_OFFSET=0x0",
+    "-DUSE_HAL_DRIVER",
+    "-DUSE_FULL_LL_DRIVER",
+    "-DNDEBUG",
+    "-DSTM32H7xx",
+    "-DARDUINO=10607",
+    "-DARDUINO_WeActMiniH750VBTX",
+    "-DARDUINO_ARCH_STM32",
+    "-DBOARD_NAME=\"WeActMiniH750VBTX\"",
+    "-DVARIANT_H=\"variant_WeActMiniH7xx.h\"",
+    "-DCORE_CM7",
+    "-DSTM32H750xx",
+    "-DHAL_UART_MODULE_ENABLED"
+  ],
+  "includes": [
+    "include/1",
+    "include/2",
+    "include/3",
+    "include/4",
+    "include/5",
+    "include/6",
+    "include/7",
+    "include/8",
+    "include/9",
+    "include/10",
+    "include/11",
+    "include/12",
+    "include/13",
+    "include/14",
+    "include/15",
+    "include/16",
+    "include/17",
+    "include/18",
+    "include/19",
+    "include/20",
+    "include/21",
+    "include/22",
+    "include/23"
+  ],
+  "source": [
+    "src/utility/BlynkDebug.cpp",
+    "src/utility/BlynkHandlers.cpp",
+    "src/utility/BlynkTimer.cpp",
+    "src/utility/utility.cpp"
+  ],
+  "objects": [
+    "obj/Blynk/src/utility/BlynkDebug.cpp.o",
+    "obj/Blynk/src/utility/BlynkHandlers.cpp.o",
+    "obj/Blynk/src/utility/BlynkTimer.cpp.o",
+    "obj/Blynk/src/utility/utility.cpp.o"
+  ],
+  "artifacts": {
+    "headers": "include/Blynk",
+    "objects": [
+      "obj/Blynk/src/utility/BlynkDebug.cpp.o",
+      "obj/Blynk/src/utility/BlynkHandlers.cpp.o",
+      "obj/Blynk/src/utility/BlynkTimer.cpp.o",
+      "obj/Blynk/src/utility/utility.cpp.o"
+    ]
+  },
+  "steps": [
+    {
+      "id": "lib-compile",
+      "tool": "arm-none-eabi-g++",
+      "argv": [
+        "-c",
+        "{{IN}}",
+        "-o",
+        "{{OUT}}",
+        "{{INCLUDES}}",
+        "{{DEFINES}}"
+      ]
+    }
+  ],
+  "notes": [
+    "Objects built by the pinned GCC via arduino-cli for STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX; headers copied verbatim from the pinned, unmodified library source.",
+    "ABI flags/defines read from WeActMiniH750VBTX core pack plan.json (flagsHash); flagsHash recomputed from the canonical serializer, never hand-added."
+  ]
+}

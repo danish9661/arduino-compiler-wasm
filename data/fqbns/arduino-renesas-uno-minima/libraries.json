@@ -9,8 +9,8 @@
   "coreVersion": "1.6.0",
   "coreFlagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
   "counts": {
-    "packed": 74,
-    "installable-not-packed": 26,
+    "packed": 75,
+    "installable-not-packed": 25,
     "not-applicable-to-family": 0
   },
   "rows": [
@@ -1421,10 +1421,10 @@
       "name": "ArduinoIoTCloud",
       "status": "installable-not-packed",
       "pack": null,
-      "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:minima with the board's real flags (headers tried: ArduinoIoTCloud.h, ArduinoIoTCloudDevice.h, ArduinoIoTCloudLPWAN.h, ArduinoIoTCloudTCP.h, ArduinoIoTCloudThing.h, AIoTC_Config.h, AIoTC_Const.h, ArduinoBearSSLConfig.h, ArduinoECCX08Config.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoIoTCloud/src/ArduinoIoTCloud.h:20:10: fatal error: Arduino_ConnectionHandler.h: No such file or directory",
+      "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:minima with the board's real flags (headers tried: ArduinoIoTCloud.h, ArduinoIoTCloudDevice.h, ArduinoIoTCloudLPWAN.h, ArduinoIoTCloudTCP.h, ArduinoIoTCloudThing.h, AIoTC_Config.h, AIoTC_Const.h, ArduinoBearSSLConfig.h, ArduinoECCX08Config.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"",
       "version": "2.10.0",
       "evidence": {
-        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoIoTCloud/src/ArduinoIoTCloud.h:20:10: fatal error: Arduino_ConnectionHandler.h: No such file or directory"
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\""
       }
     },
     {
@@ -1579,12 +1579,31 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:minima with the board's real flags (headers tried: Blynk.h, Adapters/BlynkArduinoClient.h, Adapters/BlynkArduinoGSM.h, Adapters/BlynkArduinoNB.h, Adapters/BlynkBLEPeripheralSerial.h, Adapters/BlynkCC3000.h, Adapters/BlynkEthernet.h, Adapters/BlynkGsmClient.h, Adapters/BlynkParticle.h, Adapters/BlynkParticleBearSSL.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\"",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/arduino-renesas-uno-minima/Blynk/0.6.1/34390aa7/pack.tar.br",
+        "bytes": 112551,
+        "sha256": "d010414031b08aa3f70a693560494d27cfe1c192659c7ad4f2c3fbb9b23c4fbc",
+        "version": "0.6.1",
+        "flagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
+        "verified": true,
+        "fqbn": "arduino:renesas_uno:minima",
+        "coreVersion": "1.6.0",
+        "sourceSha256": "1bb8ff84bef0e83c5fe4999c283afebd445513a28392f8fc4b830c16e8ec38ed",
+        "objectCount": 4,
+        "canaryHeader": "Blynk.h",
+        "canaryOk": true
+      },
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Blynk@0.6.1: 4 canary objects, headers verbatim, offline-verified with arduino:renesas_uno:minima core flagsHash.",
       "version": "1.4.0",
       "evidence": {
-        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\"",
+        "sourceSha256": "1bb8ff84bef0e83c5fe4999c283afebd445513a28392f8fc4b830c16e8ec38ed",
+        "sourceKind": "arduino-cli-lib-install",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk",
+        "installedBy": "arduino-cli",
+        "canaryOk": true,
+        "objectCount": 4
       }
     },
     {
@@ -3164,5 +3183,5 @@
     "installable-not-packed": 4,
     "not-applicable-to-family": 1
   },
-  "note": " pack100-renesas: 69 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-renesas: 71 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-renesas: 74 packed rows from real offline-verified packs; no browser run, no L2, no ready claim."
+  "note": " pack100-renesas: 69 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-renesas: 71 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-renesas: 74 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-renesas: 75 packed rows from real offline-verified packs; no browser run, no L2, no ready claim."
 }

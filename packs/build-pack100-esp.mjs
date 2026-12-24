@@ -31,6 +31,9 @@ function cliFor(slug) { return slug === 'esp32-esp32-esp32s31' ? ['--config-file
 // Core-bundled library dependency closure per board/library. Only the classic
 // Bluedroid BLE build compiles Preferences (NVS persistence in BLE2902.cpp);
 // the NimBLE boards do not, so they carry no extra dependency.
+// Exact-name Library Manager release fallback for API drift. Source stays
+// byte-for-byte unmodified; only the pinned release changes.
+const FALLBACK_VERSIONS = { Blynk: ['0.6.1'] };
 const BUNDLED_DEPS = {
   'esp32-esp32-esp32': { BLE: ['Preferences'], WiFi: ['Network'] },
   'esp32-esp32-esp32s3': { WiFi: ['Network'] },
@@ -107,6 +110,28 @@ function installedLibraries() {
   return new Map((j.installed_libraries || []).map((l) => [l.library.name, l.library]));
 }
 
+// Install one exact Library Manager release into this worktree's scratch when
+// the installed directory is missing or holds a different version. Never
+// relabels stale bytes as another release.
+function ensureInstalledVersion(name, version) {
+  const cur = installedLibraries().get(name);
+  if (cur && cur.install_dir && fs.existsSync(cur.install_dir)) {
+    const pv = properties(cur.install_dir).version || cur.version;
+    if (String(pv) === String(version)) return { dir: cur.install_dir, version: String(pv) };
+  }
+  const r = spawnSync(CLI, ['lib', 'install', `${name}@${version}`], { encoding: 'utf8', env: CLICK_ENV, timeout: 600000 });
+  if (r.status !== 0) return { error: `arduino-cli lib install ${name}@${version} failed: ${tail(r)}` };
+  const lib = installedLibraries().get(name);
+  if (!lib || !lib.install_dir || !fs.existsSync(lib.install_dir)) {
+    return { error: `install ${name}@${version} reported success but no install dir in arduino-cli lib list` };
+  }
+  const pv = properties(lib.install_dir).version || lib.version || version;
+  if (String(pv) !== String(version)) {
+    return { error: `requested ${name}@${version} but installed source reports version ${pv}` };
+  }
+  return { dir: lib.install_dir, version: String(pv) };
+}
+
 // ---------- phase 1: pinned installs into worktree scratch -------------------
 if (opts.mode === 'install') {
   const byName = new Map();
@@ -166,7 +191,7 @@ if (opts.mode === 'finalize') {
   const mf = manifest(slug);
   const flagsHash = mf.coreFlagsHash;
   const ledgers = fs.readdirSync(LEDGER_DIR)
-    .filter((f) => f.startsWith(`${slug}.shard`) && f.endsWith('.json'))
+    .filter((f) => (f.startsWith(`${slug}.shard`) || f.startsWith(`${slug}.smoke`)) && f.endsWith('.json'))
     .sort();
   const ledgerByName = {};
   for (const f of ledgers) {
@@ -197,7 +222,7 @@ if (opts.mode === 'finalize') {
     const e = ledgerByName[row.name];
     const expectedVersion = row.evidence?.version || null;
     if (!e || e.status !== 'packed') {
-      const reason = e?.reason
+      const reason = e?.reason || row.reason
         || `installed ${row.name}@${expectedVersion ?? 'unknown'} but no canary result was recorded for ${mf.fqbn}`;
       row.status = 'installable-not-packed';
       row.pack = null;
@@ -346,56 +371,69 @@ for (const row of rows) {
     console.log(`${name.padEnd(40)} FAIL ${reason.slice(0, 160)}`);
     n++;
   };
-  let dir, version;
+  const shared = process.env.PACK100_SHARED_BUILD === '1';
+  const canaryDir = path.join(USER_DIR, 'canary', slug, shared ? 'canary' : libSlug);
+  const workDir = path.join(USER_DIR, 'build', slug, shared ? 'canary' : libSlug);
+  const versionCandidates = [];
   if (row.evidence?.source === 'installed-core') {
-    dir = path.join(coreRootFor(slug), 'libraries', name);
-    if (!fs.existsSync(dir)) { fail(`bundled ESP32 core library ${name} not found at ${dir} for ${mf.fqbn}`, { version: null }); continue; }
-    version = mf.coreVersion;
+    const coreDir = path.join(coreRootFor(slug), 'libraries', name);
+    if (!fs.existsSync(coreDir)) { fail(`bundled ESP32 core library ${name} not found at ${coreDir} for ${mf.fqbn}`, { version: null }); continue; }
+    versionCandidates.push({ dir: coreDir, version: mf.coreVersion });
   } else {
     if (!inst || inst.status === 'failed') {
       fail(`pinned library could not be installed into worktree scratch: ${inst?.reason || 'no install ledger entry'}`, { version: inst?.version ?? null });
       continue;
     }
-    dir = inst.dir;
-    if (!dir || !fs.existsSync(dir)) { fail(`installed source directory missing: ${dir}`, { version: inst.version }); continue; }
-    version = properties(dir).version || inst.version;
-  }
-  const props = properties(dir);
-  const sourceDir = fs.existsSync(path.join(dir, 'src')) ? path.join(dir, 'src') : dir;
-  const lib = installedLibraries().get(name);
-  const headerCandidates = [...new Set([
-    ...(row.evidence?.header ? [row.evidence.header] : []),
-    ...(lib?.provides_includes || []).filter((h) => /\.h(pp|xx)?$/i.test(h)),
-    ...fs.readdirSync(sourceDir, { withFileTypes: true }).filter((e) => e.isFile() && /\.h(pp|xx)?$/i.test(e.name)).map((e) => e.name),
-    `${name.replace(/[^A-Za-z0-9]/g, '')}.h`,
-  ])].slice(0, 8);
-  if (!headerCandidates.length) { fail(`no C/C++ header found in ${sourceDir}; no canary possible`, { version }); continue; }
-
-  const shared = process.env.PACK100_SHARED_BUILD === '1';
-  const canaryDir = path.join(USER_DIR, 'canary', slug, shared ? 'canary' : libSlug);
-  if (!shared) {
-    fs.rmSync(canaryDir, { recursive: true, force: true });
-    fs.mkdirSync(canaryDir, { recursive: true });
-  } else fs.mkdirSync(canaryDir, { recursive: true });
-  const workDir = path.join(USER_DIR, 'build', slug, shared ? 'canary' : libSlug);
-  if (!shared) {
-    fs.rmSync(workDir, { recursive: true, force: true });
-    fs.mkdirSync(workDir, { recursive: true });
-  } else fs.mkdirSync(workDir, { recursive: true });
-  let built = null, lastError = '';
-  for (let hi = 0; hi < headerCandidates.length; hi++) {
-    const header = headerCandidates[hi];
-    const sketch = path.join(canaryDir, `${shared ? 'canary' : libSlug}.ino`);
-    fs.writeFileSync(sketch, `#include <${header}>\nvoid setup() {}\nvoid loop() {}\n`);
-    const r = spawnSync(CLI, [...cliFor(slug), 'compile', '-b', mf.fqbn, sketch, '--build-path', workDir, '--warnings', 'none',
-      ...(process.env.PACK100_JOBS ? ['-j', process.env.PACK100_JOBS] : [])],
-      { encoding: 'utf8', env: CLICK_ENV, timeout: 420000 });
-    if (r.status === 0) { built = { header, sketch, workDir }; break; }
-    lastError = tail(r, 4);
-    if (!shared) {
-      fs.rmSync(workDir, { recursive: true, force: true });
-      fs.mkdirSync(workDir, { recursive: true });
+    const primary = inst.version || inst.pinned || row.evidence?.version || null;
+    for (const v of [primary, ...(FALLBACK_VERSIONS[name] || [])]) {
+      if (v && !versionCandidates.some((c) => c.version === String(v))) versionCandidates.push({ version: String(v) });
     }
+  }
+  let dir = null, version = null, props = {}, sourceDir = null, headerCandidates = [];
+  let built = null, lastError = '';
+  for (const cand of versionCandidates) {
+    if (cand.dir) {
+      dir = cand.dir; version = cand.version;
+    } else {
+      const got = ensureInstalledVersion(name, cand.version);
+      if (got.error) { lastError = got.error; continue; }
+      dir = got.dir; version = got.version;
+    }
+    props = properties(dir);
+    sourceDir = fs.existsSync(path.join(dir, 'src')) ? path.join(dir, 'src') : dir;
+    const lib = installedLibraries().get(name);
+    headerCandidates = [...new Set([
+      ...(row.evidence?.header ? [row.evidence.header] : []),
+      ...(lib?.provides_includes || []).filter((h) => /\.h(pp|xx)?$/i.test(h)),
+      ...fs.readdirSync(sourceDir, { withFileTypes: true }).filter((e) => e.isFile() && /\.h(pp|xx)?$/i.test(e.name)).map((e) => e.name),
+      `${name.replace(/[^A-Za-z0-9]/g, '')}.h`,
+    ])].slice(0, 8);
+    if (!headerCandidates.length) { lastError = `no C/C++ header found in ${sourceDir}; no canary possible`; continue; }
+    if (!shared) {
+      fs.rmSync(canaryDir, { recursive: true, force: true });
+      fs.rmSync(workDir, { recursive: true, force: true });
+    }
+    fs.mkdirSync(canaryDir, { recursive: true });
+    fs.mkdirSync(workDir, { recursive: true });
+    // Shared builds reuse the board core but must not reuse another version's
+    // library objects.
+    fs.rmSync(path.join(workDir, 'libraries', path.basename(dir)), { recursive: true, force: true });
+    for (let hi = 0; hi < headerCandidates.length; hi++) {
+      const header = headerCandidates[hi];
+      const sketch = path.join(canaryDir, `${shared ? 'canary' : libSlug}.ino`);
+      fs.writeFileSync(sketch, `#include <${header}>\nvoid setup() {}\nvoid loop() {}\n`);
+      const r = spawnSync(CLI, [...cliFor(slug), 'compile', '-b', mf.fqbn, sketch, '--build-path', workDir, '--warnings', 'none',
+        ...(process.env.PACK100_JOBS ? ['-j', process.env.PACK100_JOBS] : [])],
+        { encoding: 'utf8', env: CLICK_ENV, timeout: 420000 });
+      if (r.status === 0) { built = { header, sketch, workDir }; break; }
+      lastError = tail(r, 4);
+      if (!shared) {
+        fs.rmSync(workDir, { recursive: true, force: true });
+        fs.mkdirSync(workDir, { recursive: true });
+      }
+    }
+    if (built) break;
+    if (!shared) fs.rmSync(canaryDir, { recursive: true, force: true });
   }
   if (!built) {
     fail(`installed ${name}@${version} but no canary header compiled for ${mf.fqbn} (${headerCandidates.join(', ')}): ${lastError.slice(0, 400)}`, { version, headers: headerCandidates });

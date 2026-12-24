@@ -2,14 +2,14 @@
   "schema": 1,
   "fqbn": "arduino:renesas_uno:minima",
   "slug": "arduino-renesas-uno-minima",
-  "generatedAt": "2026-12-20T14:48:51.523Z",
+  "generatedAt": "2026-12-23T13:25:45.231Z",
   "banner": "FILESystem/ABI EVIDENCE ONLY — no browser run, no serial trace, no L2, no ready claim",
   "coreFlagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
   "corePack": "dist/packs/cores/renesas_uno/1.6.0/arduino-renesas-uno-minima/34390aa7293e/pack.tar.br",
   "noCorePackReason": null,
   "counts": {
-    "packed": 74,
-    "installable-not-packed": 26,
+    "packed": 75,
+    "installable-not-packed": 25,
     "not-applicable-to-family": 0
   },
   "rowCount": 100,
@@ -567,6 +567,18 @@
       "canaryOk": true
     },
     {
+      "rank": 67,
+      "name": "Blynk",
+      "version": "0.6.1",
+      "bytes": 112551,
+      "sha256": "d010414031b08aa3f70a693560494d27cfe1c192659c7ad4f2c3fbb9b23c4fbc",
+      "flagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
+      "sourceSha256": "1bb8ff84bef0e83c5fe4999c283afebd445513a28392f8fc4b830c16e8ec38ed",
+      "path": "dist/pack100/arduino-renesas-uno-minima/Blynk/0.6.1/34390aa7/pack.tar.br",
+      "objectCount": 4,
+      "canaryOk": true
+    },
+    {
       "rank": 68,
       "name": "Adafruit MQTT Library",
       "version": "3.0.0",
@@ -987,7 +999,7 @@
     {
       "rank": 59,
       "name": "ArduinoIoTCloud",
-      "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:minima with the board's real flags (headers tried: ArduinoIoTCloud.h, ArduinoIoTCloudDevice.h, ArduinoIoTCloudLPWAN.h, ArduinoIoTCloudTCP.h, ArduinoIoTCloudThing.h, AIoTC_Config.h, AIoTC_Const.h, ArduinoBearSSLConfig.h, ArduinoECCX08Config.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/ArduinoIoTCloud/src/ArduinoIoTCloud.h:20:10: fatal error: Arduino_ConnectionHandler.h: No such file or directory"
+      "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:minima with the board's real flags (headers tried: ArduinoIoTCloud.h, ArduinoIoTCloudDevice.h, ArduinoIoTCloudLPWAN.h, ArduinoIoTCloudTCP.h, ArduinoIoTCloudThing.h, AIoTC_Config.h, AIoTC_Const.h, ArduinoBearSSLConfig.h, ArduinoECCX08Config.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\""
     },
     {
       "rank": 63,
@@ -1003,11 +1015,6 @@
       "rank": 65,
       "name": "AsyncMqttClient",
       "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:minima with the board's real flags (headers tried: AsyncMqttClient.h, AsyncMqttClient.hpp, AsyncMqttClient/Callbacks.hpp, AsyncMqttClient/DisconnectReasons.hpp): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/AsyncMqttClient/src/AsyncMqttClient.hpp:18:2: error: #error Platform not supported"
-    },
-    {
-      "rank": 67,
-      "name": "Blynk",
-      "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:minima with the board's real flags (headers tried: Blynk.h, Adapters/BlynkArduinoClient.h, Adapters/BlynkArduinoGSM.h, Adapters/BlynkArduinoNB.h, Adapters/BlynkBLEPeripheralSerial.h, Adapters/BlynkCC3000.h, Adapters/BlynkEthernet.h, Adapters/BlynkGsmClient.h, Adapters/BlynkParticle.h, Adapters/BlynkParticleBearSSL.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
     },
     {
       "rank": 73,
@@ -1035,6 +1042,6 @@
       "reason": "Named build failure: no canary header compiled for arduino:renesas_uno:minima with the board's real flags (headers tried: AltSoftSerial.h, config/AltSoftSerial_Boards.h, config/AltSoftSerial_Timers.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/AltSoftSerial/config/AltSoftSerial_Boards.h:136:2: error: #error \"Please define your board timer and pins\""
     }
   ],
-  "totalPackedBytes": 23823541,
+  "totalPackedBytes": 23936092,
   "cliVersion": "arduino-cli  Version: 1.5.1 Commit: 01f3d4f2b Date: 2026-06-05T10:22:17Z"
 }

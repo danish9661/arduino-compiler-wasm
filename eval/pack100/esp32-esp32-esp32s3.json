@@ -5,11 +5,11 @@
   "coreFlagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
   "note": "Evaluation only. Every hash/byte count below is recomputed from a real pack file; no fabricated hashes; no L2/ready claim.",
   "counts": {
-    "packed": 73,
-    "installable-not-packed": 9,
+    "packed": 74,
+    "installable-not-packed": 8,
     "not-applicable-to-family": 18
   },
-  "packedBytes": 47180441,
+  "packedBytes": 47263575,
   "rows": [
     {
       "rank": 1,
@@ -806,14 +806,14 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "reason": "Installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32s3 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)",
-      "version": null,
-      "bytes": null,
-      "sha256": null,
-      "flagsHash": null,
-      "sourceSha256": null,
-      "repoPath": null
+      "status": "packed",
+      "reason": "real arduino-cli GCC canary pack built from unmodified Blynk@0.6.1 for esp32:esp32:esp32s3",
+      "version": "0.6.1",
+      "bytes": 83134,
+      "sha256": "f23ebdc99bb1684c54756bc0a1df5be66718994785822e8efaf580840eb40949",
+      "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+      "sourceSha256": "2a307164fe20af8671b2ada9517ffa3b37ecf29899c639c3d6079f6a0f5a751b",
+      "repoPath": "dist/packs/libs/esp32/esp32-esp32-esp32s3/Blynk/0.6.1/cb661e7bf54c/pack.tar.br"
     },
     {
       "rank": 68,
@@ -1237,11 +1237,6 @@
       "rank": 63,
       "name": "ESPAsyncWebServer",
       "reason": "Installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32s3 with the board's real flags (ESPAsyncWebServer.h): scratch/libraries/ESPAsyncWebServer/src/WebAuthentication.cpp:74:3: error: 'mbedtls_md5_starts_ret' was not declared in this scope; did you mean 'mbedtls_md5_starts'?"
-    },
-    {
-      "rank": 67,
-      "name": "Blynk",
-      "reason": "Installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32s3 with the board's real flags (Blynk.h): scratch/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" (requires a user Blynk template id/name; no template secret was invented)"
     },
     {
       "rank": 79,

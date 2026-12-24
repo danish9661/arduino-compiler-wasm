@@ -6,14 +6,14 @@
   "coreVersion": "2.12.0",
   "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
   "flagsSource": "DISCO_F407VG core pack plan.json (flagsHash)",
-  "generatedAt": "2026-12-20T14:47:39.930Z",
+  "generatedAt": "2026-12-23T13:36:33.550Z",
   "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
   "counts": {
-    "packed": 66,
-    "installable-not-packed": 16,
+    "packed": 67,
+    "installable-not-packed": 15,
     "not-applicable-to-family": 18
   },
-  "packedBytes": 12132187,
+  "packedBytes": 12188259,
   "packedNames": [
     "EEPROM",
     "SoftwareSerial",
@@ -55,6 +55,7 @@
     "TinyGSM",
     "ArduinoBearSSL",
     "WebSockets",
+    "Blynk",
     "Adafruit MQTT Library",
     "Adafruit FONA Library",
     "Adafruit GPS Library",
@@ -142,11 +143,6 @@
       "rank": 59,
       "name": "ArduinoIoTCloud",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 67,
-      "name": "Blynk",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: tures/wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 79,
@@ -288,25 +284,15 @@
       "rank": 10,
       "name": "FastLED",
       "status": "packed",
-      "version": "3.10.10",
-      "sourceKind": "arduino-cli@3.10.10",
-      "sourceSha256": "ec3042d0a80529ecc1331b9f08b7590f21411093c409995186d82087befb2175",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "FastLED-3.10.10.zip",
+      "reason": "Real library pack: 36 GCC object(s), 2438 verbatim header(s); installed arduino-cli@3.10.10, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG; flagsHash read from DISCO_F407VG core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-disco-disco-f407vg/fastled/3.10.10/887b60aa/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-disco-disco-f407vg/fastled/3.10.10/887b60aa/pack.tar.br",
-        "sha256": "406261f25c0534300dfeb251b9246cb970b33a476c86fc2944ae3f720210de91",
         "bytes": 3480328,
-        "version": "3.10.10",
+        "sha256": "406261f25c0534300dfeb251b9246cb970b33a476c86fc2944ae3f720210de91",
         "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
-        "objects": 36,
-        "headers": 2438,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 36 GCC object(s), 2438 verbatim header(s); installed arduino-cli@3.10.10, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG; flagsHash read from DISCO_F407VG core pack plan.json (flagsHash)."
+        "version": "3.10.10",
+        "sourceSha256": "7dc3d5b830a83f9fb06ddb2b68dbd3f608db9129d0f88ac63fb0b71181439171"
+      }
     },
     {
       "rank": 11,
@@ -396,25 +382,15 @@
       "rank": 17,
       "name": "ArduinoJson",
       "status": "packed",
-      "version": "7.4.3",
-      "sourceKind": "arduino-cli@7.4.3",
-      "sourceSha256": "cd8d2f7e4f06eb7e215beecb0de5326a82d047a994e84246572ad73ddc52746f",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoJson-7.4.3.zip",
+      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG; flagsHash read from DISCO_F407VG core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-disco-disco-f407vg/arduinojson/7.4.3/887b60aa/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-disco-disco-f407vg/arduinojson/7.4.3/887b60aa/pack.tar.br",
-        "sha256": "661b8cca73696d393df9947108c21db6c904f272b774baf24022a000f46a335d",
         "bytes": 52624,
-        "version": "7.4.3",
+        "sha256": "661b8cca73696d393df9947108c21db6c904f272b774baf24022a000f46a335d",
         "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
-        "objects": 0,
-        "headers": 141,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG; flagsHash read from DISCO_F407VG core pack plan.json (flagsHash)."
+        "version": "7.4.3",
+        "sourceSha256": "3c8464f784e8ca911ee83d10b8051fbd19ac005a98c21baaff4a772e07da60f7"
+      }
     },
     {
       "rank": 18,
@@ -930,9 +906,26 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: tures/wasm-compiler/scratch/sketches/stm32-disco-disco-f407vg/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "pack": null
+      "status": "packed",
+      "version": "0.6.1",
+      "sourceKind": "arduino-cli@0.6.1",
+      "sourceSha256": "6795f495c6eb53f0e257df276b28e15317f732e861167176b1f24af8e5d5bb5c",
+      "sourceHashKind": "arduino-cli-downloaded-zip",
+      "sourceArtifact": "Blynk-0.6.1.zip",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-disco-disco-f407vg/blynk/0.6.1/887b60aa/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-disco-disco-f407vg/blynk/0.6.1/887b60aa/pack.tar.br",
+        "sha256": "4ff60b9e28dc3444b17abd89f475c1f528e868bf7769282d4e94aa0916724993",
+        "bytes": 56072,
+        "version": "0.6.1",
+        "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
+        "objects": 4,
+        "headers": 96,
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 4 GCC object(s), 96 verbatim header(s); installed arduino-cli@0.6.1, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG; flagsHash read from DISCO_F407VG core pack plan.json (flagsHash)."
     },
     {
       "rank": 68,
@@ -1197,25 +1190,15 @@
       "rank": 90,
       "name": "Streaming",
       "status": "packed",
-      "version": "6.3.0",
-      "sourceKind": "arduino-cli@6.3.0",
-      "sourceSha256": "d7d19a0dd38a196b0c33fb7f8e183baa19b19c60971f174229e1874268139913",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Streaming-6.3.0.zip",
+      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG; flagsHash read from DISCO_F407VG core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-disco-disco-f407vg/streaming/6.3.0/887b60aa/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-disco-disco-f407vg/streaming/6.3.0/887b60aa/pack.tar.br",
-        "sha256": "65ced0d4f976a6db14c8455cee6e2f77b47fa280389bb46e6506a540b8b8879f",
         "bytes": 12119,
-        "version": "6.3.0",
+        "sha256": "65ced0d4f976a6db14c8455cee6e2f77b47fa280389bb46e6506a540b8b8879f",
         "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
-        "objects": 0,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG; flagsHash read from DISCO_F407VG core pack plan.json (flagsHash)."
+        "version": "6.3.0",
+        "sourceSha256": "21b28ad581fbf34f2c96408694426341e5c25fc0074559c6668ba345c2ab9bf8"
+      }
     },
     {
       "rank": 91,

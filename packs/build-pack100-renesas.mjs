@@ -184,17 +184,30 @@ function saveSources() {
   fs.mkdirSync(STORE, { recursive: true });
   fs.writeFileSync(SOURCES_FILE, JSON.stringify({ schema: 1, sources: Object.fromEntries(sourceCache) }, null, 2) + '\n');
 }
-async function resolveSource(row) {
+// Exact-name Library Manager release fallback for API drift. Source stays
+// byte-for-byte unmodified; only the pinned release changes (Blynk 1.4.0
+// requires private template defines, while the official 0.6.1 release builds
+// with the generic Arduino Client API).
+const FALLBACK_VERSIONS = { Blynk: ['0.6.1'] };
+function candidateVersions(name, primary) {
+  const out = [];
+  for (const v of [primary, ...(FALLBACK_VERSIONS[name] || [])]) {
+    if (v && !out.includes(String(v))) out.push(String(v));
+  }
+  return out;
+}
+
+async function resolveSource(row, requested = null) {
   const name = row.name;
   const ev = row.evidence || {};
-  if (ev.source === 'installed-core' && ev.localPath && fs.existsSync(ev.localPath)) {
+  if (!requested && ev.source === 'installed-core' && ev.localPath && fs.existsSync(ev.localPath)) {
     const p = props(path.join(ev.localPath, 'library.properties'));
     const version = p.version || 'core';
     const key = `core:${ev.localPath}`;
     if (!sourceCache.has(key)) { sourceCache.set(key, { dir: ev.localPath, version, props: p, kind: 'installed-core', name: p.name || name }); saveSources(); }
     return { key, ...sourceCache.get(key) };
   }
-  const version = pinned.get(name) || ev.version || null;
+  const version = requested || pinned.get(name) || ev.version || null;
   // Core-bundled libraries (EEPROM, HID, SoftwareSerial, SPI, Wire, ...) have
   // no standalone Library Manager release pin. Use the verbatim copy shipped
   // with the installed renesas_uno core; no source is invented or patched.
@@ -218,17 +231,32 @@ async function resolveSource(row) {
   const preHit = pre.get(name);
   if (preHit && fs.existsSync(preHit.install_dir)) {
     const p = props(path.join(preHit.install_dir, 'library.properties'));
-    const key = `cli:${name}@${p.version || preHit.version || version}`;
-    if (!sourceCache.has(key)) { sourceCache.set(key, { dir: preHit.install_dir, version: p.version || preHit.version || version, props: p, kind: 'arduino-cli-lib-install', name: p.name || name }); saveSources(); }
-    return { key, ...sourceCache.get(key) };
+    const hitVersion = String(p.version || preHit.version || version);
+    if (hitVersion === String(version)) {
+      const key = `cli:${name}@${hitVersion}`;
+      if (!sourceCache.has(key)) { sourceCache.set(key, { dir: preHit.install_dir, version: hitVersion, props: p, kind: 'arduino-cli-lib-install', name: p.name || name }); saveSources(); }
+      return { key, ...sourceCache.get(key) };
+    }
   }
   const key = `${name}@${version}`;
-  if (sourceCache.has(key)) return { key, ...sourceCache.get(key) };
+  const cached = sourceCache.get(key);
+  if (cached) {
+    if (cached.dir && fs.existsSync(cached.dir)) {
+      // The same scratch path can be overwritten by another exact-name version.
+      // Never label stale bytes as the requested release.
+      const actual = props(path.join(cached.dir, 'library.properties')).version || cached.version;
+      if (String(actual) === String(version)) return { key, ...cached };
+    }
+    sourceCache.delete(key);
+  }
   const before = await cliList();
   const hit = before.get(name);
   let installFailed = null;
   if (!hit || String(hit.version) !== String(version)) {
-    const ins = await run([CLI, '--config-file', CONFIG_FILE, 'lib', 'install', '--no-deps', `${name}@${version}`], { timeout: 600000 });
+    // Let arduino-cli install the library's declared dependencies too; source
+    // bytes for every library stay unmodified. arduino-cli resolves them from
+    // the configured user directory during compilation.
+    const ins = await run([CLI, '--config-file', CONFIG_FILE, 'lib', 'install', `${name}@${version}`], { timeout: 600000 });
     if (ins.status !== 0) installFailed = `arduino-cli lib install ${name}@${version} failed: ${tail(ins.stderr || ins.stdout)}`;
   }
   // Core-bundled libraries (SPI, Wire, EEPROM, Servo, …) may not exist as a
@@ -271,17 +299,11 @@ async function canaryCompile(spec, src) {
   const sketchDir = path.join(SKETCHES, spec.variant, slugOf(src.name));
   fs.mkdirSync(sketchDir, { recursive: true });
   for (const f of fs.readdirSync(sketchDir)) if (f.endsWith('.ino')) fs.rmSync(path.join(sketchDir, f));
-  // Dependencies installed into this worktree scratch by earlier arduino-cli runs
-  // are declared as extra include roots. This is a compile-only aid; no source
-  // is edited and no ABI flag is added.
+  // arduino-cli resolves installed dependency libraries from the configured
+  // user directory on demand. Adding every installed library as a global -I
+  // root caused unrelated header collisions (e.g. two GSM/Modem headers), so
+  // no broad extra include roots are injected here.
   const depIncludes = [];
-  if (fs.existsSync(USER_LIBS)) {
-    for (const d of fs.readdirSync(USER_LIBS, { withFileTypes: true })) {
-      if (!d.isDirectory() || d.name === path.basename(src.dir)) continue;
-      const inc = fs.existsSync(path.join(USER_LIBS, d.name, 'src')) ? path.join(USER_LIBS, d.name, 'src') : path.join(USER_LIBS, d.name);
-      depIncludes.push(inc);
-    }
-  }
   let lastError = '', firstError = '', fallback = null;
   const candidates = headerCandidates(src);
   for (let i = 0; i < candidates.length; i++) {
@@ -566,64 +588,77 @@ async function main() {
             console.log(`  REUSE ${row.name.padEnd(36)} ${info.sha256.slice(0, 12)}`);
             continue;
           }
-          try {
-            const canary = await canaryCompile(spec, res.src);
-            if (!canary.ok) {
-              const first = (canary.firstError || canary.error || 'no header canary compiled').slice(0, 600);
-              row.status = 'installable-not-packed';
-              row.pack = null;
-              row.reason = `Named build failure: no canary header compiled for ${spec.fqbn} with the board's real flags (headers tried: ${(canary.candidates || []).join(', ')}): ${first}`;
-              row.evidence = { ...(row.evidence || {}), buildFailure: first };
-              ledger.entries[ledKey] = { ok: false, name: row.name, rank: row.rank, error: first };
-              saveLedger(ledger);
-              console.log(`  FAIL ${row.name.padEnd(36)} ${first.slice(0, 200)}`);
-              continue;
+          const primaryVersion = pinned.get(row.name) || row.evidence?.version || res.src.version || null;
+          const versions = candidateVersions(row.name, primaryVersion);
+          let packed = false;
+          let lastFailure = null;
+          let lastFailureDetail = null;
+          for (let vi = 0; vi < versions.length && !packed; vi++) {
+            let src = res.src;
+            if (vi > 0) {
+              try {
+                src = await resolveSource(row, versions[vi]);
+              } catch (e) {
+                lastFailureDetail = e.message;
+                lastFailure = `Named source failure: ${e.message.slice(0, 600)}`;
+                continue;
+              }
             }
-            // Zero objects for a library that HAS compilable sources means the
-            // canary compiled a different library providing the same header
-            // (e.g. core WiFi for WiFiNINA's WiFi.h): shipping that pack would
-            // link-fail in the browser. Fail honestly instead (§5.1).
-            const srcRoot = fs.existsSync(path.join(res.src.dir, 'src')) ? path.join(res.src.dir, 'src') : res.src.dir;
-            const hasSources = walk(srcRoot, /\.(cpp|cxx|cc|c|S|s)$/i).length > 0;
-            if (hasSources && collectObjects(canary.buildDir, res.src).objects.length === 0) {
-              const why = `canary header '${canary.header}' compiled a different library (header collision); no objects for ${row.name} were produced for ${spec.fqbn}`;
-              row.status = 'installable-not-packed';
-              row.pack = null;
-              row.reason = `Named build failure: ${why}`;
-              row.evidence = { ...(row.evidence || {}), buildFailure: why };
-              ledger.entries[ledKey] = { ok: false, name: row.name, rank: row.rank, error: why };
+            try {
+              const canary = await canaryCompile(spec, src);
+              if (!canary.ok) {
+                const first = (canary.firstError || canary.error || 'no header canary compiled').slice(0, 600);
+                lastFailureDetail = first;
+                lastFailure = `Named build failure: no canary header compiled for ${spec.fqbn} with the board's real flags (headers tried: ${(canary.candidates || []).join(', ')}): ${first}`;
+                continue;
+              }
+              // Zero objects for a library that HAS compilable sources means the
+              // canary compiled a different library providing the same header
+              // (e.g. core WiFi for WiFiNINA's WiFi.h): shipping that pack would
+              // link-fail in the browser. Fail honestly instead (§5.1).
+              const srcRoot = fs.existsSync(path.join(src.dir, 'src')) ? path.join(src.dir, 'src') : src.dir;
+              const hasSources = walk(srcRoot, /\.(cpp|cxx|cc|c|S|s)$/i).length > 0;
+              if (hasSources && collectObjects(canary.buildDir, src).objects.length === 0) {
+                const why = `canary header '${canary.header}' compiled a different library (header collision); no objects for ${row.name} were produced for ${spec.fqbn}`;
+                lastFailureDetail = why;
+                lastFailure = `Named build failure: ${why}`;
+                continue;
+              }
+              const built = buildPack({ spec, row, src, canary, ledger, index });
+              row.status = 'packed';
+              row.pack = {
+                path: built.path, bytes: built.bytes, sha256: built.sha256, version: built.version,
+                flagsHash: built.flagsHash, verified: true, fqbn: spec.fqbn, coreVersion: built.coreVersion,
+                sourceSha256: built.sourceSha256, objectCount: built.objectCount,
+                canaryHeader: built.canaryHeader, canaryOk: built.canaryOk,
+              };
+              row.reason = built.objectCount
+                ? `Real GCC-built library pack from ${src.kind} ${src.name}@${built.version}: ${built.objectCount} canary objects, headers verbatim, offline-verified with ${spec.fqbn} core flagsHash.`
+                : `Real header-only library pack from ${src.kind} ${src.name}@${built.version}: arduino-cli canary compiled successfully for ${spec.fqbn} but produced no objects (header-only library); headers verbatim, offline-verified with ${spec.fqbn} core flagsHash; no link/L2 claim.`;
+              row.evidence = { ...(row.evidence || {}), sourceSha256: built.sourceSha256, sourceKind: src.kind, sourcePath: src.dir, installedBy: 'arduino-cli', canaryOk: built.canaryOk, objectCount: built.objectCount };
+              ledger.entries[ledKey] = { ok: true, name: row.name, rank: row.rank, version: built.version,
+                packPath: built.path, bytes: built.bytes, sha256: built.sha256, flagsHash: built.flagsHash,
+                sourceSha256: built.sourceSha256, note: built.note };
               saveLedger(ledger);
-              console.log(`  FAIL ${row.name.padEnd(36)} ${why.slice(0, 200)}`);
-              continue;
+              console.log(`  PACK ${row.name.padEnd(36)} v${built.version} obj=${built.objectCount} bytes=${built.bytes} ${built.sha256.slice(0, 12)}`);
+              packed = true;
+            } catch (e) {
+              lastFailureDetail = e.message;
+              lastFailure = `Named build failure: ${e.message.slice(0, 600)}`;
+            } finally {
+              // Canary build trees are scratch only (~12 MB each); packs are in dist/.
+              fs.rmSync(path.join(BUILDS, spec.variant, slugOf(row.name)), { recursive: true, force: true });
             }
-            const built = buildPack({ spec, row, src: res.src, canary, ledger, index });
-            row.status = 'packed';
-            row.pack = {
-              path: built.path, bytes: built.bytes, sha256: built.sha256, version: built.version,
-              flagsHash: built.flagsHash, verified: true, fqbn: spec.fqbn, coreVersion: built.coreVersion,
-              sourceSha256: built.sourceSha256, objectCount: built.objectCount,
-              canaryHeader: built.canaryHeader, canaryOk: built.canaryOk,
-            };
-            row.reason = built.objectCount
-              ? `Real GCC-built library pack from ${res.src.kind} ${res.src.name}@${built.version}: ${built.objectCount} canary objects, headers verbatim, offline-verified with ${spec.fqbn} core flagsHash.`
-              : `Real header-only library pack from ${res.src.kind} ${res.src.name}@${built.version}: arduino-cli canary compiled successfully for ${spec.fqbn} but produced no objects (header-only library); headers verbatim, offline-verified with ${spec.fqbn} core flagsHash; no link/L2 claim.`;
-            row.evidence = { ...(row.evidence || {}), sourceSha256: built.sourceSha256, sourceKind: res.src.kind, sourcePath: res.src.dir, installedBy: 'arduino-cli', canaryOk: built.canaryOk, objectCount: built.objectCount };
-            ledger.entries[ledKey] = { ok: true, name: row.name, rank: row.rank, version: built.version,
-              packPath: built.path, bytes: built.bytes, sha256: built.sha256, flagsHash: built.flagsHash,
-              sourceSha256: built.sourceSha256, note: built.note };
-            saveLedger(ledger);
-            console.log(`  PACK ${row.name.padEnd(36)} v${built.version} obj=${built.objectCount} bytes=${built.bytes} ${built.sha256.slice(0, 12)}`);
-          } catch (e) {
+          }
+          if (!packed) {
+            const why = lastFailureDetail || lastFailure || 'no source resolved';
             row.status = 'installable-not-packed';
             row.pack = null;
-            row.reason = `Named build failure: ${e.message.slice(0, 600)}`;
-            row.evidence = { ...(row.evidence || {}), buildFailure: e.message.slice(0, 1200) };
-            ledger.entries[ledKey] = { ok: false, name: row.name, rank: row.rank, error: e.message.slice(0, 1200) };
+            row.reason = lastFailure || `Named build failure: ${why.slice(0, 600)}`;
+            row.evidence = { ...(row.evidence || {}), buildFailure: why.slice(0, 1200) };
+            ledger.entries[ledKey] = { ok: false, name: row.name, rank: row.rank, error: why.slice(0, 1200) };
             saveLedger(ledger);
-            console.log(`  FAIL ${row.name.padEnd(36)} ${e.message.slice(0, 220)}`);
-          } finally {
-            // Canary build trees are scratch only (~12 MB each); packs are in dist/.
-            fs.rmSync(path.join(BUILDS, spec.variant, slugOf(row.name)), { recursive: true, force: true });
+            console.log(`  FAIL ${row.name.padEnd(36)} ${why.slice(0, 220)}`);
           }
         }
       };

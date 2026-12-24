@@ -16,11 +16,11 @@
     "not-applicable-to-family"
   ],
   "counts": {
-    "packed": 64,
-    "installable-not-packed": 12,
+    "packed": 65,
+    "installable-not-packed": 11,
     "not-applicable-to-family": 24
   },
-  "note": "Evaluation manifest only. packed rows are backed by real verified pack files; no runtime/browser/L2/ready claim. Not-applicable is an honest status, not a missing row. pack100-rp: 0 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 64 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 62 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 63 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 64 packed rows from real offline-verified packs; no browser run, no L2, no ready claim.",
+  "note": "Evaluation manifest only. packed rows are backed by real verified pack files; no runtime/browser/L2/ready claim. Not-applicable is an honest status, not a missing row. pack100-rp: 0 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 64 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 62 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 63 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 64 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 65 packed rows from real offline-verified packs; no browser run, no L2, no ready claim.",
   "rows": [
     {
       "rank": 1,
@@ -1818,9 +1818,22 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: Blynk.h, Adapters/BlynkArduinoClient.h, Adapters/BlynkArduinoGSM.h, Adapters/BlynkArduinoNB.h, Adapters/BlynkBLEPeripheralSerial.h, Adapters/BlynkCC3000.h, Adapters/BlynkEthernet.h, Adapters/BlynkGsmClient.h, Adapters/BlynkParticle.h, Adapters/BlynkParticleBearSSL.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\"",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/rp2040-rp2040-rpipico2-arch-riscv/Blynk/0.6.1/4eb5501e/pack.tar.br",
+        "bytes": 118852,
+        "sha256": "d322fb1f0e801fd58ec692ee04e1a83e3eb128b61caed372f6fc1cac338d648e",
+        "version": "0.6.1",
+        "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
+        "verified": true,
+        "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+        "coreVersion": "6.0.0",
+        "sourceSha256": "1bb8ff84bef0e83c5fe4999c283afebd445513a28392f8fc4b830c16e8ec38ed",
+        "objectCount": 4,
+        "canaryHeader": "Blynk.h",
+        "canaryOk": true
+      },
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Blynk@0.6.1: 4 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipico2:arch=riscv core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Blynk",
@@ -1829,7 +1842,13 @@
           "*"
         ],
         "category": "Communication",
-        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\"",
+        "sourceSha256": "1bb8ff84bef0e83c5fe4999c283afebd445513a28392f8fc4b830c16e8ec38ed",
+        "sourceKind": "arduino-cli-lib-install",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk",
+        "installedBy": "arduino-cli",
+        "canaryOk": true,
+        "objectCount": 4
       }
     },
     {

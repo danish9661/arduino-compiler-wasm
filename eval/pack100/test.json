@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-19T15:17:08.889Z",
+  "generatedAt": "2026-12-24T17:34:16.715Z",
   "cases": 33,
   "passed": 33,
   "failed": 0,
   "verdict": "pass",
   "totals": {
     "rows": 200,
-    "packed": 132,
-    "installable-not-packed": 32,
+    "packed": 134,
+    "installable-not-packed": 30,
     "not-applicable-to-family": 36,
-    "bytes": 24915132
+    "bytes": 25027567
   },
   "perFqbn": [
     {
@@ -18,22 +18,22 @@
       "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
       "flagsHash": "5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377",
       "counts": {
-        "packed": 66,
-        "installable-not-packed": 16,
+        "packed": 67,
+        "installable-not-packed": 15,
         "not-applicable-to-family": 18
       },
-      "bytes": 12420013
+      "bytes": 12476019
     },
     {
       "slug": "stm32-nucleo64-nucleo-f411re",
       "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
       "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
       "counts": {
-        "packed": 66,
-        "installable-not-packed": 16,
+        "packed": 67,
+        "installable-not-packed": 15,
         "not-applicable-to-family": 18
       },
-      "bytes": 12495119
+      "bytes": 12551548
     }
   ],
   "packed": [
@@ -436,6 +436,16 @@
       "sourceSha256": "86c5f7e4d4b53b21839c3520f98927e8569ca654b19dcca9cdf2fea0ff8e874e",
       "sourceHashKind": "embedded-in-main-pack",
       "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103c8/websockets/2.7.2/5509950b/pack.tar.br"
+    },
+    {
+      "slug": "stm32-genf1-bluepill-f103c8",
+      "name": "Blynk",
+      "version": "0.6.1",
+      "bytes": 56006,
+      "sha256": "cdce7bb9eaf8e349665ea4b537f324eacadc60a0b93b1cc3059e3a5fe9a89c67",
+      "sourceSha256": "cd473e2585c816466fb5ed04814a231a0d47a76b1d9680b9eea3539a057690b5",
+      "sourceHashKind": "embedded-in-main-pack",
+      "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103c8/blynk/0.6.1/5509950b/pack.tar.br"
     },
     {
       "slug": "stm32-genf1-bluepill-f103c8",
@@ -1099,6 +1109,16 @@
     },
     {
       "slug": "stm32-nucleo64-nucleo-f411re",
+      "name": "Blynk",
+      "version": "0.6.1",
+      "bytes": 56429,
+      "sha256": "1aaaf82d7284b6c410cc72708c507b92c222d76c41bdbcd5973af169d149bea4",
+      "sourceSha256": "0a9b7767fabc2d6cecaecaa2202a27ce46c3502c4393c95dc423e78c52b275d7",
+      "sourceHashKind": "embedded-in-main-pack",
+      "repoPath": "dist/packs100/stm32/stm32-nucleo64-nucleo-f411re/blynk/0.6.1/7cea0993/pack.tar.br"
+    },
+    {
+      "slug": "stm32-nucleo64-nucleo-f411re",
       "name": "Adafruit MQTT Library",
       "version": "3.0.0",
       "bytes": 14738,
@@ -1393,12 +1413,12 @@
     {
       "name": "stm32-genf1-bluepill-f103c8: statuses restricted to the three honest values",
       "ok": true,
-      "detail": "{\"packed\":66,\"installable-not-packed\":16,\"not-applicable-to-family\":18}"
+      "detail": "{\"packed\":67,\"installable-not-packed\":15,\"not-applicable-to-family\":18}"
     },
     {
       "name": "stm32-genf1-bluepill-f103c8: counts match the rows",
       "ok": true,
-      "detail": "{\"packed\":66,\"installable-not-packed\":16,\"not-applicable-to-family\":18}"
+      "detail": "{\"packed\":67,\"installable-not-packed\":15,\"not-applicable-to-family\":18}"
     },
     {
       "name": "stm32-genf1-bluepill-f103c8: flagsHash matches the documented artifact for packed rows",
@@ -1416,7 +1436,7 @@
       "detail": null
     },
     {
-      "name": "stm32-genf1-bluepill-f103c8: every packed row is a real, verified pack (66)",
+      "name": "stm32-genf1-bluepill-f103c8: every packed row is a real, verified pack (67)",
       "ok": true,
       "detail": null
     },
@@ -1433,7 +1453,7 @@
     {
       "name": "stm32-genf1-bluepill-f103c8: report counts match manifest",
       "ok": true,
-      "detail": "report bytes=12420013 computed=12420013"
+      "detail": "report bytes=12476019 computed=12476019"
     },
     {
       "name": "stm32-genf1-bluepill-f103c8: report failures are named",
@@ -1468,12 +1488,12 @@
     {
       "name": "stm32-nucleo64-nucleo-f411re: statuses restricted to the three honest values",
       "ok": true,
-      "detail": "{\"packed\":66,\"installable-not-packed\":16,\"not-applicable-to-family\":18}"
+      "detail": "{\"packed\":67,\"installable-not-packed\":15,\"not-applicable-to-family\":18}"
     },
     {
       "name": "stm32-nucleo64-nucleo-f411re: counts match the rows",
       "ok": true,
-      "detail": "{\"packed\":66,\"installable-not-packed\":16,\"not-applicable-to-family\":18}"
+      "detail": "{\"packed\":67,\"installable-not-packed\":15,\"not-applicable-to-family\":18}"
     },
     {
       "name": "stm32-nucleo64-nucleo-f411re: flagsHash matches the documented artifact for packed rows",
@@ -1491,7 +1511,7 @@
       "detail": null
     },
     {
-      "name": "stm32-nucleo64-nucleo-f411re: every packed row is a real, verified pack (66)",
+      "name": "stm32-nucleo64-nucleo-f411re: every packed row is a real, verified pack (67)",
       "ok": true,
       "detail": null
     },
@@ -1508,7 +1528,7 @@
     {
       "name": "stm32-nucleo64-nucleo-f411re: report counts match manifest",
       "ok": true,
-      "detail": "report bytes=12495119 computed=12495119"
+      "detail": "report bytes=12551548 computed=12551548"
     },
     {
       "name": "stm32-nucleo64-nucleo-f411re: report failures are named",

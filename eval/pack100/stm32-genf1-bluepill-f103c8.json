@@ -6,14 +6,14 @@
   "coreVersion": "2.12.0",
   "flagsHash": "5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377",
   "flagsSource": "eval/m0/stm32/f1/build/harvest/plan.json (F1 core pack flagsHash)",
-  "generatedAt": "2026-12-20T14:46:20.642Z",
+  "generatedAt": "2026-12-23T13:36:13.102Z",
   "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
   "counts": {
-    "packed": 66,
-    "installable-not-packed": 16,
+    "packed": 67,
+    "installable-not-packed": 15,
     "not-applicable-to-family": 18
   },
-  "packedBytes": 12420013,
+  "packedBytes": 12476019,
   "packedNames": [
     "EEPROM",
     "SoftwareSerial",
@@ -55,6 +55,7 @@
     "TinyGSM",
     "ArduinoBearSSL",
     "WebSockets",
+    "Blynk",
     "Adafruit MQTT Library",
     "Adafruit FONA Library",
     "Adafruit GPS Library",
@@ -142,11 +143,6 @@
       "rank": 59,
       "name": "ArduinoIoTCloud",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header ArduinoIoTCloudTCP.h: ler/scratch/libraries/Arduino_ConnectionHandler/src/ConnectionHandlerDefinitions.h:165:4: error: #error \"Current board doesn't support any ConnectionHandler\"\n  165 |   #error \"Current board doesn't support any ConnectionHandler\"\n      |    ^~~~~\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 67,
-      "name": "Blynk",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: es/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103c8/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 79,
@@ -904,9 +900,16 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: es/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103c8/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "pack": null
+      "status": "packed",
+      "reason": "Real library pack: 4 GCC object(s), 96 verbatim header(s); installed arduino-cli@0.6.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8; flagsHash read from eval/m0/stm32/f1/build/harvest/plan.json (F1 core pack flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103c8/blynk/0.6.1/5509950b/pack.tar.br",
+        "bytes": 56006,
+        "sha256": "cdce7bb9eaf8e349665ea4b537f324eacadc60a0b93b1cc3059e3a5fe9a89c67",
+        "flagsHash": "5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377",
+        "version": "0.6.1",
+        "sourceSha256": "cd473e2585c816466fb5ed04814a231a0d47a76b1d9680b9eea3539a057690b5"
+      }
     },
     {
       "rank": 68,

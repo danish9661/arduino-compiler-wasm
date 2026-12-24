@@ -4,7 +4,7 @@
   "family": "avr",
   "board": "leonardo",
   "count": 100,
-  "generatedAt": "2026-11-28T08:36:35.029Z",
+  "generatedAt": "2026-12-23T13:50:07.500Z",
   "source": "data/top-100-libraries.json (canonical names/order); pack100-avr real GCC-built packs in eval/pack100/packs; verified with main packs/pack-format.mjs + packs/verify.mjs. No upstream source edited; no runtime/browser/L2/ready claim.",
   "canonicalManifest": "data/top-100-libraries.json",
   "fqbnRegistry": "data/fqbns.json",
@@ -16,8 +16,8 @@
     "not-applicable-to-family"
   ],
   "counts": {
-    "packed": 81,
-    "installable-not-packed": 10,
+    "packed": 82,
+    "installable-not-packed": 9,
     "not-applicable-to-family": 9
   },
   "note": "Evaluation manifest only. packed rows are backed by real verified pack files; no runtime/browser/L2/ready claim. Not-applicable is an honest status, not a missing row.",
@@ -1650,9 +1650,23 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "installed Blynk@1.4.0 but no canary header compiled for arduino:avr:leonardo with the core pack flags (Blynk.h): /home/danish1075/Pictures/wasm-worktrees/pack100-avr/scratch/pack100/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" | Error during build: exit status 1 | Blynk        1.4.0   /home/danish1075/Pictures/wasm-worktrees/pack100-avr/scratch/pack100/user/libraries/Blynk | Used platform Version",
+      "status": "packed",
+      "pack": {
+        "path": "eval/pack100/packs/arduino-avr-leonardo/Blynk@0.6.1@avr@5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284/pack.tar.br",
+        "repoPath": "eval/pack100/packs/arduino-avr-leonardo/Blynk@0.6.1@avr@5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284/pack.tar.br",
+        "sha256": "a3376f4b2eaf9bf0c9c19b3f7c0061a1fc9c3c755d0c503319c78aeed25e3e06",
+        "bytes": 71706,
+        "version": "0.6.1",
+        "flagsHash": "5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284",
+        "verified": true,
+        "fqbn": "arduino:avr:leonardo",
+        "coreVersion": "1.8.8",
+        "sourceSha256": "13cc9bd5fa4bbf6c36a39fb252102c7e15de6d94950e87cfd7a9bda52afdc45e",
+        "sourceFileCount": 96,
+        "objectCount": 4,
+        "canaryHeader": "Blynk.h"
+      },
+      "reason": "real GCC canary pack built from arduino-cli installed Blynk@0.6.1 (unmodified upstream source) (header Blynk.h, 4 objects); no upstream source edited",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Blynk",
@@ -1662,7 +1676,7 @@
         ],
         "category": "Communication"
       },
-      "version": "1.4.0"
+      "version": "0.6.1"
     },
     {
       "rank": 68,

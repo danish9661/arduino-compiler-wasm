@@ -5,11 +5,11 @@
   "coreFlagsHash": "eb63ca2bdd196a55097f70878955bba973a15a410520b2401690d58369452713",
   "note": "Evaluation only. Every hash/byte count below is recomputed from a real pack file; no fabricated hashes; no L2/ready claim.",
   "counts": {
-    "packed": 68,
-    "installable-not-packed": 15,
+    "packed": 69,
+    "installable-not-packed": 14,
     "not-applicable-to-family": 17
   },
-  "packedBytes": 46605668,
+  "packedBytes": 46692555,
   "rows": [
     {
       "rank": 1,
@@ -806,14 +806,14 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "reason": "installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32h2 (Blynk.h, BlynkApiArduino.h, BlynkApiMbed.h, BlynkApiParticle.h, BlynkEdgentNCP.h, BlynkMultiClient.h, BlynkSimpleArduinoNanoBLE.h, BlynkSimpleBLEPeripheral.h):     4 | #include <BLEPeripheral.h> |       |          ^~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1",
-      "version": null,
-      "bytes": null,
-      "sha256": null,
-      "flagsHash": null,
-      "sourceSha256": null,
-      "repoPath": null
+      "status": "packed",
+      "reason": "real arduino-cli GCC canary pack built from unmodified Blynk@0.6.1 for esp32:esp32:esp32h2",
+      "version": "0.6.1",
+      "bytes": 86887,
+      "sha256": "0691a22e2bf0bd9a2f791f50b8e0f27da3b985d18d554614eb200d0d268781eb",
+      "flagsHash": "eb63ca2bdd196a55097f70878955bba973a15a410520b2401690d58369452713",
+      "sourceSha256": "2a307164fe20af8671b2ada9517ffa3b37ecf29899c639c3d6079f6a0f5a751b",
+      "repoPath": "dist/packs/libs/esp32/esp32-esp32-esp32h2/Blynk/0.6.1/eb63ca2bdd19/pack.tar.br"
     },
     {
       "rank": 68,
@@ -1262,11 +1262,6 @@
       "rank": 63,
       "name": "ESPAsyncWebServer",
       "reason": "installed ESPAsyncWebServer@3.1.0 but no canary header compiled for esp32:esp32:esp32h2 (AsyncEventSource.h, AsyncJson.h, AsyncWebSocket.h, AsyncWebSynchronization.h, ESPAsyncWebServer.h, StringArray.h, WebAuthentication.h, WebHandlerImpl.h):   Not used: /home/danish1075/Arduino/libraries/WiFiNINA |   Not used: /home/danish1075/Pictures/wasm-compiler/scratch/libraries/WiFiNINA_-_Adafruit_Fork |   Not used: /home/danish1075/Arduino/libraries/WiFi | Error during build: exit status 1"
-    },
-    {
-      "rank": 67,
-      "name": "Blynk",
-      "reason": "installed Blynk@1.4.0 but no canary header compiled for esp32:esp32:esp32h2 (Blynk.h, BlynkApiArduino.h, BlynkApiMbed.h, BlynkApiParticle.h, BlynkEdgentNCP.h, BlynkMultiClient.h, BlynkSimpleArduinoNanoBLE.h, BlynkSimpleBLEPeripheral.h):     4 | #include <BLEPeripheral.h> |       |          ^~~~~~~~~~~~~~~~~ | compilation terminated. | Error during build: exit status 1"
     },
     {
       "rank": 78,

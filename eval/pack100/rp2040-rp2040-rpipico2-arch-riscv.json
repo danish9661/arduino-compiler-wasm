@@ -2,14 +2,14 @@
   "schema": 1,
   "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
   "slug": "rp2040-rp2040-rpipico2-arch-riscv",
-  "generatedAt": "2026-12-20T15:08:22.119Z",
+  "generatedAt": "2026-12-23T13:36:39.744Z",
   "banner": "FILESystem/ABI EVIDENCE ONLY — no browser run, no serial trace, no L2, no ready claim",
   "coreFlagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
   "corePack": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2-arch-riscv/4eb5501e/pack.tar.br",
   "noCorePackReason": null,
   "counts": {
-    "packed": 64,
-    "installable-not-packed": 12,
+    "packed": 65,
+    "installable-not-packed": 11,
     "not-applicable-to-family": 24
   },
   "rowCount": 100,
@@ -471,6 +471,18 @@
       "canaryOk": true
     },
     {
+      "rank": 67,
+      "name": "Blynk",
+      "version": "0.6.1",
+      "bytes": 118852,
+      "sha256": "d322fb1f0e801fd58ec692ee04e1a83e3eb128b61caed372f6fc1cac338d648e",
+      "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
+      "sourceSha256": "1bb8ff84bef0e83c5fe4999c283afebd445513a28392f8fc4b830c16e8ec38ed",
+      "path": "dist/pack100/rp2040-rp2040-rpipico2-arch-riscv/Blynk/0.6.1/4eb5501e/pack.tar.br",
+      "objectCount": 4,
+      "canaryOk": true
+    },
+    {
       "rank": 68,
       "name": "Adafruit MQTT Library",
       "version": "3.0.0",
@@ -825,11 +837,6 @@
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: WebSockets.h, WebSockets4WebServer.h, WebSocketsClient.h, WebSocketsNetworkClient.h, WebSocketsNetworkClientSecure.h, WebSocketsServer.h, WebSocketsVersion.h, SocketIOclient.h): /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/wl_definitions.h:54:20: error: 'WL_NO_SHIELD' conflicts with a previous declaration"
     },
     {
-      "rank": 67,
-      "name": "Blynk",
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: Blynk.h, Adapters/BlynkArduinoClient.h, Adapters/BlynkArduinoGSM.h, Adapters/BlynkArduinoNB.h, Adapters/BlynkBLEPeripheralSerial.h, Adapters/BlynkCC3000.h, Adapters/BlynkEthernet.h, Adapters/BlynkGsmClient.h, Adapters/BlynkParticle.h, Adapters/BlynkParticleBearSSL.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
-    },
-    {
       "rank": 79,
       "name": "lvgl",
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: lvgl.h, lvgl_private.h, lvgl_public.h, core/lv_global.h, core/lv_group.h, core/lv_group_private.h, core/lv_obj.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory"
@@ -845,6 +852,6 @@
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: Encoder.h, utility/direct_pin_read.h, utility/interrupt_config.h, utility/interrupt_pins.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\""
     }
   ],
-  "totalPackedBytes": 17267195,
+  "totalPackedBytes": 17386047,
   "cliVersion": "arduino-cli  Version: 1.5.1 Commit: 01f3d4f2b Date: 2026-06-05T10:22:17Z"
 }

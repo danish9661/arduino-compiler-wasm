@@ -12,15 +12,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import {
   PACK_SCHEMA, sha256, canonicalJSON, planBytes, serializePack,
   fileHashes, verifyPackBuffer, deserializePack,
 } from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
 
 const MAIN = '/home/danish1075/Pictures/wasm-compiler';
-const WT = '/home/danish1075/Pictures/wasm-worktrees/pack100-avr';
+const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CLI = '/home/danish1075/bin/arduino-cli';
 const CFG = path.join(WT, 'scratch/pack100/arduino-cli.yaml');
+fs.mkdirSync(path.dirname(CFG), { recursive: true });
+if (!fs.existsSync(CFG)) {
+  fs.writeFileSync(CFG, `directories:\n  data: /home/danish1075/.arduino15\n  user: ${path.join(WT, 'scratch/pack100/user')}\n`);
+}
 const CORE = '/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8';
 const GCCH = '/home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7';
 const AVR_READELF = path.join(GCCH, 'bin/avr-readelf');
@@ -34,6 +39,16 @@ const STATE_FILE = path.join(WT, 'scratch/pack100/state.json');
 const REPORTS = path.join(WT, 'eval/pack100');
 const DOCS = path.join(WT, 'docs');
 const BUNDLED = new Set(['EEPROM', 'HID', 'SoftwareSerial', 'SPI', 'Wire']);
+// Exact-name Library Manager release fallback for API drift. Source stays
+// byte-for-byte unmodified; only the pinned release changes.
+const FALLBACK_VERSIONS = { Blynk: ['0.6.1'] };
+function candidateVersions(name, primary) {
+  const out = [];
+  for (const v of [primary, ...(FALLBACK_VERSIONS[name] || [])]) {
+    if (v && !out.includes(String(v))) out.push(String(v));
+  }
+  return out;
+}
 
 const SLUGS = [
   'arduino-avr-uno',
@@ -189,6 +204,21 @@ if (!slugs.length) throw new Error(`--board ${args.board} matched no AVR slug`);
 
 const state = fs.existsSync(STATE_FILE) ? readJson(STATE_FILE) : { rows: {} };
 const saveState = () => writeJson(STATE_FILE, state);
+// Seed resumable state from the current canonical manifests so an incremental
+// retry never re-runs or overwrites already-recorded packed/failure rows.
+for (const slug of SLUGS) {
+  const mfPath = path.join(MAIN, `data/fqbns/${slug}/libraries.json`);
+  if (!fs.existsSync(mfPath)) continue;
+  for (const r of readJson(mfPath).rows) {
+    if (r.status === 'not-applicable-to-family') continue;
+    const key = `${slug}::${r.name}`;
+    if (!state.rows[key]) {
+      state.rows[key] = { rank: r.rank, name: r.name, status: r.status, reason: r.reason,
+        ...(r.pack ? { pack: r.pack } : {}) };
+    }
+  }
+}
+saveState();
 // Transient download failures must not become permanent named reasons.
 if (args.retryMissing) {
   let cleared = 0;
@@ -272,76 +302,93 @@ for (const slug of slugs) {
     attempted++;
 
     const pinned = BUNDLED.has(name) ? null : (cRow.indexVersion || src.version || null);
-    let libDir, version, candidates, sourceLabel, bundled = false;
-    if (BUNDLED.has(name)) {
-      libDir = path.join(CORE, 'libraries', name);
-      version = properties(libDir).version || '1.8.8';
-      candidates = [`${name}.h`];
-      sourceLabel = `bundled arduino:avr@1.8.8 library ${name}@${version}`;
-      bundled = true;
-    } else {
-      const lib = libs.get(name);
-      if (!lib) {
-        const reason = pinned
-          ? `arduino-cli did not install ${name}@${pinned} into worktree scratch; no source available, no pack fabricated`
-          : `no exact Library Manager entry named "${name}"; no source was invented or substituted under a different name`;
-        state.rows[key] = { rank, name, status: 'installable-not-packed', reason, version: pinned || null };
-        saveState();
-        console.log(`${String(rank).padStart(3)} ${name.padEnd(36)} FAIL: ${reason.slice(0, 90)}`);
-        continue;
-      }
-      libDir = lib.install_dir;
-      version = properties(libDir).version || lib.version || pinned || '0.0.0';
-      candidates = (lib.provides_includes || []).filter((h) => /\.h(pp|xx)?$/i.test(h));
-      // Library Manager `includes` is sometimes wrong (e.g. TM1637 declares
-      // TM1637.h but ships TM1637Display.h). Discover real headers verbatim.
-      const src0 = fs.existsSync(path.join(libDir, 'src')) ? path.join(libDir, 'src') : libDir;
-      const discovered = new Set();
-      const scan = (d) => {
-        for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-          const p = path.join(d, e.name);
-          if (e.isDirectory()) scan(p);
-          else if (e.isFile() && /\.h(pp|xx)?$/i.test(e.name)) discovered.add(e.name);
-        }
-      };
-      scan(src0);
-      // Prefer headers whose name resembles the library, then the rest.
-      const ranked = [...discovered].sort((a, b) => {
-        const sa = slugify(name).replace(/_/g, '').toLowerCase();
-        const score = (h) => h.toLowerCase().includes(sa) ? 0 : 1;
-        return score(a) - score(b) || a.localeCompare(b);
-      });
-      candidates = [...new Set([...candidates, ...ranked])];
-      if (!candidates.length) candidates = [name.replace(/[^A-Za-z0-9]/g, '') + '.h'];
-      sourceLabel = `arduino-cli installed ${name}@${version} (unmodified upstream source)`;
-    }
-
+    const versions = BUNDLED.has(name) ? [null] : candidateVersions(name, pinned);
+    let libDir = null, version = null, candidates = [], sourceLabel = '', bundled = false;
+    let builtAttempt = null, lastErr = '';
     const stem = slugify(name);
     const sketchDir = path.join(SKETCHES, slug, stem);
     const buildDir = path.join(WORK, slug, stem);
-    let builtAttempt = null, lastErr = '';
-    for (let hi = 0; hi < Math.min(candidates.length, 6); hi++) {
-      const header = candidates[hi];
-      let sketch;
-      if (bundled) {
-        const probe = path.join(MAIN, `eval/m0/avr/probe-libs/${name}/${name}.ino`);
-        fs.mkdirSync(sketchDir, { recursive: true });
-        sketch = path.join(sketchDir, `${name}.ino`);
-        fs.writeFileSync(sketch, fs.existsSync(probe) ? fs.readFileSync(probe) : `#include <${header}>\nvoid setup() {}\nvoid loop() {}\n`);
+    if (!BUNDLED.has(name) && !versions.length) {
+      const reason = `no exact Library Manager entry named "${name}"; no source was invented or substituted under a different name`;
+      state.rows[key] = { rank, name, status: 'installable-not-packed', reason, version: null };
+      saveState();
+      console.log(`${String(rank).padStart(3)} ${name.padEnd(36)} FAIL: ${reason.slice(0, 90)}`);
+      continue;
+    }
+    for (const candVer of versions) {
+      if (BUNDLED.has(name)) {
+        libDir = path.join(CORE, 'libraries', name);
+        version = properties(libDir).version || '1.8.8';
+        candidates = [`${name}.h`];
+        sourceLabel = `bundled arduino:avr@1.8.8 library ${name}@${version}`;
+        bundled = true;
       } else {
-        sketch = makeCanary(sketchDir, stem, header);
-        // Some libraries (e.g. ArduinoOTA) need their declared dependency's
-        // header first. Prepend it in the CANARY only; the pack's flagsHash and
-        // ABI flags stay exactly as harvested from the core pack.
-        const deps = (properties(libDir).depends || '').split(',').map((s) => s.trim()).filter(Boolean);
-        if (deps.length) {
-          const extra = deps.slice(0, 3).map((d) => `#include <${d.replace(/[^A-Za-z0-9]/g, '')}.h>`).join('\n');
-          fs.writeFileSync(sketch, `${extra}\n${fs.readFileSync(sketch, 'utf8')}`);
+        let lib = libs.get(name);
+        const curVer = lib ? (properties(lib.install_dir).version || lib.version || '') : '';
+        if (!lib || normVer(curVer) !== normVer(candVer)) {
+          let ins = null;
+          for (let attempt = 0; attempt < 4; attempt++) {
+            ins = exec(['lib', 'install', `${name}@${candVer}`]);
+            if (ins.status === 0) break;
+            exec(['lib', 'index']);
+          }
+          if (!ins || ins.status !== 0) { lastErr = ins ? tailErr(ins, 4) : 'install failed'; continue; }
+          libs = installedLibs();
+          lib = libs.get(name);
         }
+        if (!lib || !lib.install_dir || !fs.existsSync(lib.install_dir)) {
+          lastErr = `arduino-cli did not install ${name}@${candVer} into worktree scratch; no source available, no pack fabricated`;
+          continue;
+        }
+        libDir = lib.install_dir;
+        version = properties(libDir).version || lib.version || candVer || '0.0.0';
+        if (normVer(version) !== normVer(candVer)) {
+          lastErr = `requested ${name}@${candVer} but installed source reports version ${version}`;
+          continue;
+        }
+        candidates = (lib.provides_includes || []).filter((h) => /\.h(pp|xx)?$/i.test(h));
+        const src0 = fs.existsSync(path.join(libDir, 'src')) ? path.join(libDir, 'src') : libDir;
+        const discovered = new Set();
+        const scan = (d) => {
+          for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+            const p = path.join(d, e.name);
+            if (e.isDirectory()) scan(p);
+            else if (e.isFile() && /\.h(pp|xx)?$/i.test(e.name)) discovered.add(e.name);
+          }
+        };
+        scan(src0);
+        const ranked = [...discovered].sort((a, b) => {
+          const sa = slugify(name).replace(/_/g, '').toLowerCase();
+          const score = (h) => h.toLowerCase().includes(sa) ? 0 : 1;
+          return score(a) - score(b) || a.localeCompare(b);
+        });
+        candidates = [...new Set([...candidates, ...ranked])];
+        if (!candidates.length) candidates = [name.replace(/[^A-Za-z0-9]/g, '') + '.h'];
+        sourceLabel = `arduino-cli installed ${name}@${version} (unmodified upstream source)`;
+        bundled = false;
       }
-      const res = compileSketch(fqbn, sketch, path.join(buildDir, `gcc${hi}`), core.props);
-      if (res.ok) { builtAttempt = { buildDir: path.join(buildDir, `gcc${hi}`), sketch, header }; break; }
-      lastErr = res.err;
+
+      for (let hi = 0; hi < Math.min(candidates.length, 6); hi++) {
+        const header = candidates[hi];
+        let sketch;
+        if (bundled) {
+          const probe = path.join(MAIN, `eval/m0/avr/probe-libs/${name}/${name}.ino`);
+          fs.mkdirSync(sketchDir, { recursive: true });
+          sketch = path.join(sketchDir, `${name}.ino`);
+          fs.writeFileSync(sketch, fs.existsSync(probe) ? fs.readFileSync(probe) : `#include <${header}>\nvoid setup() {}\nvoid loop() {}\n`);
+        } else {
+          sketch = makeCanary(sketchDir, stem, header);
+          const deps = (properties(libDir).depends || '').split(',').map((s) => s.trim()).filter(Boolean);
+          if (deps.length) {
+            const extra = deps.slice(0, 3).map((d) => `#include <${d.replace(/[^A-Za-z0-9]/g, '')}.h>`).join('\n');
+            fs.writeFileSync(sketch, `${extra}\n${fs.readFileSync(sketch, 'utf8')}`);
+          }
+        }
+        const res = compileSketch(fqbn, sketch, path.join(buildDir, `gcc${hi}`), core.props);
+        if (res.ok) { builtAttempt = { buildDir: path.join(buildDir, `gcc${hi}`), sketch, header }; break; }
+        lastErr = res.err;
+      }
+      if (builtAttempt) break;
     }
 
     if (!builtAttempt) {
@@ -457,7 +504,7 @@ for (const slug of SLUGS) {
     const packKey = `${stem}@${r.pack.version}@avr@${r.pack.flagsHash}`;
     const dst = path.join(PACKS, slug, packKey, 'pack.tar.br');
     fs.mkdirSync(path.dirname(dst), { recursive: true });
-    fs.copyFileSync(srcPack, dst);
+    if (path.resolve(srcPack) !== path.resolve(dst)) fs.copyFileSync(srcPack, dst);
     if (sha256File(dst) !== r.pack.sha256) throw new Error(`copied pack hash mismatch: ${r.name}`);
     state.rows[key] = { ...r, pack: { ...r.pack, path: dst, repoPath: repoPath(dst) } };
     copied++;
@@ -483,7 +530,7 @@ for (const slug of SLUGS) {
     if (applied) {
       row.status = applied.status;
       row.reason = applied.reason;
-      if (applied.pack) row.pack = applied.pack;
+      if (applied.pack) row.pack = { ...applied.pack, path: applied.pack.repoPath || applied.pack.path };
       else row.pack = null;
       if (applied.version !== undefined) row.version = applied.version;
     }
@@ -531,9 +578,25 @@ for (const slug of SLUGS) {
   docsRows.push({ slug, fqbn: base.fqbn, flagsHash: base.coreFlagsHash, counts, totalBytes, failures });
 }
 
+const mergedRegistry = registry.fqbns.map((e) => registryEntries.find((x) => x.slug === e.slug) || e);
+let globalPacked = 0;
+for (const e of mergedRegistry) {
+  const mp = path.join(WT, e.libraryManifest);
+  if (!fs.existsSync(mp)) continue;
+  globalPacked += readJson(mp).rows.filter((r) => r.status === 'packed').length;
+}
 writeJson(path.join(WT, 'data/fqbns.json'), {
-  ...registry, generatedAt: new Date().toISOString(), totalPackedRows: grandPacked, fqbns: registryEntries,
+  ...registry, generatedAt: new Date().toISOString(), totalPackedRows: globalPacked, fqbns: mergedRegistry,
 });
+// Reports record the provenance source shas, including data/fqbns.json, so
+// refresh that hash and rewrite the reports after the registry is final.
+sourceShas['data/fqbns.json'] = sha256File(path.join(WT, 'data/fqbns.json'));
+for (const slug of SLUGS) {
+  const rp = path.join(REPORTS, `${slug}.json`);
+  const rep = readJson(rp);
+  rep.sourceShas = sourceShas;
+  writeJson(rp, rep);
+}
 
 const md = [];
 md.push('# pack100-avr — real library packs for all four AVR FQBNs');

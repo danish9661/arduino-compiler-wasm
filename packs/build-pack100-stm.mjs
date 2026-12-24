@@ -565,6 +565,14 @@ function pinCandidates(name, rowVersion, spec, pins, indexInfo, versionSets) {
     add(p.any);
   }
   if (indexInfo?.version) add(indexInfo.version);
+  // Exact-name Library Manager release fallbacks for API drift. Source stays
+  // byte-for-byte unmodified; only the pinned release changes.
+  //   Blynk 1.4.0 requires private template defines; 0.6.1 builds with the
+  //   generic Arduino Client API.
+  //   ArduinoOTA >=1.0.9 uses STM32 HAL flash enums absent from newer STM32
+  //   core families; the official 1.0.8 release avoids them.
+  const FALLBACK_VERSIONS = { Blynk: ['0.6.1'], ArduinoOTA: ['1.0.8'] };
+  for (const v of FALLBACK_VERSIONS[name] || []) add(v);
   return out;
 }
 
@@ -651,14 +659,19 @@ function installedDir(name) {
 
 export function candidateHeaders(dir, name) {
   const out = [];
-  for (const h of HEADER_HINTS[name] || []) out.push(h);
+  // Respect the library's declared public header first.
+  const declared = String(props(path.join(dir, 'library.properties')).includes || '')
+    .split(',').map((h) => h.trim()).filter((h) => /\.h(pp|xx)?$/i.test(h));
+  for (const h of [...declared, ...(HEADER_HINTS[name] || [])]) if (!out.includes(h)) out.push(h);
   const base = norm(name);
   const tokens = name.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t && !['library', 'arduino', 'by', 'the'].includes(t));
   const headers = walk(dir, ['.h', '.hpp', '.hh', '.hxx'])
-    .map((f) => path.relative(dir, f).split(path.sep).join('/'));
+    .map((f) => path.relative(dir, f).split(path.sep).join('/'))
+    // Platform-only fold-outs are not Arduino public headers.
+    .filter((h) => !/^(linux|extras|examples|tests?|scripts|docs)\//i.test(h));
   // Prefer shallow headers whose file name contains the library-name tokens.
   const scored = headers.map((h) => {
-    const bn = norm(path.basename(h));
+    const bn = norm(path.basename(h).replace(/\.[^.]+$/, ''));
     const hits = tokens.filter((t) => bn.includes(t)).length;
     return {
       h, depth: h.split('/').length,

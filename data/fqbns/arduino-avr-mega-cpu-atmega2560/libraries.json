@@ -4,7 +4,7 @@
   "family": "avr",
   "board": "mega (ATmega2560)",
   "count": 100,
-  "generatedAt": "2026-11-28T08:36:35.028Z",
+  "generatedAt": "2026-12-23T13:50:07.498Z",
   "source": "data/top-100-libraries.json (canonical names/order); pack100-avr real GCC-built packs in eval/pack100/packs; verified with main packs/pack-format.mjs + packs/verify.mjs. No upstream source edited; no runtime/browser/L2/ready claim.",
   "canonicalManifest": "data/top-100-libraries.json",
   "fqbnRegistry": "data/fqbns.json",
@@ -16,8 +16,8 @@
     "not-applicable-to-family"
   ],
   "counts": {
-    "packed": 82,
-    "installable-not-packed": 9,
+    "packed": 83,
+    "installable-not-packed": 8,
     "not-applicable-to-family": 9
   },
   "note": "Evaluation manifest only. packed rows are backed by real verified pack files; no runtime/browser/L2/ready claim. Not-applicable is an honest status, not a missing row.",
@@ -1666,9 +1666,23 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "installed Blynk@1.4.0 but no canary header compiled for arduino:avr:mega:cpu=atmega2560 with the core pack flags (Blynk.h): /home/danish1075/Pictures/wasm-worktrees/pack100-avr/scratch/pack100/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\" | Error during build: exit status 1 | Blynk        1.4.0   /home/danish1075/Pictures/wasm-worktrees/pack100-avr/scratch/pack100/user/libraries/Blynk | Used platform Version",
+      "status": "packed",
+      "pack": {
+        "path": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Blynk@0.6.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "repoPath": "eval/pack100/packs/arduino-avr-mega-cpu-atmega2560/Blynk@0.6.1@avr@1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110/pack.tar.br",
+        "sha256": "53cc64dd37831e2d8eed513f6f47ae6188896468737570eab577a4cdad3db3c5",
+        "bytes": 72896,
+        "version": "0.6.1",
+        "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
+        "verified": true,
+        "fqbn": "arduino:avr:mega:cpu=atmega2560",
+        "coreVersion": "1.8.8",
+        "sourceSha256": "13cc9bd5fa4bbf6c36a39fb252102c7e15de6d94950e87cfd7a9bda52afdc45e",
+        "sourceFileCount": 96,
+        "objectCount": 4,
+        "canaryHeader": "Blynk.h"
+      },
+      "reason": "real GCC canary pack built from arduino-cli installed Blynk@0.6.1 (unmodified upstream source) (header Blynk.h, 4 objects); no upstream source edited",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Blynk",
@@ -1678,7 +1692,7 @@
         ],
         "category": "Communication"
       },
-      "version": "1.4.0"
+      "version": "0.6.1"
     },
     {
       "rank": 68,

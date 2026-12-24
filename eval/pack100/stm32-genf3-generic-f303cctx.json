@@ -6,14 +6,14 @@
   "coreVersion": "2.12.0",
   "flagsHash": "046abb32b9e8169f49397fb1e1c392b51849c04c5924b931de56a66c96aab1da",
   "flagsSource": "GENERIC_F303CCTX core pack plan.json (flagsHash)",
-  "generatedAt": "2026-12-20T15:06:24.102Z",
+  "generatedAt": "2026-12-23T13:39:17.922Z",
   "claim": "No L2/ready claim. Filesystem/ABI evidence only.",
   "counts": {
-    "packed": 72,
-    "installable-not-packed": 28,
+    "packed": 73,
+    "installable-not-packed": 27,
     "not-applicable-to-family": 0
   },
-  "packedBytes": 8805609,
+  "packedBytes": 8861582,
   "packedNames": [
     "EEPROM",
     "SoftwareSerial",
@@ -60,6 +60,7 @@
     "ArduinoBearSSL",
     "WebSockets",
     "ThingSpeak",
+    "Blynk",
     "Adafruit MQTT Library",
     "Adafruit FONA Library",
     "Adafruit GPS Library",
@@ -97,7 +98,6 @@
     {
       "rank": 10,
       "name": "FastLED",
-      "version": "3.9.0",
       "reason": "Installed/pinned library exists but no real pack: all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
@@ -194,11 +194,6 @@
       "rank": 65,
       "name": "AsyncMqttClient",
       "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header DisconnectReasons.hpp: etches/stm32-genf3-generic-f303cctx/asyncmqttclient/asyncmqttclient.ino:3:10: fatal error: DisconnectReasons.hpp: No such file or directory\n    3 | #include <DisconnectReasons.hpp>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-    },
-    {
-      "rank": 67,
-      "name": "Blynk",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: s/wasm-compiler/scratch/sketches/stm32-genf3-generic-f303cctx/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
     },
     {
       "rank": 73,
@@ -355,13 +350,8 @@
       "rank": 10,
       "name": "FastLED",
       "status": "installable-not-packed",
-      "version": "3.9.0",
-      "sourceKind": "arduino-cli@3.9.0",
       "reason": "Installed/pinned library exists but no real pack: all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "failure": {
-        "stage": "pack100-stm",
-        "message": "all versions/header candidates failed (3.10.10, 3.9.0): arduino-cli compile failed for header FastLED.h: scratch/libraries/FastLED/src/platforms/avr/clockless_trinket.h:6:10: fatal error: avr/interrupt.h: No such file or directory\n    6 | #include <avr/interrupt.h> // for cli/se definitions\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n"
-      }
+      "pack": null
     },
     {
       "rank": 11,
@@ -451,25 +441,15 @@
       "rank": 17,
       "name": "ArduinoJson",
       "status": "packed",
-      "version": "7.4.3",
-      "sourceKind": "arduino-cli@7.4.3",
-      "sourceSha256": "cd8d2f7e4f06eb7e215beecb0de5326a82d047a994e84246572ad73ddc52746f",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "ArduinoJson-7.4.3.zip",
+      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX; flagsHash read from GENERIC_F303CCTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf3-generic-f303cctx/arduinojson/7.4.3/046abb32/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf3-generic-f303cctx/arduinojson/7.4.3/046abb32/pack.tar.br",
-        "sha256": "79f3d40b7689aceec67263467bca0aa521737e2dc3deff59dab917182f684cf7",
         "bytes": 52589,
-        "version": "7.4.3",
+        "sha256": "79f3d40b7689aceec67263467bca0aa521737e2dc3deff59dab917182f684cf7",
         "flagsHash": "046abb32b9e8169f49397fb1e1c392b51849c04c5924b931de56a66c96aab1da",
-        "objects": 0,
-        "headers": 141,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 141 verbatim header(s); installed arduino-cli@7.4.3, compiled by arduino-cli for STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX; flagsHash read from GENERIC_F303CCTX core pack plan.json (flagsHash)."
+        "version": "7.4.3",
+        "sourceSha256": "3c8464f784e8ca911ee83d10b8051fbd19ac005a98c21baaff4a772e07da60f7"
+      }
     },
     {
       "rank": 18,
@@ -1027,9 +1007,16 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: s/wasm-compiler/scratch/sketches/stm32-genf3-generic-f303cctx/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
-      "pack": null
+      "status": "packed",
+      "reason": "Real library pack: 4 GCC object(s), 96 verbatim header(s); installed arduino-cli@0.6.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX; flagsHash read from GENERIC_F303CCTX core pack plan.json (flagsHash).",
+      "pack": {
+        "repoPath": "dist/packs100/stm32/stm32-genf3-generic-f303cctx/blynk/0.6.1/046abb32/pack.tar.br",
+        "bytes": 55973,
+        "sha256": "d0ed279f064061662bb2031340c421a237fbfbd5ebbf5a6d3f1d73138b5cedd3",
+        "flagsHash": "046abb32b9e8169f49397fb1e1c392b51849c04c5924b931de56a66c96aab1da",
+        "version": "0.6.1",
+        "sourceSha256": "0a9b7767fabc2d6cecaecaa2202a27ce46c3502c4393c95dc423e78c52b275d7"
+      }
     },
     {
       "rank": 68,
@@ -1301,25 +1288,15 @@
       "rank": 90,
       "name": "Streaming",
       "status": "packed",
-      "version": "6.3.0",
-      "sourceKind": "arduino-cli@6.3.0",
-      "sourceSha256": "d7d19a0dd38a196b0c33fb7f8e183baa19b19c60971f174229e1874268139913",
-      "sourceHashKind": "arduino-cli-downloaded-zip",
-      "sourceArtifact": "Streaming-6.3.0.zip",
+      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX; flagsHash read from GENERIC_F303CCTX core pack plan.json (flagsHash).",
       "pack": {
-        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf3-generic-f303cctx/streaming/6.3.0/046abb32/pack.tar.br",
         "repoPath": "dist/packs100/stm32/stm32-genf3-generic-f303cctx/streaming/6.3.0/046abb32/pack.tar.br",
-        "sha256": "a701c42e03ddfac157be36fa6206cfb9182e6f2c5fdd73052eabfd07e490ec05",
         "bytes": 12139,
-        "version": "6.3.0",
+        "sha256": "a701c42e03ddfac157be36fa6206cfb9182e6f2c5fdd73052eabfd07e490ec05",
         "flagsHash": "046abb32b9e8169f49397fb1e1c392b51849c04c5924b931de56a66c96aab1da",
-        "objects": 0,
-        "headers": 1,
-        "verified": true,
-        "fqbn": "STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX",
-        "coreVersion": "2.12.0"
-      },
-      "reason": "Real library pack: 0 GCC object(s), 1 verbatim header(s); installed arduino-cli@6.3.0, compiled by arduino-cli for STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX; flagsHash read from GENERIC_F303CCTX core pack plan.json (flagsHash)."
+        "version": "6.3.0",
+        "sourceSha256": "21b28ad581fbf34f2c96408694426341e5c25fc0074559c6668ba345c2ab9bf8"
+      }
     },
     {
       "rank": 91,

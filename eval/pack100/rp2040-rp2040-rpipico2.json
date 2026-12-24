@@ -2,15 +2,15 @@
   "schema": 1,
   "fqbn": "rp2040:rp2040:rpipico2",
   "slug": "rp2040-rp2040-rpipico2",
-  "generatedAt": "2026-12-09T13:47:19.272Z",
+  "generatedAt": "2026-12-23T13:24:08.045Z",
   "banner": "FILESystem/ABI EVIDENCE ONLY — no browser run, no serial trace, no L2, no ready claim",
   "coreFlagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
   "corePack": "dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico2/b29d7277/pack.tar.br",
   "noCorePackReason": null,
   "counts": {
     "packed": 68,
-    "installable-not-packed": 9,
-    "not-applicable-to-family": 23
+    "installable-not-packed": 8,
+    "not-applicable-to-family": 24
   },
   "rowCount": 100,
   "packedRows": [
@@ -423,18 +423,6 @@
       "canaryOk": true
     },
     {
-      "rank": 51,
-      "name": "WiFi",
-      "version": "1.2.7",
-      "bytes": 2158280,
-      "sha256": "c9d929976ebee4e27b362c58cf835f558fe49447aa725b06197bc5b610485c27",
-      "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
-      "sourceSha256": "5f47cffc1076c4e1cad3706ca9acfdfd801dc1726b2d749f6d66008d775e85cc",
-      "path": "dist/pack100/rp2040-rp2040-rpipico2/WiFi/1.2.7/b29d7277/pack.tar.br",
-      "objectCount": 11,
-      "canaryOk": true
-    },
-    {
       "rank": 52,
       "name": "Ethernet",
       "version": "2.0.2",
@@ -516,6 +504,18 @@
       "sourceSha256": "9704c16a74d91a24ce3da8ad7ec72b85788727d6bce57dba5ef7de5461258b4e",
       "path": "dist/pack100/rp2040-rp2040-rpipico2/ThingSpeak/2.1.1/b29d7277/pack.tar.br",
       "objectCount": 1,
+      "canaryOk": true
+    },
+    {
+      "rank": 67,
+      "name": "Blynk",
+      "version": "0.6.1",
+      "bytes": 113543,
+      "sha256": "d32d163ed60fe12fb0842e5c9237bce42469741b403f8342f5f728acc3f13bd3",
+      "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
+      "sourceSha256": "1bb8ff84bef0e83c5fe4999c283afebd445513a28392f8fc4b830c16e8ec38ed",
+      "path": "dist/pack100/rp2040-rp2040-rpipico2/Blynk/0.6.1/b29d7277/pack.tar.br",
+      "objectCount": 4,
       "canaryOk": true
     },
     {
@@ -858,11 +858,6 @@
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2 with the board's real flags (headers tried: ArduinoBLE.h, BLEAdvertisingData.h, BLECharacteristic.h, BLEDescriptor.h): collect2: error: ld returned 1 exit status"
     },
     {
-      "rank": 67,
-      "name": "Blynk",
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2 with the board's real flags (headers tried: Blynk.h, Adapters/BlynkArduinoClient.h, Adapters/BlynkArduinoGSM.h, Adapters/BlynkArduinoNB.h, Adapters/BlynkBLEPeripheralSerial.h, Adapters/BlynkCC3000.h, Adapters/BlynkEthernet.h, Adapters/BlynkGsmClient.h, Adapters/BlynkParticle.h, Adapters/BlynkParticleBearSSL.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Blynk/src/Blynk/BlynkApi.h:39:6: error: #error \"Please specify your BLYNK_TEMPLATE_ID and BLYNK_TEMPLATE_NAME\""
-    },
-    {
       "rank": 79,
       "name": "lvgl",
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2 with the board's real flags (headers tried: lvgl.h, lvgl_private.h, lvgl_public.h, core/lv_global.h, core/lv_group.h, core/lv_group_private.h, core/lv_obj.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/lvgl/src/../include/lvgl/3d/../config/lv_conf_internal.h:147:18: fatal error: ../../../../lv_conf.h: No such file or directory"
@@ -878,6 +873,6 @@
       "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2 with the board's real flags (headers tried: Encoder.h, utility/direct_pin_read.h, utility/interrupt_config.h, utility/interrupt_pins.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Encoder/utility/interrupt_pins.h:390:2: error: #error \"Interrupts are unknown for this board, please add to this code\""
     }
   ],
-  "totalPackedBytes": 25892285,
+  "totalPackedBytes": 23847548,
   "cliVersion": "arduino-cli  Version: 1.5.1 Commit: 01f3d4f2b Date: 2026-06-05T10:22:17Z"
 }

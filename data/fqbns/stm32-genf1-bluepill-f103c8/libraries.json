@@ -4,7 +4,7 @@
   "family": "stm32",
   "board": "Blue Pill F103C8 (GenF1)",
   "count": 100,
-  "generatedAt": "2026-12-14T01:12:50.429Z",
+  "generatedAt": "2026-12-23T13:36:13.099Z",
   "source": "data/top-100-libraries.json canonical order; packed rows are real, offline-verified packs built in the pack100-stm worktree; failures keep named reasons.",
   "canonicalManifest": "data/top-100-libraries.json",
   "fqbnRegistry": "data/fqbns.json",
@@ -16,8 +16,8 @@
     "not-applicable-to-family"
   ],
   "counts": {
-    "packed": 66,
-    "installable-not-packed": 16,
+    "packed": 67,
+    "installable-not-packed": 15,
     "not-applicable-to-family": 18
   },
   "note": "Evaluation manifest only. No L2/ready claim. A packed row is backed by a real pack.tar.br with recomputed sha256/bytes and the FQBN flagsHash; it is not a browser download.",
@@ -1352,9 +1352,27 @@
     {
       "rank": 67,
       "name": "Blynk",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Installed/pinned library exists but no real pack: all header candidates failed: arduino-cli compile failed for header linux/BlynkSocket.h: es/wasm-compiler/scratch/sketches/stm32-genf1-bluepill-f103c8/blynk/blynk.ino:3:10: fatal error: linux/BlynkSocket.h: No such file or directory\n    3 | #include <linux/BlynkSocket.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\nError during build: exit status 1\n",
+      "status": "packed",
+      "pack": {
+        "path": "/home/danish1075/Pictures/wasm-compiler/dist/packs100/stm32/stm32-genf1-bluepill-f103c8/blynk/0.6.1/5509950b/pack.tar.br",
+        "repoPath": "dist/packs100/stm32/stm32-genf1-bluepill-f103c8/blynk/0.6.1/5509950b/pack.tar.br",
+        "sha256": "cdce7bb9eaf8e349665ea4b537f324eacadc60a0b93b1cc3059e3a5fe9a89c67",
+        "bytes": 56006,
+        "version": "0.6.1",
+        "flagsHash": "5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377",
+        "objects": 4,
+        "headers": 96,
+        "sourceSha256": "cd473e2585c816466fb5ed04814a231a0d47a76b1d9680b9eea3539a057690b5",
+        "sourceHashKind": "embedded-in-main-pack",
+        "sourceArtifact": "dist/packs100/stm32/stm32-genf1-bluepill-f103c8/blynk/0.6.1/5509950b/pack.tar.br :: meta.sourceHashes",
+        "sourceVersion": "0.6.1",
+        "sourceKind": "arduino-cli@0.6.1 (requested 0.6.1)",
+        "requestedVersion": "0.6.1",
+        "verified": true,
+        "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+        "coreVersion": "2.12.0"
+      },
+      "reason": "Real library pack: 4 GCC object(s), 96 verbatim header(s); installed arduino-cli@0.6.1, compiled by arduino-cli for STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8; flagsHash read from eval/m0/stm32/f1/build/harvest/plan.json (F1 core pack flagsHash).",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Blynk",
