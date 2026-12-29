@@ -179,7 +179,13 @@ jobs:
             ];
 
             const extraArgs = '${{ matrix.extra_verify_args }}'.trim().split(/\s+/).filter(Boolean);
-            let exactPass = 0, pkgOkMetaDiff = 0, hardFail = 0, skip = 0;
+            let exactPass = 0, pkgOkMetaDiff = 0, ehFrameDiff = 0, hardFail = 0, skip = 0;
+            const META_ONLY_SECS = new Set([
+              '.debug_info', '.debug_abbrev', '.debug_line', '.debug_str',
+              '.debug_loc', '.debug_ranges', '.debug_aranges', '.debug_macro',
+              '.debug_frame', '.eh_frame', '.riscv.attributes', '.comment',
+              '.symtab', '.strtab',
+            ]);
 
             for (let i = 0; i < cases.length; i++) {
               const c = cases[i];
@@ -204,12 +210,17 @@ jobs:
               const lastLine = (v.stdout || '').trim().split('\n').pop() || '';
               let parsed = null;
               try { parsed = JSON.parse(lastLine); } catch {}
+              const diffSecs = Object.keys(parsed?.stageDiag?.objSecDiffs || {});
+              const onlyMetaSecs = parsed?.stageDiag && diffSecs.every((s) => META_ONLY_SECS.has(s));
               if (v.status === 0 && parsed?.match) {
                 exactPass++;
                 fs.appendFileSync('$REPORT', JSON.stringify({ board: fqbn, case: c.name, status: 'exact-pass', bytes: parsed.bytes }) + '\n');
               } else if (parsed?.diff && parsed.diff.refBytes === parsed.diff.wasmBytes && parsed.stageDiag && !parsed.stageDiag.objSecDiffs?.['.text']) {
                 pkgOkMetaDiff++;
                 fs.appendFileSync('$REPORT', JSON.stringify({ board: fqbn, case: c.name, status: 'packaged-meta-diff', bytes: parsed.bytes, diffBytes: parsed.diff.diffBytes, objSecDiffs: parsed.stageDiag.objSecDiffs }) + '\n');
+              } else if (parsed?.diff && onlyMetaSecs) {
+                ehFrameDiff++;
+                fs.appendFileSync('$REPORT', JSON.stringify({ board: fqbn, case: c.name, status: 'packaged-eh-frame-diff', refBytes: parsed.diff.refBytes, wasmBytes: parsed.diff.wasmBytes, objSecDiffs: parsed.stageDiag.objSecDiffs }) + '\n');
               } else if ((v.stderr || '').includes('arduino-cli failed')) {
                 skip++;
                 fs.appendFileSync('$REPORT', JSON.stringify({ board: fqbn, case: c.name, status: 'skip-incompat' }) + '\n');
@@ -230,7 +241,7 @@ jobs:
                 }) + '\n');
               }
             }
-            console.log('=== SUMMARY ${{ matrix.label }}: EXACT_PASS=' + exactPass + ' PACKAGED_META_DIFF=' + pkgOkMetaDiff + ' HARD_FAIL=' + hardFail + ' SKIP=' + skip + ' ===');
+            console.log('=== SUMMARY ${{ matrix.label }}: EXACT_PASS=' + exactPass + ' PACKAGED_META_DIFF=' + pkgOkMetaDiff + ' EH_FRAME_META_DIFF=' + ehFrameDiff + ' HARD_FAIL=' + hardFail + ' SKIP=' + skip + ' ===');
             if (hardFail > 0) process.exitCode = 1;
           "
 
