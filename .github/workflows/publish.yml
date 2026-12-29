@@ -171,7 +171,7 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "Packaging $TAG (version $VERSION)"
-      - name: Build single all-in-one ZIP and per-board-type ZIPs
+      - name: Build Clang all-in-one, Clang per-family, and GCC per-family ZIPs
         run: |
           node scripts/build-release-zips.mjs --version "${{ steps.meta.outputs.version }}" --out release-zips
           ls -lh release-zips
@@ -199,5 +199,6 @@ jobs:
           files: |
             release-zips/*.zip
             release-zips/SHA256SUMS.txt
+            docs/gcc-wasm-gpl-notice.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

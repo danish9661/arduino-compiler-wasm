@@ -1,19 +1,26 @@
 #!/usr/bin/env node
 /**
  * Build release ZIP archives:
- *   1. Single complete archive:  arduino-compiler-wasm-v<version>-all.zip
- *   2. Per-board-type archives:  arduino-compiler-wasm-v<version>-<family>.zip
- *      for each family in: avr, rp2040, stm32, esp32, renesas
- *   3. Checksums file:           SHA256SUMS.txt
+ *   1. Single complete Clang archive:
+ *        arduino-compiler-wasm-v<version>-all.zip
+ *   2. Separate Clang per-family archives (with core + library packs + built-ins):
+ *        arduino-compiler-wasm-v<version>-clang-<family>.zip
+ *   3. Separate GCC per-family archives (with manifests, libraries, built-ins,
+ *      optional GCC-WASM bundles from --gcc-dir, and GPL-3.0 *-source.tar notice):
+ *        arduino-compiler-wasm-v<version>-gcc-<family>.zip
+ *   4. Checksums file:
+ *        SHA256SUMS.txt
  *
- * Uses `zip -q -1 -@` streaming relative paths from the repo root so no
+ * Streams relative paths directly into `zip -q -1 -@` from the repo root so no
  * multi-GB staging copy is needed.
  *
  * Usage:
- *   node scripts/build-release-zips.mjs [--version 0.1.0] [--out release-zips] [--only all,avr] [--dry-run]
+ *   node scripts/build-release-zips.mjs [--version 0.1.0] [--out release-zips]
+ *     [--gcc-dir path/to/gcc-bundles] [--only all,clang-avr,gcc-avr,...] [--dry-run]
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 
@@ -43,13 +50,32 @@ const SHARED_AVR_LIBS = [
   'dist/packs/libs/wire',
 ];
 
+const GCC_META_FILES = [
+  'data/gcc-wasm-toolchain-manifest.json',
+  'data/gcc-wasm-builtins.json',
+  'data/gcc-wasm-library-index.json',
+  'data/gcc-wasm-verified.json',
+  'data/gcc-wasm-matrix.json',
+  'docs/gcc-wasm.md',
+  'docs/gcc-wasm-gpl-notice.md',
+];
+
 const FAMILY_ORDER = ['avr', 'rp2040', 'stm32', 'esp32', 'renesas'];
+
+const FAMILY_TO_GCC_KEYS = {
+  avr: ['avr'],
+  rp2040: ['rp2040-arm', 'rp2350-riscv'],
+  stm32: ['stm32'],
+  esp32: ['esp32-xtensa-classic', 'esp32-xtensa-s3', 'esp32-rv32', 'esp32-s31'],
+  renesas: ['renesas'],
+};
 
 function parseArgs(argv) {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const opts = {
     version: String(pkg.version || '0.0.0').replace(/^v/, ''),
     out: path.join(ROOT, 'release-zips'),
+    gccDir: null,
     only: null,
     dryRun: false,
   };
@@ -57,11 +83,12 @@ function parseArgs(argv) {
     const a = argv[i];
     if (a === '--version' && argv[i + 1]) opts.version = argv[++i].replace(/^v/, '');
     else if (a === '--out' && argv[i + 1]) opts.out = path.resolve(argv[++i]);
+    else if (a === '--gcc-dir' && argv[i + 1]) opts.gccDir = path.resolve(argv[++i]);
     else if (a === '--only' && argv[i + 1]) {
       opts.only = new Set(argv[++i].split(',').map((s) => s.trim()).filter(Boolean));
     } else if (a === '--dry-run') opts.dryRun = true;
     else if (a === '--help' || a === '-h') {
-      console.log('Usage: node scripts/build-release-zips.mjs [--version X.Y.Z] [--out DIR] [--only all,avr,...] [--dry-run]');
+      console.log('Usage: node scripts/build-release-zips.mjs [--version X.Y.Z] [--out DIR] [--gcc-dir DIR] [--only all,clang-avr,gcc-avr,...] [--dry-run]');
       process.exit(0);
     } else {
       throw new Error(`Unknown argument: ${a}`);
@@ -95,10 +122,10 @@ function dedupeSorted(list) {
   return [...new Set(list)].sort();
 }
 
-function totalBytes(relFiles) {
+function totalBytes(relFiles, baseDir = ROOT) {
   let sum = 0;
   for (const f of relFiles) {
-    sum += fs.statSync(path.join(ROOT, f)).size;
+    sum += fs.statSync(path.join(baseDir, f)).size;
   }
   return sum;
 }
@@ -107,7 +134,13 @@ function formatMB(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-function collectCommonFiles() {
+function loadGccManifest() {
+  const p = path.join(ROOT, 'data/gcc-wasm-toolchain-manifest.json');
+  if (!fs.existsSync(p)) return null;
+  return JSON.parse(fs.readFileSync(p, 'utf8'));
+}
+
+function collectCommonRuntimeFiles() {
   const files = [];
   walkFiles('web', (_rel, ent) => {
     if (ent.isDirectory() && ent.name === 'node_modules') return false;
@@ -118,10 +151,16 @@ function collectCommonFiles() {
   addIfExists('data/fqbns.json', files);
   addIfExists('data/core-libraries.json', files);
   addIfExists('libraries/index.json', files);
+  for (const f of GCC_META_FILES) addIfExists(f, files);
+  for (const f of ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'README.md']) addIfExists(f, files);
+  return files;
+}
+
+function collectClangSharedFiles() {
+  const files = [];
   walkFiles('toolchain/clang-v3', () => true, files);
   for (const f of TOOLCHAIN_LICENSES) addIfExists(f, files);
   for (const f of PACKS_TOP_FILES) addIfExists(f, files);
-  for (const f of ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'README.md']) addIfExists(f, files);
   return files;
 }
 
@@ -136,24 +175,8 @@ function collectFamilySlugs() {
   return map;
 }
 
-function collectAllFiles() {
-  const files = collectCommonFiles();
-  walkFiles('data/fqbns', () => true, files);
-  for (const sub of ['dist/packs', 'dist/pack100', 'dist/gcc-fallback']) {
-    walkFiles(sub, (_rel, ent) => {
-      if (ent.isDirectory() && ent.name === '.work') return false;
-      return true;
-    }, files);
-  }
-  return dedupeSorted(files);
-}
-
-function collectFamilyFiles(family, familySlugs) {
-  const files = collectCommonFiles();
-  for (const slug of familySlugs.get(family) || []) {
-    addIfExists(`data/fqbns/${slug}`, files);
-  }
-
+function collectFamilyPackFiles(family) {
+  const files = [];
   if (family === 'avr') {
     addIfExists('dist/packs/cores/avr', files);
     addIfExists('dist/packs/pruned/avr', files);
@@ -197,21 +220,131 @@ function collectFamilyFiles(family, familySlugs) {
   } else {
     throw new Error(`Unsupported family: ${family}`);
   }
+  return files;
+}
 
+function collectAllClangFiles() {
+  const files = [...collectCommonRuntimeFiles(), ...collectClangSharedFiles()];
+  walkFiles('data/fqbns', () => true, files);
+  for (const sub of ['dist/packs', 'dist/pack100', 'dist/gcc-fallback']) {
+    walkFiles(sub, (_rel, ent) => {
+      if (ent.isDirectory() && ent.name === '.work') return false;
+      return true;
+    }, files);
+  }
   return dedupeSorted(files);
 }
 
-function createZip(zipPath, relFiles) {
+function collectClangFamilyFiles(family, familySlugs) {
+  const files = [...collectCommonRuntimeFiles(), ...collectClangSharedFiles()];
+  for (const slug of familySlugs.get(family) || []) {
+    addIfExists(`data/fqbns/${slug}`, files);
+  }
+  files.push(...collectFamilyPackFiles(family));
+  return dedupeSorted(files);
+}
+
+function collectGccFamilyFiles(family, familySlugs) {
+  const files = [...collectCommonRuntimeFiles()];
+  for (const f of PACKS_TOP_FILES) addIfExists(f, files);
+  for (const slug of familySlugs.get(family) || []) {
+    addIfExists(`data/fqbns/${slug}`, files);
+  }
+  files.push(...collectFamilyPackFiles(family));
+  return dedupeSorted(files);
+}
+
+function buildGplSourceNotice(family, version, manifest) {
+  const keys = FAMILY_TO_GCC_KEYS[family] || [];
+  const entries = keys
+    .map((k) => ({ key: k, info: manifest?.toolchains?.[k] }))
+    .filter((x) => x.info);
+  const lines = [
+    `# arduino-compiler-wasm v${version} — GCC-WASM (${family}) GPL-3.0 Source Notice`,
+    '',
+    'GCC and GNU binutils are licensed under GPL-3.0-or-later.',
+    'Every published binary bundle MUST be accompanied by its corresponding source tarball (*-source.tar).',
+    'See docs/gcc-wasm-gpl-notice.md for full hosting, CORS, and compliance details.',
+    '',
+    '## Toolchains for this family',
+    '',
+  ];
+  for (const { key, info } of entries) {
+    const sourceTar = info.tarball ? info.tarball.replace(/\.tar\.gz$/, '-source.tar') : `${key}-source.tar`;
+    lines.push(`- **${key}**`);
+    lines.push(`  - GCC version: \`${info.gccVersion}\``);
+    lines.push(`  - Prefix: \`${info.prefix}\``);
+    lines.push(`  - Binary tarball: \`${info.tarball}\``);
+    lines.push(`  - Corresponding source tarball: \`${sourceTar}\``);
+    if (info.source) lines.push(`  - Upstream source: \`${info.source}\``);
+    if (info.buildRunId) lines.push(`  - Build CI run: https://github.com/danish9661/arduino-compiler-wasm/actions/runs/${info.buildRunId}`);
+    if (info.verifyRunId) lines.push(`  - Verify CI run: https://github.com/danish9661/arduino-compiler-wasm/actions/runs/${info.verifyRunId}`);
+    lines.push(`  - Packager: \`${info.packager}\``);
+    lines.push('');
+  }
+  lines.push('## Libraries & Built-ins');
+  lines.push('- Built-in library index: `data/gcc-wasm-builtins.json`');
+  lines.push('- Third-party source library index: `data/gcc-wasm-library-index.json`');
+  lines.push('- Browser IndexedDB cache & resolver: `web/gcc-lib-cache.js`, `web/gcc-resolver.js`');
+  lines.push('');
+  return lines.join('\n');
+}
+
+function findExternalGccFiles(gccDir, family, manifest) {
+  if (!gccDir || !fs.existsSync(gccDir)) return [];
+  const keys = FAMILY_TO_GCC_KEYS[family] || [];
+  const wanted = new Set();
+  for (const k of keys) {
+    const tb = manifest?.toolchains?.[k]?.tarball;
+    if (tb) {
+      wanted.add(tb);
+      wanted.add(tb.replace(/\.tar\.gz$/, '-source.tar'));
+      wanted.add(tb.replace(/\.tar\.gz$/, '-source.tar.gz'));
+    }
+  }
+  const found = [];
+  const candidates = [gccDir, path.join(gccDir, family)];
+  for (const dir of candidates) {
+    if (!fs.existsSync(dir)) continue;
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!ent.isFile()) continue;
+      if (wanted.has(ent.name) || ent.name === 'SHA256SUMS' || ent.name === 'SHA256SUMS.txt') {
+        found.push(path.join(dir, ent.name));
+      }
+    }
+  }
+  return [...new Set(found)];
+}
+
+function createZip(zipPath, relFiles, cwd = ROOT) {
   return new Promise((resolve, reject) => {
-    fs.rmSync(zipPath, { force: true });
     const proc = spawn('zip', ['-q', '-1', '-@', zipPath], {
-      cwd: ROOT,
+      cwd,
       stdio: ['pipe', 'inherit', 'inherit'],
     });
     proc.on('error', reject);
     proc.on('close', (code) => {
       if (code === 0) resolve();
       else reject(new Error(`zip exited with code ${code} for ${zipPath}`));
+    });
+    proc.stdin.on('error', (err) => {
+      if (err.code !== 'EPIPE') reject(err);
+    });
+    for (const f of relFiles) proc.stdin.write(`${f}\n`);
+    proc.stdin.end();
+  });
+}
+
+function addFilesToZip(zipPath, relFiles, cwd) {
+  return new Promise((resolve, reject) => {
+    const proc = spawn('zip', ['-q', '-1', '-g', '-@', zipPath], {
+      cwd,
+      stdio: ['pipe', 'inherit', 'inherit'],
+    });
+    proc.on('error', reject);
+    proc.on('close', (code) => {
+      if (code === 0) resolve();
+      else reject(new Error(`zip -g exited with code ${code} for ${zipPath}`));
     });
     proc.stdin.on('error', (err) => {
       if (err.code !== 'EPIPE') reject(err);
@@ -234,10 +367,22 @@ function sha256File(filePath) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const familySlugs = collectFamilySlugs();
+  const gccManifest = loadGccManifest();
 
   const targets = [
-    { name: 'all', files: () => collectAllFiles() },
-    ...FAMILY_ORDER.map((fam) => ({ name: fam, files: () => collectFamilyFiles(fam, familySlugs) })),
+    { name: 'all', kind: 'clang-all', family: null, files: () => collectAllClangFiles() },
+    ...FAMILY_ORDER.map((fam) => ({
+      name: `clang-${fam}`,
+      kind: 'clang',
+      family: fam,
+      files: () => collectClangFamilyFiles(fam, familySlugs),
+    })),
+    ...FAMILY_ORDER.map((fam) => ({
+      name: `gcc-${fam}`,
+      kind: 'gcc',
+      family: fam,
+      files: () => collectGccFamilyFiles(fam, familySlugs),
+    })),
   ].filter((t) => !opts.only || opts.only.has(t.name));
 
   if (targets.length === 0) {
@@ -251,19 +396,47 @@ async function main() {
   const results = [];
   for (const target of targets) {
     const files = target.files();
-    const rawBytes = totalBytes(files);
+    let rawBytes = totalBytes(files);
+    const extGcc = target.kind === 'gcc' ? findExternalGccFiles(opts.gccDir, target.family, gccManifest) : [];
+    for (const p of extGcc) rawBytes += fs.statSync(p).size;
+
     const filename = `arduino-compiler-wasm-v${opts.version}-${target.name}.zip`;
     const zipPath = path.join(opts.out, filename);
 
     if (opts.dryRun) {
-      console.log(`[dry-run] ${filename}: ${files.length} files, ${formatMB(rawBytes)} uncompressed`);
-      results.push({ name: target.name, filename, files: files.length, rawBytes, zipBytes: null, sha256: null });
+      const extraNote = target.kind === 'gcc'
+        ? ` + GPL-3.0-SOURCE-NOTICE.txt${extGcc.length ? ` + ${extGcc.length} bundle file(s)` : ''}`
+        : '';
+      console.log(`[dry-run] ${filename}: ${files.length} files, ${formatMB(rawBytes)} uncompressed${extraNote}`);
+      results.push({ name: target.name, filename, files: files.length + (target.kind === 'gcc' ? 1 + extGcc.length : 0), rawBytes, zipBytes: null, sha256: null });
       continue;
     }
 
     process.stdout.write(`Building ${filename} (${files.length} files, ${formatMB(rawBytes)} raw)... `);
     const start = Date.now();
-    await createZip(zipPath, files);
+    fs.rmSync(zipPath, { force: true });
+    await createZip(zipPath, files, ROOT);
+
+    if (target.kind === 'gcc') {
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), `acw-gcc-${target.family}-`));
+      try {
+        const noticeRel = 'GPL-3.0-SOURCE-NOTICE.txt';
+        fs.writeFileSync(path.join(tmpDir, noticeRel), buildGplSourceNotice(target.family, opts.version, gccManifest));
+        const extraRels = [noticeRel];
+        if (extGcc.length) {
+          fs.mkdirSync(path.join(tmpDir, 'toolchain/gcc-wasm'), { recursive: true });
+          for (const abs of extGcc) {
+            const rel = path.posix.join('toolchain/gcc-wasm', path.basename(abs));
+            fs.copyFileSync(abs, path.join(tmpDir, rel));
+            extraRels.push(rel);
+          }
+        }
+        await addFilesToZip(zipPath, extraRels, tmpDir);
+      } finally {
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+      }
+    }
+
     const zipBytes = fs.statSync(zipPath).size;
     const sha256 = await sha256File(zipPath);
     const secs = ((Date.now() - start) / 1000).toFixed(1);
@@ -273,7 +446,14 @@ async function main() {
       throw new Error(`${filename} is ${formatMB(zipBytes)}, which exceeds the 2 GiB GitHub Release asset limit.`);
     }
 
-    results.push({ name: target.name, filename, files: files.length, rawBytes, zipBytes, sha256 });
+    results.push({
+      name: target.name,
+      filename,
+      files: files.length + (target.kind === 'gcc' ? 1 + extGcc.length : 0),
+      rawBytes,
+      zipBytes,
+      sha256,
+    });
   }
 
   if (!opts.dryRun) {
@@ -290,6 +470,8 @@ async function main() {
         '| Archive | Files | Uncompressed | ZIP Size | SHA-256 |',
         '|---|---:|---:|---:|---|',
         ...results.map((r) => `| \`${r.filename}\` | ${r.files} | ${formatMB(r.rawBytes)} | ${formatMB(r.zipBytes)} | \`${r.sha256}\` |`),
+        '',
+        'GCC-WASM bundles are licensed under **GPL-3.0-or-later**. See `GPL-3.0-SOURCE-NOTICE.txt` inside each `-gcc-<family>.zip` and `docs/gcc-wasm-gpl-notice.md` for corresponding `*-source.tar` details.',
         '',
       ].join('\n');
       fs.appendFileSync(summaryPath, md);
