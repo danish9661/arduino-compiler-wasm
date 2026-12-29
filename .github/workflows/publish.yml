@@ -76,7 +76,7 @@ jobs:
           fi
       - name: Set version
         if: github.event_name == 'workflow_dispatch'
-        run: npm version ${{ inputs.version }} --no-git-tag-version
+        run: npm version ${{ inputs.version }} --no-git-tag-version --allow-same-version
       - name: Publish to npmjs.com
         run: npm publish --access public --provenance
         env:
@@ -110,7 +110,7 @@ jobs:
           fi
       - name: Set version
         if: github.event_name == 'workflow_dispatch'
-        run: npm version ${{ inputs.version }} --no-git-tag-version
+        run: npm version ${{ inputs.version }} --no-git-tag-version --allow-same-version
       - name: Scope package name for GitHub Packages
         run: |
           node -e "
