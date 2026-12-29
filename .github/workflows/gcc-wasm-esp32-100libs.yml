@@ -215,7 +215,19 @@ jobs:
                 fs.appendFileSync('$REPORT', JSON.stringify({ board: fqbn, case: c.name, status: 'skip-incompat' }) + '\n');
               } else {
                 hardFail++;
-                fs.appendFileSync('$REPORT', JSON.stringify({ board: fqbn, case: c.name, status: 'hard-fail', detail: (v.stderr || lastLine).slice(-300) }) + '\n');
+                const summary = parsed?.stageDiag ? {
+                  diff: parsed.diff,
+                  objSecDiffs: parsed.stageDiag.objSecDiffs,
+                  debugStrOnlyRef: parsed.stageDiag.debugStrOnlyRef?.slice(0, 5),
+                  debugStrOnlyWasm: parsed.stageDiag.debugStrOnlyWasm?.slice(0, 5),
+                } : undefined;
+                fs.appendFileSync('$REPORT', JSON.stringify({
+                  board: fqbn,
+                  case: c.name,
+                  status: 'hard-fail',
+                  summary,
+                  detail: (v.stderr || lastLine).slice(-1500),
+                }) + '\n');
               }
             }
             console.log('=== SUMMARY ${{ matrix.label }}: EXACT_PASS=' + exactPass + ' PACKAGED_META_DIFF=' + pkgOkMetaDiff + ' HARD_FAIL=' + hardFail + ' SKIP=' + skip + ' ===');

@@ -162,7 +162,7 @@ jobs:
                 const dp = path.join(diskDir, ent.name);
                 const vp = vfsDir + '/' + ent.name;
                 if (ent.isDirectory()) mountTree(dp, vp);
-                else if (ent.isFile() && /\.(h|hpp|c|cpp|cc|cxx|S|s|inc|tcc|inl|tpp)$/i.test(ent.name)) {
+                else if (ent.isFile() && /\.(h|hpp|hxx|hh|c|cpp|cc|cxx|S|s|inc|tcc|inl|tpp|ipp|def)$/i.test(ent.name)) {
                   arduino.set(vp, fs.readFileSync(dp));
                 }
               }
@@ -215,7 +215,7 @@ jobs:
               const w = buildSketch(tc, { sketch: cpp, arduino, board: cfgs[TARGET_FQBN], cache: new Map() });
               if (!w.ok) {
                 fail++;
-                fs.appendFileSync(REPORT, JSON.stringify({ board: TARGET_FQBN, case: c.name, status: 'fail', detail: String(w.log || '').slice(-300) }) + '\n');
+                fs.appendFileSync(REPORT, JSON.stringify({ board: TARGET_FQBN, case: c.name, status: 'fail', detail: String(w.log || '').slice(0, 1500) + '\n...\n' + String(w.log || '').slice(-500) }) + '\n');
                 continue;
               }
               const refHex = path.join(bdir, 'sketch.ino.hex');

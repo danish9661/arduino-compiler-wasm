@@ -429,6 +429,49 @@ fs.writeFileSync(${JSON.stringify(cCaptureFile)}, expand(process.argv.slice(2)).
       }
     }
   }
+  // Transitive closure for quoted relative includes containing `..` (e.g. Renesas FATFilesystem
+  // `../BlockDevices/BlockDevice.h` and ESP32 BLE `../../../../controller/<chip>/esp_bt_cfg.h`).
+  {
+    const relIncRe = /^\s*#\s*include\s*"([^"]*\.\.[^"]*)"/gm;
+    const scannedFiles = new Set();
+    const queue = [...cc1Files.keys()];
+    let extraDirs = 0;
+    while (queue.length > 0) {
+      const vp = queue.pop();
+      if (scannedFiles.has(vp)) continue;
+      scannedFiles.add(vp);
+      if (!/\.(h|hpp|hxx|hh|inc|tcc|tpp|ipp|inl|c|cpp|cc|cxx)$/i.test(vp)) continue;
+      const buf = cc1Files.get(vp);
+      if (!buf || buf.length > 2 * 1024 * 1024) continue;
+      const text = Buffer.from(buf).toString('utf8');
+      let m;
+      relIncRe.lastIndex = 0;
+      while ((m = relIncRe.exec(text)) !== null) {
+        const target = path.resolve(path.posix.dirname(vp), m[1]);
+        if (cc1Files.has(target)) continue;
+        if (!fs.existsSync(target)) continue;
+        let st;
+        try { st = fs.statSync(target); } catch { continue; }
+        if (!st.isFile()) continue;
+        const targetDir = path.dirname(target);
+        if (!mountedDirs.has(targetDir) && extraDirs < 200) {
+          mountedDirs.add(targetDir);
+          extraDirs++;
+          const beforeSize = cc1Files.size;
+          addDirHeaders(cc1Files, targetDir, targetDir);
+          if (cc1Files.size > beforeSize) {
+            for (const f of cc1Files.keys()) {
+              if (!scannedFiles.has(f) && f.startsWith(`${targetDir}/`)) queue.push(f);
+            }
+          }
+        }
+        if (!cc1Files.has(target)) {
+          cc1Files.set(target, fs.readFileSync(target));
+          queue.push(target);
+        }
+      }
+    }
+  }
   if (!preserveDebug) cc1Argv.push('-g0');
 
   // Load WASM tools (objcopy is only needed for non-esptool families).
