@@ -15,11 +15,14 @@ import { fileURLToPath } from 'node:url';
 import { ESP32_ASSETS } from './esp32-assets.js';
 
 const WEB = path.dirname(fileURLToPath(import.meta.url));
-const TOOLCHAIN = process.env.TOOLCHAIN_DIR || '/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3';
 // Repo root derived from this file's location (web/..), overridable for
 // worktree layouts. Pack paths are repo-relative (`dist/...`); older registry
 // snapshots recorded absolute host paths — relPackPath() normalises both.
 const MAIN = process.env.MAIN_ROOT || path.resolve(WEB, '..');
+const LOCAL_TOOLCHAIN = path.join(MAIN, 'toolchain/clang-v3');
+const LEGACY_TOOLCHAIN = '/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3';
+const TOOLCHAIN = process.env.TOOLCHAIN_DIR
+  || (fs.existsSync(path.join(LOCAL_TOOLCHAIN, 'clang.wasm')) ? LOCAL_TOOLCHAIN : LEGACY_TOOLCHAIN);
 const relPackPath = (p) => {
   const s = String(p ?? '');
   const i = s.indexOf('dist/');

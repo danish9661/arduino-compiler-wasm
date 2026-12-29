@@ -231,3 +231,40 @@ export async function flashResultViaWebSerial(result, onProgress = () => {}) {
   return { family: 'esp32', offset: 0x10000, bytes: appBin.byteLength };
 }
 
+export async function extractStm32Binary(result) {
+  if (!result?.ok) throw new Error('Build must succeed before flashing');
+  if (result.packaged?.name?.endsWith('.bin') && result.packaged?.bytes) {
+    return { bytes: new Uint8Array(result.packaged.bytes), baseAddress: 0x08000000 };
+  }
+  const elfBytes = result.artifact?.bytes;
+  if (!elfBytes) throw new Error('No STM32 ELF or .bin artifact available');
+  const { parseELF, flashSections, binaryImage } = await import('./elf-package.js');
+  const elf = parseELF(new Uint8Array(elfBytes));
+  const sections = flashSections(elf, { flashBase: 0x08000000 });
+  const baseAddress = sections.length ? Math.min(...sections.map((s) => s.addr)) : 0x08000000;
+  return { bytes: binaryImage(sections), baseAddress };
+}
+
+export async function flashStm32ViaWebUsb(result, probeOrKind = 'stlink', onProgress = () => {}) {
+  const { bytes, baseAddress } = await extractStm32Binary(result);
+  const { flashStm32Binary } = await import('./stm32-flash.js');
+  let probe = null;
+  let owned = false;
+  if (typeof probeOrKind === 'string') {
+    owned = true;
+    if (probeOrKind === 'jlink') {
+      const { JLinkProbe } = await import('./jlink.js');
+      probe = await JLinkProbe.request();
+    } else {
+      const { StLinkProbe } = await import('./stlink.js');
+      probe = await StLinkProbe.request();
+    }
+  } else {
+    probe = probeOrKind;
+  }
+  try {
+    return await flashStm32Binary(probe, bytes, { baseAddress, onProgress });
+  } finally {
+    if (owned && probe) await probe.close();
+  }
+}

@@ -784,6 +784,7 @@ async function buildConfig() {
     usePch: $('use-pch')?.checked ?? false,
     tuPool: window.__fullTuPool,
     tuPoolKill: window.__fullTuPoolKill === true,
+    compilerBackend: window.__fullCompilerBackend || 'clang',
     note: board.note, limits: { ...(board.limits ?? {}), ...optionLimits },
     // true = pruned-then-full retry (UI default safety net); false = strict
     // pruned-only, where omitted content fails the build by name. A board whose
@@ -833,6 +834,7 @@ async function resultKey(source, cfg) {
     fsImage: cfg.fsImage ? { ...cfg.fsImage } : null,
     allowFullFallback: cfg.allowFullFallback !== false,
     usePch: cfg.usePch === true,
+    compilerBackend: cfg.compilerBackend || 'clang',
     tabs: cfg.tabs, tus: cfg.tus, preprocessed: cfg.preprocessed,
   });
   return store.sha256Hex(enc.encode(`${cfg.fqbn}\n${source}\n${argv}`));
@@ -2018,6 +2020,36 @@ export async function initFullUI() {
     await store.putState('data-files', dataFiles);
     renderDataFiles();
   };
+  window.__ideHooks = {
+    getBoard: () => board,
+    setBoard: async (fqbn) => {
+      const sel = $('fqbn');
+      if (!sel) throw new Error('FQBN selector not found');
+      sel.value = fqbn;
+      sel.dispatchEvent(new Event('change'));
+      while (fqbnSwitchPromise) {
+        try { await fqbnSwitchPromise; } catch { break; }
+      }
+      return board;
+    },
+    getTabs: () => tabs.map((t) => ({ name: t.name, source: t.source })),
+    getActiveTab: () => activeTab,
+    setTabs: (list, newActive) => window.__fullSetTabs(list, newActive),
+    getSelectedLibs: () => [...selectedLibs],
+    setSelectedLibs: (names) => {
+      selectedLibs = new Set(names ?? []);
+      renderLibraries();
+    },
+    build: async () => {
+      await runFullBuild();
+      return lastResult;
+    },
+    getLastResult: () => lastResult,
+    getWorker: () => libraryWorker,
+    flashSerial: (onProgress) => flashResultViaWebSerial(lastResult, onProgress),
+    setStatus,
+    showNamed,
+  };
   renderDataFiles();
   $('fs-file').addEventListener('change', async (e) => {
     for (const file of e.target.files ?? []) {
@@ -2033,6 +2065,32 @@ export async function initFullUI() {
     await store.putState('data-files', dataFiles);
     renderDataFiles();
   });
+  // Top compiler backend slider: Clang WASM (fast default) <-> GCC-WASM (exact arduino-cli SHA).
+  const applyCompilerBackend = (mode) => {
+    const next = mode === 'gcc' ? 'gcc' : 'clang';
+    window.__fullCompilerBackend = next;
+    try { localStorage.setItem('compiler-backend', next); } catch {}
+    const toggle = $('compiler-backend-toggle');
+    if (toggle) toggle.checked = next === 'gcc';
+    $('lbl-clang')?.classList.toggle('active', next === 'clang');
+    $('lbl-gcc')?.classList.toggle('active', next === 'gcc');
+    const note = $('compiler-backend-note');
+    if (note) {
+      note.textContent = next === 'gcc'
+        ? 'Active: GCC-WASM · exact arduino-cli SHA (56/70 verified) · GPL-3.0 · IndexedDB source cache'
+        : 'Active: clang.wasm 22.1.4 · 70/70 boards · Apache-2.0';
+    }
+  };
+  window.__fullSetCompilerBackend = applyCompilerBackend;
+  let initialBackend = 'clang';
+  try { initialBackend = localStorage.getItem('compiler-backend') || 'clang'; } catch {}
+  applyCompilerBackend(initialBackend);
+  $('compiler-backend-toggle')?.addEventListener('change', (e) => {
+    applyCompilerBackend(e.target.checked ? 'gcc' : 'clang');
+  });
+  $('lbl-clang')?.addEventListener('click', () => applyCompilerBackend('clang'));
+  $('lbl-gcc')?.addEventListener('click', () => applyCompilerBackend('gcc'));
+
   $('build-firmware').addEventListener('click', () => runFullBuild());
   $('lib-filter').addEventListener('input', renderLibraries);
   $('lib-applicable-only').addEventListener('change', renderLibraries);

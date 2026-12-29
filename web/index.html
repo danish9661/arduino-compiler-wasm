@@ -3,7 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenHW · in-browser compile bench</title>
+<title>arduino-compiler-wasm · In-browser Arduino Compiler (Clang &amp; GCC WASM)</title>
+<meta name="description" content="Compile Arduino sketches and bare-metal firmware for 70 boards (AVR, STM32, ESP32, RP2040, RP2350, Renesas UNO R4) directly in your browser using WebAssembly — zero server, zero install.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0e14">
+<link rel="canonical" href="https://arduino-compiler-wasm.danish9661.me/">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="arduino-compiler-wasm · In-browser Arduino Compiler">
+<meta property="og:description" content="Compile Arduino sketches for 70 boards (AVR, STM32, ESP32, RP2040/RP2350, Renesas) directly in your browser with Clang and GCC in WebAssembly.">
+<meta property="og:url" content="https://arduino-compiler-wasm.danish9661.me/">
+<meta property="og:site_name" content="arduino-compiler-wasm">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="arduino-compiler-wasm · In-browser Arduino Compiler">
+<meta name="twitter:description" content="Compile Arduino sketches for 70 boards directly in your browser with Clang and GCC in WebAssembly.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "arduino-compiler-wasm",
+  "url": "https://arduino-compiler-wasm.danish9661.me/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (Web Browser with WebAssembly)",
+  "description": "In-browser Arduino compiler supporting 70 boards across AVR, STM32, ESP32, RP2040/RP2350, and Renesas using WebAssembly.",
+  "codeRepository": "https://github.com/danish9661/arduino-compiler-wasm"
+}
+</script>
 <link rel="icon" href="data:,">
 <style>
   :root {
@@ -90,6 +115,22 @@
   #named-error { margin: 8px 0; padding: 8px; border-left: 3px solid var(--err); background: #2a1515;
     color: #ffc9c9; font-size: 12px; white-space: pre-wrap; }
   #docs-open { float: right; }
+  .compiler-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+                  margin-bottom: 10px; padding: 8px 12px; background: var(--panel); border: 1px solid var(--line);
+                  border-radius: 6px; }
+  .compiler-switch { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; }
+  .compiler-switch .lbl { color: var(--muted); user-select: none; cursor: pointer; }
+  .compiler-switch .lbl.active { color: var(--accent); font-weight: 600; }
+  .slider-toggle { position: relative; display: inline-block; width: 46px; height: 24px; margin: 0; cursor: pointer; }
+  .slider-toggle input { opacity: 0; width: 0; height: 0; }
+  .slider-track { position: absolute; inset: 0; background: #1a2433; border: 1px solid var(--line);
+                  border-radius: 999px; transition: background .18s ease, border-color .18s ease; }
+  .slider-track::before { content: ""; position: absolute; height: 18px; width: 18px; left: 2px; top: 2px;
+                          background: var(--accent); border-radius: 50%; transition: transform .18s ease; }
+  .slider-toggle input:checked + .slider-track { background: #133027; border-color: #2d6b53; }
+  .slider-toggle input:checked + .slider-track::before { transform: translateX(22px); background: var(--warn); }
+  .slider-toggle input:focus-visible + .slider-track { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .compiler-note { font-size: 11px; color: var(--muted); }
   #docs-panel[hidden] { display: none; }
   #docs-panel { position: fixed; inset: 4% 6%; z-index: 50; background: var(--card);
     border: 1px solid var(--line); border-radius: 8px; display: grid;
@@ -118,6 +159,17 @@
 </head>
 <body>
 <header>
+  <div class="compiler-bar" id="compiler-bar" data-testid="compiler-bar">
+    <div class="compiler-switch" role="group" aria-label="Compiler backend selector">
+      <span class="lbl active" id="lbl-clang">Clang (fast)</span>
+      <label class="slider-toggle" title="Toggle between Clang WASM and GCC WASM">
+        <input type="checkbox" id="compiler-backend-toggle" aria-label="Use GCC-WASM exact SHA backend">
+        <span class="slider-track"></span>
+      </label>
+      <span class="lbl" id="lbl-gcc">GCC-WASM (exact SHA)</span>
+    </div>
+    <span class="compiler-note" id="compiler-backend-note">Active: clang.wasm 22.1.4 · 70/70 boards · Apache-2.0</span>
+  </div>
   <h1>arduino-compiler-wasm <small>· in-browser compile bench · static origin, no compile server</small></h1>
   <button type="button" class="tab-btn" id="docs-open">Docs</button>
   <div class="banner" id="banner">
@@ -149,6 +201,14 @@ void loop() {
   delay(1000);                      // Wait for 1 second
 }
 </textarea>
+      <div class="lib-tools" style="margin-top:6px">
+        <label class="subtle" style="display:flex;gap:5px;align-items:center;margin:0">
+          <input type="checkbox" id="live-check-toggle" checked> Live syntax check (3s idle)
+        </label>
+        <span class="pill" id="syntax-status">idle</span>
+        <button type="button" class="btn2" id="share-link" style="margin-left:auto;padding:5px 10px;font-size:11px">Share link</button>
+      </div>
+      <div id="syntax-diags" class="subtle" style="margin-top:4px;max-height:110px;overflow:auto"></div>
       <label for="fqbn" style="margin-top:10px">Board (derived from real packs + eval/m0 evidence)</label>
       <select id="fqbn"></select>
       <div class="controls">
@@ -297,6 +357,32 @@ void loop() {
       <p class="subtle">Report lines use the board limits measured in real arduino-cli reference logs
         (or the installed real core's boards.txt). They are size accounting, not an L2 verdict.</p>
     </div>
+    <div class="card" id="swd-card">
+      <h2>SWD Flash &amp; Debug · STM32 WebUSB <span class="pill" id="swd-status">disconnected</span></h2>
+      <div class="lib-tools">
+        <button type="button" class="btn2" id="swd-connect-stlink">Connect ST-LINK</button>
+        <button type="button" class="btn2" id="swd-connect-jlink">Connect J-Link</button>
+        <button type="button" class="btn2" id="swd-disconnect" disabled>Disconnect</button>
+      </div>
+      <div class="lib-tools">
+        <button type="button" class="btn2" id="swd-flash-stlink">Flash STM32 (ST-LINK)</button>
+        <button type="button" class="btn2" id="swd-flash-jlink">Flash STM32 (J-Link)</button>
+      </div>
+      <div class="lib-tools">
+        <button type="button" class="btn2" id="swd-halt" disabled>Halt</button>
+        <button type="button" class="btn2" id="swd-resume" disabled>Resume</button>
+        <button type="button" class="btn2" id="swd-step" disabled>Step</button>
+        <button type="button" class="btn2" id="swd-reset-halt" disabled>Reset+Halt</button>
+        <button type="button" class="btn2" id="swd-regs" disabled>Regs</button>
+        <button type="button" class="btn2" id="swd-faults" disabled>Faults</button>
+      </div>
+      <div class="lib-tools">
+        <input type="text" id="swd-bp-addr" placeholder="BP addr e.g. 0x080001a4">
+        <button type="button" class="btn2" id="swd-bp-add" disabled>Set BP</button>
+        <button type="button" class="btn2" id="swd-bp-clear" disabled>Clear BPs</button>
+      </div>
+      <pre id="swd-output" class="log-raw" style="border-color:var(--line);color:var(--text);max-height:180px;overflow:auto">No SWD probe connected. Uses WebUSB (Chrome/Edge/Opera over HTTPS/localhost) with direct register-level STM32 flashing &amp; Cortex-M CoreSight debugging.</pre>
+    </div>
   </section>
 </main>
 <div class="foot">All compile work runs in a fresh WebAssembly instance per step inside a module worker.
@@ -307,5 +393,6 @@ void loop() {
 </div>
 <script type="module" src="./app.js"></script>
 <script type="module" src="./docs-ui.js"></script>
+<script type="module" src="./ide-bridge.js"></script>
 </body>
 </html>

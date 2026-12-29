@@ -1,0 +1,331 @@
+# Full all-board multi-sketch + 100-library strict SHA-256 verification matrix.
+# Shards all 51 STM32 boards + 2 Renesas boards + 1 RP2350 RISC-V board across
+# parallel free GitHub Actions runners (20 concurrent max on public repos).
+# Each runner installs the 100 libraries from data/gcc-wasm-library-index.json once,
+# then runs Blink + built-in (Wire/SPI/EEPROM) + all 100 third-party libraries with
+# strict eval/hash-gate/check.mjs byte-identity checks vs unmodified arduino-cli 1.5.1.
+name: gcc-wasm-all-boards-libs
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Number of unique non-builtin libraries per board (max 198)'
+        required: false
+        default: '100'
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SOURCE_DATE_EPOCH: '0'
+  ARDUINO_CLI_VERSION: '1.5.1'
+
+jobs:
+  verify-shard:
+    name: Shard ${{ matrix.shard }} (${{ matrix.family }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        include:
+          - shard: renesas
+            family: renesas
+            run_id: '52538127595'
+            artifact: renesas-gcc-wasm
+            tarball: renesas-gcc-wasm-7.2.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'arduino:renesas_uno@1.6.0'
+            extra_url: ''
+            ext: bin
+            offset: 0
+            count: 2
+          - shard: rp2350-riscv
+            family: rp2350-riscv
+            run_id: '52445717341'
+            artifact: rp2350-riscv-gcc-wasm
+            tarball: rp2350-riscv-gcc-wasm-16.1.0.tar.gz
+            prefix: riscv32-unknown-elf
+            core: 'rp2040:rp2040@6.0.0'
+            extra_url: 'https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json'
+            ext: bin
+            offset: 0
+            count: 1
+          - shard: rp2040-arm
+            family: rp2040-arm
+            run_id: '52514999225'
+            artifact: rp2040-gcc-wasm
+            tarball: rp2040-gcc-wasm-16.1.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'rp2040:rp2040@6.0.0'
+            extra_url: 'https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json'
+            ext: bin
+            offset: 0
+            count: 4
+          - shard: stm32-1
+            family: stm32
+            run_id: '52445723203'
+            artifact: stm32-gcc-wasm
+            tarball: stm32-gcc-wasm-14.2.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'STMicroelectronics:stm32@2.12.0'
+            extra_url: 'https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json'
+            ext: bin
+            offset: 0
+            count: 5
+          - shard: stm32-2
+            family: stm32
+            run_id: '52445723203'
+            artifact: stm32-gcc-wasm
+            tarball: stm32-gcc-wasm-14.2.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'STMicroelectronics:stm32@2.12.0'
+            extra_url: 'https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json'
+            ext: bin
+            offset: 5
+            count: 5
+          - shard: stm32-3
+            family: stm32
+            run_id: '52445723203'
+            artifact: stm32-gcc-wasm
+            tarball: stm32-gcc-wasm-14.2.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'STMicroelectronics:stm32@2.12.0'
+            extra_url: 'https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json'
+            ext: bin
+            offset: 10
+            count: 5
+          - shard: stm32-4
+            family: stm32
+            run_id: '52445723203'
+            artifact: stm32-gcc-wasm
+            tarball: stm32-gcc-wasm-14.2.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'STMicroelectronics:stm32@2.12.0'
+            extra_url: 'https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json'
+            ext: bin
+            offset: 15
+            count: 5
+          - shard: stm32-5
+            family: stm32
+            run_id: '52445723203'
+            artifact: stm32-gcc-wasm
+            tarball: stm32-gcc-wasm-14.2.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'STMicroelectronics:stm32@2.12.0'
+            extra_url: 'https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json'
+            ext: bin
+            offset: 20
+            count: 5
+          - shard: stm32-6
+            family: stm32
+            run_id: '52445723203'
+            artifact: stm32-gcc-wasm
+            tarball: stm32-gcc-wasm-14.2.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'STMicroelectronics:stm32@2.12.0'
+            extra_url: 'https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json'
+            ext: bin
+            offset: 25
+            count: 5
+          - shard: stm32-7
+            family: stm32
+            run_id: '52445723203'
+            artifact: stm32-gcc-wasm
+            tarball: stm32-gcc-wasm-14.2.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'STMicroelectronics:stm32@2.12.0'
+            extra_url: 'https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json'
+            ext: bin
+            offset: 30
+            count: 5
+          - shard: stm32-8
+            family: stm32
+            run_id: '52445723203'
+            artifact: stm32-gcc-wasm
+            tarball: stm32-gcc-wasm-14.2.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'STMicroelectronics:stm32@2.12.0'
+            extra_url: 'https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json'
+            ext: bin
+            offset: 35
+            count: 5
+          - shard: stm32-9
+            family: stm32
+            run_id: '52445723203'
+            artifact: stm32-gcc-wasm
+            tarball: stm32-gcc-wasm-14.2.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'STMicroelectronics:stm32@2.12.0'
+            extra_url: 'https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json'
+            ext: bin
+            offset: 40
+            count: 5
+          - shard: stm32-10
+            family: stm32
+            run_id: '52445723203'
+            artifact: stm32-gcc-wasm
+            tarball: stm32-gcc-wasm-14.2.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'STMicroelectronics:stm32@2.12.0'
+            extra_url: 'https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json'
+            ext: bin
+            offset: 45
+            count: 6
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install pinned arduino-cli, core, and 100 libraries (once per shard)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cli"
+          curl -fsSL "https://github.com/arduino/arduino-cli/releases/download/v${ARDUINO_CLI_VERSION}/arduino-cli_${ARDUINO_CLI_VERSION}_Linux_64bit.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP/cli"
+          install -m 0755 "$RUNNER_TEMP/cli/arduino-cli" "$RUNNER_TEMP/arduino-cli"
+          CLI="$RUNNER_TEMP/arduino-cli"
+          if [ -n "${{ matrix.extra_url }}" ]; then
+            "$CLI" config init
+            "$CLI" config add board_manager.additional_urls "${{ matrix.extra_url }}"
+          fi
+          "$CLI" core update-index
+          "$CLI" core install "${{ matrix.core }}"
+          "$CLI" lib update-index
+
+          WORK="$RUNNER_TEMP/wasm-${{ matrix.shard }}"
+          mkdir -p "$WORK"
+          LIMIT="${{ inputs.limit }}"
+          [ -n "$LIMIT" ] || LIMIT=100
+          node -e "
+            const idx = require('./data/gcc-wasm-library-index.json');
+            const seen = new Set();
+            const out = [];
+            for (const l of idx.libraries) {
+              if (l.builtin || !l.canaryHeader || seen.has(l.name)) continue;
+              seen.add(l.name);
+              out.push({ name: l.name, version: l.version || '', header: l.canaryHeader });
+              if (out.length >= ${LIMIT}) break;
+            }
+            console.log(JSON.stringify(out));
+          " > "$WORK/libs.json"
+
+          node --input-type=module -e "
+            import fs from 'node:fs';
+            import { spawnSync } from 'node:child_process';
+            const libs = JSON.parse(fs.readFileSync('$WORK/libs.json', 'utf8'));
+            const cli = '$CLI';
+            const ok = [];
+            for (const lib of libs) {
+              const spec = lib.version ? lib.name + '@' + lib.version : lib.name;
+              let r = spawnSync(cli, ['lib', 'install', spec], { encoding: 'utf8', timeout: 120000 });
+              if (r.status !== 0 && lib.version) {
+                r = spawnSync(cli, ['lib', 'install', lib.name], { encoding: 'utf8', timeout: 120000 });
+              }
+              ok.push({ ...lib, installed: r.status === 0 });
+            }
+            fs.writeFileSync('$WORK/libs-installed.json', JSON.stringify(ok));
+            console.log('Installed ' + ok.filter(x => x.installed).length + '/' + ok.length + ' libraries');
+          "
+
+      - name: Download built GCC-WASM artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/wasm-${{ matrix.shard }}"
+          gh run download "${{ matrix.run_id }}" -n "${{ matrix.artifact }}" -D "$WORK"
+          cd "$WORK"
+          sha256sum -c SHA256SUMS
+          tar -xzf "${{ matrix.tarball }}"
+
+      - name: Verify Blink + Wire/SPI/EEPROM + 100 libraries per board in shard
+        shell: bash
+        run: |
+          set -uo pipefail
+          WORK="$RUNNER_TEMP/wasm-${{ matrix.shard }}"
+          CLI="$RUNNER_TEMP/arduino-cli"
+          REPORT="$WORK/verify-shard-${{ matrix.shard }}.jsonl"
+          : > "$REPORT"
+
+          node --input-type=module -e "
+            import fs from 'node:fs';
+            import path from 'node:path';
+            import { spawnSync } from 'node:child_process';
+
+            const reg = JSON.parse(fs.readFileSync('./data/fqbns.json', 'utf8'));
+            const fam = ('${{ matrix.family }}' === 'rp2350-riscv' || '${{ matrix.family }}' === 'rp2040-arm') ? 'rp2040' : '${{ matrix.family }}';
+            let boards = reg.fqbns.filter((b) => b.family === fam).map((b) => b.fqbn);
+            if ('${{ matrix.family }}' === 'rp2350-riscv') {
+              boards = ['rp2040:rp2040:rpipico2:arch=riscv'];
+            } else if ('${{ matrix.family }}' === 'rp2040-arm') {
+              boards = ['rp2040:rp2040:rpipico', 'rp2040:rp2040:rpipicow', 'rp2040:rp2040:rpipico2', 'rp2040:rp2040:rpipico2w'];
+            } else {
+              boards = boards.slice(${{ matrix.offset }}, ${{ matrix.offset }} + ${{ matrix.count }});
+            }
+            const libs = JSON.parse(fs.readFileSync('$WORK/libs-installed.json', 'utf8'));
+            const builtins = ['', 'Wire.h', 'SPI.h', 'EEPROM.h'];
+            const cases = [
+              ...builtins.map((h) => ({ name: h ? 'builtin:' + h : 'blink', header: h, builtin: true })),
+              ...libs.map((l) => ({ name: l.name, header: l.header, builtin: false, installed: l.installed })),
+            ];
+
+            const reportPath = '$REPORT';
+            let totalPass = 0, totalFail = 0, totalSkip = 0;
+
+            for (const fqbn of boards) {
+              let pass = 0, fail = 0, skip = 0;
+              console.log('=== BOARD ' + fqbn + ' (' + cases.length + ' sketches) ===');
+              for (let i = 0; i < cases.length; i++) {
+                const c = cases[i];
+                // Do not skip !c.installed libraries: core built-ins (CMSIS_DSP, IWatchdog,
+                // Arduino_CAN, Arduino_LED_Matrix, FatFSUSB, etc.) are bundled in the core.
+                const workDir = path.join('$WORK', 'run');
+                const args = [
+                  'scripts/verify-gcc-wasm.mjs',
+                  '--tools', '$WORK/tools', '--prefix', '${{ matrix.prefix }}',
+                  '--fqbn', fqbn, '--cli', '$CLI', '--ext', '${{ matrix.ext }}', '--work', workDir,
+                ];
+                if (c.header) args.push('--include', c.header);
+                const v = spawnSync(process.execPath, args, { encoding: 'utf8', timeout: 180000 });
+                fs.rmSync(workDir, { recursive: true, force: true });
+
+                const lastLine = (v.stdout || '').trim().split('\n').pop() || '';
+                let parsed = null;
+                try { parsed = JSON.parse(lastLine); } catch {}
+                if (v.status === 0 && parsed?.match) {
+                  pass++;
+                  fs.appendFileSync(reportPath, JSON.stringify({ board: fqbn, case: c.name, status: 'pass', bytes: parsed.bytes, sha256: parsed.candidateSha256 }) + '\n');
+                } else if ((v.stderr || '').includes('arduino-cli failed')) {
+                  skip++;
+                  fs.appendFileSync(reportPath, JSON.stringify({ board: fqbn, case: c.name, status: 'skip-incompat' }) + '\n');
+                } else {
+                  fail++;
+                  fs.appendFileSync(reportPath, JSON.stringify({ board: fqbn, case: c.name, status: 'fail', detail: parsed || (v.stderr || '').slice(-300) }) + '\n');
+                }
+              }
+              totalPass += pass; totalFail += fail; totalSkip += skip;
+              console.log('BOARD SUMMARY ' + fqbn + ': PASS=' + pass + ' FAIL=' + fail + ' SKIP=' + skip);
+            }
+            console.log('=== SHARD ${{ matrix.shard }} TOTAL: PASS=' + totalPass + ' FAIL=' + totalFail + ' SKIP=' + totalSkip + ' ===');
+            if (totalFail > 0) process.exitCode = 1;
+          "
+
+      - name: Upload shard report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-all-boards-${{ matrix.shard }}-report
+          path: ${{ runner.temp }}/wasm-${{ matrix.shard }}/verify-shard-${{ matrix.shard }}.jsonl
+          retention-days: 30

@@ -1,0 +1,133 @@
+# Verify built-in libraries (Wire, SPI, EEPROM) with GCC-WASM against unmodified
+# arduino-cli 1.5.1 using strict eval/hash-gate/check.mjs byte-identity checks.
+name: gcc-wasm-libs-verify
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SOURCE_DATE_EPOCH: '0'
+  ARDUINO_CLI_VERSION: '1.5.1'
+
+jobs:
+  verify-libs:
+    name: Verify ${{ matrix.family }} built-in libraries
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - family: renesas
+            run_id: '52538127595'
+            artifact: renesas-gcc-wasm
+            tarball: renesas-gcc-wasm-7.2.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'arduino:renesas_uno@1.6.0'
+            extra_url: ''
+            ext: bin
+            fqbns: 'arduino:renesas_uno:minima arduino:renesas_uno:unor4wifi'
+            libs: 'Wire.h SPI.h EEPROM.h'
+          - family: stm32
+            run_id: '52445723203'
+            artifact: stm32-gcc-wasm
+            tarball: stm32-gcc-wasm-14.2.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'STMicroelectronics:stm32@2.12.0'
+            extra_url: 'https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json'
+            ext: bin
+            fqbns: 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8'
+            libs: 'Wire.h SPI.h EEPROM.h'
+          - family: rp2350-riscv
+            run_id: '52445717341'
+            artifact: rp2350-riscv-gcc-wasm
+            tarball: rp2350-riscv-gcc-wasm-16.1.0.tar.gz
+            prefix: riscv32-unknown-elf
+            core: 'rp2040:rp2040@6.0.0'
+            extra_url: 'https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json'
+            ext: bin
+            fqbns: 'rp2040:rp2040:rpipico2:arch=riscv'
+            libs: 'Wire.h SPI.h EEPROM.h'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install pinned arduino-cli and core
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cli"
+          curl -fsSL "https://github.com/arduino/arduino-cli/releases/download/v${ARDUINO_CLI_VERSION}/arduino-cli_${ARDUINO_CLI_VERSION}_Linux_64bit.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP/cli"
+          install -m 0755 "$RUNNER_TEMP/cli/arduino-cli" "$RUNNER_TEMP/arduino-cli"
+          CLI="$RUNNER_TEMP/arduino-cli"
+          if [ -n "${{ matrix.extra_url }}" ]; then
+            "$CLI" config init
+            "$CLI" config add board_manager.additional_urls "${{ matrix.extra_url }}"
+          fi
+          "$CLI" core update-index
+          "$CLI" core install "${{ matrix.core }}"
+
+      - name: Download built GCC-WASM artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/wasm-${{ matrix.family }}"
+          mkdir -p "$WORK"
+          gh run download "${{ matrix.run_id }}" -n "${{ matrix.artifact }}" -D "$WORK"
+          cd "$WORK"
+          sha256sum -c SHA256SUMS
+          tar -xzf "${{ matrix.tarball }}"
+
+      - name: Verify built-in libraries with strict hash-gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/wasm-${{ matrix.family }}"
+          REPORT="$WORK/verify-libs-${{ matrix.family }}.jsonl"
+          : > "$REPORT"
+          FAIL=0
+          PASS=0
+          TOTAL=0
+          for fqbn in ${{ matrix.fqbns }}; do
+            for lib in ${{ matrix.libs }}; do
+              TOTAL=$((TOTAL + 1))
+              echo "=== ($TOTAL) $fqbn + $lib ==="
+              if node scripts/verify-gcc-wasm.mjs \
+                --tools "$WORK/tools" \
+                --prefix "${{ matrix.prefix }}" \
+                --fqbn "$fqbn" \
+                --include "$lib" \
+                --cli "$RUNNER_TEMP/arduino-cli" \
+                --ext "${{ matrix.ext }}" \
+                --work "$WORK/b-$(echo "${fqbn}_${lib}" | tr ':=.' '___')" | tee -a "$REPORT"; then
+                PASS=$((PASS + 1))
+                echo "PASS $fqbn + $lib"
+              else
+                echo "::error::FAIL $fqbn + $lib"
+                FAIL=1
+              fi
+            done
+          done
+          echo "=== SUMMARY ${{ matrix.family }} libs: $PASS/$TOTAL PASS ==="
+          exit "$FAIL"
+
+      - name: Upload library verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-libs-${{ matrix.family }}-report
+          path: ${{ runner.temp }}/wasm-${{ matrix.family }}/verify-libs-${{ matrix.family }}.jsonl
+          retention-days: 30

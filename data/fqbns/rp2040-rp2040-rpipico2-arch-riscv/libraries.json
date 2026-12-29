@@ -16,11 +16,11 @@
     "not-applicable-to-family"
   ],
   "counts": {
-    "packed": 65,
-    "installable-not-packed": 11,
+    "packed": 67,
+    "installable-not-packed": 9,
     "not-applicable-to-family": 24
   },
-  "note": "Evaluation manifest only. packed rows are backed by real verified pack files; no runtime/browser/L2/ready claim. Not-applicable is an honest status, not a missing row. pack100-rp: 0 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 64 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 62 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 63 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 64 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 65 packed rows from real offline-verified packs; no browser run, no L2, no ready claim.",
+  "note": "Evaluation manifest only. packed rows are backed by real verified pack files; no runtime/browser/L2/ready claim. Not-applicable is an honest status, not a missing row. pack100-rp: 0 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 64 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 62 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 63 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 64 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 65 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 66 packed rows from real offline-verified packs; no browser run, no L2, no ready claim. pack100-rp: 67 packed rows from real offline-verified packs; no browser run, no L2, no ready claim.",
   "rows": [
     {
       "rank": 1,
@@ -1316,9 +1316,22 @@
     {
       "rank": 46,
       "name": "Adafruit VS1053 Library",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: Adafruit_VS1053.h): /home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/SD/src/utility/Sd2PinMap.h:527:2: error: #error Architecture or board not supported.",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/rp2040-rp2040-rpipico2-arch-riscv/Adafruit_VS1053_Library/1.4.5/4eb5501e/pack.tar.br",
+        "bytes": 30776,
+        "sha256": "65d75f316f6c4f9aeb4fc198f1b13d9ce1e7d45442c0c7a2d9d31c1c2e21a64b",
+        "version": "1.4.5",
+        "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
+        "verified": true,
+        "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+        "coreVersion": "6.0.0",
+        "sourceSha256": "b2363d761c79287e2a2a1d6d101ab0e9848dc4218ace2012bc31aee85906ea43",
+        "objectCount": 1,
+        "canaryHeader": "Adafruit_VS1053.h",
+        "canaryOk": true
+      },
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install Adafruit VS1053 Library@1.4.5: 1 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipico2:arch=riscv core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "Adafruit VS1053 Library",
@@ -1327,7 +1340,13 @@
         ],
         "version": "1.0.0",
         "index": "/home/danish1075/.arduino15/library_index.json",
-        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/SD/src/utility/Sd2PinMap.h:527:2: error: #error Architecture or board not supported."
+        "buildFailure": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/SD/src/utility/Sd2PinMap.h:527:2: error: #error Architecture or board not supported.",
+        "sourceSha256": "b2363d761c79287e2a2a1d6d101ab0e9848dc4218ace2012bc31aee85906ea43",
+        "sourceKind": "arduino-cli-lib-install",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/Adafruit_VS1053_Library",
+        "installedBy": "arduino-cli",
+        "canaryOk": true,
+        "objectCount": 1
       }
     },
     {
@@ -1709,9 +1728,22 @@
     {
       "rank": 62,
       "name": "WebSockets",
-      "status": "installable-not-packed",
-      "pack": null,
-      "reason": "Named build failure: no canary header compiled for rp2040:rp2040:rpipico2:arch=riscv with the board's real flags (headers tried: WebSockets.h, WebSockets4WebServer.h, WebSocketsClient.h, WebSocketsNetworkClient.h, WebSocketsNetworkClientSecure.h, WebSocketsServer.h, WebSocketsVersion.h, SocketIOclient.h): /home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/wl_definitions.h:54:20: error: 'WL_NO_SHIELD' conflicts with a previous declaration",
+      "status": "packed",
+      "pack": {
+        "path": "dist/pack100/rp2040-rp2040-rpipico2-arch-riscv/WebSockets/2.7.2/4eb5501e/pack.tar.br",
+        "bytes": 115250,
+        "sha256": "80939d64334382d339b09976412a259532d4484969cf1733070de64559b6e5ed",
+        "version": "2.7.2",
+        "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
+        "verified": true,
+        "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+        "coreVersion": "6.0.0",
+        "sourceSha256": "65413a0c5c58f532ccf01aba78126fbfca7afb0877b97bff6d5bb7993ddd59d7",
+        "objectCount": 7,
+        "canaryHeader": "WebSockets.h",
+        "canaryOk": true
+      },
+      "reason": "Real GCC-built library pack from arduino-cli-lib-install WebSockets@2.7.2: 7 canary objects, headers verbatim, offline-verified with rp2040:rp2040:rpipico2:arch=riscv core flagsHash.",
       "evidence": {
         "source": "library-manager-index",
         "indexName": "WebSockets",
@@ -1720,7 +1752,13 @@
           "*"
         ],
         "category": "Communication",
-        "buildFailure": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/wl_definitions.h:54:20: error: 'WL_NO_SHIELD' conflicts with a previous declaration"
+        "buildFailure": "/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/cores/rp2040/wl_definitions.h:54:20: error: 'WL_NO_SHIELD' conflicts with a previous declaration",
+        "sourceSha256": "65413a0c5c58f532ccf01aba78126fbfca7afb0877b97bff6d5bb7993ddd59d7",
+        "sourceKind": "arduino-cli-lib-install",
+        "sourcePath": "/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries/WebSockets",
+        "installedBy": "arduino-cli",
+        "canaryOk": true,
+        "objectCount": 7
       }
     },
     {

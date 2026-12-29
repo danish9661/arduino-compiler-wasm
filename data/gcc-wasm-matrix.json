@@ -1,0 +1,2767 @@
+{
+  "schema": 1,
+  "kind": "gcc-wasm-board-matrix",
+  "architecture": {
+    "layer1": "Precompiled invariant base archives (core.a, libfsp.a, libpico.a, esp32*-libs) built per multilib/board in CI.",
+    "layer2": "Unmodified upstream third-party and user libraries compiled from source directly by GCC-WASM (cc1/cc1plus + as).",
+    "layer3": "Compiled library .o/.a artifacts cached in browser IndexedDB keyed by (name@version, gccVersion, flagsHash)."
+  },
+  "counts": {
+    "totalBoards": 70,
+    "totalToolchains": 7,
+    "byToolchain": {
+      "avr": 4,
+      "rp2040-arm": 4,
+      "rp2350-riscv": 1,
+      "stm32": 51,
+      "esp32-xtensa": 2,
+      "esp32-rv32": 6,
+      "renesas": 2
+    },
+    "byVerificationStatus": {
+      "pass": 62,
+      "ci-pending": 8
+    }
+  },
+  "toolchains": {
+    "avr": {
+      "id": "avr-gcc-7.3.0",
+      "prefix": "avr",
+      "gccVersion": "7.3.0-atmel3.6.1-arduino7",
+      "binutilsVersion": "2.26",
+      "lto": true,
+      "license": "GPL-3.0-or-later",
+      "packager": "avr-objcopy -O ihex -R .eeprom",
+      "outputExt": "hex",
+      "workflow": ".github/workflows/gcc-wasm-avr.yml",
+      "buildRunId": "52444063982",
+      "artifact": "repath-sim/avr-toolchain-wasm@v1.1.0",
+      "artifactMB": 14.96,
+      "baseLibsStrategy": "precompiled install.tar + core.a cached in IndexedDB",
+      "bareMetal": {
+        "supported": true,
+        "entry": "main",
+        "skipInoPreprocess": true
+      }
+    },
+    "renesas": {
+      "id": "arm-none-eabi-gcc-7.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "7.2.1 (7-2017q4)",
+      "binutilsVersion": "2.29.1",
+      "lto": false,
+      "license": "GPL-3.0-or-later",
+      "packager": "arm-none-eabi-objcopy -O binary -j .text -j .data",
+      "outputExt": "bin",
+      "workflow": ".github/workflows/gcc-wasm-renesas.yml",
+      "buildRunId": "52444265816",
+      "artifact": "renesas-gcc-wasm",
+      "artifactMB": 11.17,
+      "baseLibsStrategy": "precompiled libfsp.a + multilib runtime .a + core.a cached in IndexedDB",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      }
+    },
+    "stm32": {
+      "id": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "license": "GPL-3.0-or-later",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "outputExt": "bin",
+      "workflow": ".github/workflows/gcc-wasm-stm32.yml",
+      "buildRunId": "52445723203",
+      "artifact": "stm32-gcc-wasm",
+      "artifactMB": 16.66,
+      "baseLibsStrategy": "multilib runtime .a (grouped by CPU/FPU) + core.a cached in IndexedDB",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      }
+    },
+    "rp2040-arm": {
+      "id": "arm-none-eabi-gcc-16.1.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "16.1.0 (pqt-gcc 5.0.0-9576866)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "license": "GPL-3.0-or-later",
+      "packager": "arm-none-eabi-objcopy -O binary (picotool uf2 for .uf2)",
+      "outputExt": "bin",
+      "workflow": ".github/workflows/gcc-wasm-rp2040.yml",
+      "buildRunId": "52445700813",
+      "artifact": "rp2040-gcc-wasm",
+      "artifactMB": 18.02,
+      "baseLibsStrategy": "precompiled libpico.a/liblwip.a + core.a cached in IndexedDB",
+      "bareMetal": {
+        "supported": true,
+        "entry": "main",
+        "skipInoPreprocess": true
+      }
+    },
+    "rp2350-riscv": {
+      "id": "riscv32-unknown-elf-gcc-16.1.0",
+      "prefix": "riscv32-unknown-elf",
+      "gccVersion": "16.1.0 (pqt-gcc-riscv 5.0.0-9576866)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "license": "GPL-3.0-or-later",
+      "packager": "riscv32-unknown-elf-objcopy -O binary (picotool uf2 for .uf2)",
+      "outputExt": "bin",
+      "workflow": ".github/workflows/gcc-wasm-rp2040-riscv.yml",
+      "buildRunId": "52445717341",
+      "artifact": "rp2350-riscv-gcc-wasm",
+      "artifactMB": 24.43,
+      "baseLibsStrategy": "precompiled libpico.a/liblwip.a + core.a cached in IndexedDB",
+      "bareMetal": {
+        "supported": true,
+        "entry": "main",
+        "skipInoPreprocess": true
+      }
+    },
+    "esp32-rv32": {
+      "id": "riscv32-esp-elf-gcc-14.2.0",
+      "prefix": "riscv32-esp-elf",
+      "gccVersion": "esp-14.2.0_20260121",
+      "binutilsVersion": "esp-2.43.1_20260121",
+      "lto": false,
+      "license": "GPL-3.0-or-later",
+      "packager": "esptool elf2image",
+      "outputExt": "bin",
+      "workflow": ".github/workflows/gcc-wasm-esp32.yml",
+      "buildRunId": "52445729772",
+      "artifact": "riscv32-esp-elf-gcc-wasm",
+      "artifactMB": 19.92,
+      "baseLibsStrategy": "lazy per-chip esp32*-libs (.a) + core.a cached in IndexedDB",
+      "bareMetal": {
+        "supported": true,
+        "entry": "app_main",
+        "skipInoPreprocess": true
+      }
+    },
+    "esp32-xtensa": {
+      "id": "xtensa-esp-elf-gcc-14.2.0",
+      "prefix": "xtensa-esp-elf",
+      "gccVersion": "esp-14.2.0_20260121",
+      "binutilsVersion": "esp-2.43.1_20260121",
+      "lto": false,
+      "license": "GPL-3.0-or-later",
+      "packager": "esptool elf2image",
+      "outputExt": "bin",
+      "workflow": ".github/workflows/gcc-wasm-esp32.yml",
+      "buildRunId": "52445729772",
+      "artifact": "xtensa-esp-elf-gcc-wasm",
+      "artifactMB": 14.76,
+      "baseLibsStrategy": "lazy per-chip esp32*-libs (.a) + core.a cached in IndexedDB",
+      "bareMetal": {
+        "supported": true,
+        "entry": "app_main",
+        "skipInoPreprocess": true
+      }
+    }
+  },
+  "boards": [
+    {
+      "fqbn": "arduino:avr:uno",
+      "slug": "arduino-avr-uno",
+      "family": "avr",
+      "board": "uno",
+      "coreVersion": "1.8.8",
+      "toolchainKey": "avr",
+      "toolchainId": "avr-gcc-7.3.0",
+      "prefix": "avr",
+      "gccVersion": "7.3.0-atmel3.6.1-arduino7",
+      "binutilsVersion": "2.26",
+      "lto": true,
+      "outputExt": "hex",
+      "packager": "avr-objcopy -O ihex -R .eeprom",
+      "flagsHash": "c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52444063982",
+        "bytes": 2615,
+        "sha256": "fca1d74f3e16ea45d3e7aaf7d3b89f0dabb462a645d241aa5cf74dce11fb84c3",
+        "extraCases": [
+          "serial:PASS",
+          "wire+spi:PASS"
+        ]
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/arduino-avr-uno/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 81,
+        "installable-not-packed": 10,
+        "not-applicable-to-family": 9
+      }
+    },
+    {
+      "fqbn": "arduino:avr:nano:cpu=atmega328old",
+      "slug": "arduino-avr-nano-cpu-atmega328old",
+      "family": "avr",
+      "board": "nano (ATmega328 old bootloader)",
+      "coreVersion": "1.8.8",
+      "toolchainKey": "avr",
+      "toolchainId": "avr-gcc-7.3.0",
+      "prefix": "avr",
+      "gccVersion": "7.3.0-atmel3.6.1-arduino7",
+      "binutilsVersion": "2.26",
+      "lto": true,
+      "outputExt": "hex",
+      "packager": "avr-objcopy -O ihex -R .eeprom",
+      "flagsHash": "7ea73029e8b29ab6a38e3c0608f7a51585aad666e8c7c371c792ec30724510e8",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52444063982",
+        "bytes": 2615,
+        "sha256": "fca1d74f3e16ea45d3e7aaf7d3b89f0dabb462a645d241aa5cf74dce11fb84c3"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/arduino-avr-nano-cpu-atmega328old/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 81,
+        "installable-not-packed": 10,
+        "not-applicable-to-family": 9
+      }
+    },
+    {
+      "fqbn": "arduino:avr:mega:cpu=atmega2560",
+      "slug": "arduino-avr-mega-cpu-atmega2560",
+      "family": "avr",
+      "board": "mega (ATmega2560)",
+      "coreVersion": "1.8.8",
+      "toolchainKey": "avr",
+      "toolchainId": "avr-gcc-7.3.0",
+      "prefix": "avr",
+      "gccVersion": "7.3.0-atmel3.6.1-arduino7",
+      "binutilsVersion": "2.26",
+      "lto": true,
+      "outputExt": "hex",
+      "packager": "avr-objcopy -O ihex -R .eeprom",
+      "flagsHash": "1f9bcfad6ab7c543a0926243b096e95e7530884d7dde172ecf13834564d47110",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52444063982",
+        "bytes": 4333,
+        "sha256": "96f3522d7fc44513674268d6d3e3b434f30114b68c8ebd0f21045e3bccb4719c",
+        "extraCases": [
+          "blink+serial:PASS"
+        ]
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/arduino-avr-mega-cpu-atmega2560/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 83,
+        "installable-not-packed": 8,
+        "not-applicable-to-family": 9
+      }
+    },
+    {
+      "fqbn": "arduino:avr:leonardo",
+      "slug": "arduino-avr-leonardo",
+      "family": "avr",
+      "board": "leonardo",
+      "coreVersion": "1.8.8",
+      "toolchainKey": "avr",
+      "toolchainId": "avr-gcc-7.3.0",
+      "prefix": "avr",
+      "gccVersion": "7.3.0-atmel3.6.1-arduino7",
+      "binutilsVersion": "2.26",
+      "lto": true,
+      "outputExt": "hex",
+      "packager": "avr-objcopy -O ihex -R .eeprom",
+      "flagsHash": "5556439be5b84f94857f6704d230021112903aea80b952d995288f21f0bdb284",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52444063982",
+        "bytes": 11149,
+        "sha256": "0f1107d14f8d644d945ec77c98aebb322a033d4ab77495222fbacf5e34827287"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/arduino-avr-leonardo/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 82,
+        "installable-not-packed": 9,
+        "not-applicable-to-family": 9
+      }
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico",
+      "slug": "rp2040-rp2040-rpipico",
+      "family": "rp2040",
+      "board": "Raspberry Pi Pico",
+      "coreVersion": "6.0.0",
+      "toolchainKey": "rp2040-arm",
+      "toolchainId": "arm-none-eabi-gcc-16.1.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "16.1.0 (pqt-gcc 5.0.0-9576866)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary (picotool uf2 for .uf2)",
+      "flagsHash": "608479fd51c49e37f95057349a0ede8808a51ae583848aee584981ffe9d3f035",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52545972524",
+        "bytes": 71288,
+        "sha256": "98e11e12e46613bcc14742607901aa9e27de1604ed866882736de48d233dded8"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/rp2040-rp2040-rpipico/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 68,
+        "installable-not-packed": 8,
+        "not-applicable-to-family": 24
+      }
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipicow",
+      "slug": "rp2040-rp2040-rpipicow",
+      "family": "rp2040",
+      "board": "Raspberry Pi Pico W",
+      "coreVersion": "6.0.0",
+      "toolchainKey": "rp2040-arm",
+      "toolchainId": "arm-none-eabi-gcc-16.1.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "16.1.0 (pqt-gcc 5.0.0-9576866)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary (picotool uf2 for .uf2)",
+      "flagsHash": "390fb53ff0fc3de69a7c64e42678d4ad8a3ab38ddf075f1d610fb14f21dcabd1",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52545972524",
+        "bytes": 329924,
+        "sha256": "353ff20f21ce7324f3f9d0c163e8cb92e7464f4da14f0e092fc6f21a3bb096d0"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/rp2040-rp2040-rpipicow/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 68,
+        "installable-not-packed": 8,
+        "not-applicable-to-family": 24
+      }
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico2",
+      "slug": "rp2040-rp2040-rpipico2",
+      "family": "rp2040",
+      "board": "Raspberry Pi Pico 2 (ARM)",
+      "coreVersion": "6.0.0",
+      "toolchainKey": "rp2040-arm",
+      "toolchainId": "arm-none-eabi-gcc-16.1.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "16.1.0 (pqt-gcc 5.0.0-9576866)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary (picotool uf2 for .uf2)",
+      "flagsHash": "b29d72771a850c510c1e3f9bd81ddce25322c1b6bb5a1254ce60bcdde0ed25e5",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52545972524",
+        "bytes": 70324,
+        "sha256": "80549209235684bdfa05c22349aa1e1c724d92a18501242df4163f340d749509"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/rp2040-rp2040-rpipico2/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 68,
+        "installable-not-packed": 8,
+        "not-applicable-to-family": 24
+      }
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico2w",
+      "slug": "rp2040-rp2040-rpipico2w",
+      "family": "rp2040",
+      "board": "Raspberry Pi Pico 2W",
+      "coreVersion": "6.0.0",
+      "toolchainKey": "rp2040-arm",
+      "toolchainId": "arm-none-eabi-gcc-16.1.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "16.1.0 (pqt-gcc 5.0.0-9576866)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary (picotool uf2 for .uf2)",
+      "flagsHash": "a3dbce9eeac6d6387daf20977e91e5f67ab24697ff6ae326cfa72c4528dbf37c",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52545972524",
+        "bytes": 328208,
+        "sha256": "ff426a6ef01cae520e2b21df3b995305605a088b5caf6e9d346a86ff5707d436"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/rp2040-rp2040-rpipico2w/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 68,
+        "installable-not-packed": 8,
+        "not-applicable-to-family": 24
+      }
+    },
+    {
+      "fqbn": "rp2040:rp2040:rpipico2:arch=riscv",
+      "slug": "rp2040-rp2040-rpipico2-arch-riscv",
+      "family": "rp2040",
+      "board": "Raspberry Pi Pico 2 (RISC-V Hazard3)",
+      "coreVersion": "6.0.0",
+      "toolchainKey": "rp2350-riscv",
+      "toolchainId": "riscv32-unknown-elf-gcc-16.1.0",
+      "prefix": "riscv32-unknown-elf",
+      "gccVersion": "16.1.0 (pqt-gcc-riscv 5.0.0-9576866)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "riscv32-unknown-elf-objcopy -O binary (picotool uf2 for .uf2)",
+      "flagsHash": "4eb5501e84080a382a782c4cbb9df2c3f700d747a657eadb2f93494b86980c66",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52460760586",
+        "bytes": 91440,
+        "sha256": "14d1db18da44db53e17e4b5224566861c422c56b4cd91f41e3a36d52f6d182a7"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/rp2040-rp2040-rpipico2-arch-riscv/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 67,
+        "installable-not-packed": 9,
+        "not-applicable-to-family": 24
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8",
+      "slug": "stm32-genf1-bluepill-f103c8",
+      "family": "stm32",
+      "board": "Blue Pill F103C8 (GenF1)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "5509950b606e82383096084c534246b28c5d994fdf2d85110996ea9b3d911377",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 11168,
+        "sha256": "439e042588e135d7cb5c59a038ae3bec29ef361083bfb2a1961436cb8e7b92c8"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf1-bluepill-f103c8/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 67,
+        "installable-not-packed": 15,
+        "not-applicable-to-family": 18
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE",
+      "slug": "stm32-nucleo64-nucleo-f411re",
+      "family": "stm32",
+      "board": "NUCLEO_F411RE (Nucleo_64)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "7cea09935768c973858fdce86e8cc8f31bc707f0dd3df980cc2823a276ee7dd7",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 12128,
+        "sha256": "ffa2ea8c1a1afe925a7226e20529631fe2e1a4b4583f83601d05cd3f5028c5f7"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo64-nucleo-f411re/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 67,
+        "installable-not-packed": 15,
+        "not-applicable-to-family": 18
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG",
+      "slug": "stm32-disco-disco-f407vg",
+      "family": "stm32",
+      "board": "DISCO_F407VG (Disco)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "887b60aa4981a6858bcdfd976ae38c4c1c8fd9a2ea52c47104c061761047704d",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 13944,
+        "sha256": "55dcc9ac96469ad02e72eb2088725ba9edb1adbd78f5cea2cac9781b37ebc3db"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-disco-disco-f407vg/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 67,
+        "installable-not-packed": 15,
+        "not-applicable-to-family": 18
+      }
+    },
+    {
+      "fqbn": "esp32:esp32:esp32",
+      "slug": "esp32-esp32-esp32",
+      "family": "esp32",
+      "board": "ESP32 (Xtensa)",
+      "coreVersion": "3.3.10",
+      "toolchainKey": "esp32-xtensa",
+      "toolchainId": "xtensa-esp-elf-gcc-14.2.0",
+      "prefix": "xtensa-esp-elf",
+      "gccVersion": "esp-14.2.0_20260121",
+      "binutilsVersion": "esp-2.43.1_20260121",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "esptool elf2image",
+      "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "ci-pending",
+        "runId": "52460760586",
+        "bytes": null,
+        "sha256": null
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "app_main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/esp32-esp32-esp32/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 74,
+        "installable-not-packed": 8,
+        "not-applicable-to-family": 18
+      }
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s3",
+      "slug": "esp32-esp32-esp32s3",
+      "family": "esp32",
+      "board": "ESP32-S3 (Xtensa)",
+      "coreVersion": "3.3.10",
+      "toolchainKey": "esp32-xtensa",
+      "toolchainId": "xtensa-esp-elf-gcc-14.2.0",
+      "prefix": "xtensa-esp-elf",
+      "gccVersion": "esp-14.2.0_20260121",
+      "binutilsVersion": "esp-2.43.1_20260121",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "esptool elf2image",
+      "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "ci-pending",
+        "runId": "52460760586",
+        "bytes": null,
+        "sha256": null
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "app_main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/esp32-esp32-esp32s3/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 74,
+        "installable-not-packed": 8,
+        "not-applicable-to-family": 18
+      }
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c3",
+      "slug": "esp32-esp32-esp32c3",
+      "family": "esp32",
+      "board": "ESP32-C3 (RISC-V)",
+      "coreVersion": "3.3.10",
+      "toolchainKey": "esp32-rv32",
+      "toolchainId": "riscv32-esp-elf-gcc-14.2.0",
+      "prefix": "riscv32-esp-elf",
+      "gccVersion": "esp-14.2.0_20260121",
+      "binutilsVersion": "esp-2.43.1_20260121",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "esptool elf2image",
+      "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "ci-pending",
+        "runId": "52460760586",
+        "bytes": null,
+        "sha256": null
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "app_main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/esp32-esp32-esp32c3/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 74,
+        "installable-not-packed": 8,
+        "not-applicable-to-family": 18
+      }
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c6",
+      "slug": "esp32-esp32-esp32c6",
+      "family": "esp32",
+      "board": "ESP32-C6 (RISC-V)",
+      "coreVersion": "3.3.10",
+      "toolchainKey": "esp32-rv32",
+      "toolchainId": "riscv32-esp-elf-gcc-14.2.0",
+      "prefix": "riscv32-esp-elf",
+      "gccVersion": "esp-14.2.0_20260121",
+      "binutilsVersion": "esp-2.43.1_20260121",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "esptool elf2image",
+      "flagsHash": "cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "ci-pending",
+        "runId": "52460760586",
+        "bytes": null,
+        "sha256": null
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "app_main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/esp32-esp32-esp32c6/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 71,
+        "installable-not-packed": 11,
+        "not-applicable-to-family": 18
+      }
+    },
+    {
+      "fqbn": "arduino:renesas_uno:minima",
+      "slug": "arduino-renesas-uno-minima",
+      "family": "renesas",
+      "board": "MINIMA (Uno R4 Minima)",
+      "coreVersion": "1.6.0",
+      "toolchainKey": "renesas",
+      "toolchainId": "arm-none-eabi-gcc-7.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "7.2.1 (7-2017q4)",
+      "binutilsVersion": "2.29.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary -j .text -j .data",
+      "flagsHash": "34390aa7293ef8171f96a3358dee1cad2499f28c489465a8629d476ad73b5f04",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52456523222",
+        "bytes": 39016,
+        "sha256": "593d5adc986491a5acb8d168259fe81276e214afedb94288c0ccfd34a2e0de13"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/arduino-renesas-uno-minima/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 75,
+        "installable-not-packed": 25,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "arduino:renesas_uno:unor4wifi",
+      "slug": "arduino-renesas-uno-unor4wifi",
+      "family": "renesas",
+      "board": "UNOWIFIR4 (Uno R4 WiFi)",
+      "coreVersion": "1.6.0",
+      "toolchainKey": "renesas",
+      "toolchainId": "arm-none-eabi-gcc-7.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "7.2.1 (7-2017q4)",
+      "binutilsVersion": "2.29.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary -j .text -j .data",
+      "flagsHash": "beebe5bdb9215077678f9de5a6a493390c707269d91f2ba40270301c2c5456f4",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52456523222",
+        "bytes": 51888,
+        "sha256": "a96fca6e83ab715b73b5c86f57d369bff90a012a698628484242291bfc308e71"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/arduino-renesas-uno-unor4wifi/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 77,
+        "installable-not-packed": 23,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F429ZI",
+      "slug": "stm32-nucleo144-nucleo-f429zi",
+      "family": "stm32",
+      "board": "NUCLEO_F429ZI (Nucleo_144)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "815cf0e8cd58c71e9e8cf040aae8606b11de0ddc2d66128e45908f5aed94a88f",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 14352,
+        "sha256": "47544c5e03e6472f750c98a81a9ee7ca39ce3c0002bdd5152bd136d529577576"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo144-nucleo-f429zi/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 74,
+        "installable-not-packed": 26,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CE",
+      "slug": "stm32-genf4-blackpill-f401ce",
+      "family": "stm32",
+      "board": "BLACKPILL_F401CE (GenF4)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "a8a390fefc1d7f2f000ecc0307f9441d340d3ff740031a09bf524015988a0a16",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 11800,
+        "sha256": "2ff34c825fc613af444dc888c7878859e221c60304ab3f3515141aa664ff9323"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf4-blackpill-f401ce/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 74,
+        "installable-not-packed": 26,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE",
+      "slug": "stm32-genf4-blackpill-f411ce",
+      "family": "stm32",
+      "board": "BLACKPILL_F411CE (GenF4)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "6f4b163d6e8179edf589427a1b14c1d9f79e50c32f6848915692e059b88862be",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 11820,
+        "sha256": "4cb5107f7710929bb54903c8c30cdfd87d85a648d37eddce15ef923cd4001cef"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf4-blackpill-f411ce/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 74,
+        "installable-not-packed": 26,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VETX",
+      "slug": "stm32-genf4-generic-f407vetx",
+      "family": "stm32",
+      "board": "GENERIC_F407VETX (GenF4)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "cf5624054047a75e0549ee4d608fee3a51467fec19902933e5bb59109b3729ae",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 13888,
+        "sha256": "498311dd0edb45e645ae03231a3adbcb886a224f3bc41132f50858212d9533d2"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf4-generic-f407vetx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE",
+      "slug": "stm32-nucleo64-nucleo-f401re",
+      "family": "stm32",
+      "board": "NUCLEO_F401RE (Nucleo_64)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "76f1d1c5f585ad77e2aea4761119711e13a84ca37e296db1ef20725097b919c2",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 12108,
+        "sha256": "1c4004fe45fdf68b56f0a79d55101e22a30fbfcae78d38fc0152812e77a6d4ce"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo64-nucleo-f401re/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 74,
+        "installable-not-packed": 26,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F401RETX",
+      "slug": "stm32-genf4-generic-f401retx",
+      "family": "stm32",
+      "board": "GENERIC_F401RETX (GenF4)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "df050f7876ca51625c80653556d5c67a44e5d9a551c1c39478d2b34b6349c184",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 12100,
+        "sha256": "b12ada0a5783b939b4f979eda83a9e3c43202f56b2a5dc3446c78bb712a0514d"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf4-generic-f401retx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CC",
+      "slug": "stm32-genf4-blackpill-f401cc",
+      "family": "stm32",
+      "board": "BLACKPILL_F401CC (GenF4)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "882478cf43a300993739d514ea29546d289ab9b3cf760ca80004d94e1efef05d",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 11800,
+        "sha256": "5c9d3371be87f873c01d2da7e2159544d9a04436165b987769e69f18c2628f3b"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf4-blackpill-f401cc/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 74,
+        "installable-not-packed": 26,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F411RETX",
+      "slug": "stm32-genf4-generic-f411retx",
+      "family": "stm32",
+      "board": "GENERIC_F411RETX (GenF4)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "3180c2df56e30f554babb578e0f781050219bff906f9b79d1dd2e4c2b56a84af",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 12116,
+        "sha256": "96c72e160952d94332c155bca2c4ff8050b901d12f02dc42a32f94b40c65ec4e"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf4-generic-f411retx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F407VGTX",
+      "slug": "stm32-genf4-generic-f407vgtx",
+      "family": "stm32",
+      "board": "GENERIC_F407VGTX (GenF4)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "b766f5febbcf153082e48f9d7fbbc44a830577a7f87103dfc735e76d19ffbfd6",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 13888,
+        "sha256": "498311dd0edb45e645ae03231a3adbcb886a224f3bc41132f50858212d9533d2"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf4-generic-f407vgtx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=BLACK_F407VE",
+      "slug": "stm32-genf4-black-f407ve",
+      "family": "stm32",
+      "board": "BLACK_F407VE (GenF4)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "9b5105b11738b4e53bc995ab34e15daf41667c50794ba619999ccf93757abcb9",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 13732,
+        "sha256": "b618adcbb4a28e142b61d896c34f9bb0d3105bf2378786efc85d15239d8e5798"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf4-black-f407ve/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F429ZI",
+      "slug": "stm32-disco-disco-f429zi",
+      "family": "stm32",
+      "board": "DISCO_F429ZI (Disco)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "b1655fda7e5f4a9e0c8076d5f393e03775450b057b757c3ca50e0f13a85e9558",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 14208,
+        "sha256": "c79294db40880ed0093f11adde209cffbb0d7971fb2e77f8c1912a9ddcefa8e2"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-disco-disco-f429zi/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F429ZITX",
+      "slug": "stm32-genf4-generic-f429zitx",
+      "family": "stm32",
+      "board": "GENERIC_F429ZITX (GenF4)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "e223fae2fae454cefe87456af04552ca3b7f03235de4a1659187348d55409fa9",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 14348,
+        "sha256": "c4cbe32df949675614545855a7d74d6d8d510a67a4166a7e7d1b8c39a869fa00"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf4-generic-f429zitx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CEUX",
+      "slug": "stm32-genwb-generic-wb55ceux",
+      "family": "stm32",
+      "board": "GENERIC_WB55CEUX (GenWB)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "3b7dd4e9bf6e5ac696386690e4cd9d6a3b727218b01d37e1b03049fa06e0b172",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 11436,
+        "sha256": "baad55ff67b6b36f74e24f46074c70c6274cabe205d1a05b15c6e04d2bdd4572"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genwb-generic-wb55ceux/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenWB:pnum=GENERIC_WB55CCUX",
+      "slug": "stm32-genwb-generic-wb55ccux",
+      "family": "stm32",
+      "board": "GENERIC_WB55CCUX (GenWB)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "afe4561ffef52459d328efc6ef9ad0f94d64da4585ec8bfe99e6e2f3810de5b3",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 11436,
+        "sha256": "baad55ff67b6b36f74e24f46074c70c6274cabe205d1a05b15c6e04d2bdd4572"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genwb-generic-wb55ccux/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenG4:pnum=GENERIC_G474RETX",
+      "slug": "stm32-geng4-generic-g474retx",
+      "family": "stm32",
+      "board": "GENERIC_G474RETX (GenG4)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "4851b8bf2700cbb7ab0a154d86349b32d53afb2b60b78e469904a0466b8818f8",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 16852,
+        "sha256": "8157e2890ea9b4c5e8f926a277d12b8e2b1e803941c32b64d523e9046f3e8f3c"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-geng4-generic-g474retx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenG4:pnum=WEACT_G474CE",
+      "slug": "stm32-geng4-weact-g474ce",
+      "family": "stm32",
+      "board": "WEACT_G474CE (GenG4)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "b311701e6d95b5e8a45f131a3c57138ecfa6e5eac6d55fc49b7e8b8bd04d7176",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 15780,
+        "sha256": "adc245f4d73ff8c005e96b570d03ed6ab0881c94a8c667a8e1125c9bb610aadc"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-geng4-weact-g474ce/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX",
+      "slug": "stm32-genl4-generic-l476rgtx",
+      "family": "stm32",
+      "board": "GENERIC_L476RGTX (GenL4)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "9b9acddb3b9d3f4632b377e8dd6307db0b810dcb41f9e4a7b7e4bd680f29bed3",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 15544,
+        "sha256": "fc1db3f720b6894cbce03925d210b87390c98c9fa8e5ed1592a68f364fa90bf3"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genl4-generic-l476rgtx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103CB",
+      "slug": "stm32-genf1-bluepill-f103cb",
+      "family": "stm32",
+      "board": "BLUEPILL_F103CB (GenF1)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "32ea8e25aeb8e69a141b0905eac169843b7657ecc5379d0c39d90c2bc055796a",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 11168,
+        "sha256": "439e042588e135d7cb5c59a038ae3bec29ef361083bfb2a1961436cb8e7b92c8"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf1-bluepill-f103cb/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 74,
+        "installable-not-packed": 26,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLACKPILL_F103CB",
+      "slug": "stm32-genf1-blackpill-f103cb",
+      "family": "stm32",
+      "board": "BLACKPILL_F103CB (GenF1)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "aa16d1f4b46daecb5c81d567e395a8b2828a67c512b76e5e46060456ac4916f6",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 11168,
+        "sha256": "c9ebd506e4d10ffd51ae2f8dbc5ce951c853a7dea619ec4c27e71bd39f2c8b41"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf1-blackpill-f103cb/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 74,
+        "installable-not-packed": 26,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF1:pnum=GENERIC_F103CBTX",
+      "slug": "stm32-genf1-generic-f103cbtx",
+      "family": "stm32",
+      "board": "GENERIC_F103CBTX (GenF1)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "d4eb2690bad59284b29dc86cade510058ed3a8e245d0684971a263fdfc63d5c3",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 11048,
+        "sha256": "4d3d431db9392729a30544c6f22998a1ab5595eb8c6215cbbffc261ce75b9f4b"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf1-generic-f103cbtx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 74,
+        "installable-not-packed": 26,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF3:pnum=BLACKPILL_F303CC",
+      "slug": "stm32-genf3-blackpill-f303cc",
+      "family": "stm32",
+      "board": "BLACKPILL_F303CC (GenF3)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "a94f54a93d3794233651ae8c088384cbdfb5608e18f9b7b7eb43a5ccd38833c8",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 13476,
+        "sha256": "1c854490e670d56e3f9e9c7139f8e8250d46a94c6ddcabd0db21c7eedba4d4fd"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf3-blackpill-f303cc/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF3:pnum=GENERIC_F303CCTX",
+      "slug": "stm32-genf3-generic-f303cctx",
+      "family": "stm32",
+      "board": "GENERIC_F303CCTX (GenF3)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "046abb32b9e8169f49397fb1e1c392b51849c04c5924b931de56a66c96aab1da",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 13076,
+        "sha256": "a6fcc4fec8b73c27c325c9726060d573c14e8a5d16166fd4082b45535513eaca"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf3-generic-f303cctx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Disco:pnum=DISCO_F303VC",
+      "slug": "stm32-disco-disco-f303vc",
+      "family": "stm32",
+      "board": "DISCO_F303VC (Disco)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "682390b43dd3cda8107c639faae47df97b87dd49b834307eb00a37711a3690f4",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 14536,
+        "sha256": "2d2732e4d905090d0b815149f4f137049dc28ccb1e174e63af6b6d7a331a3956"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-disco-disco-f303vc/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2",
+      "slug": "stm32-nucleo144-nucleo-h743zi2",
+      "family": "stm32",
+      "board": "NUCLEO_H743ZI2 (Nucleo_144)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "3dad2a873e6ff6000c9b25e76ad5a8257afe2747e3b9c8d4b4bfa7179c30f562",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 21720,
+        "sha256": "56db83946f82dbdb93e3969fac835aee2af931e1ca8f21734d7f0d7c4e93d8df"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo144-nucleo-h743zi2/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI",
+      "slug": "stm32-nucleo144-nucleo-h743zi",
+      "family": "stm32",
+      "board": "NUCLEO_H743ZI (Nucleo_144)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "f9b2225cd9d77a42a5d69be714035bd2bf433c4b135d0258eeca5a001f916ad8",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 21712,
+        "sha256": "f7a5991b4ee207dec8cb3bd02d4ca91355a7172c3f9ddc3c971b8de65a943f79"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo144-nucleo-h743zi/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZITX",
+      "slug": "stm32-genh7-generic-h745zitx",
+      "family": "stm32",
+      "board": "GENERIC_H745ZITX (GenH7)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "faab777d7ab18b07110e1969da8c428cd51b237404b72c4fd84203a0a2f49eb2",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 21660,
+        "sha256": "b4e520af1f26f9ebfc9d1b926c98f2c61d45f38999a8aad4a5b04099cacf89a1"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genh7-generic-h745zitx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenH7:pnum=GENERIC_H745ZGTX",
+      "slug": "stm32-genh7-generic-h745zgtx",
+      "family": "stm32",
+      "board": "GENERIC_H745ZGTX (GenH7)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "224a822a0c395a013264cd26239e377cc0748ec845c0d2c14e0d93bc2a08c93e",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 21660,
+        "sha256": "b4e520af1f26f9ebfc9d1b926c98f2c61d45f38999a8aad4a5b04099cacf89a1"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genh7-generic-h745zgtx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF2:pnum=GENERIC_F207VGTX",
+      "slug": "stm32-genf2-generic-f207vgtx",
+      "family": "stm32",
+      "board": "GENERIC_F207VGTX (GenF2)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "b8d4aa79fc6686b84e260ec42f4e94344cd411430e382f56259afb1b778c0670",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 13764,
+        "sha256": "63eda15b3329e8067be200622cf09931bf09abc0f6575a91338de74902fbf1b8"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf2-generic-f207vgtx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F767ZI",
+      "slug": "stm32-nucleo144-nucleo-f767zi",
+      "family": "stm32",
+      "board": "NUCLEO_F767ZI (Nucleo_144)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "2bb43f4170409c8887db4108b65f5c2e6d87963731059c2b79409b3db1a7be03",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 16944,
+        "sha256": "d1044926bdbd02c1242038f64cf03bb06d7eda18c8e3ca98a7b0bfb2c1967de2"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo144-nucleo-f767zi/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F413ZH",
+      "slug": "stm32-nucleo144-nucleo-f413zh",
+      "family": "stm32",
+      "board": "NUCLEO_F413ZH (Nucleo_144)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "3683fd97a773a230ce1fc18b4c36f76faaec1844b24b613e725708b6f78464e7",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 15496,
+        "sha256": "21ff87e943767d6479dd35cfc9de8f0b678cd53df76412009ea8d142cd0ae65d"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo144-nucleo-f413zh/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_L432KC",
+      "slug": "stm32-nucleo32-nucleo-l432kc",
+      "family": "stm32",
+      "board": "NUCLEO_L432KC (Nucleo_32)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "7f019c7cb2660711c40fc2a6b5ab6e101a8dd2b57c0b3708677fcc364d5a7480",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 13324,
+        "sha256": "b71c15fbddd047507c8ca684324a35cf03139fc0603d0aec1ae2a021bfaf2d32"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo32-nucleo-l432kc/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_32:pnum=NUCLEO_G431KB",
+      "slug": "stm32-nucleo32-nucleo-g431kb",
+      "family": "stm32",
+      "board": "NUCLEO_G431KB (Nucleo_32)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "99a52cb404174f4bc1c8bb12abff4121db4f5e837e32508b22146f324da64dda",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 15480,
+        "sha256": "d2c62cfe014eb349cc029c96966ff7b79aaa10402ed5839aa77c656f3c7c2415"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo32-nucleo-g431kb/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF4:pnum=GENERIC_F405RGTX",
+      "slug": "stm32-genf4-generic-f405rgtx",
+      "family": "stm32",
+      "board": "GENERIC_F405RGTX (GenF4)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "f593f21fd9133eeb7fd01986964e967aed433fd816344ac011114287b8a8e798",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 13560,
+        "sha256": "9c79dd8c957da8c2c15a58bcf8e9a7e6ad01bfe9ddfce03447f1f3be32070d72"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf4-generic-f405rgtx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_WB09KE",
+      "slug": "stm32-nucleo64-nucleo-wb09ke",
+      "family": "stm32",
+      "board": "NUCLEO_WB09KE (Nucleo_64)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "9550a29be5d4d2372488dee930123f61d2a51f664a29a8075f781ccf0edfae15",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 12636,
+        "sha256": "5ebcdb78ad580743a5fc6fc1dd45bd7e35630b9af23c0a6f521a79aed2b778a7"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo64-nucleo-wb09ke/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenWB0:pnum=GENERIC_WB05KZVX",
+      "slug": "stm32-genwb0-generic-wb05kzvx",
+      "family": "stm32",
+      "board": "GENERIC_WB05KZVX (GenWB0)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "f463b2bc44c5a590e9267627407e6f588a4811c81fd7e772225343ee6930ed8d",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 11916,
+        "sha256": "cb226ce00264d2f3ab9bf79c6814e7618c96899e1aa60845b36c48ab4cd884b2"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genwb0-generic-wb05kzvx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenG4:pnum=GENERIC_G491RETX",
+      "slug": "stm32-geng4-generic-g491retx",
+      "family": "stm32",
+      "board": "GENERIC_G491RETX (GenG4)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "f3e6b74c9f19ad7404e5a6247af55e4bb56136cad28cf069d41ec6901872a4e3",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 16516,
+        "sha256": "cb809e598415eabc6c88d5b425e6583c2341946988d32c71efaf54c9db224377"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-geng4-generic-g491retx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenG4:pnum=GENERIC_G431KBTX",
+      "slug": "stm32-geng4-generic-g431kbtx",
+      "family": "stm32",
+      "board": "GENERIC_G431KBTX (GenG4)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "1bdd6c6ca4824a6c43a7d4389be65873bb80e98cb090e3dcb7f5f140823d6449",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 15480,
+        "sha256": "76be3bfb22838e7ba9221586c3b258f8f1430a78455efd3a4ab20e09fdb1cf18"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-geng4-generic-g431kbtx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF7:pnum=GENERIC_F765IITX",
+      "slug": "stm32-genf7-generic-f765iitx",
+      "family": "stm32",
+      "board": "GENERIC_F765IITX (GenF7)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "87e9c45a64b814c62a4cc7ac497912521828ea5926539c2c6036d147632f5646",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 17304,
+        "sha256": "b1b908ba25ce1e169fb9924ebeec3959b9f625593aa88c9a5ea26f223b8ee989"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf7-generic-f765iitx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenH7:pnum=GENERIC_H742IITX",
+      "slug": "stm32-genh7-generic-h742iitx",
+      "family": "stm32",
+      "board": "GENERIC_H742IITX (GenH7)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "2717b16bebd5460f1bd154d5ab70c1f7675eb1156623ec36dd6554da1d71ac9f",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 22056,
+        "sha256": "4cfcaaad4584eaad1dffb9dcd28c3cb8196e4ce79e7594df100cdcb0a7367c78"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genh7-generic-h742iitx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX",
+      "slug": "stm32-genh7-weactminih750vbtx",
+      "family": "stm32",
+      "board": "WeActMiniH750VBTX (GenH7)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "1fbc96e6dace189115181fc468591e88c66f753b1b98c2ec58ef4f6fbab09899",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 21384,
+        "sha256": "aeacec695d18c682b744cccde015663891ea696bc490fe6a6bf0e08a441f6890"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genh7-weactminih750vbtx/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_U575ZI_Q",
+      "slug": "stm32-nucleo144-nucleo-u575zi-q",
+      "family": "stm32",
+      "board": "NUCLEO_U575ZI_Q (Nucleo_144)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "d8058f8e289e0032547170279a1199343b0dbc49550a994aad139ddab9560583",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 20612,
+        "sha256": "57888d5c3593e71e2f826acacef532abcdf18985e4f78fdc2d0c6014a1d3217a"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo144-nucleo-u575zi-q/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H563ZI",
+      "slug": "stm32-nucleo144-nucleo-h563zi",
+      "family": "stm32",
+      "board": "NUCLEO_H563ZI (Nucleo_144)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "c23bfc58d5122193a039b9ef57b16ac9efd8747ec349c53066c49c441e3a5b41",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 23012,
+        "sha256": "4040481506951a1cf79785152fd0ee62f924c4a273eb180567d645a30a9d2336"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo144-nucleo-h563zi/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_L552ZE_Q",
+      "slug": "stm32-nucleo144-nucleo-l552ze-q",
+      "family": "stm32",
+      "board": "NUCLEO_L552ZE_Q (Nucleo_144)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "df6593488fcf767dffd7d44b4bd4df7e9576d85c51cbdfa49d08aeba441b837b",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 18524,
+        "sha256": "e73571a4a707c756af2c533295f15c5206c34a851b6a2902dbad65f075cddc35"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo144-nucleo-l552ze-q/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_F756ZG",
+      "slug": "stm32-nucleo144-nucleo-f756zg",
+      "family": "stm32",
+      "board": "NUCLEO_F756ZG (Nucleo_144)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "73013ae44c7ef7afb9daea75c16b5b8e17d72f3ff20e8bdf67d0fde4e0ee8819",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 16580,
+        "sha256": "dcf1589a9324f6541b544f8f62f77a3e35add11be2381c4eac7c8dc0806f9fdf"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo144-nucleo-f756zg/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:GenF0:pnum=GENERIC_F042F6PX",
+      "slug": "stm32-genf0-generic-f042f6px",
+      "family": "stm32",
+      "board": "GENERIC_F042F6PX (GenF0)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "55a94911c3fc970f3a52d39703688c7923cf4a60582f058bf182b7de5d30821b",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 12000,
+        "sha256": "07f8742c19b3342f74048e0514137eeb664e104f495bb308b7d4ff586e025b68"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-genf0-generic-f042f6px/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F072RB",
+      "slug": "stm32-nucleo64-nucleo-f072rb",
+      "family": "stm32",
+      "board": "NUCLEO_F072RB (Nucleo_64)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "0fc58b556a46fef9af1dc7e8fcccee8f31516dc76eeb58fbe9d3d864a8fd2bbe",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 13172,
+        "sha256": "420b599b9ef33244aac374c53fe873baa7e4b63594c97f017a777b34d8eb9ec5"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo64-nucleo-f072rb/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_G071RB",
+      "slug": "stm32-nucleo64-nucleo-g071rb",
+      "family": "stm32",
+      "board": "NUCLEO_G071RB (Nucleo_64)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "ebeda4655ae629dec30b0022e41541247a547ebb4552e4c58279f048747ad119",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 15600,
+        "sha256": "53aba739c98da5fa52d6ee12f0da74d20d06f2f4650ac843df3290d1d95c7197"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo64-nucleo-g071rb/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 74,
+        "installable-not-packed": 26,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F030R8",
+      "slug": "stm32-nucleo64-nucleo-f030r8",
+      "family": "stm32",
+      "board": "NUCLEO_F030R8 (Nucleo_64)",
+      "coreVersion": "2.12.0",
+      "toolchainKey": "stm32",
+      "toolchainId": "arm-none-eabi-gcc-14.2.0",
+      "prefix": "arm-none-eabi",
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "binutilsVersion": "2.43.1",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "arm-none-eabi-objcopy -O binary",
+      "flagsHash": "57b760d3315779e86d2a75b21c56fd0ebb94307dd4896b19343b13916e87f12c",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "pass",
+        "runId": "52463325683",
+        "bytes": 11876,
+        "sha256": "070f4b3ec742fc74f3d4b259ed2a752b175478b097f61d5e420dcd09844e9917"
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "Reset_Handler",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/stm32-nucleo64-nucleo-f030r8/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 73,
+        "installable-not-packed": 27,
+        "not-applicable-to-family": 0
+      }
+    },
+    {
+      "fqbn": "esp32:esp32:esp32h2",
+      "slug": "esp32-esp32-esp32h2",
+      "family": "esp32",
+      "board": "ESP32H2 (RISC-V)",
+      "coreVersion": "3.3.10",
+      "toolchainKey": "esp32-rv32",
+      "toolchainId": "riscv32-esp-elf-gcc-14.2.0",
+      "prefix": "riscv32-esp-elf",
+      "gccVersion": "esp-14.2.0_20260121",
+      "binutilsVersion": "esp-2.43.1_20260121",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "esptool elf2image",
+      "flagsHash": "eb63ca2bdd196a55097f70878955bba973a15a410520b2401690d58369452713",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "ci-pending",
+        "runId": "52460760586",
+        "bytes": null,
+        "sha256": null
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "app_main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/esp32-esp32-esp32h2/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 69,
+        "installable-not-packed": 14,
+        "not-applicable-to-family": 17
+      }
+    },
+    {
+      "fqbn": "esp32:esp32:esp32p4",
+      "slug": "esp32-esp32-esp32p4",
+      "family": "esp32",
+      "board": "ESP32P4 (RISC-V)",
+      "coreVersion": "3.3.10",
+      "toolchainKey": "esp32-rv32",
+      "toolchainId": "riscv32-esp-elf-gcc-14.2.0",
+      "prefix": "riscv32-esp-elf",
+      "gccVersion": "esp-14.2.0_20260121",
+      "binutilsVersion": "esp-2.43.1_20260121",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "esptool elf2image",
+      "flagsHash": "ecc4a5f6f5e3d8a9830a9c95309e125a20cb4532ef1cd72d64c89f14c6fb23f4",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "ci-pending",
+        "runId": "52460760586",
+        "bytes": null,
+        "sha256": null
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "app_main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/esp32-esp32-esp32p4/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 69,
+        "installable-not-packed": 14,
+        "not-applicable-to-family": 17
+      }
+    },
+    {
+      "fqbn": "esp32:esp32:esp32c5",
+      "slug": "esp32-esp32-esp32c5",
+      "family": "esp32",
+      "board": "ESP32C5 (RISC-V)",
+      "coreVersion": "3.3.10",
+      "toolchainKey": "esp32-rv32",
+      "toolchainId": "riscv32-esp-elf-gcc-14.2.0",
+      "prefix": "riscv32-esp-elf",
+      "gccVersion": "esp-14.2.0_20260121",
+      "binutilsVersion": "esp-2.43.1_20260121",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "esptool elf2image",
+      "flagsHash": "dab77c7e74fe76a71d80be18e3464886272d89951fa040cbb7e696b34b44938f",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "ci-pending",
+        "runId": "52460760586",
+        "bytes": null,
+        "sha256": null
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "app_main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/esp32-esp32-esp32c5/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 72,
+        "installable-not-packed": 11,
+        "not-applicable-to-family": 17
+      }
+    },
+    {
+      "fqbn": "esp32:esp32:esp32s31",
+      "slug": "esp32-esp32-esp32s31",
+      "family": "esp32",
+      "board": "ESP32S31 (RISC-V)",
+      "coreVersion": "4.0.0",
+      "toolchainKey": "esp32-rv32",
+      "toolchainId": "riscv32-esp-elf-gcc-14.2.0",
+      "prefix": "riscv32-esp-elf",
+      "gccVersion": "esp-14.2.0_20260121",
+      "binutilsVersion": "esp-2.43.1_20260121",
+      "lto": false,
+      "outputExt": "bin",
+      "packager": "esptool elf2image",
+      "flagsHash": "c922a3726d0b3502b2092dd649396254fd0107f35747d6ee5fa474475dbf97e0",
+      "clangMatrixPass": true,
+      "gccWasmVerification": {
+        "status": "ci-pending",
+        "runId": "52460760586",
+        "bytes": null,
+        "sha256": null
+      },
+      "libraryMode": "source-with-indexeddb-cache",
+      "reuseClangLibraryPacks": false,
+      "cacheKeyTemplate": "{name}@{version}@{gccVersion}@{flagsHash}",
+      "bareMetal": {
+        "supported": true,
+        "entry": "app_main",
+        "skipInoPreprocess": true
+      },
+      "libraryManifest": "data/fqbns/esp32-esp32-esp32s31/libraries.json",
+      "libraryManifestCounts": {
+        "packed": 69,
+        "installable-not-packed": 14,
+        "not-applicable-to-family": 17
+      }
+    }
+  ]
+}

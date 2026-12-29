@@ -1,0 +1,230 @@
+# Cross-compile Espressif ESP32 GCC toolchains (esp-rv32 + esp-x32: esp-14.2.0_20260121)
+# and Espressif binutils 2.43.1 to WebAssembly using Emscripten 3.1.74 on free GitHub runners.
+# Covers esp32:esp32@3.3.10 (ESP32, S3, C3, C5, C6, H2, P4, S31).
+name: gcc-wasm-esp32
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Which ESP32 toolchain to build'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - riscv32-esp-elf
+          - xtensa-esp-elf
+
+permissions:
+  contents: write
+
+env:
+  SOURCE_DATE_EPOCH: '0'
+  ESP_TAG: 'esp-14.2.0_20260121'
+  ESP_BINUTILS_REF: 'esp-2.43.1_20260121'
+  GMP_VERSION: '6.2.1'
+  MPFR_VERSION: '4.2.1'
+  MPC_VERSION: '1.3.1'
+  EMSDK_VERSION: '3.1.74'
+  EMSDK_COMMIT: '3d6d8ee910466516a53e665b86458faa81dae9ba'
+
+jobs:
+  build-esp32-gcc-wasm:
+    name: Build ${{ matrix.target }} WASM (ESP32)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: riscv32-esp-elf
+            extra_cfg: '--with-arch=rv32gc --with-abi=ilp32'
+          - target: xtensa-esp-elf
+            extra_cfg: ''
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Free disk space on runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential texinfo bison flex m4 \
+            autoconf automake libtool unzip python3 xz-utils curl git
+
+      - name: Install pinned Emscripten
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/esp32-${{ matrix.target }}"
+          mkdir -p "$WORK"
+          git clone https://github.com/emscripten-core/emsdk.git "$WORK/emsdk"
+          git -C "$WORK/emsdk" checkout --detach "$EMSDK_COMMIT"
+          "$WORK/emsdk/emsdk" install "$EMSDK_VERSION"
+          "$WORK/emsdk/emsdk" activate "$EMSDK_VERSION"
+
+      - name: Fetch Espressif GCC, binutils, and GMP/MPFR/MPC
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/esp32-${{ matrix.target }}"
+          DL="$WORK/downloads"
+          SRC="$WORK/src"
+          mkdir -p "$DL" "$SRC"
+          git clone --depth 1 --branch "$ESP_TAG" https://github.com/espressif/gcc.git "$SRC/gcc"
+          git clone --depth 1 --branch "$ESP_BINUTILS_REF" https://github.com/espressif/binutils-gdb.git "$SRC/binutils"
+          cd "$DL"
+          curl -fSL --retry 3 -O "https://ftp.gnu.org/gnu/gmp/gmp-${GMP_VERSION}.tar.xz"
+          curl -fSL --retry 3 -O "https://ftp.gnu.org/gnu/mpfr/mpfr-${MPFR_VERSION}.tar.xz"
+          curl -fSL --retry 3 -O "https://ftp.gnu.org/gnu/mpc/mpc-${MPC_VERSION}.tar.gz"
+          tar -xf "gmp-${GMP_VERSION}.tar.xz" -C "$SRC"
+          tar -xf "mpfr-${MPFR_VERSION}.tar.xz" -C "$SRC"
+          tar -xf "mpc-${MPC_VERSION}.tar.gz" -C "$SRC"
+
+      - name: Build Espressif binutils (${{ matrix.target }}) to WebAssembly
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/esp32-${{ matrix.target }}"
+          SRC="$WORK/src"
+          BLD="$WORK/build/wasm-binutils"
+          DIST="$WORK/dist/tools"
+          mkdir -p "$BLD" "$DIST"
+          source "$WORK/emsdk/emsdk_env.sh"
+
+          export ac_cv_func_psignal=yes
+          EMCC_TOOL_FLAGS="-O2 -sMODULARIZE=1 -sEXPORT_ES6=1 -sINVOKE_RUN=0 \
+          -sEXPORTED_RUNTIME_METHODS=FS,ENV,callMain -sALLOW_MEMORY_GROWTH=1 \
+          -sINITIAL_MEMORY=33554432 -sSTACK_SIZE=8388608 -sFORCE_FILESYSTEM=1 \
+          -sENVIRONMENT=web,worker -sEXIT_RUNTIME=1"
+
+          cd "$BLD"
+          emconfigure "$SRC/binutils/configure" \
+            --target="${{ matrix.target }}" \
+            --host=i686-pc-linux-gnu --build=x86_64-pc-linux-gnu \
+            --disable-nls --disable-doc --disable-werror --disable-gdb --disable-sim \
+            --disable-libdecnumber --disable-readline --disable-plugins \
+            --disable-shared --enable-static MAKEINFO=true \
+            CC_FOR_BUILD=gcc CXX_FOR_BUILD=g++ CFLAGS="-w -O2 -g0"
+          emmake make -j"$(nproc)" configure-host MAKEINFO=true
+          emmake make -j"$(nproc)" all-gas all-ld all-binutils MAKEINFO=true \
+            CFLAGS="-w -O2 -g0" \
+            LDFLAGS="$EMCC_TOOL_FLAGS -sEMULATE_FUNCTION_POINTER_CASTS=1 --profiling-funcs"
+
+          put() {
+            sed "s/$(basename "$1")\.wasm/$2.wasm/g" "$1" > "$DIST/$2.mjs"
+            cp "$1.wasm" "$DIST/$2.wasm"
+          }
+          put gas/as-new "${{ matrix.target }}-as"
+          put ld/ld-new "${{ matrix.target }}-ld"
+          put binutils/ar "${{ matrix.target }}-ar"
+          put binutils/nm-new "${{ matrix.target }}-nm"
+          put binutils/objcopy "${{ matrix.target }}-objcopy"
+
+      - name: Build GMP/MPFR/MPC and Espressif GCC (${{ matrix.target }}) to WebAssembly
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/esp32-${{ matrix.target }}"
+          SRC="$WORK/src"
+          WASMLIBS="$WORK/wasm-libs"
+          DIST="$WORK/dist/tools"
+          mkdir -p "$WASMLIBS" "$DIST"
+          source "$WORK/emsdk/emsdk_env.sh"
+
+          export ac_cv_func_psignal=yes
+          JOBS="$(nproc)"
+          EMCC_TOOL_FLAGS="-O2 -sMODULARIZE=1 -sEXPORT_ES6=1 -sINVOKE_RUN=0 \
+          -sEXPORTED_RUNTIME_METHODS=FS,ENV,callMain -sALLOW_MEMORY_GROWTH=1 \
+          -sINITIAL_MEMORY=33554432 -sSTACK_SIZE=8388608 -sFORCE_FILESYSTEM=1 \
+          -sENVIRONMENT=web,worker -sEXIT_RUNTIME=1"
+
+          build_lib() {
+            local name="$1" dir="$2"; shift 2
+            mkdir -p "$WORK/build/wasm-$name" && cd "$WORK/build/wasm-$name"
+            emconfigure "$SRC/$dir/configure" --host=none --build=x86_64-pc-linux-gnu \
+              --prefix="$WASMLIBS" --disable-shared --enable-static "$@" CC_FOR_BUILD=gcc
+            emmake make -j"$JOBS" && emmake make install
+          }
+          build_lib gmp "gmp-${GMP_VERSION}" --disable-assembly
+          build_lib mpfr "mpfr-${MPFR_VERSION}" --with-gmp="$WASMLIBS"
+          build_lib mpc "mpc-${MPC_VERSION}" --with-gmp="$WASMLIBS" --with-mpfr="$WASMLIBS"
+
+          mkdir -p "$WORK/build/wasm-gcc" && cd "$WORK/build/wasm-gcc"
+          export gcc_cv_as_comdat_group=yes
+          export gcc_cv_as_hidden=yes
+          export gcc_cv_as_leb128=yes
+          export gcc_cv_as_dwarf2_debug_line=yes
+          export gcc_cv_as_dwarf2_debug_view=yes
+          export gcc_cv_as_dwarf2_file_bug=no
+          export gcc_cv_as_gdwarf2_flag=yes
+          export gcc_cv_as_gdwarf_4_flag=yes
+          export gcc_cv_as_gdwarf_5_flag=yes
+          export gcc_cv_as_dwarf5=yes
+          export gcc_cv_as_cfi_directive=yes
+          export gcc_cv_as_cfi_sections_directive=yes
+          export gcc_cv_as_cfi_advance_working=yes
+          export gcc_cv_as_cfi_personality_directive=yes
+          export gcc_cv_as_shf_merge=yes
+          export gcc_cv_as_section_exclude=yes
+          export gcc_cv_as_string=yes
+          export gcc_cv_as_flags=yes
+          emconfigure "$SRC/gcc/configure" \
+            --target="${{ matrix.target }}" ${{ matrix.extra_cfg }} \
+            --host=i686-pc-linux-gnu --build=x86_64-pc-linux-gnu \
+            --with-gnu-as --with-gnu-ld \
+            --with-newlib --enable-threads=no --disable-shared \
+            --with-pkgversion="crosstool-NG ${ESP_TAG}" \
+            --disable-__cxa_atexit --enable-cxx-flags='-ffunction-sections -fdata-sections' \
+            --disable-libgomp --disable-libmudflap --disable-libmpx --disable-libssp \
+            --disable-libquadmath --disable-libquadmath-support --disable-libstdcxx-verbose \
+            --enable-target-optspace --without-long-double-128 \
+            --disable-plugin --disable-nls --disable-lto --disable-doc \
+            --enable-languages=c,c++ \
+            --with-gmp="$WASMLIBS" --with-mpfr="$WASMLIBS" --with-mpc="$WASMLIBS" \
+            MAKEINFO=true CC_FOR_BUILD=gcc CXX_FOR_BUILD=g++ \
+            CFLAGS="-w -O2 -g0" CXXFLAGS="-w -O2 -g0 -Wno-register"
+
+          emmake make -j"$JOBS" all-gcc \
+            TARGET-gcc="xgcc xg++ cc1 cc1plus collect2 gcc-ar" \
+            LDFLAGS="$EMCC_TOOL_FLAGS"
+
+          put() {
+            local built="$1"
+            [ -f "gcc/$built.wasm" ] || built="T$1"
+            sed "s/$built\.wasm/$2.wasm/g" "gcc/$1" > "$DIST/$2.mjs"
+            cp "gcc/$built.wasm" "$DIST/$2.wasm"
+          }
+          put xgcc "${{ matrix.target }}-gcc"
+          put xg++ "${{ matrix.target }}-g++"
+          put gcc-ar "${{ matrix.target }}-gcc-ar"
+          for p in cc1 cc1plus collect2; do put "$p" "$p"; done
+
+      - name: Package WASM bundle and SHA256SUMS
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/esp32-${{ matrix.target }}"
+          cd "$WORK/dist"
+          tar -czf "$WORK/${{ matrix.target }}-gcc-wasm-${ESP_TAG}.tar.gz" tools
+          cd "$WORK"
+          sha256sum "${{ matrix.target }}-gcc-wasm-${ESP_TAG}.tar.gz" > SHA256SUMS
+
+      - name: Upload ESP32 GCC-WASM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}-gcc-wasm
+          path: |
+            ${{ runner.temp }}/esp32-${{ matrix.target }}/${{ matrix.target }}-gcc-wasm-${{ env.ESP_TAG }}.tar.gz
+            ${{ runner.temp }}/esp32-${{ matrix.target }}/SHA256SUMS
+          retention-days: 30

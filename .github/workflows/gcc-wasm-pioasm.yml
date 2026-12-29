@@ -1,0 +1,82 @@
+# Build standalone RP2040/RP2350 `pioasm.wasm` using Emscripten 3.1.74 on a free runner.
+# Lets both clang.wasm and GCC-WASM compile `.pio` files -> `.pio.h` directly in the browser.
+name: gcc-wasm-pioasm
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_DATE_EPOCH: '0'
+  EMSDK_VERSION: '3.1.74'
+  EMSDK_COMMIT: '3d6d8ee910466516a53e665b86458faa81dae9ba'
+  PICO_SDK_REF: '2.2.0'
+
+jobs:
+  build-pioasm-wasm:
+    name: Build pioasm.wasm (RP2040/RP2350 PIO assembler)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+
+    steps:
+      - name: Install build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cmake ninja-build python3 git curl
+
+      - name: Install pinned Emscripten
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/pioasm-wasm"
+          mkdir -p "$WORK"
+          git clone https://github.com/emscripten-core/emsdk.git "$WORK/emsdk"
+          git -C "$WORK/emsdk" checkout --detach "$EMSDK_COMMIT"
+          "$WORK/emsdk/emsdk" install "$EMSDK_VERSION"
+          "$WORK/emsdk/emsdk" activate "$EMSDK_VERSION"
+
+      - name: Fetch pico-sdk pioasm source
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/pioasm-wasm"
+          git clone --depth 1 --branch "$PICO_SDK_REF" https://github.com/raspberrypi/pico-sdk.git "$WORK/pico-sdk"
+
+      - name: Build pioasm.wasm
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/pioasm-wasm"
+          BLD="$WORK/build"
+          DIST="$WORK/dist"
+          mkdir -p "$BLD" "$DIST"
+          source "$WORK/emsdk/emsdk_env.sh"
+
+          emcmake cmake -S "$WORK/pico-sdk/tools/pioasm" -B "$BLD" -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DPIOASM_VERSION_STRING="$PICO_SDK_REF" \
+            -DPIOASM_FLAT_INSTALL=1 \
+            -DCMAKE_EXE_LINKER_FLAGS="-O2 -sMODULARIZE=1 -sEXPORT_ES6=1 -sINVOKE_RUN=0 -sEXPORTED_RUNTIME_METHODS=FS,callMain -sALLOW_MEMORY_GROWTH=1 -sFORCE_FILESYSTEM=1 -sENVIRONMENT=web,worker -sEXIT_RUNTIME=1"
+          cmake --build "$BLD" --target pioasm -j"$(nproc)"
+
+          JS="$BLD/pioasm.js"; [ -f "$JS" ] || JS="$BLD/pioasm"
+          sed 's/pioasm\.wasm/pioasm.wasm/g' "$JS" > "$DIST/pioasm.mjs"
+          cp "$BLD/pioasm.wasm" "$DIST/pioasm.wasm"
+          cd "$DIST"
+          tar -czf "$WORK/pioasm-wasm-${PICO_SDK_REF}.tar.gz" pioasm.mjs pioasm.wasm
+          cd "$WORK"
+          sha256sum "pioasm-wasm-${PICO_SDK_REF}.tar.gz" > SHA256SUMS
+          ls -lh "$WORK/pioasm-wasm-${PICO_SDK_REF}.tar.gz" "$WORK/SHA256SUMS"
+
+      - name: Upload pioasm.wasm artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pioasm-wasm
+          path: |
+            ${{ runner.temp }}/pioasm-wasm/pioasm-wasm-${{ env.PICO_SDK_REF }}.tar.gz
+            ${{ runner.temp }}/pioasm-wasm/SHA256SUMS
+          retention-days: 30

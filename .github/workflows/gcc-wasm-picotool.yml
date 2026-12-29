@@ -1,0 +1,94 @@
+# Build standalone RP2040/RP2350 `picotool.wasm` (for exact `.uf2` SHA-256 parity
+# with `arduino-cli` `rp2040:rp2040@6.0.0`) using Emscripten 3.1.74 on a free runner.
+name: gcc-wasm-picotool
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_DATE_EPOCH: '0'
+  EMSDK_VERSION: '3.1.74'
+  EMSDK_COMMIT: '3d6d8ee910466516a53e665b86458faa81dae9ba'
+  PICOTOOL_REF: '2.2.0'
+  PICO_SDK_REF: '2.2.0'
+
+jobs:
+  build-picotool-wasm:
+    name: Build picotool.wasm (exact RP2040/RP2350 UF2 converter)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+
+    steps:
+      - name: Install build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cmake ninja-build python3 git curl
+
+      - name: Install pinned Emscripten
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/picotool-wasm"
+          mkdir -p "$WORK"
+          git clone https://github.com/emscripten-core/emsdk.git "$WORK/emsdk"
+          git -C "$WORK/emsdk" checkout --detach "$EMSDK_COMMIT"
+          "$WORK/emsdk/emsdk" install "$EMSDK_VERSION"
+          "$WORK/emsdk/emsdk" activate "$EMSDK_VERSION"
+
+      - name: Fetch picotool and pico-sdk sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/picotool-wasm"
+          git clone --depth 1 --branch "$PICOTOOL_REF" https://github.com/raspberrypi/picotool.git "$WORK/picotool"
+          git clone --depth 1 --branch "$PICO_SDK_REF" https://github.com/raspberrypi/pico-sdk.git "$WORK/pico-sdk"
+
+      - name: Build picotool.wasm (no libusb, UF2 convert only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/picotool-wasm"
+          BLD="$WORK/build"
+          DIST="$WORK/dist"
+          mkdir -p "$BLD" "$DIST"
+          source "$WORK/emsdk/emsdk_env.sh"
+
+          printf '%s\n' '#pragma once' '#include <endian.h>' > "$WORK/picotool/elf/portable_endian.h"
+          printf '%s\n' \
+            '#include "whereami.h"' \
+            'int getExecutablePath(char* out, int capacity, int* dirname_length) { (void)out; (void)capacity; if (dirname_length) *dirname_length = 0; return 0; }' \
+            'int getModulePath(char* out, int capacity, int* dirname_length) { (void)out; (void)capacity; if (dirname_length) *dirname_length = 0; return 0; }' \
+            'int wai_getExecutablePath(char* out, int capacity, int* dirname_length) { return getExecutablePath(out, capacity, dirname_length); }' \
+            'int wai_getModulePath(char* out, int capacity, int* dirname_length) { return getModulePath(out, capacity, dirname_length); }' \
+            > "$WORK/picotool/lib/whereami/whereami.c"
+
+          emcmake cmake -S "$WORK/picotool" -B "$BLD" -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DPICO_SDK_PATH="$WORK/pico-sdk" \
+            -DPICOTOOL_NO_LIBUSB=1 \
+            -DPICOTOOL_FLAT_INSTALL=1 \
+            -DCMAKE_EXE_LINKER_FLAGS="-O2 -sMODULARIZE=1 -sEXPORT_ES6=1 -sINVOKE_RUN=0 -sEXPORTED_RUNTIME_METHODS=FS,callMain -sALLOW_MEMORY_GROWTH=1 -sFORCE_FILESYSTEM=1 -sENVIRONMENT=web,worker -sEXIT_RUNTIME=1"
+          cmake --build "$BLD" --target picotool -j"$(nproc)"
+
+          JS="$BLD/picotool.js"; [ -f "$JS" ] || JS="$BLD/picotool"
+          sed 's/picotool\.wasm/picotool.wasm/g' "$JS" > "$DIST/picotool.mjs"
+          cp "$BLD/picotool.wasm" "$DIST/picotool.wasm"
+          cd "$DIST"
+          tar -czf "$WORK/picotool-wasm-${PICOTOOL_REF}.tar.gz" picotool.mjs picotool.wasm
+          cd "$WORK"
+          sha256sum "picotool-wasm-${PICOTOOL_REF}.tar.gz" > SHA256SUMS
+          ls -lh "$WORK/picotool-wasm-${PICOTOOL_REF}.tar.gz" "$WORK/SHA256SUMS"
+
+      - name: Upload picotool.wasm artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: picotool-wasm
+          path: |
+            ${{ runner.temp }}/picotool-wasm/picotool-wasm-${{ env.PICOTOOL_REF }}.tar.gz
+            ${{ runner.temp }}/picotool-wasm/SHA256SUMS
+          retention-days: 30

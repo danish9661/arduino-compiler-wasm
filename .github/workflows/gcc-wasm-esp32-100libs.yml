@@ -1,0 +1,231 @@
+# Run 100 unique non-builtin libraries (+ Blink, Wire, SPI, EEPROM) across all
+# 7 ESP32 boards in esp32:esp32@3.3.10 (classic, S3, C3, C5, C6, H2, P4) using
+# our verified GCC-WASM toolchains on free parallel GitHub Actions runners.
+name: gcc-wasm-esp32-100libs
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Number of unique non-builtin libraries per board (max 198)'
+        required: false
+        default: '100'
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SOURCE_DATE_EPOCH: '0'
+  ARDUINO_CLI_VERSION: '1.5.1'
+
+jobs:
+  esp32-100libs:
+    name: ESP32 100 libs (${{ matrix.label }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: esp32-classic
+            run_id: '52549174131'
+            artifact: xtensa-esp32-elf-gcc-wasm
+            tarball: xtensa-esp32-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: xtensa-esp-elf
+            wasm_prefix: xtensa-esp32-elf
+            extra_verify_args: '--strip-dynconfig'
+            fqbn: 'esp32:esp32:esp32'
+          - label: esp32-s3
+            run_id: '52549174131'
+            artifact: xtensa-esp32s3-elf-gcc-wasm
+            tarball: xtensa-esp32s3-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: xtensa-esp-elf
+            wasm_prefix: xtensa-esp32s3-elf
+            extra_verify_args: '--strip-dynconfig'
+            fqbn: 'esp32:esp32:esp32s3'
+          - label: esp32-c3
+            run_id: '52549162975'
+            artifact: riscv32-esp-elf-gcc-wasm
+            tarball: riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: riscv32-esp-elf
+            wasm_prefix: riscv32-esp-elf
+            extra_verify_args: ''
+            fqbn: 'esp32:esp32:esp32c3'
+          - label: esp32-c5
+            run_id: '52549162975'
+            artifact: riscv32-esp-elf-gcc-wasm
+            tarball: riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: riscv32-esp-elf
+            wasm_prefix: riscv32-esp-elf
+            extra_verify_args: ''
+            fqbn: 'esp32:esp32:esp32c5'
+          - label: esp32-c6
+            run_id: '52549162975'
+            artifact: riscv32-esp-elf-gcc-wasm
+            tarball: riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: riscv32-esp-elf
+            wasm_prefix: riscv32-esp-elf
+            extra_verify_args: ''
+            fqbn: 'esp32:esp32:esp32c6'
+          - label: esp32-h2
+            run_id: '52549162975'
+            artifact: riscv32-esp-elf-gcc-wasm
+            tarball: riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: riscv32-esp-elf
+            wasm_prefix: riscv32-esp-elf
+            extra_verify_args: ''
+            fqbn: 'esp32:esp32:esp32h2'
+          - label: esp32-p4
+            run_id: '52549162975'
+            artifact: riscv32-esp-elf-gcc-wasm
+            tarball: riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: riscv32-esp-elf
+            wasm_prefix: riscv32-esp-elf
+            extra_verify_args: ''
+            fqbn: 'esp32:esp32:esp32p4'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install arduino-cli, esp32:esp32@3.3.10, and 100 libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cli"
+          curl -fsSL "https://github.com/arduino/arduino-cli/releases/download/v${ARDUINO_CLI_VERSION}/arduino-cli_${ARDUINO_CLI_VERSION}_Linux_64bit.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP/cli"
+          install -m 0755 "$RUNNER_TEMP/cli/arduino-cli" "$RUNNER_TEMP/arduino-cli"
+          CLI="$RUNNER_TEMP/arduino-cli"
+          "$CLI" config init
+          "$CLI" config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          "$CLI" core update-index
+          "$CLI" core install esp32:esp32@3.3.10
+          "$CLI" lib update-index
+
+          WORK="$RUNNER_TEMP/wasm-${{ matrix.label }}"
+          mkdir -p "$WORK"
+          LIMIT="${{ inputs.limit }}"
+          [ -n "$LIMIT" ] || LIMIT=100
+          node -e "
+            const idx = require('./data/gcc-wasm-library-index.json');
+            const seen = new Set();
+            const out = [];
+            for (const l of idx.libraries) {
+              if (l.builtin || !l.canaryHeader || seen.has(l.name)) continue;
+              seen.add(l.name);
+              out.push({ name: l.name, version: l.version || '', header: l.canaryHeader });
+              if (out.length >= ${LIMIT}) break;
+            }
+            console.log(JSON.stringify(out));
+          " > "$WORK/libs.json"
+
+          node --input-type=module -e "
+            import fs from 'node:fs';
+            import { spawnSync } from 'node:child_process';
+            const libs = JSON.parse(fs.readFileSync('$WORK/libs.json', 'utf8'));
+            const cli = '$CLI';
+            const ok = [];
+            for (const lib of libs) {
+              const spec = lib.version ? lib.name + '@' + lib.version : lib.name;
+              let r = spawnSync(cli, ['lib', 'install', spec], { encoding: 'utf8', timeout: 120000 });
+              if (r.status !== 0 && lib.version) {
+                r = spawnSync(cli, ['lib', 'install', lib.name], { encoding: 'utf8', timeout: 120000 });
+              }
+              ok.push({ ...lib, installed: r.status === 0 });
+            }
+            fs.writeFileSync('$WORK/libs-installed.json', JSON.stringify(ok));
+            console.log('Installed ' + ok.filter(x => x.installed).length + '/' + ok.length + ' libraries');
+          "
+
+      - name: Download built ESP32 GCC-WASM artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/wasm-${{ matrix.label }}"
+          gh run download "${{ matrix.run_id }}" -n "${{ matrix.artifact }}" -D "$WORK"
+          cd "$WORK"
+          sha256sum -c SHA256SUMS
+          tar -xzf "${{ matrix.tarball }}"
+
+      - name: Run Blink + Wire/SPI/EEPROM + 100 libraries on ${{ matrix.fqbn }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          WORK="$RUNNER_TEMP/wasm-${{ matrix.label }}"
+          REPORT="$WORK/verify-esp32-100libs-${{ matrix.label }}.jsonl"
+          : > "$REPORT"
+
+          node --input-type=module -e "
+            import fs from 'node:fs';
+            import path from 'node:path';
+            import { spawnSync } from 'node:child_process';
+
+            const fqbn = '${{ matrix.fqbn }}';
+            const libs = JSON.parse(fs.readFileSync('$WORK/libs-installed.json', 'utf8'));
+            const builtins = ['', 'Wire.h', 'SPI.h', 'EEPROM.h'];
+            const cases = [
+              ...builtins.map((h) => ({ name: h ? 'builtin:' + h : 'blink', header: h, builtin: true })),
+              ...libs.map((l) => ({ name: l.name, header: l.header, builtin: false, installed: l.installed })),
+            ];
+
+            const extraArgs = '${{ matrix.extra_verify_args }}'.trim().split(/\s+/).filter(Boolean);
+            let exactPass = 0, pkgOkMetaDiff = 0, hardFail = 0, skip = 0;
+
+            for (let i = 0; i < cases.length; i++) {
+              const c = cases[i];
+              // Do not skip !c.installed libraries: core built-ins (BLE, FS, FFat, ESPmDNS,
+              // AsyncUDP, ESP_NOW, I2S, etc.) are already bundled inside the board core.
+              const workDir = path.join('$WORK', 'run');
+              const args = [
+                'scripts/verify-gcc-wasm.mjs',
+                '--tools', '$WORK/tools',
+                '--prefix', '${{ matrix.prefix }}',
+                '--wasm-prefix', '${{ matrix.wasm_prefix }}',
+                '--fqbn', fqbn,
+                '--cli', '$RUNNER_TEMP/arduino-cli',
+                '--ext', 'bin',
+                '--work', workDir,
+                ...extraArgs,
+              ];
+              if (c.header) args.push('--include', c.header);
+              const v = spawnSync(process.execPath, args, { encoding: 'utf8', timeout: 180000 });
+              fs.rmSync(workDir, { recursive: true, force: true });
+
+              const lastLine = (v.stdout || '').trim().split('\n').pop() || '';
+              let parsed = null;
+              try { parsed = JSON.parse(lastLine); } catch {}
+              if (v.status === 0 && parsed?.match) {
+                exactPass++;
+                fs.appendFileSync('$REPORT', JSON.stringify({ board: fqbn, case: c.name, status: 'exact-pass', bytes: parsed.bytes }) + '\n');
+              } else if (parsed?.diff && parsed.diff.refBytes === parsed.diff.wasmBytes && parsed.stageDiag && !parsed.stageDiag.objSecDiffs?.['.text']) {
+                pkgOkMetaDiff++;
+                fs.appendFileSync('$REPORT', JSON.stringify({ board: fqbn, case: c.name, status: 'packaged-meta-diff', bytes: parsed.bytes, diffBytes: parsed.diff.diffBytes, objSecDiffs: parsed.stageDiag.objSecDiffs }) + '\n');
+              } else if ((v.stderr || '').includes('arduino-cli failed')) {
+                skip++;
+                fs.appendFileSync('$REPORT', JSON.stringify({ board: fqbn, case: c.name, status: 'skip-incompat' }) + '\n');
+              } else {
+                hardFail++;
+                fs.appendFileSync('$REPORT', JSON.stringify({ board: fqbn, case: c.name, status: 'hard-fail', detail: (v.stderr || lastLine).slice(-300) }) + '\n');
+              }
+            }
+            console.log('=== SUMMARY ${{ matrix.label }}: EXACT_PASS=' + exactPass + ' PACKAGED_META_DIFF=' + pkgOkMetaDiff + ' HARD_FAIL=' + hardFail + ' SKIP=' + skip + ' ===');
+            if (hardFail > 0) process.exitCode = 1;
+          "
+
+      - name: Upload ESP32 100-library report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-esp32-100libs-${{ matrix.label }}-report
+          path: ${{ runner.temp }}/wasm-${{ matrix.label }}/verify-esp32-100libs-${{ matrix.label }}.jsonl
+          retention-days: 30

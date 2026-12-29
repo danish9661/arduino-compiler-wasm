@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "kind": "gcc-wasm-builtins",
+  "note": "Verified built-in core libraries compiled from unmodified upstream source in GCC-WASM and cached in IndexedDB via web/gcc-lib-cache.js. Precompiled Clang packs are never reused.",
+  "verificationRuns": {
+    "avr": "52444063982",
+    "coreBuiltins": "52468304009",
+    "stm32AllBoards": "52512351191",
+    "esp32AllBoards": "52555276183"
+  },
+  "families": {
+    "avr": {
+      "boards": ["arduino:avr:uno", "arduino:avr:nano:cpu=atmega328old", "arduino:avr:mega:cpu=atmega2560", "arduino:avr:leonardo"],
+      "verified": [
+        { "library": "Serial", "header": null, "status": "pass", "board": "arduino:avr:uno", "runId": "52444063982" },
+        { "library": "Wire+SPI", "header": "Wire.h,SPI.h", "status": "pass", "board": "arduino:avr:uno", "runId": "52444063982" },
+        { "library": "Serial+Serial1", "header": null, "status": "pass", "board": "arduino:avr:mega:cpu=atmega2560", "runId": "52444063982" }
+      ]
+    },
+    "renesas": {
+      "boards": ["arduino:renesas_uno:minima", "arduino:renesas_uno:unor4wifi"],
+      "verified": [
+        { "library": "Wire", "header": "Wire.h", "status": "pass", "board": "arduino:renesas_uno:minima", "bytes": 44776, "runId": "52468304009" },
+        { "library": "SPI", "header": "SPI.h", "status": "pass", "board": "arduino:renesas_uno:minima", "bytes": 43964, "runId": "52468304009" },
+        { "library": "EEPROM", "header": "EEPROM.h", "status": "pass", "board": "arduino:renesas_uno:minima", "bytes": 39016, "runId": "52468304009" },
+        { "library": "Wire", "header": "Wire.h", "status": "pass", "board": "arduino:renesas_uno:unor4wifi", "bytes": 57652, "runId": "52468304009" },
+        { "library": "SPI", "header": "SPI.h", "status": "pass", "board": "arduino:renesas_uno:unor4wifi", "bytes": 56828, "runId": "52468304009" },
+        { "library": "EEPROM", "header": "EEPROM.h", "status": "pass", "board": "arduino:renesas_uno:unor4wifi", "bytes": 52716, "runId": "52468304009" }
+      ]
+    },
+    "rp2350-riscv": {
+      "boards": ["rp2040:rp2040:rpipico2:arch=riscv"],
+      "verified": [
+        { "library": "Wire", "header": "Wire.h", "status": "pass", "board": "rp2040:rp2040:rpipico2:arch=riscv", "bytes": 95952, "runId": "52468304009" },
+        { "library": "SPI", "header": "SPI.h", "status": "pass", "board": "rp2040:rp2040:rpipico2:arch=riscv", "bytes": 95144, "runId": "52468304009" },
+        { "library": "EEPROM", "header": "EEPROM.h", "status": "pass", "board": "rp2040:rp2040:rpipico2:arch=riscv", "bytes": 91440, "runId": "52468304009" }
+      ]
+    },
+    "stm32": {
+      "boards": 51,
+      "representativeVerified": [
+        { "library": "Wire", "header": "Wire.h", "status": "pass", "board": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE", "bytes": 18632, "runId": "52468304009" },
+        { "library": "SPI", "header": "SPI.h", "status": "pass", "board": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE", "bytes": 14100, "runId": "52468304009" },
+        { "library": "EEPROM", "header": "EEPROM.h", "status": "pass", "board": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE", "bytes": 12128, "runId": "52468304009" },
+        { "library": "Wire", "header": "Wire.h", "status": "pass", "board": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8", "bytes": 17504, "runId": "52468304009" },
+        { "library": "SPI", "header": "SPI.h", "status": "pass", "board": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8", "bytes": 12780, "runId": "52468304009" },
+        { "library": "EEPROM", "header": "EEPROM.h", "status": "pass", "board": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8", "bytes": 11168, "runId": "52468304009" }
+      ],
+      "allBoardsMatrix": { "runId": "52512351191", "shardsPassed": "10/10", "boardsPassed": "51/51", "failures": 0 }
+    },
+    "esp32": {
+      "runId": "52555276183",
+      "matrix": {
+        "esp32-s3": { "exactPass": 1, "packagedMetaDiff": 55, "hardFail": 0, "skip": 48 },
+        "esp32-classic": { "exactPass": 1, "packagedMetaDiff": 54, "hardFail": 1, "skip": 48 },
+        "esp32-c5": { "exactPass": 1, "packagedMetaDiff": 51, "hardFail": 4, "skip": 48 },
+        "esp32-p4": { "exactPass": 1, "packagedMetaDiff": 47, "hardFail": 7, "skip": 49 },
+        "esp32-c6": { "exactPass": 1, "packagedMetaDiff": 46, "hardFail": 9, "skip": 48 },
+        "esp32-c3": { "exactPass": 1, "packagedMetaDiff": 41, "hardFail": 14, "skip": 48 },
+        "esp32-h2": { "exactPass": 1, "packagedMetaDiff": 40, "hardFail": 14, "skip": 49 }
+      }
+    }
+  }
+}

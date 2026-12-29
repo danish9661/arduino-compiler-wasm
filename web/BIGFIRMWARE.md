@@ -1,6 +1,6 @@
 # Big firmware in the browser — AVR Uno
 
-Generated 2026-12-09T13:59:34.603Z · `node test-bigfirmware.mjs` · Chrome `/usr/bin/google-chrome` + playwright-core.
+Generated 2026-12-23T14:01:41.360Z · `node test-bigfirmware.mjs` · Chrome `/usr/bin/google-chrome` + playwright-core.
 Server spawned by the test from this worktree; `/api/health` verified the pinned reference toolchain and pack routes.
 
 ## Banner / provenance
@@ -20,17 +20,17 @@ This is a **compile/link result only**: **no engine run, no L2 verification, no 
 
 | Run | Worker time | Wall time (UI round-trip) |
 |---|---|---|
-| cold (1 clang.wasm fetch + 9 pack fetches/verification + compile + link) | 778 ms | 847 ms |
-| warm (unchanged → 0 compile steps) | 778 ms | 258 ms |
-| edit (`delay(20)` → `delay(25)`, recompile) | 155 ms | 273 ms |
+| cold (1 clang.wasm fetch + 9 pack fetches/verification + compile + link) | 650 ms | 880 ms |
+| warm (unchanged → 0 compile steps) | 650 ms | 278 ms |
+| edit (`delay(20)` → `delay(25)`, recompile) | 140 ms | 280 ms |
 
 ### RP2040 Pico (real full + pruned core packs, core-only blink)
 
 | Run | Worker time | Wall time |
 |---|---|---|
-| cold (2 new packs, compile + link) | 2752 ms | 2983 ms |
-| warm (unchanged → 0 compile steps) | 2752 ms | 396 ms |
-| edit (`delay(20)` → `delay(25)`) | 533 ms | 889 ms |
+| cold (2 new packs, compile + link) | 2840 ms | 2974 ms |
+| warm (unchanged → 0 compile steps) | 2840 ms | 404 ms |
+| edit (`delay(20)` → `delay(25)`) | 548 ms | 899 ms |
 
 Cold AVR artifact: 26332 B, sha256 `26086483ebed90e7325f18da1336490d4845bb6748d42457972f44c10b747deb`, ELF magic `7f454c46`.
 Cold RP2040 artifact: 2416316 B, sha256 `978b05dff5caf4d4866e5f5d137d2428ee760941255dde41c429d73758b2001d`.
@@ -48,21 +48,21 @@ is claimed.
 | PASS | reference clang.wasm hash | 7546c54c07c3… |
 | PASS | honest provenance banner |  |
 | PASS | big FQBN example loads 8-library sketch | 8 includes |
-| PASS | AVR Uno big firmware built in browser | 26332 B · sha 26086483ebed… · 778 ms worker / 847 ms wall |
+| PASS | AVR Uno big firmware built in browser | 26332 B · sha 26086483ebed… · 650 ms worker / 880 ms wall |
 | PASS | exactly one clang.wasm fetch on cold build | 1 |
 | PASS | nine real CI packs verified (core + 8 libs) | EEPROM, SPI, Wire, Servo, LiquidCrystal, Stepper, Adafruit BusIO, RTClib; 9 pack requests |
-| PASS | compile + link steps ran via argv[0] dispatch | clang:0 314ms \| ld.lld:0 41ms \| js:0 2ms |
-| PASS | unchanged big firmware = 0 compile steps | 778 ms worker / 258 ms wall |
+| PASS | compile + link steps ran via argv[0] dispatch | clang:0 295ms \| ld.lld:0 29ms \| js:0 6ms |
+| PASS | unchanged big firmware = 0 compile steps | 650 ms worker / 278 ms wall |
 | PASS | warm run issues no clang.wasm or pack requests | wasm=1 packs=9 |
-| PASS | edit + Run recompiles big firmware | 155 ms worker / 273 ms wall · new sha 78d76b3b4298… |
+| PASS | edit + Run recompiles big firmware | 140 ms worker / 280 ms wall · new sha 78d76b3b4298… |
 | PASS | edit reuses cached clang.wasm and packs | wasm=1 packs=9 |
 | PASS | big-firmware screenshot saved | /tmp/opencode/frontend-big.png |
 | PASS | failed big build shows exact stderr and drops artifact | main.ino:15:15: error: expected expression \|    15 \| void nope() { @@@ } \|       \|               ^ \| 1 error generat |
-| PASS | RP2040 Pico blink built from real pruned core pack | 2416316 B · sha 978b05dff5ca… · pruned pack 2355764 B · fallback=false · 2752 ms worker / 2983 ms wall |
+| PASS | RP2040 Pico blink built from real pruned core pack | 2416316 B · sha 978b05dff5ca… · pruned pack 2355764 B · fallback=false · 2840 ms worker / 2974 ms wall |
 | PASS | RP2040 uses cached module and fetches pruned pack + family layer (no full core pack) | wasm=1 packs=11 |
-| PASS | RP2040 compile + link via plan argv | clang:0 471ms \| ld.lld:0 65ms \| js:0 1ms \| js:0 1ms |
-| PASS | RP2040 warm run = 0 compile steps, 0 requests | 2752 ms worker / 396 ms wall |
-| PASS | RP2040 edit + Run recompiles | 533 ms worker / 889 ms wall · new sha 961e238cab4a… |
+| PASS | RP2040 compile + link via plan argv | clang:0 475ms \| ld.lld:0 60ms \| js:0 1ms \| js:0 1ms |
+| PASS | RP2040 warm run = 0 compile steps, 0 requests | 2840 ms worker / 404 ms wall |
+| PASS | RP2040 edit + Run recompiles | 548 ms worker / 899 ms wall · new sha 961e238cab4a… |
 | PASS | no browser console or page errors | console=[] page=[] |
 
 Total: **20/20 passed, 0 failed**. Screenshots: `/tmp/opencode/frontend-big.png` (AVR),

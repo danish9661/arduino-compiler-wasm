@@ -1,0 +1,207 @@
+# Cross-compile STM32 ARM GCC (xpack-arm-none-eabi-gcc 14.2.1-1.1: GCC 14.2.0 + binutils 2.43.1)
+# to WebAssembly using Emscripten 3.1.74 on a free GitHub-hosted runner.
+# Covers STMicroelectronics:stm32@2.12.0 (51 boards, no -flto by default).
+name: gcc-wasm-stm32
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Publish STM32 GCC-WASM bundle to a GitHub Release'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+env:
+  SOURCE_DATE_EPOCH: '0'
+  GCC_VERSION: '14.2.0'
+  BINUTILS_VERSION: '2.43.1'
+  GMP_VERSION: '6.2.1'
+  MPFR_VERSION: '4.2.1'
+  MPC_VERSION: '1.3.1'
+  EMSDK_VERSION: '3.1.74'
+  EMSDK_COMMIT: '3d6d8ee910466516a53e665b86458faa81dae9ba'
+  RELEASE_TAG: 'gcc-wasm-stm32-14.2.1'
+
+jobs:
+  build-stm32-gcc-wasm:
+    name: Build arm-none-eabi-gcc 14.2.0 WASM (STM32)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 300
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Free disk space on runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential texinfo bison flex m4 \
+            autoconf automake libtool unzip python3 xz-utils curl
+
+      - name: Install pinned Emscripten
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/stm32-wasm"
+          mkdir -p "$WORK"
+          git clone https://github.com/emscripten-core/emsdk.git "$WORK/emsdk"
+          git -C "$WORK/emsdk" checkout --detach "$EMSDK_COMMIT"
+          "$WORK/emsdk/emsdk" install "$EMSDK_VERSION"
+          "$WORK/emsdk/emsdk" activate "$EMSDK_VERSION"
+
+      - name: Cache source downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/stm32-wasm/downloads
+          key: stm32-gcc-${{ env.GCC_VERSION }}-binutils-${{ env.BINUTILS_VERSION }}
+
+      - name: Fetch and unpack sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/stm32-wasm"
+          DL="$WORK/downloads"
+          SRC="$WORK/src"
+          mkdir -p "$DL" "$SRC"
+          cd "$DL"
+          fetch() { [ -s "$1" ] || curl -fSL --retry 3 -o "$1" "$2"; }
+          fetch "binutils-${BINUTILS_VERSION}.tar.xz" "https://ftp.gnu.org/gnu/binutils/binutils-${BINUTILS_VERSION}.tar.xz"
+          fetch "gcc-${GCC_VERSION}.tar.xz" "https://ftp.gnu.org/gnu/gcc/gcc-${GCC_VERSION}/gcc-${GCC_VERSION}.tar.xz"
+          fetch "gmp-${GMP_VERSION}.tar.xz" "https://ftp.gnu.org/gnu/gmp/gmp-${GMP_VERSION}.tar.xz"
+          fetch "mpfr-${MPFR_VERSION}.tar.xz" "https://ftp.gnu.org/gnu/mpfr/mpfr-${MPFR_VERSION}.tar.xz"
+          fetch "mpc-${MPC_VERSION}.tar.gz" "https://ftp.gnu.org/gnu/mpc/mpc-${MPC_VERSION}.tar.gz"
+          tar -xf "binutils-${BINUTILS_VERSION}.tar.xz" -C "$SRC"
+          tar -xf "gcc-${GCC_VERSION}.tar.xz" -C "$SRC"
+          tar -xf "gmp-${GMP_VERSION}.tar.xz" -C "$SRC"
+          tar -xf "mpfr-${MPFR_VERSION}.tar.xz" -C "$SRC"
+          tar -xf "mpc-${MPC_VERSION}.tar.gz" -C "$SRC"
+
+      - name: Build binutils 2.43.1 (arm-none-eabi) to WebAssembly
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/stm32-wasm"
+          SRC="$WORK/src"
+          BLD="$WORK/build/wasm-binutils"
+          DIST="$WORK/dist/tools"
+          mkdir -p "$BLD" "$DIST"
+          source "$WORK/emsdk/emsdk_env.sh"
+
+          export ac_cv_func_psignal=yes
+          EMCC_TOOL_FLAGS="-O2 -sMODULARIZE=1 -sEXPORT_ES6=1 -sINVOKE_RUN=0 \
+          -sEXPORTED_RUNTIME_METHODS=FS,ENV,callMain -sALLOW_MEMORY_GROWTH=1 \
+          -sINITIAL_MEMORY=33554432 -sSTACK_SIZE=8388608 -sFORCE_FILESYSTEM=1 \
+          -sENVIRONMENT=web,worker -sEXIT_RUNTIME=1"
+
+          cd "$BLD"
+          emconfigure "$SRC/binutils-${BINUTILS_VERSION}/configure" \
+            --target=arm-none-eabi \
+            --host=i686-pc-linux-gnu --build=x86_64-pc-linux-gnu \
+            --disable-nls --disable-doc --disable-werror --disable-gdb --disable-sim \
+            --disable-libdecnumber --disable-readline --disable-plugins \
+            --disable-shared --enable-static MAKEINFO=true \
+            CC_FOR_BUILD=gcc CXX_FOR_BUILD=g++ CFLAGS="-w -O2 -g0"
+          emmake make -j"$(nproc)" configure-host MAKEINFO=true
+          emmake make -j"$(nproc)" all-gas all-ld all-binutils MAKEINFO=true \
+            CFLAGS="-w -O2 -g0" \
+            LDFLAGS="$EMCC_TOOL_FLAGS -sEMULATE_FUNCTION_POINTER_CASTS=1 --profiling-funcs"
+
+          put() {
+            sed "s/$(basename "$1")\.wasm/$2.wasm/g" "$1" > "$DIST/$2.mjs"
+            cp "$1.wasm" "$DIST/$2.wasm"
+          }
+          put gas/as-new arm-none-eabi-as
+          put ld/ld-new arm-none-eabi-ld
+          put binutils/ar arm-none-eabi-ar
+          put binutils/nm-new arm-none-eabi-nm
+          put binutils/objcopy arm-none-eabi-objcopy
+
+      - name: Build GMP/MPFR/MPC and GCC 14.2.0 (arm-none-eabi) to WebAssembly
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/stm32-wasm"
+          SRC="$WORK/src"
+          WASMLIBS="$WORK/wasm-libs"
+          DIST="$WORK/dist/tools"
+          mkdir -p "$WASMLIBS" "$DIST"
+          source "$WORK/emsdk/emsdk_env.sh"
+
+          export ac_cv_func_psignal=yes
+          JOBS="$(nproc)"
+          EMCC_TOOL_FLAGS="-O2 -sMODULARIZE=1 -sEXPORT_ES6=1 -sINVOKE_RUN=0 \
+          -sEXPORTED_RUNTIME_METHODS=FS,ENV,callMain -sALLOW_MEMORY_GROWTH=1 \
+          -sINITIAL_MEMORY=33554432 -sSTACK_SIZE=8388608 -sFORCE_FILESYSTEM=1 \
+          -sENVIRONMENT=web,worker -sEXIT_RUNTIME=1"
+
+          build_lib() {
+            local name="$1" dir="$2"; shift 2
+            mkdir -p "$WORK/build/wasm-$name" && cd "$WORK/build/wasm-$name"
+            emconfigure "$SRC/$dir/configure" --host=none --build=x86_64-pc-linux-gnu \
+              --prefix="$WASMLIBS" --disable-shared --enable-static "$@" CC_FOR_BUILD=gcc
+            emmake make -j"$JOBS" && emmake make install
+          }
+          build_lib gmp "gmp-${GMP_VERSION}" --disable-assembly
+          build_lib mpfr "mpfr-${MPFR_VERSION}" --with-gmp="$WASMLIBS"
+          build_lib mpc "mpc-${MPC_VERSION}" --with-gmp="$WASMLIBS" --with-mpfr="$WASMLIBS"
+
+          mkdir -p "$WORK/build/wasm-gcc" && cd "$WORK/build/wasm-gcc"
+          emconfigure "$SRC/gcc-${GCC_VERSION}/configure" \
+            --target=arm-none-eabi \
+            --host=i686-pc-linux-gnu --build=x86_64-pc-linux-gnu \
+            --disable-nls --disable-shared --disable-threads --disable-tls \
+            --enable-checking=release --enable-languages=c,c++ \
+            --with-newlib --with-gnu-as --with-gnu-ld --with-headers=yes \
+            --enable-multilib --with-multilib-list=aprofile,rmprofile \
+            --with-pkgversion='xPack GNU Arm Embedded GCC x86_64' \
+            --disable-lto --disable-doc --disable-plugin \
+            --with-gmp="$WASMLIBS" --with-mpfr="$WASMLIBS" --with-mpc="$WASMLIBS" \
+            MAKEINFO=true CC_FOR_BUILD=gcc CXX_FOR_BUILD=g++ \
+            CFLAGS="-w -O2 -g0" CXXFLAGS="-w -O2 -g0 -Wno-register"
+
+          emmake make -j"$JOBS" all-gcc \
+            TARGET-gcc="xgcc xg++ cc1 cc1plus collect2 gcc-ar" \
+            LDFLAGS="$EMCC_TOOL_FLAGS"
+
+          put() {
+            local built="$1"
+            [ -f "gcc/$built.wasm" ] || built="T$1"
+            sed "s/$built\.wasm/$2.wasm/g" "gcc/$1" > "$DIST/$2.mjs"
+            cp "gcc/$built.wasm" "$DIST/$2.wasm"
+          }
+          put xgcc arm-none-eabi-gcc
+          put xg++ arm-none-eabi-g++
+          put gcc-ar arm-none-eabi-gcc-ar
+          for p in cc1 cc1plus collect2; do put "$p" "$p"; done
+
+      - name: Package WASM bundle and SHA256SUMS
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/stm32-wasm"
+          cd "$WORK/dist"
+          tar -czf "$WORK/stm32-gcc-wasm-${GCC_VERSION}.tar.gz" tools
+          cd "$WORK"
+          sha256sum "stm32-gcc-wasm-${GCC_VERSION}.tar.gz" > SHA256SUMS
+
+      - name: Upload STM32 GCC-WASM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: stm32-gcc-wasm
+          path: |
+            ${{ runner.temp }}/stm32-wasm/stm32-gcc-wasm-${{ env.GCC_VERSION }}.tar.gz
+            ${{ runner.temp }}/stm32-wasm/SHA256SUMS
+          retention-days: 30

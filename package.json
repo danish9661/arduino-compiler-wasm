@@ -78,6 +78,7 @@
     "test:extensions": "node packs/esp32-extensions.mjs --check",
     "build:index": "node packs/build-library-index.mjs",
     "build:output": "node scripts/build-output.mjs",
+    "build:release-zips": "node scripts/build-release-zips.mjs",
     "prepublishOnly": "node packs/build-library-index.mjs --check && node scripts/gen-fqbn-library-matrix.mjs --check"
   },
   "engines": {

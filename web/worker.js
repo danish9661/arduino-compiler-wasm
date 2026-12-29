@@ -1021,6 +1021,104 @@ self.onmessage = async (event) => {
     }
     return;
   }
+  if (msg.type === 'syntax-check') {
+    const t0 = performance.now();
+    try {
+      const module = (await getModule(() => {})).module;
+      const baseFs = (await getFs(() => {})).files;
+      const files = new Map(baseFs);
+      const filename = String(msg.filename ?? 'main.ino');
+      const isC = /\.c$/i.test(filename);
+      const isIno = /\.ino$/i.test(filename);
+      const srcPath = isC ? '/project/sketch.c' : '/project/sketch.cpp';
+      let srcText = String(msg.source ?? '');
+      const family = msg.family ?? 'avr';
+      let args = null;
+      let arduinoAware = false;
+
+      if (msg.corePack?.url && msg.corePack?.sha256) {
+        try {
+          const core = await getPack(msg.corePack, () => {});
+          for (const [k, v] of core.files) files.set(k.startsWith('/') ? k : '/' + k, v);
+          if (family === 'stm32') {
+            try {
+              const sys = await getStm32Sysroot(() => {});
+              for (const [k, v] of sys.files) files.set(k.startsWith('/') ? k : '/' + k, v);
+            } catch { /* proceed without sysroot if unavailable */ }
+          }
+          const plan = core.plan;
+          const sketchStep = plan?.steps?.find((s) => s.id === 'sketch');
+          if (sketchStep?.argv?.length) {
+            if (isIno && !/^\s*#\s*include\s*[<"]Arduino\.h[">]/m.test(srcText)) {
+              srcText = `#include <Arduino.h>\n#line 1 "${filename}"\n${srcText}`;
+            }
+            const includeDirs = [...new Set(plan.includeDirs ?? [])];
+            const values = {
+              '{{IN}}': [srcPath],
+              '{{OUT}}': ['/dev/null'],
+              '{{DEFINES}}': plan.defines ?? [],
+              '{{INCLUDES}}': includeDirs.flatMap((d) => ['-I/' + d]),
+            };
+            const rawArgs = sketchStep.argv.flatMap((a) => (a in values ? values[a] : [a]));
+            const filtered = [];
+            for (let i = 0; i < rawArgs.length; i++) {
+              const a = rawArgs[i];
+              if (a === '-o') { i++; continue; }
+              if (a === '-emit-obj' || a === '-c') continue;
+              filtered.push(a);
+            }
+            args = [...filtered, '-fsyntax-only'];
+            arduinoAware = true;
+          }
+        } catch {
+          // Fall back to plain C/C++ syntax check if pack is unavailable
+          args = null;
+        }
+      }
+
+      files.set(srcPath, enc.encode(srcText));
+
+      if (!args) {
+        const tripleMap = {
+          avr: 'avr',
+          rp2040: 'thumbv6m-none-eabi',
+          stm32: 'thumbv7em-none-eabihf',
+          renesas: 'thumbv7em-none-eabihf',
+          esp32: 'riscv32-unknown-elf',
+        };
+        const triple = msg.triple ?? tripleMap[family] ?? 'thumbv7em-none-eabihf';
+        args = [
+          '-cc1', '-triple', triple,
+          '-fsyntax-only',
+          '-Wno-everything',
+          '-Werror=implicit-function-declaration',
+          '-Wreturn-type',
+          '-isystem', '/usr/include',
+          srcPath,
+        ];
+      }
+
+      const res = runTool(module, files, 'clang', args);
+      self.postMessage({
+        type: 'syntax-check-result',
+        id: msg.id,
+        ok: res.exit === 0 && !res.trapped,
+        stderr: res.stderr || res.thrown || '',
+        arduinoAware,
+        ms: Math.round(performance.now() - t0),
+      });
+    } catch (e) {
+      self.postMessage({
+        type: 'syntax-check-result',
+        id: msg.id,
+        ok: false,
+        stderr: `${e.name}: ${e.message}`,
+        arduinoAware: false,
+        ms: Math.round(performance.now() - t0),
+      });
+    }
+    return;
+  }
   if (msg.type !== 'build') return;
   try {
     if (msg.mode === 'fqbn') await fullBuild(msg.id, msg.source ?? '', msg.cfg ?? {});

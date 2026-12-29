@@ -14,6 +14,13 @@ const CHIPS = {
   s3: { chipId: 9, drom: [0x3c000000, 0x3e000000], irom: [0x42000000, 0x44000000], workaround: false, bootloader: 0x0000 },
   c6: { chipId: 13, drom: [0x42800000, 0x43000000], irom: [0x42000000, 0x42800000], workaround: false, bootloader: 0x0000,
     flashFreq: { '80m': 0x0, '40m': 0x0, '20m': 0x2 } },
+  // Harvested from installed esp32:esp32@3.3.10 memory.ld, boards.txt, and esptool 5.3.0.
+  h2: { chipId: 16, drom: [0x42000000, 0x43000000], irom: [0x42000000, 0x43000000], workaround: false, bootloader: 0x0000,
+    flashFreq: { '64m': 0x0, '48m': 0x0, '32m': 0x1, '16m': 0x2 } },
+  p4: { chipId: 18, drom: [0x40000000, 0x44000000], irom: [0x40000000, 0x44000000], workaround: false, bootloader: 0x2000,
+    flashFreq: { '80m': 0xf, '40m': 0x0, '20m': 0x2 } },
+  c5: { chipId: 23, drom: [0x42000000, 0x43000000], irom: [0x42000000, 0x43000000], workaround: false, bootloader: 0x2000,
+    flashFreq: { '80m': 0xf, '40m': 0x0, '20m': 0x2 } },
 };
 const FLASH_MODE = { qio: 0, qout: 1, dio: 2, dout: 3 };
 const FLASH_SIZE = { '1MB': 0x00, '2MB': 0x10, '4MB': 0x20, '8MB': 0x30, '16MB': 0x40, '32MB': 0x50, '64MB': 0x60, '128MB': 0x70 };

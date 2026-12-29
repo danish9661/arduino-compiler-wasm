@@ -1,0 +1,285 @@
+# Verify and mirror repath-sim/avr-toolchain-wasm v1.1.0 (GCC 7.3.0 / binutils 2.26)
+# against unmodified arduino-cli 1.5.1 + arduino:avr@1.8.8 on a free GitHub runner.
+# Covers all 4 registered AVR FQBNs: Uno, Nano, Mega 2560, and Leonardo.
+# Zero local disk and zero git-history bloat; GPL-3.0 corresponding source tar is
+# verified and published alongside the WASM bundle only when publish_release=true.
+name: gcc-wasm-avr
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Publish verified AVR GCC-WASM bundle + GPL source to a GitHub Release'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+env:
+  SOURCE_DATE_EPOCH: '0'
+  ARDUINO_CLI_VERSION: '1.5.1'
+  AVR_CORE_VERSION: '1.8.8'
+  AVR_GCC_VERSION: '7.3.0-atmel3.6.1-arduino7'
+  AVR_WASM_REPO: 'repath-sim/avr-toolchain-wasm'
+  AVR_WASM_TAG: 'v1.1.0'
+  AVR_WASM_TARBALL: 'avr-toolchain-wasm-1.1.0.tar.gz'
+  AVR_WASM_SOURCE: 'avr-toolchain-wasm-1.1.0-source.tar'
+  RELEASE_TAG: 'gcc-wasm-avr-v1.1.0'
+
+jobs:
+  verify-and-mirror:
+    name: AVR GCC-WASM vs arduino-cli hash-gate (4/4 boards)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install pinned arduino-cli and arduino:avr core
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cli"
+          curl -fsSL "https://github.com/arduino/arduino-cli/releases/download/v${ARDUINO_CLI_VERSION}/arduino-cli_${ARDUINO_CLI_VERSION}_Linux_64bit.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP/cli"
+          install -m 0755 "$RUNNER_TEMP/cli/arduino-cli" "$RUNNER_TEMP/arduino-cli"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/arduino-cli" version
+          "$RUNNER_TEMP/arduino-cli" core update-index
+          "$RUNNER_TEMP/arduino-cli" core install "arduino:avr@${AVR_CORE_VERSION}"
+          "$RUNNER_TEMP/arduino-cli" core list
+
+      - name: Download and verify avr-toolchain-wasm release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/avr-wasm"
+          mkdir -p "$WORK"
+          cd "$WORK"
+          BASE="https://github.com/${AVR_WASM_REPO}/releases/download/${AVR_WASM_TAG}"
+          curl -fsSLO "${BASE}/SHA256SUMS"
+          curl -fsSLO "${BASE}/${AVR_WASM_TARBALL}"
+          if [ "${{ inputs.publish_release }}" = "true" ]; then
+            curl -fsSLO "${BASE}/${AVR_WASM_SOURCE}"
+            sha256sum -c SHA256SUMS
+          else
+            grep -E "${AVR_WASM_TARBALL}$" SHA256SUMS | sha256sum -c -
+          fi
+          tar -xzf "${AVR_WASM_TARBALL}"
+
+      - name: Compare arduino-cli vs AVR GCC-WASM with strict hash-gate (4/4 boards)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'EOF'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { spawnSync } from 'node:child_process';
+
+          const REPO = process.env.GITHUB_WORKSPACE;
+          const WORK = path.join(process.env.RUNNER_TEMP, 'avr-wasm');
+          const BASE = path.join(WORK, 'avr-toolchain-wasm-1.1.0');
+          const CORE_DIR = path.join(process.env.HOME, '.arduino15/packages/arduino/hardware/avr', process.env.AVR_CORE_VERSION);
+          const GCC_DIR = path.join(process.env.HOME, '.arduino15/packages/arduino/tools/avr-gcc', process.env.AVR_GCC_VERSION);
+          const CLI = path.join(process.env.RUNNER_TEMP, 'arduino-cli');
+          const CHECK = path.join(REPO, 'eval/hash-gate/check.mjs');
+
+          // Create a patched copy of runtime/arduino.mjs that forwards board.extraFlags
+          // (needed for Leonardo's USB_VID/USB_PID/USB_MANUFACTURER/USB_PRODUCT defines).
+          const origArduinoMjs = fs.readFileSync(path.join(BASE, 'runtime/arduino.mjs'), 'utf8');
+          const patchedArduinoMjs = origArduinoMjs.replace(
+            "'-DARDUINO_ARCH_AVR'\n\t];",
+            "'-DARDUINO_ARCH_AVR',\n\t\t...(board.extraFlags || [])\n\t];",
+          );
+          if (patchedArduinoMjs === origArduinoMjs) {
+            throw new Error('Failed to patch runtime/arduino.mjs for board.extraFlags');
+          }
+          const patchedPath = path.join(BASE, 'runtime/arduino-patched.mjs');
+          fs.writeFileSync(patchedPath, patchedArduinoMjs);
+
+          const { createToolchain, PREFIX, TOOLS } = await import(`${BASE}/runtime/toolchain.mjs`);
+          const { readTar } = await import(`${BASE}/runtime/tar.mjs`);
+          const { buildSketch, ARDUINO_ROOT, MEGA } = await import(patchedPath);
+
+          const tools = {};
+          for (const name of TOOLS) {
+            tools[name] = {
+              factory: (await import(`${BASE}/tools/${name}.mjs`)).default,
+              module: await WebAssembly.compile(fs.readFileSync(`${BASE}/tools/${name}.wasm`)),
+            };
+          }
+          const install = new Map([
+            ...readTar(fs.readFileSync(`${BASE}/install.tar`), PREFIX),
+            ...readTar(fs.readFileSync(`${BASE}/install-atmega2560.tar`), PREFIX),
+          ]);
+          // Overlay the 4 atmega32u4 device files (avr5 libgcc/libc already in install.tar).
+          for (const rel of [
+            'avr/include/avr/iom32u4.h',
+            'avr/lib/avr5/crtatmega32u4.o',
+            'avr/lib/avr5/libatmega32u4.a',
+            'lib/gcc/avr/7.3.0/device-specs/specs-atmega32u4',
+          ]) {
+            install.set(`${PREFIX}/${rel}`, fs.readFileSync(path.join(GCC_DIR, rel)));
+          }
+
+          const arduino = new Map([
+            ...readTar(fs.readFileSync(`${BASE}/arduino.tar`), ARDUINO_ROOT),
+            ...readTar(fs.readFileSync(`${BASE}/arduino-atmega2560.tar`), ARDUINO_ROOT),
+          ]);
+          // Overlay the exact arduino:avr core + all 4 board variants installed by arduino-cli.
+          for (const sub of ['cores/arduino', 'variants/standard', 'variants/eightanaloginputs', 'variants/mega', 'variants/leonardo']) {
+            for (const f of fs.readdirSync(path.join(CORE_DIR, sub))) {
+              const p = path.join(CORE_DIR, sub, f);
+              if (fs.statSync(p).isFile()) {
+                arduino.set(`${ARDUINO_ROOT}/${sub}/${f}`, fs.readFileSync(p));
+              }
+            }
+          }
+
+          const NANO = { mcu: 'atmega328p', fCpu: '16000000L', board: 'AVR_NANO', variant: 'eightanaloginputs' };
+          const LEONARDO = {
+            mcu: 'atmega32u4',
+            fCpu: '16000000L',
+            board: 'AVR_LEONARDO',
+            variant: 'leonardo',
+            extraFlags: [
+              '-DUSB_VID=0x2341',
+              '-DUSB_PID=0x8036',
+              '-DUSB_MANUFACTURER="Unknown"',
+              '-DUSB_PRODUCT="Arduino Leonardo"',
+            ],
+          };
+
+          const BLINK = `void setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(LED_BUILTIN, HIGH);\n  delay(500);\n  digitalWrite(LED_BUILTIN, LOW);\n  delay(500);\n}\n`;
+          const tc = createToolchain({ tools, install });
+          const cases = [
+            { name: 'uno-blink', fqbn: 'arduino:avr:uno', board: undefined, src: BLINK },
+            {
+              name: 'uno-serial',
+              fqbn: 'arduino:avr:uno',
+              board: undefined,
+              src: `void setup() {\n  Serial.begin(115200);\n  Serial.println(F("HELLO-SHA"));\n}\nvoid loop() {\n  String s = String(millis());\n  Serial.println(s);\n  delay(100);\n}\n`,
+            },
+            {
+              name: 'uno-wire-spi',
+              fqbn: 'arduino:avr:uno',
+              board: undefined,
+              src: `#include <Wire.h>\n#include <SPI.h>\nvoid setup() {\n  Wire.begin();\n  SPI.begin();\n  Serial.begin(9600);\n}\nvoid loop() {\n  Wire.beginTransmission(0x42);\n  Wire.write(SPI.transfer(0x55));\n  Wire.endTransmission();\n  delay(250);\n}\n`,
+            },
+            { name: 'nano-blink', fqbn: 'arduino:avr:nano:cpu=atmega328old', board: NANO, src: BLINK },
+            { name: 'mega-blink', fqbn: 'arduino:avr:mega:cpu=atmega2560', board: MEGA, src: BLINK },
+            {
+              name: 'mega-blink-serial',
+              fqbn: 'arduino:avr:mega:cpu=atmega2560',
+              board: MEGA,
+              src: `void setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n  Serial.begin(115200);\n  Serial1.begin(9600);\n}\nvoid loop() {\n  digitalWrite(LED_BUILTIN, HIGH);\n  Serial.println("MEGA-HI");\n  Serial1.println("S1");\n  delay(200);\n  digitalWrite(LED_BUILTIN, LOW);\n  delay(200);\n}\n`,
+            },
+            { name: 'leonardo-blink', fqbn: 'arduino:avr:leonardo', board: LEONARDO, src: BLINK },
+          ];
+
+          const results = [];
+          let passed = 0;
+          for (const c of cases) {
+            const sdir = path.join(WORK, 'sketches', c.name);
+            const bdir = path.join(WORK, 'cli-build', c.name);
+            fs.mkdirSync(sdir, { recursive: true });
+            fs.mkdirSync(bdir, { recursive: true });
+            fs.writeFileSync(path.join(sdir, `${c.name}.ino`), c.src);
+
+            const cliRun = spawnSync(CLI, ['compile', '-b', c.fqbn, sdir, '--build-path', bdir], {
+              env: { ...process.env, SOURCE_DATE_EPOCH: '0' },
+              encoding: 'utf8',
+            });
+            if (cliRun.status !== 0) {
+              results.push({ name: c.name, fqbn: c.fqbn, ok: false, error: cliRun.stderr });
+              console.error(`CLI FAIL ${c.name}: ${cliRun.stderr}`);
+              continue;
+            }
+
+            const cpp = c.src.replace(/^((?:#include[^\n]*\n)*)/, '$1#include <Arduino.h>\n');
+            const w = buildSketch(tc, { sketch: cpp, arduino, board: c.board, cache: new Map() });
+            if (!w.ok) {
+              results.push({ name: c.name, fqbn: c.fqbn, ok: false, error: w.log });
+              console.error(`WASM FAIL ${c.name}: ${w.log}`);
+              continue;
+            }
+
+            const refHex = path.join(bdir, `${c.name}.ino.hex`);
+            const candHex = path.join(WORK, `${c.name}.wasm.hex`);
+            fs.writeFileSync(candHex, w.hex);
+
+            const gate = spawnSync(process.execPath, [CHECK, '--reference', refHex, '--candidate', candHex, '--board', c.fqbn], {
+              encoding: 'utf8',
+            });
+            const gateJson = JSON.parse(gate.stdout.trim());
+            const ok = gate.status === 0 && gateJson.match === true;
+            if (ok) passed++;
+            results.push({
+              name: c.name,
+              fqbn: c.fqbn,
+              ok,
+              bytes: fs.statSync(refHex).size,
+              referenceSha256: gateJson.referenceSha256,
+              candidateSha256: gateJson.candidateSha256,
+              verdict: gateJson.verdict,
+            });
+            console.log(`${ok ? 'PASS' : 'FAIL'} ${c.name} (${c.fqbn}) ${fs.statSync(refHex).size}B ${gateJson.referenceSha256}`);
+          }
+
+          const uniqueBoards = [...new Set(cases.map((c) => c.fqbn))];
+          const verifiedBoards = uniqueBoards.filter((fqbn) =>
+            results.filter((r) => r.fqbn === fqbn).every((r) => r.ok),
+          );
+          const reportPath = path.join(WORK, 'gcc-wasm-avr-report.json');
+          const report = {
+            schema: 1,
+            at: new Date().toISOString(),
+            arduinoCli: process.env.ARDUINO_CLI_VERSION,
+            avrCore: process.env.AVR_CORE_VERSION,
+            avrWasm: `${process.env.AVR_WASM_REPO}@${process.env.AVR_WASM_TAG}`,
+            boardsVerified: verifiedBoards.length,
+            boardsTotal: uniqueBoards.length,
+            passed,
+            total: cases.length,
+            results,
+          };
+          fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n');
+          console.log(`\nResult: ${passed}/${cases.length} cases PASS (${verifiedBoards.length}/${uniqueBoards.length} AVR boards verified)`);
+          if (passed !== cases.length) process.exit(1);
+          EOF
+
+      - name: Upload hash-gate report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gcc-wasm-avr-report
+          path: ${{ runner.temp }}/avr-wasm/gcc-wasm-avr-report.json
+          retention-days: 30
+
+      - name: Publish verified bundle + GPL source to GitHub Release
+        if: inputs.publish_release == true && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/avr-wasm"
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "Release ${RELEASE_TAG} already exists; skipping create."
+          else
+            gh release create "${RELEASE_TAG}" \
+              "${AVR_WASM_TARBALL}" \
+              "${AVR_WASM_SOURCE}" \
+              "SHA256SUMS" \
+              "gcc-wasm-avr-report.json" \
+              --title "AVR GCC-WASM (${AVR_WASM_TAG}) — 4/4 boards verified byte-identical to arduino-cli" \
+              --notes "Mirrored from https://github.com/${AVR_WASM_REPO}/releases/tag/${AVR_WASM_TAG} (GPL-3.0-or-later, corresponding source tarball included). Verified 4/4 AVR boards (7/7 cases) strict hash-gate PASS against unmodified arduino-cli ${ARDUINO_CLI_VERSION} + arduino:avr@${AVR_CORE_VERSION}."
+          fi

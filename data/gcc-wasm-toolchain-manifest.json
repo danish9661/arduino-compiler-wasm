@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "kind": "gcc-wasm-toolchain-manifest",
+  "libraryStrategy": "source-with-indexeddb-cache",
+  "libraryIndex": "data/gcc-wasm-library-index.json",
+  "builtinsIndex": "data/gcc-wasm-builtins.json",
+  "cacheModule": "web/gcc-lib-cache.js",
+  "resolverModule": "web/gcc-resolver.js",
+  "license": "GPL-3.0-or-later",
+  "gplNotice": "docs/gcc-wasm-gpl-notice.md",
+  "toolchains": {
+    "avr": {
+      "gccVersion": "7.3.0-atmel3.6.1-arduino7",
+      "prefix": "avr",
+      "boards": 4,
+      "verifiedExact": 4,
+      "source": "repath-sim/avr-toolchain-wasm@v1.1.0",
+      "tarball": "avr-toolchain-wasm-1.1.0.tar.gz",
+      "verifyRunId": "52444063982",
+      "packager": "avr-objcopy -O ihex -R .eeprom"
+    },
+    "renesas": {
+      "gccVersion": "7.2.1 (7-2017q4)",
+      "prefix": "arm-none-eabi",
+      "boards": 2,
+      "verifiedExact": 2,
+      "artifact": "renesas-gcc-wasm",
+      "tarball": "renesas-gcc-wasm-7.2.0.tar.gz",
+      "buildRunId": "52538127595",
+      "verifyRunId": "52456523222",
+      "packager": "arm-none-eabi-objcopy -O binary -j .text -j .data"
+    },
+    "stm32": {
+      "gccVersion": "14.2.0 (xpack 14.2.1-1.1)",
+      "prefix": "arm-none-eabi",
+      "boards": 51,
+      "verifiedExact": 51,
+      "artifact": "stm32-gcc-wasm",
+      "tarball": "stm32-gcc-wasm-14.2.0.tar.gz",
+      "buildRunId": "52445723203",
+      "verifyRunId": "52463325683",
+      "packager": "arm-none-eabi-objcopy -O binary"
+    },
+    "rp2040-arm": {
+      "gccVersion": "16.1.0 (pqt-gcc 5.0.0-9576866)",
+      "prefix": "arm-none-eabi",
+      "boards": 4,
+      "verifiedExact": 4,
+      "artifact": "rp2040-gcc-wasm",
+      "tarball": "rp2040-gcc-wasm-16.1.0.tar.gz",
+      "buildRunId": "52514999225",
+      "verifyRunId": "52545972524",
+      "packager": "arm-none-eabi-objcopy -O binary (picotool.wasm for .uf2)"
+    },
+    "rp2350-riscv": {
+      "gccVersion": "16.1.0 (pqt-gcc-riscv 5.0.0-9576866)",
+      "prefix": "riscv32-unknown-elf",
+      "boards": 1,
+      "verifiedExact": 1,
+      "artifact": "rp2350-riscv-gcc-wasm",
+      "tarball": "rp2350-riscv-gcc-wasm-16.1.0.tar.gz",
+      "buildRunId": "52445717341",
+      "verifyRunId": "52460760586",
+      "packager": "riscv32-unknown-elf-objcopy -O binary (picotool.wasm for .uf2)"
+    },
+    "esp32-xtensa-classic": {
+      "gccVersion": "esp-14.2.0_20260121",
+      "prefix": "xtensa-esp32-elf",
+      "boards": 1,
+      "verifiedExact": 0,
+      "artifact": "xtensa-esp32-elf-gcc-wasm",
+      "tarball": "xtensa-esp32-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz",
+      "buildRunId": "52549174131",
+      "packager": "esptool elf2image",
+      "note": "0 code/data diffs; 64 B diff from .debug_line (-8 B) and -mdynconfig in DW_AT_producer"
+    },
+    "esp32-xtensa-s3": {
+      "gccVersion": "esp-14.2.0_20260121",
+      "prefix": "xtensa-esp32s3-elf",
+      "boards": 1,
+      "verifiedExact": 0,
+      "artifact": "xtensa-esp32s3-elf-gcc-wasm",
+      "tarball": "xtensa-esp32s3-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz",
+      "buildRunId": "52549174131",
+      "packager": "esptool elf2image",
+      "note": "0 code/data diffs; 64 B diff from .debug_line (-8 B) and -mdynconfig in DW_AT_producer"
+    },
+    "esp32-rv32": {
+      "gccVersion": "esp-14.2.0_20260121",
+      "prefix": "riscv32-esp-elf",
+      "boards": 5,
+      "verifiedExact": 0,
+      "artifact": "riscv32-esp-elf-gcc-wasm",
+      "tarball": "riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz",
+      "buildRunId": "52549162975",
+      "packager": "esptool elf2image",
+      "note": "0 code/data diffs across c3/c5/c6/h2/p4; .debug_line (-8 B), .eh_frame (-4 B), .debug_frame (+76 B)"
+    },
+    "esp32-s31": {
+      "gccVersion": "esp-15.3.0_20261030",
+      "prefix": "riscv32-esp-elf",
+      "boards": 1,
+      "verifiedExact": 0,
+      "artifact": "riscv32-esp-elf-gcc15-wasm",
+      "tarball": "riscv32-esp-elf-gcc-wasm-esp-15.3.0_20261030.tar.gz",
+      "buildRunId": "52554894734",
+      "packager": "esptool elf2image",
+      "note": "cc1plus.wasm and as.wasm pass on esp32:esp32@4.0.0; ld.wasm hits flex scanner error"
+    }
+  },
+  "helpers": {
+    "pioasm": {
+      "artifact": "pioasm-wasm",
+      "buildRunId": "52467789324"
+    },
+    "picotool": {
+      "artifact": "picotool-wasm",
+      "buildRunId": "52468883480",
+      "sizeBytes": 229293
+    }
+  }
+}

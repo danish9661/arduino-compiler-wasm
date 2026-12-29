@@ -1,0 +1,212 @@
+# Verify already-built GCC-WASM artifacts against unmodified arduino-cli 1.5.1
+# using scripts/verify-gcc-wasm.mjs + strict eval/hash-gate/check.mjs.
+# Zero rebuilds, zero local disk, parallel across all families on free runners.
+name: gcc-wasm-verify
+
+on:
+  workflow_dispatch:
+    inputs:
+      family:
+        description: 'Which family to verify (all or single)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - renesas
+          - rp2040-arm
+          - rp2350-riscv
+          - stm32
+          - esp32-rv32
+          - esp32-xtensa-classic
+          - esp32-xtensa-s3
+          - esp32-s31
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SOURCE_DATE_EPOCH: '0'
+  ARDUINO_CLI_VERSION: '1.5.1'
+
+jobs:
+  verify:
+    name: Verify ${{ matrix.family }} GCC-WASM vs arduino-cli
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - family: renesas
+            run_id: '52538127595'
+            artifact: renesas-gcc-wasm
+            tarball: renesas-gcc-wasm-7.2.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'arduino:renesas_uno@1.6.0'
+            extra_url: ''
+            ext: bin
+            fqbns: 'arduino:renesas_uno:minima arduino:renesas_uno:unor4wifi'
+          - family: rp2040-arm
+            run_id: '52514999225'
+            artifact: rp2040-gcc-wasm
+            tarball: rp2040-gcc-wasm-16.1.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'rp2040:rp2040@6.0.0'
+            extra_url: 'https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json'
+            ext: bin
+            fqbns: 'rp2040:rp2040:rpipico rp2040:rp2040:rpipicow rp2040:rp2040:rpipico2 rp2040:rp2040:rpipico2w'
+          - family: rp2350-riscv
+            run_id: '52445717341'
+            artifact: rp2350-riscv-gcc-wasm
+            tarball: rp2350-riscv-gcc-wasm-16.1.0.tar.gz
+            prefix: riscv32-unknown-elf
+            core: 'rp2040:rp2040@6.0.0'
+            extra_url: 'https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json'
+            ext: bin
+            fqbns: 'rp2040:rp2040:rpipico2:arch=riscv'
+          - family: stm32
+            run_id: '52445723203'
+            artifact: stm32-gcc-wasm
+            tarball: stm32-gcc-wasm-14.2.0.tar.gz
+            prefix: arm-none-eabi
+            core: 'STMicroelectronics:stm32@2.12.0'
+            extra_url: 'https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json'
+            ext: bin
+            fqbns: '__ALL_FAMILY_stm32__'
+          - family: esp32-rv32
+            run_id: '52549162975'
+            artifact: riscv32-esp-elf-gcc-wasm
+            tarball: riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: riscv32-esp-elf
+            core: 'esp32:esp32@3.3.10'
+            extra_url: 'https://espressif.github.io/arduino-esp32/package_esp32_index.json'
+            ext: bin
+            fqbns: 'esp32:esp32:esp32c3 esp32:esp32:esp32c5 esp32:esp32:esp32c6 esp32:esp32:esp32h2 esp32:esp32:esp32p4'
+          - family: esp32-xtensa-classic
+            run_id: '52549174131'
+            artifact: xtensa-esp32-elf-gcc-wasm
+            tarball: xtensa-esp32-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: xtensa-esp-elf
+            wasm_prefix: xtensa-esp32-elf
+            extra_verify_args: '--strip-dynconfig'
+            core: 'esp32:esp32@3.3.10'
+            extra_url: 'https://espressif.github.io/arduino-esp32/package_esp32_index.json'
+            ext: bin
+            fqbns: 'esp32:esp32:esp32'
+          - family: esp32-xtensa-s3
+            run_id: '52549174131'
+            artifact: xtensa-esp32s3-elf-gcc-wasm
+            tarball: xtensa-esp32s3-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: xtensa-esp-elf
+            wasm_prefix: xtensa-esp32s3-elf
+            extra_verify_args: '--strip-dynconfig'
+            core: 'esp32:esp32@3.3.10'
+            extra_url: 'https://espressif.github.io/arduino-esp32/package_esp32_index.json'
+            ext: bin
+            fqbns: 'esp32:esp32:esp32s3'
+          - family: esp32-s31
+            run_id: '52554894734'
+            artifact: riscv32-esp-elf-gcc15-wasm
+            tarball: riscv32-esp-elf-gcc-wasm-esp-15.3.0_20261030.tar.gz
+            prefix: riscv32-esp-elf
+            core: 'esp32:esp32@4.0.0'
+            extra_url: 'https://espressif.github.io/arduino-esp32/package_esp32_index.json'
+            ext: bin
+            fqbns: 'esp32:esp32:esp32s31'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install pinned arduino-cli and core
+        if: ${{ inputs.family == 'all' || inputs.family == '' || inputs.family == matrix.family }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cli"
+          curl -fsSL "https://github.com/arduino/arduino-cli/releases/download/v${ARDUINO_CLI_VERSION}/arduino-cli_${ARDUINO_CLI_VERSION}_Linux_64bit.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP/cli"
+          install -m 0755 "$RUNNER_TEMP/cli/arduino-cli" "$RUNNER_TEMP/arduino-cli"
+          CLI="$RUNNER_TEMP/arduino-cli"
+          if [ -n "${{ matrix.extra_url }}" ]; then
+            "$CLI" config init
+            "$CLI" config add board_manager.additional_urls "${{ matrix.extra_url }}"
+          fi
+          "$CLI" core update-index
+          "$CLI" core install "${{ matrix.core }}"
+          "$CLI" core list
+
+      - name: Download built GCC-WASM artifact
+        if: ${{ inputs.family == 'all' || inputs.family == '' || inputs.family == matrix.family }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/wasm-${{ matrix.family }}"
+          mkdir -p "$WORK"
+          gh run download "${{ matrix.run_id }}" -n "${{ matrix.artifact }}" -D "$WORK"
+          cd "$WORK"
+          sha256sum -c SHA256SUMS
+          tar -xzf "${{ matrix.tarball }}"
+          ls -lh tools/
+
+      - name: Verify boards with strict hash-gate
+        if: ${{ inputs.family == 'all' || inputs.family == '' || inputs.family == matrix.family }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/wasm-${{ matrix.family }}"
+          REPORT="$WORK/verify-${{ matrix.family }}.jsonl"
+          : > "$REPORT"
+          FQBNS="${{ matrix.fqbns }}"
+          if [[ "$FQBNS" == __ALL_FAMILY_* ]]; then
+            FAM="${FQBNS#__ALL_FAMILY_}"
+            FAM="${FAM%__}"
+            FQBNS=$(node -e "const r = require('./data/fqbns.json'); console.log(r.fqbns.filter(b => b.family === '${FAM}').map(b => b.fqbn).join(' '));")
+          fi
+          FAIL=0
+          PASS=0
+          TOTAL=0
+          for fqbn in $FQBNS; do
+            TOTAL=$((TOTAL + 1))
+            echo "=== Verifying ($TOTAL) $fqbn ==="
+            EXTRA_ARGS=""
+            if [ -n "${{ matrix.wasm_prefix }}" ]; then
+              EXTRA_ARGS="$EXTRA_ARGS --wasm-prefix ${{ matrix.wasm_prefix }}"
+            fi
+            if [ -n "${{ matrix.extra_verify_args }}" ]; then
+              EXTRA_ARGS="$EXTRA_ARGS ${{ matrix.extra_verify_args }}"
+            fi
+            if node scripts/verify-gcc-wasm.mjs \
+              --tools "$WORK/tools" \
+              --prefix "${{ matrix.prefix }}" \
+              $EXTRA_ARGS \
+              --fqbn "$fqbn" \
+              --cli "$RUNNER_TEMP/arduino-cli" \
+              --ext "${{ matrix.ext }}" \
+              --work "$WORK/b-$(echo "$fqbn" | tr ':=' '__')" | tee -a "$REPORT"; then
+              PASS=$((PASS + 1))
+              echo "PASS $fqbn"
+            else
+              echo "::error::FAIL $fqbn"
+              FAIL=1
+            fi
+          done
+          echo "=== SUMMARY ${{ matrix.family }}: $PASS/$TOTAL PASS ==="
+          exit "$FAIL"
+
+      - name: Upload verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-${{ matrix.family }}-report
+          path: ${{ runner.temp }}/wasm-${{ matrix.family }}/verify-${{ matrix.family }}.jsonl
+          retention-days: 30

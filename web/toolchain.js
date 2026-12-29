@@ -755,6 +755,56 @@ const auxCache = new Map();
  * verifies it; the worker decodes the raw .tar.gz ourselves, then verifies the
  * decompressed USTAR tar by its pinned unpackedSha256 before mounting.
  */
+// Optional GNU ld.bfd (xtensa-esp32-elf) wasm32-wasi build (Espressif binutils
+// 2.43.1 fork, wasi-sdk cross). Loaded best-effort: absence or hash mismatch
+// simply disables the ld.bfd fallback in espBuild.
+export const GNU_LD = Object.freeze({
+  wasm: 'ld-bfd.wasm',
+  bytes: 1954385,
+  sha256: '0a11c540ef31d17f72e013b521f31bbc6822e45c39b3dbaece362546eedf8827',
+});
+
+let gnuLdPromise = null;
+/** Best-effort compiled GNU ld.bfd module, or null when unavailable/mismatched. */
+export function getGnuLdModule(onProgress = () => {}) {
+  if (gnuLdPromise) return gnuLdPromise;
+  gnuLdPromise = (async () => {
+    const localLdUrl = '/toolchain/clang-v3/' + GNU_LD.wasm;
+    for (const url of [TOOLCHAIN.base + GNU_LD.wasm, TOOLCHAIN.fallbackBase + GNU_LD.wasm, localLdUrl]) {
+      try {
+        const resp = await fetch(url);
+        if (!resp.ok) continue;
+        const bytes = new Uint8Array(await resp.arrayBuffer());
+        if (bytes.byteLength !== GNU_LD.bytes) continue;
+        if (await sha256Hex(bytes) !== GNU_LD.sha256) continue;
+        onProgress({ phase: 'module', detail: 'GNU ld.bfd module compiled', percent: 24 });
+        return await WebAssembly.compile(bytes);
+      } catch { /* try next URL; absence only disables the fallback */ }
+    }
+    return null;
+  })().catch(() => null);
+  return gnuLdPromise;
+}
+
+/** Worker JS heap snapshot (Chrome `performance.memory`); null elsewhere. */
+export function workerHeapMB() {
+  try {
+    const m = globalThis.performance?.memory;
+    return m ? +(m.usedJSHeapSize / 1048576).toFixed(1) : null;
+  } catch { return null; }
+}
+
+/**
+ * Whether the compiled ~80 MB clang.wasm module (and include VFS) stays
+ * resident between compiles. Default true.
+ */
+export const COMPILE_KEEP_MODULE = (() => {
+  const g = globalThis.__COMPILE_KEEP_MODULE__;
+  if (g !== undefined) return g !== false && g !== '0' && g !== 0;
+  const e = import.meta.env?.VITE_COMPILE_KEEP_MODULE;
+  return e !== '0' && e !== 'false';
+})();
+
 export function getAuxPack(spec, onProgress = () => {}) {
   const url = packUrl(spec.url);
   if (auxCache.has(url)) {
