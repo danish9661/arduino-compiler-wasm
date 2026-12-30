@@ -144,7 +144,7 @@
 
       <section id="overview">
         <h2>Overview</h2>
-        <p>The hosted site is a lightweight <strong>UI-only static app</strong> (&lt; 50 MB). Heavy compiler engines, cores, built-in libraries, and packed libraries are downloaded once per board family as <strong>SHA-256-verified `.zip` bundles</strong> through a streaming Cloudflare Worker CORS proxy and stored persistently in the browser <strong>Cache API</strong> (survives hard refreshes).</p>
+        <p>The hosted site is a lightweight <strong>UI-only static app</strong> (&lt; 50 MB). Heavy compiler engines, cores, built-in libraries, and packed libraries are downloaded once per board family as <strong>SHA-256-verified <code>.zip</code> bundles</strong> through a streaming Cloudflare Worker CORS proxy and stored persistently in the browser <strong>Cache API</strong> (survives hard refreshes).</p>
         <div class="callout">
           <strong>Key guarantees:</strong> Every downloaded or locally imported archive is strictly checked with WebCrypto SHA-256 before caching. When a newer release ships, the IDE shows a non-destructive <strong>Update now / Later</strong> banner — it never overwrites your cached engine silently.
         </div>
