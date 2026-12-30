@@ -17,7 +17,7 @@ function progress(id, step, message, pct) {
 self.addEventListener('message', async (ev) => {
   const msg = ev.data || {};
   if (msg.type !== 'build-gcc') return;
-  const { id, fqbn, source, baseUrl = '/toolchain/gcc-avr' } = msg;
+  const { id, fqbn, source, baseUrl = null, archiveUrl = null, sha256: expectedSha = undefined } = msg;
   const t0 = performance.now();
 
   if (!isAvrGccSupported(fqbn)) {
@@ -31,7 +31,8 @@ self.addEventListener('message', async (ev) => {
   }
 
   try {
-    const ctx = await loadAvrGccToolchain(baseUrl, (step, text, pct) => progress(id, step, text, pct));
+    const loadOpts = baseUrl ? { baseUrl } : { archiveUrl: archiveUrl || undefined, sha256: expectedSha };
+    const ctx = await loadAvrGccToolchain(loadOpts, (step, text, pct) => progress(id, step, text, pct));
     progress(id, 'compile', `Compiling ${fqbn} with AVR GCC-WASM…`, 85);
 
     const src = String(source ?? '');

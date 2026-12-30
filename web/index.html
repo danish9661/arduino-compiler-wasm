@@ -165,13 +165,13 @@
   <div class="compiler-bar" id="compiler-bar" data-testid="compiler-bar">
     <div class="compiler-switch" role="group" aria-label="Compiler backend selector">
       <span class="lbl active" id="lbl-clang">Clang (fast)</span>
-      <label class="slider-toggle" title="GCC-WASM is verified in Node/CI only; browser worker wiring is coming soon">
-        <input type="checkbox" id="compiler-backend-toggle" aria-label="GCC-WASM backend (coming soon)" disabled>
+      <label class="slider-toggle" title="Toggle between Clang WASM (70 boards) and AVR GCC-WASM (exact arduino-cli SHA via Cloudflare Worker CDN)">
+        <input type="checkbox" id="compiler-backend-toggle" aria-label="Use AVR GCC-WASM exact SHA backend">
         <span class="slider-track"></span>
       </label>
-      <span class="lbl" id="lbl-gcc" aria-disabled="true">GCC-WASM (coming soon)</span>
+      <span class="lbl" id="lbl-gcc">GCC-WASM (AVR)</span>
     </div>
-    <span class="compiler-note" id="compiler-backend-note">Active: clang.wasm 22.1.4 · 70/70 boards · Apache-2.0 · GCC-WASM coming soon (62/70 verified in Node/CI)</span>
+    <span class="compiler-note" id="compiler-backend-note">Active: clang.wasm 22.1.4 · 70/70 boards · Apache-2.0 · AVR GCC-WASM ready via CF CDN</span>
   </div>
   <h1>arduino-compiler-wasm <small>· in-browser compile bench · static origin, no compile server</small></h1>
   <button type="button" class="tab-btn" id="docs-open">Docs</button>

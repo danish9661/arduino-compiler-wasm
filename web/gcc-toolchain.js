@@ -1,9 +1,21 @@
 // Browser-side loader and cache for the AVR GCC-WASM toolchain bundle.
 //
-// Expects the unpacked `avr-toolchain-wasm-1.1.0` bundle served same-origin
-// under `baseUrl` (default `/toolchain/gcc-avr`). Compiles each `.wasm` module
-// once and caches the `install` / `arduino` tar maps in worker memory so
-// subsequent builds reuse the compiled modules with fresh Emscripten instances.
+// Supports two sources:
+//   1. Single SHA-256-pinned `.tar.gz` streamed through the Cloudflare Worker
+//      CORS proxy (works on GitHub Pages, local dev, and any other origin like
+//      an emulator project — 1 request per new visitor, cached in Cache API).
+//   2. Unpacked local directory served same-origin at `/toolchain/gcc-avr`
+//      (used when `GCC_AVR_DIR` is set on `web/dev-server.mjs`).
+//
+// Reuses compiled WebAssembly.Module instances while `createToolchain` spawns
+// a fresh Emscripten instance per tool invocation.
+
+export const AVR_GCC_ARCHIVE_URL =
+  'https://arduino-wasm-proxy.muhd-danish9661.workers.dev/gh/repath-sim/avr-toolchain-wasm/v1.1.0/avr-toolchain-wasm-1.1.0.tar.gz';
+export const AVR_GCC_ARCHIVE_SHA256 =
+  'f8112d1843977ec06b4e5eb59762cd61d703a3036a11684386e75afcbda4961a';
+export const AVR_GCC_ARCHIVE_PREFIX = 'avr-toolchain-wasm-1.1.0/';
+const CACHE_NAME = 'gcc-wasm-v1';
 
 export const AVR_GCC_BOARDS = {
   'arduino:avr:uno': undefined,
@@ -38,6 +50,12 @@ export function isAvrGccSupported(fqbn) {
 }
 
 let cached = null;
+const dec = new TextDecoder();
+
+async function sha256Hex(bytes) {
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
 
 async function fetchBytes(url) {
   const res = await fetch(url);
@@ -51,29 +69,165 @@ async function fetchText(url) {
   return res.text();
 }
 
-export async function loadAvrGccToolchain(baseUrl = '/toolchain/gcc-avr', onProgress = () => {}) {
-  const base = baseUrl.replace(/\/+$/, '');
-  if (cached && cached.base === base) return cached;
+function patchArduinoMjs(src) {
+  return src.replace(
+    "'-DARDUINO_ARCH_AVR'\n\t];",
+    "'-DARDUINO_ARCH_AVR',\n\t\t...(board.extraFlags || [])\n\t];",
+  );
+}
 
+async function importFromSource(src) {
+  const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+  try {
+    return await import(url);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function parseTar(tarBytes) {
+  const files = new Map();
+  let off = 0;
+  while (off + 512 <= tarBytes.length) {
+    const hdr = tarBytes.subarray(off, off + 512);
+    let zero = true;
+    for (let i = 0; i < 512; i++) {
+      if (hdr[i] !== 0) { zero = false; break; }
+    }
+    if (zero) break;
+    const rawName = dec.decode(hdr.subarray(0, 100)).replace(/\0.*$/, '');
+    const rawPrefix = dec.decode(hdr.subarray(345, 500)).replace(/\0.*$/, '');
+    const name = rawPrefix ? `${rawPrefix}/${rawName}` : rawName;
+    const sizeStr = dec.decode(hdr.subarray(124, 136)).replace(/\0.*$/, '').trim();
+    const size = parseInt(sizeStr || '0', 8) || 0;
+    const typeFlag = hdr[156];
+    off += 512;
+    const body = tarBytes.subarray(off, off + size);
+    off += Math.ceil(size / 512) * 512;
+    // '0' or '\0' = regular file
+    if ((typeFlag === 48 || typeFlag === 0) && name) {
+      files.set(name, body);
+    }
+  }
+  return files;
+}
+
+async function fetchArchiveWithCache(url, expectedSha256, onProgress) {
+  let cache = null;
+  try {
+    if (typeof caches !== 'undefined') cache = await caches.open(CACHE_NAME);
+  } catch {}
+
+  if (cache) {
+    const hit = await cache.match(url);
+    if (hit) {
+      onProgress('download', 'Loading AVR GCC-WASM from browser cache…', 12);
+      const buf = new Uint8Array(await hit.arrayBuffer());
+      const got = await sha256Hex(buf);
+      if (got === expectedSha256) return buf;
+    }
+  }
+
+  onProgress('download', 'Downloading AVR GCC-WASM (14.3 MB)…', 8);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
+  const buf = new Uint8Array(await res.arrayBuffer());
+  onProgress('verify', 'Verifying SHA-256 of AVR GCC-WASM archive…', 25);
+  const got = await sha256Hex(buf);
+  if (expectedSha256 && got !== expectedSha256) {
+    throw new Error(`E_SHA_MISMATCH: expected ${expectedSha256}, got ${got}`);
+  }
+  if (cache) {
+    try {
+      await cache.put(url, new Response(buf, {
+        headers: { 'Content-Type': 'application/gzip' },
+      }));
+    } catch {}
+  }
+  return buf;
+}
+
+async function gunzip(gzBytes) {
+  const ds = new DecompressionStream('gzip');
+  const stream = new Blob([gzBytes]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+async function loadFromArchive(archiveUrl, expectedSha256, onProgress) {
+  const gzBytes = await fetchArchiveWithCache(archiveUrl, expectedSha256, onProgress);
+  onProgress('unpack', 'Unpacking AVR GCC-WASM archive…', 32);
+  const tarBytes = await gunzip(gzBytes);
+  const rawFiles = parseTar(tarBytes);
+
+  const files = new Map();
+  for (const [k, v] of rawFiles) {
+    const norm = k.startsWith(AVR_GCC_ARCHIVE_PREFIX)
+      ? k.slice(AVR_GCC_ARCHIVE_PREFIX.length)
+      : k;
+    files.set(norm, v);
+  }
+
+  const getText = (p) => {
+    const b = files.get(p);
+    if (!b) throw new Error(`Missing ${p} in AVR GCC-WASM archive`);
+    return dec.decode(b);
+  };
+  const getBytes = (p) => {
+    const b = files.get(p);
+    if (!b) throw new Error(`Missing ${p} in AVR GCC-WASM archive`);
+    return b;
+  };
+
+  const [{ createToolchain, PREFIX, TOOLS }, { readTar }, arduinoMod] = await Promise.all([
+    importFromSource(getText('runtime/toolchain.mjs')),
+    importFromSource(getText('runtime/tar.mjs')),
+    importFromSource(patchArduinoMjs(getText('runtime/arduino.mjs'))),
+  ]);
+
+  onProgress('tools', `Compiling ${TOOLS.length} AVR GCC-WASM tool modules…`, 40);
+  const tools = {};
+  let done = 0;
+  await Promise.all(TOOLS.map(async (name) => {
+    const [mod, module] = await Promise.all([
+      importFromSource(getText(`tools/${name}.mjs`)),
+      WebAssembly.compile(getBytes(`tools/${name}.wasm`)),
+    ]);
+    tools[name] = { factory: mod.default, module };
+    done++;
+    onProgress('tools', `Compiled ${name}.wasm (${done}/${TOOLS.length})`, 40 + Math.round((done / TOOLS.length) * 40));
+  }));
+
+  const install = new Map([
+    ...readTar(getBytes('install.tar'), PREFIX),
+    ...readTar(getBytes('install-atmega2560.tar'), PREFIX),
+  ]);
+  const arduino = new Map([
+    ...readTar(getBytes('arduino.tar'), arduinoMod.ARDUINO_ROOT),
+    ...readTar(getBytes('arduino-atmega2560.tar'), arduinoMod.ARDUINO_ROOT),
+  ]);
+
+  const tc = createToolchain({ tools, install });
+  return {
+    key: archiveUrl,
+    tc,
+    arduino,
+    buildSketch: arduinoMod.buildSketch,
+    ARDUINO_ROOT: arduinoMod.ARDUINO_ROOT,
+    MEGA: arduinoMod.MEGA,
+    coreCache: new Map(),
+  };
+}
+
+async function loadFromLocal(baseUrl, onProgress) {
+  const base = baseUrl.replace(/\/+$/, '');
   onProgress('runtime', 'Loading AVR GCC-WASM runtime…', 5);
   const [{ createToolchain, PREFIX, TOOLS }, { readTar }] = await Promise.all([
     import(`${base}/runtime/toolchain.mjs`),
     import(`${base}/runtime/tar.mjs`),
   ]);
 
-  // Patch runtime/arduino.mjs in memory to forward board.extraFlags (needed for Leonardo).
   const origArduinoSrc = await fetchText(`${base}/runtime/arduino.mjs`);
-  const patchedArduinoSrc = origArduinoSrc.replace(
-    "'-DARDUINO_ARCH_AVR'\n\t];",
-    "'-DARDUINO_ARCH_AVR',\n\t\t...(board.extraFlags || [])\n\t];",
-  );
-  const arduinoBlobUrl = URL.createObjectURL(new Blob([patchedArduinoSrc], { type: 'text/javascript' }));
-  let arduinoMod;
-  try {
-    arduinoMod = await import(arduinoBlobUrl);
-  } finally {
-    URL.revokeObjectURL(arduinoBlobUrl);
-  }
+  const arduinoMod = await importFromSource(patchArduinoMjs(origArduinoSrc));
 
   onProgress('tools', `Compiling ${TOOLS.length} AVR GCC-WASM tool modules…`, 15);
   const tools = {};
@@ -107,8 +261,8 @@ export async function loadAvrGccToolchain(baseUrl = '/toolchain/gcc-avr', onProg
   ]);
 
   const tc = createToolchain({ tools, install });
-  cached = {
-    base,
+  return {
+    key: base,
     tc,
     arduino,
     buildSketch: arduinoMod.buildSketch,
@@ -116,6 +270,17 @@ export async function loadAvrGccToolchain(baseUrl = '/toolchain/gcc-avr', onProg
     MEGA: arduinoMod.MEGA,
     coreCache: new Map(),
   };
-  onProgress('ready', 'AVR GCC-WASM ready', 80);
+}
+
+export async function loadAvrGccToolchain(opts = {}, onProgress = () => {}) {
+  const options = typeof opts === 'string' ? { baseUrl: opts } : (opts || {});
+  const archiveUrl = options.archiveUrl || AVR_GCC_ARCHIVE_URL;
+  const key = options.baseUrl ? options.baseUrl.replace(/\/+$/, '') : archiveUrl;
+  if (cached && cached.key === key) return cached;
+
+  cached = options.baseUrl
+    ? await loadFromLocal(options.baseUrl, onProgress)
+    : await loadFromArchive(archiveUrl, options.sha256 ?? AVR_GCC_ARCHIVE_SHA256, onProgress);
+  onProgress('ready', 'AVR GCC-WASM ready', 82);
   return cached;
 }
