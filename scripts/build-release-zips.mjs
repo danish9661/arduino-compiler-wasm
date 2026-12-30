@@ -60,15 +60,22 @@ const GCC_META_FILES = [
   'docs/gcc-wasm-gpl-notice.md',
 ];
 
-const FAMILY_ORDER = ['avr', 'rp2040', 'stm32', 'esp32', 'renesas'];
+const FAMILY_ORDER = ['avr', 'rp2040', 'stm32', 'esp32-xtensa', 'esp32-rv32', 'renesas'];
 
 const FAMILY_TO_GCC_KEYS = {
   avr: ['avr'],
   rp2040: ['rp2040-arm', 'rp2350-riscv'],
   stm32: ['stm32'],
-  esp32: ['esp32-xtensa-classic', 'esp32-xtensa-s3', 'esp32-rv32', 'esp32-s31'],
+  'esp32-xtensa': ['esp32-xtensa-classic', 'esp32-xtensa-s3'],
+  'esp32-rv32': ['esp32-rv32', 'esp32-s31'],
   renesas: ['renesas'],
 };
+
+const ESP32_XTENSA_SLUGS = new Set(['esp32-esp32-esp32', 'esp32-esp32-esp32s3']);
+function isEsp32XtensaName(name) {
+  return ESP32_XTENSA_SLUGS.has(name)
+    || (/(^|-)esp32($|-)|esp32s3/.test(name) && !/esp32(c3|c5|c6|h2|p4|s31)/.test(name));
+}
 
 function parseArgs(argv) {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
@@ -169,8 +176,10 @@ function collectFamilySlugs() {
   const map = new Map();
   for (const fam of FAMILY_ORDER) map.set(fam, []);
   for (const board of reg.fqbns || []) {
-    if (!map.has(board.family)) map.set(board.family, []);
-    map.get(board.family).push(board.slug);
+    let fam = board.family;
+    if (fam === 'esp32') fam = ESP32_XTENSA_SLUGS.has(board.slug) ? 'esp32-xtensa' : 'esp32-rv32';
+    if (!map.has(fam)) map.set(fam, []);
+    map.get(fam).push(board.slug);
   }
   return map;
 }
@@ -199,11 +208,27 @@ function collectFamilyPackFiles(family) {
     addIfExists('dist/packs/cores/stm32', files);
     addIfExists('dist/packs/pruned/stm32', files);
     addIfExists('dist/packs/libs/stm32', files);
-  } else if (family === 'esp32') {
-    addIfExists('dist/packs/cores/esp32', files);
-    addIfExists('dist/packs/pruned/esp32', files);
+  } else if (family === 'esp32-xtensa' || family === 'esp32-rv32') {
+    const wantXt = family === 'esp32-xtensa';
+    const matchName = (n) => (wantXt ? isEsp32XtensaName(n) : !isEsp32XtensaName(n));
+    for (const root of ['dist/packs/cores/esp32', 'dist/packs/pruned/esp32']) {
+      const absRoot = path.join(ROOT, root);
+      if (!fs.existsSync(absRoot)) continue;
+      for (const ver of fs.readdirSync(absRoot)) {
+        const verDir = path.join(absRoot, ver);
+        if (!fs.statSync(verDir).isDirectory()) continue;
+        for (const chip of fs.readdirSync(verDir)) {
+          if (matchName(chip)) addIfExists(`${root}/${ver}/${chip}`, files);
+        }
+      }
+    }
+    const libsDir = path.join(ROOT, 'dist/packs/libs/esp32');
+    if (fs.existsSync(libsDir)) {
+      for (const entry of fs.readdirSync(libsDir)) {
+        if (matchName(entry)) addIfExists(`dist/packs/libs/esp32/${entry}`, files);
+      }
+    }
     addIfExists('dist/packs/family/esp32', files);
-    addIfExists('dist/packs/libs/esp32', files);
     addIfExists('dist/packs/aux/esp32', files);
   } else if (family === 'renesas') {
     addIfExists('dist/packs/cores/renesas_uno', files);

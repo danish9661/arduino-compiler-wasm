@@ -171,9 +171,23 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "Packaging $TAG (version $VERSION)"
-      - name: Build Clang all-in-one, Clang per-family, and GCC per-family ZIPs
+      - name: Download GCC-WASM .tar.gz bundles from gcc-wasm-v1 (+ AVR v1.1.0)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          node scripts/build-release-zips.mjs --version "${{ steps.meta.outputs.version }}" --out release-zips
+          set -euo pipefail
+          GCC_DIR="$RUNNER_TEMP/gcc-bundles"
+          mkdir -p "$GCC_DIR"
+          gh release download gcc-wasm-v1 --pattern '*.tar.gz' --pattern 'SHA256SUMS' -D "$GCC_DIR"
+          curl -fsSL -o "$GCC_DIR/avr-toolchain-wasm-1.1.0.tar.gz" \
+            "https://github.com/repath-sim/avr-toolchain-wasm/releases/download/v1.1.0/avr-toolchain-wasm-1.1.0.tar.gz"
+          ls -lh "$GCC_DIR"
+      - name: Build Clang all-in-one, Clang per-family, and self-contained GCC per-family ZIPs
+        run: |
+          node scripts/build-release-zips.mjs \
+            --version "${{ steps.meta.outputs.version }}" \
+            --gcc-dir "$RUNNER_TEMP/gcc-bundles" \
+            --out release-zips
           ls -lh release-zips
       - name: Create and push tag
         if: github.event_name == 'workflow_dispatch'
