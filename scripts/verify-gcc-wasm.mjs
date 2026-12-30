@@ -473,6 +473,7 @@ fs.writeFileSync(${JSON.stringify(cCaptureFile)}, expand(process.argv.slice(2)).
     }
   }
   if (!preserveDebug) cc1Argv.push('-g0');
+  else if (args.prefix === 'riscv32-esp-elf') cc1Argv.push('-gno-variable-location-views');
 
   // Load WASM tools (objcopy is only needed for non-esptool families).
   const wasmPrefix = args.wasmPrefix || args.prefix;

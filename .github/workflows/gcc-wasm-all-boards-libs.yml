@@ -14,6 +14,11 @@ on:
         required: false
         default: '100'
         type: string
+      only_shard:
+        description: 'Optional comma-separated shard names to run (e.g. rp2040-arm,renesas)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -187,6 +192,7 @@ jobs:
           node-version: '22'
 
       - name: Install pinned arduino-cli, core, and 100 libraries (once per shard)
+        if: inputs.only_shard == '' || contains(format(',{0},', inputs.only_shard), format(',{0},', matrix.shard))
         shell: bash
         run: |
           set -euo pipefail
@@ -239,6 +245,7 @@ jobs:
           "
 
       - name: Download built GCC-WASM artifact
+        if: inputs.only_shard == '' || contains(format(',{0},', inputs.only_shard), format(',{0},', matrix.shard))
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -251,6 +258,7 @@ jobs:
           tar -xzf "${{ matrix.tarball }}"
 
       - name: Verify Blink + Wire/SPI/EEPROM + 100 libraries per board in shard
+        if: inputs.only_shard == '' || contains(format(',{0},', inputs.only_shard), format(',{0},', matrix.shard))
         shell: bash
         run: |
           set -uo pipefail
@@ -323,7 +331,7 @@ jobs:
           "
 
       - name: Upload shard report
-        if: always()
+        if: always() && (inputs.only_shard == '' || contains(format(',{0},', inputs.only_shard), format(',{0},', matrix.shard)))
         uses: actions/upload-artifact@v4
         with:
           name: verify-all-boards-${{ matrix.shard }}-report
