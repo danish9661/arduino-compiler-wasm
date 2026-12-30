@@ -1,0 +1,121 @@
+# Verify real in-browser AVR GCC-WASM compilation in headless Chrome via Playwright
+# against web/dev-server.mjs serving the unpacked avr-toolchain-wasm-1.1.0 bundle
+# same-origin (zero CORS issues, zero external server required).
+name: gcc-wasm-avr-browser
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AVR_WASM_REPO: 'repath-sim/avr-toolchain-wasm'
+  AVR_WASM_TAG: 'v1.1.0'
+  AVR_WASM_TARBALL: 'avr-toolchain-wasm-1.1.0.tar.gz'
+
+jobs:
+  playwright-avr-gcc:
+    name: Chrome Playwright AVR GCC-WASM exact SHA
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python and Playwright Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --upgrade playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: Download and verify avr-toolchain-wasm release
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/avr-wasm"
+          mkdir -p "$WORK"
+          cd "$WORK"
+          BASE="https://github.com/${AVR_WASM_REPO}/releases/download/${AVR_WASM_TAG}"
+          curl -fsSLO "${BASE}/SHA256SUMS"
+          curl -fsSLO "${BASE}/${AVR_WASM_TARBALL}"
+          grep -E "${AVR_WASM_TARBALL}$" SHA256SUMS | sha256sum -c -
+          tar -xzf "${AVR_WASM_TARBALL}"
+
+      - name: Run Playwright browser test (Uno Blink exact SHA + Serial + Wire/SPI + error path)
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GCC_AVR_DIR="$RUNNER_TEMP/avr-wasm/avr-toolchain-wasm-1.1.0"
+          python3 - <<'EOF'
+          import subprocess, time, os, signal, json
+          from playwright.sync_api import sync_playwright
+
+          srv = subprocess.Popen(
+              ["node", "web/dev-server.mjs"],
+              env=os.environ.copy(),
+              stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+              text=True, preexec_fn=os.setsid,
+          )
+          try:
+              time.sleep(2.0)
+              page_errors = []
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+                  page = browser.new_page()
+                  page.on("pageerror", lambda e: page_errors.append(str(e)))
+                  page.goto("http://127.0.0.1:8791/", wait_until="domcontentloaded", timeout=30000)
+                  page.wait_for_function("() => window.__fullGccAvrAvailable === true", timeout=15000)
+                  page.click("#lbl-gcc")
+                  page.wait_for_function("() => window.__fullCompilerBackend === 'gcc'", timeout=5000)
+
+                  def build_sketch(src):
+                      page.evaluate("""async (code) => {
+                          window.__fullLastResult = null;
+                          const files = window.ide.getFiles();
+                          await window.ide.setFile(files[0]?.name || 'main.ino', code);
+                      }""", src)
+                      page.click("#build-firmware")
+                      page.wait_for_function("() => window.__fullLastResult !== null", timeout=120000)
+                      return page.evaluate("""() => {
+                          const r = window.__fullLastResult;
+                          return {
+                              ok: r.ok,
+                              compilerBackend: r.compilerBackend,
+                              artifact: r.artifact ? { size: r.artifact.size, sha256: r.artifact.sha256 } : null,
+                              error: r.error ? (r.error.message || '').slice(0, 300) : null,
+                          };
+                      }""")
+
+                  r1 = build_sketch("void setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(LED_BUILTIN, HIGH);\n  delay(500);\n  digitalWrite(LED_BUILTIN, LOW);\n  delay(500);\n}\n")
+                  r2 = build_sketch("void setup() {\n  Serial.begin(115200);\n  Serial.println(F(\"HELLO-SHA\"));\n}\nvoid loop() {\n  String s = String(millis());\n  Serial.println(s);\n  delay(100);\n}\n")
+                  r3 = build_sketch("#include <Wire.h>\n#include <SPI.h>\nvoid setup() {\n  Wire.begin();\n  SPI.begin();\n  Serial.begin(9600);\n}\nvoid loop() {\n  Wire.beginTransmission(0x42);\n  Wire.write(SPI.transfer(0x55));\n  Wire.endTransmission();\n  delay(250);\n}\n")
+                  r4 = build_sketch("void setup() {\n  doesNotExist123();\n}\nvoid loop() {}\n")
+                  browser.close()
+
+              print("BLINK:", json.dumps(r1))
+              print("SERIAL:", json.dumps(r2))
+              print("WIRE+SPI:", json.dumps(r3))
+              print("BROKEN:", json.dumps(r4))
+              assert r1["ok"] and r1["compilerBackend"] == "gcc"
+              assert r1["artifact"]["size"] == 2615
+              assert r1["artifact"]["sha256"] == "fca1d74f3e16ea45d3e7aaf7d3b89f0dabb462a645d241aa5cf74dce11fb84c3"
+              assert r2["ok"] and r2["compilerBackend"] == "gcc" and r2["artifact"]["size"] == 8498
+              assert r3["ok"] and r3["compilerBackend"] == "gcc" and r3["artifact"]["size"] == 10384
+              assert not r4["ok"] and r4["artifact"] is None and "doesNotExist123" in (r4["error"] or "")
+              assert not page_errors, f"page errors: {page_errors}"
+              print("ALL PLAYWRIGHT AVR GCC-WASM CHECKS PASSED")
+          finally:
+              try:
+                  os.killpg(os.getpgid(srv.pid), signal.SIGTERM)
+                  srv.wait(timeout=5)
+              except Exception:
+                  pass
+          EOF

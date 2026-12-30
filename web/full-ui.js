@@ -917,6 +917,40 @@ async function runFullBuild() {
     return;
   }
   window.__fullReused = false;
+  if (cfg.compilerBackend === 'gcc') {
+    if (!window.__fullGccAvrAvailable) {
+      showNamed({ code: 'E_BACKEND_UNAVAILABLE', message: 'GCC-WASM bundle is not available on this origin.' });
+      return;
+    }
+    const gccWorker = (window.__fullGccWorker ||= new Worker('./gcc-worker.js', { type: 'module' }));
+    const id = `gcc-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    setStatus(`Compiling ${cfg.fqbn} with AVR GCC-WASM…`, 'busy');
+    await new Promise((resolve) => {
+      const onMsg = (ev) => {
+        const msg = ev.data || {};
+        if (msg.id !== id) return;
+        if (msg.type === 'progress') {
+          setStatus(msg.message, msg.step === 'error' ? 'err' : 'busy');
+          return;
+        }
+        if (msg.type !== 'result') return;
+        gccWorker.removeEventListener('message', onMsg);
+        window.__fullLastResult = msg;
+        if (!msg.ok) {
+          renderResultCompat(msg);
+          setStatus(msg.error?.message || 'AVR GCC-WASM build failed', 'err');
+        } else {
+          compiledSnapshot = snap;
+          renderResultCompat(msg);
+          setStatus(`gcc-wasm ok · ${msg.artifact.size} B · sha256 ${msg.artifact.sha256.slice(0, 12)}…`, 'ok');
+        }
+        resolve();
+      };
+      gccWorker.addEventListener('message', onMsg);
+      gccWorker.postMessage({ type: 'build-gcc', id, fqbn: cfg.fqbn, source });
+    });
+    return;
+  }
   try {
     // The engine owns resolution and the compile-host boundary; the host above
     // posts the exact cfg/source snapshot to the existing worker.
@@ -2065,32 +2099,54 @@ export async function initFullUI() {
     await store.putState('data-files', dataFiles);
     renderDataFiles();
   });
-  // Top compiler backend slider: GCC-WASM is verified in Node/CI (62/70 boards)
-  // but not yet wired into the browser worker; force 'clang' so saved localStorage
-  // never claims GCC built a Clang artifact.
+  // Top compiler backend slider: enable GCC-WASM only when a same-origin AVR
+  // GCC-WASM bundle is actually served at /toolchain/gcc-avr/status.json.
+  // Otherwise force 'clang' so saved localStorage never claims GCC built a Clang artifact.
+  window.__fullGccAvrAvailable = false;
   const applyCompilerBackend = (mode) => {
     const requested = mode === 'gcc' ? 'gcc' : 'clang';
-    const next = 'clang';
+    const available = Boolean(window.__fullGccAvrAvailable);
+    const next = (requested === 'gcc' && available) ? 'gcc' : 'clang';
     window.__fullCompilerBackend = next;
     try { localStorage.setItem('compiler-backend', next); } catch {}
     const toggle = $('compiler-backend-toggle');
     if (toggle) {
-      toggle.checked = false;
-      toggle.disabled = true;
+      toggle.disabled = !available;
+      toggle.checked = next === 'gcc';
     }
-    $('lbl-clang')?.classList.toggle('active', true);
-    $('lbl-gcc')?.classList.toggle('active', false);
+    const lblGcc = $('lbl-gcc');
+    if (lblGcc) {
+      lblGcc.textContent = available ? 'GCC-WASM (AVR local)' : 'GCC-WASM (coming soon)';
+      lblGcc.setAttribute('aria-disabled', available ? 'false' : 'true');
+    }
+    $('lbl-clang')?.classList.toggle('active', next === 'clang');
+    $('lbl-gcc')?.classList.toggle('active', next === 'gcc');
     const note = $('compiler-backend-note');
     if (note) {
-      note.textContent = requested === 'gcc'
-        ? 'Active: clang.wasm 22.1.4 · GCC-WASM is not wired into the browser yet (62/70 verified in Node/CI)'
-        : 'Active: clang.wasm 22.1.4 · 70/70 boards · Apache-2.0 · GCC-WASM coming soon (62/70 verified in Node/CI)';
+      if (next === 'gcc') {
+        note.textContent = 'Active: AVR GCC-WASM 7.3.0 (local bundle) · exact arduino-cli SHA · GPL-3.0';
+      } else if (available) {
+        note.textContent = 'Active: clang.wasm 22.1.4 · 70/70 boards · Apache-2.0 · AVR GCC-WASM available locally';
+      } else if (requested === 'gcc') {
+        note.textContent = 'Active: clang.wasm 22.1.4 · GCC-WASM is not wired into the browser yet (62/70 verified in Node/CI)';
+      } else {
+        note.textContent = 'Active: clang.wasm 22.1.4 · 70/70 boards · Apache-2.0 · GCC-WASM coming soon (62/70 verified in Node/CI)';
+      }
     }
   };
   window.__fullSetCompilerBackend = applyCompilerBackend;
   let initialBackend = 'clang';
   try { initialBackend = localStorage.getItem('compiler-backend') || 'clang'; } catch {}
   applyCompilerBackend(initialBackend);
+  fetch('/toolchain/gcc-avr/status.json', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((st) => {
+      if (st?.available) {
+        window.__fullGccAvrAvailable = true;
+        applyCompilerBackend(initialBackend);
+      }
+    })
+    .catch(() => {});
   $('compiler-backend-toggle')?.addEventListener('change', (e) => {
     applyCompilerBackend(e.target.checked ? 'gcc' : 'clang');
   });

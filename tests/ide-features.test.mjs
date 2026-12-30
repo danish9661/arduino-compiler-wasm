@@ -155,7 +155,8 @@ test('compiler-backend: GCC toggle is disabled and worker refuses non-clang back
   assert.match(html, /id="compiler-backend-toggle"[^>]*\bdisabled\b/);
   assert.match(html, /GCC-WASM \(coming soon\)/);
   assert.doesNotMatch(ui, /56\/70/);
-  assert.match(ui, /const next = 'clang';/);
+  assert.match(ui, /\/toolchain\/gcc-avr\/status\.json/);
+  assert.match(ui, /const next = \(requested === 'gcc' && available\) \? 'gcc' : 'clang';/);
   assert.match(worker, /E_BACKEND_UNAVAILABLE: GCC-WASM is not wired into the browser yet/);
   assert.match(worker, /compilerBackend:\s*'clang'/);
 });
