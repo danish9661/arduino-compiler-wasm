@@ -1,4 +1,19 @@
-# arduino-compiler-wasm — browser-side Arduino firmware compiler
+<p align="center">
+  <img src="https://raw.githubusercontent.com/danish9661/arduino-compiler-wasm/main/web/logo.jpg" alt="arduino-compiler-wasm logo" width="160" style="border-radius: 16px;" />
+</p>
+
+<h1 align="center">arduino-compiler-wasm</h1>
+
+<p align="center">
+  <strong>In-browser Arduino &amp; bare-metal firmware compiler (Clang &amp; GCC in WebAssembly)</strong><br>
+  AVR · ESP32 · STM32 · RP2040 / Pico · RP2350 · Renesas UNO R4 · 5,582 packed library entries · Zero server, zero install
+</p>
+
+<p align="center">
+  <a href="https://github.com/danish9661/arduino-compiler-wasm/releases/tag/v0.1.0"><img src="https://img.shields.io/github/v/release/danish9661/arduino-compiler-wasm?color=59e2a6" alt="Release"></a>
+  <a href="https://arduino-compiler-wasm.danish9661.me/"><img src="https://img.shields.io/badge/demo-live%20web%20IDE-59e2a6" alt="Live Demo"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20%2F%20GPL--3.0%20GCC-blue" alt="License"></a>
+</p>
 
 `arduino-compiler-wasm` is the **evidence and compiler-pipeline work for compiling real Arduino
 sketches to firmware in a browser**. It contains the immutable core/library packs, the
@@ -103,6 +118,13 @@ python3 eval/m0/l2-matrix.py     # terminal 2; needs Playwright + Google Chrome
 - `.github/workflows/publish.yml` — npm + GitHub Packages release workflow (runs the test gate and `prepublishOnly` index check); `package.json` ships only the runtime modules (tarball ~11.7 MB).
 
 All evidence was read from real files; no number in these docs was invented or rounded up.
+
+## Supported stack & topics
+
+- **Compilers in WebAssembly:** Clang (`clang.wasm` + `lld`) and GCC (`cc1plus.wasm` + `as.wasm` + `ld.wasm`)
+- **Board families (70 FQBNs):** Arduino AVR (Uno, Nano, Mega, Leonardo), ESP32 (Classic, S3, C3, C5, C6, H2, P4), STM32 (F1/F4/L4/H7/etc., 51 boards), Raspberry Pi Pico / RP2040 & RP2350 (ARM & RISC-V), Renesas UNO R4 (Minima, WiFi)
+- **Ecosystem & workflows:** Arduino sketches, Arduino built-in & third-party libraries (5,582 packed catalog entries), bare-metal firmware builds, WebUSB/ST-LINK/J-Link flashing & SWD debugging, reproducible SHA-256 hash-verified packs, PlatformIO-adjacent embedded workflows
+- **Topics:** `arduino` `clang` `gcc` `wasm` `webassembly` `compiler` `cross-compiler` `browser` `esp32` `stm32` `rp2040` `rp2350` `pico` `avr` `renesas` `bare-metal` `embedded` `firmware` `arduino-libraries` `platformio` `reproducible-builds`
 
 ## License
 
