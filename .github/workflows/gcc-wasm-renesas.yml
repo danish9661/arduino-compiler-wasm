@@ -159,21 +159,35 @@ jobs:
           build_lib mpc "mpc-${MPC_VERSION}" --with-gmp="$WASMLIBS" --with-mpfr="$WASMLIBS"
 
           mkdir -p "$WORK/build/wasm-gcc" && cd "$WORK/build/wasm-gcc"
+          export gcc_cv_as_balign_and_p2align=yes
+          export gcc_cv_as_max_skip_p2align=yes
+          export gcc_cv_as_subsection_m1=yes
+          export gcc_cv_as_weak=yes
+          export gcc_cv_as_weakref=yes
           export gcc_cv_as_comdat_group=yes
           export gcc_cv_as_comdat_group_percent=yes
           export gcc_cv_as_comdat_group_nop=yes
           export gcc_cv_as_comdat_group_group=yes
           export gcc_cv_as_hidden=yes
+          export gcc_cv_ld_hidden=yes
           export gcc_cv_as_leb128=yes
           export gcc_cv_as_dwarf2_debug_line=yes
+          export gcc_cv_as_dwarf2_file_bug=no
           export gcc_cv_as_gdwarf2_flag=yes
           export gcc_cv_as_cfi_directive=yes
+          export gcc_cv_as_cfi_personality_directive=yes
           export gcc_cv_as_cfi_sections_directive=yes
           export gcc_cv_as_cfi_advance_working=yes
+          export gcc_cv_as_eh_frame_optimization=yes
           export gcc_cv_as_shf_merge=yes
           export gcc_cv_as_section_exclude=yes
           export gcc_cv_as_string=yes
           export gcc_cv_as_flags=yes
+          export gcc_cv_as_line_discriminator=yes
+          export gcc_cv_as_debug_prefix_map=yes
+          export gcc_cv_as_lcomm_with_alignment=yes
+          export gcc_cv_as_gnu_unique_object=yes
+          export gcc_cv_as_line_zero=yes
           emconfigure "$SRC/gcc-${GCC_VERSION}/configure" \
             --target=arm-none-eabi \
             --host=i686-pc-linux-gnu --build=x86_64-pc-linux-gnu \
