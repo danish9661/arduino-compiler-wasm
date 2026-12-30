@@ -43,6 +43,16 @@ jobs:
             core_install: rp2040:rp2040
             core_url: https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
             libs: 'EEPROM,SPI,Wire,LittleFS,SD,Servo,ArduinoJson,PubSubClient'
+          - family: esp32-xtensa
+            fqbn: esp32:esp32:esp32s3
+            core_install: esp32:esp32@3.3.10
+            core_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+            libs: 'EEPROM,SPI,Wire,WiFi,FS,LittleFS,SPIFFS,Preferences,HTTPClient,WebServer,ESP32Servo,ArduinoJson,PubSubClient'
+          - family: esp32-rv32
+            fqbn: esp32:esp32:esp32c3
+            core_install: esp32:esp32@3.3.10
+            core_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+            libs: 'EEPROM,SPI,Wire,WiFi,FS,LittleFS,SPIFFS,Preferences,HTTPClient,WebServer,ESP32Servo,ArduinoJson,PubSubClient'
 
     steps:
       - uses: actions/checkout@v4
