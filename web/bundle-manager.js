@@ -13,6 +13,9 @@ export const BUNDLE_PROXY_BASE =
 export const BUNDLE_CACHE_NAME = 'arduino-wasm-bundles-v1';
 const META_STORAGE_KEY = 'arduino-wasm-bundle-meta-v1';
 
+// In-memory cache of unzipped bundle maps keyed by `${cacheUrl}#${sha256}`.
+const openedBundles = new Map();
+
 const ESP32_XTENSA_RE = /(?:^|[:\-_])esp32(?:s3)?(?:$|[:\-_])/i;
 const ESP32_RV32_RE = /esp32(?:c3|c5|c6|h2|p4|s31)/i;
 
@@ -241,6 +244,7 @@ async function storeVerifiedBundle({ slot, backend, family, version, filename, s
   const store = readMetaStore();
   store[meta.slot] = meta;
   writeMetaStore(store);
+  try { navigator.storage?.persist?.().catch(() => {}); } catch {}
   return meta;
 }
 
@@ -497,4 +501,92 @@ export function formatBytes(n) {
   if (n >= 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(1)} MB`;
   if (n >= 1024) return `${(n / 1024).toFixed(0)} KB`;
   return `${n} B`;
+}
+
+function normalizeZipPath(p) {
+  return String(p || '')
+    .replace(/^https?:\/\/[^/]+/i, '')
+    .replace(/^\/+/, '')
+    .replace(/^arduino-compiler-wasm\//i, '')
+    .replace(/\\/g, '/')
+    .replace(/[?#].*$/, '');
+}
+
+/**
+ * Open a cached, SHA-256-verified bundle ZIP from Cache API (works in both
+ * window and Web Worker contexts without needing localStorage).
+ */
+export async function openCachedBundleZip(backend, family = null) {
+  if (typeof caches === 'undefined') return null;
+  let cache;
+  try {
+    cache = await caches.open(BUNDLE_CACHE_NAME);
+  } catch {
+    return null;
+  }
+  const slotPrefix = family
+    ? `https://bundle.local/${encodeURIComponent(bundleSlotKey(backend, family))}/`
+    : `https://bundle.local/${encodeURIComponent(backend === 'gcc' ? 'gcc-' : 'clang-')}`;
+
+  const keys = await cache.keys();
+  const matches = keys.filter((req) => req.url.startsWith(slotPrefix));
+  if (matches.length === 0) return null;
+
+  const targetReq = matches[matches.length - 1];
+  const resp = await cache.match(targetReq);
+  if (!resp) return null;
+  const sha256 = resp.headers.get('X-Bundle-Sha256') || '';
+  const version = resp.headers.get('X-Bundle-Version') || '';
+  const memKey = `${targetReq.url}#${sha256}`;
+  if (openedBundles.has(memKey)) return openedBundles.get(memKey);
+
+  const { unzipSync } = await import('./vendor/fflate.js');
+  const raw = new Uint8Array(await resp.arrayBuffer());
+  const rawEntries = unzipSync(raw);
+  const files = new Map();
+  for (const [k, v] of Object.entries(rawEntries)) {
+    const norm = k.replace(/\\/g, '/').replace(/^\.\//, '');
+    files.set(norm, v);
+  }
+  const handle = {
+    url: targetReq.url,
+    version,
+    sha256,
+    files,
+    getBytes(relPath) {
+      const n = normalizeZipPath(relPath);
+      if (files.has(n)) return files.get(n);
+      for (const [k, v] of files) {
+        if (k === n || k.endsWith(`/${n}`)) return v;
+      }
+      return null;
+    },
+  };
+  openedBundles.set(memKey, handle);
+  return handle;
+}
+
+/**
+ * Look up a request URL inside any cached verified bundle ZIP for `backend`
+ * (optionally scoped to `family`). Returns a Response(bytes) on hit or null.
+ */
+export async function matchCachedBundleResponse(url, backend = 'clang', family = null) {
+  const handle = await openCachedBundleZip(backend, family);
+  if (!handle) return null;
+  const bytes = handle.getBytes(url);
+  if (!bytes) return null;
+  const lower = String(url).toLowerCase();
+  const contentType = lower.endsWith('.wasm') ? 'application/wasm'
+    : lower.endsWith('.json') ? 'application/json; charset=utf-8'
+      : lower.endsWith('.gz') || lower.endsWith('.tgz') ? 'application/gzip'
+        : 'application/octet-stream';
+  return new Response(bytes, {
+    status: 200,
+    headers: {
+      'Content-Type': contentType,
+      'Content-Length': String(bytes.byteLength),
+      'X-Bundle-Source': handle.url,
+      'X-Bundle-Sha256': handle.sha256,
+    },
+  });
 }

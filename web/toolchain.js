@@ -1,5 +1,16 @@
 import { assetUrl, localAssetUrl } from './base-url.js';
 import * as fflate from './vendor/fflate.js';
+import { matchCachedBundleResponse } from './bundle-manager.js';
+
+async function fetchWithBundleFallback(url, init) {
+  try {
+    const hit = await matchCachedBundleResponse(url, 'clang');
+    if (hit) return hit;
+  } catch {
+    // Fall back to network fetch when no bundle ZIP is cached.
+  }
+  return fetch(url, init);
+}
 // Reference clang-v3 loader: compileStreaming + Cache API + in-memory VFS.
 //
 // IMPORTANT: clang.wasm is the hash-pinned Espressif REFERENCE build
@@ -197,12 +208,12 @@ async function obtainWasmResponse(onProgress) {
   onProgress({ phase: 'fetch', detail: 'clang.wasm: cache miss, fetching reference bytes', percent: 4 });
   let response;
   try {
-    response = await fetch(URLS.wasm);
+    response = await fetchWithBundleFallback(URLS.wasm);
     if (!response.ok) throw new Error(`GET ${URLS.wasm} -> HTTP ${response.status}`);
   } catch (err) {
     if (URLS.fallbackWasm === URLS.wasm) throw err;
     onProgress({ phase: 'fetch', detail: 'clang.wasm: CDN unavailable, falling back to mirror', percent: 4 });
-    response = await fetch(URLS.fallbackWasm);
+    response = await fetchWithBundleFallback(URLS.fallbackWasm);
     if (!response.ok) throw new Error(`GET ${URLS.fallbackWasm} -> HTTP ${response.status}`);
   }
   const serverHash = response.headers.get('X-Toolchain-SHA256');
@@ -366,7 +377,7 @@ export function getFs(onProgress = () => {}) {
   if (!fsPromise) {
     fsPromise = (async () => {
       const t0 = performance.now();
-      const tgzResp = await fetch(URLS.includes, { cache: 'force-cache' });
+      const tgzResp = await fetchWithBundleFallback(URLS.includes, { cache: 'force-cache' });
       if (!tgzResp.ok) {
         throw new Error(`VFS fetch failed: include=${tgzResp.status}`);
       }
@@ -523,12 +534,12 @@ async function verifyPackFiles(files, expected, name) {
 }
 
 async function fetchPackWithRevalidate(url, expectedSha256, label, isAux = false) {
-  let response = await fetch(url, { cache: 'force-cache' });
+  let response = await fetchWithBundleFallback(url, { cache: 'force-cache' });
   const firstHeaderSha = response.headers.get('X-Pack-SHA256');
   const staleFromCache = response.status === 404
     || (expectedSha256 && firstHeaderSha && firstHeaderSha !== expectedSha256);
   if (staleFromCache) {
-    response = await fetch(url, { cache: 'reload' });
+    response = await fetchWithBundleFallback(url, { cache: 'reload' });
   }
   if (!response.ok) {
     if (response.status === 404) {
@@ -730,7 +741,7 @@ export function getStm32Sysroot() {
   if (!sysrootPromise) {
     sysrootPromise = (async () => {
       const url = packUrl(STM32_SYSROOT.url);
-      const response = await fetch(url, { cache: 'force-cache' });
+      const response = await fetchWithBundleFallback(url, { cache: 'force-cache' });
       if (!response.ok) throw new Error(`GET ${url} -> HTTP ${response.status}`);
       // Static hosts have no pinning header; the decompressed TAR is still
       // parsed and its member names/paths validated against the plan before use.
@@ -772,7 +783,7 @@ export function getGnuLdModule(onProgress = () => {}) {
     const localLdUrl = '/toolchain/clang-v3/' + GNU_LD.wasm;
     for (const url of [TOOLCHAIN.base + GNU_LD.wasm, TOOLCHAIN.fallbackBase + GNU_LD.wasm, localLdUrl]) {
       try {
-        const resp = await fetch(url);
+        const resp = await fetchWithBundleFallback(url);
         if (!resp.ok) continue;
         const bytes = new Uint8Array(await resp.arrayBuffer());
         if (bytes.byteLength !== GNU_LD.bytes) continue;

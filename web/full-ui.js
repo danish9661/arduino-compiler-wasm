@@ -37,6 +37,9 @@ import {
   checkBundleUpdate,
   downloadAndCacheBundle,
   importLocalBundleZip,
+  hasCachedBundle,
+  fetchLatestManifest,
+  pickBundleEntry,
   getCachedBundleMeta,
   formatBytes,
   BundleQuotaError,
@@ -927,6 +930,16 @@ async function runFullBuild() {
     return;
   }
   window.__fullReused = false;
+  // Ensure the SHA-256-verified family bundle ZIP is downloaded and cached
+  // before compiling (skip only when using a local unpacked AVR GCC dir).
+  if (window.__bundleManager?.ensureBundleForBuild) {
+    const bBackend = cfg.compilerBackend === 'gcc' ? 'gcc' : 'clang';
+    const bFamily = resolveBundleFamily(cfg.family, cfg.fqbn);
+    if (!(bBackend === 'gcc' && window.__fullGccAvrLocal)) {
+      const ok = await window.__bundleManager.ensureBundleForBuild(bBackend, bFamily);
+      if (!ok) return;
+    }
+  }
   if (cfg.compilerBackend === 'gcc') {
     const gccWorker = (window.__fullGccWorker ||= new Worker('./gcc-worker.js', { type: 'module' }));
     const id = `gcc-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -2336,7 +2349,42 @@ export async function initFullUI() {
   $('fqbn')?.addEventListener('change', () => {
     refreshBundleStatus();
   });
-  window.__bundleManager = { refreshBundleStatus, runBundleDownload, importLocalBundleZip, resolveBundleFamily };
+  const ensureBundleForBuild = async (backend, family) => {
+    if (await hasCachedBundle(backend, family)) return true;
+    const slot = `${backend}-${family}`;
+    hideQuotaBanner();
+    setStatus(`Downloading ${slot} bundle ZIP…`, 'busy');
+    updatePill(`downloading ${slot}…`, 'warn');
+    try {
+      const manifest = await fetchLatestManifest();
+      const entry = pickBundleEntry(manifest, backend, family);
+      if (!entry) {
+        updatePill('bundle unavailable', 'fail');
+        setStatus(`No release bundle ZIP found for ${slot} in v${manifest.version}`, 'err');
+        return false;
+      }
+      const { meta } = await downloadAndCacheBundle({
+        entry,
+        onProgress: updateBundleProgress,
+      });
+      hideUpdateBanner();
+      updatePill(`cached ${meta.slot} v${meta.version}`, 'ok');
+      setStatus(`bundle ready · ${meta.slot} v${meta.version} (${formatBytes(meta.size)})`, 'ok');
+      return true;
+    } catch (err) {
+      if (err instanceof BundleQuotaError) {
+        updatePill('worker limit (429)', 'fail');
+        showQuotaBanner(err.message);
+      } else if (err instanceof BundleIntegrityError) {
+        updatePill('SHA-256 mismatch!', 'fail');
+      } else {
+        updatePill('bundle error', 'fail');
+      }
+      setStatus(err instanceof Error ? err.message : String(err), 'err');
+      return false;
+    }
+  };
+  window.__bundleManager = { refreshBundleStatus, runBundleDownload, importLocalBundleZip, ensureBundleForBuild, resolveBundleFamily };
   refreshBundleStatus();
 
   $('build-firmware').addEventListener('click', () => runFullBuild());

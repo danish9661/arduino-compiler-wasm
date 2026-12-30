@@ -10,6 +10,8 @@
 // Reuses compiled WebAssembly.Module instances while `createToolchain` spawns
 // a fresh Emscripten instance per tool invocation.
 
+import { openCachedBundleZip } from './bundle-manager.js';
+
 export const GCC_WASM_RELEASE_TAG = 'gcc-wasm-v1';
 export const GCC_WASM_PROXY_BASE =
   `https://arduino-wasm-proxy.muhd-danish9661.workers.dev/${GCC_WASM_RELEASE_TAG}`;
@@ -216,7 +218,23 @@ async function gunzip(gzBytes) {
 }
 
 async function loadFromArchive(archiveUrl, expectedSha256, onProgress) {
-  const gzBytes = await fetchArchiveWithCache(archiveUrl, expectedSha256, onProgress);
+  let gzBytes = null;
+  try {
+    const bundle = await openCachedBundleZip('gcc', 'avr');
+    const embedded = bundle?.getBytes('avr-toolchain-wasm-1.1.0.tar.gz');
+    if (embedded) {
+      onProgress('verify', 'Loaded AVR GCC-WASM from verified local bundle ZIP…', 25);
+      const got = await sha256Hex(embedded);
+      if (!expectedSha256 || got === expectedSha256) {
+        gzBytes = embedded;
+      }
+    }
+  } catch {
+    // Fall back to direct Worker archive fetch if no bundle ZIP is cached.
+  }
+  if (!gzBytes) {
+    gzBytes = await fetchArchiveWithCache(archiveUrl, expectedSha256, onProgress);
+  }
   onProgress('unpack', 'Unpacking AVR GCC-WASM archive…', 32);
   const tarBytes = await gunzip(gzBytes);
   const rawFiles = parseTar(tarBytes);
