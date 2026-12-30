@@ -327,6 +327,10 @@ function findExternalGccFiles(gccDir, family, manifest) {
       wanted.add(tb.replace(/\.tar\.gz$/, '-source.tar.gz'));
     }
   }
+  if (family === 'rp2040') {
+    wanted.add('pioasm-wasm-2.2.0.tar.gz');
+    wanted.add('picotool-wasm-2.2.0.tar.gz');
+  }
   const found = [];
   const candidates = [gccDir, path.join(gccDir, family)];
   for (const dir of candidates) {
