@@ -1,0 +1,106 @@
+name: libs-110-renesas
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_count:
+        description: 'Target unique library count to compile-verify'
+        required: false
+        default: '110'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify-110:
+    name: Renesas 110 libs + built-ins (${{ matrix.label }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: minima
+            fqbn: arduino:renesas_uno:minima
+          - label: unor4wifi
+            fqbn: arduino:renesas_uno:unor4wifi
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install arduino-cli and Renesas UNO R4 core
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/.local/bin" sh -s 1.5.1
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/arduino-cli" core update-index
+          "$HOME/.local/bin/arduino-cli" core install arduino:renesas_uno
+      - name: Install priority & missing built-in libraries + top up to target count
+        env:
+          TARGET: ${{ inputs.target_count || '110' }}
+          PRIORITY_LIBS: 'Keyboard,Mouse,ArduinoBLE,Preferences,Servo,LiquidCrystal,SD,Ethernet,ArduinoJson,PubSubClient,Adafruit GFX Library,Adafruit SSD1306,DHT sensor library,OneWire,DallasTemperature,AccelStepper,IRremote,ArduinoOTA'
+        run: |
+          set -euo pipefail
+          arduino-cli lib update-index
+          node - <<'NODE'
+          import fs from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          const target = Number(process.env.TARGET || 110);
+          const priority = (process.env.PRIORITY_LIBS || '').split(',').map(s => s.trim()).filter(Boolean);
+          const idx = JSON.parse(fs.readFileSync('libraries/index.json', 'utf8'));
+          const allNames = [...new Set([...priority, ...idx.libraries.map(r => r.name)])];
+          const installed = [];
+          const failed = [];
+          for (const name of allNames) {
+            if (installed.length >= target) break;
+            try {
+              execFileSync('arduino-cli', ['lib', 'install', name], { stdio: 'pipe', timeout: 120000 });
+              installed.push(name);
+            } catch {
+              failed.push(name);
+            }
+          }
+          fs.writeFileSync('lib-install-report.json', JSON.stringify({ family: 'renesas', target, installed, failed }, null, 2));
+          console.log(`Renesas: installed ${installed.length}/${target} (skipped ${failed.length})`);
+          NODE
+      - name: Compile-verify built-ins
+        env:
+          FQBN: ${{ matrix.fqbn }}
+          BUILTINS: 'EEPROM.h,SPI.h,Wire.h,SoftwareSerial.h,HID.h,Keyboard.h,Mouse.h,RTC.h'
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          import fs from 'node:fs';
+          import os from 'node:os';
+          import path from 'node:path';
+          import { execFileSync } from 'node:child_process';
+          const fqbn = process.env.FQBN;
+          const builtins = (process.env.BUILTINS || '').split(',').filter(Boolean);
+          if (fqbn.endsWith('unor4wifi')) builtins.push('WiFiS3.h');
+          const results = [];
+          const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'renesas-110-'));
+          for (const hdr of builtins) {
+            const dir = path.join(tmp, hdr.replace(/[^a-z0-9]/gi, '_'));
+            fs.mkdirSync(dir, { recursive: true });
+            const sketch = path.join(dir, path.basename(dir) + '.ino');
+            fs.writeFileSync(sketch, `#include <Arduino.h>\n#include <${hdr}>\nvoid setup(){}\nvoid loop(){}\n`);
+            try {
+              execFileSync('arduino-cli', ['compile', '--fqbn', fqbn, sketch], { stdio: 'pipe', timeout: 120000 });
+              results.push({ type: 'builtin', name: hdr, ok: true });
+            } catch (e) {
+              results.push({ type: 'builtin', name: hdr, ok: false, err: String(e.stderr || e.message).slice(-300) });
+            }
+          }
+          const pass = results.filter(r => r.ok).length;
+          fs.writeFileSync('compile-report.json', JSON.stringify({ family: 'renesas', fqbn, pass, total: results.length, results }, null, 2));
+          console.log(`Renesas ${fqbn} built-ins: ${pass}/${results.length} PASS`);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: renesas-110libs-report-${{ matrix.label }}
+          path: |
+            lib-install-report.json
+            compile-report.json

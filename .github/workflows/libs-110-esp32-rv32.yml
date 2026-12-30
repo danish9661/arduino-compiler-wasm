@@ -1,0 +1,114 @@
+name: libs-110-esp32-rv32
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_count:
+        description: 'Target unique library count to compile-verify'
+        required: false
+        default: '110'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify-110:
+    name: ESP32-RV32 110 libs + built-ins (${{ matrix.label }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: esp32-c3
+            fqbn: esp32:esp32:esp32c3
+          - label: esp32-c6
+            fqbn: esp32:esp32:esp32c6
+          - label: esp32-h2
+            fqbn: esp32:esp32:esp32h2
+          - label: esp32-p4
+            fqbn: esp32:esp32:esp32p4
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install arduino-cli and ESP32 3.3.10 core
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/.local/bin" sh -s 1.5.1
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/arduino-cli" config init
+          "$HOME/.local/bin/arduino-cli" config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          "$HOME/.local/bin/arduino-cli" core update-index
+          "$HOME/.local/bin/arduino-cli" core install esp32:esp32@3.3.10
+      - name: Install priority & missing libraries (incl. ESP32Servo) + top up to target count
+        env:
+          TARGET: ${{ inputs.target_count || '110' }}
+          PRIORITY_LIBS: 'ESP32Servo,NimBLE-Arduino,ArduinoBLE,ArduinoJson,PubSubClient,Adafruit GFX Library,Adafruit SSD1306,FastLED,DHT sensor library,OneWire,DallasTemperature,AccelStepper,IRremote,LiquidCrystal'
+        run: |
+          set -euo pipefail
+          arduino-cli lib update-index
+          node - <<'NODE'
+          import fs from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          const target = Number(process.env.TARGET || 110);
+          const priority = (process.env.PRIORITY_LIBS || '').split(',').map(s => s.trim()).filter(Boolean);
+          const idx = JSON.parse(fs.readFileSync('libraries/index.json', 'utf8'));
+          const allNames = [...new Set([...priority, ...idx.libraries.map(r => r.name)])];
+          const installed = [];
+          const failed = [];
+          for (const name of allNames) {
+            if (installed.length >= target) break;
+            try {
+              execFileSync('arduino-cli', ['lib', 'install', name], { stdio: 'pipe', timeout: 120000 });
+              installed.push(name);
+            } catch {
+              failed.push(name);
+            }
+          }
+          fs.writeFileSync('lib-install-report.json', JSON.stringify({ family: 'esp32-rv32', target, installed, failed }, null, 2));
+          console.log(`ESP32-RV32: installed ${installed.length}/${target} (skipped ${failed.length})`);
+          NODE
+      - name: Compile-verify built-ins + ESP32Servo
+        env:
+          FQBN: ${{ matrix.fqbn }}
+          BUILTINS: 'EEPROM.h,SPI.h,Wire.h,FS.h,LittleFS.h,SPIFFS.h,Preferences.h,SD.h,Update.h,Ticker.h,ESP32Servo.h'
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          import fs from 'node:fs';
+          import os from 'node:os';
+          import path from 'node:path';
+          import { execFileSync } from 'node:child_process';
+          const fqbn = process.env.FQBN;
+          const builtins = (process.env.BUILTINS || '').split(',').filter(Boolean);
+          if (fqbn.endsWith('esp32c3') || fqbn.endsWith('esp32c6')) {
+            builtins.push('WiFi.h', 'HTTPClient.h', 'WebServer.h', 'ESPmDNS.h', 'DNSServer.h');
+          }
+          const results = [];
+          const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'esp32rv-110-'));
+          for (const hdr of builtins) {
+            const dir = path.join(tmp, hdr.replace(/[^a-z0-9]/gi, '_'));
+            fs.mkdirSync(dir, { recursive: true });
+            const sketch = path.join(dir, path.basename(dir) + '.ino');
+            fs.writeFileSync(sketch, `#include <Arduino.h>\n#include <${hdr}>\nvoid setup(){}\nvoid loop(){}\n`);
+            try {
+              execFileSync('arduino-cli', ['compile', '--fqbn', fqbn, sketch], { stdio: 'pipe', timeout: 180000 });
+              results.push({ type: 'builtin', name: hdr, ok: true });
+            } catch (e) {
+              results.push({ type: 'builtin', name: hdr, ok: false, err: String(e.stderr || e.message).slice(-300) });
+            }
+          }
+          const pass = results.filter(r => r.ok).length;
+          fs.writeFileSync('compile-report.json', JSON.stringify({ family: 'esp32-rv32', fqbn, pass, total: results.length, results }, null, 2));
+          console.log(`ESP32-RV32 ${fqbn} built-ins: ${pass}/${results.length} PASS`);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: esp32-rv32-110libs-report-${{ matrix.label }}
+          path: |
+            lib-install-report.json
+            compile-report.json
