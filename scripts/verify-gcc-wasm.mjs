@@ -523,7 +523,16 @@ fs.writeFileSync(${JSON.stringify(cCaptureFile)}, expand(process.argv.slice(2)).
     debugCwd,
   );
   if (aRes.status !== 0 || !aRes.outputs.get('/out/sketch.o')) {
-    throw new Error(`as.wasm failed (${aRes.status}) argv=${JSON.stringify(asArgv)}:\n${aRes.stderr.slice(-2000)}`);
+    let asmCtx = '';
+    const lm = /\/out\/sketch\.s:(\d+):/.exec(aRes.stderr || '');
+    if (lm && sketchAsm) {
+      const ln = Number(lm[1]);
+      const allLines = Buffer.from(sketchAsm).toString('utf8').split('\n');
+      const start = Math.max(0, ln - 6);
+      const end = Math.min(allLines.length, ln + 5);
+      asmCtx = '\n--- sketch.s context ---\n' + allLines.slice(start, end).map((l, idx) => `${start + idx + 1}: ${l}`).join('\n');
+    }
+    throw new Error(`as.wasm failed (${aRes.status}) argv=${JSON.stringify(asArgv)}:\n${aRes.stderr.slice(-1200)}${asmCtx}`);
   }
 
   // Step 3: link with ld.wasm using exact collect2 argv (stripping -plugin* flags).

@@ -11,6 +11,11 @@ on:
         required: false
         default: '100'
         type: string
+      only_lib:
+        description: 'Optional comma-separated library names to run (for fast debugging)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -173,10 +178,12 @@ jobs:
             const fqbn = '${{ matrix.fqbn }}';
             const libs = JSON.parse(fs.readFileSync('$WORK/libs-installed.json', 'utf8'));
             const builtins = ['', 'Wire.h', 'SPI.h', 'EEPROM.h'];
-            const cases = [
+            const onlySet = new Set('${{ inputs.only_lib }}'.split(',').map((s) => s.trim()).filter(Boolean));
+            const allCases = [
               ...builtins.map((h) => ({ name: h ? 'builtin:' + h : 'blink', header: h, builtin: true })),
               ...libs.map((l) => ({ name: l.name, header: l.header, builtin: false, installed: l.installed })),
             ];
+            const cases = onlySet.size > 0 ? allCases.filter((c) => onlySet.has(c.name)) : allCases;
 
             const extraArgs = '${{ matrix.extra_verify_args }}'.trim().split(/\s+/).filter(Boolean);
             let exactPass = 0, pkgOkMetaDiff = 0, ehFrameDiff = 0, hardFail = 0, skip = 0;
