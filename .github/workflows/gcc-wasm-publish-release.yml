@@ -1,0 +1,85 @@
+# Publish verified GCC-WASM toolchain bundles + helper WASMs (pioasm, picotool)
+# + combined SHA256SUMS + GPL-3.0 notice to GitHub Release `gcc-wasm-v1`.
+# Assets are immediately served with CORS by the live Cloudflare Worker proxy:
+#   https://arduino-wasm-proxy.muhd-danish9661.workers.dev/gcc-wasm-v1/<file>
+name: gcc-wasm-publish-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish'
+        required: false
+        default: 'gcc-wasm-v1'
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish-gcc-wasm-release:
+    name: Publish GCC-WASM bundles to GitHub Release
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download verified GCC-WASM artifacts and verify SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          STAGE="$RUNNER_TEMP/gcc-wasm-release"
+          mkdir -p "$STAGE/assets"
+
+          dl_and_check() {
+            local run_id="$1" name="$2"
+            local tmp="$STAGE/tmp-$name"
+            mkdir -p "$tmp"
+            echo "=== Downloading $name (run $run_id) ==="
+            gh run download "$run_id" -n "$name" -D "$tmp"
+            (cd "$tmp" && sha256sum -c SHA256SUMS)
+            cp "$tmp"/*.tar.gz "$STAGE/assets/"
+          }
+
+          dl_and_check 52538127595 renesas-gcc-wasm
+          dl_and_check 52445723203 stm32-gcc-wasm
+          dl_and_check 52514999225 rp2040-gcc-wasm
+          dl_and_check 52445717341 rp2350-riscv-gcc-wasm
+          dl_and_check 52549174131 xtensa-esp32-elf-gcc-wasm
+          dl_and_check 52549174131 xtensa-esp32s3-elf-gcc-wasm
+          dl_and_check 52549162975 riscv32-esp-elf-gcc-wasm
+          dl_and_check 52554894734 riscv32-esp-elf-gcc15-wasm
+          dl_and_check 52467789324 pioasm-wasm
+          dl_and_check 52468883480 picotool-wasm
+
+          cp docs/gcc-wasm-gpl-notice.md "$STAGE/assets/"
+          cp data/gcc-wasm-toolchain-manifest.json "$STAGE/assets/"
+          cp data/gcc-wasm-builtins.json "$STAGE/assets/"
+
+          cd "$STAGE/assets"
+          sha256sum *.tar.gz > SHA256SUMS
+          ls -lh "$STAGE/assets/"
+          cat "$STAGE/assets/SHA256SUMS"
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ inputs.tag }}"
+          STAGE="$RUNNER_TEMP/gcc-wasm-release/assets"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$STAGE"/* --clobber
+          else
+            gh release create "$TAG" "$STAGE"/* \
+              --title "GCC-WASM Toolchains ($TAG)" \
+              --notes-file docs/gcc-wasm-gpl-notice.md
+          fi
+          echo "Published release $TAG!"
+          echo "Proxy base: https://arduino-wasm-proxy.muhd-danish9661.workers.dev/${TAG}/"

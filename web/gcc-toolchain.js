@@ -10,6 +10,68 @@
 // Reuses compiled WebAssembly.Module instances while `createToolchain` spawns
 // a fresh Emscripten instance per tool invocation.
 
+export const GCC_WASM_RELEASE_TAG = 'gcc-wasm-v1';
+export const GCC_WASM_PROXY_BASE =
+  `https://arduino-wasm-proxy.muhd-danish9661.workers.dev/${GCC_WASM_RELEASE_TAG}`;
+
+export const GCC_WASM_TOOLCHAINS = {
+  avr: {
+    prefix: 'avr',
+    url: 'https://arduino-wasm-proxy.muhd-danish9661.workers.dev/gh/repath-sim/avr-toolchain-wasm/v1.1.0/avr-toolchain-wasm-1.1.0.tar.gz',
+    sha256: 'f8112d1843977ec06b4e5eb59762cd61d703a3036a11684386e75afcbda4961a',
+    verifiedExact: true,
+    boards: 4,
+  },
+  renesas: {
+    prefix: 'arm-none-eabi',
+    url: `${GCC_WASM_PROXY_BASE}/renesas-gcc-wasm-7.2.0.tar.gz`,
+    verifiedExact: true,
+    boards: 2,
+  },
+  stm32: {
+    prefix: 'arm-none-eabi',
+    url: `${GCC_WASM_PROXY_BASE}/stm32-gcc-wasm-14.2.0.tar.gz`,
+    verifiedExact: true,
+    boards: 51,
+  },
+  'rp2040-arm': {
+    prefix: 'arm-none-eabi',
+    url: `${GCC_WASM_PROXY_BASE}/rp2040-gcc-wasm-16.1.0.tar.gz`,
+    verifiedExact: true,
+    boards: 4,
+  },
+  'rp2350-riscv': {
+    prefix: 'riscv32-unknown-elf',
+    url: `${GCC_WASM_PROXY_BASE}/rp2350-riscv-gcc-wasm-16.1.0.tar.gz`,
+    verifiedExact: true,
+    boards: 1,
+  },
+  'esp32-xtensa-classic': {
+    prefix: 'xtensa-esp32-elf',
+    url: `${GCC_WASM_PROXY_BASE}/xtensa-esp32-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz`,
+    verifiedExact: false,
+    boards: 1,
+  },
+  'esp32-xtensa-s3': {
+    prefix: 'xtensa-esp32s3-elf',
+    url: `${GCC_WASM_PROXY_BASE}/xtensa-esp32s3-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz`,
+    verifiedExact: false,
+    boards: 1,
+  },
+  'esp32-rv32': {
+    prefix: 'riscv32-esp-elf',
+    url: `${GCC_WASM_PROXY_BASE}/riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz`,
+    verifiedExact: false,
+    boards: 5,
+  },
+  'esp32-s31': {
+    prefix: 'riscv32-esp-elf',
+    url: `${GCC_WASM_PROXY_BASE}/riscv32-esp-elf-gcc-wasm-esp-15.3.0_20261030.tar.gz`,
+    verifiedExact: false,
+    boards: 1,
+  },
+};
+
 export const AVR_GCC_ARCHIVE_URL =
   'https://arduino-wasm-proxy.muhd-danish9661.workers.dev/gh/repath-sim/avr-toolchain-wasm/v1.1.0/avr-toolchain-wasm-1.1.0.tar.gz';
 export const AVR_GCC_ARCHIVE_SHA256 =

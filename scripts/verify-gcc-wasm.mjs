@@ -692,7 +692,13 @@ fs.writeFileSync(${JSON.stringify(captureFile)}, expand(process.argv.slice(2)).j
 
   const ldRes = await runTool(ldTool, ldArgv, ldFiles, ['/out/sketch.elf']);
   if (ldRes.status !== 0 || !ldRes.outputs.get('/out/sketch.elf')) {
-    throw new Error(`ld.wasm failed (${ldRes.status}):\n${ldRes.stderr.slice(-2000)}`);
+    let extra = '';
+    if ((ldRes.stderr || '').includes('flex scanner failed')) {
+      const scripts = ldArgv.filter((t, i) => t === '-T' || t.startsWith('-T') || t.startsWith('--script=') || t.startsWith('--default-script=') || ldArgv[i - 1] === '-T');
+      const info = scripts.map((s) => `${s}:${ldFiles.has(s) ? ldFiles.get(s).length + 'B' : 'MISSING'}`);
+      extra = `\n[flex-diag] scripts=${JSON.stringify(info)} mounted=${ldFiles.size}`;
+    }
+    throw new Error(`ld.wasm failed (${ldRes.status}):\n${ldRes.stderr.slice(-2000)}${extra}`);
   }
 
   // Step 4: package ELF -> .bin / .hex using either esptool elf2image (ESP32) or objcopy.wasm.
