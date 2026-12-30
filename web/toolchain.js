@@ -565,7 +565,10 @@ async function fetchPackWithRevalidate(url, expectedSha256, label, isAux = false
  * is mounted until verification passes.
  */
 export function getPack(spec, onProgress = () => {}) {
-  const url = packUrl(spec.url ?? (spec.key ? assetUrl(`/packs/lib/${encodeURIComponent(spec.key)}/pack.tar.gz`) : null));
+  const repoUrl = spec.repoPath
+    ? assetUrl(`/packs/main/${String(spec.repoPath).split('/').map(encodeURIComponent).join('/')}`)
+    : null;
+  const url = packUrl(spec.url ?? repoUrl ?? (spec.key ? assetUrl(`/packs/lib/${encodeURIComponent(spec.key)}/pack.tar.gz`) : null));
   if (!url) throw new Error('pack spec has neither url nor key');
   if (packCache.has(url)) {
     const hit = packCache.get(url);

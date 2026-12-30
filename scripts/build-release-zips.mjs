@@ -22,6 +22,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { spawn } from 'node:child_process';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -447,6 +448,27 @@ async function main() {
     const start = Date.now();
     fs.rmSync(zipPath, { force: true });
     await createZip(zipPath, files, ROOT);
+
+    if (target.kind === 'clang') {
+      const brFiles = files.filter((f) => f.endsWith('.tar.br'));
+      if (brFiles.length) {
+        const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), `acw-gz-${target.name}-`));
+        try {
+          const gzRels = [];
+          for (const relBr of brFiles) {
+            const relGz = relBr.slice(0, -7) + '.tar.gz';
+            const dest = path.join(tmpDir, relGz);
+            fs.mkdirSync(path.dirname(dest), { recursive: true });
+            const tarBuf = zlib.brotliDecompressSync(fs.readFileSync(path.join(ROOT, relBr)));
+            fs.writeFileSync(dest, zlib.gzipSync(tarBuf, { level: 6 }));
+            gzRels.push(relGz);
+          }
+          await addFilesToZip(zipPath, gzRels, tmpDir);
+        } finally {
+          fs.rmSync(tmpDir, { recursive: true, force: true });
+        }
+      }
+    }
 
     if (target.kind === 'gcc') {
       const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), `acw-gcc-${target.family}-`));

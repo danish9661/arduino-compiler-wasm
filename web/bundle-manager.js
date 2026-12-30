@@ -602,9 +602,14 @@ export async function openCachedBundleZip(backend, family = null) {
     files,
     getBytes(relPath) {
       const n = normalizeZipPath(relPath);
-      if (files.has(n)) return files.get(n);
-      for (const [k, v] of files) {
-        if (k === n || k.endsWith(`/${n}`)) return v;
+      const candidates = [n];
+      if (n.endsWith('.tar.gz')) candidates.push(n.slice(0, -7) + '.tar.br');
+      else if (n.endsWith('.tar.br')) candidates.push(n.slice(0, -7) + '.tar.gz');
+      for (const c of candidates) {
+        if (files.has(c)) return files.get(c);
+        for (const [k, v] of files) {
+          if (k === c || k.endsWith(`/${c}`)) return v;
+        }
       }
       return null;
     },
