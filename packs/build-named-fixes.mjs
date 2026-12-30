@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Real fixes for the FIXABLE named failures in the pack100 manifests.
 //
 // Rules honoured:
@@ -14,9 +15,9 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
-const MAIN_ROOT = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN_ROOT = `${HOME_DIR}/Pictures/wasm-compiler`;
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const CLI = '/home/danish1075/bin/arduino-cli';
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
 const OBJCOPY = '/usr/bin/llvm-objcopy';
 const USER = path.join(ROOT, 'scratch');
 const ENV = { ...process.env, ARDUINO_DIRECTORIES_USER: USER };

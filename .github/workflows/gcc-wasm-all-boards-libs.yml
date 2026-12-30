@@ -14,6 +14,11 @@ on:
         required: false
         default: '100'
         type: string
+      only_shard:
+        description: 'Optional comma-separated shard names to run (e.g. rp2040-arm,renesas)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -35,7 +40,7 @@ jobs:
         include:
           - shard: renesas
             family: renesas
-            run_id: '52538127595'
+            run_id: '52660301706'
             artifact: renesas-gcc-wasm
             tarball: renesas-gcc-wasm-7.2.0.tar.gz
             prefix: arm-none-eabi
@@ -57,7 +62,7 @@ jobs:
             count: 1
           - shard: rp2040-arm
             family: rp2040-arm
-            run_id: '52514999225'
+            run_id: '52668372581'
             artifact: rp2040-gcc-wasm
             tarball: rp2040-gcc-wasm-16.1.0.tar.gz
             prefix: arm-none-eabi
@@ -187,6 +192,7 @@ jobs:
           node-version: '22'
 
       - name: Install pinned arduino-cli, core, and 100 libraries (once per shard)
+        if: inputs.only_shard == '' || contains(format(',{0},', inputs.only_shard), format(',{0},', matrix.shard))
         shell: bash
         run: |
           set -euo pipefail
@@ -239,6 +245,7 @@ jobs:
           "
 
       - name: Download built GCC-WASM artifact
+        if: inputs.only_shard == '' || contains(format(',{0},', inputs.only_shard), format(',{0},', matrix.shard))
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -251,6 +258,7 @@ jobs:
           tar -xzf "${{ matrix.tarball }}"
 
       - name: Verify Blink + Wire/SPI/EEPROM + 100 libraries per board in shard
+        if: inputs.only_shard == '' || contains(format(',{0},', inputs.only_shard), format(',{0},', matrix.shard))
         shell: bash
         run: |
           set -uo pipefail
@@ -323,7 +331,7 @@ jobs:
           "
 
       - name: Upload shard report
-        if: always()
+        if: always() && (inputs.only_shard == '' || contains(format(',{0},', inputs.only_shard), format(',{0},', matrix.shard)))
         uses: actions/upload-artifact@v4
         with:
           name: verify-all-boards-${{ matrix.shard }}-report

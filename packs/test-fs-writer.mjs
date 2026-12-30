@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Evidence for packs/fs-writer.mjs.  No L2/ready claim.
 //
 // Covers both real writers, two ordered harvested sets each, byte parity
@@ -18,12 +19,12 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '..');
 const DIST = path.join(REPO, 'dist/fs-writer');
 const NATIVE_ML = process.env.MKLITTLEFS_NATIVE ||
-  '/home/danish1075/.arduino15/packages/esp32/tools/mklittlefs/4.0.2-db0513a/mklittlefs';
+  `${HOME_DIR}/.arduino15/packages/esp32/tools/mklittlefs/4.0.2-db0513a/mklittlefs`;
 const NATIVE_MS = process.env.MKSPIFFS_NATIVE ||
-  '/home/danish1075/.arduino15/packages/esp32/tools/mkspiffs/0.2.3/mkspiffs';
+  `${HOME_DIR}/.arduino15/packages/esp32/tools/mkspiffs/0.2.3/mkspiffs`;
 const REF_MS = path.join(DIST, 'mkspiffs-native-reference');
 const PARTITIONS = process.env.PARTITIONS_CSV ||
-  '/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/tools/partitions/default.csv';
+  `${HOME_DIR}/.arduino15/packages/esp32/hardware/esp32/3.3.10/tools/partitions/default.csv`;
 const ROOT_TIME = 1700000123;
 const FILE_TIME = 1700000000;
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');

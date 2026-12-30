@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // pack100-stm: build REAL library packs for the two STM32 FQBNs in the main registry.
 //
 // Reads only from read-only main (/home/danish1075/Pictures/wasm-compiler).
@@ -22,12 +23,12 @@ import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRATCH = path.join(OUT, 'scratch');
-const CLI = '/home/danish1075/bin/arduino-cli';
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
 const CONFIG = path.join(SCRATCH, 'arduino-cli.yaml');
-const HOME_ARDUINO = '/home/danish1075/.arduino15';
+const HOME_ARDUINO = `${HOME_DIR}/.arduino15`;
 const STAGING_ZIPS = path.join(HOME_ARDUINO, 'staging/libraries');
 const CORE_LIBS = path.join(HOME_ARDUINO, 'packages/STMicroelectronics/hardware/stm32/2.12.0/libraries');
 // These five are bundled with STM32 core 2.12.0 and are the versions used by

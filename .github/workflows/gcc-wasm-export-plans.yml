@@ -1,0 +1,156 @@
+# Export portable browser build plans (`plan.json` + `sysroot.tar.gz`) for
+# non-AVR GCC-WASM families so Chrome can execute the full cc1plus -> as -> ld
+# -> objcopy pipeline inside MEMFS without ~/.arduino15 or native GCC.
+name: gcc-wasm-export-plans
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SOURCE_DATE_EPOCH: '0'
+  ARDUINO_CLI_VERSION: '1.5.1'
+
+jobs:
+  export-plan:
+    name: Export browser plan (${{ matrix.label }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: renesas-minima
+            tarball: renesas-gcc-wasm-7.2.0.tar.gz
+            prefix: arm-none-eabi
+            fqbn: arduino:renesas_uno:minima
+            core_install: arduino:renesas_uno
+            core_url: ''
+            ext: bin
+          - label: stm32-bluepill-f103c8
+            tarball: stm32-gcc-wasm-14.2.0.tar.gz
+            prefix: arm-none-eabi
+            fqbn: STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8
+            core_install: STMicroelectronics:stm32
+            core_url: https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
+            ext: bin
+          - label: rp2040-rpipico
+            tarball: rp2040-gcc-wasm-16.1.0.tar.gz
+            prefix: arm-none-eabi
+            fqbn: rp2040:rp2040:rpipico
+            core_install: rp2040:rp2040
+            core_url: https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+            ext: bin
+          - label: rp2350-rpipico2-riscv
+            tarball: rp2350-riscv-gcc-wasm-16.1.0.tar.gz
+            prefix: riscv32-unknown-elf
+            wasm_prefix: riscv32-unknown-elf
+            extra_args: ''
+            fqbn: rp2040:rp2040:rpipico2:arch=riscv
+            core_install: rp2040:rp2040
+            core_url: https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+            ext: bin
+          - label: esp32-classic
+            tarball: xtensa-esp32-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: xtensa-esp-elf
+            wasm_prefix: xtensa-esp32-elf
+            extra_args: '--strip-dynconfig'
+            fqbn: esp32:esp32:esp32
+            core_install: esp32:esp32@3.3.10
+            core_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+            ext: bin
+          - label: esp32-s3
+            tarball: xtensa-esp32s3-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: xtensa-esp-elf
+            wasm_prefix: xtensa-esp32s3-elf
+            extra_args: '--strip-dynconfig'
+            fqbn: esp32:esp32:esp32s3
+            core_install: esp32:esp32@3.3.10
+            core_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+            ext: bin
+          - label: esp32-c3
+            tarball: riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: riscv32-esp-elf
+            wasm_prefix: riscv32-esp-elf
+            extra_args: ''
+            fqbn: esp32:esp32:esp32c3
+            core_install: esp32:esp32@3.3.10
+            core_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+            ext: bin
+          - label: esp32-c6
+            tarball: riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: riscv32-esp-elf
+            wasm_prefix: riscv32-esp-elf
+            extra_args: ''
+            fqbn: esp32:esp32:esp32c6
+            core_install: esp32:esp32@3.3.10
+            core_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+            ext: bin
+          - label: esp32-h2
+            tarball: riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: riscv32-esp-elf
+            wasm_prefix: riscv32-esp-elf
+            extra_args: ''
+            fqbn: esp32:esp32:esp32h2
+            core_install: esp32:esp32@3.3.10
+            core_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+            ext: bin
+          - label: esp32-p4
+            tarball: riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
+            prefix: riscv32-esp-elf
+            wasm_prefix: riscv32-esp-elf
+            extra_args: ''
+            fqbn: esp32:esp32:esp32p4
+            core_install: esp32:esp32@3.3.10
+            core_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+            ext: bin
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install arduino-cli and board core
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/.local/bin" sh -s "$ARDUINO_CLI_VERSION"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          if [ -n "${{ matrix.core_url }}" ]; then
+            "$HOME/.local/bin/arduino-cli" config init
+            "$HOME/.local/bin/arduino-cli" config add board_manager.additional_urls "${{ matrix.core_url }}"
+          fi
+          "$HOME/.local/bin/arduino-cli" core update-index
+          "$HOME/.local/bin/arduino-cli" core install "${{ matrix.core_install }}"
+      - name: Download GCC-WASM toolchain from gcc-wasm-v1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tc"
+          gh release download gcc-wasm-v1 --pattern "${{ matrix.tarball }}" -D "$RUNNER_TEMP/tc"
+          tar -xzf "$RUNNER_TEMP/tc/${{ matrix.tarball }}" -C "$RUNNER_TEMP/tc"
+          find "$RUNNER_TEMP/tc" -maxdepth 3 -name 'cc1plus.wasm'
+      - name: Verify and export browser plan + sysroot.tar.gz
+        run: |
+          set -euo pipefail
+          TOOLS_DIR="$(dirname "$(find "$RUNNER_TEMP/tc" -name 'cc1plus.wasm' | head -n 1)")"
+          OUT_DIR="$RUNNER_TEMP/plan-${{ matrix.label }}"
+          node scripts/verify-gcc-wasm.mjs \
+            --tools "$TOOLS_DIR" \
+            --prefix "${{ matrix.prefix }}" \
+            ${{ matrix.wasm_prefix && format('--wasm-prefix "{0}"', matrix.wasm_prefix) || '' }} \
+            ${{ matrix.extra_args }} \
+            --fqbn "${{ matrix.fqbn }}" \
+            --cli "$HOME/.local/bin/arduino-cli" \
+            --ext "${{ matrix.ext }}" \
+            --export-browser-plan "$OUT_DIR"
+          gzip -9 "$OUT_DIR/sysroot.tar"
+          ls -lh "$OUT_DIR"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-plan-${{ matrix.label }}
+          path: ${{ runner.temp }}/plan-${{ matrix.label }}/*

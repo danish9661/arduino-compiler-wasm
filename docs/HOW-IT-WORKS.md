@@ -33,7 +33,7 @@ L2 or `ready` evidence.
 - `not-applicable-to-family` — the library does not apply to this board family.
 
 Totals from the registry: **7,000 canonical rows** (70 × 100), plus **570 extension rows**
-across ESP32, RP2040, STM32, and Renesas Uno R4 (**5,342 packed entries** in `libraries/index.json`).
+across ESP32, RP2040, STM32, and Renesas Uno R4 (**5,582 packed entries** in `libraries/index.json`).
 The browser UI shows these rows; selecting a library mounts that library's pinned pack into the build.
 
 ### Family extensions (Core-bundled & Wireless / HID)
@@ -92,7 +92,7 @@ upload a ZIP. The runner receives the result as `cfg.libs` (manifest-backed pack
 ### Generated catalog and engine API
 
 `packs/build-library-index.mjs` turns the real per-FQBN manifests into
-`libraries/index.json`: **5,342 packed entries across 70 FQBNs / 7,000 canonical rows +
+`libraries/index.json`: **5,582 packed entries across 70 FQBNs / 7,000 canonical rows +
 570 extension rows** (`counts.packed`, `counts.extensionRows`). The
 generator re-opens every pack file, recomputes its size
 and sha256, and refuses to write an index if any packed row is missing or changed;

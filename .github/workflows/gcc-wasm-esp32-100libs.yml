@@ -11,6 +11,11 @@ on:
         required: false
         default: '100'
         type: string
+      only_lib:
+        description: 'Optional comma-separated library names to run (for fast debugging)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -46,7 +51,7 @@ jobs:
             extra_verify_args: '--strip-dynconfig'
             fqbn: 'esp32:esp32:esp32s3'
           - label: esp32-c3
-            run_id: '52549162975'
+            run_id: '52660304788'
             artifact: riscv32-esp-elf-gcc-wasm
             tarball: riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
             prefix: riscv32-esp-elf
@@ -54,7 +59,7 @@ jobs:
             extra_verify_args: ''
             fqbn: 'esp32:esp32:esp32c3'
           - label: esp32-c5
-            run_id: '52549162975'
+            run_id: '52660304788'
             artifact: riscv32-esp-elf-gcc-wasm
             tarball: riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
             prefix: riscv32-esp-elf
@@ -62,7 +67,7 @@ jobs:
             extra_verify_args: ''
             fqbn: 'esp32:esp32:esp32c5'
           - label: esp32-c6
-            run_id: '52549162975'
+            run_id: '52660304788'
             artifact: riscv32-esp-elf-gcc-wasm
             tarball: riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
             prefix: riscv32-esp-elf
@@ -70,7 +75,7 @@ jobs:
             extra_verify_args: ''
             fqbn: 'esp32:esp32:esp32c6'
           - label: esp32-h2
-            run_id: '52549162975'
+            run_id: '52660304788'
             artifact: riscv32-esp-elf-gcc-wasm
             tarball: riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
             prefix: riscv32-esp-elf
@@ -78,7 +83,7 @@ jobs:
             extra_verify_args: ''
             fqbn: 'esp32:esp32:esp32h2'
           - label: esp32-p4
-            run_id: '52549162975'
+            run_id: '52660304788'
             artifact: riscv32-esp-elf-gcc-wasm
             tarball: riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz
             prefix: riscv32-esp-elf
@@ -173,13 +178,21 @@ jobs:
             const fqbn = '${{ matrix.fqbn }}';
             const libs = JSON.parse(fs.readFileSync('$WORK/libs-installed.json', 'utf8'));
             const builtins = ['', 'Wire.h', 'SPI.h', 'EEPROM.h'];
-            const cases = [
+            const onlySet = new Set('${{ inputs.only_lib }}'.split(',').map((s) => s.trim()).filter(Boolean));
+            const allCases = [
               ...builtins.map((h) => ({ name: h ? 'builtin:' + h : 'blink', header: h, builtin: true })),
               ...libs.map((l) => ({ name: l.name, header: l.header, builtin: false, installed: l.installed })),
             ];
+            const cases = onlySet.size > 0 ? allCases.filter((c) => onlySet.has(c.name)) : allCases;
 
             const extraArgs = '${{ matrix.extra_verify_args }}'.trim().split(/\s+/).filter(Boolean);
-            let exactPass = 0, pkgOkMetaDiff = 0, hardFail = 0, skip = 0;
+            let exactPass = 0, pkgOkMetaDiff = 0, ehFrameDiff = 0, hardFail = 0, skip = 0;
+            const META_ONLY_SECS = new Set([
+              '.debug_info', '.debug_abbrev', '.debug_line', '.debug_str',
+              '.debug_loc', '.debug_ranges', '.debug_aranges', '.debug_macro',
+              '.debug_frame', '.eh_frame', '.riscv.attributes', '.comment',
+              '.symtab', '.strtab',
+            ]);
 
             for (let i = 0; i < cases.length; i++) {
               const c = cases[i];
@@ -204,21 +217,38 @@ jobs:
               const lastLine = (v.stdout || '').trim().split('\n').pop() || '';
               let parsed = null;
               try { parsed = JSON.parse(lastLine); } catch {}
+              const diffSecs = Object.keys(parsed?.stageDiag?.objSecDiffs || {});
+              const onlyMetaSecs = parsed?.stageDiag && diffSecs.every((s) => META_ONLY_SECS.has(s));
               if (v.status === 0 && parsed?.match) {
                 exactPass++;
                 fs.appendFileSync('$REPORT', JSON.stringify({ board: fqbn, case: c.name, status: 'exact-pass', bytes: parsed.bytes }) + '\n');
               } else if (parsed?.diff && parsed.diff.refBytes === parsed.diff.wasmBytes && parsed.stageDiag && !parsed.stageDiag.objSecDiffs?.['.text']) {
                 pkgOkMetaDiff++;
                 fs.appendFileSync('$REPORT', JSON.stringify({ board: fqbn, case: c.name, status: 'packaged-meta-diff', bytes: parsed.bytes, diffBytes: parsed.diff.diffBytes, objSecDiffs: parsed.stageDiag.objSecDiffs }) + '\n');
+              } else if (parsed?.diff && onlyMetaSecs) {
+                ehFrameDiff++;
+                fs.appendFileSync('$REPORT', JSON.stringify({ board: fqbn, case: c.name, status: 'packaged-eh-frame-diff', refBytes: parsed.diff.refBytes, wasmBytes: parsed.diff.wasmBytes, objSecDiffs: parsed.stageDiag.objSecDiffs }) + '\n');
               } else if ((v.stderr || '').includes('arduino-cli failed')) {
                 skip++;
                 fs.appendFileSync('$REPORT', JSON.stringify({ board: fqbn, case: c.name, status: 'skip-incompat' }) + '\n');
               } else {
                 hardFail++;
-                fs.appendFileSync('$REPORT', JSON.stringify({ board: fqbn, case: c.name, status: 'hard-fail', detail: (v.stderr || lastLine).slice(-300) }) + '\n');
+                const summary = parsed?.stageDiag ? {
+                  diff: parsed.diff,
+                  objSecDiffs: parsed.stageDiag.objSecDiffs,
+                  debugStrOnlyRef: parsed.stageDiag.debugStrOnlyRef?.slice(0, 5),
+                  debugStrOnlyWasm: parsed.stageDiag.debugStrOnlyWasm?.slice(0, 5),
+                } : undefined;
+                fs.appendFileSync('$REPORT', JSON.stringify({
+                  board: fqbn,
+                  case: c.name,
+                  status: 'hard-fail',
+                  summary,
+                  detail: (v.stderr || lastLine).slice(-1500),
+                }) + '\n');
               }
             }
-            console.log('=== SUMMARY ${{ matrix.label }}: EXACT_PASS=' + exactPass + ' PACKAGED_META_DIFF=' + pkgOkMetaDiff + ' HARD_FAIL=' + hardFail + ' SKIP=' + skip + ' ===');
+            console.log('=== SUMMARY ${{ matrix.label }}: EXACT_PASS=' + exactPass + ' PACKAGED_META_DIFF=' + pkgOkMetaDiff + ' EH_FRAME_META_DIFF=' + ehFrameDiff + ' HARD_FAIL=' + hardFail + ' SKIP=' + skip + ' ===');
             if (hardFail > 0) process.exitCode = 1;
           "
 

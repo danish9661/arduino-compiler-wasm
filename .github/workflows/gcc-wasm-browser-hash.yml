@@ -1,0 +1,155 @@
+# End-to-end Chrome Playwright test for non-AVR GCC-WASM full linking:
+#   1. Builds the reference `.bin` with unmodified `arduino-cli` 1.5.1.
+#   2. Exports `plan.json` + `sysroot.tar.gz` via `verify-gcc-wasm.mjs --export-browser-plan`.
+#   3. Loads the GCC-WASM toolchain from the live CF Worker proxy in headless Chromium,
+#      runs `unpackSysrootArchive` + `buildNonAvrGccSketch` (cc1plus -> as -> ld -> objcopy)
+#      inside browser MEMFS, and asserts the Chrome-built `.bin` SHA-256 equals `arduino-cli`.
+name: gcc-wasm-browser-hash
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SOURCE_DATE_EPOCH: '0'
+  ARDUINO_CLI_VERSION: '1.5.1'
+
+jobs:
+  browser-sha-match:
+    name: Chrome SHA-256 match (${{ matrix.label }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: renesas-minima
+            key: renesas
+            tarball: renesas-gcc-wasm-7.2.0.tar.gz
+            prefix: arm-none-eabi
+            fqbn: arduino:renesas_uno:minima
+            core_install: arduino:renesas_uno
+            core_url: ''
+          - label: stm32-bluepill-f103c8
+            key: stm32
+            tarball: stm32-gcc-wasm-14.2.0.tar.gz
+            prefix: arm-none-eabi
+            fqbn: STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8
+            core_install: STMicroelectronics:stm32
+            core_url: https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
+          - label: rp2040-rpipico
+            key: rp2040-arm
+            tarball: rp2040-gcc-wasm-16.1.0.tar.gz
+            prefix: arm-none-eabi
+            fqbn: rp2040:rp2040:rpipico
+            core_install: rp2040:rp2040
+            core_url: https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+          - label: rp2350-rpipico2-riscv
+            key: rp2350-riscv
+            tarball: rp2350-riscv-gcc-wasm-16.1.0.tar.gz
+            prefix: riscv32-unknown-elf
+            fqbn: rp2040:rp2040:rpipico2:arch=riscv
+            core_install: rp2040:rp2040
+            core_url: https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Setup Python and Playwright Chromium
+        run: |
+          set -euo pipefail
+          python3 -m pip install --upgrade playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Install arduino-cli and board core
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/.local/bin" sh -s "$ARDUINO_CLI_VERSION"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          if [ -n "${{ matrix.core_url }}" ]; then
+            "$HOME/.local/bin/arduino-cli" config init
+            "$HOME/.local/bin/arduino-cli" config add board_manager.additional_urls "${{ matrix.core_url }}"
+          fi
+          "$HOME/.local/bin/arduino-cli" core update-index
+          "$HOME/.local/bin/arduino-cli" core install "${{ matrix.core_install }}"
+      - name: Download GCC-WASM toolchain and export browser plan + sysroot
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tc" "$RUNNER_TEMP/plan"
+          gh release download gcc-wasm-v1 --pattern "${{ matrix.tarball }}" -D "$RUNNER_TEMP/tc"
+          tar -xzf "$RUNNER_TEMP/tc/${{ matrix.tarball }}" -C "$RUNNER_TEMP/tc"
+          TOOLS_DIR="$(dirname "$(find "$RUNNER_TEMP/tc" -name 'cc1plus.wasm' | head -n 1)")"
+          node scripts/verify-gcc-wasm.mjs \
+            --tools "$TOOLS_DIR" \
+            --prefix "${{ matrix.prefix }}" \
+            --fqbn "${{ matrix.fqbn }}" \
+            --cli "$HOME/.local/bin/arduino-cli" \
+            --ext bin \
+            --export-browser-plan "$RUNNER_TEMP/plan"
+          cp "$RUNNER_TEMP/plan/plan.json" web/__test_plan.json
+          cp "$RUNNER_TEMP/plan/sysroot.tar" web/__test_sysroot.tar
+          ls -lh web/__test_plan.json web/__test_sysroot.tar
+      - name: Build in headless Chromium and assert exact SHA-256 == arduino-cli
+        run: |
+          set -euo pipefail
+          KEY="${{ matrix.key }}" python3 - <<'EOF'
+          import subprocess, time, os, signal, json
+          from playwright.sync_api import sync_playwright
+
+          key = os.environ["KEY"]
+          srv = subprocess.Popen(
+              ["node", "web/dev-server.mjs"],
+              env=os.environ.copy(),
+              stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+              text=True, preexec_fn=os.setsid,
+          )
+          try:
+              time.sleep(2.0)
+              page_errors = []
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+                  page = browser.new_page()
+                  page.on("pageerror", lambda e: page_errors.append(str(e)))
+                  page.goto("http://127.0.0.1:8791/", wait_until="domcontentloaded", timeout=30000)
+                  res = page.evaluate("""async (key) => {
+                      const mod = await import('/gcc-toolchain.js');
+                      const plan = await (await fetch('/__test_plan.json')).json();
+                      const sysBuf = new Uint8Array(await (await fetch('/__test_sysroot.tar')).arrayBuffer());
+                      const sysroot = await mod.unpackSysrootArchive(sysBuf, {
+                          gzip: false,
+                          expectedSha256: plan.sysroot.sha256,
+                      });
+                      const tc = await mod.loadGccToolchainArchive(key);
+                      const sketch = plan.sketchSource || '#include <Arduino.h>\\nvoid setup(){pinMode(LED_BUILTIN,OUTPUT);}\\nvoid loop(){digitalWrite(LED_BUILTIN,HIGH);delay(1000);digitalWrite(LED_BUILTIN,LOW);delay(1000);}\\n';
+                      const built = await mod.buildNonAvrGccSketch(tc, plan, sysroot, sketch);
+                      if (!built.ok || !built.bin) {
+                          return { ok: false, step: built.step, stderr: (built.stderr || '').slice(-800) };
+                      }
+                      const hashBuf = await crypto.subtle.digest('SHA-256', built.bin);
+                      const sha256 = [...new Uint8Array(hashBuf)].map(b => b.toString(16).padStart(2, '0')).join('');
+                      return {
+                          ok: true,
+                          bytes: built.bin.length,
+                          sha256,
+                          referenceSha256: plan.referenceSha256,
+                          exactMatch: plan.referenceSha256 ? (sha256 === plan.referenceSha256) : null,
+                      };
+                  }""", key)
+                  browser.close()
+              print(f"[{key}] BROWSER SHA RESULT:", json.dumps(res))
+              assert not page_errors, f"pageerror: {page_errors}"
+              assert res.get("ok"), f"build failed: {res}"
+              if res.get("referenceSha256"):
+                  assert res.get("exactMatch"), f"SHA mismatch: browser={res['sha256']} cli={res['referenceSha256']}"
+          finally:
+              os.killpg(os.getpgid(srv.pid), signal.SIGTERM)
+              srv.wait(timeout=10)
+          EOF
+          rm -f web/__test_plan.json web/__test_sysroot.tar

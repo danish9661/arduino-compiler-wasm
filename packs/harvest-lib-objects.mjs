@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Harvest real GCC objects for a packed row whose pack ships sources but
 // zero objects (builder canary collected none — library-dir naming or
 // header collision). Compiles a header canary with arduino-cli for the
@@ -19,7 +20,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const arg = (n, d = null) => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? d : process.argv[i + 1]; };
 const SLUG = arg('slug'), NAME = arg('name'), CLI_FQBN = arg('cli-fqbn');
 const CONFIG = arg('config'), OBJCOPY = arg('objcopy', '/usr/bin/llvm-objcopy');
-const CLI = '/home/danish1075/bin/arduino-cli';
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
 if (!SLUG || !NAME || !CLI_FQBN) throw new Error('need --slug --name --cli-fqbn');
 const slugOf = (s) => String(s).replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
 const propsOf = (dir) => {
@@ -40,11 +41,11 @@ const pack = deserializePack(fs.readFileSync(packPath));
 const CANDIDATES = [
   pack.meta.sourcePath,
   path.join(ROOT, 'scratch/user/libraries', NAME),
-  `/home/danish1075/Arduino/libraries/${NAME}`,
-  `/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/${NAME}`,
-  `/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/${NAME}`,
-  `/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/${NAME}`,
-  `/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/${NAME}`,
+  `${HOME_DIR}/Arduino/libraries/${NAME}`,
+  `${HOME_DIR}/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries/${NAME}`,
+  `${HOME_DIR}/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/${NAME}`,
+  `${HOME_DIR}/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/${NAME}`,
+  `${HOME_DIR}/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/${NAME}`,
 ].filter(Boolean);
 const libDir = CANDIDATES.find(d => fs.existsSync(path.join(d, 'library.properties'))
   && String(propsOf(d).version || '') === String(row.pack.version || propsOf(d).version));

@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSy
 import { createHash } from 'node:crypto';
 import { join, resolve, relative, dirname, basename } from 'node:path';
 
-const CANON_PATH = '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
+const CANON_PATH = './pack-format.mjs';
 const { serializePack, fileHashes, planBytes, verifyPackBuffer } = await import(CANON_PATH);
 
 const root = resolve(new URL('..', import.meta.url).pathname);

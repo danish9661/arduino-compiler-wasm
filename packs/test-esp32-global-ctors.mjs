@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Deterministic OFFLINE proof that clang-emitted C++ global constructors RUN
 // in the real ESP32 core, for classic Xtensa and C6 RISC-V.
 //
@@ -23,11 +24,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
-import { WASIHost, createWasiImports, WasiExitError } from '/home/danish1075/Pictures/wasm-compiler/eval/wasi-host/wasi.mjs';
+import { WASIHost, createWasiImports, WasiExitError } from '../eval/wasi-host/wasi.mjs';
 
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const WORK = path.resolve(new URL('..', import.meta.url).pathname);
-const WASM = '/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3/clang.wasm';
+const WASM = `${HOME_DIR}/Pictures/wasm-compiler-cache/toolchain/clang-v3/clang.wasm`;
 const WASM_SHA = '7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5';
 const CORE_CLASSIC = 'dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br';
 const CORE_C6 = 'dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br';
@@ -328,10 +329,10 @@ async function main() {
     banner: 'OFFLINE ESP32 GLOBAL-CONSTRUCTOR EVIDENCE — no L1/L2, no ready claim',
     toolchain: { clangWasm: WASM, bytes: wasm.length, sha256: sha(wasm), lld: 'LLD 22.1.4 (Espressif fork, in clang.wasm)' },
     realSources: {
-      classicIdfTemplate: '/home/danish1075/esp-idf-v5.5.4/components/esp_system/ld/esp32/sections.ld.in',
-      c6IdfTemplate: '/home/danish1075/esp-idf-v5.5.4/components/esp_system/ld/esp32c6/sections.ld.in',
-      startup: '/home/danish1075/esp-idf-v5.5.4/components/esp_system/startup.c',
-      startupSha256: sha(fs.readFileSync('/home/danish1075/esp-idf-v5.5.4/components/esp_system/startup.c')),
+      classicIdfTemplate: `${HOME_DIR}/esp-idf-v5.5.4/components/esp_system/ld/esp32/sections.ld.in`,
+      c6IdfTemplate: `${HOME_DIR}/esp-idf-v5.5.4/components/esp_system/ld/esp32c6/sections.ld.in`,
+      startup: `${HOME_DIR}/esp-idf-v5.5.4/components/esp_system/startup.c`,
+      startupSha256: sha(fs.readFileSync(`${HOME_DIR}/esp-idf-v5.5.4/components/esp_system/startup.c`)),
       classicScriptSha256: sha(filesC['/lnk/sections.ld']),
       classicOverlaySha256: DEPLOYED_OVERLAY_SHA,
       classicOldFixtureScriptSha256: sha(filesOldReal['/lnk/sections.ld']),

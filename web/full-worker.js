@@ -965,6 +965,13 @@ async function planBuild(ctx, state, cfg, corePacks, libPacks) {
 export function makeFullBuilder(ctx) {
   return async function buildFqbn(id, source, cfg) {
     const t0 = performance.now();
+    if ((cfg.compilerBackend ?? 'clang') !== 'clang') {
+      const message = 'E_BACKEND_UNAVAILABLE: GCC-WASM is not wired into the browser yet';
+      ctx.progress(id, 'error', message, 100);
+      ctx.post({ type: 'result', id, ok: false, mode: cfg.mode, target: cfg.fqbn, fqbn: cfg.fqbn,
+        compilerBackend: null, artifact: null, steps: [], error: { step: 'preflight', exit: null, message }, totalMs: 0 });
+      return;
+    }
     const hasInoTab = !(cfg.tabs?.length) || cfg.tabs.some((t) => /\.ino$/i.test(t.name));
     // An explicit framework from preprocess() wins: PlatformIO Arduino
     // projects (src/main.cpp, no .ino) must not be forced into SDK mode by
@@ -991,8 +998,18 @@ export function makeFullBuilder(ctx) {
         artifact: null, steps: [], error: { step: 'preflight', exit: null, message }, totalMs: 0 });
       return;
     }
+    if ((cfg.compilerBackend ?? 'clang') !== 'clang') {
+      const message = `E_BACKEND_UNAVAILABLE: full-worker only handles clang; got compilerBackend=${cfg.compilerBackend}`;
+      ctx.progress(id, 'error', message, 100);
+      ctx.post({ type: 'result', id, ok: false, mode: cfg.mode, target: cfg.fqbn, fqbn: cfg.fqbn,
+        compilerBackend: cfg.compilerBackend,
+        artifact: null, steps: [], error: { step: 'preflight', exit: null, message }, totalMs: 0 });
+      return;
+    }
     const sigInput = [
-      'full-v1', cfg.fqbn, source,
+      'full-v1',
+      `backend:${cfg.compilerBackend ?? 'clang'}`,
+      cfg.fqbn, source,
       ...(cfg.packs ?? []).map((p) => p.sha256),
       ...(cfg.libs ?? []).map((p) => p.key),
       ...(cfg.zips ?? []).map((p) => p.sha256),
@@ -1217,6 +1234,7 @@ export function makeFullBuilder(ctx) {
         const packs = [...corePacks, ...libPacks].map((p) => p.stats).concat(state.auxStats ?? []);
         const result = {
           ...base, ok: !state.failure,
+          compilerBackend: 'clang',
           artifact, steps: state.steps, error: state.failure, packs, merged: state.merged ?? null, packaged,
           targetNote: state.elfOnly ? `${base.targetNote} · ${state.elfOnly}` : base.targetNote,
           resolvedLibs: state.resolvedLibs, libTokens: state.libTokens,

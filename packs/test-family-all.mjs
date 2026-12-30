@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Per-board pack verification + L1 seam-evidence checks for the rp2040 family.
 // Collected evidence lives in the MAIN lane; seam.json still records the old
 // fresh-worktree absolute paths. Resolve those to the collected main-lane
@@ -15,7 +16,7 @@ import path from 'node:path';
 
 import { deserializePack, findPacks, verifyPackFile, sha256 } from './pack-format.mjs';
 
-const MAIN_ROOT = path.resolve(process.env.RP2040_MAIN_ROOT || '/home/danish1075/Pictures/wasm-compiler');
+const MAIN_ROOT = path.resolve(process.env.RP2040_MAIN_ROOT || `${HOME_DIR}/Pictures/wasm-compiler`);
 const ROOT = path.resolve(process.env.RP2040_EVIDENCE_ROOT || MAIN_ROOT);
 const PACK_ROOT = path.resolve(process.env.RP2040_PACK_ROOT || MAIN_ROOT);
 const STALE_PREFIXES = ['/tmp/opencode/wasm-m0/rp2040/', '/tmp/opencode/wasm-m0/'];

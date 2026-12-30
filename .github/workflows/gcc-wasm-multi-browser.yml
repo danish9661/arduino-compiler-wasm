@@ -1,0 +1,119 @@
+# Verify all non-AVR GCC-WASM toolchains (renesas, stm32, rp2040-arm,
+# rp2350-riscv, esp32-xtensa-classic, esp32-xtensa-s3, esp32-rv32) actually
+# download via the live Cloudflare Worker CORS proxy, compile in real headless
+# Chromium via Playwright, and assemble C++ -> .s -> .o cleanly inside browser MEMFS.
+name: gcc-wasm-multi-browser
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke:
+    name: Chrome Playwright GCC-WASM (${{ matrix.key }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: renesas
+            prefix: arm-none-eabi
+            cc1_flags: '["-O2"]'
+          - key: stm32
+            prefix: arm-none-eabi
+            cc1_flags: '["-O2"]'
+          - key: rp2040-arm
+            prefix: arm-none-eabi
+            cc1_flags: '["-O2", "-mthumb", "-mcpu=cortex-m0plus"]'
+          - key: rp2350-riscv
+            prefix: riscv32-unknown-elf
+            cc1_flags: '["-O2"]'
+          - key: esp32-xtensa-classic
+            prefix: xtensa-esp32-elf
+            cc1_flags: '["-O2"]'
+          - key: esp32-xtensa-s3
+            prefix: xtensa-esp32s3-elf
+            cc1_flags: '["-O2"]'
+          - key: esp32-rv32
+            prefix: riscv32-esp-elf
+            cc1_flags: '["-O2"]'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python and Playwright Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --upgrade playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: Load via CF Worker and run cc1plus + as in Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          KEY="${{ matrix.key }}" PREFIX="${{ matrix.prefix }}" CC1_FLAGS='${{ matrix.cc1_flags }}' python3 - <<'EOF'
+          import subprocess, time, os, signal, json
+          from playwright.sync_api import sync_playwright
+
+          key = os.environ["KEY"]
+          prefix = os.environ["PREFIX"]
+          cc1_flags = json.loads(os.environ["CC1_FLAGS"])
+
+          srv = subprocess.Popen(
+              ["node", "web/dev-server.mjs"],
+              env=os.environ.copy(),
+              stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+              text=True, preexec_fn=os.setsid,
+          )
+          try:
+              time.sleep(2.0)
+              page_errors = []
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+                  page = browser.new_page()
+                  page.on("pageerror", lambda e: page_errors.append(str(e)))
+                  page.goto("http://127.0.0.1:8791/", wait_until="domcontentloaded", timeout=30000)
+                  res = page.evaluate("""async ({ key, prefix, cc1Flags }) => {
+                      const mod = await import('/gcc-toolchain.js');
+                      const tc = await mod.loadGccToolchainArchive(key);
+                      const src = 'extern "C" int add(int a, int b) { return a + b; }\\n';
+                      const cRes = await mod.runGccTool(
+                          tc, 'cc1plus',
+                          ['-nostdinc', '-nostdinc++', '-quiet', ...cc1Flags, '/in.cpp', '-o', '/out.s'],
+                          new Map([['/in.cpp', src]]),
+                          ['/out.s']
+                      );
+                      const asmBytes = cRes.outputs.get('/out.s');
+                      if (cRes.status !== 0 || !asmBytes) {
+                          return { ok: false, step: 'cc1plus', status: cRes.status, stderr: cRes.stderr.slice(-500), tools: tc.toolNames };
+                      }
+                      const aRes = await mod.runGccTool(
+                          tc, `${prefix}-as`,
+                          ['/out.s', '-o', '/out.o'],
+                          new Map([['/out.s', asmBytes]]),
+                          ['/out.o']
+                      );
+                      const objBytes = aRes.outputs.get('/out.o');
+                      if (aRes.status !== 0 || !objBytes) {
+                          return { ok: false, step: 'as', status: aRes.status, stderr: aRes.stderr.slice(-500), asmLen: asmBytes.length };
+                      }
+                      return { ok: true, tools: tc.toolNames, asmLen: asmBytes.length, objLen: objBytes.length };
+                  }""", {"key": key, "prefix": prefix, "cc1Flags": cc1_flags})
+                  browser.close()
+              print(f"[{key}] RESULT:", json.dumps(res))
+              assert not page_errors, f"pageerror: {page_errors}"
+              assert res.get("ok") and res.get("objLen", 0) > 0, f"failed: {res}"
+          finally:
+              os.killpg(os.getpgid(srv.pid), signal.SIGTERM)
+              srv.wait(timeout=10)
+          EOF

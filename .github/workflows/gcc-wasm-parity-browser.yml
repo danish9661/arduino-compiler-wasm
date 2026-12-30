@@ -1,0 +1,84 @@
+# End-to-end Playwright Chromium verification for GCC-WASM worker parity features:
+#   - bare-metal pico-sdk / esp-idf detection
+#   - PlatformIO multi-tab merging
+#   - RP2040 / RP2350 .uf2 generation via web/elf-package.js
+#   - 3-tier web/gcc-lib-precache.js cache lookup & parallel compile queue
+#   - shared web/backends/interface.js contract
+name: gcc-wasm-parity-browser
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parity-browser:
+    name: Chrome Playwright GCC-WASM parity suite
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Setup Python and Playwright Chromium
+        run: |
+          set -euo pipefail
+          python3 -m pip install --upgrade playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Verify GCC parity modules in headless Chromium
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import subprocess, time, os, signal, json
+          from playwright.sync_api import sync_playwright
+
+          srv = subprocess.Popen(
+              ["node", "web/dev-server.mjs"],
+              stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+              text=True, preexec_fn=os.setsid,
+          )
+          try:
+              time.sleep(2.0)
+              errs = []
+              with sync_playwright() as p:
+                  b = p.chromium.launch(headless=True, args=["--no-sandbox"])
+                  page = b.new_page()
+                  page.on("pageerror", lambda e: errs.append(str(e)))
+                  page.goto("http://127.0.0.1:8791/", wait_until="domcontentloaded", timeout=30000)
+                  res = page.evaluate("""async () => {
+                    const iface = await import('/backends/interface.js');
+                    const precache = await import('/gcc-lib-precache.js');
+                    const norm = iface.normalizeBackendResult({
+                      id: 't1', ok: true, compilerBackend: 'gcc', compilerVersion: '14.2.0', fqbn: 'rp2040:rp2040:rpipico',
+                    });
+                    if (norm.compilerBackend !== 'gcc' || !norm.ok) throw new Error('normalizeBackendResult');
+                    let calls = 0;
+                    const specs = [
+                      { family: 'rp2040', name: 'LibA', version: '1.0.0', gccVersion: '16.1.0', flagsHash: 'abc' },
+                      { family: 'rp2040', name: 'LibB', version: '1.0.0', gccVersion: '16.1.0', flagsHash: 'abc' },
+                    ];
+                    const first = await precache.resolveAndCacheGccLibraries(specs, async (s) => {
+                      calls++;
+                      return { files: [[`/lib/${s.name}.o`, new Uint8Array([1, 2, 3])]] };
+                    });
+                    const second = await precache.resolveAndCacheGccLibraries(specs, async () => {
+                      calls++;
+                      return { files: [] };
+                    });
+                    if (calls !== 2) throw new Error(`expected 2 cold compiles, got ${calls}`);
+                    if (!second.every(r => r.tier === 'indexeddb')) throw new Error('expected indexeddb hit on 2nd run');
+                    const resolver = await import('/gcc-resolver.js');
+                    const includes = [...resolver.extractIncludes('#include <Wire.h>\\n#include "MyLib.h"\\n')].sort();
+                    if (includes.join(',') !== 'MyLib.h,Wire.h') throw new Error('extractIncludes failed: ' + includes);
+                    return { ok: true, firstTiers: first.map(r => r.tier), secondTiers: second.map(r => r.tier), includes };
+                  }""")
+                  b.close()
+              print("PARITY RESULT:", json.dumps(res))
+              assert not errs, f"pageerror: {errs}"
+              assert res.get("ok")
+          finally:
+              os.killpg(os.getpgid(srv.pid), signal.SIGTERM)
+              srv.wait(timeout=10)
+          PY

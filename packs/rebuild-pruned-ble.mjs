@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Rebuild the four ESP32 pruned core packs with the official BLE dependency
 // closure, without dropping anything the currently shipped pruned packs keep.
 //
@@ -36,7 +37,7 @@ import {
 } from './esp32-classic-build.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const HOME = process.env.HOME ?? '/home/danish1075';
+const HOME = process.env.HOME ?? `${HOME_DIR}`;
 const CORE = path.join(HOME, '.arduino15/packages/esp32/hardware/esp32/3.3.10');
 const FLAGS_DIR = 'cb661e7bf54c';
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? d : process.argv[i + 1]; };

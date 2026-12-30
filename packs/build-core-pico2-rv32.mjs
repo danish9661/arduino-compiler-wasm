@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Deterministic core pack for rp2040:rp2040:rpipico2:arch=riscv (branch m0/board-pico2rv-r1).
 //
 //   node packs/build-core-pico2-rv32.mjs
@@ -19,8 +20,8 @@ import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 
 const WORK = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const MAIN = process.env.WASM_MAIN_ROOT || '/home/danish1075/Pictures/wasm-compiler';
-const CLI = '/home/danish1075/bin/arduino-cli';
+const MAIN = process.env.WASM_MAIN_ROOT || `${HOME_DIR}/Pictures/wasm-compiler`;
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
 const ARDUINO = path.join(os.homedir(), '.arduino15/packages');
 const FQBN = 'rp2040:rp2040:rpipico2:arch=riscv';
 const CORE_VERSION = '6.0.0';

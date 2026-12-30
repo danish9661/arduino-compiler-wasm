@@ -3,7 +3,7 @@
 This document describes the GCC-in-WASM backend alongside the existing `clang.wasm` + `ld.lld` browser compiler.
 
 - **Board matrix:** [data/gcc-wasm-matrix.json](../data/gcc-wasm-matrix.json) (70 boards, 7 toolchain entries)
-- **Library index:** [data/gcc-wasm-library-index.json](../data/gcc-wasm-library-index.json) (253 unique unmodified libraries collapsed from 5,580 Clang pack entries)
+- **Library index:** [data/gcc-wasm-library-index.json](../data/gcc-wasm-library-index.json) (253 unique unmodified libraries collapsed from 5,582 Clang pack entries)
 - **Matrix/index generator:** [scripts/gen-gcc-wasm-matrix.mjs](../scripts/gen-gcc-wasm-matrix.mjs) (`--check` supported)
 - **Hash-gate verifier:** [scripts/verify-gcc-wasm.mjs](../scripts/verify-gcc-wasm.mjs)
 - **Browser library cache:** [web/gcc-lib-cache.js](../web/gcc-lib-cache.js)

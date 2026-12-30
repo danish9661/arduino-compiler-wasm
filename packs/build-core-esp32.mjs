@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // REAL ESP32 core-pack builder for the RISC-V boards without a proven
 // harvest profile yet (esp32h2, esp32p4). SELF-HARVESTING:
 //   1. arduino-cli compile --verbose a blink canary for the exact FQBN
@@ -24,8 +25,8 @@ import { join, resolve, relative, dirname, basename } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const ROOT = resolve(dirname(new URL(import.meta.url).pathname), '..');
-const HOME = process.env.HOME || '/home/danish1075';
-const CLI = '/home/danish1075/bin/arduino-cli';
+const HOME = process.env.HOME || `${HOME_DIR}`;
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
 const DEFAULT_CORE_VERSION = '3.3.10';
 const { serializePack, verifyPackObjectsDeclared, verifyPackBuffer, deserializePack, fileHashes, planBytes, flagsHash: computeFlagsHash, sha256 } =
   await import(join(ROOT, 'packs/pack-format.mjs'));

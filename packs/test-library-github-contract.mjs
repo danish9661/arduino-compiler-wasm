@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Integration proof for the existing catalog/local-store resolver contract.
 // Imports MAIN (read-only) files; edits nothing outside this worktree.
 // Tier order: catalog → local store → GitHub-SHA → ZIP (other lane).
@@ -10,7 +11,7 @@ import { resolveLibraryGraph } from '../src/compile/library-github.ts';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WORKTREE = path.resolve(HERE, '..');
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const readOnly = ['packs/library-resolve.mjs', 'packs/library-store.mjs', 'docs/avr-library-tiers.md'];
 const before = Object.fromEntries(readOnly.map((f) => [f,
   crypto.createHash('sha256').update(fs.readFileSync(path.join(MAIN, f))).digest('hex')]));

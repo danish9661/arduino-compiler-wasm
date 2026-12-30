@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Rebuild the five SSD1306 dependency library packs for both STM32 FQBNs from
 // the REAL arduino-cli reference build (Wire+SPI+GFX+SSD1306+BusIO canary).
 //
@@ -17,7 +18,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRATCH = path.join(OUT, 'scratch');
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
@@ -65,7 +66,7 @@ function referenceObjects(spec, lib) {
   const refRoot = fs.realpathSync(path.join(SCRATCH, `ref-${spec.tag}`));
   const cc = readJson(path.join(SCRATCH, `ref-${spec.tag}`, 'compile_commands.json'));
   const scratchLib = path.join(SCRATCH, 'libraries', lib.dir);
-  const coreLib = '/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/' + lib.dir;
+  const coreLib = `${HOME_DIR}/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries/` + lib.dir;
   const from = fs.realpathSync(fs.existsSync(scratchLib) ? scratchLib : coreLib);
   const out = new Map();
   for (const e of cc) {

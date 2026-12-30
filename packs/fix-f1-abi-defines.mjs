@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // STM32F1 plan repair: the pinned GCC maps int32_t/uint32_t to long types on
 // ARM, while clang maps them to int. F411's plan already carries the ABI
 // defines harvested from the pinned GCC; the F1 plan was missing them, so the
@@ -14,10 +15,10 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import {
   sha256, serializePack, deserializePack, verifyPackBuffer, planBytes,
-} from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
+} from './pack-format.mjs';
 
 const PACK = process.argv[2] || 'dist/packs/cores/stm32/2.12.0/STMicroelectronics-stm32-GenF1-pnum=BLUEPILL_F103C8/5509950b606e/pack.tar.br';
-const GCC = '/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/bin/arm-none-eabi-gcc';
+const GCC = `${HOME_DIR}/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/14.2.1-1.1/bin/arm-none-eabi-gcc`;
 
 const macros = {};
 for (const line of execFileSync(GCC, ['-dM', '-E', '-'], { input: '', encoding: 'utf8' }).split('\n')) {

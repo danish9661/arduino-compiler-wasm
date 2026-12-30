@@ -23,6 +23,9 @@ const LOCAL_TOOLCHAIN = path.join(MAIN, 'toolchain/clang-v3');
 const LEGACY_TOOLCHAIN = '/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3';
 const TOOLCHAIN = process.env.TOOLCHAIN_DIR
   || (fs.existsSync(path.join(LOCAL_TOOLCHAIN, 'clang.wasm')) ? LOCAL_TOOLCHAIN : LEGACY_TOOLCHAIN);
+const LOCAL_GCC_AVR = path.join(MAIN, 'toolchain/gcc-avr');
+const GCC_AVR = process.env.GCC_AVR_DIR
+  || (fs.existsSync(path.join(LOCAL_GCC_AVR, 'tools/avr-gcc.wasm')) ? LOCAL_GCC_AVR : '');
 const relPackPath = (p) => {
   const s = String(p ?? '');
   const i = s.indexOf('dist/');
@@ -200,6 +203,8 @@ const MIME = {
   '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.tar': 'application/x-tar',
+  '.gz': 'application/gzip',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
 };
@@ -252,6 +257,43 @@ const server = http.createServer((req, res) => {
   }
 
   if (pathname === '/favicon.ico') { res.writeHead(204); res.end(); return; }
+
+  // Optional local AVR GCC-WASM toolchain bundle (same-origin, zero CORS issues).
+  if (pathname === '/toolchain/gcc-avr/status.json') {
+    const body = JSON.stringify({
+      available: Boolean(GCC_AVR),
+      boards: ['arduino:avr:uno', 'arduino:avr:nano:cpu=atmega328old', 'arduino:avr:mega:cpu=atmega2560', 'arduino:avr:leonardo'],
+    });
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(req.method === 'HEAD' ? undefined : body);
+    return;
+  }
+  if (pathname.startsWith('/toolchain/gcc-avr/')) {
+    if (!GCC_AVR) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('AVR GCC-WASM bundle not configured (set GCC_AVR_DIR or unpack to toolchain/gcc-avr)');
+      return;
+    }
+    const rel = pathname.slice('/toolchain/gcc-avr/'.length);
+    const full = path.resolve(GCC_AVR, rel);
+    if (!full.startsWith(path.resolve(GCC_AVR) + path.sep) || !fs.existsSync(full) || !fs.statSync(full).isFile()) {
+      res.writeHead(404); res.end('not found'); return;
+    }
+    const ext = path.extname(full).toLowerCase();
+    const mime = ext === '.wasm' ? 'application/wasm'
+      : ext === '.mjs' || ext === '.js' ? 'text/javascript; charset=utf-8'
+      : ext === '.tar' ? 'application/x-tar'
+      : 'application/octet-stream';
+    const stat = fs.statSync(full);
+    res.writeHead(200, {
+      'Content-Type': mime,
+      'Content-Length': String(stat.size),
+      'Cache-Control': 'public, max-age=3600',
+    });
+    if (req.method === 'HEAD') { res.end(); return; }
+    fs.createReadStream(full).pipe(res);
+    return;
+  }
 
   // The local dev server publishes every pack, so the deployment availability
   // file is an explicit empty list rather than a 404. The UI then keeps full

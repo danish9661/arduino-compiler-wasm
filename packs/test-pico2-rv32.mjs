@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Offline validation for the Pico 2 RISC-V slice (no browser, no L2, no ready).
 //
 //   node packs/test-pico2-rv32.mjs
@@ -14,7 +15,7 @@ import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 
 const WORK = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const MAIN = process.env.WASM_MAIN_ROOT || '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = process.env.WASM_MAIN_ROOT || `${HOME_DIR}/Pictures/wasm-compiler`;
 const sha256 = b => createHash('sha256').update(b).digest('hex');
 const results = [];
 const check = (name, ok, detail) => {
@@ -98,7 +99,7 @@ if (xform && transformedObj) {
     rBefore.length > 0 && JSON.stringify(rBefore) === JSON.stringify(rAfter), `${rBefore.length} relocations`);
   // Upstream file is read-only evidence: recompute its sha from the live
   // installed core and compare against the pack's recorded upstream hash.
-  const installed = path.join(process.env.HOME || '/home/danish1075',
+  const installed = path.join(process.env.HOME || `${HOME_DIR}`,
     '.arduino15/packages/rp2040/hardware/rp2040/6.0.0/lib/rp2350-riscv/libpico.a');
   if (fs.existsSync(installed)) {
     const liveSha = sha256(fs.readFileSync(installed));

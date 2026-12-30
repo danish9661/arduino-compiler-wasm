@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // ESP32 reproducible native builds (no upstream source edits, no fake hashes).
 //
 //   node packs/esp32-deterministic.mjs [--board esp32|esp32c3|esp32s3|esp32c6] [--out …]
@@ -23,9 +24,9 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
-const CLI = '/home/danish1075/bin/arduino-cli';
-const SDK = '/home/danish1075/.arduino15/packages/esp32/tools';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
+const SDK = `${HOME_DIR}/.arduino15/packages/esp32/tools`;
 const EPOCH = '0';
 const ARTIFACTS = ['sketch.ino.elf', 'sketch.ino.bin', 'sketch.ino.merged.bin'];
 const BOARDS = [

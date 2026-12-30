@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Harvest the REAL arduino-cli link evidence for the SSD1306 canary so the
 // offline regression test can re-link without network or scratch.
 // Writes only into this worktree under eval/pack100/ssd1306/<tag>/evidence/.
@@ -35,7 +36,7 @@ function tokens(line) {
 
 for (const spec of SPECS) {
   const log = fs.readFileSync(path.join(SCRATCH, `${spec.tag}-verbose.log`), 'utf8');
-  const line = log.split(/\r?\n/).find((l) => l.startsWith('/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc')
+  const line = log.split(/\r?\n/).find((l) => l.startsWith(`${HOME_DIR}/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc`)
     && /\s-o\s+\S+\.elf/.test(l));
   if (!line) throw new Error(`${spec.tag}: real link line not found`);
   const buildRoot = fs.realpathSync(path.join(SCRATCH, `ref-${spec.tag}-verbose`));
@@ -71,7 +72,7 @@ for (const spec of SPECS) {
       rewritten.push(`{{BUILD}}/${rel}`);
       continue;
     }
-    if (tok.startsWith('/home/danish1075/') && fs.existsSync(tok) && fs.statSync(tok).isFile()) {
+    if (tok.startsWith(`${HOME_DIR}/`) && fs.existsSync(tok) && fs.statSync(tok).isFile()) {
       inputs.push({ abs: tok, sha256: sha256(fs.readFileSync(tok)), bytes: fs.statSync(tok).size });
     }
     rewritten.push(tok);

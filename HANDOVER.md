@@ -34,7 +34,7 @@ Registry: [data/fqbns.json](data/fqbns.json) | Unified catalog: [libraries/index
 
 - **Canonical library rows:** **7,000** (`70 × 100` in `data/fqbns/<slug>/libraries.json`)
 - **Core-bundled & wireless/HID extension rows:** **570** across ESP32 (four cb661e boards carry the core-bundled IDF libraries plus `WiFi`/`BLE`/`USB`/`NimBLE-Arduino`/`HID`; H2/P4 have 100 canonical rows and no extension rows), RP2040 and STM32, and Renesas Uno R4
-- **Total packed entries in `libraries/index.json`:** **5,342** (canonical packed **4,860** + extension packed rows; all hash-verified pack paths)
+- **Total packed entries in `libraries/index.json`:** **5,582** (canonical packed **4,860** + extension packed rows; all hash-verified pack paths)
 - **Pruned core packs:** all **70** boards have a pruned pack (`packs/test-pruned-coverage.mjs` **PASS**)
 
 ---
@@ -64,7 +64,7 @@ Registry: [data/fqbns.json](data/fqbns.json) | Unified catalog: [libraries/index
   S31 **69 packed / 14 installable-not-packed** (17 not-applicable-to-family per
   board). Failures are concrete named build failures, not fabricated rows.
   Registry totals: **70 FQBNs**, **7,000** canonical rows, **4,860** canonical
-  packed rows, **5,342** catalog entries.
+  packed rows, **5,582** catalog entries.
 - **Browser runtime:** `web/full-worker.js` now selects per-board GCC version,
   qio directory, `DRIVER_ONLY`, S31 `--orphan-handling=warn`, and C5/S31
   fini/CLIC link shims; C5/S31 return honestly ELF-only artifacts (no harvested

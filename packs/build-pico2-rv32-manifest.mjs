@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Generate data/pico2-rv32.json: the 100-row library manifest for the RISC-V
 // Pico 2 variant. Names and order come verbatim from read-only main's
 // data/top-100-libraries.json; eligibility evidence is adapted from main's
@@ -8,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const WORK = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const MAIN = process.env.WASM_MAIN_ROOT || '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = process.env.WASM_MAIN_ROOT || `${HOME_DIR}/Pictures/wasm-compiler`;
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 
 const top = readJSON(path.join(MAIN, 'data/top-100-libraries.json'));

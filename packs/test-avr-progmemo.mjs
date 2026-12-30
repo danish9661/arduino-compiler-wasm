@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Tests for packs/avr-progmemo.mjs: idempotence, copy-only upstream safety,
 // and canary RAM parity after recompiling with the transformed header.
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ import { transformIncludeTree, assertSafePaths, sha256, UPSTREAM_ROOT, PINNED_PG
 const ROOT = process.env.AVR_ROOT
   ? path.resolve(process.env.AVR_ROOT)
   : path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const GCCH = '/home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7';
+const GCCH = `${HOME_DIR}/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7`;
 const UPSTREAM_FILE = path.join(GCCH, 'avr/include/avr/pgmspace.h');
 const results = [];
 function check(name, ok, detail) {

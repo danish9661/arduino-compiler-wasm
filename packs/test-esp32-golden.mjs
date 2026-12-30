@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Worktree copy of test-esp32-golden.mjs. Resolves the regenerated deterministic
 // golden artifacts relative to the GOLDEN FILE directory (where the collected
 // build artifacts actually live), instead of the stale repo-root relative paths.
@@ -11,7 +12,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(new URL('..', import.meta.url).pathname);
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const evalDir = join(MAIN, 'eval/m0/esp32');
 const goldenRoot = join(root, 'eval/golden/esp32');
 const plan = JSON.parse(readFileSync(join(evalDir, 'plan.json'), 'utf8'));

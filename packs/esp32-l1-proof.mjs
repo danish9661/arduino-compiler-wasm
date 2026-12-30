@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Reproducible ESP32 L1 proof (branch m0/esp32-r5).
 //
 //   node packs/esp32-l1-proof.mjs
@@ -17,7 +18,7 @@ import { createHash } from 'node:crypto';
 import { join, resolve } from 'node:path';
 
 const ROOT = resolve(new URL('..', import.meta.url).pathname);
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const EVAL = join(ROOT, 'eval/m0/esp32');
 const OUT = join(EVAL, 'l1-final/proof.json');
 const HOME = process.env.HOME;

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // PACKSPEC §2.3.2 follow-up: with every IDF archive baked into the ESP32
 // full packs, the union link (--start-group over the harvested lib list)
 // extracts members from BOTH libwifi_provisioning.a (IDF upstream) and
@@ -21,7 +22,7 @@ import { spawnSync } from 'node:child_process';
 import { deserializePack, serializePack, verifyPackBuffer, planBytes, fileHashes, sha256 } from './pack-format.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const HOME = process.env.HOME ?? '/home/danish1075';
+const HOME = process.env.HOME ?? `${HOME_DIR}`;
 const AR = {
   'esp32:esp32:esp32': `${HOME}/.arduino15/packages/esp32/tools/esp-x32/2601/bin/xtensa-esp-elf-ar`,
   'esp32:esp32:esp32s3': `${HOME}/.arduino15/packages/esp32/tools/esp-x32/2601/bin/xtensa-esp-elf-ar`,

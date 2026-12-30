@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Pack all remaining core-bundled libraries for esp32, rp2040, or stm32 into
 // verified per-board extension packs, without modifying any upstream source or
 // altering the canonical 100 rows.
@@ -16,7 +17,7 @@ import {
 } from './pack-format.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const HOME = process.env.HOME ?? '/home/danish1075';
+const HOME = process.env.HOME ?? `${HOME_DIR}`;
 const CLI = path.join(HOME, 'bin/arduino-cli');
 const REGISTRY = path.join(ROOT, 'data/fqbns.json');
 const STATUSES = ['packed', 'installable-not-packed', 'not-applicable-to-family'];

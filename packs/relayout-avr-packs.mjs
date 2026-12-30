@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // PACKSPEC §3 surgical relayout: rebuild every resolvable AVR pack100 pack
 // with verbatim upstream relative paths (builder walk() flattened nested
 // files). GCC objects are carried over byte-for-byte from the old pack;
@@ -11,10 +12,10 @@ import { deserializePack, serializePack, verifyPackBuffer, planBytes, fileHashes
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const CANDIDATES = [
-  '/home/danish1075/Pictures/wasm-worktrees/pack100-avr/scratch/pack100/user/libraries',
-  '/home/danish1075/Arduino/libraries',
-  '/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries',
-  '/home/danish1075/Pictures/wasm-compiler/scratch/user/libraries',
+  `${HOME_DIR}/Pictures/wasm-worktrees/pack100-avr/scratch/pack100/user/libraries`,
+  `${HOME_DIR}/Arduino/libraries`,
+  `${HOME_DIR}/.arduino15/packages/arduino/hardware/avr/1.8.8/libraries`,
+  `${HOME_DIR}/Pictures/wasm-compiler/scratch/user/libraries`,
 ];
 const props = (dir) => {
   const p = path.join(dir, 'library.properties');

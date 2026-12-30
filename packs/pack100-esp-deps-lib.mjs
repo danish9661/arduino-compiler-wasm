@@ -1,3 +1,4 @@
+import { HOME_DIR } from './paths.mjs';
 // Shared helpers for the ESP32 library dependency fix. Everything here reads
 // real packs and real arduino-cli/GCC artifacts from disk. No object or archive
 // is synthesized: candidate archives come from the canary's real GNU ld map
@@ -8,20 +9,20 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
-export const MAIN_ROOT = '/home/danish1075/Pictures/wasm-compiler';
+export const MAIN_ROOT = `${HOME_DIR}/Pictures/wasm-compiler`;
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 export const SCRATCH = path.join(ROOT, 'scratch/deps');
-export const CLI = '/home/danish1075/bin/arduino-cli';
+export const CLI = `${HOME_DIR}/bin/arduino-cli`;
 export const OBJCOPY = '/usr/bin/llvm-objcopy';
 export const READELF = '/usr/bin/llvm-readelf';
-export const LLD = '/home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld';
+export const LLD = `${HOME_DIR}/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld`;
 export const FLAGS_HASH = 'cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfaa1aa2';
 export const SLUGS = ['esp32-esp32-esp32', 'esp32-esp32-esp32s3', 'esp32-esp32-esp32c3', 'esp32-esp32-esp32c6'];
 
 const pf = await import(pathToFileURL(path.join(MAIN_ROOT, 'packs/pack-format.mjs')).href);
 export const { sha256, canonicalJSON, planBytes, serializePack, fileHashes, verifyPackBuffer, verifyPackFile, deserializePack } = pf;
 
-const ARDUINO = '/home/danish1075/.arduino15/packages/esp32';
+const ARDUINO = `${HOME_DIR}/.arduino15/packages/esp32`;
 export function profile(slug) {
   const xtensa = slug === 'esp32-esp32-esp32' || slug === 'esp32-esp32-esp32s3';
   const idf = slug.replace('esp32-esp32-', '') + '-libs';

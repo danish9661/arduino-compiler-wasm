@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Deterministic C6 `.fini_array` / `lp_reserved_seg` evidence and regression
 // test. Everything linked here is REAL: the pinned esp32@3.3.10 core pack, the
 // five C6 library packs, real installed archives, a clang-compiled sketch
@@ -29,7 +30,7 @@ import {
 
 const SLUG = 'esp32-esp32-esp32c6';
 const FQBN = 'esp32:esp32:esp32c6';
-const LLD22 = '/home/danish1075/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld';
+const LLD22 = `${HOME_DIR}/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld`;
 const CLANGXX = '/usr/bin/clang++';
 const READELF = '/usr/bin/llvm-readelf';
 const EVIDENCE = path.join(ROOT, 'eval/pack100/esp-fini.json');

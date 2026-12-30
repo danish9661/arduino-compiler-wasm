@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // pack100-avr: build REAL library packs for every installable row of the four
 // AVR FQBN manifests. Upstream source is NEVER edited: headers/sources are
 // verbatim copies of the arduino-cli installed library (or the bundled core
@@ -16,18 +17,18 @@ import { fileURLToPath } from 'node:url';
 import {
   PACK_SCHEMA, sha256, canonicalJSON, planBytes, serializePack,
   fileHashes, verifyPackBuffer, deserializePack,
-} from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
+} from './pack-format.mjs';
 
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CLI = '/home/danish1075/bin/arduino-cli';
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
 const CFG = path.join(WT, 'scratch/pack100/arduino-cli.yaml');
 fs.mkdirSync(path.dirname(CFG), { recursive: true });
 if (!fs.existsSync(CFG)) {
-  fs.writeFileSync(CFG, `directories:\n  data: /home/danish1075/.arduino15\n  user: ${path.join(WT, 'scratch/pack100/user')}\n`);
+  fs.writeFileSync(CFG, `directories:\n  data: ${HOME_DIR}/.arduino15\n  user: ${path.join(WT, 'scratch/pack100/user')}\n`);
 }
-const CORE = '/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8';
-const GCCH = '/home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7';
+const CORE = `${HOME_DIR}/.arduino15/packages/arduino/hardware/avr/1.8.8`;
+const GCCH = `${HOME_DIR}/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7`;
 const AVR_READELF = path.join(GCCH, 'bin/avr-readelf');
 const AVR_SIZE = path.join(GCCH, 'bin/avr-size');
 const OBJCOPY = '/usr/bin/llvm-objcopy';

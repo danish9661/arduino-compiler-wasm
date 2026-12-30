@@ -7,7 +7,7 @@ simulator evidence.
 ## 1. FQBN registry (70 boards)
 
 Source: `data/fqbns.json` (`fqbnCount: 70`, `canonicalLibraryCount: 100`,
-`totalLibraryRows: 7000`, `totalPackedRows: 5102`, `totalExtensionRows: 570`, `libraries/index.json`: `5,580` packed entries).
+`totalLibraryRows: 7000`, `totalPackedRows: 5102`, `totalExtensionRows: 570`, `libraries/index.json`: `5,582` packed entries).
 Each FQBN has a 100-row canonical library manifest (`rows`); the "packed" column counts
 canonical rows with a real hash-pinned library pack. Family- and board-specific core-bundled
 libraries (plus ESP32 `NimBLE-Arduino` and `ESP32 HID Keyboard` on the four cb661e boards;
@@ -86,7 +86,7 @@ ESP32-H2/P4 carry no extension rows) live in each board's
 | 68 | `esp32:esp32:esp32p4` | esp32 / ESP32P4 (RISC-V) | 3.3.10 | 46,277,068 | 69 / 14 / 17 | — |
 | 69 | `esp32:esp32:esp32c5` | esp32 / ESP32C5 (RISC-V) | 3.3.10 | 44,011,408 | 72 / 11 / 17 | — |
 | 70 | `esp32:esp32:esp32s31` | esp32 / ESP32S31 (RISC-V) | 4.0.0 | 57,368,213 | 69 / 14 / 17 | — |
-| | | | | | **70 × 100 =** | **7,000 canonical rows** | **570 extension rows (5,580 total packed)** |
+| | | | | | **70 × 100 =** | **7,000 canonical rows** | **570 extension rows (5,582 total packed)** |
 
 ## 2. Cross-board browser firmware matrix — 39/40
 

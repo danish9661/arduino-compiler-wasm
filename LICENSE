@@ -20,7 +20,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This license covers the original glue code, tests, tooling and documentation in
-this repository. Hash-pinned external toolchain artifacts, Arduino cores,
-libraries and prebuilt packs are NOT covered by this license; see
-THIRD_PARTY_NOTICES.md.
+This license covers the original glue code, web UI, SDK, tests, tooling and
+documentation in this repository. External toolchain artifacts, Arduino cores,
+libraries and prebuilt packs keep their own upstream licenses:
+
+- **Original repository code:** MIT (`LICENSE`)
+- **LLVM / Clang / LLD WASM (`clang.wasm`):** Apache-2.0 WITH LLVM Exceptions (`toolchain/LICENSE-LLVM.txt`)
+- **GCC & GNU binutils WASM toolchains:** GPL-3.0-or-later (`LICENSE-GPL-3.0.txt`, corresponding sources on `gcc-wasm-v1`)
+- **Full third-party inventory:** `THIRD_PARTY_NOTICES.md`

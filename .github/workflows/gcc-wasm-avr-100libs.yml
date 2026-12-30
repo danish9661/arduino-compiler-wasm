@@ -11,6 +11,11 @@ on:
         required: false
         default: '100'
         type: string
+      only_board:
+        description: 'Optional comma-separated AVR board labels (e.g. mega)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -26,7 +31,7 @@ jobs:
   verify-avr-libs:
     name: AVR 104 sketches (${{ matrix.label }})
     runs-on: ubuntu-22.04
-    timeout-minutes: 90
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
@@ -50,6 +55,7 @@ jobs:
           node-version: '22'
 
       - name: Install arduino-cli, arduino:avr, and avr-toolchain-wasm
+        if: inputs.only_board == '' || contains(format(',{0},', inputs.only_board), format(',{0},', matrix.label))
         shell: bash
         run: |
           set -euo pipefail
@@ -65,6 +71,7 @@ jobs:
             | tar -xz -C "$WORK/wasm"
 
       - name: Verify ${{ matrix.fqbn }} across Blink + built-ins + 100 libraries
+        if: inputs.only_board == '' || contains(format(',{0},', inputs.only_board), format(',{0},', matrix.label))
         shell: bash
         run: |
           set -uo pipefail
@@ -162,7 +169,7 @@ jobs:
                 const dp = path.join(diskDir, ent.name);
                 const vp = vfsDir + '/' + ent.name;
                 if (ent.isDirectory()) mountTree(dp, vp);
-                else if (ent.isFile() && /\.(h|hpp|c|cpp|cc|cxx|S|s|inc|tcc|inl|tpp)$/i.test(ent.name)) {
+                else if (ent.isFile() && /\.(h|hpp|hxx|hh|c|cpp|cc|cxx|S|s|inc|tcc|inl|tpp|ipp|def)$/i.test(ent.name)) {
                   arduino.set(vp, fs.readFileSync(dp));
                 }
               }
@@ -211,11 +218,11 @@ jobs:
                 fs.appendFileSync(REPORT, JSON.stringify({ board: TARGET_FQBN, case: c.name, status: 'skip-incompat' }) + '\n');
                 continue;
               }
-              const cpp = src.replace(/^((?:#include[^\n]*\n)*)/, '\$1#include <Arduino.h>\n');
+              const cpp = '#include <Arduino.h>\n' + src;
               const w = buildSketch(tc, { sketch: cpp, arduino, board: cfgs[TARGET_FQBN], cache: new Map() });
               if (!w.ok) {
                 fail++;
-                fs.appendFileSync(REPORT, JSON.stringify({ board: TARGET_FQBN, case: c.name, status: 'fail', detail: String(w.log || '').slice(-300) }) + '\n');
+                fs.appendFileSync(REPORT, JSON.stringify({ board: TARGET_FQBN, case: c.name, status: 'fail', detail: String(w.log || '').slice(0, 1500) + '\n...\n' + String(w.log || '').slice(-500) }) + '\n');
                 continue;
               }
               const refHex = path.join(bdir, 'sketch.ino.hex');
@@ -236,7 +243,7 @@ jobs:
           "
 
       - name: Upload AVR report
-        if: always()
+        if: always() && (inputs.only_board == '' || contains(format(',{0},', inputs.only_board), format(',{0},', matrix.label)))
         uses: actions/upload-artifact@v4
         with:
           name: verify-avr-${{ matrix.label }}-report

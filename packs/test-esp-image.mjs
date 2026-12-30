@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Worktree copy of test-esp-image.mjs. Uses the COLLECTED deterministic -g0
 // classic artifacts under eval/m0/esp32/determinism/build/esp32-1 as the
 // reference (the old debug reference/meta in the main lane is stale), and
@@ -11,7 +12,7 @@ import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(new URL('..', import.meta.url).pathname);
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const refDir = resolve(process.argv[2] ?? join(root, 'eval/m0/esp32/determinism/build/esp32-1'));
 const outDir = resolve(process.argv[3] ?? join(root, 'eval/m0/esp32/image'));
 mkdirSync(outDir, { recursive: true });

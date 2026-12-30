@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Build immutable packs for the five libraries bundled with arduino:avr@1.8.8.
 // Headers/sources are copied BYTE-FOR-BYTE from upstream; objects are the real
 // GCC-built objects from a canary compile. No library source is ever edited.
@@ -11,9 +12,9 @@ import {
 } from './pack-format.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const CLI = '/home/danish1075/bin/arduino-cli';
-const GCCH = '/home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7';
-const CORE = '/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8';
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
+const GCCH = `${HOME_DIR}/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7`;
+const CORE = `${HOME_DIR}/.arduino15/packages/arduino/hardware/avr/1.8.8`;
 const OBJCOPY = '/usr/bin/llvm-objcopy';
 const DEFAULT_LIBS = ['EEPROM', 'HID', 'SoftwareSerial', 'SPI', 'Wire'];
 function parseArgs(argv) {

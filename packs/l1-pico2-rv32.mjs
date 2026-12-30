@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Native L1 seam proof for rp2040:rp2040:rpipico2:arch=riscv (no L2, no ready).
 //
 //   node packs/l1-pico2-rv32.mjs
@@ -16,7 +17,7 @@ import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 
 const WORK = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const MAIN = process.env.WASM_MAIN_ROOT || '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = process.env.WASM_MAIN_ROOT || `${HOME_DIR}/Pictures/wasm-compiler`;
 const EVAL = path.join(WORK, 'eval/pico2-rv32');
 const SLUG = 'rp2040-rp2040-rpipico2-arch-riscv';
 const PACK_DIR = fs.readdirSync(path.join(WORK, 'dist/packs/cores/rp2040/6.0.0', SLUG))
@@ -26,8 +27,8 @@ if (!PACK_DIR) throw new Error('no RISC-V core pack found; run build-core-pico2-
 const fmt = await import(path.join(MAIN, 'packs/pack-format.mjs'));
 const { deserializePack } = fmt;
 
-const LLD19 = '/home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld';
-const LLD23 = '/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld';
+const LLD19 = `${HOME_DIR}/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld`;
+const LLD23 = `${HOME_DIR}/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld`;
 const LLVM_SIZE = '/usr/bin/llvm-size';
 const LLVM_READELF = '/usr/bin/llvm-readelf';
 
@@ -149,7 +150,7 @@ function main() {
 
   // BEFORE: link once with the REAL upstream archive (read-only installation,
   // never modified). Its hash must equal the one recorded at pack build time.
-  const upstreamPath = path.join(process.env.HOME || '/home/danish1075',
+  const upstreamPath = path.join(process.env.HOME || `${HOME_DIR}`,
     '.arduino15/packages/rp2040/hardware/rp2040/6.0.0/lib/rp2350-riscv/libpico.a');
   const upstreamBytes = fs.readFileSync(upstreamPath);
   const upstreamSha = fmt.sha256(upstreamBytes);

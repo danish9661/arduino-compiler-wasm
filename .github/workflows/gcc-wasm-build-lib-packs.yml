@@ -1,0 +1,129 @@
+# Build Tier 1 precompiled GCC library object packs:
+#   gcc-libs/<family>/<name>/<version>/<flagsHash>.tar.gz
+# Built once in CI with the matching native GCC version + flags so browsers skip
+# cc1plus.wasm completely and link straight with ld.wasm.
+name: gcc-wasm-build-lib-packs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_DATE_EPOCH: '0'
+  ARDUINO_CLI_VERSION: '1.5.1'
+
+jobs:
+  build-lib-packs:
+    name: Build Tier 1 GCC lib packs (${{ matrix.family }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - family: avr
+            fqbn: arduino:avr:uno
+            core_install: arduino:avr
+            core_url: ''
+            libs: 'EEPROM,SPI,Wire,SoftwareSerial,Servo,LiquidCrystal,SD,Ethernet,ArduinoJson,PubSubClient'
+          - family: renesas
+            fqbn: arduino:renesas_uno:minima
+            core_install: arduino:renesas_uno
+            core_url: ''
+            libs: 'EEPROM,SPI,Wire,SoftwareSerial,Servo,LiquidCrystal,SD,ArduinoJson,PubSubClient'
+          - family: stm32
+            fqbn: STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8
+            core_install: STMicroelectronics:stm32
+            core_url: https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
+            libs: 'EEPROM,SPI,Wire,SoftwareSerial,Servo,LiquidCrystal,SD,ArduinoJson,PubSubClient'
+          - family: rp2040
+            fqbn: rp2040:rp2040:rpipico
+            core_install: rp2040:rp2040
+            core_url: https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+            libs: 'EEPROM,SPI,Wire,LittleFS,SD,Servo,ArduinoJson,PubSubClient'
+          - family: esp32-xtensa
+            fqbn: esp32:esp32:esp32s3
+            core_install: esp32:esp32@3.3.10
+            core_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+            libs: 'EEPROM,SPI,Wire,WiFi,FS,LittleFS,SPIFFS,Preferences,HTTPClient,WebServer,ESP32Servo,ArduinoJson,PubSubClient'
+          - family: esp32-rv32
+            fqbn: esp32:esp32:esp32c3
+            core_install: esp32:esp32@3.3.10
+            core_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+            libs: 'EEPROM,SPI,Wire,WiFi,FS,LittleFS,SPIFFS,Preferences,HTTPClient,WebServer,ESP32Servo,ArduinoJson,PubSubClient'
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install arduino-cli and core
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/.local/bin" sh -s "$ARDUINO_CLI_VERSION"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          if [ -n "${{ matrix.core_url }}" ]; then
+            "$HOME/.local/bin/arduino-cli" config init
+            "$HOME/.local/bin/arduino-cli" config add board_manager.additional_urls "${{ matrix.core_url }}"
+          fi
+          "$HOME/.local/bin/arduino-cli" core update-index
+          "$HOME/.local/bin/arduino-cli" core install "${{ matrix.core_install }}"
+      - name: Compile and archive Tier 1 .o/.a library packs
+        env:
+          FAMILY: ${{ matrix.family }}
+          FQBN: ${{ matrix.fqbn }}
+          LIBS: ${{ matrix.libs }}
+        run: |
+          set -euo pipefail
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          import os from 'node:os';
+          import path from 'node:path';
+          import crypto from 'node:crypto';
+          import { execFileSync } from 'node:child_process';
+
+          const family = process.env.FAMILY;
+          const fqbn = process.env.FQBN;
+          const libs = process.env.LIBS.split(',').map((s) => s.trim()).filter(Boolean);
+          const flagsHash = crypto.createHash('sha256').update(fqbn).digest('hex').slice(0, 12);
+          const outRoot = path.resolve('gcc-libs', family);
+          fs.mkdirSync(outRoot, { recursive: true });
+          const manifest = [];
+          const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tier1-'));
+
+          for (const lib of libs) {
+            try {
+              execFileSync('arduino-cli', ['lib', 'install', lib], { stdio: 'pipe', timeout: 120000 });
+            } catch {}
+            const sketchDir = path.join(tmp, lib.replace(/[^a-z0-9]/gi, '_'));
+            const buildDir = path.join(sketchDir, 'build');
+            fs.mkdirSync(buildDir, { recursive: true });
+            const ino = path.join(sketchDir, `${path.basename(sketchDir)}.ino`);
+            fs.writeFileSync(ino, `#include <Arduino.h>\n#include <${lib}.h>\nvoid setup(){}\nvoid loop(){}\n`);
+            try {
+              execFileSync('arduino-cli', ['compile', '--fqbn', fqbn, '--build-path', buildDir, ino], { stdio: 'pipe', timeout: 180000 });
+              const libOutDir = path.join(buildDir, 'libraries');
+              if (!fs.existsSync(libOutDir)) continue;
+              const safeName = lib.replace(/[^a-zA-Z0-9._-]/g, '_');
+              const destDir = path.join(outRoot, safeName, 'default');
+              fs.mkdirSync(destDir, { recursive: true });
+              const tarPath = path.join(destDir, `${flagsHash}.tar.gz`);
+              execFileSync('tar', ['-czf', tarPath, '-C', libOutDir, '.'], { stdio: 'pipe' });
+              const buf = fs.readFileSync(tarPath);
+              const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
+              manifest.push({ family, name: lib, flagsHash, path: `gcc-libs/${family}/${safeName}/default/${flagsHash}.tar.gz`, bytes: buf.length, sha256 });
+              console.log(`PACKED ${lib} (${buf.length} B)`);
+            } catch (e) {
+              console.log(`SKIP ${lib}: ${String(e.stderr || e.message).split('\n')[0]}`);
+            }
+          }
+          fs.writeFileSync(path.join(outRoot, 'manifest.json'), JSON.stringify({ family, fqbn, flagsHash, count: manifest.length, packs: manifest }, null, 2) + '\n');
+          console.log(`Tier 1 ${family}: ${manifest.length}/${libs.length} library packs built`);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcc-libs-${{ matrix.family }}
+          path: gcc-libs/${{ matrix.family }}/

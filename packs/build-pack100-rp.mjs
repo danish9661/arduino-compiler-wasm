@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // pack100-rp: build REAL library packs for the four RP2040 FQBNs.
 //
 // Rules (no exceptions):
@@ -22,11 +23,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const WT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const CLI = '/home/danish1075/bin/arduino-cli';
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
 const OBJCOPY = '/usr/bin/llvm-objcopy';
-const READELF = '/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-readelf';
+const READELF = `${HOME_DIR}/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-readelf`;
 const CONFIG_DIR = path.join(WT, 'scratch/cli');
 // Main-repo adaptation: the old worktree scratch/cli data dir is empty here
 // (no rp2040 platform), so use a config file that points at the real data
@@ -37,7 +38,7 @@ fs.mkdirSync(path.dirname(CONFIG_FILE), { recursive: true });
 if (!fs.existsSync(CONFIG_FILE)) {
   fs.writeFileSync(CONFIG_FILE, [
     `directories:`,
-    `  data: /home/danish1075/.arduino15`,
+    `  data: ${HOME_DIR}/.arduino15`,
     `  user: ${path.join(WT, 'scratch/user')}`,
     ``,
   ].join('\n'));
@@ -179,7 +180,7 @@ if (fs.existsSync(SOURCES_FILE)) {
     // config-dir setup and are invisible to the config-file setup above.)
     const usable = v?.dir && fs.existsSync(v.dir) && (
       v.dir.startsWith(path.join(WT, 'scratch/user') + path.sep) ||
-      v.dir.startsWith('/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/'));
+      v.dir.startsWith(`${HOME_DIR}/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/`));
     if (usable) sourceCache.set(k, v);
   }
 }
@@ -246,7 +247,7 @@ async function resolveSource(row, requested = null) {
   // Core-bundled libraries (SPI, Wire, EEPROM, Servo, …) may not exist as a
   // Library Manager release at that exact version. Use the verbatim installed
   // rp2040 core copy instead — no invented source, version read from its props.
-  const coreDir = `/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/${name}`;
+  const coreDir = `${HOME_DIR}/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries/${name}`;
   if (installFailed && fs.existsSync(path.join(coreDir, 'library.properties'))) {
     const p = props(path.join(coreDir, 'library.properties'));
     const key = `core:${coreDir}`;

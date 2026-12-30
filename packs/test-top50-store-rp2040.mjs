@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Validation for the rp2040 top-50 library store.
 // Checks the exact 50-name ranking, honest status derivation, and that every
 // `packed` row's sha256/bytes match a REAL, offline-verified pack on disk.
@@ -13,7 +14,7 @@ import { loadTop50, top50Rows, list, verify, STATUS, DEFAULT_STORE, resolveTop50
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Evidence was COLLECTED into the main lane; resolve it there by default.
-const MAIN_ROOT = process.env.RP2040_MAIN_ROOT || '/home/danish1075/Pictures/wasm-compiler';
+const MAIN_ROOT = process.env.RP2040_MAIN_ROOT || `${HOME_DIR}/Pictures/wasm-compiler`;
 function takeArg(name) {
   const argv = process.argv.slice(2);
   const i = argv.indexOf(name);

@@ -145,3 +145,21 @@ test('ide-api: exposes help, file CRUD, and build logging', async () => {
   assert.equal(out.ok, true);
   assert.ok(ide.getLogs().some((l) => l.message.includes('build() ok')));
 });
+
+test('compiler-backend: AVR GCC-WASM uses pinned CF Worker archive and Clang worker refuses non-clang', async () => {
+  const fs = await import('node:fs');
+  const html = fs.readFileSync(new URL('../web/index.html', import.meta.url), 'utf8');
+  const ui = fs.readFileSync(new URL('../web/full-ui.js', import.meta.url), 'utf8');
+  const tc = fs.readFileSync(new URL('../web/gcc-toolchain.js', import.meta.url), 'utf8');
+  const worker = fs.readFileSync(new URL('../web/full-worker.js', import.meta.url), 'utf8');
+
+  assert.match(html, /id="compiler-backend-toggle"/);
+  assert.match(html, /GCC-WASM \(AVR\)/);
+  assert.doesNotMatch(ui, /56\/70/);
+  assert.match(ui, /\/toolchain\/gcc-avr\/status\.json/);
+  assert.match(tc, /arduino-wasm-proxy\.muhd-danish9661\.workers\.dev/);
+  assert.match(tc, /f8112d1843977ec06b4e5eb59762cd61d703a3036a11684386e75afcbda4961a/);
+  assert.match(worker, /E_BACKEND_UNAVAILABLE: GCC-WASM is not wired into the browser yet/);
+  assert.match(worker, /compilerBackend:\s*'clang'/);
+});
+

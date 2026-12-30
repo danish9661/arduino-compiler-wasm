@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto';
 import {
   deserializePack, verifyPackFile, OmittedPackFileError,
   assertAvailableHeader, assertAvailableObject, assertAvailableArchiveMember,
-} from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
+} from './pack-format.mjs';
 import { pruneEsp32Pack, proveEsp32Pack } from './prune-esp32.mjs';
 
 const root = path.resolve(new URL('..', import.meta.url).pathname);

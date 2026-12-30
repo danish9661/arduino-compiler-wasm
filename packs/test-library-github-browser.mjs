@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // REAL browser test (Playwright + /usr/bin/google-chrome). The local server is
 // TEST-ONLY static file serving: no runtime compile server, no auth, no proxy.
 import fs from 'node:fs';
@@ -9,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WORKTREE = path.resolve(HERE, '..');
 const REPORT = path.join(HERE, 'github-tier-browser-report.json');
-const { chromium } = await import(pathToFileURL('/home/danish1075/Pictures/wasm-worktrees/web/node_modules/playwright-core/index.mjs').href);
+const { chromium } = await import(pathToFileURL(`${HOME_DIR}/Pictures/wasm-worktrees/web/node_modules/playwright-core/index.mjs`).href);
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8',
   '.mjs': 'application/javascript; charset=utf-8', '.ts': 'application/javascript; charset=utf-8',

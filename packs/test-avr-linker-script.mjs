@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // B2 proof: a pack-local transformed avr5.xn is accepted by lld 22.1.2 AND 23.1.1,
 // while the upstream script is untouched. Links the real wide canary, not a toy.
 import fs from 'node:fs';
@@ -12,10 +13,10 @@ import {
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const BUILD = path.join(ROOT, 'eval/m0/avr/build');
-const GCCH = '/home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7';
+const GCCH = `${HOME_DIR}/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7`;
 const UPSTREAM = path.join(GCCH, 'avr/lib/ldscripts/avr5.xn');
-const LLD22 = '/home/danish1075/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld';
-const LLD23 = '/home/danish1075/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld';
+const LLD22 = `${HOME_DIR}/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld`;
+const LLD23 = `${HOME_DIR}/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld`;
 const OBJCOPY = '/usr/bin/llvm-objcopy';
 const AVR_SIZE = path.join(GCCH, 'bin/avr-size');
 const EXPECTED_TRANSFORMED = 'e01cb19c461f5969caee3dcf3cf69417731e92c09eacdaa0ed29f2311e7cd422';

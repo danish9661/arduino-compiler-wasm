@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Rebuild the STM32 EEPROM library pack for F1 and F411 so the real GCC object
 // that defines eeprom_write_byte / eeprom_read_byte is plan-declared and the
 // browser linker actually consumes it (plan §5.3 / web/full-worker.js).
@@ -17,7 +18,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));

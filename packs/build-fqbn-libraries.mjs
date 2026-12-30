@@ -1,3 +1,4 @@
+import { HOME_DIR } from './paths.mjs';
 // Derive per-FQBN library manifests from REAL artifacts in read-only main.
 // This script never writes to main; it only reads there and writes into this worktree.
 // No pack is invented: every `packed` row is copied from a verified family manifest
@@ -8,7 +9,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const OUT = path.resolve(import.meta.dirname, '..');
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const sha256File = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');

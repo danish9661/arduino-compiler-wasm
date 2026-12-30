@@ -30,10 +30,12 @@ function parseArgs(argv) {
     else if (k === '--prefix') args.prefix = argv[++i];
     else if (k === '--wasm-prefix') args.wasmPrefix = argv[++i];
     else if (k === '--strip-dynconfig') args.stripDynconfig = true;
+    else if (k === '--gno-loc-views') args.gnoLocViews = true;
     else if (k === '--fqbn') args.fqbn = argv[++i];
     else if (k === '--cli') args.cli = argv[++i];
     else if (k === '--ext') args.ext = argv[++i];
     else if (k === '--work') args.work = argv[++i];
+    else if (k === '--export-browser-plan') args.exportBrowserPlan = argv[++i];
     else if (k === '--include') args.includes.push(...argv[++i].split(',').map((s) => s.trim()).filter(Boolean));
     else throw new Error(`Unknown arg: ${k}`);
   }
@@ -429,7 +431,51 @@ fs.writeFileSync(${JSON.stringify(cCaptureFile)}, expand(process.argv.slice(2)).
       }
     }
   }
+  // Transitive closure for quoted relative includes containing `..` (e.g. Renesas FATFilesystem
+  // `../BlockDevices/BlockDevice.h` and ESP32 BLE `../../../../controller/<chip>/esp_bt_cfg.h`).
+  {
+    const relIncRe = /^\s*#\s*include\s*"([^"]*\.\.[^"]*)"/gm;
+    const scannedFiles = new Set();
+    const queue = [...cc1Files.keys()];
+    let extraDirs = 0;
+    while (queue.length > 0) {
+      const vp = queue.pop();
+      if (scannedFiles.has(vp)) continue;
+      scannedFiles.add(vp);
+      if (!/\.(h|hpp|hxx|hh|inc|tcc|tpp|ipp|inl|c|cpp|cc|cxx)$/i.test(vp)) continue;
+      const buf = cc1Files.get(vp);
+      if (!buf || buf.length > 2 * 1024 * 1024) continue;
+      const text = Buffer.from(buf).toString('utf8');
+      let m;
+      relIncRe.lastIndex = 0;
+      while ((m = relIncRe.exec(text)) !== null) {
+        const target = path.resolve(path.posix.dirname(vp), m[1]);
+        if (cc1Files.has(target)) continue;
+        if (!fs.existsSync(target)) continue;
+        let st;
+        try { st = fs.statSync(target); } catch { continue; }
+        if (!st.isFile()) continue;
+        const targetDir = path.dirname(target);
+        if (!mountedDirs.has(targetDir) && extraDirs < 200) {
+          mountedDirs.add(targetDir);
+          extraDirs++;
+          const beforeSize = cc1Files.size;
+          addDirHeaders(cc1Files, targetDir, targetDir);
+          if (cc1Files.size > beforeSize) {
+            for (const f of cc1Files.keys()) {
+              if (!scannedFiles.has(f) && f.startsWith(`${targetDir}/`)) queue.push(f);
+            }
+          }
+        }
+        if (!cc1Files.has(target)) {
+          cc1Files.set(target, fs.readFileSync(target));
+          queue.push(target);
+        }
+      }
+    }
+  }
   if (!preserveDebug) cc1Argv.push('-g0');
+  else if (args.gnoLocViews) cc1Argv.push('-gno-variable-location-views');
 
   // Load WASM tools (objcopy is only needed for non-esptool families).
   const wasmPrefix = args.wasmPrefix || args.prefix;
@@ -457,6 +503,17 @@ fs.writeFileSync(${JSON.stringify(cCaptureFile)}, expand(process.argv.slice(2)).
       sketchAsm = Buffer.from(patched === asmText ? `\t.attribute stack_align, 16\n${asmText}` : patched, 'utf8');
     }
   }
+  // Match native Renesas arm-none-eabi-gcc 7.2 COMDAT BSS groups when cc1plus.wasm emits legacy .gnu.linkonce.b.*.
+  if (args.fqbn.startsWith('arduino:renesas_uno:') && sketchAsm) {
+    const asmText = Buffer.from(sketchAsm).toString('utf8');
+    if (asmText.includes('.gnu.linkonce.b.')) {
+      const patched = asmText.replace(
+        /(\.section\s+)\.gnu\.linkonce\.b\.([^\s,"]+),"aw",([@%]nobits)/g,
+        '$1.bss.$2,"awG",$3,$2,comdat',
+      );
+      if (patched !== asmText) sketchAsm = Buffer.from(patched, 'utf8');
+    }
+  }
   const asRaw = expandAtFiles(splitShellLine(asLine).slice(1));
   const asArgv = [];
   for (let i = 0; i < asRaw.length; i++) {
@@ -480,7 +537,16 @@ fs.writeFileSync(${JSON.stringify(cCaptureFile)}, expand(process.argv.slice(2)).
     debugCwd,
   );
   if (aRes.status !== 0 || !aRes.outputs.get('/out/sketch.o')) {
-    throw new Error(`as.wasm failed (${aRes.status}) argv=${JSON.stringify(asArgv)}:\n${aRes.stderr.slice(-2000)}`);
+    let asmCtx = '';
+    const lm = /\/out\/sketch\.s:(\d+):/.exec(aRes.stderr || '');
+    if (lm && sketchAsm) {
+      const ln = Number(lm[1]);
+      const allLines = Buffer.from(sketchAsm).toString('utf8').split('\n');
+      const start = Math.max(0, ln - 6);
+      const end = Math.min(allLines.length, ln + 5);
+      asmCtx = '\n--- sketch.s context ---\n' + allLines.slice(start, end).map((l, idx) => `${start + idx + 1}: ${l}`).join('\n');
+    }
+    throw new Error(`as.wasm failed (${aRes.status}) argv=${JSON.stringify(asArgv)}:\n${aRes.stderr.slice(-1200)}${asmCtx}`);
   }
 
   // Step 3: link with ld.wasm using exact collect2 argv (stripping -plugin* flags).
@@ -628,7 +694,13 @@ fs.writeFileSync(${JSON.stringify(captureFile)}, expand(process.argv.slice(2)).j
 
   const ldRes = await runTool(ldTool, ldArgv, ldFiles, ['/out/sketch.elf']);
   if (ldRes.status !== 0 || !ldRes.outputs.get('/out/sketch.elf')) {
-    throw new Error(`ld.wasm failed (${ldRes.status}):\n${ldRes.stderr.slice(-2000)}`);
+    let extra = '';
+    if ((ldRes.stderr || '').includes('flex scanner failed')) {
+      const scripts = ldArgv.filter((t, i) => t === '-T' || t.startsWith('-T') || t.startsWith('--script=') || t.startsWith('--default-script=') || ldArgv[i - 1] === '-T');
+      const info = scripts.map((s) => `${s}:${ldFiles.has(s) ? ldFiles.get(s).length + 'B' : 'MISSING'}`);
+      extra = `\n[flex-diag] scripts=${JSON.stringify(info)} mounted=${ldFiles.size} ldArgvHead=${JSON.stringify(ldArgv.slice(0, 20))}`;
+    }
+    throw new Error(`ld.wasm failed (${ldRes.status}):\n${ldRes.stderr.slice(-2000)}${extra}`);
   }
 
   // Step 4: package ELF -> .bin / .hex using either esptool elf2image (ESP32) or objcopy.wasm.
@@ -807,8 +879,126 @@ fs.writeFileSync(${JSON.stringify(captureFile)}, expand(process.argv.slice(2)).j
     }
     out.stageDiag = diag;
   }
+  if (args.exportBrowserPlan) {
+    const outDir = path.resolve(args.exportBrowserPlan);
+    fs.mkdirSync(outDir, { recursive: true });
+    // Collect unique mounted files across cc1plus + ld, normalized to portable /vfs/... paths.
+    const pathMap = new Map();
+    const sysrootFiles = new Map();
+    const toVfs = (absPath) => {
+      if (typeof absPath !== 'string' || !absPath.startsWith('/')) return absPath;
+      if (absPath.startsWith('/out/')) return absPath;
+      if (pathMap.has(absPath)) return pathMap.get(absPath);
+      const norm = absPath.replace(/^\/+/, '');
+      const vfs = `/vfs/${norm}`;
+      pathMap.set(absPath, vfs);
+      return vfs;
+    };
+    const makeTarHeader = (name, size, typeFlag) => {
+      const hdr = Buffer.alloc(512, 0);
+      Buffer.from(name.slice(0, 100), 'utf8').copy(hdr, 0);
+      writeOct(hdr, 100, 8, 0o644);
+      writeOct(hdr, 108, 8, 0);
+      writeOct(hdr, 116, 8, 0);
+      writeOct(hdr, 124, 12, size);
+      writeOct(hdr, 136, 12, 0);
+      hdr.fill(0x20, 148, 156);
+      hdr[156] = typeFlag;
+      hdr.write('ustar\0', 257, 6, 'ascii');
+      hdr.write('00', 263, 2, 'ascii');
+      let sum = 0;
+      for (let i = 0; i < 512; i++) sum += hdr[i];
+      writeOct(hdr, 148, 8, sum);
+      return hdr;
+    };
+    const rewriteArgv = (argv, isCc1 = false) => argv
+      .filter((tok, idx) => !(idx === 0 && tok === './this.program'))
+      .map((tok) => {
+      if (tok.startsWith('/out/')) return tok;
+      if (isCc1 && (tok === sketchCppPath || tok.endsWith('/sketch.ino.cpp'))) return '/out/sketch.cpp';
+      if (tok.startsWith('/')) return toVfs(tok);
+      for (const flag of ['-I', '-L', '-T']) {
+        if (tok.startsWith(flag + '/')) return flag + toVfs(tok.slice(flag.length));
+      }
+      const eq = tok.indexOf('=/');
+      if (eq > 0 && tok.startsWith('--')) return tok.slice(0, eq + 1) + toVfs(tok.slice(eq + 1));
+      return tok;
+    });
+    for (const [k, v] of cc1Files) {
+      if (k.startsWith('/out/') || k === sketchCppPath || k.endsWith('/sketch.ino.cpp')) continue;
+      const vfs = toVfs(k);
+      if (!sysrootFiles.has(vfs)) sysrootFiles.set(vfs, v instanceof Uint8Array ? v : Buffer.from(v));
+    }
+    for (const [k, v] of ldFiles) {
+      if (k.startsWith('/out/')) continue;
+      const vfs = toVfs(k);
+      if (!sysrootFiles.has(vfs)) sysrootFiles.set(vfs, v instanceof Uint8Array ? v : Buffer.from(v));
+    }
+    // Write portable ustar archive (matching web/gcc-toolchain.js parseTar()).
+    const tarChunks = [];
+    const writeOct = (buf, off, len, val) => {
+      const s = val.toString(8).padStart(len - 1, '0') + '\0';
+      buf.write(s.slice(-len), off, len, 'ascii');
+    };
+    for (const [vfsPath, data] of sysrootFiles) {
+      const rel = vfsPath.replace(/^\/+/, '');
+      const nameBytes = Buffer.from(rel, 'utf8');
+      if (nameBytes.length <= 100) {
+        tarChunks.push(makeTarHeader(rel, data.length, 48));
+      } else {
+        // GNU tar LongLink ('L') header supports arbitrary path lengths (e.g. STM32 multilib bits/c++config.h).
+        const longNameBuf = Buffer.concat([nameBytes, Buffer.from([0])]);
+        tarChunks.push(makeTarHeader('././@LongLink', longNameBuf.length, 76), longNameBuf);
+        const lpad = (512 - (longNameBuf.length % 512)) % 512;
+        if (lpad) tarChunks.push(Buffer.alloc(lpad, 0));
+        tarChunks.push(makeTarHeader(rel.slice(-99), data.length, 48));
+      }
+      tarChunks.push(data);
+      const pad = (512 - (data.length % 512)) % 512;
+      if (pad) tarChunks.push(Buffer.alloc(pad, 0));
+    }
+    tarChunks.push(Buffer.alloc(1024, 0));
+    const tarBuf = Buffer.concat(tarChunks);
+    const { createHash } = await import('node:crypto');
+    const tarSha = createHash('sha256').update(tarBuf).digest('hex');
+    const tarPath = path.join(outDir, 'sysroot.tar');
+    fs.writeFileSync(tarPath, tarBuf);
+    const ocArgvExport = esptoolLine
+      ? null
+      : (objcopyLine
+        ? splitShellLine(objcopyLine).slice(1).map((t) => {
+          if (t.endsWith('.elf')) return '/out/sketch.elf';
+          if (t.endsWith(`.${args.ext}`)) return `/out/sketch.${args.ext}`;
+          return t;
+        })
+        : ['-O', args.ext === 'hex' ? 'ihex' : 'binary', '/out/sketch.elf', `/out/sketch.${args.ext}`]);
+    const plan = {
+      schema: 1,
+      fqbn: args.fqbn,
+      prefix: args.prefix,
+      wasmPrefix: args.wasmPrefix || args.prefix,
+      ext: args.ext,
+      cc1Argv: rewriteArgv(cc1Argv, true),
+      asArgv: rewriteArgv(asArgv),
+      ldArgv: rewriteArgv(ldArgv),
+      ocArgv: ocArgvExport,
+      needsEsptool: Boolean(esptoolLine),
+      sysroot: {
+        file: 'sysroot.tar',
+        bytes: tarBuf.length,
+        sha256: tarSha,
+        fileCount: sysrootFiles.size,
+      },
+      referenceMatch: Boolean(verdict.match),
+      referenceSha256: verdict.referenceSha256 || createHash('sha256').update(fs.readFileSync(refPath)).digest('hex'),
+      sketchSource: fs.existsSync(sketchCppPath) ? fs.readFileSync(sketchCppPath, 'utf8') : sketchSrc,
+    };
+    fs.writeFileSync(path.join(outDir, 'plan.json'), JSON.stringify(plan, null, 2) + '\n');
+    console.log(`[export-browser-plan] wrote ${outDir}/plan.json + sysroot.tar (${sysrootFiles.size} files, ${tarBuf.length} B, sha256=${tarSha.slice(0, 12)})`);
+  }
+
   console.log(JSON.stringify(out));
-  if (!verdict.match) process.exitCode = 1;
+  if (!verdict.match && !args.exportBrowserPlan) process.exitCode = 1;
 }
 
 main().catch((err) => {

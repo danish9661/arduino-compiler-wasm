@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // pack100-avr integrity test (NO network, NO fabrication, NO upstream edits).
 //
 // Checks, for each of the four AVR FQBN manifests:
@@ -19,9 +20,9 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { verifyPackBuffer, deserializePack, sha256 } from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
+import { verifyPackBuffer, deserializePack, sha256 } from './pack-format.mjs';
 
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const WT = MAIN;
 const SLUGS = [
   'arduino-avr-uno',

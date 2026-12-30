@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Official arduino-pico core-bundled wireless and HID extension libraries:
 //   - WiFi (6.0.0, WiFi.h) on Pico W & Pico 2W
 //   - BLE (6.0.0, BLE.h) on Pico W & Pico 2W
@@ -22,7 +23,7 @@ import {
 } from './pack-format.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const HOME = process.env.HOME ?? '/home/danish1075';
+const HOME = process.env.HOME ?? `${HOME_DIR}`;
 const CLI = path.join(HOME, 'bin/arduino-cli');
 const CORE_ROOT = path.join(HOME, '.arduino15/packages/rp2040/hardware/rp2040/6.0.0');
 const ARM_OBJCOPY = path.join(HOME, '.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-objcopy');

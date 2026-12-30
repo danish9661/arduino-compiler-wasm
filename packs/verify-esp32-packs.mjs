@@ -7,7 +7,7 @@
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
-import { verifyPackFile } from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
+import { verifyPackFile } from './pack-format.mjs';
 
 const argv = process.argv.slice(2);
 const root = resolve(argv[0] ?? 'dist/packs');

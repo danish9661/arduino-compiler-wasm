@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Validation for the top-100 evaluation manifests (data/top-100-libraries*.json).
 // Checks the 100-name contract, verbatim preservation of the supplied top 50,
 // honest status/reason rules, and recomputes sha256+bytes for EVERY packed row
@@ -8,7 +9,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 
 const WORK = path.resolve(import.meta.dirname, '..');
-const MAIN = process.env.WASM_MAIN_ROOT || '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = process.env.WASM_MAIN_ROOT || `${HOME_DIR}/Pictures/wasm-compiler`;
 const FAMILIES = ['avr', 'rp2040', 'stm32', 'esp32'];
 const STATUSES = ['packed', 'installable-not-packed', 'not-applicable-to-family'];
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');

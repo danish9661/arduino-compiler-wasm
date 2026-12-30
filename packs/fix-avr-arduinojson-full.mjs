@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // ArduinoJson AVR pack repair (full): the pack lacked nested
 // `include/ArduinoJson/**` subdirectories (Array/, detail/, etc.), so
 // ArduinoJson.hpp's real includes such as "ArduinoJson/Array/JsonArray.hpp"
@@ -11,7 +12,7 @@ import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 import { deserializePack, serializePack, verifyPackBuffer, planBytes, sha256 } from './pack-format.mjs';
 const PACK = 'eval/pack100/packs/arduino-avr-uno/ArduinoJson@7.4.3@avr@c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03/pack.tar.br';
-const ZIP = '/home/danish1075/.arduino15/staging/libraries/ArduinoJson-7.4.3.zip';
+const ZIP = `${HOME_DIR}/.arduino15/staging/libraries/ArduinoJson-7.4.3.zip`;
 const f = deserializePack(fs.readFileSync(PACK));
 // Minimal ZIP reader (stored entries only, which Arduino library ZIPs use).
 const z = fs.readFileSync(ZIP);

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // pack100-renesas: build REAL library packs for the two Uno R4 FQBNs (clone of pack100-rp).
 //
 // Rules (no exceptions):
@@ -22,11 +23,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const WT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const CLI = '/home/danish1075/bin/arduino-cli';
-const OBJCOPY = '/home/danish1075/.arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-objcopy';
-const READELF = '/home/danish1075/.arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-readelf';
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
+const OBJCOPY = `${HOME_DIR}/.arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-objcopy`;
+const READELF = `${HOME_DIR}/.arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-readelf`;
 const CONFIG_DIR = path.join(WT, 'scratch/cli');
 // Main-repo adaptation: the old worktree scratch/cli data dir is empty here
 // (no rp2040 platform), so use a config file that points at the real data
@@ -37,7 +38,7 @@ fs.mkdirSync(path.dirname(CONFIG_FILE), { recursive: true });
 if (!fs.existsSync(CONFIG_FILE)) {
   fs.writeFileSync(CONFIG_FILE, [
     `directories:`,
-    `  data: /home/danish1075/.arduino15`,
+    `  data: ${HOME_DIR}/.arduino15`,
     `  user: ${path.join(WT, 'scratch/user')}`,
     ``,
   ].join('\n'));
@@ -176,7 +177,7 @@ if (fs.existsSync(SOURCES_FILE)) {
     // config-dir setup and are invisible to the config-file setup above.)
     const usable = v?.dir && fs.existsSync(v.dir) && (
       v.dir.startsWith(path.join(WT, 'scratch/user') + path.sep) ||
-      v.dir.startsWith('/home/danish1075/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/libraries/'));
+      v.dir.startsWith(`${HOME_DIR}/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/libraries/`));
     if (usable) sourceCache.set(k, v);
   }
 }
@@ -211,7 +212,7 @@ async function resolveSource(row, requested = null) {
   // Core-bundled libraries (EEPROM, HID, SoftwareSerial, SPI, Wire, ...) have
   // no standalone Library Manager release pin. Use the verbatim copy shipped
   // with the installed renesas_uno core; no source is invented or patched.
-  const renesasCoreDir = `/home/danish1075/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/libraries/${name}`;
+  const renesasCoreDir = `${HOME_DIR}/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/libraries/${name}`;
   if (!version && fs.existsSync(renesasCoreDir) && fs.statSync(renesasCoreDir).isDirectory()) {
     // Core-bundled legacy-format libraries (HID, SPI, Wire) ship without
     // library.properties; their source is still the unmodified core copy.
@@ -262,7 +263,7 @@ async function resolveSource(row, requested = null) {
   // Core-bundled libraries (SPI, Wire, EEPROM, Servo, …) may not exist as a
   // Library Manager release at that exact version. Use the verbatim installed
   // rp2040 core copy instead — no invented source, version read from its props.
-  const coreDir = `/home/danish1075/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/libraries/${name}`;
+  const coreDir = `${HOME_DIR}/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/libraries/${name}`;
   if (installFailed && fs.existsSync(path.join(coreDir, 'library.properties'))) {
     const p = props(path.join(coreDir, 'library.properties'));
     const key = `core:${coreDir}`;

@@ -12,7 +12,7 @@ This repository keeps **one canonical copy** of every file (no duplicate build f
 | Engine API (`createEngine`, boards, catalog, policy) + `.d.ts` | `src/engine/` | Yes | Entry points defined in `package.json` `exports` |
 | Board registry & core library policy | `data/fqbns.json`, `data/core-libraries.json` | Yes | 70 FQBNs |
 | Per-board library manifests (100 canonical + extensions) | `data/fqbns/<slug>/libraries.json` | Yes | 7,000 canonical rows + 570 extension rows |
-| Unified library catalog | `libraries/index.json` | Yes | 5,342 packed entries |
+| Unified library catalog | `libraries/index.json` | Yes | 5,582 packed entries |
 | WebAssembly compiler + Clang resource headers | `toolchain/clang-v3/clang.wasm`, `toolchain/clang-v3/include.tgz` | **No** (too large; fetched at runtime) | Served from GitHub Pages mirror or your CDN; licenses in `toolchain/` |
 | Precompiled core packs | `dist/packs/` | **No** (fetched at runtime) | Brotli `.tar.br` (or `.tar.gz` on GitHub Pages) |
 | Precompiled library & extension packs | `dist/packs/libs/` | **No** (fetched at runtime) | Hash-pinned `pack.tar.br` archives (`meta.json`, `plan.json`, `include/**`, `obj/**`) |

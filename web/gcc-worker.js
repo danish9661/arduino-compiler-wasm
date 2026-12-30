@@ -1,0 +1,264 @@
+// Dedicated Web Worker for in-browser AVR GCC-WASM compilation.
+// Never falls back silently to Clang: errors are returned with GCC's own stderr.
+
+import {
+  loadAvrGccToolchain,
+  loadGccToolchainArchive,
+  unpackSysrootArchive,
+  buildNonAvrGccSketch,
+  AVR_GCC_BOARDS,
+  isAvrGccSupported,
+} from './gcc-toolchain.js';
+import { resolveGccLibraries } from './gcc-resolver.js';
+import { gccLibCacheKey, getCachedGccLib } from './gcc-lib-cache.js';
+import { normalizeBackendResult } from './backends/interface.js';
+import { parseELF, uf2Image } from './elf-package.js';
+import { makeEspImage, mergeEspImage } from './esp32-image.js';
+import { buildLittleFsImage } from './littlefs-writer.js';
+
+function isBareMetalSource(src) {
+  return /\b(?:int|void)\s+(?:main|app_main)\s*\(/.test(src)
+    && !/\bvoid\s+setup\s*\(/.test(src);
+}
+
+function combineTabsWithSource(source, tabs = []) {
+  if (!Array.isArray(tabs) || tabs.length === 0) return String(source ?? '');
+  const parts = [];
+  for (const t of tabs) {
+    if (!t?.source || !/\.(h|hpp|c|cpp)$/i.test(t.name || '')) continue;
+    parts.push(`// --- ${t.name} ---\n${t.source}`);
+  }
+  return parts.length ? `${parts.join('\n\n')}\n\n${String(source ?? '')}` : String(source ?? '');
+}
+
+const enc = new TextEncoder();
+
+async function sha256Hex(bytes) {
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function progress(id, step, message, pct) {
+  self.postMessage({ type: 'progress', id, step, message, pct });
+}
+
+self.addEventListener('message', async (ev) => {
+  const msg = ev.data || {};
+  if (msg.type !== 'build-gcc') return;
+  const {
+    id, fqbn, source, baseUrl = null, archiveUrl = null, sha256: expectedSha = undefined,
+    libraries = [], preferredNames = [], flagsHash = 'default',
+    toolchainKey = null, plan = null, sysrootBytes = null, sysrootUrl = null, sysrootGzip = true,
+    tabs = [], dataFiles = [], esp32Blobs = null,
+  } = msg;
+  const t0 = performance.now();
+  const combinedSource = combineTabsWithSource(source, tabs);
+  const bareMetal = isBareMetalSource(combinedSource);
+
+  // Non-AVR full browser linking path (uses exported plan.json + sysroot.tar[.gz]).
+  if (!isAvrGccSupported(fqbn) && plan && toolchainKey && (sysrootBytes || sysrootUrl)) {
+    try {
+      progress(id, 'load', `Loading ${toolchainKey} GCC-WASM toolchain…`, 10);
+      const tc = await loadGccToolchainArchive(toolchainKey, {}, (step, text, pct) => progress(id, step, text, pct));
+      let rawSysroot = sysrootBytes ? new Uint8Array(sysrootBytes) : null;
+      if (!rawSysroot && sysrootUrl) {
+        progress(id, 'sysroot', `Downloading ${fqbn} sysroot archive…`, 18);
+        const r = await fetch(sysrootUrl);
+        if (!r.ok) throw new Error(`HTTP ${r.status} fetching sysroot ${sysrootUrl}`);
+        rawSysroot = new Uint8Array(await r.arrayBuffer());
+      }
+      const sysrootFiles = await unpackSysrootArchive(rawSysroot, {
+        gzip: sysrootGzip,
+        expectedSha256: plan.sysroot?.sha256 || null,
+      });
+      rawSysroot = null; // Free compressed archive buffer before MEMFS compilation.
+      const built = await buildNonAvrGccSketch(
+        tc, plan, sysrootFiles, combinedSource,
+        (step, text, pct) => progress(id, step, text, pct),
+      );
+      sysrootFiles.clear(); // Free unpacked sysroot buffers immediately after linking.
+      if (!built.ok) {
+        const log = String(built.stderr || built.stdout || `${built.step} failed`);
+        self.postMessage(normalizeBackendResult({
+          id, ok: false, compilerBackend: 'gcc', compilerVersion: toolchainKey, fqbn,
+          error: { step: built.step, message: log, stderr: log },
+          totalMs: Math.round(performance.now() - t0),
+        }));
+        return;
+      }
+
+      // Build companion outputs (.elf, .uf2 for RP2040/RP2350, merged.bin + LittleFS for ESP32).
+      const outputs = [];
+      const transferList = [];
+      const pushOut = (name, u8) => {
+        const ab = u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
+        outputs.push({ name, bytes: ab, size: u8.length });
+        transferList.push(ab);
+      };
+      if (built.elf) pushOut('sketch.ino.elf', built.elf);
+      if (built.bin) pushOut(`sketch.ino.${built.ext}`, built.bin);
+
+      let uf2Bytes = null;
+      if (built.elf && String(fqbn).startsWith('rp2040:')) {
+        try {
+          const parsedElf = parseELF(built.elf);
+          const isRiscv = String(fqbn).includes('arch=riscv');
+          uf2Bytes = uf2Image(parsedElf, {
+            familyId: isRiscv ? 0xe48bff5a : 0xe48bff56,
+            flashBase: 0x10000000,
+          });
+          if (uf2Bytes) pushOut('sketch.ino.uf2', uf2Bytes);
+        } catch {}
+      }
+
+      let mergedBytes = null;
+      if (built.elf && String(fqbn).startsWith('esp32:')) {
+        try {
+          const appImg = await makeEspImage(built.elf, { chipName: fqbn.split(':')[2] || 'esp32' });
+          if (appImg?.bytes) pushOut('sketch.ino.bin', appImg.bytes);
+          if (esp32Blobs && appImg?.bytes) {
+            mergedBytes = mergeEspImage({ ...esp32Blobs, app: appImg.bytes }, fqbn.split(':')[2] || 'esp32');
+            if (mergedBytes) pushOut('sketch.ino.merged.bin', mergedBytes);
+          }
+        } catch {}
+      }
+
+      if (Array.isArray(dataFiles) && dataFiles.length > 0 && String(fqbn).startsWith('esp32:')) {
+        try {
+          const fsBytes = buildLittleFsImage(
+            dataFiles.map((f) => ({ name: f.name, bytes: new Uint8Array(f.bytes) })),
+          );
+          if (fsBytes) pushOut('littlefs.bin', fsBytes);
+        } catch {}
+      }
+
+      const outBytes = mergedBytes || uf2Bytes || built.bin || built.elf;
+      const primaryExt = mergedBytes ? 'merged.bin' : (uf2Bytes ? 'uf2' : built.ext);
+      const sha256 = await sha256Hex(outBytes);
+      const transfer = outBytes.buffer.slice(outBytes.byteOffset, outBytes.byteOffset + outBytes.byteLength);
+      transferList.push(transfer);
+      const result = normalizeBackendResult({
+        id,
+        ok: true,
+        compilerBackend: 'gcc',
+        compilerVersion: toolchainKey,
+        fqbn,
+        artifact: {
+          name: `sketch.ino.${primaryExt}`,
+          format: primaryExt,
+          size: outBytes.length,
+          sha256,
+          bytes: transfer,
+        },
+        steps: [
+          { tool: 'cc1plus', ok: true, bareMetal },
+          { tool: `${plan.wasmPrefix || plan.prefix}-as`, ok: true },
+          { tool: `${plan.wasmPrefix || plan.prefix}-ld`, ok: true },
+          ...(built.bin ? [{ tool: `${plan.wasmPrefix || plan.prefix}-objcopy`, ok: true }] : []),
+        ],
+        totalMs: Math.round(performance.now() - t0),
+      });
+      result.outputs = outputs;
+      result.bareMetal = bareMetal;
+      self.postMessage(result, transferList);
+    } catch (err) {
+      const message = `${err?.name || 'Error'}: ${err?.message || String(err)}`;
+      progress(id, 'error', message, 100);
+      self.postMessage(normalizeBackendResult({
+        id, ok: false, compilerBackend: 'gcc', compilerVersion: toolchainKey, fqbn,
+        error: { step: 'gcc-non-avr', message }, totalMs: Math.round(performance.now() - t0),
+      }));
+    }
+    return;
+  }
+
+  if (!isAvrGccSupported(fqbn)) {
+    const message = `E_GCC_BOARD_UNSUPPORTED: GCC-WASM full browser linking currently supports AVR (${Object.keys(AVR_GCC_BOARDS).join(', ')}); pass { toolchainKey, plan, sysrootUrl|sysrootBytes } for ${fqbn}`;
+    progress(id, 'error', message, 100);
+    self.postMessage(normalizeBackendResult({
+      id, ok: false, compilerBackend: 'gcc', compilerVersion: null, fqbn,
+      error: { step: 'preflight', message }, totalMs: Math.round(performance.now() - t0),
+    }));
+    return;
+  }
+
+  try {
+    const loadOpts = baseUrl ? { baseUrl } : { archiveUrl: archiveUrl || undefined, sha256: expectedSha };
+    const ctx = await loadAvrGccToolchain(loadOpts, (step, text, pct) => progress(id, step, text, pct));
+    progress(id, 'compile', `Compiling ${fqbn} with AVR GCC-WASM…`, 85);
+
+    const cpp = bareMetal || /^\s*#\s*include\s*[<"]Arduino\.h[">]/m.test(combinedSource)
+      ? combinedSource
+      : `#include <Arduino.h>\n${combinedSource}`;
+    let resolvedLibraries = [];
+    let missingHeaders = [];
+    if (Array.isArray(libraries) && libraries.length > 0) {
+      const resolved = resolveGccLibraries({
+        sketchSources: [cpp],
+        libraries,
+        preferredNames: new Set(preferredNames),
+      });
+      resolvedLibraries = await Promise.all(resolved.used.map(async (lib) => {
+        let cached = false;
+        if (lib.name && lib.version) {
+          try {
+            const spec = { name: lib.name, version: lib.version, gccVersion: '7.3.0', flagsHash };
+            gccLibCacheKey(spec);
+            cached = Boolean(await getCachedGccLib(spec));
+          } catch {}
+        }
+        return { name: lib.name, version: lib.version || null, cached };
+      }));
+      missingHeaders = resolved.missing;
+    }
+
+    const boardCfg = AVR_GCC_BOARDS[fqbn];
+    const buildRes = ctx.buildSketch(ctx.tc, {
+      sketch: cpp,
+      arduino: ctx.arduino,
+      board: boardCfg,
+      cache: ctx.coreCache,
+    });
+
+    if (!buildRes.ok) {
+      const log = String(buildRes.log || 'AVR GCC-WASM compilation failed');
+      progress(id, 'error', log.slice(0, 400), 100);
+      self.postMessage(normalizeBackendResult({
+        id, ok: false, compilerBackend: 'gcc', compilerVersion: '7.3.0', fqbn,
+        error: { step: 'gcc', message: log, stderr: log },
+        resolvedLibraries, missingHeaders,
+        totalMs: Math.round(performance.now() - t0),
+      }));
+      return;
+    }
+
+    const hexBytes = enc.encode(buildRes.hex);
+    const sha256 = await sha256Hex(hexBytes);
+    progress(id, 'done', `AVR GCC-WASM built ${hexBytes.length} bytes (${sha256.slice(0, 12)}…)`, 100);
+    self.postMessage(normalizeBackendResult({
+      id,
+      ok: true,
+      compilerBackend: 'gcc',
+      compilerVersion: '7.3.0',
+      fqbn,
+      artifact: {
+        name: 'sketch.ino.hex',
+        format: 'ihex',
+        size: hexBytes.length,
+        sha256,
+        bytes: hexBytes.buffer,
+      },
+      steps: [{ tool: 'avr-gcc', ms: Math.round(performance.now() - t0), ok: true }],
+      resolvedLibraries,
+      missingHeaders,
+      totalMs: Math.round(performance.now() - t0),
+    }), [hexBytes.buffer]);
+  } catch (err) {
+    const message = `${err?.name || 'Error'}: ${err?.message || String(err)}`;
+    progress(id, 'error', message, 100);
+    self.postMessage(normalizeBackendResult({
+      id, ok: false, compilerBackend: 'gcc', compilerVersion: null, fqbn,
+      error: { step: 'gcc-worker', message }, totalMs: Math.round(performance.now() - t0),
+    }));
+  }
+});

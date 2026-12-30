@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Build REAL library packs for the 50-most-used store. Inputs: unmodified libraries
 // installed by arduino-cli (bundled AVR core libs + user libs + libs installed here);
 // GCC canary objects with the Uno core pack's -fno-lto properties; headers copied
@@ -15,13 +16,13 @@ import {
   prewarmFromCatalog, putPack, recordTop50, loadStore,
 } from './library-store.mjs';
 
-const CLI = '/home/danish1075/bin/arduino-cli';
-const GCCH = '/home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7';
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
+const GCCH = `${HOME_DIR}/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7`;
 const AVR_READELF = path.join(GCCH, 'bin/avr-readelf');
 const AVR_SIZE = path.join(GCCH, 'bin/avr-size');
 const OBJCOPY = '/usr/bin/llvm-objcopy';
-const CORE = '/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8';
-const INDEX = '/home/danish1075/.arduino15/library_index.json';
+const CORE = `${HOME_DIR}/.arduino15/packages/arduino/hardware/avr/1.8.8`;
+const INDEX = `${HOME_DIR}/.arduino15/library_index.json`;
 const FQBN = 'arduino:avr:uno';
 const WORK = path.join(ROOT, 'dist/.top50-work');
 const LOG = path.join(ROOT, 'data/top50-build-log.json');

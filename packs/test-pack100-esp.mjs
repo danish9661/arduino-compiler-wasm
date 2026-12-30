@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Gate for the ESP32 pack100 lane: 100 canonical rows per FQBN, and every
 // packed row's bytes/sha256/flagsHash/sourceSha256 proven against a real file.
 // No fabricated hashes can pass: each pack is deserialized and re-verified.
@@ -8,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const MAIN_ROOT = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN_ROOT = `${HOME_DIR}/Pictures/wasm-compiler`;
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 // --main checks the collected main-lane manifests; default checks this worktree.
 // PACK100_ROOT overrides where repo-relative pack paths are resolved (default main).

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // REAL Renesas Uno R4 core-pack builder (minima + unor4wifi).
 // Self-harvesting: compiles a blink canary with arduino-cli against the
 // UNMODIFIED installed renesas_uno core, then packages the real GCC-built
@@ -19,8 +20,8 @@ import {
 } from './pack-format.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const HOME = process.env.HOME ?? '/home/danish1075';
-const CLI = '/home/danish1075/bin/arduino-cli';
+const HOME = process.env.HOME ?? `${HOME_DIR}`;
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
 const CORE_VERSION = '1.6.0';
 const PLATFORM = path.join(HOME, `.arduino15/packages/arduino/hardware/renesas_uno/${CORE_VERSION}`);
 const arg = (n) => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? null : process.argv[i + 1]; };

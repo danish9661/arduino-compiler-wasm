@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Offline integrity gate for the pack100-rp worktree.
 //
 //   node packs/test-pack100-rp.mjs
@@ -16,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const WT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const { sha256, verifyPackFile, deserializePack } = await import(`${MAIN}/packs/pack-format.mjs`);
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));

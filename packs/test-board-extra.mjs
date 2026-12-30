@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Board-extra gate: real verified packs (or a NAMED blocker), honest 100-row
 // library manifests, no absolute host paths in any plan, and L1 evidence files
 // present only when the build was actually measured. No browser, no L2, no ready.
@@ -9,7 +10,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MAIN = process.env.WASM_MAIN_ROOT || '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = process.env.WASM_MAIN_ROOT || `${HOME_DIR}/Pictures/wasm-compiler`;
 const LOCAL_FORMAT = path.join(ROOT, 'packs/pack-format.mjs');
 const MAIN_FORMAT = path.join(MAIN, 'packs/pack-format.mjs');
 const { deserializePack, verifyPackFile } = await import(LOCAL_FORMAT);
