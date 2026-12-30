@@ -16,7 +16,7 @@ never fabricates an artifact, a pack, a hash or a `ready` state.
 | `web/board-runtime.json` | Runtime overlay: label, mode, demo, pruned packs, aux packs, limits, note. |
 | `data/core-libraries.json` | Built-in policy: EEPROM/SPI/Wire/SoftwareSerial, `onInclude`, auto-add list, `defaultMode: "auto"`. |
 | `data/fqbns/<slug>/libraries.json` | Exactly 100 canonical rows per FQBN (7,000 total), plus optional `extensions` (570 total; ESP32, RP2040, STM32, Uno R4). The source of truth. |
-| `libraries/index.json` | Generated catalog of the 5,342 packed rows (4,860 canonical + 482 extension entries) across all 70 FQBNs. `node packs/build-library-index.mjs --check` fails when stale. |
+| `libraries/index.json` | Generated catalog of the 5,582 packed rows (4,860 canonical + 482 extension entries) across all 70 FQBNs. `node packs/build-library-index.mjs --check` fails when stale. |
 
 The catalog generator re-opens every packed pack file and re-checks its size and sha256
 before writing. It does not invent a row for `installable-not-packed` or

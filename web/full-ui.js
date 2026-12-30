@@ -2065,20 +2065,26 @@ export async function initFullUI() {
     await store.putState('data-files', dataFiles);
     renderDataFiles();
   });
-  // Top compiler backend slider: Clang WASM (fast default) <-> GCC-WASM (exact arduino-cli SHA).
+  // Top compiler backend slider: GCC-WASM is verified in Node/CI (62/70 boards)
+  // but not yet wired into the browser worker; force 'clang' so saved localStorage
+  // never claims GCC built a Clang artifact.
   const applyCompilerBackend = (mode) => {
-    const next = mode === 'gcc' ? 'gcc' : 'clang';
+    const requested = mode === 'gcc' ? 'gcc' : 'clang';
+    const next = 'clang';
     window.__fullCompilerBackend = next;
     try { localStorage.setItem('compiler-backend', next); } catch {}
     const toggle = $('compiler-backend-toggle');
-    if (toggle) toggle.checked = next === 'gcc';
-    $('lbl-clang')?.classList.toggle('active', next === 'clang');
-    $('lbl-gcc')?.classList.toggle('active', next === 'gcc');
+    if (toggle) {
+      toggle.checked = false;
+      toggle.disabled = true;
+    }
+    $('lbl-clang')?.classList.toggle('active', true);
+    $('lbl-gcc')?.classList.toggle('active', false);
     const note = $('compiler-backend-note');
     if (note) {
-      note.textContent = next === 'gcc'
-        ? 'Active: GCC-WASM · exact arduino-cli SHA (56/70 verified) · GPL-3.0 · IndexedDB source cache'
-        : 'Active: clang.wasm 22.1.4 · 70/70 boards · Apache-2.0';
+      note.textContent = requested === 'gcc'
+        ? 'Active: clang.wasm 22.1.4 · GCC-WASM is not wired into the browser yet (62/70 verified in Node/CI)'
+        : 'Active: clang.wasm 22.1.4 · 70/70 boards · Apache-2.0 · GCC-WASM coming soon (62/70 verified in Node/CI)';
     }
   };
   window.__fullSetCompilerBackend = applyCompilerBackend;

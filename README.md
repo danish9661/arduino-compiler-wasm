@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>In-browser Arduino &amp; bare-metal firmware compiler (Clang &amp; GCC in WebAssembly)</strong><br>
-  AVR · ESP32 · STM32 · RP2040 / Pico · RP2350 · Renesas UNO R4 · 5,582 packed library entries · Zero server, zero install
+  AVR · ESP32 · STM32 · RP2040 / Pico · RP2350 · Renesas UNO R4 · 200 distinct libraries (5,582 board-specific builds) · Zero server, zero install
 </p>
 
 <p align="center">
@@ -34,14 +34,17 @@ The evidence in this repo supports exactly two kinds of statements:
   `rtc_slow_reserved_seg`, recorded with its exact linker stderr.
 - **L2 simulator evidence:** a canary sketch is executed in an offline simulator or Wokwi,
   with a captured serial/telemetry trace and a matching needle. The L2 matrix currently
-  passes for **5 boards** (uno, pico, pico2, c3, c6).
+  passes for **6 boards** (uno, pico, pico2, c3, c6, bluepill).
+- **GCC-WASM (Node/CI only):** 62 of 70 boards match `arduino-cli` exact SHA-256 in
+  [`data/gcc-wasm-verified.json`](data/gcc-wasm-verified.json) (not yet wired into the browser UI;
+  the browser toggle is disabled until the AVR GCC worker is connected).
 
 What is **not** claimed:
 
-- **No L3.** No run on physical hardware. Wokwi is a simulator, and so are `picoemu` and
-  `esp-emu`; a serial trace from any of them is L2 evidence, not hardware evidence.
+- **No L3.** No run on physical hardware. Wokwi is a simulator, and so are `picoemu`,
+  `esp-emu`, and `stm32f1-emu`; a serial trace from any of them is L2 evidence, not hardware evidence.
 - **No `ready`.** L1 alone never flips a board to `ready`. The build gate runs no engine and
-  implies no L1→L2 upgrade. L2 is not claimed for STM32 F1/F411, ESP32 classic/S3,
+  implies no L1→L2 upgrade. L2 is not claimed for STM32 F411, ESP32 classic/S3,
   Pico 2 RISC-V, or any board without a captured serial trace. No fabricated pass, artifact,
   hash, or `ready:true` is written anywhere.
 - Every browser-matrix cell is labelled: *"compile artifact only — no engine run, no L2,
@@ -88,7 +91,7 @@ browser UI (candidate), downloads the app's artifact, and runs `eval/run.mjs` on
 ```bash
 node web/dev-server.mjs          # terminal 1
 python3 eval/m0/l2-matrix.py     # terminal 2; needs Playwright + Google Chrome
-# currently 5 boards pass: uno, pico, pico2, c3, c6
+# currently 6 boards pass: uno, pico, pico2, c3, c6, bluepill
 # writes eval/m0/l2-matrix.json and eval/report/<family>/<board>.json
 ```
 
@@ -98,11 +101,11 @@ python3 eval/m0/l2-matrix.py     # terminal 2; needs Playwright + Google Chrome
 |---|---|
 | `data/fqbns.json` | 70-FQBN evaluation registry: core-pack paths, bytes, SHA-256, flagsHash, per-FQBN library manifests. No L2/ready claim. |
 | `data/top-100-libraries*.json` | Canonical 100-row library lists (one per family) — names, not downloads. |
-| `data/fqbns/<slug>/libraries.json` | Per-FQBN 100-row manifests: packed / installable-not-packed / not-applicable. 7,000 canonical rows, plus 570 extension rows (all compilable core-bundled libraries across ESP32, RP2040, STM32 and Renesas Uno R4, plus NimBLE-Arduino and ESP32 HID Keyboard) for 5,342 packed catalog entries total. |
+| `data/fqbns/<slug>/libraries.json` | Per-FQBN 100-row manifests: packed / installable-not-packed / not-applicable. 7,000 canonical rows, plus 570 extension rows (all compilable core-bundled libraries across ESP32, RP2040, STM32 and Renesas Uno R4, plus NimBLE-Arduino and ESP32 HID Keyboard) for 5,582 packed catalog entries total (200 distinct library names). |
 | `dist/packs/` | Immutable, deterministic `pack.tar.br` core and library packs with `meta.json` + `plan.json`. |
 | `eval/m0/verify-results.json`, `eval/m0/VERIFY.md` | 58/58 gate result with every suite, exit code and command. |
 | `eval/m0/browser-matrix.json` | 39/40 cross-board browser build matrix; the ESP32 classic `ssd1306` cell keeps its exact linker stderr. |
-| `eval/m0/l2-matrix.json`, `eval/report/**` | 5-board L2 verdicts and the underlying serial/telemetry/needle reports. |
+| `eval/m0/l2-matrix.json`, `eval/report/**` | 6-board L2 verdicts and the underlying serial/telemetry/needle reports. |
 | `eval/wokwi/L2-REPORT.md`, `eval/l2-esp-emu/` | Simulator execution evidence (L2 only), with explicit no-L3 notes. |
 | `eval/m0/stm32/qemu/blocker.json` | Exact-FQBN STM32 firmware vs installed QEMU: blocker evidence, no L2/L3/ready. |
 | `docs/` | Design and measurement notes; start at [docs/INDEX.md](docs/INDEX.md). |

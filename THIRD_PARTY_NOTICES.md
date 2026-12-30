@@ -15,6 +15,8 @@ assets keep their upstream licenses and are used unmodified.
 | `esp-emu` 0.39.0 | native offline emulator used only by L2 test evidence | upstream project license |
 | `stm32f1-emu` | local JS/WASM core used only by L2 test evidence (Blue Pill F103C8) | upstream project license |
 | QEMU 10.1.5 | used only for negative/blocked STM32 evidence | GPL (separate binary, not distributed here) |
+| GCC & binutils WASM toolchains (`avr`, `rp2040-arm`, `rp2350-riscv`, `stm32`, `renesas`, `esp32`) | Cross-compiled GCC/binutils to WebAssembly in CI for exact-SHA Node/CI verification (not yet wired into the browser UI). See [`docs/gcc-wasm-gpl-notice.md`](docs/gcc-wasm-gpl-notice.md) and [`data/gcc-wasm-toolchain-manifest.json`](data/gcc-wasm-toolchain-manifest.json) | GPL-3.0-or-later (matching source tarballs referenced in `docs/gcc-wasm-gpl-notice.md`) |
+| `repath-sim/avr-toolchain-wasm` v1.1.0 | Prebuilt AVR GCC 7.3.0 / binutils WASM bundle used in CI AVR verification (`gcc-wasm-avr-100libs.yml`) | GPL-3.0-or-later (upstream `repath-sim/avr-toolchain-wasm`) |
 
 The reference toolchain contains exactly `clang.wasm` and `include.tgz`.
 

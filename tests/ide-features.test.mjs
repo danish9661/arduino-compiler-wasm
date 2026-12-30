@@ -145,3 +145,18 @@ test('ide-api: exposes help, file CRUD, and build logging', async () => {
   assert.equal(out.ok, true);
   assert.ok(ide.getLogs().some((l) => l.message.includes('build() ok')));
 });
+
+test('compiler-backend: GCC toggle is disabled and worker refuses non-clang backend loudly', async () => {
+  const fs = await import('node:fs');
+  const html = fs.readFileSync(new URL('../web/index.html', import.meta.url), 'utf8');
+  const ui = fs.readFileSync(new URL('../web/full-ui.js', import.meta.url), 'utf8');
+  const worker = fs.readFileSync(new URL('../web/full-worker.js', import.meta.url), 'utf8');
+
+  assert.match(html, /id="compiler-backend-toggle"[^>]*\bdisabled\b/);
+  assert.match(html, /GCC-WASM \(coming soon\)/);
+  assert.doesNotMatch(ui, /56\/70/);
+  assert.match(ui, /const next = 'clang';/);
+  assert.match(worker, /E_BACKEND_UNAVAILABLE: GCC-WASM is not wired into the browser yet/);
+  assert.match(worker, /compilerBackend:\s*'clang'/);
+});
+
