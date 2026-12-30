@@ -1,5 +1,14 @@
 # GCC-WASM GPL-3.0 Compliance, Hosting & Roadmap Notes
 
+## Live Corresponding Upstream Sources (`gcc-wasm-v1`)
+Published by `.github/workflows/gcc-wasm-publish-sources.yml` (run `52767687689`) on [`gcc-wasm-v1`](https://github.com/danish9661/arduino-compiler-wasm/releases/tag/gcc-wasm-v1):
+- `gcc-7.2.0-source.tar.xz`
+- `gcc-14.2.0-source.tar.xz`
+- `binutils-2.43-source.tar.xz`
+- `SOURCES-SHA256SUMS.txt`
+- AVR GCC 7.3.0: [`repath-sim/avr-toolchain-wasm` v1.1.0](https://github.com/repath-sim/avr-toolchain-wasm/releases/tag/v1.1.0)
+- Full GPL-3.0 text: <https://www.gnu.org/licenses/gpl-3.0.txt>
+
 ## 1. GPL-3.0-or-later compliance checklist
 GCC and GNU binutils are licensed under **GPL-3.0-or-later**. Before publishing any GCC-WASM release:
 - Publish the matching corresponding source tarball (`*-source.tar`) alongside every binary tarball (`*.tar.gz`).

@@ -83,6 +83,7 @@ function parseArgs(argv) {
     version: String(pkg.version || '0.0.0').replace(/^v/, ''),
     out: path.join(ROOT, 'release-zips'),
     gccDir: null,
+    plansDir: null,
     only: null,
     dryRun: false,
   };
@@ -91,11 +92,12 @@ function parseArgs(argv) {
     if (a === '--version' && argv[i + 1]) opts.version = argv[++i].replace(/^v/, '');
     else if (a === '--out' && argv[i + 1]) opts.out = path.resolve(argv[++i]);
     else if (a === '--gcc-dir' && argv[i + 1]) opts.gccDir = path.resolve(argv[++i]);
+    else if (a === '--plans-dir' && argv[i + 1]) opts.plansDir = path.resolve(argv[++i]);
     else if (a === '--only' && argv[i + 1]) {
       opts.only = new Set(argv[++i].split(',').map((s) => s.trim()).filter(Boolean));
     } else if (a === '--dry-run') opts.dryRun = true;
     else if (a === '--help' || a === '-h') {
-      console.log('Usage: node scripts/build-release-zips.mjs [--version X.Y.Z] [--out DIR] [--gcc-dir DIR] [--only all,clang-avr,gcc-avr,...] [--dry-run]');
+      console.log('Usage: node scripts/build-release-zips.mjs [--version X.Y.Z] [--out DIR] [--gcc-dir DIR] [--plans-dir DIR] [--only all,clang-avr,gcc-avr,...] [--dry-run]');
       process.exit(0);
     } else {
       throw new Error(`Unknown argument: ${a}`);
