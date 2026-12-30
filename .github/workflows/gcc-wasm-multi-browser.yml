@@ -27,7 +27,7 @@ jobs:
             cc1_flags: '["-O2"]'
           - key: rp2040-arm
             prefix: arm-none-eabi
-            cc1_flags: '["-O2"]'
+            cc1_flags: '["-O2", "-mthumb", "-mcpu=cortex-m0plus"]'
           - key: rp2350-riscv
             prefix: riscv32-unknown-elf
             cc1_flags: '["-O2"]'
