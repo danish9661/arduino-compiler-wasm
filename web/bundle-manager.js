@@ -191,6 +191,10 @@ export function getCachedBundleMeta(backend, family) {
 export async function hasCachedBundle(backend, family) {
   const meta = getCachedBundleMeta(backend, family);
   if (!meta) return false;
+  if (meta.storage === 'opfs') {
+    const file = await readBundleFromOpfs(meta.slot, meta.version);
+    if (file) return true;
+  }
   if (typeof caches === 'undefined') return false;
   try {
     const cache = await caches.open(BUNDLE_CACHE_NAME);
@@ -327,15 +331,23 @@ async function readStreamWithProgress(res, entry, onProgress) {
   return { bytes, loaded, total: total || loaded };
 }
 
+const OPFS_BUNDLE_THRESHOLD_BYTES = 128 * 1024 * 1024;
+
+function canUseOpfs() {
+  return typeof navigator !== 'undefined' && typeof navigator.storage?.getDirectory === 'function';
+}
+
 /**
  * Download a family bundle ZIP using the configured source chain
  * (`localBaseUrl` -> custom `proxyBases` -> default CF Worker), verify its
  * SHA-256 strictly in ALL cases (rejecting tampered files even from localBaseUrl),
- * store it in Cache API, and evict older cached versions of the same slot.
+ * store large archives (>= 128 MB) in OPFS (or smaller ones in Cache API), and
+ * evict older cached versions of the same slot.
  */
 export async function downloadAndCacheBundle({
   entry,
   onProgress = () => {},
+  opfsThresholdBytes = OPFS_BUNDLE_THRESHOLD_BYTES,
   ...opts
 } = {}) {
   if (!entry?.filename || !entry?.sha256 || !entry?.version) {
@@ -349,6 +361,7 @@ export async function downloadAndCacheBundle({
     );
   }
   const expectedSha = pinnedSha || entry.sha256.toLowerCase();
+  const slot = entry.slot || bundleSlotKey(entry.backend, entry.family);
   const sources = resolveBundleSources(opts);
   let lastErr = null;
   let quotaErr = null;
@@ -379,6 +392,61 @@ export async function downloadAndCacheBundle({
       continue;
     }
 
+    const contentLength = Number(res.headers.get('Content-Length') || 0);
+    const useOpfs = contentLength >= opfsThresholdBytes && canUseOpfs() && Boolean(res.body?.getReader);
+
+    if (useOpfs) {
+      const opfsRes = await streamBundleToOpfs(slot, entry.version, res.body, (loaded) => {
+        const pct = contentLength > 0 ? Math.min(99, Math.round((loaded / contentLength) * 100)) : 0;
+        onProgress({
+          phase: 'download', loaded, total: contentLength, pct,
+          filename: entry.filename, version: entry.version, originKind: source.kind, storage: 'opfs',
+        });
+      });
+      if (opfsRes) {
+        onProgress({
+          phase: 'verify', loaded: opfsRes.bytesWritten, total: contentLength || opfsRes.bytesWritten, pct: 99,
+          filename: entry.filename, version: entry.version, originKind: source.kind, storage: 'opfs',
+        });
+        const opfsFile = await readBundleFromOpfs(slot, entry.version);
+        if (!opfsFile) {
+          throw new Error(`Failed to read back streamed OPFS bundle ${opfsRes.fileName}`);
+        }
+        let actualSha;
+        try {
+          const buf = new Uint8Array(await opfsFile.arrayBuffer());
+          actualSha = await verifyBytesSha256(buf, expectedSha, entry.filename);
+        } catch (err) {
+          await deleteBundleFromOpfs(slot, entry.version);
+          throw err;
+        }
+        const meta = {
+          slot,
+          backend: entry.backend,
+          family: entry.family,
+          version: entry.version,
+          filename: entry.filename,
+          sha256: actualSha,
+          size: opfsRes.bytesWritten,
+          cachedAt: Date.now(),
+          sourceUrl: url,
+          originKind: source.kind,
+          storage: 'opfs',
+          opfsFileName: opfsRes.fileName,
+        };
+        const store = readMetaStore();
+        store[meta.slot] = meta;
+        writeMetaStore(store);
+        await evictOtherOpfsBundles(slot, entry.version);
+        try { navigator.storage?.persist?.().catch(() => {}); } catch {}
+        onProgress({
+          phase: 'ready', loaded: opfsRes.bytesWritten, total: opfsRes.bytesWritten, pct: 100,
+          filename: entry.filename, version: entry.version, sha256: actualSha, originKind: source.kind, storage: 'opfs',
+        });
+        return { meta, bytes: null, opfs: opfsRes };
+      }
+    }
+
     const { bytes, loaded, total } = await readStreamWithProgress(res, entry, onProgress);
     onProgress({
       phase: 'verify', loaded, total, pct: 99,
@@ -387,7 +455,6 @@ export async function downloadAndCacheBundle({
     // Strict SHA-256 check on every origin — throws BundleIntegrityError if tampered.
     const actualSha = await verifyBytesSha256(bytes, expectedSha, entry.filename);
 
-    const slot = entry.slot || bundleSlotKey(entry.backend, entry.family);
     const meta = await storeVerifiedBundle({
       slot,
       backend: entry.backend,
@@ -508,7 +575,7 @@ export function formatBytes(n) {
  * so huge archives like `esp32-rv32` (673 MB) avoid sitting in JS heap RAM.
  * Falls back cleanly to null when OPFS is unavailable.
  */
-export async function streamBundleToOpfs(slot, version, readableStream) {
+export async function streamBundleToOpfs(slot, version, readableStream, onProgress = null) {
   if (typeof navigator === 'undefined' || !navigator.storage?.getDirectory || !readableStream?.getReader) {
     return null;
   }
@@ -526,6 +593,7 @@ export async function streamBundleToOpfs(slot, version, readableStream) {
       if (done) break;
       await writable.write(value);
       bytesWritten += value.byteLength;
+      if (typeof onProgress === 'function') onProgress(bytesWritten);
     }
     await writable.close();
   } catch (err) {
@@ -547,6 +615,62 @@ export async function readBundleFromOpfs(slot, version) {
   }
 }
 
+export async function deleteBundleFromOpfs(slot, version) {
+  if (typeof navigator === 'undefined' || !navigator.storage?.getDirectory) return false;
+  try {
+    const root = await navigator.storage.getDirectory();
+    const dir = await root.getDirectoryHandle('arduino-wasm-bundles');
+    await dir.removeEntry(`${slot}-${version}.zip`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function evictOtherOpfsBundles(slot, keepVersion) {
+  if (typeof navigator === 'undefined' || !navigator.storage?.getDirectory) return;
+  try {
+    const root = await navigator.storage.getDirectory();
+    const dir = await root.getDirectoryHandle('arduino-wasm-bundles');
+    const prefix = `${slot}-`;
+    const keepName = `${slot}-${keepVersion}.zip`;
+    if (typeof dir.entries !== 'function') return;
+    for await (const [name] of dir.entries()) {
+      if (name.startsWith(prefix) && name.endsWith('.zip') && name !== keepName) {
+        await dir.removeEntry(name).catch(() => {});
+      }
+    }
+  } catch {
+    // Ignore eviction errors.
+  }
+}
+
+async function findOpfsBundleHandle(backend, family = null) {
+  if (typeof navigator === 'undefined' || !navigator.storage?.getDirectory) return null;
+  try {
+    const root = await navigator.storage.getDirectory();
+    const dir = await root.getDirectoryHandle('arduino-wasm-bundles');
+    if (typeof dir.entries !== 'function') return null;
+    const prefix = family
+      ? `${bundleSlotKey(backend, family)}-`
+      : (backend === 'gcc' ? 'gcc-' : 'clang-');
+    const matches = [];
+    for await (const [name, entry] of dir.entries()) {
+      if (entry.kind === 'file' && name.startsWith(prefix) && name.endsWith('.zip')) {
+        matches.push({ name, handle: entry });
+      }
+    }
+    if (matches.length === 0) return null;
+    matches.sort((a, b) => a.name.localeCompare(b.name));
+    const chosen = matches[matches.length - 1];
+    const file = await chosen.handle.getFile();
+    const version = chosen.name.slice(prefix.length, -4);
+    return { file, name: chosen.name, version, url: `https://opfs.local/${encodeURIComponent(chosen.name)}` };
+  } catch {
+    return null;
+  }
+}
+
 function normalizeZipPath(p) {
   let s = String(p || '')
     .replace(/^https?:\/\/[^/]+/i, '')
@@ -560,35 +684,54 @@ function normalizeZipPath(p) {
 }
 
 /**
- * Open a cached, SHA-256-verified bundle ZIP from Cache API (works in both
- * window and Web Worker contexts without needing localStorage).
+ * Open a cached, SHA-256-verified bundle ZIP from Cache API or OPFS (works in
+ * both window and Web Worker contexts without needing localStorage).
  */
 export async function openCachedBundleZip(backend, family = null) {
-  if (typeof caches === 'undefined') return null;
-  let cache;
-  try {
-    cache = await caches.open(BUNDLE_CACHE_NAME);
-  } catch {
-    return null;
+  let targetUrl = null;
+  let version = '';
+  let sha256 = '';
+  let memKey = null;
+  let raw = null;
+
+  if (typeof caches !== 'undefined') {
+    try {
+      const cache = await caches.open(BUNDLE_CACHE_NAME);
+      const slotPrefix = family
+        ? `https://bundle.local/${encodeURIComponent(bundleSlotKey(backend, family))}/`
+        : `https://bundle.local/${encodeURIComponent(backend === 'gcc' ? 'gcc-' : 'clang-')}`;
+
+      const keys = await cache.keys();
+      const matches = keys.filter((req) => req.url.startsWith(slotPrefix));
+      if (matches.length > 0) {
+        const targetReq = matches[matches.length - 1];
+        const resp = await cache.match(targetReq);
+        if (resp) {
+          sha256 = resp.headers.get('X-Bundle-Sha256') || '';
+          version = resp.headers.get('X-Bundle-Version') || '';
+          targetUrl = targetReq.url;
+          memKey = `${targetUrl}#${sha256}`;
+          if (openedBundles.has(memKey)) return openedBundles.get(memKey);
+          raw = new Uint8Array(await resp.arrayBuffer());
+        }
+      }
+    } catch {
+      // Fall through to OPFS lookup.
+    }
   }
-  const slotPrefix = family
-    ? `https://bundle.local/${encodeURIComponent(bundleSlotKey(backend, family))}/`
-    : `https://bundle.local/${encodeURIComponent(backend === 'gcc' ? 'gcc-' : 'clang-')}`;
 
-  const keys = await cache.keys();
-  const matches = keys.filter((req) => req.url.startsWith(slotPrefix));
-  if (matches.length === 0) return null;
-
-  const targetReq = matches[matches.length - 1];
-  const resp = await cache.match(targetReq);
-  if (!resp) return null;
-  const sha256 = resp.headers.get('X-Bundle-Sha256') || '';
-  const version = resp.headers.get('X-Bundle-Version') || '';
-  const memKey = `${targetReq.url}#${sha256}`;
-  if (openedBundles.has(memKey)) return openedBundles.get(memKey);
+  if (!raw) {
+    const opfsHit = await findOpfsBundleHandle(backend, family);
+    if (!opfsHit) return null;
+    targetUrl = opfsHit.url;
+    version = opfsHit.version;
+    memKey = `${targetUrl}#${opfsHit.file.size}:${opfsHit.file.lastModified}`;
+    if (openedBundles.has(memKey)) return openedBundles.get(memKey);
+    sha256 = '';
+    raw = new Uint8Array(await opfsHit.file.arrayBuffer());
+  }
 
   const { unzipSync } = await import('./vendor/fflate.js');
-  const raw = new Uint8Array(await resp.arrayBuffer());
   const rawEntries = unzipSync(raw);
   const files = new Map();
   for (const [k, v] of Object.entries(rawEntries)) {
@@ -596,7 +739,7 @@ export async function openCachedBundleZip(backend, family = null) {
     files.set(norm, v);
   }
   const handle = {
-    url: targetReq.url,
+    url: targetUrl,
     version,
     sha256,
     files,

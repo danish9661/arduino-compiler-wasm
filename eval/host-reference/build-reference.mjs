@@ -16,10 +16,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const MAIN = process.env.WASM_COMPILER_MAIN ?? '/home/danish1075/Pictures/wasm-compiler';
-const TC = process.env.WASM_COMPILER_TOOLCHAIN ?? '/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3';
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const MAIN = process.env.WASM_COMPILER_MAIN ?? REPO;
+const TC = process.env.WASM_COMPILER_TOOLCHAIN ?? path.join(REPO, 'toolchain/clang-v3');
 
 const enc = new TextEncoder();
 const dec = new TextDecoder('latin1');

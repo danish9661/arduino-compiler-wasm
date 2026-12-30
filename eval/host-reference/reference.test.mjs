@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../..');
-const MAIN = process.env.WASM_COMPILER_MAIN ?? '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = process.env.WASM_COMPILER_MAIN ?? REPO;
 const SCRIPT = path.join(HERE, 'build-reference.mjs');
 const TMP_ROOT = fs.existsSync('/tmp/opencode') ? '/tmp/opencode' : undefined;
 const sha = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex');
