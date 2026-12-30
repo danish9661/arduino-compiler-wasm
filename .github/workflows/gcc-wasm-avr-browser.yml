@@ -1,6 +1,7 @@
 # Verify real in-browser AVR GCC-WASM compilation in headless Chrome via Playwright
-# against web/dev-server.mjs serving the unpacked avr-toolchain-wasm-1.1.0 bundle
-# same-origin (zero CORS issues, zero external server required).
+# in BOTH modes:
+#   1. Live Cloudflare Worker CORS proxy (default for GitHub Pages visitors)
+#   2. Local same-origin dev-server serving unpacked avr-toolchain-wasm-1.1.0
 name: gcc-wasm-avr-browser
 
 on:
@@ -16,9 +17,13 @@ env:
 
 jobs:
   playwright-avr-gcc:
-    name: Chrome Playwright AVR GCC-WASM exact SHA
+    name: Chrome Playwright AVR GCC-WASM (${{ matrix.mode }})
     runs-on: ubuntu-22.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [cf-worker, local]
 
     steps:
       - name: Checkout repository
@@ -36,7 +41,8 @@ jobs:
           python3 -m pip install --upgrade playwright
           python3 -m playwright install --with-deps chromium
 
-      - name: Download and verify avr-toolchain-wasm release
+      - name: Download and verify avr-toolchain-wasm release (local mode only)
+        if: matrix.mode == 'local'
         shell: bash
         run: |
           set -euo pipefail
@@ -53,11 +59,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          export GCC_AVR_DIR="$RUNNER_TEMP/avr-wasm/avr-toolchain-wasm-1.1.0"
-          python3 - <<'EOF'
+          if [ "${{ matrix.mode }}" = "local" ]; then
+            export GCC_AVR_DIR="$RUNNER_TEMP/avr-wasm/avr-toolchain-wasm-1.1.0"
+          else
+            unset GCC_AVR_DIR || true
+          fi
+          MODE="${{ matrix.mode }}" python3 - <<'EOF'
           import subprocess, time, os, signal, json
           from playwright.sync_api import sync_playwright
 
+          mode = os.environ["MODE"]
           srv = subprocess.Popen(
               ["node", "web/dev-server.mjs"],
               env=os.environ.copy(),
@@ -67,12 +78,18 @@ jobs:
           try:
               time.sleep(2.0)
               page_errors = []
+              cf_requests = []
               with sync_playwright() as p:
                   browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
                   page = browser.new_page()
                   page.on("pageerror", lambda e: page_errors.append(str(e)))
+                  page.on("request", lambda r: cf_requests.append(r.url) if "workers.dev" in r.url else None)
                   page.goto("http://127.0.0.1:8791/", wait_until="domcontentloaded", timeout=30000)
-                  page.wait_for_function("() => window.__fullGccAvrAvailable === true", timeout=15000)
+                  page.wait_for_selector("#lbl-gcc", timeout=15000)
+                  if mode == "local":
+                      page.wait_for_function("() => window.__fullGccAvrLocal === true", timeout=15000)
+                  else:
+                      time.sleep(0.8)
                   page.click("#lbl-gcc")
                   page.wait_for_function("() => window.__fullCompilerBackend === 'gcc'", timeout=5000)
 
@@ -100,10 +117,13 @@ jobs:
                   r4 = build_sketch("void setup() {\n  doesNotExist123();\n}\nvoid loop() {}\n")
                   browser.close()
 
-              print("BLINK:", json.dumps(r1))
-              print("SERIAL:", json.dumps(r2))
-              print("WIRE+SPI:", json.dumps(r3))
-              print("BROKEN:", json.dumps(r4))
+              print(f"[{mode}] CF_REQUESTS:", len(cf_requests), cf_requests)
+              print(f"[{mode}] BLINK:", json.dumps(r1))
+              print(f"[{mode}] SERIAL:", json.dumps(r2))
+              print(f"[{mode}] WIRE+SPI:", json.dumps(r3))
+              print(f"[{mode}] BROKEN:", json.dumps(r4))
+              if mode == "cf-worker":
+                  assert len(cf_requests) == 1, f"expected 1 CF Worker request, got {len(cf_requests)}"
               assert r1["ok"] and r1["compilerBackend"] == "gcc"
               assert r1["artifact"]["size"] == 2615
               assert r1["artifact"]["sha256"] == "fca1d74f3e16ea45d3e7aaf7d3b89f0dabb462a645d241aa5cf74dce11fb84c3"
@@ -111,7 +131,7 @@ jobs:
               assert r3["ok"] and r3["compilerBackend"] == "gcc" and r3["artifact"]["size"] == 10384
               assert not r4["ok"] and r4["artifact"] is None and "doesNotExist123" in (r4["error"] or "")
               assert not page_errors, f"page errors: {page_errors}"
-              print("ALL PLAYWRIGHT AVR GCC-WASM CHECKS PASSED")
+              print(f"[{mode}] ALL PLAYWRIGHT AVR GCC-WASM CHECKS PASSED")
           finally:
               try:
                   os.killpg(os.getpgid(srv.pid), signal.SIGTERM)
