@@ -146,14 +146,14 @@ function runAction(action) {
     case 'download-fw': click('download-firmware'); break;
     case 'download-elf': click('download-elf'); break;
     case 'share': click('share-link'); break;
-    case 'import-pio': selectSidebar('sketch'); document.getElementById('pio-file')?.click(); break;
+    case 'import-pio': selectSidebar('board'); document.getElementById('pio-file')?.click(); break;
     case 'load-local-zip': click('bundle-local-zip-btn'); break;
     case 'check-update': window.__bundleManager?.refreshBundleStatus?.(); break;
     case 'toggle-gcc': click('compiler-backend-toggle'); break;
     case 'toggle-strict': click('strict-packs'); break;
     case 'toggle-pch': click('use-pch'); break;
     case 'toggle-live': click('live-check-toggle'); break;
-    case 'side-sketch': selectSidebar('sketch'); break;
+    case 'side-sketch': selectSidebar('board'); break;
     case 'side-libs': selectSidebar('libs'); break;
     case 'side-fs': selectSidebar('fs'); break;
     case 'side-cache': selectSidebar('cache'); break;
@@ -391,6 +391,7 @@ function initModeSwitch() {
       if (!cfg) return;
       if (hint) hint.textContent = cfg.hint;
       if (mode === 'platformio') {
+        selectSidebar('board');
         document.getElementById('pio-sidebar-card')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         document.getElementById('pio-drop')?.classList.add('dragover');
         setTimeout(() => document.getElementById('pio-drop')?.classList.remove('dragover'), 900);
@@ -401,6 +402,7 @@ function initModeSwitch() {
           const firstTab = document.querySelector('#tab-bar .tab-btn');
           if (firstTab) firstTab.textContent = cfg.tabLabel;
         }
+        window.__ideSyncExplorer?.();
       }
     });
   }
@@ -492,6 +494,67 @@ function initTelemetry() {
   }
 }
 
+function initExplorer() {
+  const tabBar = document.getElementById('tab-bar');
+  const list = document.getElementById('explorer-files');
+  const newBtn = document.getElementById('explorer-new-file');
+  const newFolderBtn = document.getElementById('explorer-new-folder');
+  if (!tabBar || !list) return;
+
+  const customFolders = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem('ide-explorer-folders') || '[]');
+    if (Array.isArray(saved)) saved.forEach((f) => customFolders.add(String(f)));
+  } catch {}
+  const saveFolders = () => {
+    try { localStorage.setItem('ide-explorer-folders', JSON.stringify([...customFolders])); } catch {}
+  };
+
+  const sync = () => {
+    const tabs = [...tabBar.querySelectorAll('.tab-btn')].filter(
+      (b) => b.textContent.trim() && !b.textContent.includes('+ add') && b.textContent.trim() !== '×',
+    );
+    list.innerHTML = '';
+    for (const folderName of [...customFolders].sort()) {
+      const fRow = document.createElement('div');
+      fRow.className = 'exp-folder';
+      fRow.style.paddingLeft = '16px';
+      fRow.innerHTML = `<svg class="ico ico-sm" viewBox="0 0 24 24" style="color:var(--warn)" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span></span>`;
+      fRow.querySelector('span').textContent = folderName;
+      list.appendChild(fRow);
+    }
+    for (const tab of tabs) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `exp-file${tab.classList.contains('active') ? ' active' : ''}`;
+      const name = tab.textContent.trim();
+      const ext = name.split('.').pop()?.toUpperCase() || '';
+      btn.innerHTML = `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span></span><span class="exp-badge"></span>`;
+      btn.querySelector('span').textContent = name;
+      btn.querySelector('.exp-badge').textContent = ext;
+      btn.addEventListener('click', () => tab.click());
+      list.appendChild(btn);
+    }
+  };
+  newBtn?.addEventListener('click', () => {
+    const addBtn = [...tabBar.querySelectorAll('button')].find((b) => b.textContent.includes('+ add'));
+    addBtn?.click();
+    setTimeout(sync, 50);
+  });
+  newFolderBtn?.addEventListener('click', () => {
+    const raw = window.prompt('New folder name (e.g. src, include, data, lib):', 'src');
+    const clean = (raw || '').trim().replace(/[^a-zA-Z0-9._/-]/g, '');
+    if (!clean) return;
+    customFolders.add(clean);
+    saveFolders();
+    sync();
+  });
+  new MutationObserver(sync).observe(tabBar, { childList: true, subtree: true, attributes: true, characterData: true });
+  window.__ideSyncExplorer = sync;
+  setTimeout(sync, 150);
+  setTimeout(sync, 800);
+}
+
 initMenus();
 initEditorGutter();
 initStatusSync();
@@ -500,6 +563,7 @@ initModeSwitch();
 initPioDropzone();
 initMemoryMeters();
 initTelemetry();
+initExplorer();
 
 for (const b of document.querySelectorAll('.activity-btn[data-side]')) {
   b.addEventListener('click', () => selectSidebar(b.dataset.side));

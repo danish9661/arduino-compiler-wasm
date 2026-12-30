@@ -244,6 +244,12 @@
   .mode-hint { font-size: 10px; color: var(--muted); margin: 0 0 6px; }
   .pio-drop { border: 1px dashed var(--border); border-radius: 5px; padding: 8px; background: rgba(0,0,0,.15); transition: border-color .14s, background .14s; }
   .pio-drop.dragover { border-color: var(--teal); background: rgba(0, 151, 157, .12); }
+  .explorer-tree { display: grid; gap: 2px; margin-top: 4px; }
+  .exp-folder { display: flex; align-items: center; gap: 6px; padding: 4px 6px; font-size: 11px; font-weight: 600; color: var(--text); user-select: none; }
+  .exp-file { display: flex; align-items: center; gap: 6px; width: 100%; background: transparent; border: 0; border-radius: 4px; padding: 5px 8px 5px 20px; font: 11.5px var(--mono); color: var(--muted); text-align: left; cursor: pointer; }
+  .exp-file:hover { background: #2b2f38; color: var(--text); }
+  .exp-file.active { background: rgba(0, 151, 157, .18); color: #fff; }
+  .exp-badge { margin-left: auto; font-size: 9px; color: var(--accent); opacity: .85; }
   .mem-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px 8px; margin-bottom: 6px; border: 1px solid var(--border-soft); border-radius: 4px; background: #202329; }
   .mem-meters[hidden] { display: none; }
   .mem-row { display: grid; gap: 3px; font-size: 10.5px; }
@@ -449,7 +455,10 @@
   <div id="ide-workspace">
     <!-- Left Activity Bar -->
     <aside id="ide-activity" aria-label="Activity bar">
-      <button type="button" class="activity-btn" data-side="sketch" aria-pressed="true" title="Boards, Examples &amp; Options">
+      <button type="button" class="activity-btn" data-side="sketch" aria-pressed="true" title="Explorer &amp; Project Mode">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      </button>
+      <button type="button" class="activity-btn" data-side="board" aria-pressed="false" title="Board, Examples &amp; Build Policy">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
       </button>
       <button type="button" class="activity-btn" data-side="libs" aria-pressed="false" title="Library Manager">
@@ -465,7 +474,8 @@
 
     <!-- Collapsible Left Sidebar -->
     <aside id="ide-sidebar">
-      <div class="side-pane" data-side="sketch" id="board-card">
+      <!-- 1. Clean Explorer + Project Mode -->
+      <div class="side-pane" data-side="sketch">
         <div class="side-title">Project Mode</div>
         <div class="side-section">
           <div class="mode-switch" role="radiogroup" aria-label="Project framework mode">
@@ -476,14 +486,30 @@
           </div>
           <p class="mode-hint" id="mode-hint">Arduino sketch mode (setup / loop) · all 70 boards</p>
         </div>
-        <div class="side-title">Sketch &amp; Board</div>
+        <div class="side-title">Explorer</div>
+        <div class="side-section">
+          <div class="explorer-tree" id="explorer-tree">
+            <div class="exp-folder">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" style="color:var(--teal)" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <span>sketch</span>
+            </div>
+            <div id="explorer-files"></div>
+          </div>
+          <div class="lib-tools" style="margin-top:8px">
+            <button type="button" class="btn2" id="explorer-new-file">+ File</button>
+            <button type="button" class="btn2" id="explorer-new-folder">+ Folder</button>
+            <button type="button" class="btn2" id="share-link">Share</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Board, Examples, PlatformIO & Build Policy -->
+      <div class="side-pane" data-side="board" id="board-card" hidden>
+        <div class="side-title">Board &amp; Examples</div>
         <div class="side-section">
           <label class="side-label" for="example">Example sketch</label>
           <select id="example"></select>
-          <div class="lib-tools" style="margin-top:8px">
-            <button type="button" class="btn2" id="share-link">Share link</button>
-          </div>
-          <label class="subtle" style="display:flex;gap:6px;align-items:center;margin-top:6px">
+          <label class="subtle" style="display:flex;gap:6px;align-items:center;margin-top:8px">
             <input type="checkbox" id="live-check-toggle" checked> Live syntax check (3s idle)
           </label>
         </div>

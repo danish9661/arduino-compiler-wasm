@@ -127,7 +127,7 @@ jobs:
                           expectedSha256: plan.sysroot.sha256,
                       });
                       const tc = await mod.loadGccToolchainArchive(key);
-                      const sketch = '#include <Arduino.h>\\nvoid setup(){pinMode(LED_BUILTIN,OUTPUT);}\\nvoid loop(){digitalWrite(LED_BUILTIN,HIGH);delay(1000);digitalWrite(LED_BUILTIN,LOW);delay(1000);}\\n';
+                      const sketch = plan.sketchSource || '#include <Arduino.h>\\nvoid setup(){pinMode(LED_BUILTIN,OUTPUT);}\\nvoid loop(){digitalWrite(LED_BUILTIN,HIGH);delay(1000);digitalWrite(LED_BUILTIN,LOW);delay(1000);}\\n';
                       const built = await mod.buildNonAvrGccSketch(tc, plan, sysroot, sketch);
                       if (!built.ok || !built.bin) {
                           return { ok: false, step: built.step, stderr: (built.stderr || '').slice(-800) };

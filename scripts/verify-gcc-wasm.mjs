@@ -893,6 +893,23 @@ fs.writeFileSync(${JSON.stringify(captureFile)}, expand(process.argv.slice(2)).j
       pathMap.set(absPath, vfs);
       return vfs;
     };
+    const makeTarHeader = (name, size, typeFlag) => {
+      const hdr = Buffer.alloc(512, 0);
+      Buffer.from(name.slice(0, 100), 'utf8').copy(hdr, 0);
+      writeOct(hdr, 100, 8, 0o644);
+      writeOct(hdr, 108, 8, 0);
+      writeOct(hdr, 116, 8, 0);
+      writeOct(hdr, 124, 12, size);
+      writeOct(hdr, 136, 12, 0);
+      hdr.fill(0x20, 148, 156);
+      hdr[156] = typeFlag;
+      hdr.write('ustar\0', 257, 6, 'ascii');
+      hdr.write('00', 263, 2, 'ascii');
+      let sum = 0;
+      for (let i = 0; i < 512; i++) sum += hdr[i];
+      writeOct(hdr, 148, 8, sum);
+      return hdr;
+    };
     const rewriteArgv = (argv, isCc1 = false) => argv
       .filter((tok, idx) => !(idx === 0 && tok === './this.program'))
       .map((tok) => {
@@ -924,29 +941,18 @@ fs.writeFileSync(${JSON.stringify(captureFile)}, expand(process.argv.slice(2)).j
     };
     for (const [vfsPath, data] of sysrootFiles) {
       const rel = vfsPath.replace(/^\/+/, '');
-      const hdr = Buffer.alloc(512, 0);
       const nameBytes = Buffer.from(rel, 'utf8');
       if (nameBytes.length <= 100) {
-        nameBytes.copy(hdr, 0);
+        tarChunks.push(makeTarHeader(rel, data.length, 48));
       } else {
-        const slash = rel.lastIndexOf('/');
-        if (slash <= 0 || slash > 155 || rel.length - slash - 1 > 100) continue;
-        Buffer.from(rel.slice(slash + 1), 'utf8').copy(hdr, 0);
-        Buffer.from(rel.slice(0, slash), 'utf8').copy(hdr, 345);
+        // GNU tar LongLink ('L') header supports arbitrary path lengths (e.g. STM32 multilib bits/c++config.h).
+        const longNameBuf = Buffer.concat([nameBytes, Buffer.from([0])]);
+        tarChunks.push(makeTarHeader('././@LongLink', longNameBuf.length, 76), longNameBuf);
+        const lpad = (512 - (longNameBuf.length % 512)) % 512;
+        if (lpad) tarChunks.push(Buffer.alloc(lpad, 0));
+        tarChunks.push(makeTarHeader(rel.slice(-99), data.length, 48));
       }
-      writeOct(hdr, 100, 8, 0o644);
-      writeOct(hdr, 108, 8, 0);
-      writeOct(hdr, 116, 8, 0);
-      writeOct(hdr, 124, 12, data.length);
-      writeOct(hdr, 136, 12, 0);
-      hdr.fill(0x20, 148, 156);
-      hdr[156] = 48; // '0' regular file
-      hdr.write('ustar\0', 257, 6, 'ascii');
-      hdr.write('00', 263, 2, 'ascii');
-      let sum = 0;
-      for (let i = 0; i < 512; i++) sum += hdr[i];
-      writeOct(hdr, 148, 8, sum);
-      tarChunks.push(hdr, data);
+      tarChunks.push(data);
       const pad = (512 - (data.length % 512)) % 512;
       if (pad) tarChunks.push(Buffer.alloc(pad, 0));
     }
@@ -984,6 +990,7 @@ fs.writeFileSync(${JSON.stringify(captureFile)}, expand(process.argv.slice(2)).j
       },
       referenceMatch: Boolean(verdict.match),
       referenceSha256: verdict.referenceSha256 || createHash('sha256').update(fs.readFileSync(refPath)).digest('hex'),
+      sketchSource: fs.existsSync(sketchCppPath) ? fs.readFileSync(sketchCppPath, 'utf8') : sketchSrc,
     };
     fs.writeFileSync(path.join(outDir, 'plan.json'), JSON.stringify(plan, null, 2) + '\n');
     console.log(`[export-browser-plan] wrote ${outDir}/plan.json + sysroot.tar (${sysrootFiles.size} files, ${tarBuf.length} B, sha256=${tarSha.slice(0, 12)})`);

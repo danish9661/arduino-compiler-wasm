@@ -152,6 +152,7 @@ async function importFromSource(src) {
 function parseTar(tarBytes) {
   const files = new Map();
   let off = 0;
+  let pendingLongName = null;
   while (off + 512 <= tarBytes.length) {
     const hdr = tarBytes.subarray(off, off + 512);
     let zero = true;
@@ -161,13 +162,19 @@ function parseTar(tarBytes) {
     if (zero) break;
     const rawName = dec.decode(hdr.subarray(0, 100)).replace(/\0.*$/, '');
     const rawPrefix = dec.decode(hdr.subarray(345, 500)).replace(/\0.*$/, '');
-    const name = rawPrefix ? `${rawPrefix}/${rawName}` : rawName;
     const sizeStr = dec.decode(hdr.subarray(124, 136)).replace(/\0.*$/, '').trim();
     const size = parseInt(sizeStr || '0', 8) || 0;
     const typeFlag = hdr[156];
     off += 512;
     const body = tarBytes.subarray(off, off + size);
     off += Math.ceil(size / 512) * 512;
+    // 'L' (76) = GNU tar LongLink filename for next entry (e.g. deep STM32 multilib headers)
+    if (typeFlag === 76) {
+      pendingLongName = dec.decode(body).replace(/\0.*$/, '');
+      continue;
+    }
+    const name = pendingLongName || (rawPrefix ? `${rawPrefix}/${rawName}` : rawName);
+    pendingLongName = null;
     // '0' or '\0' = regular file
     if ((typeFlag === 48 || typeFlag === 0) && name) {
       files.set(name, body);
