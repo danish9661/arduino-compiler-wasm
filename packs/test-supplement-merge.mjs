@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Tests for packs/supplement-merge.mjs using the REAL base pruned pack and
 // the 109 KB delta from dist/packs. Structural checks + one real ld.lld link.
 // Run from any cwd; no core/toolchain harvest required.
@@ -14,8 +15,8 @@ import { materialize } from './prune-pack.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CLANG = '/usr/bin/clang++';
-const LLD = '/home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld';
-const READELF = '/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-readelf';
+const LLD = `${HOME_DIR}/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld`;
+const READELF = `${HOME_DIR}/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-readelf`;
 const tmp = fs.mkdtempSync(path.join('/tmp/opencode', 'merge-test-'));
 let passed = 0;
 function test(name, fn) {

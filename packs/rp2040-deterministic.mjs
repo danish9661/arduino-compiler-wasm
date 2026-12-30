@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Deterministic native arduino-cli build path for RP2040 boards.
 //
 // WHY THIS EXISTS (evidence in docs/rp2040-determinism.md):
@@ -47,13 +48,13 @@ export const DEBUG_PREFIX = '/firmware';
 export const CWD_PREFIX = '/workdir';
 export const RANDOM_SEED = 'rp2040-det';
 
-const MAIN_ROOT = process.env.WASM_COMPILER_ROOT || '/home/danish1075/Pictures/wasm-compiler';
+const MAIN_ROOT = process.env.WASM_COMPILER_ROOT || `${HOME_DIR}/Pictures/wasm-compiler`;
 export const DEFAULT_SKETCH = path.join(MAIN_ROOT, 'eval/m0/rp2040/sketch');
 export const DEFAULT_OUT = process.env.RP2040_DET_OUT || '/tmp/opencode/rp2040-det';
 
 function defaultCli() {
   if (process.env.ARDUINO_CLI) return process.env.ARDUINO_CLI;
-  const known = '/home/danish1075/bin/arduino-cli';
+  const known = `${HOME_DIR}/bin/arduino-cli`;
   if (fs.existsSync(known)) return known;
   return 'arduino-cli'; // fall back to PATH
 }

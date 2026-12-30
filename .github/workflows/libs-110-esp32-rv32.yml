@@ -38,6 +38,7 @@ jobs:
       - name: Install arduino-cli and ESP32 3.3.10 core
         run: |
           set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
           curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/.local/bin" sh -s 1.5.1
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           "$HOME/.local/bin/arduino-cli" config init
@@ -51,7 +52,7 @@ jobs:
         run: |
           set -euo pipefail
           arduino-cli lib update-index
-          node - <<'NODE'
+          node --input-type=module - <<'NODE'
           import fs from 'node:fs';
           import { execFileSync } from 'node:child_process';
           const target = Number(process.env.TARGET || 110);
@@ -78,7 +79,7 @@ jobs:
           BUILTINS: 'EEPROM.h,SPI.h,Wire.h,FS.h,LittleFS.h,SPIFFS.h,Preferences.h,SD.h,Update.h,Ticker.h,ESP32Servo.h'
         run: |
           set -euo pipefail
-          node - <<'NODE'
+          node --input-type=module - <<'NODE'
           import fs from 'node:fs';
           import os from 'node:os';
           import path from 'node:path';

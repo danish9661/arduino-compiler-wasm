@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // ESP32 extension libraries: NimBLE-Arduino (BLE, and BLE HID through
 // NimBLEHIDDevice) and ESP32 HID Keyboard (BLE HID keyboard).
 //
@@ -25,10 +26,10 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CLI = '/home/danish1075/bin/arduino-cli';
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
 const USER = path.join(ROOT, 'scratch');
 const LEDGER = path.join(USER, 'ledger');
-const CORE_ROOT = path.join(process.env.HOME ?? '/home/danish1075', '.arduino15/packages/esp32/hardware/esp32');
+const CORE_ROOT = path.join(process.env.HOME ?? `${HOME_DIR}`, '.arduino15/packages/esp32/hardware/esp32');
 const REGISTRY = path.join(ROOT, 'data/fqbns.json');
 const FAMILY = path.join(ROOT, 'data/top-100-libraries.esp32.json');
 const CANONICAL = path.join(ROOT, 'data/top-100-libraries.json');

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // STM32 top-50 library store — offline, immutable, honest.
 //
 //   node packs/stm32-library-store.mjs build     # real GCC-built packs + catalogue + doc
@@ -47,9 +48,9 @@ const WORK = path.join(ROOT, 'dist/.stm32-top50-work');
 
 const FQBN = 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE';
 const CORE_VERSION = '2.12.0';
-const ARDUINO_CLI = '/home/danish1075/bin/arduino-cli';
-const CORE_LIBS = '/home/danish1075/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries';
-const USER_LIBS = '/home/danish1075/Arduino/libraries';
+const ARDUINO_CLI = `${HOME_DIR}/bin/arduino-cli`;
+const CORE_LIBS = `${HOME_DIR}/.arduino15/packages/STMicroelectronics/hardware/stm32/2.12.0/libraries`;
+const USER_LIBS = `${HOME_DIR}/Arduino/libraries`;
 const STATUSES = ['packed', 'installable-not-packed', 'not-applicable-to-family'];
 
 // The exact 50 names, in the order given by the user. Do not reorder or edit.
@@ -338,7 +339,7 @@ function buildOne(target, installed, harvested) {
     path: path.relative(ROOT, packPath), sha256: sha256(buf), bytes: buf.length,
     flagsHash: harvested.fh, objects, headers: headers.length,
     version: lib.version, architectures: lib.architectures,
-  }, source: lib.dir.replace(ROOT, '<repo>').replace('/home/danish1075', '<home>'),
+  }, source: lib.dir.replace(ROOT, '<repo>').replace(`${HOME_DIR}`, '<home>'),
     note: objects === 0
       ? `Header-only library pack: ${headers.length} header(s), no compiled objects by design; flags harvested from compile_commands.json.`
       : `Real GCC-built pack: ${objects} object(s), ${headers.length} header(s); flags harvested from compile_commands.json.` };

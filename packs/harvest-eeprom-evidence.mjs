@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Harvest the REAL arduino-cli reference build for the `eeprom-spi` sketch on
 // STM32 F1 (BLUEPILL_F103C8) and F411 (NUCLEO_F411RE).
 //
@@ -22,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRATCH = path.join(OUT, 'scratch/eeprom-spi');
 const EVIDENCE = path.join(OUT, 'eval/m0/stm32/eeprom-spi');
-const CLI = '/home/danish1075/bin/arduino-cli';
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const writeJson = (p, v) => {
@@ -61,7 +62,7 @@ export const SPECS = [
 ];
 
 const USER_LIB_OBJECT_RE = /\/(?:libraries\/)(EEPROM|SPI)\//;
-const TOOLCHAIN_PREFIX = '/home/danish1075/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc';
+const TOOLCHAIN_PREFIX = `${HOME_DIR}/.arduino15/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc`;
 
 function tokens(line) {
   if (/"|'/.test(line)) throw new Error('unexpected quoted argument in link line');
@@ -134,7 +135,7 @@ export function harvest(spec) {
       rewritten.push(`{{BUILD}}/${rel}`);
       continue;
     }
-    if (tok.startsWith('/home/danish1075/') && fs.existsSync(tok) && fs.statSync(tok).isFile()) {
+    if (tok.startsWith(`${HOME_DIR}/`) && fs.existsSync(tok) && fs.statSync(tok).isFile()) {
       inputs.push({ abs: tok, sha256: sha256(fs.readFileSync(tok)), bytes: fs.statSync(tok).size });
     }
     rewritten.push(tok);

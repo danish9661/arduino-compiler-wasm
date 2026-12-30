@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import { esp32FamilyHook, s3c6Stubs } from './esp32-family-hook.mjs';
-import { verifyPackFile, deserializePack } from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
+import { verifyPackFile, deserializePack } from './pack-format.mjs';
 
 const root = resolve(new URL('..', import.meta.url).pathname);
 const evalDir = join(root, 'eval/m0/esp32');
@@ -39,7 +39,7 @@ const check = (ok, label, detail = '') => {
 
 // 1. Copied registry: main families with esp32 replaced by our implemented hook.
 const registryPath = join(testDir, 'families.mjs');
-writeFileSync(registryPath, `import { FAMILIES as MAIN } from '/home/danish1075/Pictures/wasm-compiler/packs/families.mjs';
+writeFileSync(registryPath, `import { FAMILIES as MAIN } from './families.mjs';
 import { esp32FamilyHook } from '${join(root, 'packs/esp32-family-hook.mjs')}';
 export const FAMILIES = { ...MAIN, esp32: esp32FamilyHook };
 export const getFamily = (id) => FAMILIES[id];

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Multi-tab sketch L1 seam: our preprocessor vs arduino-cli (symbol level),
 // then clang sketch+helper + ld.lld against the real pico GCC core pack.
 // No L2 claim.
@@ -13,10 +14,10 @@ import { mergeSketch, definedSymbols } from './preprocess-rp2040.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CLANG = '/usr/bin/clang++';
-const LLD = '/home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld';
-const READELF = '/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-readelf';
-const SIZE = '/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-size';
-const PICOTOOL = '/home/danish1075/.arduino15/packages/rp2040/tools/pqt-picotool/5.0.0-9576866/picotool';
+const LLD = `${HOME_DIR}/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld`;
+const READELF = `${HOME_DIR}/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-readelf`;
+const SIZE = `${HOME_DIR}/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-size`;
+const PICOTOOL = `${HOME_DIR}/.arduino15/packages/rp2040/tools/pqt-picotool/5.0.0-9576866/picotool`;
 const EVIDENCE = path.join(ROOT, 'eval/m0/rp2040/multifile');
 function sh(a) {
   const r = spawnSync(a[0], a.slice(1), { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });

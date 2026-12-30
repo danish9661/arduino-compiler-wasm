@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Source-IDENTITY fallback for libraries whose in-page clang compile fails on
 // GCC-only constructs (FastLED AVR inline asm). See docs/gcc-only-libraries.md.
 //
@@ -13,11 +14,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { createHash } from 'node:crypto';
-import { verifyPackFile, deserializePack, sha256 } from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
+import { verifyPackFile, deserializePack, sha256 } from './pack-format.mjs';
 
 export const SCHEMA = 1;
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-export const MAIN_ROOT = '/home/danish1075/Pictures/wasm-compiler';
+export const MAIN_ROOT = `${HOME_DIR}/Pictures/wasm-compiler`;
 export const AVR_UNO_FLAGS_HASH = 'c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03';
 export const DEFAULT_CATALOG = path.join(ROOT, 'dist/gcc-fallback/catalog.json');
 

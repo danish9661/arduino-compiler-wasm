@@ -468,3 +468,82 @@ export async function runGccTool(toolchain, toolName, argv, files = new Map(), o
   }
   return { status, stdout, stderr, outputs };
 }
+
+/**
+ * Unpack a `sysroot.tar` (or `.tar.gz`) produced by
+ * `scripts/verify-gcc-wasm.mjs --export-browser-plan` into a VFS Map
+ * keyed by `/vfs/...` paths ready for cc1plus/ld MEMFS mounting.
+ */
+export async function unpackSysrootArchive(bytes, { gzip = false, expectedSha256 = null } = {}) {
+  const raw = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  if (expectedSha256) {
+    const got = await sha256Hex(raw);
+    if (got !== expectedSha256.toLowerCase()) {
+      throw new Error(`E_SYSROOT_SHA_MISMATCH: expected ${expectedSha256.slice(0, 12)}…, got ${got.slice(0, 12)}…`);
+    }
+  }
+  const tarBytes = gzip ? await gunzip(raw) : raw;
+  const parsed = parseTar(tarBytes);
+  const vfs = new Map();
+  for (const [k, v] of parsed) {
+    vfs.set(k.startsWith('/') ? k : `/${k}`, v);
+  }
+  return vfs;
+}
+
+/**
+ * Replay a recorded non-AVR board build plan (`plan.json` + `sysroot.tar` Map)
+ * completely in browser MEMFS: cc1plus -> as -> ld -> objcopy.
+ */
+export async function buildNonAvrGccSketch(toolchain, plan, sysrootFiles, sketchSrc, onProgress = () => {}) {
+  if (!plan?.cc1Argv || !plan?.asArgv || !plan?.ldArgv) {
+    throw new Error('buildNonAvrGccSketch requires plan.json with cc1Argv, asArgv, and ldArgv');
+  }
+  const prefix = plan.wasmPrefix || plan.prefix || toolchain.prefix;
+  const cc1Files = new Map(sysrootFiles);
+  cc1Files.set('/out/sketch.cpp', sketchSrc);
+
+  onProgress('cc1plus', `Compiling ${plan.fqbn} with cc1plus.wasm…`, 25);
+  const cRes = await runGccTool(toolchain, 'cc1plus', plan.cc1Argv, cc1Files, ['/out/sketch.s']);
+  const asmBytes = cRes.outputs.get('/out/sketch.s');
+  if (cRes.status !== 0 || !asmBytes) {
+    return { ok: false, step: 'cc1plus', stderr: cRes.stderr, stdout: cRes.stdout };
+  }
+
+  onProgress('as', `Assembling ${plan.fqbn} with ${prefix}-as.wasm…`, 50);
+  const aRes = await runGccTool(
+    toolchain, `${prefix}-as`, plan.asArgv,
+    new Map([['/out/sketch.s', asmBytes]]), ['/out/sketch.o'],
+  );
+  const objBytes = aRes.outputs.get('/out/sketch.o');
+  if (aRes.status !== 0 || !objBytes) {
+    return { ok: false, step: 'as', stderr: aRes.stderr, stdout: aRes.stdout };
+  }
+
+  onProgress('ld', `Linking ${plan.fqbn} with ${prefix}-ld.wasm…`, 75);
+  const ldFiles = new Map(sysrootFiles);
+  ldFiles.set('/out/sketch.o', objBytes);
+  const ldRes = await runGccTool(toolchain, `${prefix}-ld`, plan.ldArgv, ldFiles, ['/out/sketch.elf']);
+  const elfBytes = ldRes.outputs.get('/out/sketch.elf');
+  if (ldRes.status !== 0 || !elfBytes) {
+    return { ok: false, step: 'ld', stderr: ldRes.stderr, stdout: ldRes.stdout };
+  }
+
+  if (plan.needsEsptool || !plan.ocArgv) {
+    onProgress('done', `Linked ${plan.fqbn} ELF (${elfBytes.length} B)`, 100);
+    return { ok: true, fqbn: plan.fqbn, elf: elfBytes, bin: null, ext: 'elf' };
+  }
+
+  onProgress('objcopy', `Packaging ${plan.fqbn} .${plan.ext || 'bin'}…`, 90);
+  const outPath = `/out/sketch.${plan.ext || 'bin'}`;
+  const ocRes = await runGccTool(
+    toolchain, `${prefix}-objcopy`, plan.ocArgv,
+    new Map([['/out/sketch.elf', elfBytes]]), [outPath],
+  );
+  const binBytes = ocRes.outputs.get(outPath);
+  if (ocRes.status !== 0 || !binBytes) {
+    return { ok: false, step: 'objcopy', stderr: ocRes.stderr, stdout: ocRes.stdout };
+  }
+  onProgress('done', `Built ${plan.fqbn} .${plan.ext || 'bin'} (${binBytes.length} B)`, 100);
+  return { ok: true, fqbn: plan.fqbn, elf: elfBytes, bin: binBytes, ext: plan.ext || 'bin' };
+}

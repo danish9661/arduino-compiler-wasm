@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Guards for the deterministic F411 core pack: plan steps[], pack-relative paths,
 // canonical flagsHash parity, real pack verification from main, and L1 evidence.
 // NATIVE-ONLY; no browser/L2/ready claim is made by this test.
@@ -9,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const { deserializePack, flagsHash, abiFlagsFrom, verifyPackFile } =
   await import(path.join(MAIN, 'packs/pack-format.mjs'));
 

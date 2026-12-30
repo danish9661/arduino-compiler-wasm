@@ -21,7 +21,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   deserializePack, serializePack, verifyPackBuffer, fileHashes, planBytes,
-} from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
+} from './pack-format.mjs';
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const EVAL = path.join(ROOT, 'eval/m0/esp32');

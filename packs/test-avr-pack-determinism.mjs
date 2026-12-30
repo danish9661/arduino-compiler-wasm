@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Proves the AVR pack is byte-identical for identical inputs via BOTH the CLI
 // (build-cores-avr.mjs) and the family hook, with canonical tar/metadata and an
 // offline verify.mjs gate. No wall-clock or absolute-path provenance allowed.
@@ -11,7 +12,7 @@ import { ROOT as HOOK_ROOT, hooks } from './avr-family-hook.mjs';
 
 const ROOT = HOOK_ROOT;
 const CLI = path.join(ROOT, 'packs/build-cores-avr.mjs');
-const GCCH = '/home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7';
+const GCCH = `${HOME_DIR}/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7`;
 const UP_PGM = path.join(GCCH, 'avr/include/avr/pgmspace.h');
 const UP_SCRIPT = path.join(GCCH, 'avr/lib/ldscripts/avr5.xn');
 const results = [];

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Worktree aggregate for the ESP32 suites. All scripts come from the read-only
 // main lane EXCEPT the three path-fixed copies in this worktree (golden, image,
 // all-tests driver itself). Two suites are named SKIPs — their tools are absent
@@ -11,7 +12,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const WT = resolve(new URL('..', import.meta.url).pathname);
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const evalDir = join(WT, 'eval/m0/esp32');
 const logDir = join(evalDir, 'all-tests');
 mkdirSync(logDir, { recursive: true });

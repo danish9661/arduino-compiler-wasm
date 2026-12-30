@@ -34,6 +34,7 @@ function parseArgs(argv) {
     else if (k === '--cli') args.cli = argv[++i];
     else if (k === '--ext') args.ext = argv[++i];
     else if (k === '--work') args.work = argv[++i];
+    else if (k === '--export-browser-plan') args.exportBrowserPlan = argv[++i];
     else if (k === '--include') args.includes.push(...argv[++i].split(',').map((s) => s.trim()).filter(Boolean));
     else throw new Error(`Unknown arg: ${k}`);
   }
@@ -877,6 +878,115 @@ fs.writeFileSync(${JSON.stringify(captureFile)}, expand(process.argv.slice(2)).j
     }
     out.stageDiag = diag;
   }
+  if (args.exportBrowserPlan) {
+    const outDir = path.resolve(args.exportBrowserPlan);
+    fs.mkdirSync(outDir, { recursive: true });
+    // Collect unique mounted files across cc1plus + ld, normalized to portable /vfs/... paths.
+    const pathMap = new Map();
+    const sysrootFiles = new Map();
+    const toVfs = (absPath) => {
+      if (typeof absPath !== 'string' || !absPath.startsWith('/')) return absPath;
+      if (absPath.startsWith('/out/')) return absPath;
+      if (pathMap.has(absPath)) return pathMap.get(absPath);
+      const norm = absPath.replace(/^\/+/, '');
+      const vfs = `/vfs/${norm}`;
+      pathMap.set(absPath, vfs);
+      return vfs;
+    };
+    const rewriteArgv = (argv, isCc1 = false) => argv.map((tok) => {
+      if (tok.startsWith('/out/')) return tok;
+      if (isCc1 && (tok === sketchCppPath || tok.endsWith('/sketch.ino.cpp'))) return '/out/sketch.cpp';
+      if (tok.startsWith('/')) return toVfs(tok);
+      for (const flag of ['-I', '-L', '-T']) {
+        if (tok.startsWith(flag + '/')) return flag + toVfs(tok.slice(flag.length));
+      }
+      const eq = tok.indexOf('=/');
+      if (eq > 0 && tok.startsWith('--')) return tok.slice(0, eq + 1) + toVfs(tok.slice(eq + 1));
+      return tok;
+    });
+    for (const [k, v] of cc1Files) {
+      if (k.startsWith('/out/') || k === sketchCppPath || k.endsWith('/sketch.ino.cpp')) continue;
+      const vfs = toVfs(k);
+      if (!sysrootFiles.has(vfs)) sysrootFiles.set(vfs, v instanceof Uint8Array ? v : Buffer.from(v));
+    }
+    for (const [k, v] of ldFiles) {
+      if (k.startsWith('/out/')) continue;
+      const vfs = toVfs(k);
+      if (!sysrootFiles.has(vfs)) sysrootFiles.set(vfs, v instanceof Uint8Array ? v : Buffer.from(v));
+    }
+    // Write portable ustar archive (matching web/gcc-toolchain.js parseTar()).
+    const tarChunks = [];
+    const writeOct = (buf, off, len, val) => {
+      const s = val.toString(8).padStart(len - 1, '0') + '\0';
+      buf.write(s.slice(-len), off, len, 'ascii');
+    };
+    for (const [vfsPath, data] of sysrootFiles) {
+      const rel = vfsPath.replace(/^\/+/, '');
+      const hdr = Buffer.alloc(512, 0);
+      const nameBytes = Buffer.from(rel, 'utf8');
+      if (nameBytes.length <= 100) {
+        nameBytes.copy(hdr, 0);
+      } else {
+        const slash = rel.lastIndexOf('/');
+        if (slash <= 0 || slash > 155 || rel.length - slash - 1 > 100) continue;
+        Buffer.from(rel.slice(slash + 1), 'utf8').copy(hdr, 0);
+        Buffer.from(rel.slice(0, slash), 'utf8').copy(hdr, 345);
+      }
+      writeOct(hdr, 100, 8, 0o644);
+      writeOct(hdr, 108, 8, 0);
+      writeOct(hdr, 116, 8, 0);
+      writeOct(hdr, 124, 12, data.length);
+      writeOct(hdr, 136, 12, 0);
+      hdr.fill(0x20, 148, 156);
+      hdr[156] = 48; // '0' regular file
+      hdr.write('ustar\0', 257, 6, 'ascii');
+      hdr.write('00', 263, 2, 'ascii');
+      let sum = 0;
+      for (let i = 0; i < 512; i++) sum += hdr[i];
+      writeOct(hdr, 148, 8, sum);
+      tarChunks.push(hdr, data);
+      const pad = (512 - (data.length % 512)) % 512;
+      if (pad) tarChunks.push(Buffer.alloc(pad, 0));
+    }
+    tarChunks.push(Buffer.alloc(1024, 0));
+    const tarBuf = Buffer.concat(tarChunks);
+    const { createHash } = await import('node:crypto');
+    const tarSha = createHash('sha256').update(tarBuf).digest('hex');
+    const tarPath = path.join(outDir, 'sysroot.tar');
+    fs.writeFileSync(tarPath, tarBuf);
+    const ocArgvExport = esptoolLine
+      ? null
+      : (objcopyLine
+        ? splitShellLine(objcopyLine).slice(1).map((t) => {
+          if (t.endsWith('.elf')) return '/out/sketch.elf';
+          if (t.endsWith(`.${args.ext}`)) return `/out/sketch.${args.ext}`;
+          return t;
+        })
+        : ['-O', args.ext === 'hex' ? 'ihex' : 'binary', '/out/sketch.elf', `/out/sketch.${args.ext}`]);
+    const plan = {
+      schema: 1,
+      fqbn: args.fqbn,
+      prefix: args.prefix,
+      wasmPrefix: args.wasmPrefix || args.prefix,
+      ext: args.ext,
+      cc1Argv: rewriteArgv(cc1Argv, true),
+      asArgv: rewriteArgv(asArgv),
+      ldArgv: rewriteArgv(ldArgv),
+      ocArgv: ocArgvExport,
+      needsEsptool: Boolean(esptoolLine),
+      sysroot: {
+        file: 'sysroot.tar',
+        bytes: tarBuf.length,
+        sha256: tarSha,
+        fileCount: sysrootFiles.size,
+      },
+      referenceMatch: Boolean(verdict.match),
+      referenceSha256: verdict.referenceSha256 || createHash('sha256').update(fs.readFileSync(refPath)).digest('hex'),
+    };
+    fs.writeFileSync(path.join(outDir, 'plan.json'), JSON.stringify(plan, null, 2) + '\n');
+    console.log(`[export-browser-plan] wrote ${outDir}/plan.json + sysroot.tar (${sysrootFiles.size} files, ${tarBuf.length} B, sha256=${tarSha.slice(0, 12)})`);
+  }
+
   console.log(JSON.stringify(out));
   if (!verdict.match) process.exitCode = 1;
 }

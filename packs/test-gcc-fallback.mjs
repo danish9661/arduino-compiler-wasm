@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Tests for the source-identity GCC pack fallback (queue item 3/4).
 //   node --test packs/test-gcc-fallback.mjs
 // All fixtures come from the REAL installed unmodified FastLED source and the
@@ -12,9 +13,9 @@ import {
   sourceTreeSha256FromDir, sourceTreeSha256FromZip, resolveGCCFallback, loadGCCCatalog,
   GCCSourceMismatchError, GCCPackIntegrityError, keyOf, AVR_UNO_FLAGS_HASH, ROOT,
 } from './gcc-fallback.mjs';
-import { verifyPackBuffer, deserializePack, sha256 } from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
+import { verifyPackBuffer, deserializePack, sha256 } from './pack-format.mjs';
 
-const LIB_DIR = '/home/danish1075/Arduino/libraries/FastLED';
+const LIB_DIR = `${HOME_DIR}/Arduino/libraries/FastLED`;
 const CATALOG = path.join(ROOT, 'dist/gcc-fallback/catalog.json');
 const NAME = 'FastLED', VERSION = '3.10.10', FAMILY = 'avr';
 const KEY = keyOf({ name: NAME, version: VERSION, family: FAMILY, flagsHash: AVR_UNO_FLAGS_HASH });

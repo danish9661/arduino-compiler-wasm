@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Immutable, offline library store (plan D5 / §6.4): catalog -> local store
 // -> named error. No runtime server. All copies are byte-identical and pinned
 // by sha256 + flagsHash.
@@ -130,11 +131,11 @@ export function resolveTop50Path(explicit) {
   const fromEnv = TOP50_ENV_VARS.map(k => process.env[k]).find(Boolean);
   return path.resolve(explicit || fromEnv || TOP50_PATH);
 }
-const INDEX_PATH = '/home/danish1075/.arduino15/library_index.json';
-const CORE_LIBS = '/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries';
-const USER_LIBS = '/home/danish1075/Arduino/libraries';
-const MAIN_WIRE_PACK = '/home/danish1075/Pictures/wasm-compiler/dist/libs/wire/1.0/rp2040/608479fd/pack.tar.br';
-const MAIN_CORE_PACK = '/home/danish1075/Pictures/wasm-compiler/dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br';
+const INDEX_PATH = `${HOME_DIR}/.arduino15/library_index.json`;
+const CORE_LIBS = `${HOME_DIR}/.arduino15/packages/rp2040/hardware/rp2040/6.0.0/libraries`;
+const USER_LIBS = `${HOME_DIR}/Arduino/libraries`;
+const MAIN_WIRE_PACK = `${HOME_DIR}/Pictures/wasm-compiler/dist/libs/wire/1.0/rp2040/608479fd/pack.tar.br`;
+const MAIN_CORE_PACK = `${HOME_DIR}/Pictures/wasm-compiler/dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br`;
 export const STATUS = ['packed', 'installable-not-packed', 'not-applicable-to-family'];
 
 export function loadTop50(file) {

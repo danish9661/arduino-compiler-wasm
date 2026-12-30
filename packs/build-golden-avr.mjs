@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Generate plan §9.1 golden VECTORS (hashes + sizes only) from real arduino-cli
 // reference firmware. NEVER writes a binary under eval/golden/.
 import fs from 'node:fs';
@@ -8,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { deserializePack } from './pack-format.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const CLI = '/home/danish1075/bin/arduino-cli';
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
 const READELF = '/usr/bin/llvm-readelf';
 const GOLDEN = path.join(ROOT, 'eval/golden/avr');
 const REF = path.join(ROOT, 'dist/.golden-ref');

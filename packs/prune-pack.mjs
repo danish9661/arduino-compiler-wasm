@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Conservative core-pack pruning (speed blocker fix, plan §10).
 //
 //   node packs/prune-pack.mjs [--in <pack.tar.br>] [--out <pack.tar.br>]
@@ -26,10 +27,10 @@ import {
   sha256 as sha256Hex,
 } from './pack-format.mjs';
 
-const GCC = '/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866';
+const GCC = `${HOME_DIR}/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866`;
 const AR = path.join(GCC, 'bin/arm-none-eabi-ar');
 const CLANGXX = '/usr/bin/clang++';
-const LLD = '/home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld';
+const LLD = `${HOME_DIR}/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld`;
 const READELF = path.join(GCC, 'bin/arm-none-eabi-readelf');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_IN = path.join(ROOT, 'dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br');
@@ -39,7 +40,7 @@ const CANDIDATE_ARGV = path.join(ROOT, 'eval/m0/rp2040/build/candidate/clang.arg
 const DEFAULT_MAP = path.join(ROOT, 'eval/m0/rp2040/build/reference/sketch.ino.map');
 const DEFAULT_LLD_MAP = path.join(ROOT, 'eval/m0/rp2040/build/candidate/app.map');
 const PKG_ROOT = path.dirname(GCC); // .../pqt-gcc  (matches include/gcc/<version>/... in the pack)
-const CORE_DIR = '/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0';
+const CORE_DIR = `${HOME_DIR}/.arduino15/packages/rp2040/hardware/rp2040/6.0.0`;
 const SYSROOT_DIRS = [
   path.join(GCC, 'arm-none-eabi/include/c++/16.1.0'),
   path.join(GCC, 'arm-none-eabi/include/c++/16.1.0/arm-none-eabi/thumb'),

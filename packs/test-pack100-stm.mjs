@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Validation for the STM32 pack100 work: both 100-row per-FQBN manifests,
 // every packed row's REAL pack file, and the eval reports.
 //
@@ -13,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const ROOT = path.resolve(import.meta.dirname, '..');
 const WORKTREES = path.dirname(ROOT);
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));

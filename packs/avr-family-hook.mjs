@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // AVR family hook for packs/families.mjs (registry contract in docs/packaging.md §
 // Per-family hook contract). All work is on in-memory copies; upstream is read-only.
 import fs from 'node:fs';
@@ -9,8 +10,8 @@ import { transformText as transformScript, RULES as SCRIPT_RULES } from './avr-l
 import { buildPack, boardProfile } from './build-cores-avr.mjs';
 
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-export const CORE_DIR = '/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8';
-export const GCC_PKG = '/home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7';
+export const CORE_DIR = `${HOME_DIR}/.arduino15/packages/arduino/hardware/avr/1.8.8`;
+export const GCC_PKG = `${HOME_DIR}/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7`;
 
 /** Hook: ({files, ctx}) -> files. files maps pack-relative path -> Buffer. */
 export function transformIncludeTree({ files, ctx = {} } = {}) {

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // REAL STM32F407VG (DISCO_F407VG) core-pack builder (CI/reference side).
 // Adapts the F411 recipe (packs/build-core-f411.mjs + eval/m0/stm32/f411/
 // f411-seam.mjs) for STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG:
@@ -42,7 +43,7 @@ const CAND_LINK = join(BUILD, 'candidate/link');
 const OUT = join(ROOT, 'dist/packs');
 const REUSE = process.env.DISCO407_REUSE === '1';
 const ARDUINO_CLI = process.env.ARDUINO_CLI
-  || (existsSync('/home/danish1075/bin/arduino-cli') ? '/home/danish1075/bin/arduino-cli' : 'arduino-cli');
+  || (existsSync(`${HOME_DIR}/bin/arduino-cli`) ? `${HOME_DIR}/bin/arduino-cli` : 'arduino-cli');
 
 function run(cmd, args, { env = process.env } = {}) {
   const r = spawnSync(cmd, args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env });

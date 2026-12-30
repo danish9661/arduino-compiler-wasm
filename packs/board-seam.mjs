@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Per-board L1 seam evidence: native clang sketch + ld.lld against that
 // board's REAL GCC core pack (pruned), compared to its arduino-cli reference.
 //   node packs/board-seam.mjs --slug rp2040-rp2040-rpipicow
@@ -12,9 +13,9 @@ import { deserializePack, loadLayeredPackFile, findPacks, sha256 } from './pack-
 import { augmentSysroot, payloadFiles, provePack } from './prune-pack.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SIZE = '/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-size';
-const READELF = '/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-readelf';
-const LLD_DEFAULT = '/home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld';
+const SIZE = `${HOME_DIR}/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-size`;
+const READELF = `${HOME_DIR}/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-readelf`;
+const LLD_DEFAULT = `${HOME_DIR}/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld`;
 const SHORT = {
   'rp2040-rp2040-rpipico': 'pico',
   'rp2040-rp2040-rpipicow': 'pico-w',

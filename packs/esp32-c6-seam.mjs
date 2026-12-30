@@ -7,7 +7,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, resolve, basename } from 'node:path';
-import { deserializePack } from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
+import { deserializePack } from './pack-format.mjs';
 
 const root = resolve(new URL('..', import.meta.url).pathname);
 const evalDir = join(root, 'eval/m0/esp32');

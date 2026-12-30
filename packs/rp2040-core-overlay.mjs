@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Deterministic pack-local header overlay for the four published RP2040 core
 // packs. Fixes the SSD1306/Wire clang failure:
 //   include/cores/rp2040/api/HardwareI2C.h:2:10: fatal error:
@@ -26,12 +27,12 @@ import { fileURLToPath } from 'node:url';
 import {
   sha256, canonicalJSON, fileHashes, planBytes, metaBytes,
   serializePack, deserializePack, verifyPackBuffer,
-} from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
+} from './pack-format.mjs';
 
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MAIN_PACKS = '/home/danish1075/Pictures/wasm-compiler/dist/packs';
-const CORE_SRC = '/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0';
-const GCC_CPP_SRC = '/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0';
+const MAIN_PACKS = `${HOME_DIR}/Pictures/wasm-compiler/dist/packs`;
+const CORE_SRC = `${HOME_DIR}/.arduino15/packages/rp2040/hardware/rp2040/6.0.0`;
+const GCC_CPP_SRC = `${HOME_DIR}/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0`;
 const GCC_CPP_PACK_ROOT = 'include/gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0';
 const MANIFEST = path.join(WT, 'dist/packs/pack.manifest.json');
 const HEADER_RE = /\.(h|hpp|hh|hxx|inc)$/i;

@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { join, resolve, basename } from 'node:path';
-import { stub } from '/home/danish1075/Pictures/wasm-compiler/packs/families.mjs';
+import { stub } from './families.mjs';
 
 const root = resolve(new URL('..', import.meta.url).pathname);
 const evalDir = join(root, 'eval/m0/esp32');

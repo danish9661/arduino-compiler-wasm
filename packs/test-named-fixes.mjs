@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Offline integrity gate for the named-fix worktree. No network, no fabrication.
 //   * every newly packed row: file reopened, bytes/sha256 recomputed, canonical
 //     verifyPackBuffer({expectedFlagsHash}) PASS, meta/plan flagsHash == manifest
@@ -11,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const MAIN_ROOT = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN_ROOT = `${HOME_DIR}/Pictures/wasm-compiler`;
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const pf = await import(pathToFileURL(path.join(MAIN_ROOT, 'packs/pack-format.mjs')).href);
 const { sha256, verifyPackBuffer, deserializePack } = pf;

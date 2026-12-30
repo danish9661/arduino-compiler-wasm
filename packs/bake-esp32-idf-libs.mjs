@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // PACKSPEC §2.3.2: bake every plan-referenced IDF archive into the ESP32 full
 // core packs' lnk/ tree. Missing = unique `-l<name>` in the board target's
 // harvested link libs with no lnk/lib<name>.a in the pack. Bytes are copied
@@ -14,7 +15,7 @@ import path from 'node:path';
 import { deserializePack, serializePack, verifyPackBuffer, planBytes, fileHashes, sha256 } from './pack-format.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const TOOLS = '/home/danish1075/.arduino15/packages/esp32/tools';
+const TOOLS = `${HOME_DIR}/.arduino15/packages/esp32/tools`;
 const CHIP = { 'esp32:esp32:esp32': 'esp32', 'esp32:esp32:esp32s3': 'esp32s3', 'esp32:esp32:esp32c3': 'esp32c3', 'esp32:esp32:esp32c6': 'esp32c6', 'esp32:esp32:esp32h2': 'esp32h2', 'esp32:esp32:esp32p4': 'esp32p4' };
 const onlyIdx = process.argv.indexOf('--board');
 const ONLY = onlyIdx >= 0 ? process.argv[onlyIdx + 1] : null;

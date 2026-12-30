@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSy
 import { createHash } from 'node:crypto';
 import { join, resolve, relative, dirname, basename } from 'node:path';
 
-const CANON = '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
+const CANON = './pack-format.mjs';
 const { serializePack, fileHashes, planBytes, flagsHash, verifyPackBuffer } = await import(CANON);
 
 const ROOT = resolve(dirname(new URL(import.meta.url).pathname), '..');

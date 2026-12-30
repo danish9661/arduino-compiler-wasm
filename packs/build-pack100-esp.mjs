@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // pack100 ESP32 lane — install pinned libraries with arduino-cli into worktree
 // scratch, compile real canaries for each board, and publish verified library packs.
 //
@@ -15,14 +16,14 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
-const MAIN_ROOT = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN_ROOT = `${HOME_DIR}/Pictures/wasm-compiler`;
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const CLI = '/home/danish1075/bin/arduino-cli';
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
 const OBJCOPY = '/usr/bin/llvm-objcopy';
 const USER_DIR = path.join(ROOT, 'scratch');
 const LIB_DIR = path.join(USER_DIR, 'libraries');
 const LEDGER_DIR = path.join(USER_DIR, 'ledger');
-const CORE_ROOT = '/home/danish1075/.arduino15/packages/esp32/hardware/esp32/3.3.10';
+const CORE_ROOT = `${HOME_DIR}/.arduino15/packages/esp32/hardware/esp32/3.3.10`;
 const S31_CORE_ROOT = '/tmp/opencode/a15/packages/esp32/hardware/esp32/4.0.0';
 const S31_CLI_CONFIG = '/tmp/opencode/a15/arduino-cli.yaml';
 const SLUGS = ['esp32-esp32-esp32', 'esp32-esp32-esp32s3', 'esp32-esp32-esp32c3', 'esp32-esp32-esp32c6', 'esp32-esp32-esp32h2', 'esp32-esp32-esp32p4', 'esp32-esp32-esp32c5', 'esp32-esp32-esp32s31'];

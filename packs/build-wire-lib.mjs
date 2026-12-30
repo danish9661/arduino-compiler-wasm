@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Build a REAL GCC-built Wire library pack from unmodified core sources.
 // Source: rp2040:rp2040@6.0.0 libraries/Wire (header) + the Wire.cpp.o that
 // arduino-cli produced in the bigfirmware reference build.
@@ -10,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { sha256, flagsHash, serializePack, fileHashes, planBytes, deserializePack } from './pack-format.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CORE = '/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0';
+const CORE = `${HOME_DIR}/.arduino15/packages/rp2040/hardware/rp2040/6.0.0`;
 const WIRE = path.join(CORE, 'libraries/Wire');
 const OBJ = path.join(ROOT, 'eval/m0/rp2040/bigfirmware/build/reference/libraries/Wire/Wire.cpp.o');
 const CORE_PACK = path.join(ROOT, 'dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br');

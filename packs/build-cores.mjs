@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Core pack harvester (agent.md §3 / plan §5.2).
 //
 //   node packs/build-cores.mjs --family rp2040 --fqbn rp2040:rp2040:rpipico \
@@ -20,7 +21,7 @@ import {
 } from './pack-format.mjs';
 import { FAMILIES, assertImplemented, fqbnReason, profileFor, hooksFor } from './families.mjs';
 
-const CLI = '/home/danish1075/bin/arduino-cli';
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
 const ARDUINO = path.join(os.homedir(), '.arduino15/packages');
 
 // Family registry, target triple and harvest hooks live in packs/families.mjs.

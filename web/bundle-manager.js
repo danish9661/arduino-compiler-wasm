@@ -504,12 +504,15 @@ export function formatBytes(n) {
 }
 
 function normalizeZipPath(p) {
-  return String(p || '')
+  let s = String(p || '')
     .replace(/^https?:\/\/[^/]+/i, '')
+    .replace(/[?#].*$/, '');
+  try { s = decodeURIComponent(s); } catch {}
+  return s
     .replace(/^\/+/, '')
     .replace(/^arduino-compiler-wasm\//i, '')
-    .replace(/\\/g, '/')
-    .replace(/[?#].*$/, '');
+    .replace(/^packs\/main\//i, '')
+    .replace(/\\/g, '/');
 }
 
 /**

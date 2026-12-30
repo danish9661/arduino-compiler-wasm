@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // REPRODUCE (queue item 1): in-page clang compile of a real FastLED@3.10.10 TU
 // against the hash-pinned upstream clang-v3 REFERENCE clang.wasm, driven by OUR
 // WASI host (read-only eval/wasi-host/wasi.mjs in main). Nothing is fabricated:
@@ -11,12 +12,12 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 // Our WASI host lives in main (read-only); this worktree only consumes it.
-import { WASIHost, createWasiImports, WasiExitError } from '/home/danish1075/Pictures/wasm-compiler/eval/wasi-host/wasi.mjs';
+import { WASIHost, createWasiImports, WasiExitError } from '../eval/wasi-host/wasi.mjs';
 
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
-const REF = '/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
+const REF = `${HOME_DIR}/Pictures/wasm-compiler-cache/toolchain/clang-v3`;
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const LIB = '/home/danish1075/Arduino/libraries/FastLED';
+const LIB = `${HOME_DIR}/Arduino/libraries/FastLED`;
 const TU = 'src/fl/build/src.cpp'; // real arduino-cli unity TU: includes hsv2rgb.cpp.hpp AVR asm
 const OUT = path.join(ROOT, 'scratch/logs');
 const CORE_FLAGS_HASH = 'c258fcb943d0727f509b7a77745220b234e464294ce967d915d585e7a52bab03';

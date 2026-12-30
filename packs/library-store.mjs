@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Local on-disk library store for frequently used extra libraries — EXTENDED for the
 // 50-most-used library store (M0 AVR r3). Based on the main-lane copy in
 // /home/danish1075/Pictures/wasm-compiler/packs/library-store.mjs (read-only); this is
@@ -11,7 +12,7 @@ import crypto from 'node:crypto';
 import { verifyPackFile, sha256 } from './pack-format.mjs';
 
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-export const MAIN_ROOT = '/home/danish1075/Pictures/wasm-compiler';
+export const MAIN_ROOT = `${HOME_DIR}/Pictures/wasm-compiler`;
 export const STORE_DIR = path.join(ROOT, 'dist/library-store');
 export const MANIFEST = path.join(STORE_DIR, 'store.json');
 export const TOP50_NAMES = path.join(ROOT, 'data/top-50-libraries.json');

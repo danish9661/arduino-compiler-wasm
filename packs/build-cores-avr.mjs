@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Build an immutable AVR core pack for arduino:avr:uno, from harvested inputs only.
 // No upstream source edit, no hand-added ABI flag. All pack bytes are derived from
 // pinned inputs + canonical metadata; no absolute local path or wall-clock time.
@@ -16,9 +17,9 @@ import { transformIncludeTree, PINNED_PGMSPACE_SHA256 } from './avr-progmemo.mjs
 import { transformLinkerScript, PINNED_AVR5_SHA256 } from './avr-linker-script.mjs';
 
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const CLI = '/home/danish1075/bin/arduino-cli';
-const GCCH = '/home/danish1075/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7';
-const CORE = '/home/danish1075/.arduino15/packages/arduino/hardware/avr/1.8.8';
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
+const GCCH = `${HOME_DIR}/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7`;
+const CORE = `${HOME_DIR}/.arduino15/packages/arduino/hardware/avr/1.8.8`;
 const OBJCOPY = '/usr/bin/llvm-objcopy';
 const AR = path.join(GCCH, 'bin/avr-ar');
 const SKETCH_LOGICAL = 'eval/m0/avr/sketch';       // provenance: worktree-relative, not absolute

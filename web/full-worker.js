@@ -998,8 +998,18 @@ export function makeFullBuilder(ctx) {
         artifact: null, steps: [], error: { step: 'preflight', exit: null, message }, totalMs: 0 });
       return;
     }
+    if ((cfg.compilerBackend ?? 'clang') !== 'clang') {
+      const message = `E_BACKEND_UNAVAILABLE: full-worker only handles clang; got compilerBackend=${cfg.compilerBackend}`;
+      ctx.progress(id, 'error', message, 100);
+      ctx.post({ type: 'result', id, ok: false, mode: cfg.mode, target: cfg.fqbn, fqbn: cfg.fqbn,
+        compilerBackend: cfg.compilerBackend,
+        artifact: null, steps: [], error: { step: 'preflight', exit: null, message }, totalMs: 0 });
+      return;
+    }
     const sigInput = [
-      'full-v1', cfg.fqbn, source,
+      'full-v1',
+      `backend:${cfg.compilerBackend ?? 'clang'}`,
+      cfg.fqbn, source,
       ...(cfg.packs ?? []).map((p) => p.sha256),
       ...(cfg.libs ?? []).map((p) => p.key),
       ...(cfg.zips ?? []).map((p) => p.sha256),

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // RP2040 plan repair: the pinned pqt-gcc maps int32_t/uint32_t to long types
 // while clang maps them to int. The real GCC-built Adafruit SSD1306 objects
 // therefore export a constructor mangled with `m` (unsigned long); a clang-
@@ -18,7 +19,7 @@ import {
 } from './pack-format.mjs';
 
 const ROOT = path.resolve(process.argv[2] || '.');
-const GCC = '/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-gcc';
+const GCC = `${HOME_DIR}/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/bin/arm-none-eabi-gcc`;
 const macros = {};
 for (const line of execFileSync(GCC, ['-dM', '-E', '-'], { input: '', encoding: 'utf8' }).split('\n')) {
   const m = /^#define\s+(__INT32_TYPE__|__UINT32_TYPE__)\s+(.+)$/.exec(line.trim());

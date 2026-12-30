@@ -127,7 +127,7 @@ const RP2040 = {
     full: 'dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br',
     fullSha: 'f7348fdfe73e788bf781e5b0803111441bfba4b6de85e9b566d0ccc4f61482db',
     pruned: 'dist/packs/pruned/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br',
-    prunedSha: 'bed96fbfd2e84715e1b1a2c65dc8a1741e36f143b9ae818f3ec960986776e587',
+    prunedSha: 'bf23be7df4ed0ab7a079b8049e9038ce3091420389cc608e5f213e240ceece27',
     browserBuild: 'eval/picoemu/candidate/pico/browser-build.json',
     browserElf: 'eval/picoemu/candidate/pico/pico.elf',
     browserUf2: 'eval/picoemu/candidate/pico/pico.uf2',
@@ -256,13 +256,13 @@ const ESP32_FLAGS = 'cb661e7bf54c6fc1bf49970b2f5b33363c788cb3d121da8d5f81f74dcfa
 const ESP32 = {
   c3: {
     rel: 'dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c3/cb661e7bf54c/pack.tar.br',
-    sha256: '093767356ff96c63a13e82397238f2d766b7c95becb5ca7d91c487322e775470',
+    sha256: '10454f37abad063bcea32b27132211efb5913143d0cb835d893d0d5c4277c25a',
     overlay: { rel: 'web/assets/esp32/c3-overlay.tar.br', sha256: '13f1400e5ddc136d61443814a04ba8e42ad644ee05dac5d414e8c61c8031a2fb' },
     metaBoard: 'esp32c3',
   },
   c6: {
     rel: 'dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32c6/cb661e7bf54c/pack.tar.br',
-    sha256: '04b766bda56b4488524fad09c7828df3ac4e798ba9d1574d98d122b91970bac1',
+    sha256: '0d13cf762b906bc9222ee832e6978ca9205546725b9c8cb9a32cf77529a5e830',
     overlay: null,
     metaBoard: 'esp32c6',
   },

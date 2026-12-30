@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // RP2040 (pico) BIG-FIRMWARE L1 seam: eight real libraries in one sketch,
 // plus three transitive libraries the arduino-cli reference actually builds.
 //
@@ -23,21 +24,21 @@ import { fileURLToPath } from 'node:url';
 import {
   sha256, flagsHash, serializePack, fileHashes, planBytes,
   deserializePack, verifyPackBuffer, verifyPackFile,
-} from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
+} from './pack-format.mjs';
 import { BOARDS, buildOnce, determinismFlags } from './rp2040-deterministic.mjs';
 
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
-const CORE_SRC = '/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0';
-const USER_LIBS = '/home/danish1075/Arduino/libraries';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
+const CORE_SRC = `${HOME_DIR}/.arduino15/packages/rp2040/hardware/rp2040/6.0.0`;
+const USER_LIBS = `${HOME_DIR}/Arduino/libraries`;
 const CORE_PACK = path.join(MAIN, 'dist/packs/cores/rp2040/6.0.0/rp2040-rp2040-rpipico/608479fd/pack.tar.br');
-const CLI = '/home/danish1075/bin/arduino-cli';
+const CLI = `${HOME_DIR}/bin/arduino-cli`;
 const CLANGXX = '/usr/bin/clang++';
-const LLD = '/home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld';
-const GCC = '/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866';
+const LLD = `${HOME_DIR}/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld`;
+const GCC = `${HOME_DIR}/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866`;
 const READELF = path.join(GCC, 'bin/arm-none-eabi-readelf');
 const SIZE = path.join(GCC, 'bin/arm-none-eabi-size');
-const PICOTOOL = '/home/danish1075/.arduino15/packages/rp2040/tools/pqt-picotool/5.0.0-9576866/picotool';
+const PICOTOOL = `${HOME_DIR}/.arduino15/packages/rp2040/tools/pqt-picotool/5.0.0-9576866/picotool`;
 const EV = path.join(WT, 'eval/m0/rp2040/biglibs');
 const SKETCH = EV;
 const REF = path.join(EV, 'build/reference');

@@ -1,0 +1,46 @@
+# Attach corresponding GPL-3.0-or-later upstream source tarballs and checksums
+# to the `gcc-wasm-v1` GitHub Release (runs entirely on GitHub Actions runners).
+name: gcc-wasm-publish-sources
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag to attach GPL-3.0 source tarballs to'
+        required: false
+        default: 'gcc-wasm-v1'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish-sources:
+    name: Download & upload GPL-3.0 corresponding sources
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch matching GNU GCC & binutils source archives
+        env:
+          TAG: ${{ inputs.release_tag || 'gcc-wasm-v1' }}
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/gpl-sources"
+          mkdir -p "$OUT"
+          # Corresponding upstream GNU sources for GCC-WASM toolchains in gcc-wasm-v1.
+          curl -fSL -o "$OUT/gcc-7.2.0-source.tar.xz" "https://ftp.gnu.org/gnu/gcc/gcc-7.2.0/gcc-7.2.0.tar.xz"
+          curl -fSL -o "$OUT/gcc-14.2.0-source.tar.xz" "https://ftp.gnu.org/gnu/gcc/gcc-14.2.0/gcc-14.2.0.tar.xz"
+          curl -fSL -o "$OUT/binutils-2.43-source.tar.xz" "https://ftp.gnu.org/gnu/binutils/binutils-2.43.tar.xz"
+          (cd "$OUT" && sha256sum *.tar.xz > SOURCES-SHA256SUMS.txt)
+          ls -lh "$OUT"
+      - name: Upload GPL-3.0 source archives to GitHub Release
+        uses: softprops/action-gh-release@v2.2.1
+        with:
+          tag_name: ${{ inputs.release_tag || 'gcc-wasm-v1' }}
+          files: |
+            ${{ runner.temp }}/gpl-sources/*.tar.xz
+            ${{ runner.temp }}/gpl-sources/SOURCES-SHA256SUMS.txt
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

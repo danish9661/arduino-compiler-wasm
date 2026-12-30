@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Deterministic offline ESP32-classic lld evidence and regression test.
 //
 // Proves, with ONLY real hash-pinned inputs and the pinned Xtensa-capable
@@ -16,11 +17,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
-import { WASIHost, createWasiImports, WasiExitError } from '/home/danish1075/Pictures/wasm-compiler/eval/wasi-host/wasi.mjs';
+import { WASIHost, createWasiImports, WasiExitError } from '../eval/wasi-host/wasi.mjs';
 
-const MAIN = '/home/danish1075/Pictures/wasm-compiler';
+const MAIN = `${HOME_DIR}/Pictures/wasm-compiler`;
 const WORK = path.resolve(new URL('..', import.meta.url).pathname);
-const WASM = '/home/danish1075/Pictures/wasm-compiler-cache/toolchain/clang-v3/clang.wasm';
+const WASM = `${HOME_DIR}/Pictures/wasm-compiler-cache/toolchain/clang-v3/clang.wasm`;
 const WASM_SHA = '7546c54c07c392e231ea450f8e3aaa6680346ffeb08e13d97d970b26d88666e5';
 const CORE_PACK = 'dist/packs/cores/esp32/3.3.10/esp32-esp32-esp32/cb661e7bf54c/pack.tar.br';
 const FRAGMENT = process.env.FRAGMENT_OVERRIDE ?? 'SECTIONS { /DISCARD/ : { *(.init_array .init_array.*) } }\n';

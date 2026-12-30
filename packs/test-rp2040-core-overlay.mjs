@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOME_DIR } from './paths.mjs';
 // Tests for the deterministic RP2040 core-pack header overlay.
 //   node packs/test-rp2040-core-overlay.mjs
 //
@@ -20,17 +21,17 @@ import { fileURLToPath } from 'node:url';
 import {
   sha256, serializePack, fileHashes, planBytes,
   deserializePack, verifyPackFile, verifyPackBuffer,
-} from '/home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs';
+} from './pack-format.mjs';
 import { BOARD_PACKS, ORIGINAL_HASHES, headerSources, cppHeaderSources, overlayPack } from './rp2040-core-overlay.mjs';
 import { BOARDS, buildOnce } from './rp2040-deterministic.mjs';
 
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MAIN_PACKS = '/home/danish1075/Pictures/wasm-compiler/dist/packs';
-const CORE_SRC = '/home/danish1075/.arduino15/packages/rp2040/hardware/rp2040/6.0.0';
-const USER_LIBS = '/home/danish1075/Arduino/libraries';
-const GCC_DIR = '/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866';
+const MAIN_PACKS = `${HOME_DIR}/Pictures/wasm-compiler/dist/packs`;
+const CORE_SRC = `${HOME_DIR}/.arduino15/packages/rp2040/hardware/rp2040/6.0.0`;
+const USER_LIBS = `${HOME_DIR}/Arduino/libraries`;
+const GCC_DIR = `${HOME_DIR}/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866`;
 const CLANGXX = '/usr/bin/clang++';
-const LLD = '/home/danish1075/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld';
+const LLD = `${HOME_DIR}/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld`;
 const READELF = path.join(GCC_DIR, 'bin/arm-none-eabi-readelf');
 const EV = path.join(WT, 'eval/m0/rp2040/ssd1306');
 const OUT = path.join(EV, 'build');
@@ -159,7 +160,7 @@ for (const [board, relDir] of Object.entries(BOARD_PACKS)) {
     const p = deserializePack(fs.readFileSync(outPack));
     for (const name of ['map', 'tuple', 'vector']) {
       const key = cppRoot + name;
-      const src = '/home/danish1075/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/' + name;
+      const src = `${HOME_DIR}/.arduino15/packages/rp2040/tools/pqt-gcc/5.0.0-9576866/arm-none-eabi/include/c++/16.1.0/` + name;
       assert.ok(p.files[key], `missing ${key}`);
       assert.equal(sha256(p.files[key]), sha256(fs.readFileSync(src)), `sha mismatch ${key}`);
     }
