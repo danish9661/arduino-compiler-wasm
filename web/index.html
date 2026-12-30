@@ -143,6 +143,13 @@
   .bundle-update-actions .btn-update { padding: 5px 12px; font-size: 11px; }
   .bundle-update-actions .btn-later { padding: 5px 10px; font-size: 11px; background: transparent;
                                       color: var(--muted); border: 1px solid var(--line); }
+  .bundle-quota-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+                         flex-wrap: wrap; margin-bottom: 10px; padding: 8px 12px; border-radius: 6px;
+                         border: 1px solid #7b3939; border-left: 3px solid var(--err);
+                         background: #2a1515; color: #ffc9c9; font-size: 12px; }
+  .bundle-quota-banner[hidden] { display: none; }
+  .bundle-local-btn { padding: 4px 10px; font-size: 11px; background: transparent; color: var(--text);
+                      border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
   #docs-panel[hidden] { display: none; }
   #docs-panel { position: fixed; inset: 4% 6%; z-index: 50; background: var(--card);
     border: 1px solid var(--line); border-radius: 8px; display: grid;
@@ -182,6 +189,15 @@
     </div>
     <span class="compiler-note" id="compiler-backend-note">Active: clang.wasm 22.1.4 · 70/70 boards · Apache-2.0 · AVR GCC-WASM ready via CF CDN</span>
     <span class="pill" id="bundle-status" title="Cached family bundle ZIP status via Cloudflare Worker proxy">bundle: checking…</span>
+    <button type="button" class="bundle-local-btn" id="bundle-local-zip-btn" title="Load a self-supplied or downloaded family bundle .zip (SHA-256 verified before caching)">Load local ZIP</button>
+    <input type="file" id="bundle-local-zip-input" accept=".zip" hidden>
+  </div>
+  <div class="bundle-quota-banner" id="bundle-quota-banner" role="alert" hidden>
+    <span id="bundle-quota-text">Cloudflare Worker daily request limit reached (HTTP 429). Retry tomorrow, use a self-hosted mirror, or load a local bundle .zip.</span>
+    <div class="bundle-update-actions">
+      <button type="button" class="btn-update" id="bundle-quota-load-local">Load local ZIP</button>
+      <button type="button" class="btn-later" id="bundle-quota-dismiss">Dismiss</button>
+    </div>
   </div>
   <div class="bundle-update-banner" id="bundle-update-banner" role="status" hidden>
     <span id="bundle-update-text">A newer engine bundle is available.</span>

@@ -36,8 +36,11 @@ import {
   resolveBundleFamily,
   checkBundleUpdate,
   downloadAndCacheBundle,
+  importLocalBundleZip,
   getCachedBundleMeta,
   formatBytes,
+  BundleQuotaError,
+  BundleIntegrityError,
 } from './bundle-manager.js';
 
 configureFflate(fflate);
@@ -2191,38 +2194,58 @@ export async function initFullUI() {
     const banner = $('bundle-update-banner');
     if (banner) banner.hidden = true;
   };
+  const showQuotaBanner = (msg) => {
+    const banner = $('bundle-quota-banner');
+    const txt = $('bundle-quota-text');
+    if (txt && msg) txt.textContent = msg;
+    if (banner) banner.hidden = false;
+  };
+  const hideQuotaBanner = () => {
+    const banner = $('bundle-quota-banner');
+    if (banner) banner.hidden = true;
+  };
+  const updateBundleProgress = (p) => {
+    const fill = $('progress-fill');
+    const detail = $('progress-detail');
+    const pct = $('progress-percent');
+    if (fill) fill.style.width = `${p.pct}%`;
+    if (pct) pct.textContent = `${p.pct}%`;
+    if (detail) {
+      if (p.phase === 'download') {
+        const via = p.originKind === 'local' ? ' (local frontend)' : '';
+        detail.textContent = p.total > 0
+          ? `Downloading ${p.filename}${via} (${formatBytes(p.loaded)} / ${formatBytes(p.total)})…`
+          : `Downloading ${p.filename}${via} (${formatBytes(p.loaded)})…`;
+      } else if (p.phase === 'verify') {
+        detail.textContent = `Verifying SHA-256 for ${p.filename}…`;
+      } else {
+        detail.textContent = `Verified & cached ${p.filename} (sha256 ${p.sha256.slice(0, 10)}…)`;
+      }
+    }
+  };
   const runBundleDownload = async (entry) => {
     const btn = $('bundle-update-now');
     if (btn) btn.disabled = true;
+    hideQuotaBanner();
     updatePill(`downloading ${entry.slot} v${entry.version}…`, 'warn');
     try {
       const { meta } = await downloadAndCacheBundle({
         entry,
-        onProgress: (p) => {
-          const fill = $('progress-fill');
-          const detail = $('progress-detail');
-          const pct = $('progress-percent');
-          if (fill) fill.style.width = `${p.pct}%`;
-          if (pct) pct.textContent = `${p.pct}%`;
-          if (detail) {
-            if (p.phase === 'download') {
-              detail.textContent = p.total > 0
-                ? `Downloading ${p.filename} (${formatBytes(p.loaded)} / ${formatBytes(p.total)})…`
-                : `Downloading ${p.filename} (${formatBytes(p.loaded)})…`;
-            } else if (p.phase === 'verify') {
-              detail.textContent = `Verifying SHA-256 for ${p.filename}…`;
-            } else {
-              detail.textContent = `Cached ${p.filename} (sha256 ${p.sha256.slice(0, 10)}…)`;
-            }
-          }
-        },
+        onProgress: updateBundleProgress,
       });
       pendingBundleUpdate = null;
       hideUpdateBanner();
       updatePill(`cached ${meta.slot} v${meta.version}`, 'ok');
       setStatus(`bundle updated · ${meta.slot} v${meta.version} (${formatBytes(meta.size)})`, 'ok');
     } catch (err) {
-      updatePill(`bundle error`, 'fail');
+      if (err instanceof BundleQuotaError) {
+        updatePill('worker limit (429)', 'fail');
+        showQuotaBanner(err.message);
+      } else if (err instanceof BundleIntegrityError) {
+        updatePill('SHA-256 mismatch!', 'fail');
+      } else {
+        updatePill('bundle error', 'fail');
+      }
       setStatus(err instanceof Error ? err.message : String(err), 'err');
     } finally {
       if (btn) btn.disabled = false;
@@ -2243,14 +2266,21 @@ export async function initFullUI() {
     const check = await checkBundleUpdate(backend, family);
     if (seq !== bundleCheckSeq) return;
     if (check.status === 'update-available') {
+      hideQuotaBanner();
       updatePill(`update v${check.latest.version} available`, 'warn');
       showUpdateBanner(check);
     } else if (check.status === 'up-to-date') {
       hideUpdateBanner();
+      hideQuotaBanner();
       updatePill(`cached ${check.cached.slot} v${check.cached.version}`, 'ok');
     } else if (check.status === 'none' && check.latest) {
       hideUpdateBanner();
+      hideQuotaBanner();
       updatePill(`ready: ${check.latest.slot} v${check.latest.version}`);
+    } else if (check.status === 'quota-exceeded') {
+      hideUpdateBanner();
+      updatePill(check.cached ? `429 · using v${check.cached.version}` : 'worker limit (429)', 'fail');
+      showQuotaBanner(check.error);
     } else if (check.status === 'offline' && check.cached) {
       hideUpdateBanner();
       updatePill(`offline · using v${check.cached.version}`, 'warn');
@@ -2258,6 +2288,41 @@ export async function initFullUI() {
       hideUpdateBanner();
     }
   };
+  const triggerLocalBundlePicker = () => $('bundle-local-zip-input')?.click();
+  $('bundle-local-zip-btn')?.addEventListener('click', triggerLocalBundlePicker);
+  $('bundle-quota-load-local')?.addEventListener('click', triggerLocalBundlePicker);
+  $('bundle-quota-dismiss')?.addEventListener('click', hideQuotaBanner);
+  $('bundle-local-zip-input')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const fqbn = $('fqbn')?.value || '';
+    const board = (typeof boards !== 'undefined' ? boards.find((b) => b.fqbn === fqbn) : null) || null;
+    const backend = window.__fullCompilerBackend === 'gcc' ? 'gcc' : 'clang';
+    const family = resolveBundleFamily(board?.family || '', fqbn);
+    const expectedPrompt = window.prompt(
+      `SHA-256 verification for ${file.name}:\nLeave blank to verify against release SHA256SUMS.txt, or paste the expected 64-hex SHA-256:`,
+      '',
+    );
+    if (expectedPrompt === null) return;
+    updatePill('verifying local ZIP…', 'warn');
+    try {
+      const { meta } = await importLocalBundleZip({
+        file,
+        backend,
+        family,
+        expectedSha256: expectedPrompt.trim() || null,
+        onProgress: updateBundleProgress,
+      });
+      hideQuotaBanner();
+      hideUpdateBanner();
+      updatePill(`cached ${meta.slot} v${meta.version} (local)`, 'ok');
+      setStatus(`local bundle verified & cached · sha256 ${meta.sha256.slice(0, 12)}…`, 'ok');
+    } catch (err) {
+      updatePill(err instanceof BundleIntegrityError ? 'SHA-256 mismatch!' : 'local ZIP error', 'fail');
+      setStatus(err instanceof Error ? err.message : String(err), 'err');
+    }
+  });
   $('bundle-update-now')?.addEventListener('click', () => {
     if (pendingBundleUpdate?.latest) runBundleDownload(pendingBundleUpdate.latest);
   });
@@ -2271,7 +2336,7 @@ export async function initFullUI() {
   $('fqbn')?.addEventListener('change', () => {
     refreshBundleStatus();
   });
-  window.__bundleManager = { refreshBundleStatus, runBundleDownload, resolveBundleFamily };
+  window.__bundleManager = { refreshBundleStatus, runBundleDownload, importLocalBundleZip, resolveBundleFamily };
   refreshBundleStatus();
 
   $('build-firmware').addEventListener('click', () => runFullBuild());
