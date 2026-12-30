@@ -346,3 +346,107 @@ export async function loadAvrGccToolchain(opts = {}, onProgress = () => {}) {
   onProgress('ready', 'AVR GCC-WASM ready', 82);
   return cached;
 }
+
+const _genericCache = new Map();
+
+/**
+ * Lazy-load any non-AVR GCC-WASM tool bundle (`renesas`, `stm32`, `rp2040-arm`,
+ * `rp2350-riscv`, `esp32-xtensa-classic`, `esp32-xtensa-s3`, `esp32-rv32`,
+ * `esp32-s31`) from the live Cloudflare Worker proxy and compile all `tools/*.wasm`.
+ */
+export async function loadGccToolchainArchive(key, opts = {}, onProgress = () => {}) {
+  const spec = GCC_WASM_TOOLCHAINS[key];
+  if (!spec) throw new Error(`Unknown GCC-WASM toolchain key: ${key}`);
+  const archiveUrl = opts.archiveUrl || spec.url;
+  if (_genericCache.has(archiveUrl)) return _genericCache.get(archiveUrl);
+
+  const gzBytes = await fetchArchiveWithCache(archiveUrl, opts.sha256 ?? spec.sha256 ?? null, onProgress);
+  onProgress('unpack', `Unpacking ${key} GCC-WASM archive…`, 35);
+  const tarBytes = await gunzip(gzBytes);
+  const rawFiles = parseTar(tarBytes);
+
+  const toolNames = [];
+  for (const k of rawFiles.keys()) {
+    const m = /^(?:\.\/)?tools\/([^/]+)\.wasm$/.exec(k);
+    if (m) toolNames.push(m[1]);
+  }
+  toolNames.sort();
+  if (!toolNames.length) throw new Error(`No tools/*.wasm found in ${key} archive`);
+
+  onProgress('tools', `Compiling ${toolNames.length} ${key} WASM tools…`, 45);
+  const tools = {};
+  let done = 0;
+  await Promise.all(toolNames.map(async (name) => {
+    const mjsBytes = rawFiles.get(`tools/${name}.mjs`) || rawFiles.get(`./tools/${name}.mjs`);
+    const wasmBytes = rawFiles.get(`tools/${name}.wasm`) || rawFiles.get(`./tools/${name}.wasm`);
+    if (!mjsBytes || !wasmBytes) throw new Error(`Missing ${name}.mjs/.wasm in ${key} archive`);
+    const [mod, module] = await Promise.all([
+      importFromSource(dec.decode(mjsBytes)),
+      WebAssembly.compile(wasmBytes),
+    ]);
+    tools[name] = { factory: mod.default, module };
+    done++;
+    onProgress('tools', `Compiled ${name}.wasm (${done}/${toolNames.length})`, 45 + Math.round((done / toolNames.length) * 50));
+  }));
+
+  const handle = { key, prefix: spec.prefix, tools, toolNames };
+  _genericCache.set(archiveUrl, handle);
+  onProgress('ready', `${key} GCC-WASM ready`, 100);
+  return handle;
+}
+
+/**
+ * Run a single Emscripten-compiled GCC/binutils tool (`cc1plus`, `<prefix>-as`,
+ * `<prefix>-ld`, `<prefix>-objcopy`, etc.) in an isolated browser MEMFS instance.
+ */
+export async function runGccTool(toolchain, toolName, argv, files = new Map(), outPaths = []) {
+  const tool = toolchain?.tools?.[toolName];
+  if (!tool) throw new Error(`Tool '${toolName}' not found in ${toolchain?.key} (have: ${toolchain?.toolNames?.join(', ')})`);
+  let stdout = '';
+  let stderr = '';
+  const inst = await tool.factory({
+    noInitialRun: true,
+    noExitRuntime: false,
+    print: (s) => { stdout += `${s}\n`; },
+    printErr: (s) => { stderr += `${s}\n`; },
+    instantiateWasm: (imports, ok) => {
+      WebAssembly.instantiate(tool.module, imports).then((i) => ok(i, tool.module));
+      return {};
+    },
+    preRun: [(m) => {
+      const made = new Set(['/']);
+      const mkdirp = (dir) => {
+        if (!dir || made.has(dir)) return;
+        let cur = '';
+        for (const p of dir.split('/').filter(Boolean)) {
+          cur += `/${p}`;
+          if (!made.has(cur)) {
+            try { m.FS.mkdir(cur); } catch {}
+            made.add(cur);
+          }
+        }
+      };
+      for (const [p, buf] of files) {
+        mkdirp(p.slice(0, p.lastIndexOf('/')) || '/');
+        m.FS.writeFile(p, buf instanceof Uint8Array ? buf : new TextEncoder().encode(String(buf)));
+      }
+      for (const p of outPaths) mkdirp(p.slice(0, p.lastIndexOf('/')) || '/');
+      if (m.ENV) {
+        m.ENV.SOURCE_DATE_EPOCH = '0';
+        delete m.ENV.XTENSA_GNU_CONFIG;
+      }
+    }],
+  });
+  let status = 0;
+  try {
+    status = inst.callMain(argv);
+  } catch (e) {
+    if (typeof e?.status === 'number') status = e.status;
+    else throw e;
+  }
+  const outputs = new Map();
+  for (const p of outPaths) {
+    try { outputs.set(p, inst.FS.readFile(p)); } catch {}
+  }
+  return { status, stdout, stderr, outputs };
+}
