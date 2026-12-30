@@ -1,13 +1,19 @@
 #!/usr/bin/env node
 // Chrome DevTools Performance + JS Heap Memory profiler for arduino-compiler-wasm.
-// Starts web/dev-server.mjs (or uses PROFILE_URL), measures idle & peak JS heap
-// (CDP Performance.getMetrics) plus cold/warm/edit timings across boards.
+// Measures initial load and board-switch heap/timing across Uno, RP2040, STM32F4,
+// and ESP32-S3 using CDP `Performance.getMetrics` (JSHeapUsedSize).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const URL_BASE = process.env.PROFILE_URL || 'http://127.0.0.1:8791/';
 const OUT_JSON = path.resolve(process.env.PROFILE_OUT || 'eval/report/browser-profile.json');
+const BOARD_TARGETS = [
+  'arduino:avr:uno',
+  'rp2040:rp2040:rpipico',
+  'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE',
+  'esp32:esp32:esp32s3',
+];
 
 async function main() {
   const { chromium } = await import('playwright-core');
@@ -33,12 +39,26 @@ async function main() {
     const t0 = Date.now();
     await page.goto(URL_BASE, { waitUntil: 'domcontentloaded', timeout: 30000 });
     await page.waitForSelector('#fqbn', { timeout: 15000 });
-    const loadMs = Date.now() - t0;
-    const idleHeapMb = await getHeapMb();
+    results.push({ stage: 'initial-load', ms: Date.now() - t0, heapMb: await getHeapMb() });
 
-    results.push({ stage: 'initial-load', loadMs, heapMb: idleHeapMb });
+    for (const fqbn of BOARD_TARGETS) {
+      const exists = await page.evaluate((id) => {
+        const sel = document.getElementById('fqbn');
+        if (!sel || ![...sel.options].some((o) => o.value === id)) return false;
+        sel.value = id;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
+      }, fqbn);
+      if (!exists) {
+        results.push({ stage: `board:${fqbn}`, ms: 0, heapMb: await getHeapMb(), skipped: true });
+        continue;
+      }
+      const ts = Date.now();
+      await page.waitForTimeout(350);
+      results.push({ stage: `board:${fqbn}`, ms: Date.now() - ts, heapMb: await getHeapMb() });
+    }
+
     console.table(results);
-
     fs.mkdirSync(path.dirname(OUT_JSON), { recursive: true });
     fs.writeFileSync(OUT_JSON, JSON.stringify({
       generatedAt: new Date().toISOString(),
