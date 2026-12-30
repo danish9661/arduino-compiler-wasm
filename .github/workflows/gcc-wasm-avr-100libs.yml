@@ -211,7 +211,7 @@ jobs:
                 fs.appendFileSync(REPORT, JSON.stringify({ board: TARGET_FQBN, case: c.name, status: 'skip-incompat' }) + '\n');
                 continue;
               }
-              const cpp = src.replace(/^((?:#include[^\n]*\n)*)/, '\$1#include <Arduino.h>\n');
+              const cpp = '#include <Arduino.h>\n' + src;
               const w = buildSketch(tc, { sketch: cpp, arduino, board: cfgs[TARGET_FQBN], cache: new Map() });
               if (!w.ok) {
                 fail++;
