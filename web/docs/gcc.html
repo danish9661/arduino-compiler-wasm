@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCC-WASM Backend · arduino-compiler-wasm docs</title>
+<meta name="description" content="Cross-compiled GNU GCC and binutils in WebAssembly delivering exact arduino-cli SHA-256 byte-for-byte firmware parity in Chrome.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#17191d">
+<link rel="canonical" href="https://arduino-compiler-wasm.danish9661.me/docs/gcc.html">
+<link rel="icon" type="image/jpeg" href="../logo.jpg">
+<link rel="stylesheet" href="docs.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GCC-WASM Backend · arduino-compiler-wasm">
+<meta property="og:description" content="Cross-compiled GNU GCC and binutils in WebAssembly delivering exact arduino-cli SHA-256 byte-for-byte firmware parity in Chrome.">
+<meta property="og:url" content="https://arduino-compiler-wasm.danish9661.me/docs/gcc.html">
+<meta property="og:site_name" content="arduino-compiler-wasm">
+<meta property="og:image" content="https://arduino-compiler-wasm.danish9661.me/logo.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GCC-WASM Backend · arduino-compiler-wasm">
+<meta name="twitter:description" content="Cross-compiled GNU GCC and binutils in WebAssembly delivering exact arduino-cli SHA-256 byte-for-byte firmware parity in Chrome.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"GCC-WASM Backend","description":"Cross-compiled GNU GCC and binutils in WebAssembly delivering exact arduino-cli SHA-256 byte-for-byte firmware parity in Chrome.","url":"https://arduino-compiler-wasm.danish9661.me/docs/gcc.html","mainEntityOfPage":"https://arduino-compiler-wasm.danish9661.me/docs/gcc.html","image":"https://arduino-compiler-wasm.danish9661.me/logo.jpg","datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Person","name":"danish9661"},"publisher":{"@type":"Organization","name":"arduino-compiler-wasm"}}</script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../">
+      <svg viewBox="0 0 24 24" width="20" height="20" stroke="#00979d" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7 12 2"/>
+        <path d="M13 7l-4 6h3.5L11 17l4-6h-3.5L13 7z" fill="#00979d" stroke="none"/>
+      </svg>
+      arduino-compiler-wasm
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../docs.html">Docs</a>
+      <a href="https://github.com/danish9661/arduino-compiler-wasm">GitHub</a>
+      <a href="https://github.com/danish9661/arduino-compiler-wasm/releases/tag/v0.1.2">Releases</a>
+      <a class="btn-open" href="../">Open IDE</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <nav class="toc" aria-label="Documentation navigation"><h2>Guides</h2><a href="../docs.html">Overview</a>
+<a href="clang.html">Clang Backend</a>
+<a href="gcc.html" class="active">GCC-WASM Backend</a>
+<a href="catalog.html">Catalog & Bundle ZIPs</a>
+<a href="libraries.html">Libraries (5,582 packs)</a>
+<h2>Board Families</h2><a href="avr.html">AVR (4 boards)</a>
+<a href="renesas.html">Renesas UNO R4 (2)</a>
+<a href="stm32.html">STM32 (51 boards)</a>
+<a href="rp2040.html">RP2040 / RP2350 (5)</a>
+<a href="esp32.html">ESP32 Xtensa & RV32 (8)</a></nav>
+    <main>
+      <h1>GCC-WASM Backend</h1>
+      <p class="lead">Exact <code>arduino-cli 1.5.1</code> SHA-256 matching inside Chrome using Emscripten-compiled GCC &amp; binutils (GPL-3.0-or-later).</p>
+      
+      <h2>Browser SHA-256 Verification Status</h2>
+      <table>
+        <thead><tr><th>Family</th><th>Toolchain</th><th>Chrome Full Link Status</th></tr></thead>
+        <tbody>
+          <tr><td><a href="avr.html">AVR (4 boards)</a></td><td>AVR GCC 7.3.0 (<code>repath-sim/avr-toolchain-wasm v1.1.0</code>)</td><td><span class="pill">Exact .hex SHA-256</span></td></tr>
+          <tr><td><a href="renesas.html">Renesas UNO R4 (2)</a></td><td><code>renesas-gcc-wasm-7.2.0</code></td><td><span class="pill">Exact .bin SHA-256</span></td></tr>
+          <tr><td><a href="stm32.html">STM32 (51 boards)</a></td><td><code>stm32-gcc-wasm-14.2.0</code></td><td><span class="pill">Exact .bin SHA-256</span></td></tr>
+          <tr><td><a href="rp2040.html">RP2040 ARM (4)</a></td><td><code>rp2040-gcc-wasm-16.1.0</code></td><td><span class="pill">Exact .bin SHA-256</span></td></tr>
+          <tr><td><a href="rp2040.html">RP2350 RISC-V (1)</a></td><td><code>rp2350-riscv-gcc-wasm-16.1.0</code></td><td><span class="pill">Exact .bin SHA-256</span></td></tr>
+          <tr><td><a href="esp32.html">ESP32-Xtensa &amp; RV32 (7)</a></td><td><code>esp-14.2.0_20260121</code></td><td><span class="pill warn">Code-identical (0 code/data diffs)</span></td></tr>
+          <tr><td><a href="esp32.html">ESP32-S31 (1)</a></td><td><code>esp-15.3.0_20261030</code></td><td><span class="pill warn">WIP (ld.wasm flex issue)</span></td></tr>
+        </tbody>
+      </table>
+      <h2>How non-AVR browser linking works</h2>
+      <p>Each board exports a portable <code>plan.json</code> (recorded <code>cc1plus</code>, <code>as</code>, <code>ld</code>, and <code>objcopy</code> flags normalized to <code>/vfs/...</code>) plus a <code>sysroot.tar.gz</code> archive (with GNU LongLink support for deep STM32 multilib headers). <code>web/gcc-toolchain.js</code> replays every step inside isolated browser MEMFS.</p>
+      <h2>GPL-3.0 Corresponding Sources</h2>
+      <div class="callout">All upstream GNU GCC &amp; binutils source tarballs and checksums are published on <a href="https://github.com/danish9661/arduino-compiler-wasm/releases/tag/gcc-wasm-v1">gcc-wasm-v1</a>.</div>
+    
+    </main>
+  </div>
+  <footer>arduino-compiler-wasm · Independent open-source tool; not affiliated with or endorsed by Arduino SA.</footer>
+</body>
+</html>
