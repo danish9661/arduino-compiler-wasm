@@ -32,6 +32,13 @@ import * as store from './full-storage.js';
 import {
   zipObjectKey, saveZipObject, loadZipObject, touchZipObject,
 } from './zip-cache.js';
+import {
+  resolveBundleFamily,
+  checkBundleUpdate,
+  downloadAndCacheBundle,
+  getCachedBundleMeta,
+  formatBytes,
+} from './bundle-manager.js';
 
 configureFflate(fflate);
 
@@ -2144,9 +2151,128 @@ export async function initFullUI() {
     .catch(() => {});
   $('compiler-backend-toggle')?.addEventListener('change', (e) => {
     applyCompilerBackend(e.target.checked ? 'gcc' : 'clang');
+    refreshBundleStatus();
   });
-  $('lbl-clang')?.addEventListener('click', () => applyCompilerBackend('clang'));
-  $('lbl-gcc')?.addEventListener('click', () => applyCompilerBackend('gcc'));
+  $('lbl-clang')?.addEventListener('click', () => {
+    applyCompilerBackend('clang');
+    refreshBundleStatus();
+  });
+  $('lbl-gcc')?.addEventListener('click', () => {
+    applyCompilerBackend('gcc');
+    refreshBundleStatus();
+  });
+
+  // Bundle ZIP status, SHA-256 verification, and opt-in update notification banner.
+  let pendingBundleUpdate = null;
+  let bundleCheckSeq = 0;
+  const dismissedUpdates = new Set();
+  const updatePill = (text, kind = '') => {
+    const el = $('bundle-status');
+    if (!el) return;
+    el.textContent = text;
+    el.className = kind ? `pill ${kind}` : 'pill';
+  };
+  const showUpdateBanner = (info) => {
+    pendingBundleUpdate = info;
+    const banner = $('bundle-update-banner');
+    const txt = $('bundle-update-text');
+    if (!banner || !txt) return;
+    const key = `${info.latest.slot}@${info.latest.version}:${info.latest.sha256}`;
+    if (dismissedUpdates.has(key)) {
+      banner.hidden = true;
+      return;
+    }
+    txt.textContent =
+      `New engine bundle available for ${info.latest.slot}: v${info.cached.version} → v${info.latest.version} `
+      + `(sha256 ${info.latest.sha256.slice(0, 10)}…). Update now or keep using your cached version?`;
+    banner.hidden = false;
+  };
+  const hideUpdateBanner = () => {
+    const banner = $('bundle-update-banner');
+    if (banner) banner.hidden = true;
+  };
+  const runBundleDownload = async (entry) => {
+    const btn = $('bundle-update-now');
+    if (btn) btn.disabled = true;
+    updatePill(`downloading ${entry.slot} v${entry.version}…`, 'warn');
+    try {
+      const { meta } = await downloadAndCacheBundle({
+        entry,
+        onProgress: (p) => {
+          const fill = $('progress-fill');
+          const detail = $('progress-detail');
+          const pct = $('progress-percent');
+          if (fill) fill.style.width = `${p.pct}%`;
+          if (pct) pct.textContent = `${p.pct}%`;
+          if (detail) {
+            if (p.phase === 'download') {
+              detail.textContent = p.total > 0
+                ? `Downloading ${p.filename} (${formatBytes(p.loaded)} / ${formatBytes(p.total)})…`
+                : `Downloading ${p.filename} (${formatBytes(p.loaded)})…`;
+            } else if (p.phase === 'verify') {
+              detail.textContent = `Verifying SHA-256 for ${p.filename}…`;
+            } else {
+              detail.textContent = `Cached ${p.filename} (sha256 ${p.sha256.slice(0, 10)}…)`;
+            }
+          }
+        },
+      });
+      pendingBundleUpdate = null;
+      hideUpdateBanner();
+      updatePill(`cached ${meta.slot} v${meta.version}`, 'ok');
+      setStatus(`bundle updated · ${meta.slot} v${meta.version} (${formatBytes(meta.size)})`, 'ok');
+    } catch (err) {
+      updatePill(`bundle error`, 'fail');
+      setStatus(err instanceof Error ? err.message : String(err), 'err');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  };
+  const refreshBundleStatus = async () => {
+    const seq = ++bundleCheckSeq;
+    const fqbn = $('fqbn')?.value || '';
+    const board = (typeof boards !== 'undefined' ? boards.find((b) => b.fqbn === fqbn) : null) || null;
+    const backend = window.__fullCompilerBackend === 'gcc' ? 'gcc' : 'clang';
+    const family = resolveBundleFamily(board?.family || '', fqbn);
+    const cached = getCachedBundleMeta(backend, family);
+    if (cached) {
+      updatePill(`cached ${cached.slot} v${cached.version}`, 'ok');
+    } else {
+      updatePill(`bundle: ${backend}-${family} (not cached)`);
+    }
+    const check = await checkBundleUpdate(backend, family);
+    if (seq !== bundleCheckSeq) return;
+    if (check.status === 'update-available') {
+      updatePill(`update v${check.latest.version} available`, 'warn');
+      showUpdateBanner(check);
+    } else if (check.status === 'up-to-date') {
+      hideUpdateBanner();
+      updatePill(`cached ${check.cached.slot} v${check.cached.version}`, 'ok');
+    } else if (check.status === 'none' && check.latest) {
+      hideUpdateBanner();
+      updatePill(`ready: ${check.latest.slot} v${check.latest.version}`);
+    } else if (check.status === 'offline' && check.cached) {
+      hideUpdateBanner();
+      updatePill(`offline · using v${check.cached.version}`, 'warn');
+    } else {
+      hideUpdateBanner();
+    }
+  };
+  $('bundle-update-now')?.addEventListener('click', () => {
+    if (pendingBundleUpdate?.latest) runBundleDownload(pendingBundleUpdate.latest);
+  });
+  $('bundle-update-later')?.addEventListener('click', () => {
+    if (pendingBundleUpdate?.latest) {
+      const l = pendingBundleUpdate.latest;
+      dismissedUpdates.add(`${l.slot}@${l.version}:${l.sha256}`);
+    }
+    hideUpdateBanner();
+  });
+  $('fqbn')?.addEventListener('change', () => {
+    refreshBundleStatus();
+  });
+  window.__bundleManager = { refreshBundleStatus, runBundleDownload, resolveBundleFamily };
+  refreshBundleStatus();
 
   $('build-firmware').addEventListener('click', () => runFullBuild());
   $('lib-filter').addEventListener('input', renderLibraries);
