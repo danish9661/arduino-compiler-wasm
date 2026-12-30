@@ -745,9 +745,15 @@ export async function openCachedBundleZip(backend, family = null) {
     files,
     getBytes(relPath) {
       const n = normalizeZipPath(relPath);
-      const candidates = [n];
-      if (n.endsWith('.tar.gz')) candidates.push(n.slice(0, -7) + '.tar.br');
-      else if (n.endsWith('.tar.br')) candidates.push(n.slice(0, -7) + '.tar.gz');
+      const baseVariants = [n];
+      if (n.includes(' ')) baseVariants.push(n.replace(/ /g, '_'));
+      if (n.includes('_')) baseVariants.push(n.replace(/_/g, ' '));
+      const candidates = [];
+      for (const v of baseVariants) {
+        candidates.push(v);
+        if (v.endsWith('.tar.gz')) candidates.push(v.slice(0, -7) + '.tar.br');
+        else if (v.endsWith('.tar.br')) candidates.push(v.slice(0, -7) + '.tar.gz');
+      }
       for (const c of candidates) {
         if (files.has(c)) return files.get(c);
         for (const [k, v] of files) {

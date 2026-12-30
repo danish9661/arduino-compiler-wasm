@@ -187,7 +187,7 @@ function collectFamilySlugs() {
   return map;
 }
 
-function collectFamilyPackFiles(family) {
+function collectFamilyPackFiles(family, familySlugs = new Map()) {
   const files = [];
   if (family === 'avr') {
     addIfExists('dist/packs/cores/avr', files);
@@ -248,13 +248,16 @@ function collectFamilyPackFiles(family) {
   } else {
     throw new Error(`Unsupported family: ${family}`);
   }
+  for (const slug of familySlugs.get(family) || []) {
+    addIfExists(`eval/pack100/packs/${slug}`, files);
+  }
   return files;
 }
 
 function collectAllClangFiles() {
   const files = [...collectCommonRuntimeFiles(), ...collectClangSharedFiles()];
   walkFiles('data/fqbns', () => true, files);
-  for (const sub of ['dist/packs', 'dist/pack100', 'dist/gcc-fallback']) {
+  for (const sub of ['dist/packs', 'dist/pack100', 'dist/gcc-fallback', 'eval/pack100/packs']) {
     walkFiles(sub, (_rel, ent) => {
       if (ent.isDirectory() && ent.name === '.work') return false;
       return true;
@@ -268,7 +271,7 @@ function collectClangFamilyFiles(family, familySlugs) {
   for (const slug of familySlugs.get(family) || []) {
     addIfExists(`data/fqbns/${slug}`, files);
   }
-  files.push(...collectFamilyPackFiles(family));
+  files.push(...collectFamilyPackFiles(family, familySlugs));
   return dedupeSorted(files);
 }
 
@@ -278,7 +281,7 @@ function collectGccFamilyFiles(family, familySlugs) {
   for (const slug of familySlugs.get(family) || []) {
     addIfExists(`data/fqbns/${slug}`, files);
   }
-  files.push(...collectFamilyPackFiles(family));
+  files.push(...collectFamilyPackFiles(family, familySlugs));
   return dedupeSorted(files);
 }
 
