@@ -478,6 +478,28 @@ function initTelemetry() {
     setInterval(updateMem, 4000);
   }
   const statusEl = document.getElementById('status');
+  const fillEl = document.getElementById('progress-fill');
+  const detailEl = document.getElementById('progress-detail');
+  if (fillEl && (statusEl || detailEl)) {
+    const syncBar = () => {
+      const cls = statusEl?.className || '';
+      const txt = (detailEl?.textContent || '').toLowerCase();
+      const busy = cls.includes('busy') || cls.includes('warn')
+        || /download|verify|unpack|compil|link|assembl|load/.test(txt);
+      const err = cls.includes('err') || cls.includes('fail') || /mismatch|error|failed/.test(txt);
+      const ok = cls.includes('ok') && !busy;
+      fillEl.classList.toggle('animating', busy && !err);
+      fillEl.classList.toggle('err', err);
+      fillEl.classList.toggle('done', ok && !err);
+      if (busy && (!fillEl.style.width || fillEl.style.width === '0%')) {
+        fillEl.style.width = '28%';
+      }
+    };
+    const obs = new MutationObserver(syncBar);
+    if (statusEl) obs.observe(statusEl, { attributes: true, childList: true, attributeFilter: ['class'] });
+    if (detailEl) obs.observe(detailEl, { childList: true, characterData: true, subtree: true });
+    syncBar();
+  }
   if (timeEl && statusEl) {
     let t0 = 0;
     new MutationObserver(() => {
@@ -496,18 +518,42 @@ function initTelemetry() {
 
 function initExplorer() {
   const tabBar = document.getElementById('tab-bar');
+  const tree = document.getElementById('explorer-tree');
   const list = document.getElementById('explorer-files');
   const newBtn = document.getElementById('explorer-new-file');
   const newFolderBtn = document.getElementById('explorer-new-folder');
-  if (!tabBar || !list) return;
+  const refreshBtn = document.getElementById('explorer-refresh');
+  const toggleRoot = document.getElementById('explorer-toggle-root');
+  const rootChev = document.getElementById('explorer-root-chev');
+  const ctxMenu = document.getElementById('explorer-ctx-menu');
+  if (!tabBar || !list || !tree) return;
 
   const customFolders = new Set();
+  let rootExpanded = true;
+  let ctxTargetFolder = null;
   try {
     const saved = JSON.parse(localStorage.getItem('ide-explorer-folders') || '[]');
     if (Array.isArray(saved)) saved.forEach((f) => customFolders.add(String(f)));
   } catch {}
   const saveFolders = () => {
     try { localStorage.setItem('ide-explorer-folders', JSON.stringify([...customFolders])); } catch {}
+  };
+
+  const createFile = () => {
+    const addBtn = [...tabBar.querySelectorAll('button')].find((b) => b.textContent.includes('+ add'));
+    addBtn?.click();
+    setTimeout(sync, 50);
+  };
+  const createFolder = () => {
+    const raw = window.prompt('New folder name (e.g. src, include, data, lib):', 'src');
+    const clean = (raw || '').trim().replace(/[^a-zA-Z0-9._/-]/g, '');
+    if (!clean) return;
+    customFolders.add(clean);
+    saveFolders();
+    rootExpanded = true;
+    rootChev?.classList.remove('collapsed');
+    list.hidden = false;
+    sync();
   };
 
   const sync = () => {
@@ -518,8 +564,8 @@ function initExplorer() {
     for (const folderName of [...customFolders].sort()) {
       const fRow = document.createElement('div');
       fRow.className = 'exp-folder';
-      fRow.style.paddingLeft = '16px';
-      fRow.innerHTML = `<svg class="ico ico-sm" viewBox="0 0 24 24" style="color:var(--warn)" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span></span>`;
+      fRow.dataset.folder = folderName;
+      fRow.innerHTML = `<svg class="ico exp-chevron collapsed" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg><svg class="ico ico-sm" viewBox="0 0 24 24" style="color:#c9a25e" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span></span>`;
       fRow.querySelector('span').textContent = folderName;
       list.appendChild(fRow);
     }
@@ -528,27 +574,62 @@ function initExplorer() {
       btn.type = 'button';
       btn.className = `exp-file${tab.classList.contains('active') ? ' active' : ''}`;
       const name = tab.textContent.trim();
-      const ext = name.split('.').pop()?.toUpperCase() || '';
-      btn.innerHTML = `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span></span><span class="exp-badge"></span>`;
-      btn.querySelector('span').textContent = name;
-      btn.querySelector('.exp-badge').textContent = ext;
+      const extRaw = (name.split('.').pop() || '').toLowerCase();
+      btn.innerHTML = `<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="exp-name"></span><span class="exp-badge ext-${extRaw}"></span>`;
+      btn.querySelector('.exp-name').textContent = name;
+      btn.querySelector('.exp-badge').textContent = extRaw.toUpperCase();
       btn.addEventListener('click', () => tab.click());
       list.appendChild(btn);
     }
   };
-  newBtn?.addEventListener('click', () => {
-    const addBtn = [...tabBar.querySelectorAll('button')].find((b) => b.textContent.includes('+ add'));
-    addBtn?.click();
-    setTimeout(sync, 50);
+
+  toggleRoot?.addEventListener('click', () => {
+    rootExpanded = !rootExpanded;
+    toggleRoot.setAttribute('aria-expanded', String(rootExpanded));
+    rootChev?.classList.toggle('collapsed', !rootExpanded);
+    list.hidden = !rootExpanded;
   });
-  newFolderBtn?.addEventListener('click', () => {
-    const raw = window.prompt('New folder name (e.g. src, include, data, lib):', 'src');
-    const clean = (raw || '').trim().replace(/[^a-zA-Z0-9._/-]/g, '');
-    if (!clean) return;
-    customFolders.add(clean);
-    saveFolders();
-    sync();
+  newBtn?.addEventListener('click', (e) => { e.stopPropagation(); createFile(); });
+  newFolderBtn?.addEventListener('click', (e) => { e.stopPropagation(); createFolder(); });
+  refreshBtn?.addEventListener('click', (e) => { e.stopPropagation(); sync(); });
+
+  const hideCtx = () => {
+    if (ctxMenu) ctxMenu.hidden = true;
+    ctxTargetFolder = null;
+  };
+  tree.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    if (!ctxMenu) return;
+    const folderEl = e.target.closest('[data-folder]');
+    ctxTargetFolder = folderEl?.dataset.folder || null;
+    const delBtn = ctxMenu.querySelector('[data-ctx="delete-folder"]');
+    if (delBtn) delBtn.hidden = !ctxTargetFolder;
+    ctxMenu.style.left = `${Math.min(e.clientX, window.innerWidth - 190)}px`;
+    ctxMenu.style.top = `${Math.min(e.clientY, window.innerHeight - 150)}px`;
+    ctxMenu.hidden = false;
   });
+  ctxMenu?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-ctx]');
+    if (!btn) return;
+    const act = btn.dataset.ctx;
+    const folderToDelete = ctxTargetFolder;
+    hideCtx();
+    if (act === 'new-file') createFile();
+    else if (act === 'new-folder') createFolder();
+    else if (act === 'share') document.getElementById('share-link')?.click();
+    else if (act === 'delete-folder' && folderToDelete) {
+      customFolders.delete(folderToDelete);
+      saveFolders();
+      sync();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (ctxMenu && !ctxMenu.contains(e.target)) hideCtx();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hideCtx();
+  });
+
   new MutationObserver(sync).observe(tabBar, { childList: true, subtree: true, attributes: true, characterData: true });
   window.__ideSyncExplorer = sync;
   setTimeout(sync, 150);

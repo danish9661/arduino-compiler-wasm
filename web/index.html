@@ -3,12 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arduino IDE Web · arduino-compiler-wasm (Clang &amp; GCC WASM)</title>
-<meta name="description" content="In-browser Arduino IDE compiling sketches and bare-metal firmware for 70 boards (AVR, STM32, ESP32, RP2040, RP2350, Renesas UNO R4) directly in WebAssembly.">
+<title>arduino-compiler-wasm · in-browser microcontroller compiler (Clang &amp; GCC WASM)</title>
+<meta name="description" content="In-browser microcontroller compiler for 70 boards (AVR, STM32, ESP32, RP2040, RP2350, Renesas) directly in WebAssembly using Clang and GCC.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1e1e1e">
 <link rel="canonical" href="https://arduino-compiler-wasm.danish9661.me/">
 <link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="arduino-compiler-wasm · in-browser microcontroller compiler">
+<meta property="og:description" content="Compile Arduino-compatible sketches and bare-metal firmware for 70 boards (AVR, STM32, ESP32, RP2040/RP2350, Renesas) directly in your browser with Clang and GCC in WebAssembly.">
+<meta property="og:url" content="https://arduino-compiler-wasm.danish9661.me/">
+<meta property="og:site_name" content="arduino-compiler-wasm">
+<meta property="og:image" content="https://arduino-compiler-wasm.danish9661.me/logo.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="arduino-compiler-wasm · in-browser microcontroller compiler">
+<meta name="twitter:description" content="Compile firmware for 70 microcontroller boards directly in your browser using WebAssembly.">
+<meta name="twitter:image" content="https://arduino-compiler-wasm.danish9661.me/logo.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "arduino-compiler-wasm",
+  "url": "https://arduino-compiler-wasm.danish9661.me/",
+  "image": "https://arduino-compiler-wasm.danish9661.me/logo.jpg",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (Web Browser with WebAssembly)",
+  "description": "In-browser microcontroller compiler for Arduino-compatible sketches and bare-metal firmware across 70 boards (AVR, STM32, ESP32, RP2040/RP2350, Renesas) using WebAssembly.",
+  "codeRepository": "https://github.com/danish9661/arduino-compiler-wasm"
+}
+</script>
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <style>
   :root {
@@ -244,12 +267,41 @@
   .mode-hint { font-size: 10px; color: var(--muted); margin: 0 0 6px; }
   .pio-drop { border: 1px dashed var(--border); border-radius: 5px; padding: 8px; background: rgba(0,0,0,.15); transition: border-color .14s, background .14s; }
   .pio-drop.dragover { border-color: var(--teal); background: rgba(0, 151, 157, .12); }
-  .explorer-tree { display: grid; gap: 2px; margin-top: 4px; }
-  .exp-folder { display: flex; align-items: center; gap: 6px; padding: 4px 6px; font-size: 11px; font-weight: 600; color: var(--text); user-select: none; }
-  .exp-file { display: flex; align-items: center; gap: 6px; width: 100%; background: transparent; border: 0; border-radius: 4px; padding: 5px 8px 5px 20px; font: 11.5px var(--mono); color: var(--muted); text-align: left; cursor: pointer; }
+  .explorer-tree { display: grid; gap: 1px; margin-top: 2px; min-height: 120px; align-content: start; }
+  .exp-root { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 3px 4px; border-radius: 4px; user-select: none; }
+  .exp-root:hover { background: #2b2f38; }
+  .exp-root-left { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text); cursor: pointer; flex: 1; background: transparent; border: 0; padding: 2px 0; text-align: left; }
+  .exp-actions { display: inline-flex; align-items: center; gap: 2px; opacity: 0; transition: opacity .12s ease; }
+  .exp-root:hover .exp-actions, .exp-root:focus-within .exp-actions { opacity: 1; }
+  .exp-ico-btn { width: 20px; height: 20px; border: 0; border-radius: 3px; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; padding: 0; }
+  .exp-ico-btn:hover { background: #3b404c; color: #fff; }
+  .exp-folder { display: flex; align-items: center; gap: 5px; padding: 3px 8px 3px 16px; border-radius: 4px; font-size: 11.5px; color: var(--text); cursor: pointer; user-select: none; }
+  .exp-folder:hover { background: #2b2f38; }
+  .exp-file { display: flex; align-items: center; gap: 6px; width: 100%; background: transparent; border: 0; border-radius: 4px; padding: 3px 8px 3px 22px; font: 11.5px var(--mono); color: var(--muted); text-align: left; cursor: pointer; }
   .exp-file:hover { background: #2b2f38; color: var(--text); }
-  .exp-file.active { background: rgba(0, 151, 157, .18); color: #fff; }
-  .exp-badge { margin-left: auto; font-size: 9px; color: var(--accent); opacity: .85; }
+  .exp-file.active { background: rgba(0, 151, 157, .2); color: #fff; }
+  .exp-badge { margin-left: auto; font-size: 9px; font-weight: 700; opacity: .9; }
+  .exp-badge.ext-ino { color: var(--teal-hover); }
+  .exp-badge.ext-c { color: #569cd6; }
+  .exp-badge.ext-cpp { color: var(--warn); }
+  .exp-badge.ext-h, .exp-badge.ext-hpp { color: #c586c0; }
+  .exp-chevron { width: 12px; height: 12px; color: var(--muted); transition: transform .12s ease; }
+  .exp-chevron.collapsed { transform: rotate(-90deg); }
+  #explorer-ctx-menu {
+    position: fixed; min-width: 175px; padding: 4px; z-index: 120;
+    background: #252830; border: 1px solid var(--border); border-radius: 6px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.55);
+  }
+  #explorer-ctx-menu[hidden] { display: none; }
+  #explorer-ctx-menu button {
+    display: flex; width: 100%; align-items: center; justify-content: space-between;
+    background: transparent; border: 0; border-radius: 4px; padding: 5px 10px;
+    color: var(--text); font-size: 11.5px; text-align: left; cursor: pointer;
+  }
+  #explorer-ctx-menu button[hidden] { display: none; }
+  #explorer-ctx-menu button:hover { background: var(--teal); color: #fff; }
+  #explorer-ctx-menu button.danger:hover { background: #a83c48; color: #fff; }
+  #explorer-ctx-menu .ctx-sep { height: 1px; background: var(--border); margin: 3px 6px; }
   .mem-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px 8px; margin-bottom: 6px; border: 1px solid var(--border-soft); border-radius: 4px; background: #202329; }
   .mem-meters[hidden] { display: none; }
   .mem-row { display: grid; gap: 3px; font-size: 10.5px; }
@@ -265,8 +317,20 @@
     display: grid; place-items: center; border: 2px dashed var(--teal); border-radius: 8px;
     background: rgba(19, 21, 24, .82); color: #fff; font: 600 14px var(--ui); pointer-events: none;
   }
-  .progress-track { height: 3px; background: var(--bg-deep); overflow: hidden; }
-  .progress-fill { height: 100%; width: 0%; background: var(--teal); transition: width .15s ease; }
+  .progress-track { height: 4px; background: var(--bg-deep); overflow: hidden; }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #007a7f, #00c4cc, #52d1b8, #007a7f);
+    background-size: 220% 100%;
+    transition: width .18s ease, background-color .18s ease;
+  }
+  .progress-fill.animating { animation: ide-shimmer 1.15s linear infinite; }
+  .progress-fill.done { background: var(--accent); animation: none; }
+  .progress-fill.err { background: var(--err); animation: none; }
+  @keyframes ide-shimmer {
+    from { background-position: 220% 0; }
+    to { background-position: 0% 0; }
+  }
 
   /* Bottom console panel */
   #ide-bottom { background: var(--bg); border-top: 1px solid var(--border); display: grid; grid-template-rows: 30px 1fr; min-height: 0; overflow: hidden; }
@@ -326,10 +390,11 @@
   <!-- 1. IDE Menu Bar -->
   <nav id="ide-menubar" role="menubar" aria-label="IDE menu bar">
     <span class="brand-mark">
-      <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px;color:var(--teal);stroke-width:2.1" aria-hidden="true">
-        <path d="M18.2 8.5c-2.1-2-4.7-1.1-6.2 1.2L10.2 12c-1.5 2.3-4.1 3.2-6.2 1.2-1.8-1.7-1.8-4.7 0-6.4 2.1-2 4.7-1.1 6.2 1.2l1.8 2.3c1.5 2.3 4.1 3.2 6.2 1.2 1.8-1.7 1.8-4.7 0-6.4z" transform="translate(0,2)"/>
+      <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px;color:var(--teal);stroke-width:1.9" aria-hidden="true">
+        <polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7 12 2"/>
+        <path d="M13 7l-4 6h3.5L11 17l4-6h-3.5L13 7z" fill="currentColor" stroke="none"/>
       </svg>
-      Arduino IDE Web
+      arduino-compiler-wasm
     </span>
 
     <div class="menu-wrap">
@@ -487,19 +552,33 @@
           <p class="mode-hint" id="mode-hint">Arduino sketch mode (setup / loop) · all 70 boards</p>
         </div>
         <div class="side-title">Explorer</div>
-        <div class="side-section">
-          <div class="explorer-tree" id="explorer-tree">
-            <div class="exp-folder">
-              <svg class="ico ico-sm" viewBox="0 0 24 24" style="color:var(--teal)" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <div class="explorer-tree" id="explorer-tree" title="Right-click for actions">
+          <div class="exp-root" id="explorer-root">
+            <button type="button" class="exp-root-left" id="explorer-toggle-root" aria-expanded="true">
+              <svg class="ico exp-chevron" id="explorer-root-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
               <span>sketch</span>
+            </button>
+            <div class="exp-actions">
+              <button type="button" class="exp-ico-btn" id="explorer-new-file" title="New File">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+              </button>
+              <button type="button" class="exp-ico-btn" id="explorer-new-folder" title="New Folder">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+              </button>
+              <button type="button" class="exp-ico-btn" id="explorer-refresh" title="Refresh Explorer">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              </button>
             </div>
-            <div id="explorer-files"></div>
           </div>
-          <div class="lib-tools" style="margin-top:8px">
-            <button type="button" class="btn2" id="explorer-new-file">+ File</button>
-            <button type="button" class="btn2" id="explorer-new-folder">+ Folder</button>
-            <button type="button" class="btn2" id="share-link">Share</button>
-          </div>
+          <div id="explorer-files"></div>
+          <button type="button" id="share-link" hidden>Share</button>
+        </div>
+        <div id="explorer-ctx-menu" role="menu" hidden>
+          <button type="button" role="menuitem" data-ctx="new-file">New File…</button>
+          <button type="button" role="menuitem" data-ctx="new-folder">New Folder…</button>
+          <div class="ctx-sep"></div>
+          <button type="button" role="menuitem" data-ctx="share">Share Sketch Link</button>
+          <button type="button" role="menuitem" data-ctx="delete-folder" class="danger" hidden>Delete Folder</button>
         </div>
       </div>
 
@@ -606,7 +685,8 @@
           <dt>WASI</dt><dd id="cache-wasi">—</dd>
         </dl>
         <div class="banner" id="banner" style="margin-top:10px">
-          <b>Licenses:</b> Engine bundles download via Cloudflare Worker proxy (SHA-256 verified) and stay cached locally.
+          <b>Licenses &amp; Notice:</b> Independent open-source tool; not affiliated with or endorsed by Arduino SA.
+          Engine bundles download via Cloudflare Worker proxy (SHA-256 verified) and stay cached locally.
           LLVM/Clang Apache-2.0 (<a href="toolchain/clang-v3/LICENSE-LLVM.txt">license</a>) · GCC-WASM GPL-3.0.
         </div>
       </div>
