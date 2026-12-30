@@ -941,6 +941,7 @@ async function runFullBuild() {
     }
   }
   if (cfg.compilerBackend === 'gcc') {
+    if (window.__fullGccIdleTimer) clearTimeout(window.__fullGccIdleTimer);
     const gccWorker = (window.__fullGccWorker ||= new Worker('./gcc-worker.js', { type: 'module' }));
     const id = `gcc-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     setStatus(`Compiling ${cfg.fqbn} with AVR GCC-WASM…`, 'busy');
@@ -963,6 +964,12 @@ async function runFullBuild() {
           renderResultCompat(msg);
           setStatus(`gcc-wasm ok · ${msg.artifact.size} B · sha256 ${msg.artifact.sha256.slice(0, 12)}…`, 'ok');
         }
+        // Auto-terminate idle GCC worker after 60 s so Chrome frees WASM linear memory.
+        window.__fullGccIdleTimer = setTimeout(() => {
+          try { window.__fullGccWorker?.terminate(); } catch {}
+          window.__fullGccWorker = null;
+          window.__fullGccIdleTimer = null;
+        }, 60_000);
         resolve();
       };
       gccWorker.addEventListener('message', onMsg);

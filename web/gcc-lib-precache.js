@@ -35,10 +35,21 @@ export async function lookupGccLibraryArtifact(spec) {
 }
 
 /**
- * Compile missing libraries using a bounded parallel runner (default 4 lanes)
+ * Adaptive worker parallelism: cap at 1 lane on low-RAM devices
+ * (navigator.deviceMemory <= 4 GB), up to 4 lanes on desktops.
+ */
+export function adaptiveGccConcurrency(max = 4) {
+  const mem = typeof navigator !== 'undefined' ? Number(navigator.deviceMemory || 0) : 0;
+  if (mem > 0 && mem <= 4) return 1;
+  const cores = typeof navigator !== 'undefined' ? Number(navigator.hardwareConcurrency || 2) : 2;
+  return Math.max(1, Math.min(max, Math.floor(cores / 2) || 1));
+}
+
+/**
+ * Compile missing libraries using a bounded parallel runner (adaptive by RAM/CPU)
  * and persist each compiled artifact straight into Tier 2 IndexedDB.
  */
-export async function resolveAndCacheGccLibraries(specs, compileOne, { concurrency = 4 } = {}) {
+export async function resolveAndCacheGccLibraries(specs, compileOne, { concurrency = adaptiveGccConcurrency() } = {}) {
   const results = new Array(specs.length);
   const missing = [];
   for (let i = 0; i < specs.length; i++) {

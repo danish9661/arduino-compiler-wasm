@@ -503,6 +503,50 @@ export function formatBytes(n) {
   return `${n} B`;
 }
 
+/**
+ * Stream a large bundle ZIP directly into OPFS (Origin Private File System)
+ * so huge archives like `esp32-rv32` (673 MB) avoid sitting in JS heap RAM.
+ * Falls back cleanly to null when OPFS is unavailable.
+ */
+export async function streamBundleToOpfs(slot, version, readableStream) {
+  if (typeof navigator === 'undefined' || !navigator.storage?.getDirectory || !readableStream?.getReader) {
+    return null;
+  }
+  const root = await navigator.storage.getDirectory();
+  const dir = await root.getDirectoryHandle('arduino-wasm-bundles', { create: true });
+  const fileName = `${slot}-${version}.zip`;
+  const fh = await dir.getFileHandle(fileName, { create: true });
+  if (!fh.createWritable) return null;
+  const writable = await fh.createWritable();
+  const reader = readableStream.getReader();
+  let bytesWritten = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      await writable.write(value);
+      bytesWritten += value.byteLength;
+    }
+    await writable.close();
+  } catch (err) {
+    await writable.abort?.();
+    throw err;
+  }
+  return { fileName, bytesWritten };
+}
+
+export async function readBundleFromOpfs(slot, version) {
+  if (typeof navigator === 'undefined' || !navigator.storage?.getDirectory) return null;
+  try {
+    const root = await navigator.storage.getDirectory();
+    const dir = await root.getDirectoryHandle('arduino-wasm-bundles');
+    const fh = await dir.getFileHandle(`${slot}-${version}.zip`);
+    return await fh.getFile();
+  } catch {
+    return null;
+  }
+}
+
 function normalizeZipPath(p) {
   let s = String(p || '')
     .replace(/^https?:\/\/[^/]+/i, '')

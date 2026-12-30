@@ -71,10 +71,12 @@ self.addEventListener('message', async (ev) => {
         gzip: sysrootGzip,
         expectedSha256: plan.sysroot?.sha256 || null,
       });
+      rawSysroot = null; // Free compressed archive buffer before MEMFS compilation.
       const built = await buildNonAvrGccSketch(
         tc, plan, sysrootFiles, combinedSource,
         (step, text, pct) => progress(id, step, text, pct),
       );
+      sysrootFiles.clear(); // Free unpacked sysroot buffers immediately after linking.
       if (!built.ok) {
         const log = String(built.stderr || built.stdout || `${built.step} failed`);
         self.postMessage(normalizeBackendResult({

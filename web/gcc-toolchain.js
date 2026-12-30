@@ -514,6 +514,7 @@ export async function buildNonAvrGccSketch(toolchain, plan, sysrootFiles, sketch
 
   onProgress('cc1plus', `Compiling ${plan.fqbn} with cc1plus.wasm…`, 25);
   const cRes = await runGccTool(toolchain, 'cc1plus', plan.cc1Argv, cc1Files, ['/out/sketch.s']);
+  cc1Files.clear(); // Drop duplicate sysroot references promptly to reduce peak RAM.
   const asmBytes = cRes.outputs.get('/out/sketch.s');
   if (cRes.status !== 0 || !asmBytes) {
     return { ok: false, step: 'cc1plus', stderr: cRes.stderr, stdout: cRes.stdout };
@@ -533,6 +534,7 @@ export async function buildNonAvrGccSketch(toolchain, plan, sysrootFiles, sketch
   const ldFiles = new Map(sysrootFiles);
   ldFiles.set('/out/sketch.o', objBytes);
   const ldRes = await runGccTool(toolchain, `${prefix}-ld`, plan.ldArgv, ldFiles, ['/out/sketch.elf']);
+  ldFiles.clear(); // Release linker MEMFS staging map immediately after link.
   const elfBytes = ldRes.outputs.get('/out/sketch.elf');
   if (ldRes.status !== 0 || !elfBytes) {
     return { ok: false, step: 'ld', stderr: ldRes.stderr, stdout: ldRes.stdout };
