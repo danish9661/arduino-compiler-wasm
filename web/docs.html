@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation · arduino-compiler-wasm (Clang &amp; GCC in WebAssembly)</title>
+<meta name="description" content="Complete documentation for arduino-compiler-wasm: in-browser Arduino, pico-sdk, ESP-IDF, and PlatformIO compilation for 70 boards (AVR, STM32, ESP32, RP2040, RP2350, Renesas) with Clang and GCC WASM, SHA-256 bundle ZIPs, Cloudflare Worker proxy, Web Serial flashing, and SWD debugging.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1b1d21">
+<link rel="canonical" href="https://arduino-compiler-wasm.danish9661.me/docs.html">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Documentation · arduino-compiler-wasm">
+<meta property="og:description" content="Guide to compiling 70 microcontroller boards directly in the browser with Clang and GCC WebAssembly, SHA-256-verified bundle ZIPs, and zero install.">
+<meta property="og:url" content="https://arduino-compiler-wasm.danish9661.me/docs.html">
+<meta property="og:site_name" content="arduino-compiler-wasm">
+<meta property="og:image" content="https://arduino-compiler-wasm.danish9661.me/logo.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Documentation · arduino-compiler-wasm">
+<meta name="twitter:description" content="In-browser Clang &amp; GCC WebAssembly compiler documentation for AVR, STM32, ESP32, RP2040, RP2350, and Renesas.">
+<meta name="twitter:image" content="https://arduino-compiler-wasm.danish9661.me/logo.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "arduino-compiler-wasm Documentation",
+  "description": "In-browser microcontroller compiler documentation covering 70 boards, Clang & GCC WebAssembly backends, v0.1.2 SHA-256 bundle ZIPs, Cloudflare Worker CORS proxy, npm SDK, and bare-metal SDKs.",
+  "url": "https://arduino-compiler-wasm.danish9661.me/docs.html",
+  "mainEntityOfPage": "https://arduino-compiler-wasm.danish9661.me/docs.html",
+  "image": "https://arduino-compiler-wasm.danish9661.me/logo.jpg",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": { "@type": "Person", "name": "danish9661" },
+  "publisher": { "@type": "Organization", "name": "arduino-compiler-wasm" }
+}
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #17191d;
+    --surface: #202329;
+    --border: #313641;
+    --text: #dce1ea;
+    --muted: #939cad;
+    --teal: #00979d;
+    --accent: #52d1b8;
+    --warn: #ebb86b;
+    --ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #3f4552 transparent; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14.5px/1.65 var(--ui); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 10px 24px; background: rgba(23, 25, 29, .92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: #fff; font-size: 14px; }
+  .nav-links { display: inline-flex; align-items: center; gap: 14px; font-size: 13px; }
+  .btn-open {
+    background: var(--teal); color: #fff; padding: 6px 14px; border-radius: 6px; font-weight: 600; font-size: 12.5px;
+  }
+  .btn-open:hover { text-decoration: none; filter: brightness(1.08); }
+
+  .layout {
+    max-width: 1200px; margin: 0 auto; padding: 28px 24px 64px;
+    display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px;
+  }
+  nav.toc {
+    position: sticky; top: 72px; align-self: start;
+    border-right: 1px solid var(--border); padding-right: 16px;
+    font-size: 13px;
+  }
+  nav.toc h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin: 0 0 10px; }
+  nav.toc a { display: block; padding: 5px 8px; border-radius: 5px; color: var(--muted); margin-bottom: 2px; }
+  nav.toc a:hover { background: var(--surface); color: #fff; text-decoration: none; }
+
+  main h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -.02em; color: #fff; }
+  .lead { font-size: 16px; color: var(--muted); margin: 0 0 28px; }
+  main section { margin-bottom: 40px; scroll-margin-top: 72px; }
+  main h2 { font-size: 20px; color: #fff; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin: 0 0 14px; }
+  main h3 { font-size: 15px; color: var(--accent); margin: 18px 0 8px; }
+  code { font: 12.5px var(--mono); background: var(--surface); padding: 2px 6px; border-radius: 4px; color: #e8ecf4; }
+  pre {
+    background: #121417; border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font: 12.5px/1.55 var(--mono); color: #dce1ea;
+  }
+  pre code { background: transparent; padding: 0; }
+  .callout {
+    padding: 12px 16px; border-left: 3px solid var(--teal); background: var(--surface);
+    border-radius: 0 6px 6px 0; margin: 14px 0; font-size: 13.5px;
+  }
+  .callout.warn { border-left-color: var(--warn); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; background: var(--surface); border-radius: 8px; overflow: hidden; }
+  th, td { border-bottom: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #262a32; color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  tr:last-child td { border-bottom: 0; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #10271f; color: var(--accent); border: 1px solid #2d6b53; }
+  footer { max-width: 1200px; margin: 0 auto; padding: 20px 24px 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.toc { position: static; border-right: 0; border-bottom: 1px solid var(--border); padding: 0 0 14px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./">
+      <svg viewBox="0 0 24 24" width="20" height="20" stroke="#00979d" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7 12 2"/>
+        <path d="M13 7l-4 6h3.5L11 17l4-6h-3.5L13 7z" fill="#00979d" stroke="none"/>
+      </svg>
+      arduino-compiler-wasm
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="https://github.com/danish9661/arduino-compiler-wasm">GitHub</a>
+      <a href="https://github.com/danish9661/arduino-compiler-wasm/releases/tag/v0.1.2">Releases</a>
+      <a class="btn-open" href="./">Open IDE</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Documentation sections">
+      <h2>On this page</h2>
+      <a href="#overview">Overview</a>
+      <a href="#quickstart">Quick Start</a>
+      <a href="#boards">Supported Boards (70)</a>
+      <a href="#bundles">Bundle ZIPs (v0.1.2)</a>
+      <a href="#self-hosting">Self-Hosting &amp; Mirrors</a>
+      <a href="#npm">npm SDK Package</a>
+      <a href="#modes">SDKs &amp; Packaging</a>
+      <a href="#flashing">Flashing &amp; Debugging</a>
+      <a href="#licenses">Licenses &amp; Disclaimer</a>
+    </nav>
+
+    <main>
+      <h1>arduino-compiler-wasm</h1>
+      <p class="lead">Compile Arduino-compatible sketches and bare-metal firmware for <strong>70 microcontroller boards</strong> directly inside your browser using <strong>Clang &amp; GCC in WebAssembly</strong> — zero server, zero install.</p>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>The hosted site is a lightweight <strong>UI-only static app</strong> (&lt; 50 MB). Heavy compiler engines, cores, built-in libraries, and packed libraries are downloaded once per board family as <strong>SHA-256-verified `.zip` bundles</strong> through a streaming Cloudflare Worker CORS proxy and stored persistently in the browser <strong>Cache API</strong> (survives hard refreshes).</p>
+        <div class="callout">
+          <strong>Key guarantees:</strong> Every downloaded or locally imported archive is strictly checked with WebCrypto SHA-256 before caching. When a newer release ships, the IDE shows a non-destructive <strong>Update now / Later</strong> banner — it never overwrites your cached engine silently.
+        </div>
+      </section>
+
+      <section id="quickstart">
+        <h2>Quick Start</h2>
+        <ol>
+          <li>Open <a href="./">arduino-compiler-wasm</a> in Chrome, Edge, or any modern WebAssembly browser.</li>
+          <li>Pick a <strong>Project Mode</strong> in the Explorer (<code>Arduino</code>, <code>pico-sdk</code>, <code>esp-idf</code>, or <code>PIO</code>).</li>
+          <li>Choose your target board in the top toolbar dropdown and toggle <strong>Clang</strong> (fast, 70 boards) or <strong>GCC</strong> (exact <code>arduino-cli</code> SHA).</li>
+          <li>Click <strong>Verify (✓)</strong> or press <code>Ctrl+R</code>. On first compile for a family, the IDE downloads, verifies SHA-256, and caches that family's <code>.zip</code> bundle.</li>
+          <li>Download outputs (<code>.hex</code>, <code>.bin</code>, <code>.elf</code>, <code>.uf2</code>, <code>merged.bin</code>, or <code>.zip</code>) or flash directly via <strong>Web Serial</strong> / <strong>WebUSB SWD</strong>.</li>
+        </ol>
+      </section>
+
+      <section id="boards">
+        <h2>Supported Boards &amp; Compiler Verification</h2>
+        <p><strong>70 boards</strong> across 6 families, with <strong>200 distinct libraries</strong> packed as <strong>5,582 board-specific builds</strong>:</p>
+        <table>
+          <thead>
+            <tr><th>Family</th><th>Boards</th><th>Unique / Packed Libs</th><th>Built-in Libraries</th><th>Browser GCC-WASM Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>AVR</strong></td><td>4</td><td>83 / 327</td><td>EEPROM, SPI, SoftwareSerial, Wire</td><td><span class="pill">Exact .hex SHA in Chrome</span></td></tr>
+            <tr><td><strong>Renesas UNO R4</strong></td><td>2</td><td>93 / 186</td><td>EEPROM, SPI, SoftwareSerial, Wire</td><td><span class="pill">Exact .bin SHA in Chrome</span></td></tr>
+            <tr><td><strong>STM32</strong></td><td>51</td><td>80 / 3,726</td><td>EEPROM, SPI, SoftwareSerial, Wire</td><td><span class="pill">Exact .bin SHA in Chrome</span></td></tr>
+            <tr><td><strong>RP2040 / RP2350</strong></td><td>5</td><td>133 / 626</td><td>EEPROM, SPI, Wire</td><td><span class="pill">Exact .bin SHA in Chrome</span></td></tr>
+            <tr><td><strong>ESP32-Xtensa</strong> (classic, S3)</td><td>2</td><td rowspan="2">112 / 717 (shared)</td><td>EEPROM, SPI, Wire</td><td>Code-identical (0 code/data diffs)</td></tr>
+            <tr><td><strong>ESP32-RV32</strong> (C3, C5, C6, H2, P4, S31)</td><td>6</td><td>EEPROM, SPI, Wire</td><td>C3/C5/C6/H2/P4 code-identical; S31 WIP</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="bundles">
+        <h2>Release Bundle ZIPs (<code>v0.1.2</code>)</h2>
+        <p>Download directly from <a href="https://github.com/danish9661/arduino-compiler-wasm/releases/tag/v0.1.2">GitHub Releases (v0.1.2)</a> or stream via the Cloudflare Worker CORS proxy (<code>https://arduino-wasm-proxy.muhd-danish9661.workers.dev/v0.1.2/&lt;file&gt;</code>):</p>
+        <table>
+          <thead><tr><th>Bundle ZIP</th><th>Size</th><th>Contents</th></tr></thead>
+          <tbody>
+            <tr><td><code>arduino-compiler-wasm-v0.1.2-all.zip</code></td><td>1608.84 MB</td><td>All 70 boards, <code>clang.wasm</code>, all cores &amp; 5,582 packs</td></tr>
+            <tr><td><code>clang-avr.zip</code> / <code>gcc-avr.zip</code></td><td>50.9 / 38.6 MB</td><td>AVR (Uno, Nano, Mega, Leonardo)</td></tr>
+            <tr><td><code>clang-renesas.zip</code> / <code>gcc-renesas.zip</code></td><td>105.5 / 90.1 MB</td><td>Renesas UNO R4 Minima &amp; WiFi</td></tr>
+            <tr><td><code>clang-stm32.zip</code> / <code>gcc-stm32.zip</code></td><td>327.6 / 317.7 MB</td><td>51 STM32 boards</td></tr>
+            <tr><td><code>clang-rp2040.zip</code> / <code>gcc-rp2040.zip</code></td><td>399.4 / 415.5 MB</td><td>RP2040 ARM + RP2350 RISC-V (+ <code>pioasm-wasm</code> &amp; <code>picotool-wasm</code> in GCC)</td></tr>
+            <tr><td><code>clang-esp32-xtensa.zip</code> / <code>gcc-esp32-xtensa.zip</code></td><td>265.2 / 268.3 MB</td><td>ESP32 classic &amp; ESP32-S3</td></tr>
+            <tr><td><code>clang-esp32-rv32.zip</code> / <code>gcc-esp32-rv32.zip</code></td><td>658.8 / 673.7 MB</td><td>ESP32-C3, C5, C6, H2, P4, S31</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="self-hosting">
+        <h2>Self-Hosting, Mirrors &amp; Offline Fallback</h2>
+        <p>You can host the release ZIPs + <code>SHA256SUMS.txt</code> on your own frontend, S3/R2 bucket, or Cloudflare Worker and override the lookup order before loading the IDE:</p>
+<pre><code>window.__bundleConfig = {
+  localBaseUrl: '/bundles/', // checked first (0 Worker requests)
+  proxyBases: [
+    'https://your-mirror.example.com',
+  ],
+  expectedSha256: {
+    // Optional hard-pinned SHA-256 overrides (64 hex chars)
+    'arduino-compiler-wasm-v0.1.2-gcc-stm32.zip': '&lt;64-hex-sha256&gt;',
+  },
+};</code></pre>
+        <p>If the Cloudflare Worker daily free-tier limit (100,000 req/day) is ever reached, returning users keep compiling offline from Cache API, and new users see a clear <strong>HTTP 429</strong> banner with a <strong>Load ZIP</strong> picker for manual SHA-256-verified local import.</p>
+      </section>
+
+      <section id="npm">
+        <h2>npm SDK Package</h2>
+<pre><code>npm install arduino-compiler-wasm</code></pre>
+<pre><code>import { createEngine } from 'arduino-compiler-wasm/engine';</code></pre>
+        <p>The npm package ships the lightweight JS/TS engine API (<code>src/engine/</code>), board/library metadata (<code>data/</code>, <code>libraries/index.json</code>), and browser UI/loader modules (<code>web/</code>). Large compiler binaries and family packs are fetched from GitHub Releases so <code>npm install</code> stays small and fast.</p>
+      </section>
+
+      <section id="modes">
+        <h2>SDK Modes, Filesystems &amp; Packaging</h2>
+        <ul>
+          <li><strong>Arduino mode:</strong> <code>main.ino</code> with automatic <code>#include &lt;Arduino.h&gt;</code> and prototype extraction.</li>
+          <li><strong>Bare-metal <code>pico-sdk</code> / <code>esp-idf</code>:</strong> switches tab to <code>main.c</code> with <code>int main()</code> / <code>app_main()</code> templates (supported in both Clang and GCC worker paths).</li>
+          <li><strong>PlatformIO import:</strong> drag and drop a <code>platformio.ini</code> or project <code>.zip</code> directly onto the editor.</li>
+          <li><strong>Firmware outputs:</strong> Intel <code>.hex</code>, raw <code>.bin</code>, <code>.elf</code>, RP2040/RP2350 <code>.uf2</code>, ESP32 <code>merged.bin</code>, and <strong>LittleFS</strong> filesystem images.</li>
+        </ul>
+      </section>
+
+      <section id="flashing">
+        <h2>Flashing &amp; Debugging</h2>
+        <ul>
+          <li><strong>Web Serial (<code>Ctrl+U</code>):</strong> flash compiled firmware straight from Chrome/Edge over USB.</li>
+          <li><strong>WebUSB SWD (STM32):</strong> connect <strong>ST-LINK</strong> or <strong>J-Link</strong> for register-level flashing, Halt/Resume/Step, Reset+Halt, register reads, fault inspection, and breakpoints.</li>
+          <li><strong>ESP32 Backtrace Decoder:</strong> paste serial crash addresses in <em>Artifacts &amp; Symbols</em> to resolve against the build's DWARF line program.</li>
+        </ul>
+      </section>
+
+      <section id="licenses">
+        <h2>Licenses &amp; Disclaimer</h2>
+        <div class="callout warn">
+          <strong>Disclaimer:</strong> <code>arduino-compiler-wasm</code> is an independent open-source tool and is <strong>not affiliated with or endorsed by Arduino SA</strong>.
+        </div>
+        <ul>
+          <li><strong>LLVM / Clang WASM (<code>clang.wasm</code>):</strong> Apache-2.0 WITH LLVM Exceptions (<a href="toolchain/clang-v3/LICENSE-LLVM.txt">license text</a>).</li>
+          <li><strong>GCC &amp; binutils WASM toolchains:</strong> GPL-3.0-or-later. Corresponding upstream source tarballs and checksums are published on the <a href="https://github.com/danish9661/arduino-compiler-wasm/releases/tag/gcc-wasm-v1">gcc-wasm-v1 release</a>.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>arduino-compiler-wasm · MIT (repo code) · Third-party toolchains retain their upstream licenses.</span>
+  </footer>
+</body>
+</html>

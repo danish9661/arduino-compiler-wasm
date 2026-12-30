@@ -186,6 +186,7 @@ function runAction(action) {
       break;
     }
     case 'docs': click('docs-open'); break;
+    case 'docs-page': window.open('./docs.html', '_blank', 'noopener'); break;
     case 'releases': window.open('https://github.com/danish9661/arduino-compiler-wasm/releases', '_blank', 'noopener'); break;
     case 'github': window.open('https://github.com/danish9661/arduino-compiler-wasm', '_blank', 'noopener'); break;
     default: break;
