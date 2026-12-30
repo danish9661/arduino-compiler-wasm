@@ -501,6 +501,17 @@ fs.writeFileSync(${JSON.stringify(cCaptureFile)}, expand(process.argv.slice(2)).
       sketchAsm = Buffer.from(patched === asmText ? `\t.attribute stack_align, 16\n${asmText}` : patched, 'utf8');
     }
   }
+  // Match native Renesas arm-none-eabi-gcc 7.2 COMDAT BSS groups when cc1plus.wasm emits legacy .gnu.linkonce.b.*.
+  if (args.fqbn.startsWith('arduino:renesas_uno:') && sketchAsm) {
+    const asmText = Buffer.from(sketchAsm).toString('utf8');
+    if (asmText.includes('.gnu.linkonce.b.')) {
+      const patched = asmText.replace(
+        /(\.section\s+)\.gnu\.linkonce\.b\.([^\s,"]+),"aw",([@%]nobits)/g,
+        '$1.bss.$2,"awG",$3,$2,comdat',
+      );
+      if (patched !== asmText) sketchAsm = Buffer.from(patched, 'utf8');
+    }
+  }
   const asRaw = expandAtFiles(splitShellLine(asLine).slice(1));
   const asArgv = [];
   for (let i = 0; i < asRaw.length; i++) {
