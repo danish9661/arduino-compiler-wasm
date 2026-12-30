@@ -893,7 +893,9 @@ fs.writeFileSync(${JSON.stringify(captureFile)}, expand(process.argv.slice(2)).j
       pathMap.set(absPath, vfs);
       return vfs;
     };
-    const rewriteArgv = (argv, isCc1 = false) => argv.map((tok) => {
+    const rewriteArgv = (argv, isCc1 = false) => argv
+      .filter((tok, idx) => !(idx === 0 && tok === './this.program'))
+      .map((tok) => {
       if (tok.startsWith('/out/')) return tok;
       if (isCc1 && (tok === sketchCppPath || tok.endsWith('/sketch.ino.cpp'))) return '/out/sketch.cpp';
       if (tok.startsWith('/')) return toVfs(tok);
@@ -988,7 +990,7 @@ fs.writeFileSync(${JSON.stringify(captureFile)}, expand(process.argv.slice(2)).j
   }
 
   console.log(JSON.stringify(out));
-  if (!verdict.match) process.exitCode = 1;
+  if (!verdict.match && !args.exportBrowserPlan) process.exitCode = 1;
 }
 
 main().catch((err) => {

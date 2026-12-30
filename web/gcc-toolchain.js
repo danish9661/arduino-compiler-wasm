@@ -457,7 +457,9 @@ export async function runGccTool(toolchain, toolName, argv, files = new Map(), o
   });
   let status = 0;
   try {
-    status = inst.callMain(argv);
+    // Emscripten's callMain mutates argv via unshift(thisProgram); pass a clean copy.
+    const cleanArgv = argv.filter((tok, idx) => !(idx === 0 && tok === './this.program'));
+    status = inst.callMain(cleanArgv);
   } catch (e) {
     if (typeof e?.status === 'number') status = e.status;
     else throw e;
