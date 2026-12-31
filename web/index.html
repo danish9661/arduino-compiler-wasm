@@ -237,6 +237,12 @@
     color: #6e7681; background: var(--bg); border-right: 1px solid var(--border-soft);
     font: 13px/1.55 var(--mono); white-space: pre; overflow: hidden; user-select: none;
   }
+  #auto-lib-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 5px 10px; background: rgba(0, 151, 157, .12); border-bottom: 1px solid rgba(0, 151, 157, .35); font-size: 11px; color: var(--text); }
+  #auto-lib-banner[hidden] { display: none; }
+  #auto-lib-banner .alb-btn { background: var(--teal); color: #fff; border: 0; border-radius: 3px; padding: 2px 8px; font-size: 10px; cursor: pointer; font-weight: 600; }
+  #auto-lib-banner .alb-btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); font-weight: 400; }
+  #auto-lib-banner .alb-btn.ghost:hover { color: var(--text); border-color: var(--text); }
+  #auto-lib-banner .alb-msg { flex: 1; min-width: 180px; }
   #editor-stage { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden; background: var(--bg); }
   #editor-highlight {
     position: absolute; inset: 0; margin: 0; padding: 12px 14px; pointer-events: none;
@@ -702,6 +708,7 @@
         <div id="tab-bar" data-testid="tab-bar"></div>
         <span class="pill" id="syntax-status">idle</span>
       </div>
+      <div id="auto-lib-banner" hidden role="status" aria-live="polite"></div>
       <div id="editor-wrap">
         <div id="editor-gutter" aria-hidden="true">1</div>
         <div id="editor-stage">

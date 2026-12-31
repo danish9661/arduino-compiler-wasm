@@ -25,6 +25,7 @@ import { buildLittleFsImage } from './littlefs-writer.js';
 import { analyzeElfSizes, parseDebugLine, decodeBacktrace, parseElfSymbols, decodeBacktraceSymbols } from './elf-analysis.js';
 import { preprocess, PREPROCESS_GAPS } from './preprocess.js';
 import { resolvePlatformioProject } from './platformio.js';
+import { detectMissingLibraries } from './auto-lib-detect.js';
 import { fetchPioLibrary } from './pio-registry.js';
 import { runPioExtraScripts } from './pio-extra-scripts.js';
 import { compileOptionTokens, filterCompileTokens } from './option-tokens.js';
@@ -1170,6 +1171,96 @@ window.__ideApplyProjectMode = async (mode, cfg) => {
   window.__ideSyncExplorer?.();
   setStatus(`Switched project mode → ${mode}${cfg.framework ? ` (${cfg.framework})` : ''}`, 'ok');
 };
+
+let _autoLibDismissed = new Set();
+let _autoLibTimer = null;
+
+function scheduleAutoLibCheck() {
+  if (_autoLibTimer) clearTimeout(_autoLibTimer);
+  _autoLibTimer = setTimeout(renderAutoLibBanner, 250);
+}
+
+function renderAutoLibBanner() {
+  const banner = $('auto-lib-banner');
+  if (!banner) return;
+  const curSrc = $('source')?.value ?? '';
+  const sources = [curSrc, ...tabs.map((t) => t.source ?? '')];
+  const localTabNames = new Set(tabs.map((t) => t.name || ''));
+  const uploadedHeaders = new Set(
+    uploads
+      .filter((u) => selectedZips.has(`zip:${u.sha256}`))
+      .flatMap((u) => (u.files ?? []).map((f) => f.name || '')),
+  );
+  const { suggested, unknown } = detectMissingLibraries({
+    sources,
+    libraryRows,
+    selectedKeys: selectedLibs,
+    localTabNames,
+    uploadedHeaders,
+    keyOf: libKey,
+  });
+  const activeSuggested = suggested.filter((s) => !_autoLibDismissed.has(`s:${libKey(s.row)}`));
+  const activeUnknown = unknown.filter((h) => !_autoLibDismissed.has(`u:${h}`));
+
+  if (!activeSuggested.length && !activeUnknown.length) {
+    banner.hidden = true;
+    banner.innerHTML = '';
+    return;
+  }
+
+  banner.innerHTML = '';
+  const msg = document.createElement('span');
+  msg.className = 'alb-msg';
+  if (activeSuggested.length && activeUnknown.length) {
+    msg.textContent = `Detected #include: ${activeSuggested.map((s) => s.header).join(', ')} · Unknown: ${activeUnknown.join(', ')} (upload library .zip)`;
+  } else if (activeSuggested.length) {
+    msg.textContent = `Detected #include <${activeSuggested[0].header}>${activeSuggested.length > 1 ? ` (+${activeSuggested.length - 1} more)` : ''} — add from catalog?`;
+  } else {
+    msg.textContent = `Unknown header(s): ${activeUnknown.join(', ')} — upload the library .zip in Libraries to compile.`;
+  }
+  banner.appendChild(msg);
+
+  for (const s of activeSuggested.slice(0, 4)) {
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'alb-btn';
+    addBtn.textContent = `Add ${s.row.name}`;
+    addBtn.addEventListener('click', async () => {
+      selectedLibs.add(libKey(s.row));
+      if (board?.slug) await store.putState(`libs:${board.slug}`, [...selectedLibs]);
+      window.__fullSelectedLibs = selectedLibs;
+      renderLibraries();
+      renderAutoLibBanner();
+      setStatus(`Added library ${s.row.name} from #include <${s.header}>`, 'ok');
+    });
+    banner.appendChild(addBtn);
+  }
+
+  if (activeUnknown.length) {
+    const upBtn = document.createElement('button');
+    upBtn.type = 'button';
+    upBtn.className = 'alb-btn';
+    upBtn.textContent = 'Upload ZIP';
+    upBtn.addEventListener('click', () => {
+      document.querySelector('.act-btn[data-side="libs"]')?.click();
+    });
+    banner.appendChild(upBtn);
+  }
+
+  const dismissBtn = document.createElement('button');
+  dismissBtn.type = 'button';
+  dismissBtn.className = 'alb-btn ghost';
+  dismissBtn.textContent = 'Dismiss';
+  dismissBtn.addEventListener('click', () => {
+    for (const s of activeSuggested) _autoLibDismissed.add(`s:${libKey(s.row)}`);
+    for (const h of activeUnknown) _autoLibDismissed.add(`u:${h}`);
+    banner.hidden = true;
+  });
+  banner.appendChild(dismissBtn);
+  banner.hidden = false;
+}
+
+$('source')?.addEventListener('input', scheduleAutoLibCheck);
 
 function jumpToDiagnostic(d) {
   if (!d) return;
