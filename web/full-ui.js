@@ -946,7 +946,7 @@ async function runFullBuild() {
     if (window.__fullGccIdleTimer) clearTimeout(window.__fullGccIdleTimer);
     const gccWorker = (window.__fullGccWorker ||= new Worker('./gcc-worker.js', { type: 'module' }));
     const id = `gcc-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    setStatus(`Compiling ${cfg.fqbn} with AVR GCC-WASM…`, 'busy');
+    setStatus(`Compiling ${cfg.fqbn} with GCC-WASM…`, 'busy');
     await new Promise((resolve) => {
       const onMsg = (ev) => {
         const msg = ev.data || {};
@@ -960,7 +960,7 @@ async function runFullBuild() {
         window.__fullLastResult = msg;
         if (!msg.ok) {
           renderResultCompat(msg);
-          setStatus(msg.error?.message || 'AVR GCC-WASM build failed', 'err');
+          setStatus(msg.error?.message || 'GCC-WASM build failed', 'err');
         } else {
           compiledSnapshot = snap;
           renderResultCompat(msg);
@@ -975,11 +975,27 @@ async function runFullBuild() {
         resolve();
       };
       gccWorker.addEventListener('message', onMsg);
+      const selectedUploads = uploads.filter((u) => selectedZips.has(`zip:${u.sha256}`));
+      const gccLibraries = selectedUploads.map((u) => ({
+        name: u.name,
+        version: u.version || 'upload',
+        files: Object.fromEntries((u.files ?? []).map((f) => [
+          f.name,
+          f.bytes instanceof Uint8Array ? f.bytes : new Uint8Array(f.bytes),
+        ])),
+      }));
+      const gccPreferred = libraryRows
+        .filter((r) => r.builtin || selectedLibs.has(libKey(r)))
+        .map((r) => r.name);
       gccWorker.postMessage({
         type: 'build-gcc',
         id,
         fqbn: cfg.fqbn,
         source,
+        tabs: JSON.parse(JSON.stringify(tabs ?? [])),
+        libraries: gccLibraries,
+        preferredNames: gccPreferred,
+        dataFiles: Array.isArray(dataFiles) ? dataFiles : [],
         baseUrl: window.__fullGccAvrLocal ? '/toolchain/gcc-avr' : null,
       });
     });

@@ -28,6 +28,8 @@ function combineTabsWithSource(source, tabs = []) {
   const parts = [];
   for (const t of tabs) {
     if (!t?.source || !/\.(h|hpp|c|cpp)$/i.test(t.name || '')) continue;
+    // Skip duplicating the primary sketch tab when its text is already in `source`.
+    if (String(t.source) === String(source)) continue;
     parts.push(`// --- ${t.name} ---\n${t.source}`);
   }
   return parts.length ? `${parts.join('\n\n')}\n\n${String(source ?? '')}` : String(source ?? '');
