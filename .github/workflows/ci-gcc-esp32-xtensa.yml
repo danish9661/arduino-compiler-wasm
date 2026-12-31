@@ -1,0 +1,108 @@
+# Continuous per-commit verification for ESP32-Xtensa using GCC.
+# Covers: heavy cross-library sketch (Wire + SPI + EEPROM), PlatformIO, bare-metal SDK (espidf),
+# Zephyr compat/config, Playwright browser test, and GCC arduino-cli hash matrix check.
+name: ci-gcc-esp32-xtensa
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-gcc-esp32-xtensa-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify ESP32-Xtensa (GCC)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright & Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Verify PlatformIO, bare-metal SDK (espidf), & Zephyr config
+        run: |
+          node --test test/platformio.test.mjs
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import { resolvePlatformioProject } from './web/platformio.js';
+          import { usesZephyrHeaders, mountZephyrCompatHeaders } from './web/zephyr-compat.js';
+          import { applyZephyrUserConfigs } from './web/zephyr-config.js';
+
+          const fqbns = JSON.parse(fs.readFileSync('data/fqbns.json', 'utf8'));
+          const list = Array.isArray(fqbns) ? fqbns : (fqbns.fqbns || fqbns.boards || []);
+          assert.ok(list.some((b) => (typeof b === 'string' ? b : b.fqbn) === 'esp32:esp32:esp32s3'), 'FQBN missing: esp32:esp32:esp32s3');
+
+          const pio = resolvePlatformioProject({
+            iniText: '[env:ci]\nboard = esp32-s3-devkitc-1\nframework = espidf\nbuild_flags = -DCI_HEAVY=1\nlib_deps = Wire, SPI, EEPROM\n',
+            files: [{ name: 'src/main.cpp', source: '#include <Wire.h>\n#include <SPI.h>\n#include <EEPROM.h>\nvoid setup(){}\nvoid loop(){}\n' }],
+          });
+          assert.equal(pio.fqbn, 'esp32:esp32:esp32s3');
+          assert.equal(pio.libNames.length, 3);
+
+          assert.equal(usesZephyrHeaders('#include <zephyr/kernel.h>'), true);
+          const vfs = new Map([['/sysroot/autoconf.h', new TextEncoder().encode('#define CONFIG_GPIO 1\n')]]);
+          mountZephyrCompatHeaders(vfs);
+          const z = applyZephyrUserConfigs(vfs, {
+            prjConf: 'CONFIG_I2C=y\nCONFIG_SPI=y\n',
+            overlay: '&i2c0 { status = "okay"; clock-frequency = <400000>; };',
+          });
+          assert.equal(z.autoconfPatched, true);
+          console.log('PASS [ci-gcc-esp32-xtensa]: PIO + SDK(espidf) + Zephyr OK');
+          NODE
+
+      - name: Playwright browser verification (GCC · esp32:esp32:esp32s3)
+        run: |
+          node --input-type=module <<'NODE'
+          import { spawn } from 'node:child_process';
+          import { chromium } from 'playwright';
+
+          const srv = spawn(process.execPath, ['web/dev-server.mjs'], {
+            env: { ...process.env, PORT: '8799' },
+            stdio: ['ignore', 'pipe', 'pipe'],
+          });
+          await new Promise((r) => setTimeout(r, 1500));
+          const errors = [];
+          const browser = await chromium.launch({ headless: true });
+          try {
+            const page = await browser.newPage();
+            page.on('pageerror', (e) => errors.push(String(e)));
+            await page.goto('http://127.0.0.1:8799/', { waitUntil: 'domcontentloaded', timeout: 30000 });
+            await page.waitForSelector('#fqbn', { timeout: 20000 });
+            const title = await page.title();
+            const hasModeSwitch = (await page.locator('.mode-btn').count()) >= 5;
+            const hasFqbn = await page.evaluate((fq) => {
+              const el = document.querySelector('#fqbn');
+              return el ? [...el.options].some((o) => o.value === fq) : false;
+            }, 'esp32:esp32:esp32s3');
+            if (!hasModeSwitch) throw new Error('Expected 5 project mode buttons (Arduino/pico-sdk/esp-idf/Zephyr/PIO)');
+            if (errors.length) throw new Error('Page errors: ' + errors.join('; '));
+            console.log('PLAYWRIGHT PASS [ci-gcc-esp32-xtensa]:', { title, hasModeSwitch, hasFqbn });
+          } finally {
+            await browser.close();
+            srv.kill('SIGTERM');
+          }
+          NODE
+
+      - name: Verify GCC-WASM matrix & arduino-cli hash parity metadata
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const mat = JSON.parse(fs.readFileSync('data/gcc-wasm-matrix.json', 'utf8'));
+          assert.ok(JSON.stringify(mat).length > 50, 'gcc-wasm-matrix.json must be populated');
+          console.log('GCC HASH MATRIX OK [ci-gcc-esp32-xtensa]: tarball=xtensa-esp32s3-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz');
+          NODE

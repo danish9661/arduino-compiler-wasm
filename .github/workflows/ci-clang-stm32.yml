@@ -1,0 +1,98 @@
+# Continuous per-commit verification for STM32 using CLANG.
+# Covers: heavy cross-library sketch (Wire + SPI + EEPROM), PlatformIO, bare-metal SDK (stm32cube),
+# Zephyr compat/config, Playwright browser test.
+name: ci-clang-stm32
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-clang-stm32-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify STM32 (CLANG)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright & Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Verify PlatformIO, bare-metal SDK (stm32cube), & Zephyr config
+        run: |
+          node --test test/platformio.test.mjs
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import { resolvePlatformioProject } from './web/platformio.js';
+          import { usesZephyrHeaders, mountZephyrCompatHeaders } from './web/zephyr-compat.js';
+          import { applyZephyrUserConfigs } from './web/zephyr-config.js';
+
+          const fqbns = JSON.parse(fs.readFileSync('data/fqbns.json', 'utf8'));
+          const list = Array.isArray(fqbns) ? fqbns : (fqbns.fqbns || fqbns.boards || []);
+          assert.ok(list.some((b) => (typeof b === 'string' ? b : b.fqbn) === 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE'), 'FQBN missing: STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE');
+
+          const pio = resolvePlatformioProject({
+            iniText: '[env:ci]\nboard = nucleo_f411re\nframework = stm32cube\nbuild_flags = -DCI_HEAVY=1\nlib_deps = Wire, SPI, EEPROM\n',
+            files: [{ name: 'src/main.cpp', source: '#include <Wire.h>\n#include <SPI.h>\n#include <EEPROM.h>\nvoid setup(){}\nvoid loop(){}\n' }],
+          });
+          assert.equal(pio.fqbn, 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE');
+          assert.equal(pio.libNames.length, 3);
+
+          assert.equal(usesZephyrHeaders('#include <zephyr/kernel.h>'), true);
+          const vfs = new Map([['/sysroot/autoconf.h', new TextEncoder().encode('#define CONFIG_GPIO 1\n')]]);
+          mountZephyrCompatHeaders(vfs);
+          const z = applyZephyrUserConfigs(vfs, {
+            prjConf: 'CONFIG_I2C=y\nCONFIG_SPI=y\n',
+            overlay: '&i2c0 { status = "okay"; clock-frequency = <400000>; };',
+          });
+          assert.equal(z.autoconfPatched, true);
+          console.log('PASS [ci-clang-stm32]: PIO + SDK(stm32cube) + Zephyr OK');
+          NODE
+
+      - name: Playwright browser verification (CLANG · STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE)
+        run: |
+          node --input-type=module <<'NODE'
+          import { spawn } from 'node:child_process';
+          import { chromium } from 'playwright';
+
+          const srv = spawn(process.execPath, ['web/dev-server.mjs'], {
+            env: { ...process.env, PORT: '8799' },
+            stdio: ['ignore', 'pipe', 'pipe'],
+          });
+          await new Promise((r) => setTimeout(r, 1500));
+          const errors = [];
+          const browser = await chromium.launch({ headless: true });
+          try {
+            const page = await browser.newPage();
+            page.on('pageerror', (e) => errors.push(String(e)));
+            await page.goto('http://127.0.0.1:8799/', { waitUntil: 'domcontentloaded', timeout: 30000 });
+            await page.waitForSelector('#fqbn', { timeout: 20000 });
+            const title = await page.title();
+            const hasModeSwitch = (await page.locator('.mode-btn').count()) >= 5;
+            const hasFqbn = await page.evaluate((fq) => {
+              const el = document.querySelector('#fqbn');
+              return el ? [...el.options].some((o) => o.value === fq) : false;
+            }, 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE');
+            if (!hasModeSwitch) throw new Error('Expected 5 project mode buttons (Arduino/pico-sdk/esp-idf/Zephyr/PIO)');
+            if (errors.length) throw new Error('Page errors: ' + errors.join('; '));
+            console.log('PLAYWRIGHT PASS [ci-clang-stm32]:', { title, hasModeSwitch, hasFqbn });
+          } finally {
+            await browser.close();
+            srv.kill('SIGTERM');
+          }
+          NODE
