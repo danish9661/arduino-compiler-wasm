@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // REAL ESP32 core-pack skeleton builder (CI/reference side, no browser claim).
 // Uses the main lane's canonical, dependency-free pack serializer READ-ONLY:
-//   /home/danish1075/Pictures/wasm-compiler/packs/pack-format.mjs
+//   <repo-root>/packs/pack-format.mjs
 // Upstream core/library/toolchain files are only READ; pack-local transformed
 // linker scripts come from eval/m0/esp32/link-lld/{esp32,c3}/.
 //

@@ -1,8 +1,8 @@
 // Integrity test for the per-FQBN 100-library manifests (main-lane data).
 //
 // Run from the main-lane cwd so relative pack paths resolve as published:
-//   cd /home/danish1075/Pictures/wasm-compiler
-//   node /home/danish1075/Pictures/wasm-worktrees/fqbn-libs/packs/test-fqbn-libraries.mjs
+//   cd <repo-root>
+//   node <worktree>/packs/test-fqbn-libraries.mjs
 //
 // Reads data/fqbns.json + data/fqbns/*/libraries.json from the cwd (main lane),
 // and writes the machine-readable result into THIS worktree's eval/ directory.

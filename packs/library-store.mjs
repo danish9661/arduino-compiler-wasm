@@ -2,7 +2,7 @@
 import { HOME_DIR } from './paths.mjs';
 // Local on-disk library store for frequently used extra libraries — EXTENDED for the
 // 50-most-used library store (M0 AVR r3). Based on the main-lane copy in
-// /home/danish1075/Pictures/wasm-compiler/packs/library-store.mjs (read-only); this is
+// <repo-root>/packs/library-store.mjs (read-only); this is
 // the worktree copy and is the authority for prewarm/list/verify + the top-50 ledger.
 // Key: name@version@family@flagsHash. Immutable packs + sha256/bytes manifest.
 // No runtime server; this is a developer/CI tool in the AVR worktree only.
