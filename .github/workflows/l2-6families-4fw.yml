@@ -1,0 +1,133 @@
+# 6 parallel family jobs (1 per family = all 70 boards total).
+# Inside each family job, EVERY board in that family compiles 4 DIFFERENT fresh firmwares:
+#   1. 01-blink
+#   2. 02-multifile
+#   3. 03-zip-lib
+#   4. 04-wire-spi-eeprom
+# Total = 70 boards x 4 firmwares = 280 fresh firmware builds + real emulator boot where supported.
+name: l2-6families-4fw
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/l2-6families-4fw.yml'
+      - 'scripts/l2-family-4fw.mjs'
+
+concurrency:
+  group: l2-6families-4fw-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  ARDUINO_CLI_VERSION: '1.5.1'
+
+jobs:
+  family-4fw:
+    name: L2 4-FW (${{ matrix.family }} · ${{ matrix.boards }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - family: avr
+            boards: '4 boards'
+            core_install: arduino:avr
+            core_url: ''
+          - family: renesas
+            boards: '2 boards'
+            core_install: arduino:renesas_uno
+            core_url: ''
+          - family: rp2040
+            boards: '5 boards'
+            core_install: rp2040:rp2040
+            core_url: https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+          - family: stm32
+            boards: '51 boards'
+            core_install: STMicroelectronics:stm32
+            core_url: https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
+          - family: esp32-xtensa
+            boards: '2 boards'
+            core_install: esp32:esp32@3.3.10
+            core_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          - family: esp32-rv32
+            boards: '6 boards'
+            core_install: esp32:esp32@3.3.10
+            core_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Cache arduino-cli core (${{ matrix.core_install }})
+        uses: actions/cache@v4
+        with:
+          path: ~/.arduino15
+          key: arduino15-${{ matrix.core_install }}-cli-${{ env.ARDUINO_CLI_VERSION }}
+
+      - name: Install arduino-cli & board core
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/.local/bin" sh -s "$ARDUINO_CLI_VERSION"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          if ! "$HOME/.local/bin/arduino-cli" core list | grep -q "$(echo '${{ matrix.core_install }}' | cut -d@ -f1)"; then
+            if [ -n "${{ matrix.core_url }}" ]; then
+              "$HOME/.local/bin/arduino-cli" config init --overwrite
+              "$HOME/.local/bin/arduino-cli" config add board_manager.additional_urls "${{ matrix.core_url }}"
+            fi
+            "$HOME/.local/bin/arduino-cli" core update-index
+            "$HOME/.local/bin/arduino-cli" core install "${{ matrix.core_install }}"
+          fi
+
+      - name: Cache esp32:esp32@4.0.0 core for esp32s31 (esp32-rv32)
+        if: matrix.family == 'esp32-rv32'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/arduino15-esp32-4
+          key: arduino15-esp32-4.0.0-cli-${{ env.ARDUINO_CLI_VERSION }}
+
+      - name: Install esp32:esp32@4.0.0 core for esp32s31 (esp32-rv32)
+        if: matrix.family == 'esp32-rv32'
+        run: |
+          set -euo pipefail
+          cat > /tmp/arduino-cli-esp32-4.yaml <<'YAML'
+          board_manager:
+            additional_urls:
+              - https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          directories:
+            data: /tmp/arduino15-esp32-4
+            downloads: /tmp/arduino15-esp32-4/staging
+            user: /tmp/arduino-user-esp32-4
+          YAML
+          if ! "$HOME/.local/bin/arduino-cli" --config-file /tmp/arduino-cli-esp32-4.yaml core list | grep -q "esp32:esp32"; then
+            "$HOME/.local/bin/arduino-cli" --config-file /tmp/arduino-cli-esp32-4.yaml core update-index
+            "$HOME/.local/bin/arduino-cli" --config-file /tmp/arduino-cli-esp32-4.yaml core install esp32:esp32@4.0.0
+          fi
+
+      - name: Install avr8js (AVR)
+        if: matrix.family == 'avr'
+        run: npm install --no-save avr8js
+
+      - name: Clone stm32-emu (STM32)
+        if: matrix.family == 'stm32'
+        run: git clone --depth 1 https://github.com/danish9661/stm32-emu.git /tmp/emu
+
+      - name: Run all boards in ${{ matrix.family }} x 4 fresh firmwares
+        run: |
+          EXTRA_ARGS=""
+          if [ -d /tmp/emu ]; then EXTRA_ARGS="$EXTRA_ARGS --emu-dir /tmp/emu"; fi
+          if [ -f /tmp/arduino-cli-esp32-4.yaml ]; then EXTRA_ARGS="$EXTRA_ARGS --s31-config /tmp/arduino-cli-esp32-4.yaml"; fi
+          node scripts/l2-family-4fw.mjs --family "${{ matrix.family }}" $EXTRA_ARGS --out "/tmp/l2-6fam-${{ matrix.family }}.json"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l2-6fam-${{ matrix.family }}
+          path: /tmp/l2-6fam-${{ matrix.family }}.json

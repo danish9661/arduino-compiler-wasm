@@ -6,7 +6,7 @@ import { HOME_DIR } from './paths.mjs';
 // copies. Optional artifacts that are genuinely absent are reported as
 // UNVERIFIED instead of a false test failure; false L2/ready claims still fail.
 //
-//   cd /home/danish1075/Pictures/wasm-compiler
+//   cd <repo-root>
 //   node /tmp/opencode/wasm-m0/rp2040/packs/test-family-all.mjs
 //   RP2040_MAIN_ROOT=/path/to/main node packs/test-family-all.mjs
 

@@ -21,6 +21,8 @@ export const PIO_BOARD_TO_FQBN = Object.freeze({
   nanoatmega328new: 'arduino:avr:nano:cpu=atmega328old',
   megaatmega2560: 'arduino:avr:mega:cpu=atmega2560',
   leonardo: 'arduino:avr:leonardo',
+  uno_r4_minima: 'arduino:renesas_uno:minima',
+  uno_r4_wifi: 'arduino:renesas_uno:unor4wifi',
   pico: 'rp2040:rp2040:rpipico',
   rpipico: 'rp2040:rp2040:rpipico',
   picow: 'rp2040:rp2040:rpipicow',
@@ -30,22 +32,49 @@ export const PIO_BOARD_TO_FQBN = Object.freeze({
   pico2w: 'rp2040:rp2040:rpipico2w',
   rpipico2w: 'rp2040:rp2040:rpipico2w',
   'rpipico2-riscv': 'rp2040:rp2040:rpipico2:arch=riscv',
+  waveshare_rp2040_zero: 'rp2040:rp2040:rpipico',
+  adafruit_feather_rp2040: 'rp2040:rp2040:rpipico',
   bluepill_f103c8: 'STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8',
+  nucleo_f401re: 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE',
   nucleo_f411re: 'STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE',
+  nucleo_l476rg: 'STMicroelectronics:stm32:GenL4:pnum=GENERIC_L476RGTX',
+  blackpill_f401cc: 'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F401CC',
+  blackpill_f411ce: 'STMicroelectronics:stm32:GenF4:pnum=BLACKPILL_F411CE',
   esp32dev: 'esp32:esp32:esp32',
+  'nodemcu-32s': 'esp32:esp32:esp32',
   'esp32-s3-devkitc-1': 'esp32:esp32:esp32s3',
+  lolin_s3: 'esp32:esp32:esp32s3',
+  seeed_xiao_esp32s3: 'esp32:esp32:esp32s3',
   'esp32-c3-devkitm-1': 'esp32:esp32:esp32c3',
+  seeed_xiao_esp32c3: 'esp32:esp32:esp32c3',
+  'esp32-c5-devkitc-1': 'esp32:esp32:esp32c5',
   'esp32-c6-devkitc-1': 'esp32:esp32:esp32c6',
   'esp32-c6-devkitm-1': 'esp32:esp32:esp32c6',
   'esp32-h2-devkitm-1': 'esp32:esp32:esp32h2',
   'esp32-p4-function-ev-board': 'esp32:esp32:esp32p4',
 });
 
+/** Parse an ESP-IDF / PlatformIO `partitions.csv` into structured rows. */
+export function parsePartitionsCsv(csvText) {
+  const rows = [];
+  for (const raw of String(csvText ?? '').split(/\r?\n/)) {
+    const line = raw.replace(/#.*$/, '').trim();
+    if (!line) continue;
+    const cols = line.split(',').map((c) => c.trim());
+    if (cols.length < 5) continue;
+    const [name, type, subType, offset, size, flags = ''] = cols;
+    if (!name || name.toLowerCase() === 'name') continue;
+    rows.push({ name, type, subType, offset: offset || null, size: size || null, flags });
+  }
+  return rows;
+}
+
 const SUPPORTED_FRAMEWORKS = new Map([
   ['arduino', 'arduino'],
   ['espidf', 'sdk'],
   ['picosdk', 'sdk'],
   ['stm32cube', 'sdk'],
+  ['zephyr', 'sdk'],
 ]);
 
 const PARTITION_ALIASES = Object.freeze({
@@ -194,9 +223,13 @@ export function resolvePlatformioProject({ iniText, files = [], env: requestedEn
   }
 
   const warnings = [];
-  if (cfg.extra_scripts) {
-    warnings.push(`extra_scripts (${cfg.extra_scripts}) cannot execute in the browser and was skipped`);
+  if (rawFramework === 'zephyr') {
+    warnings.push('zephyr uses real CI libzephyr.a plans when loaded, or lightweight API compat headers as fallback');
   }
+  const extraScripts = String(cfg.extra_scripts ?? '')
+    .split(/\r?\n|,/)
+    .map((s) => s.trim().replace(/^(pre:|post:)/, ''))
+    .filter(Boolean);
 
   const unflags = new Set(splitFlags(cfg.build_unflags ?? ''));
   const optionTokens = splitFlags(cfg.build_flags ?? '').filter((f) => !unflags.has(f));
@@ -208,8 +241,15 @@ export function resolvePlatformioProject({ iniText, files = [], env: requestedEn
       .filter(Boolean)
       .map((s) => s.toLowerCase()),
   );
-  const libNames = String(cfg.lib_deps ?? '')
+  const rawLibSpecs = String(cfg.lib_deps ?? '')
     .split(/\r?\n|,/)
+    .map((s) => s.trim())
+    .filter((s) => s && !/^https?:\/\//i.test(s) && !/^symlink:\/\//i.test(s));
+  const libSpecs = rawLibSpecs.filter((raw) => {
+    const n = normalizeLibDep(raw);
+    return n && !ignoredLibs.has(n.toLowerCase());
+  });
+  const libNames = rawLibSpecs
     .map(normalizeLibDep)
     .filter((name) => name && !ignoredLibs.has(name.toLowerCase()));
 
@@ -239,8 +279,17 @@ export function resolvePlatformioProject({ iniText, files = [], env: requestedEn
   const fsType = String(cfg['board_build.filesystem'] ?? 'littlefs').trim().toLowerCase();
   const dataFiles = [];
   const tabs = [];
+  let customPartitions = null;
+  const partCsvName = cfg['board_build.partitions']
+    ? String(cfg['board_build.partitions']).trim().toLowerCase()
+    : null;
   for (const f of files) {
     const clean = String(f?.name ?? '').replace(/^\/+/, '');
+    if (/\.csv$/i.test(clean) && (clean.toLowerCase() === partCsvName || /(^|\/)partitions\.csv$/i.test(clean))) {
+      const csvText = f.source !== undefined ? String(f.source) : new TextDecoder().decode(f.bytes ?? new Uint8Array());
+      customPartitions = parsePartitionsCsv(csvText);
+      continue;
+    }
     if (clean.startsWith('data/')) {
       const relData = clean.slice('data/'.length);
       if (relData) {
@@ -266,10 +315,13 @@ export function resolvePlatformioProject({ iniText, files = [], env: requestedEn
     optionTokens,
     boardOptions,
     libNames,
+    libSpecs,
+    extraScripts,
     tabs,
     filesystem: {
       type: fsType,
       scheme: boardOptions.PartitionScheme ?? 'default',
+      partitions: customPartitions,
       dataFiles,
     },
     monitorSpeed: monitorSpeed ? Number(monitorSpeed) : null,

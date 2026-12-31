@@ -487,6 +487,30 @@ async function main() {
             extraRels.push(rel);
           }
         }
+        if (opts.plansDir && fs.existsSync(opts.plansDir)) {
+          const familyPrefixes = {
+            renesas: ['browser-plan-renesas-'],
+            stm32: ['browser-plan-stm32-'],
+            rp2040: ['browser-plan-rp2040-', 'browser-plan-rp2350-'],
+            'esp32-xtensa': ['browser-plan-esp32-classic', 'browser-plan-esp32-s3'],
+            'esp32-rv32': ['browser-plan-esp32-c3', 'browser-plan-esp32-c6', 'browser-plan-esp32-h2', 'browser-plan-esp32-p4'],
+          }[target.family] || [];
+          for (const entry of fs.readdirSync(opts.plansDir)) {
+            if (!familyPrefixes.some((p) => entry.startsWith(p))) continue;
+            const srcDir = path.join(opts.plansDir, entry);
+            if (!fs.statSync(srcDir).isDirectory()) continue;
+            const planKey = entry.replace(/^browser-plan-/, '');
+            const dstDir = path.join(tmpDir, 'toolchain/gcc-plans', planKey);
+            fs.mkdirSync(dstDir, { recursive: true });
+            for (const f of fs.readdirSync(srcDir)) {
+              const abs = path.join(srcDir, f);
+              if (!fs.statSync(abs).isFile()) continue;
+              const rel = path.posix.join('toolchain/gcc-plans', planKey, f);
+              fs.copyFileSync(abs, path.join(tmpDir, rel));
+              extraRels.push(rel);
+            }
+          }
+        }
         await addFilesToZip(zipPath, extraRels, tmpDir);
       } finally {
         fs.rmSync(tmpDir, { recursive: true, force: true });

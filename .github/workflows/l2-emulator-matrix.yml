@@ -1,0 +1,166 @@
+# Parallel Sharded L2 Verification Matrix — ALL 70 boards in data/fqbns.json.
+# Stays under GitHub Actions' 20-job concurrency cap (11 parallel jobs total):
+#   - avr:      1 job   (4 boards  · Wokwi avr8js)
+#   - renesas:  1 job   (2 boards  · danish9661/uno-r4-emulator)
+#   - rp2040:   1 job   (5 boards  · danish9661/pico-emu)
+#   - esp32:    2 shards (8 boards · danish9661/esp32-emu)
+#   - stm32:    6 shards (51 boards · danish9661/stm32-emu)
+#
+# Compares Clang-WASM, GCC-WASM, and arduino-cli honestly per board and writes
+# Markdown tables to GITHUB_STEP_SUMMARY + JSON artifacts.
+# NOTE: No L3 / physical-hardware claim; never fabricates passes.
+name: l2-emulator-matrix
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/l2-emulator-matrix.yml'
+      - 'scripts/l2-verify-shard.mjs'
+      - 'eval/l2-*/**'
+      - 'eval/picoemu/**'
+
+concurrency:
+  group: l2-emulator-matrix-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  l2-avr:
+    name: L2 AVR (4 boards · avr8js)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install avr8js
+        run: npm install --no-save avr8js
+      - name: Install arduino-cli (AVR reference)
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=/usr/local/bin sh
+          arduino-cli core update-index || true
+      - name: Verify all 4 AVR boards (Clang, GCC, arduino-cli, avr8js)
+        run: node scripts/l2-verify-shard.mjs --family avr --shard 0 --shards 1 --out /tmp/l2-avr.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l2-report-avr
+          path: /tmp/l2-avr.json
+
+  l2-renesas:
+    name: L2 Renesas (2 boards · uno-r4-emulator)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Clone danish9661/uno-r4-emulator
+        run: git clone --depth 1 https://github.com/danish9661/uno-r4-emulator.git /tmp/uno-r4-emulator
+      - name: Verify both Renesas boards
+        run: node scripts/l2-verify-shard.mjs --family renesas --shard 0 --shards 1 --emu-dir /tmp/uno-r4-emulator --out /tmp/l2-renesas.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l2-report-renesas
+          path: /tmp/l2-renesas.json
+
+  l2-rp2040:
+    name: L2 RP2040/RP2350 (5 boards · pico-emu)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Clone danish9661/pico-emu
+        run: git clone --depth 1 https://github.com/danish9661/pico-emu.git /tmp/pico-emu
+      - name: Install build deps
+        run: sudo apt-get update && sudo apt-get install -y cmake build-essential
+      - name: Build pico-emu (headless, no FUSE)
+        working-directory: /tmp/pico-emu
+        run: ./build.sh --no-fuse --release
+      - name: Verify all 5 RP2040/RP2350 boards
+        run: node scripts/l2-verify-shard.mjs --family rp2040 --shard 0 --shards 1 --emu-dir /tmp/pico-emu --out /tmp/l2-rp2040.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l2-report-rp2040
+          path: /tmp/l2-rp2040.json
+
+  l2-esp32:
+    name: L2 ESP32 shard ${{ matrix.shard }} (esp32-emu)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Clone danish9661/esp32-emu
+        id: esp32-clone
+        run: |
+          git clone --depth 1 https://github.com/danish9661/esp32-emu.git /tmp/esp32-emu
+          echo "sha=$(git -C /tmp/esp32-emu rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Cache esp32-emu release binaries
+        id: esp32-bin-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/esp32-emu/target/release/esp32sim
+            /tmp/esp32-emu/target/release/esp32sim-c3
+            /tmp/esp32-emu/target/release/esp32sim-c6
+            /tmp/esp32-emu/target/release/esp32sim-p4
+          key: esp32-emu-bins-${{ runner.os }}-${{ steps.esp32-clone.outputs.sha }}
+      - name: Check Cargo workspace & build esp32sim binaries
+        working-directory: /tmp/esp32-emu
+        run: |
+          cargo metadata --no-deps --format-version 1 | head -c 400
+          echo ""
+          if [ "${{ steps.esp32-bin-cache.outputs.cache-hit }}" != "true" ]; then
+            cargo build --release -p esp32sim --bin esp32sim-c3 --bin esp32sim-c6 --bin esp32sim-p4 --bin esp32sim
+          fi
+      - name: Verify ESP32 shard boards
+        run: node scripts/l2-verify-shard.mjs --family esp32 --shard ${{ matrix.shard }} --shards 2 --emu-dir /tmp/esp32-emu --out /tmp/l2-esp32-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l2-report-esp32-${{ matrix.shard }}
+          path: /tmp/l2-esp32-${{ matrix.shard }}.json
+
+  l2-stm32:
+    name: L2 STM32 shard ${{ matrix.shard }} (stm32-emu)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Clone danish9661/stm32-emu
+        run: git clone --depth 1 https://github.com/danish9661/stm32-emu.git /tmp/stm32-emu
+      - name: Verify stm32-emu CLI syntax
+        working-directory: /tmp/stm32-emu
+        run: test -f cli.mjs && node --check cli.mjs
+      - name: Verify STM32 shard boards
+        run: node scripts/l2-verify-shard.mjs --family stm32 --shard ${{ matrix.shard }} --shards 6 --emu-dir /tmp/stm32-emu --out /tmp/l2-stm32-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l2-report-stm32-${{ matrix.shard }}
+          path: /tmp/l2-stm32-${{ matrix.shard }}.json

@@ -1,0 +1,107 @@
+# Smoke-test PlatformIO project parsing, live Registry metadata resolution,
+# bare-metal SDK templates (pico-sdk, esp-idf), and Zephyr config/compat
+# modules across supported board families.
+name: sdk-pio-zephyr-test
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'web/platformio.js'
+      - 'web/pio-registry.js'
+      - 'web/pio-extra-scripts.js'
+      - 'web/zephyr-compat.js'
+      - 'web/zephyr-config.js'
+      - 'scripts/export-zephyr-plan.mjs'
+      - 'test/platformio.test.mjs'
+      - '.github/workflows/sdk-pio-zephyr-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test-frameworks:
+    name: Test PlatformIO, bare-metal SDK & Zephyr (${{ matrix.family }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - family: avr
+            board: uno
+            fqbn: arduino:avr:uno
+            sdk_mode: arduino
+          - family: renesas
+            board: uno_r4_wifi
+            fqbn: arduino:renesas_uno:unor4wifi
+            sdk_mode: arduino
+          - family: rp2040
+            board: rpipico
+            fqbn: rp2040:rp2040:rpipico
+            sdk_mode: picosdk
+          - family: stm32
+            board: nucleo_f411re
+            fqbn: STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE
+            sdk_mode: stm32cube
+          - family: esp32
+            board: esp32-c3-devkitm-1
+            fqbn: esp32:esp32:esp32c3
+            sdk_mode: espidf
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run PlatformIO unit tests
+        run: node --test test/platformio.test.mjs
+
+      - name: Verify family PlatformIO + bare-metal SDK + Zephyr compat & config
+        run: |
+          node --input-type=module -e "
+          import assert from 'node:assert/strict';
+          import { resolvePlatformioProject } from './web/platformio.js';
+          import { resolvePioRegistryPackage } from './web/pio-registry.js';
+          import { usesZephyrHeaders, mountZephyrCompatHeaders } from './web/zephyr-compat.js';
+          import { applyPrjConfToAutoconf, generateOverlayHeader, applyZephyrUserConfigs } from './web/zephyr-config.js';
+
+          const board = '${{ matrix.board }}';
+          const expectedFqbn = '${{ matrix.fqbn }}';
+          const sdkMode = '${{ matrix.sdk_mode }}';
+
+          // 1. PlatformIO project resolution for this family
+          const pio = resolvePlatformioProject({
+            iniText: \`[env:ci]\nboard = \${board}\nframework = \${sdkMode}\nbuild_flags = -DCI_FAMILY=${{ matrix.family }}\n\`,
+            files: [{ name: 'src/main.c', source: 'int main(void){return 0;}' }],
+          });
+          assert.equal(pio.fqbn, expectedFqbn);
+          assert.equal(pio.framework, sdkMode === 'arduino' ? 'arduino' : 'sdk');
+          assert.ok(pio.optionTokens.includes('-DCI_FAMILY=${{ matrix.family }}'));
+
+          // 2. Zephyr compat + dynamic prj.conf / .overlay override check
+          assert.equal(usesZephyrHeaders('#include <zephyr/kernel.h>'), true);
+          const vfs = new Map([
+            ['/sysroot/zephyr/include/generated/zephyr/autoconf.h', new TextEncoder().encode('#define CONFIG_GPIO 1\n#define CONFIG_LOG 1\n')],
+          ]);
+          mountZephyrCompatHeaders(vfs);
+          const z = applyZephyrUserConfigs(vfs, {
+            prjConf: 'CONFIG_LOG=n\nCONFIG_I2C=y\n',
+            overlay: '&i2c0 { status = \"okay\"; clock-frequency = <400000>; };',
+          });
+          assert.equal(z.autoconfPatched, true);
+          assert.equal(z.overlayHeaderPath, '/sysroot/zephyr_overlay_props.h');
+          const ac = new TextDecoder().decode(vfs.get('/sysroot/zephyr/include/generated/zephyr/autoconf.h'));
+          assert.ok(ac.includes('#undef CONFIG_LOG'));
+          assert.ok(ac.includes('#define CONFIG_I2C 1'));
+          assert.ok(generateOverlayHeader('&i2c0 { clock-frequency = <400000>; };').includes('DT_OVERLAY_I2C0_CLOCK_FREQUENCY 400000'));
+
+          // 3. Live PlatformIO Registry metadata check (API v3)
+          const meta = await resolvePioRegistryPackage('bblanchon/ArduinoJson@^7.0.0');
+          assert.equal(meta.owner, 'bblanchon');
+          assert.ok(meta.sha256 && meta.sha256.length === 64);
+
+          console.log('PASS [${{ matrix.family }}]:', { fqbn: pio.fqbn, sdk: pio.framework, pioMeta: meta.name + '@' + meta.version });
+          "

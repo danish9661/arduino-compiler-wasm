@@ -1,0 +1,79 @@
+# Real per-commit verification for ESP32-XTENSA (GCC).
+# Downloads the real exported browser plan + sysroot (gcc-wasm-export-plans run 52777047776)
+# and the real gcc-wasm-v1 toolchain archive, caches both, and runs real in-browser
+# Playwright compiles via scripts/ci-verify-family.mjs.
+name: ci-gcc-esp32-xtensa
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+  workflow_dispatch:
+    inputs:
+      libs_limit:
+        description: 'Number of extra catalog libraries to compile (0 = ALL applicable libraries)'
+        required: false
+        default: '3'
+
+concurrency:
+  group: ci-gcc-esp32-xtensa-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    name: Verify ESP32-XTENSA (GCC)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}
+
+      - name: Install Playwright & Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Cache GCC-WASM toolchain & browser plan (esp32-s3)
+        id: gcc-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/gcc-tc
+            /tmp/gcc-plans
+          key: gcc-plan-esp32-s3-v1
+
+      - name: Download GCC-WASM toolchain & browser plan
+        if: steps.gcc-cache.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/gcc-tc /tmp/gcc-plans/esp32-s3
+          gh release download gcc-wasm-v1 -R "${{ github.repository }}" \
+            -p "xtensa-esp32s3-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz" -D /tmp/gcc-tc --clobber
+          gh run download 52777047776 -R "${{ github.repository }}" \
+            -n "browser-plan-esp32-s3" -D /tmp/gcc-plans/esp32-s3
+          ls -lh /tmp/gcc-tc /tmp/gcc-plans/esp32-s3
+
+      - name: Run PlatformIO unit tests
+        run: node --test test/platformio.test.mjs
+
+      - name: Run real ESP32-XTENSA (GCC) verification (canary, multi-file, ZIP upload, built-ins, catalog libs)
+        run: |
+          LIMIT="${{ github.event.inputs.libs_limit || '3' }}"
+          node scripts/ci-verify-family.mjs --backend gcc --family esp32-xtensa --libs-limit "$LIMIT" \
+            --gcc-plan-dir /tmp/gcc-plans --gcc-toolchain-dir /tmp/gcc-tc

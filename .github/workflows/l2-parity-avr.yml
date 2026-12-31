@@ -1,0 +1,78 @@
+# Real 3-Compiler L2 Behavioral Parity Workflow (single board: arduino:avr:uno)
+# Compiles 4 DIFFERENT fresh firmwares through:
+#   1) arduino-cli (native reference)
+#   2) gcc-wasm    (real in-browser Playwright compile)
+#   3) clang-wasm  (real in-browser Playwright compile)
+# Boots ALL 12 freshly compiled binaries in Wokwi avr8js and compares UART + PB5 GPIO output.
+name: l2-parity-avr
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/l2-parity-avr.yml'
+      - 'scripts/l2-parity-avr.mjs'
+
+concurrency:
+  group: l2-parity-avr-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  parity-avr-uno:
+    name: L2 Parity (arduino:avr:uno · 4 firmwares × 3 compilers)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}
+
+      - name: Install Playwright, Chromium, and avr8js
+        run: |
+          npm install --no-save playwright avr8js
+          npx playwright install --with-deps chromium
+
+      - name: Install arduino-cli & arduino:avr core
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=/usr/local/bin sh
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+
+      - name: Cache v0.1.5 AVR release bundles (clang + gcc)
+        id: bundle-cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/ci-bundles
+          key: bundle-v0.1.5-avr-both
+
+      - name: Download v0.1.5 AVR release bundles from GitHub Releases
+        if: steps.bundle-cache.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/ci-bundles
+          gh release download v0.1.5 -R "${{ github.repository }}" \
+            -p "arduino-compiler-wasm-v0.1.5-clang-avr.zip" \
+            -p "arduino-compiler-wasm-v0.1.5-gcc-avr.zip" \
+            -p "SHA256SUMS.txt" -D /tmp/ci-bundles --clobber
+          ls -lh /tmp/ci-bundles
+
+      - name: Run 4-firmware × 3-compiler L2 parity test in avr8js
+        run: node scripts/l2-parity-avr.mjs --bundle-dir /tmp/ci-bundles --out /tmp/l2-parity-avr.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l2-parity-avr-uno
+          path: /tmp/l2-parity-avr.json

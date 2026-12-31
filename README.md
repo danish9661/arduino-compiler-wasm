@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/danish9661/arduino-compiler-wasm/releases/tag/v0.1.2"><img src="https://img.shields.io/github/v/release/danish9661/arduino-compiler-wasm?color=59e2a6" alt="Release v0.1.2"></a>
+  <a href="https://github.com/danish9661/arduino-compiler-wasm/releases/tag/v0.1.5"><img src="https://img.shields.io/github/v/release/danish9661/arduino-compiler-wasm?color=59e2a6" alt="Release v0.1.5"></a>
   <a href="https://arduino-compiler-wasm.danish9661.me/"><img src="https://img.shields.io/badge/demo-live%20web%20IDE-59e2a6" alt="Live Demo"></a>
   <a href="https://arduino-compiler-wasm.danish9661.me/docs.html"><img src="https://img.shields.io/badge/docs-multi--page-00979d" alt="Docs"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20%2F%20GPL--3.0%20GCC-blue" alt="License"></a>
@@ -29,25 +29,39 @@ The evidence in this repo supports exactly two kinds of statements:
 
 - **Build evidence (L1):** a sketch is compiled with `clang.wasm` and linked with `lld`
   against real, hash-pinned GCC-built core/library packs; a real ELF/image is produced with
-  a recomputed SHA-256. The full gate currently reports **58/58 suites passed**. The
-  cross-board browser matrix reports **39/40 builds ok** (8 boards × 5 sketch types); the
-  one failure is the ESP32 classic `ssd1306` case, a known 4-byte `.init_array` overflow in
-  `rtc_slow_reserved_seg`, recorded with its exact linker stderr.
-- **L2 simulator evidence:** a canary sketch is executed in an offline simulator or Wokwi,
-  with a captured serial/telemetry trace and a matching needle. The L2 matrix currently
-  passes for **6 boards** (uno, pico, pico2, c3, c6, bluepill).
+  a recomputed SHA-256. The full gate currently reports **58/58 suites passed**. All
+  **12/12 per-commit family workflows** (`ci-clang-*` and `ci-gcc-*` across `avr`,
+  `renesas`, `stm32`, `rp2040`, `esp32-xtensa`, `esp32-rv32`) are **green** on `main`
+  (real Playwright browser compiles for canary, multi-file tabs, uploaded ZIP libraries,
+  and family built-ins/catalog libraries).
+- **L2 simulator evidence:**
+  - **`l2-parity-avr.yml` (`52973480322`, PASS):** compiles **4 fresh firmwares**
+    (`01-blink`, `02-multifile`, `03-zip-lib`, `04-wire-spi-eeprom`) across **all 3 compilers**
+    (`arduino-cli`, `gcc-wasm`, `clang-wasm` = 12 freshly compiled binaries) on `arduino:avr:uno`
+    and boots all 12 in Wokwi `avr8js` (with `cpu.tick()`).
+  - **`l2-6families-4fw.yml` (`53012271087`, 6/6 jobs PASS):** runs **6 parallel family jobs**
+    covering all 70 boards × 4 fresh firmwares: **280/280 passed** (`avr` 16/16 incl. 8/8 `uno`/`nano`
+    `EMU_PASS`, `renesas` 8/8, `rp2040` 20/20, `esp32-xtensa` 8/8, `stm32` 204/204 incl. fresh F103
+    `EMU_BOOT_OK` in `stm32-emu`, `esp32-rv32` 24/24 incl. `esp32:esp32:esp32s31` on isolated
+    `esp32:esp32@4.0.0` config, with strict exit code enforced).
+  - **`l2-all70-parallel.yml` (`52995951846` 69/70 + `53012295042` 8/8 ESP32 incl. `s31` = 70/70 PASS):**
+    parallel per-board export & `verify-gcc-wasm.mjs` matrix covering all 70 boards; swapping
+    `binutils 2.43.1` `riscv32-esp-elf-ld.wasm` resolved the `esp-2.45.0` flex scanner error on
+    `esp32:esp32:esp32s31` (`plan.json` 81 KB + `sysroot.tar.gz` 129 MB, artifact `18350115675`).
+  - The legacy L2 matrix also passes for **6 boards** (`uno`, `pico`, `pico2`, `c3`, `c6`, `bluepill`).
 - **GCC-WASM (Chrome verified!):**
-  - **AVR (4/4 boards):** full in-browser `.hex` linking with **exact `arduino-cli` SHA-256** (`gcc-wasm-avr-browser.yml`, run `52756950358`, 2/2 PASS via Cloudflare Worker proxy).
+  - **AVR (4/4 boards):** full in-browser `.hex` linking with **exact `arduino-cli` SHA-256** (`gcc-wasm-avr-browser.yml`, run `52756950358`, 2/2 PASS via Cloudflare Worker proxy), plus multi-file and ZIP library inlining in `web/gcc-worker.js`.
+  - **Non-AVR browser UI wired (`web/gcc-plans.js`):** auto-resolves exported `plan.json` + `sysroot.tar.gz` (handling post-gzip filenames & pre-gzip SHA-256) into `web/gcc-worker.js` for all 10 exported boards (`renesas`, `stm32`, `rp2040`, `rp2350-riscv`, `esp32`, `esp32s3`, `esp32c3`, `esp32c6`, `esp32h2`, `esp32p4`), with `-g0` retry for RISC-V `.uleb128` assembler errors in debug info.
   - **Non-AVR exact `.bin` SHA-256 in Chrome:** **4/4 PASS** in headless Chromium MEMFS (`gcc-wasm-browser-hash.yml`, run `52773832034`): `renesas-minima`, `stm32-bluepill-f103c8`, `rp2040-rpipico`, and `rp2350-rpipico2-riscv`.
-  - **ESP32 (7/7 `3.3.10` boards):** `code-identical` (0 code/data diffs, exact `.bin` length; `.debug_line`/`.eh_frame` metadata diff cascades into embedded `app_elf_sha256`). `esp32-s31` (`4.0.0`) blocked at `ld.wasm` flex scanner error.
+  - **ESP32 (7/7 `3.3.10` + `esp32-s31` `4.0.0`):** 7/7 `3.3.10` boards are `code-identical` (0 code/data diffs, exact `.bin` length; `.debug_line`/`.eh_frame` metadata diff cascades into embedded `app_elf_sha256`). `esp32-s31` (`4.0.0`) links cleanly with the `binutils 2.43.1` `ld.wasm` swap (`313,968 B` vs `313,984 B` ref; `objSecDiffs` only in `.debug_line`, `.eh_frame`, `.riscv.attributes`, `.debug_frame`).
   - **Node/CI exact SHA-256:** 62 of 70 boards in [`data/gcc-wasm-verified.json`](data/gcc-wasm-verified.json).
   - **GPL-3.0 sources:** upstream source tarballs (`gcc-7.2.0`, `gcc-14.2.0`, `binutils-2.43`, `SOURCES-SHA256SUMS.txt`) are published on [`gcc-wasm-v1`](https://github.com/danish9661/arduino-compiler-wasm/releases/tag/gcc-wasm-v1).
-- **Bundle Delivery (`v0.1.2`, UI-only Pages):**
+- **Bundle Delivery (`v0.1.5`, UI-only Pages):**
   - GitHub Pages ([`arduino-compiler-wasm.danish9661.me`](https://arduino-compiler-wasm.danish9661.me/)) deploys a lean **UI-only** app (`< 50 MB`) + [10-page SEO documentation site](https://arduino-compiler-wasm.danish9661.me/docs.html).
-  - All **13 self-contained family `.zip` bundles** (incl. split `esp32-xtensa` / `esp32-rv32`, bundled GCC `.tar.gz`, and `pioasm`/`picotool` inside `gcc-rp2040.zip`) live on [GitHub Releases (`v0.1.2`)](https://github.com/danish9661/arduino-compiler-wasm/releases/tag/v0.1.2), streamed with CORS via Cloudflare Worker, strictly **SHA-256 verified**, cached in **Cache API** (survives hard refreshes), with **opt-in Update now / Later** notifications, `HTTP 429` quota banner, and **Load local ZIP** fallback. See [`docs/bundle-delivery.md`](docs/bundle-delivery.md).
+  - All **13 self-contained family `.zip` bundles** (incl. split `esp32-xtensa` / `esp32-rv32`, `eval/pack100/packs` fixes, bundled GCC `.tar.gz`, and `pioasm`/`picotool` inside `gcc-rp2040.zip`) live on [GitHub Releases (`v0.1.5`)](https://github.com/danish9661/arduino-compiler-wasm/releases/tag/v0.1.5), streamed with CORS via Cloudflare Worker, strictly **SHA-256 verified** (zero-copy + preallocated stream buffer), cached in **Cache API** / OPFS, with **opt-in Update now / Later** notifications, `HTTP 429` quota banner, and **Load local ZIP** fallback. See [`docs/bundle-delivery.md`](docs/bundle-delivery.md).
 - **Performance & Memory:**
   - 3-tier GCC library acceleration ([`web/gcc-lib-precache.js`](web/gcc-lib-precache.js)): Tier 1 precompiled `.tar.gz` packs inside family ZIPs → Tier 2 IndexedDB cache → Tier 3 adaptive parallel compile queue (`navigator.deviceMemory`).
-  - Immediate sysroot buffer drops after MEMFS mounting, OPFS streaming helpers for large ZIPs (`esp32-rv32`), zero-copy `Transferable` buffers, and 60 s idle GCC worker auto-termination.
+  - Preallocated response buffering, zero-copy `sha256Hex`, immediate sysroot buffer drops after MEMFS mounting, OPFS streaming helpers for large ZIPs (`esp32-rv32`), zero-copy `Transferable` buffers, and 60 s idle GCC worker auto-termination.
   - Independent open-source tool; **not affiliated with or endorsed by Arduino SA**.
 
 What is **not** claimed:

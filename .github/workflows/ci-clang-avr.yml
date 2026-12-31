@@ -1,0 +1,80 @@
+# Real per-commit verification for AVR (CLANG).
+# Downloads & caches the v0.1.5 family ZIP directly from GitHub Releases
+# (served locally with CORS + full SHA-256 verification inside bundle-manager.js)
+# to avoid Cloudflare Worker CORS flakiness and 180s download timeouts.
+# Runs scripts/ci-verify-family.mjs:
+#   - Board FQBN + PlatformIO + bare-metal SDK + Zephyr compat/config
+#   - Playwright real browser compiles:
+#       1) Canary Blink (asserts ok, size > 0, 64-hex sha256)
+#       2) Multi-file sketch (helper.h + helper.cpp via #tab-bar)
+#       3) Uploaded library .zip (CiZipLib.zip via #zip-file -> #resolve)
+#       4) Built-in libraries (Wire + SPI + EEPROM; Renesas EEPROM skipped honestly)
+#       5) Applicable catalog libraries (set libs_limit=0 via workflow_dispatch for ALL)
+name: ci-clang-avr
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+  workflow_dispatch:
+    inputs:
+      libs_limit:
+        description: 'Number of extra catalog libraries to compile (0 = ALL applicable libraries)'
+        required: false
+        default: '3'
+
+concurrency:
+  group: ci-clang-avr-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify AVR (CLANG)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}
+
+      - name: Install Playwright & Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Cache v0.1.5 avr release bundle
+        id: bundle-cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/ci-bundles
+          key: bundle-v0.1.5-clang-avr
+
+      - name: Download v0.1.5 avr release bundle from GitHub Releases
+        if: steps.bundle-cache.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/ci-bundles
+          gh release download v0.1.5 -R "${{ github.repository }}"             -p "arduino-compiler-wasm-v0.1.5-clang-avr.zip" -p "SHA256SUMS.txt" -D /tmp/ci-bundles --clobber
+          ls -lh /tmp/ci-bundles
+
+      - name: Run PlatformIO unit tests
+        run: node --test test/platformio.test.mjs
+
+      - name: Run real AVR (CLANG) verification (canary, multi-file, ZIP upload, built-ins, catalog libs)
+        run: |
+          LIMIT="${{ github.event.inputs.libs_limit || '3' }}"
+          node scripts/ci-verify-family.mjs --backend clang --family avr --libs-limit "$LIMIT" --bundle-dir /tmp/ci-bundles

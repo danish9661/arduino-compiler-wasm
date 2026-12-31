@@ -485,13 +485,15 @@ export async function runGccTool(toolchain, toolName, argv, files = new Map(), o
  */
 export async function unpackSysrootArchive(bytes, { gzip = false, expectedSha256 = null } = {}) {
   const raw = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  const tarBytes = gzip ? await gunzip(raw) : raw;
   if (expectedSha256) {
-    const got = await sha256Hex(raw);
-    if (got !== expectedSha256.toLowerCase()) {
-      throw new Error(`E_SYSROOT_SHA_MISMATCH: expected ${expectedSha256.slice(0, 12)}…, got ${got.slice(0, 12)}…`);
+    const exp = expectedSha256.toLowerCase();
+    const gotTar = await sha256Hex(tarBytes);
+    const gotRaw = gzip && gotTar !== exp ? await sha256Hex(raw) : gotTar;
+    if (gotTar !== exp && gotRaw !== exp) {
+      throw new Error(`E_SYSROOT_SHA_MISMATCH: expected ${exp.slice(0, 12)}…, got ${gotTar.slice(0, 12)}…`);
     }
   }
-  const tarBytes = gzip ? await gunzip(raw) : raw;
   const parsed = parseTar(tarBytes);
   const vfs = new Map();
   for (const [k, v] of parsed) {
@@ -521,11 +523,27 @@ export async function buildNonAvrGccSketch(toolchain, plan, sysrootFiles, sketch
   }
 
   onProgress('as', `Assembling ${plan.fqbn} with ${prefix}-as.wasm…`, 50);
-  const aRes = await runGccTool(
+  let aRes = await runGccTool(
     toolchain, `${prefix}-as`, plan.asArgv,
     new Map([['/out/sketch.s', asmBytes]]), ['/out/sketch.o'],
   );
-  const objBytes = aRes.outputs.get('/out/sketch.o');
+  let objBytes = aRes.outputs.get('/out/sketch.o');
+  if ((aRes.status !== 0 || !objBytes) && /\.uleb128 only supports constant or subtract expressions/i.test(aRes.stderr || '')) {
+    const noDebugArgv = plan.cc1Argv.filter((tok) => !/^-g(?:dwarf.*|\d+)?$/.test(tok));
+    noDebugArgv.push('-g0');
+    const retryFiles = new Map(sysrootFiles);
+    retryFiles.set('/out/sketch.cpp', sketchSrc);
+    const cRetry = await runGccTool(toolchain, 'cc1plus', noDebugArgv, retryFiles, ['/out/sketch.s']);
+    retryFiles.clear();
+    const asmRetry = cRetry.outputs.get('/out/sketch.s');
+    if (cRetry.status === 0 && asmRetry) {
+      aRes = await runGccTool(
+        toolchain, `${prefix}-as`, plan.asArgv,
+        new Map([['/out/sketch.s', asmRetry]]), ['/out/sketch.o'],
+      );
+      objBytes = aRes.outputs.get('/out/sketch.o');
+    }
+  }
   if (aRes.status !== 0 || !objBytes) {
     return { ok: false, step: 'as', stderr: aRes.stderr, stdout: aRes.stdout };
   }

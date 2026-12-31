@@ -15,6 +15,8 @@ import { normalizeBackendResult } from './backends/interface.js';
 import { parseELF, uf2Image } from './elf-package.js';
 import { makeEspImage, mergeEspImage } from './esp32-image.js';
 import { buildLittleFsImage } from './littlefs-writer.js';
+import { mountZephyrCompatHeaders, usesZephyrHeaders, ZEPHYR_COMPAT_ROOT } from './zephyr-compat.js';
+import { applyZephyrUserConfigs } from './zephyr-config.js';
 
 function isBareMetalSource(src) {
   return /\b(?:int|void)\s+(?:main|app_main)\s*\(/.test(src)
@@ -23,15 +25,84 @@ function isBareMetalSource(src) {
 
 function combineTabsWithSource(source, tabs = []) {
   if (!Array.isArray(tabs) || tabs.length === 0) return String(source ?? '');
-  const parts = [];
+  const valid = [];
+  const inlinedNames = new Set();
   for (const t of tabs) {
-    if (!t?.source || !/\.(h|hpp|c|cpp)$/i.test(t.name || '')) continue;
-    parts.push(`// --- ${t.name} ---\n${t.source}`);
+    const name = String(t?.name || '').replace(/^\.\//, '');
+    if (!t?.source || !/\.(h|hpp|c|cpp)$/i.test(name)) continue;
+    // Skip duplicating the primary sketch tab when its text is already in `source`.
+    if (String(t.source) === String(source)) continue;
+    valid.push({ name, source: String(t.source) });
+    inlinedNames.add(name.toLowerCase());
+    const base = name.split('/').pop();
+    if (base) inlinedNames.add(base.toLowerCase());
   }
-  return parts.length ? `${parts.join('\n\n')}\n\n${String(source ?? '')}` : String(source ?? '');
+  if (valid.length === 0) return String(source ?? '');
+
+  // Emit headers before sources so declarations precede uses in single-TU GCC builds.
+  const isHeader = (n) => /\.(h|hpp)$/i.test(n);
+  valid.sort((a, b) => Number(isHeader(b.name)) - Number(isHeader(a.name)));
+
+  const stripInlinedIncludes = (text) => text
+    .replace(/^\s*#\s*pragma\s+once\s*$/gm, '')
+    .replace(/^\s*#\s*include\s*"(?:\.\/)?([^"]+)"\s*$/gm, (line, inc) => {
+      const norm = String(inc).replace(/\\/g, '/').toLowerCase();
+      const base = norm.split('/').pop();
+      if (inlinedNames.has(norm) || (base && inlinedNames.has(base))) {
+        return `// [inlined tab] ${inc}`;
+      }
+      return line;
+    });
+
+  const parts = valid.map((t) => `// --- ${t.name} ---\n${stripInlinedIncludes(t.source)}`);
+  parts.push(stripInlinedIncludes(String(source ?? '')));
+  return parts.join('\n\n');
 }
 
 const enc = new TextEncoder();
+
+function inlineUploadedLibraries(combinedSource, libraries = []) {
+  if (!Array.isArray(libraries) || libraries.length === 0) return combinedSource;
+  const dec = new TextDecoder();
+  const libHeaders = [];
+  const libSources = [];
+  const inlinedLibNames = new Set();
+  for (const lib of libraries) {
+    const filesObj = lib?.files;
+    if (!filesObj || typeof filesObj !== 'object') continue;
+    for (const [rawPath, rawBytes] of Object.entries(filesObj)) {
+      const norm = String(rawPath).replace(/\\/g, '/').replace(/^\.\//, '');
+      if (/(^|\/)(examples?|tests?)\//i.test(norm)) continue;
+      if (!/\.(h|hpp|c|cpp)$/i.test(norm)) continue;
+      const bytes = rawBytes instanceof Uint8Array ? rawBytes : new Uint8Array(rawBytes);
+      const text = dec.decode(bytes);
+      const base = norm.split('/').pop();
+      if (/\.(h|hpp)$/i.test(norm)) {
+        libHeaders.push({ name: norm, source: text });
+        inlinedLibNames.add(norm.toLowerCase());
+        if (base) inlinedLibNames.add(base.toLowerCase());
+      } else {
+        libSources.push({ name: norm, source: text });
+      }
+    }
+  }
+  if (!libHeaders.length && !libSources.length) return combinedSource;
+  const stripLibIncludes = (text) => String(text)
+    .replace(/^\s*#\s*pragma\s+once\s*$/gm, '')
+    .replace(/^\s*#\s*include\s*[<"](?:\.\/)?([^>"]+)[>"]\s*$/gm, (line, inc) => {
+      const norm = String(inc).replace(/\\/g, '/').toLowerCase();
+      const base = norm.split('/').pop();
+      if (inlinedLibNames.has(norm) || (base && inlinedLibNames.has(base))) {
+        return `// [inlined lib] ${inc}`;
+      }
+      return line;
+    });
+  return [
+    ...libHeaders.map((f) => `// --- lib:${f.name} ---\n${stripLibIncludes(f.source)}`),
+    ...libSources.map((f) => `// --- lib:${f.name} ---\n${stripLibIncludes(f.source)}`),
+    stripLibIncludes(combinedSource),
+  ].join('\n\n');
+}
 
 async function sha256Hex(bytes) {
   const hash = await crypto.subtle.digest('SHA-256', bytes);
@@ -59,7 +130,8 @@ self.addEventListener('message', async (ev) => {
   if (!isAvrGccSupported(fqbn) && plan && toolchainKey && (sysrootBytes || sysrootUrl)) {
     try {
       progress(id, 'load', `Loading ${toolchainKey} GCC-WASM toolchain…`, 10);
-      const tc = await loadGccToolchainArchive(toolchainKey, {}, (step, text, pct) => progress(id, step, text, pct));
+      const tcOpts = archiveUrl ? { archiveUrl } : {};
+      const tc = await loadGccToolchainArchive(toolchainKey, tcOpts, (step, text, pct) => progress(id, step, text, pct));
       let rawSysroot = sysrootBytes ? new Uint8Array(sysrootBytes) : null;
       if (!rawSysroot && sysrootUrl) {
         progress(id, 'sysroot', `Downloading ${fqbn} sysroot archive…`, 18);
@@ -72,8 +144,38 @@ self.addEventListener('message', async (ev) => {
         expectedSha256: plan.sysroot?.sha256 || null,
       });
       rawSysroot = null; // Free compressed archive buffer before MEMFS compilation.
+      let effectivePlan = plan;
+      if (plan.schema === 'zephyr-wasm-plan-v1') {
+        const prjConfTab = (tabs ?? []).find((t) => /(^|\/)prj\.conf$/i.test(t.name || ''));
+        const overlayTab = (tabs ?? []).find((t) => /\.overlay$/i.test(t.name || ''));
+        if (prjConfTab || overlayTab) {
+          const zRes = applyZephyrUserConfigs(sysrootFiles, {
+            prjConf: prjConfTab?.source || '',
+            overlay: overlayTab?.source || '',
+          }, enc);
+          if (zRes.overlayHeaderPath) {
+            effectivePlan = {
+              ...plan,
+              cc1Argv: Array.isArray(plan.cc1Argv)
+                ? [...plan.cc1Argv, '-include', zRes.overlayHeaderPath]
+                : plan.cc1Argv,
+            };
+          }
+        }
+      } else if (usesZephyrHeaders(combinedSource)) {
+        mountZephyrCompatHeaders(sysrootFiles, enc);
+        const extraInc = [`-I${ZEPHYR_COMPAT_ROOT}`];
+        effectivePlan = {
+          ...plan,
+          cc1Argv: Array.isArray(plan.cc1Argv) ? [...plan.cc1Argv, ...extraInc] : plan.cc1Argv,
+        };
+      }
+      const nonAvrWithLibs = inlineUploadedLibraries(combinedSource, libraries);
+      const nonAvrCpp = bareMetal || /^\s*#\s*include\s*[<"]Arduino\.h[">]/m.test(nonAvrWithLibs)
+        ? nonAvrWithLibs
+        : `#include <Arduino.h>\n${nonAvrWithLibs}`;
       const built = await buildNonAvrGccSketch(
-        tc, plan, sysrootFiles, combinedSource,
+        tc, effectivePlan, sysrootFiles, nonAvrCpp,
         (step, text, pct) => progress(id, step, text, pct),
       );
       sysrootFiles.clear(); // Free unpacked sysroot buffers immediately after linking.
@@ -103,10 +205,11 @@ self.addEventListener('message', async (ev) => {
         try {
           const parsedElf = parseELF(built.elf);
           const isRiscv = String(fqbn).includes('arch=riscv');
-          uf2Bytes = uf2Image(parsedElf, {
+          const uf2Res = uf2Image(parsedElf, {
             familyId: isRiscv ? 0xe48bff5a : 0xe48bff56,
             flashBase: 0x10000000,
           });
+          uf2Bytes = uf2Res?.bytes instanceof Uint8Array ? uf2Res.bytes : null;
           if (uf2Bytes) pushOut('sketch.ino.uf2', uf2Bytes);
         } catch {}
       }
@@ -187,14 +290,13 @@ self.addEventListener('message', async (ev) => {
     const ctx = await loadAvrGccToolchain(loadOpts, (step, text, pct) => progress(id, step, text, pct));
     progress(id, 'compile', `Compiling ${fqbn} with AVR GCC-WASM…`, 85);
 
-    const cpp = bareMetal || /^\s*#\s*include\s*[<"]Arduino\.h[">]/m.test(combinedSource)
-      ? combinedSource
-      : `#include <Arduino.h>\n${combinedSource}`;
     let resolvedLibraries = [];
     let missingHeaders = [];
+    let sketchWithLibs = combinedSource;
     if (Array.isArray(libraries) && libraries.length > 0) {
+      sketchWithLibs = inlineUploadedLibraries(combinedSource, libraries);
       const resolved = resolveGccLibraries({
-        sketchSources: [cpp],
+        sketchSources: [sketchWithLibs],
         libraries,
         preferredNames: new Set(preferredNames),
       });
@@ -211,6 +313,10 @@ self.addEventListener('message', async (ev) => {
       }));
       missingHeaders = resolved.missing;
     }
+
+    const cpp = bareMetal || /^\s*#\s*include\s*[<"]Arduino\.h[">]/m.test(sketchWithLibs)
+      ? sketchWithLibs
+      : `#include <Arduino.h>\n${sketchWithLibs}`;
 
     const boardCfg = AVR_GCC_BOARDS[fqbn];
     const buildRes = ctx.buildSketch(ctx.tc, {

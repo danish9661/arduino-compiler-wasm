@@ -43,6 +43,7 @@ for (const dir of scanDirs) {
   if (!fs.existsSync(abs)) continue;
   for (const name of fs.readdirSync(abs)) {
     if (!/\.(mjs|js|cjs|sh|py)$/.test(name)) continue;
+    if (dir === 'scripts' && name === 'check-repo-hygiene.mjs') continue;
     const text = fs.readFileSync(path.join(abs, name), 'utf8');
     if (text.includes('/home/danish1075')) hits.push(`${dir}/${name}`);
   }

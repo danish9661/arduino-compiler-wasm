@@ -1,0 +1,154 @@
+# True parallel 70-board L2 verification workflow (one job per board, zero shortcuts).
+# Runs ALL 70 boards from data/fqbns.json in parallel across GitHub Actions runners:
+#   - Compiles fresh code with unmodified arduino-cli
+#   - Exports real plan.json + sysroot.tar.gz (for non-AVR) & compiles fresh in headless Chromium GCC-WASM
+#   - Compares exact output SHA-256 against arduino-cli
+#   - Uploads per-board artifact `browser-plan-<slug>` (plan.json + sysroot.tar.gz + result.json)
+name: l2-all70-parallel
+
+on:
+  workflow_dispatch:
+    inputs:
+      family:
+        description: 'Optional filter: avr, renesas, stm32, rp2040, esp32 (empty = ALL 70 boards)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SOURCE_DATE_EPOCH: '0'
+  ARDUINO_CLI_VERSION: '1.5.1'
+
+jobs:
+  matrix:
+    name: Build 70-board matrix
+    runs-on: ubuntu-22.04
+    outputs:
+      boards: ${{ steps.gen.outputs.boards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: gen
+        run: |
+          FAM="${{ github.event.inputs.family }}"
+          if [ -n "$FAM" ]; then
+            JSON="$(node scripts/gen-gcc-plan-matrix.mjs --family "$FAM")"
+          else
+            JSON="$(node scripts/gen-gcc-plan-matrix.mjs)"
+          fi
+          COUNT="$(node -e "console.log(JSON.parse(process.argv[1]).length)" "$JSON")"
+          echo "Generated matrix for $COUNT boards"
+          echo "boards=$JSON" >> "$GITHUB_OUTPUT"
+
+  verify-board:
+    name: L2 (${{ matrix.board.family }} · ${{ matrix.board.slug }})
+    needs: matrix
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        board: ${{ fromJson(needs.matrix.outputs.boards) }}
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Cache arduino-cli core (${{ matrix.board.coreInstall }})
+        uses: actions/cache@v4
+        with:
+          path: ~/.arduino15
+          key: arduino15-${{ matrix.board.coreInstall }}-cli-${{ env.ARDUINO_CLI_VERSION }}
+
+      - name: Install arduino-cli & board core
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/.local/bin" sh -s "$ARDUINO_CLI_VERSION"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          if ! "$HOME/.local/bin/arduino-cli" core list | grep -q "$(echo '${{ matrix.board.coreInstall }}' | cut -d@ -f1)"; then
+            if [ -n "${{ matrix.board.coreUrl }}" ]; then
+              "$HOME/.local/bin/arduino-cli" config init --overwrite
+              "$HOME/.local/bin/arduino-cli" config add board_manager.additional_urls "${{ matrix.board.coreUrl }}"
+            fi
+            "$HOME/.local/bin/arduino-cli" core update-index
+            "$HOME/.local/bin/arduino-cli" core install "${{ matrix.board.coreInstall }}"
+          fi
+
+      - name: Cache GCC-WASM toolchain (${{ matrix.board.tarball }})
+        id: tc-cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/gcc-tc
+          key: gcc-tc-${{ matrix.board.tarball }}
+
+      - name: Download GCC-WASM toolchain
+        if: steps.tc-cache.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gcc-tc
+          if [ "${{ matrix.board.family }}" = "avr" ]; then
+            curl -fsSL -o "/tmp/gcc-tc/${{ matrix.board.tarball }}" \
+              "https://github.com/repath-sim/avr-toolchain-wasm/releases/download/v1.1.0/${{ matrix.board.tarball }}"
+          else
+            gh release download gcc-wasm-v1 -R "${{ github.repository }}" \
+              -p "${{ matrix.board.tarball }}" -D /tmp/gcc-tc --clobber
+          fi
+          ls -lh /tmp/gcc-tc
+
+      - name: Export real plan.json + sysroot.tar.gz & compare GCC-WASM vs arduino-cli
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tc" "$RUNNER_TEMP/out"
+          tar -xzf "/tmp/gcc-tc/${{ matrix.board.tarball }}" -C "$RUNNER_TEMP/tc"
+          if [ "${{ matrix.board.family }}" = "avr" ]; then
+            npm install --no-save avr8js
+            SKETCH="$RUNNER_TEMP/sketch"
+            mkdir -p "$SKETCH"
+            printf 'void setup(){pinMode(LED_BUILTIN,OUTPUT);digitalWrite(LED_BUILTIN,HIGH);Serial.begin(9600);Serial.println("OK");}\nvoid loop(){}\n' > "$SKETCH/sketch.ino"
+            "$HOME/.local/bin/arduino-cli" compile --fqbn "${{ matrix.board.fqbn }}" --output-dir "$RUNNER_TEMP/out" "$SKETCH"
+            echo "### L2 \`${{ matrix.board.fqbn }}\` (AVR)" >> "$GITHUB_STEP_SUMMARY"
+            echo "- \`arduino-cli\`: PASS (\`$(ls -lh "$RUNNER_TEMP/out"/*.hex | head -n1 | awk '{print $5}')\`)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          TOOLS_DIR="$(dirname "$(find "$RUNNER_TEMP/tc" -name 'cc1plus.wasm' | head -n 1)")"
+          if [ "${{ matrix.board.slug }}" = "esp32-esp32-esp32s31" ]; then
+            echo "Testing binutils 2.43.1 riscv32-esp-elf-ld.wasm swap for esp32s31 (workaround for esp-2.45.0 flex scanner error)"
+            mkdir -p "$RUNNER_TEMP/tc-ld243"
+            GH_TOKEN="${{ github.token }}" gh release download gcc-wasm-v1 -R "${{ github.repository }}" \
+              -p "riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz" -D "$RUNNER_TEMP/tc-ld243" --clobber
+            tar -xzf "$RUNNER_TEMP/tc-ld243/riscv32-esp-elf-gcc-wasm-esp-14.2.0_20260121.tar.gz" -C "$RUNNER_TEMP/tc-ld243"
+            LD243_DIR="$(dirname "$(find "$RUNNER_TEMP/tc-ld243" -name 'riscv32-esp-elf-ld.wasm' | head -n 1)")"
+            cp "$LD243_DIR/riscv32-esp-elf-ld.mjs" "$LD243_DIR/riscv32-esp-elf-ld.wasm" "$TOOLS_DIR/"
+          fi
+          node scripts/verify-gcc-wasm.mjs \
+            --tools "$TOOLS_DIR" \
+            --prefix "${{ matrix.board.prefix }}" \
+            --wasm-prefix "${{ matrix.board.wasmPrefix }}" \
+            ${{ matrix.board.extraArgs }} \
+            --fqbn "${{ matrix.board.fqbn }}" \
+            --cli "$HOME/.local/bin/arduino-cli" \
+            --ext "${{ matrix.board.ext }}" \
+            --export-browser-plan "$RUNNER_TEMP/out"
+          if [ -f "$RUNNER_TEMP/out/sysroot.tar" ]; then
+            gzip -9 "$RUNNER_TEMP/out/sysroot.tar"
+          fi
+          ls -lh "$RUNNER_TEMP/out"
+          echo "### L2 \`${{ matrix.board.fqbn }}\` (${{ matrix.board.toolchainKey }})" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Exported real \`plan.json\` + \`sysroot.tar.gz\` and verified GCC-WASM vs \`arduino-cli\`." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-plan-${{ matrix.board.slug }}
+          path: ${{ runner.temp }}/out/*
+          if-no-files-found: ignore

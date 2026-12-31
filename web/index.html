@@ -237,6 +237,12 @@
     color: #6e7681; background: var(--bg); border-right: 1px solid var(--border-soft);
     font: 13px/1.55 var(--mono); white-space: pre; overflow: hidden; user-select: none;
   }
+  #auto-lib-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 5px 10px; background: rgba(0, 151, 157, .12); border-bottom: 1px solid rgba(0, 151, 157, .35); font-size: 11px; color: var(--text); }
+  #auto-lib-banner[hidden] { display: none; }
+  #auto-lib-banner .alb-btn { background: var(--teal); color: #fff; border: 0; border-radius: 3px; padding: 2px 8px; font-size: 10px; cursor: pointer; font-weight: 600; }
+  #auto-lib-banner .alb-btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); font-weight: 400; }
+  #auto-lib-banner .alb-btn.ghost:hover { color: var(--text); border-color: var(--text); }
+  #auto-lib-banner .alb-msg { flex: 1; min-width: 180px; }
   #editor-stage { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden; background: var(--bg); }
   #editor-highlight {
     position: absolute; inset: 0; margin: 0; padding: 12px 14px; pointer-events: none;
@@ -260,7 +266,7 @@
   details.side-details > summary:hover { color: var(--text); }
   details.side-details > summary::before { content: "▸"; font-size: 10px; transition: transform .12s ease; }
   details.side-details[open] > summary::before { transform: rotate(90deg); }
-  .mode-switch { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; background: var(--bg-deep); padding: 3px; border: 1px solid var(--border); border-radius: 5px; margin-bottom: 6px; }
+  .mode-switch { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; background: var(--bg-deep); padding: 3px; border: 1px solid var(--border); border-radius: 5px; margin-bottom: 6px; }
   .mode-btn { background: transparent; border: 0; border-radius: 3px; padding: 4px 2px; font-size: 10px; color: var(--muted); cursor: pointer; white-space: nowrap; }
   .mode-btn:hover { color: var(--text); background: #262a33; }
   .mode-btn[aria-checked="true"] { background: var(--teal); color: #fff; font-weight: 600; }
@@ -549,6 +555,7 @@
             <button type="button" class="mode-btn" role="radio" aria-checked="true" data-mode="arduino">Arduino</button>
             <button type="button" class="mode-btn" role="radio" aria-checked="false" data-mode="pico-sdk">pico-sdk</button>
             <button type="button" class="mode-btn" role="radio" aria-checked="false" data-mode="esp-idf">esp-idf</button>
+            <button type="button" class="mode-btn" role="radio" aria-checked="false" data-mode="zephyr">Zephyr</button>
             <button type="button" class="mode-btn" role="radio" aria-checked="false" data-mode="platformio">PIO</button>
           </div>
           <p class="mode-hint" id="mode-hint">Arduino sketch mode (setup / loop) · all 70 boards</p>
@@ -701,6 +708,7 @@
         <div id="tab-bar" data-testid="tab-bar"></div>
         <span class="pill" id="syntax-status">idle</span>
       </div>
+      <div id="auto-lib-banner" hidden role="status" aria-live="polite"></div>
       <div id="editor-wrap">
         <div id="editor-gutter" aria-hidden="true">1</div>
         <div id="editor-stage">

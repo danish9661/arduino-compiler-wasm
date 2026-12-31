@@ -20,11 +20,15 @@ import {
 } from './src/engine/libraries.js';
 import { createEngine } from './src/engine/index.js';
 import { maybeResolveGCCFallback } from './gcc-fallback.js';
+import { loadNonAvrGccPlan } from './gcc-plans.js';
 import { resolveFSImage, FSImageError } from './esp32-fs.js';
 import { buildLittleFsImage } from './littlefs-writer.js';
 import { analyzeElfSizes, parseDebugLine, decodeBacktrace, parseElfSymbols, decodeBacktraceSymbols } from './elf-analysis.js';
 import { preprocess, PREPROCESS_GAPS } from './preprocess.js';
 import { resolvePlatformioProject } from './platformio.js';
+import { detectMissingLibraries } from './auto-lib-detect.js';
+import { fetchPioLibrary } from './pio-registry.js';
+import { runPioExtraScripts } from './pio-extra-scripts.js';
 import { compileOptionTokens, filterCompileTokens } from './option-tokens.js';
 import { flashResultViaWebSerial } from './flasher.js';
 import { postBuild, onResult, schedulePrewarm } from './app.js';
@@ -935,16 +939,34 @@ async function runFullBuild() {
   if (window.__bundleManager?.ensureBundleForBuild) {
     const bBackend = cfg.compilerBackend === 'gcc' ? 'gcc' : 'clang';
     const bFamily = resolveBundleFamily(cfg.family, cfg.fqbn);
-    if (!(bBackend === 'gcc' && window.__fullGccAvrLocal)) {
+    const hasDirectGccPlan = bBackend === 'gcc'
+      && Boolean(window.__gccPlanConfig?.baseUrl && window.__gccPlanConfig?.toolchainBaseUrl);
+    if (!(bBackend === 'gcc' && (window.__fullGccAvrLocal || hasDirectGccPlan))) {
       const ok = await window.__bundleManager.ensureBundleForBuild(bBackend, bFamily);
       if (!ok) return;
     }
   }
   if (cfg.compilerBackend === 'gcc') {
     if (window.__fullGccIdleTimer) clearTimeout(window.__fullGccIdleTimer);
+    let nonAvr = null;
+    if (!String(cfg.fqbn || '').startsWith('arduino:avr:')) {
+      try {
+        nonAvr = await loadNonAvrGccPlan(cfg.fqbn);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        const fail = {
+          ok: false, compilerBackend: 'gcc', fqbn: cfg.fqbn,
+          error: { step: 'plan', message: msg, stderr: msg }, totalMs: 0,
+        };
+        window.__fullLastResult = fail;
+        renderResultCompat(fail);
+        setStatus(msg, 'err');
+        return;
+      }
+    }
     const gccWorker = (window.__fullGccWorker ||= new Worker('./gcc-worker.js', { type: 'module' }));
     const id = `gcc-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    setStatus(`Compiling ${cfg.fqbn} with AVR GCC-WASM…`, 'busy');
+    setStatus(`Compiling ${cfg.fqbn} with GCC-WASM…`, 'busy');
     await new Promise((resolve) => {
       const onMsg = (ev) => {
         const msg = ev.data || {};
@@ -958,7 +980,7 @@ async function runFullBuild() {
         window.__fullLastResult = msg;
         if (!msg.ok) {
           renderResultCompat(msg);
-          setStatus(msg.error?.message || 'AVR GCC-WASM build failed', 'err');
+          setStatus(msg.error?.message || 'GCC-WASM build failed', 'err');
         } else {
           compiledSnapshot = snap;
           renderResultCompat(msg);
@@ -973,12 +995,35 @@ async function runFullBuild() {
         resolve();
       };
       gccWorker.addEventListener('message', onMsg);
+      const selectedUploads = uploads.filter((u) => selectedZips.has(`zip:${u.sha256}`));
+      const gccLibraries = selectedUploads.map((u) => ({
+        name: u.name,
+        version: u.version || 'upload',
+        files: Object.fromEntries((u.files ?? []).map((f) => [
+          f.name,
+          f.bytes instanceof Uint8Array ? f.bytes : new Uint8Array(f.bytes),
+        ])),
+      }));
+      const gccPreferred = libraryRows
+        .filter((r) => r.builtin || selectedLibs.has(libKey(r)))
+        .map((r) => r.name);
       gccWorker.postMessage({
         type: 'build-gcc',
         id,
         fqbn: cfg.fqbn,
         source,
+        tabs: JSON.parse(JSON.stringify(tabs ?? [])),
+        libraries: gccLibraries,
+        preferredNames: gccPreferred,
+        dataFiles: Array.isArray(dataFiles) ? dataFiles : [],
         baseUrl: window.__fullGccAvrLocal ? '/toolchain/gcc-avr' : null,
+        ...(nonAvr ? {
+          toolchainKey: nonAvr.toolchainKey,
+          plan: nonAvr.plan,
+          sysrootUrl: nonAvr.sysrootUrl,
+          sysrootGzip: nonAvr.sysrootGzip,
+          archiveUrl: nonAvr.archiveUrl,
+        } : {}),
       });
     });
     return;
@@ -1025,7 +1070,7 @@ $('pio-import')?.addEventListener('click', async () => {
         const rel = prefix && k.startsWith(prefix) ? k.slice(prefix.length) : k;
         if (rel === 'platformio.ini') continue;
         if (/^data\//i.test(rel)) projFiles.push({ name: rel, bytes });
-        else if (/\.(ino|cpp|c|h|S|s)$/.test(rel)) projFiles.push({ name: rel, source: dec.decode(bytes) });
+        else if (/\.(ino|cpp|c|h|S|s|csv|py|conf|overlay)$/i.test(rel)) projFiles.push({ name: rel, source: dec.decode(bytes) });
       }
     } else {
       iniText = await file.text();
@@ -1033,9 +1078,45 @@ $('pio-import')?.addEventListener('click', async () => {
     const proj = resolvePlatformioProject({ iniText, files: projFiles });
     pioOptionTokens = proj.optionTokens ?? [];
     pioFramework = proj.framework ?? null;
+    if (proj.extraScripts?.length) {
+      const pyScripts = proj.extraScripts
+        .map((name) => {
+          const hit = projFiles.find((f) => f.name === name || f.name.endsWith(`/${name}`));
+          return hit?.source ? { name: hit.name, source: hit.source } : null;
+        })
+        .filter(Boolean);
+      if (pyScripts.length) {
+        setStatus(`Running ${pyScripts.length} PlatformIO extra_script(s) via Pyodide…`, 'busy');
+        try {
+          const pyRes = await runPioExtraScripts({
+            scripts: pyScripts,
+            context: { env: proj.env, board: proj.fqbn, framework: proj.rawFramework },
+          });
+          pioOptionTokens = [...pioOptionTokens, ...pyRes.optionTokens];
+          if (pyRes.optionTokens.length) proj.warnings.push(`extra_scripts emitted: ${pyRes.optionTokens.join(' ')}`);
+          if (pyRes.warnings.length) proj.warnings.push(...pyRes.warnings);
+        } catch (err) {
+          proj.warnings.push(`Pyodide extra_scripts failed: ${err?.message || String(err)}`);
+        }
+      }
+    }
     if ($('fqbn') && boards.some((b) => b.fqbn === proj.fqbn)) {
       $('fqbn').value = proj.fqbn;
       await selectFqbn(proj.fqbn);
+    }
+    if (proj.boardOptions && typeof proj.boardOptions === 'object') {
+      const applied = [];
+      for (const [k, v] of Object.entries(proj.boardOptions)) {
+        const sel = document.querySelector(`[data-menu-key="${k}"], #opt-${k}, select[name="${k}"]`);
+        if (!sel) continue;
+        const opt = [...sel.options].find((o) => o.value === v || o.value.toLowerCase() === String(v).toLowerCase() || o.textContent.toLowerCase().includes(String(v).toLowerCase()));
+        if (opt) {
+          sel.value = opt.value;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+          applied.push(`${k}=${opt.value}`);
+        }
+      }
+      if (applied.length) proj.warnings.push(`applied board options: ${applied.join(', ')}`);
     }
     if (proj.tabs.length) {
       tabs = proj.tabs;
@@ -1053,7 +1134,30 @@ $('pio-import')?.addEventListener('click', async () => {
         else unmatched.push(name);
       }
       renderLibraries();
-      if (unmatched.length) proj.warnings.push(`libraries not in this board's catalog (ignored): ${unmatched.join(', ')}`);
+      if (unmatched.length) {
+        const fetched = [];
+        const stillMissing = [];
+        for (const name of unmatched) {
+          const spec = (proj.libSpecs ?? []).find((s) => s.toLowerCase().includes(name.toLowerCase())) || name;
+          try {
+            setStatus(`Fetching ${spec} from PlatformIO Registry…`, 'busy');
+            const lib = await fetchPioLibrary(spec);
+            const srcFiles = lib.files.filter((f) => /\.(h|hpp|c|cpp)$/i.test(f.name));
+            for (const sf of srcFiles.slice(0, 64)) {
+              tabs.push({ name: `lib/${lib.name}/${sf.name}`, source: dec.decode(sf.bytes) });
+            }
+            fetched.push(`${lib.name}@${lib.version}`);
+          } catch {
+            stillMissing.push(name);
+          }
+        }
+        if (fetched.length) {
+          renderTabs();
+          window.__ideSyncExplorer?.();
+          proj.warnings.push(`fetched from PlatformIO Registry: ${fetched.join(', ')}`);
+        }
+        if (stillMissing.length) proj.warnings.push(`libraries not found: ${stillMissing.join(', ')}`);
+      }
     }
     if (proj.filesystem?.dataFiles?.length) {
       dataFiles = proj.filesystem.dataFiles;
@@ -1067,6 +1171,122 @@ $('pio-import')?.addEventListener('click', async () => {
     showNamed({ code: e.code ?? 'E_PIO_IMPORT', message: e.message });
   }
 });
+
+window.__ideApplyProjectMode = async (mode, cfg) => {
+  pioFramework = cfg.framework ?? null;
+  if (cfg.preferredFqbnPrefix && board?.fqbn && !board.fqbn.startsWith(cfg.preferredFqbnPrefix)) {
+    const match = boards.find((b) => b.fqbn.startsWith(cfg.preferredFqbnPrefix));
+    if (match && $('fqbn')) {
+      $('fqbn').value = match.fqbn;
+      await selectFqbn(match.fqbn);
+    }
+  }
+  const tabName = cfg.tabLabel || 'main.ino';
+  if (tabs.length) {
+    tabs[0] = { ...tabs[0], name: tabName, source: cfg.code };
+  } else {
+    tabs = [{ name: tabName, source: cfg.code }];
+  }
+  activeTab = tabName;
+  if ($('source')) {
+    $('source').value = cfg.code;
+    $('source').dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  renderTabs();
+  await store.putState(`tabs:${board?.fqbn ?? 'default'}`, { tabs, activeTab });
+  window.__ideSyncExplorer?.();
+  setStatus(`Switched project mode → ${mode}${cfg.framework ? ` (${cfg.framework})` : ''}`, 'ok');
+};
+
+let _autoLibDismissed = new Set();
+let _autoLibTimer = null;
+
+function scheduleAutoLibCheck() {
+  if (_autoLibTimer) clearTimeout(_autoLibTimer);
+  _autoLibTimer = setTimeout(renderAutoLibBanner, 250);
+}
+
+function renderAutoLibBanner() {
+  const banner = $('auto-lib-banner');
+  if (!banner) return;
+  const curSrc = $('source')?.value ?? '';
+  const sources = [curSrc, ...tabs.map((t) => t.source ?? '')];
+  const localTabNames = new Set(tabs.map((t) => t.name || ''));
+  const uploadedHeaders = new Set(
+    uploads
+      .filter((u) => selectedZips.has(`zip:${u.sha256}`))
+      .flatMap((u) => (u.files ?? []).map((f) => f.name || '')),
+  );
+  const { suggested, unknown } = detectMissingLibraries({
+    sources,
+    libraryRows,
+    selectedKeys: selectedLibs,
+    localTabNames,
+    uploadedHeaders,
+    keyOf: libKey,
+  });
+  const activeSuggested = suggested.filter((s) => !_autoLibDismissed.has(`s:${libKey(s.row)}`));
+  const activeUnknown = unknown.filter((h) => !_autoLibDismissed.has(`u:${h}`));
+
+  if (!activeSuggested.length && !activeUnknown.length) {
+    banner.hidden = true;
+    banner.innerHTML = '';
+    return;
+  }
+
+  banner.innerHTML = '';
+  const msg = document.createElement('span');
+  msg.className = 'alb-msg';
+  if (activeSuggested.length && activeUnknown.length) {
+    msg.textContent = `Detected #include: ${activeSuggested.map((s) => s.header).join(', ')} · Unknown: ${activeUnknown.join(', ')} (upload library .zip)`;
+  } else if (activeSuggested.length) {
+    msg.textContent = `Detected #include <${activeSuggested[0].header}>${activeSuggested.length > 1 ? ` (+${activeSuggested.length - 1} more)` : ''} — add from catalog?`;
+  } else {
+    msg.textContent = `Unknown header(s): ${activeUnknown.join(', ')} — upload the library .zip in Libraries to compile.`;
+  }
+  banner.appendChild(msg);
+
+  for (const s of activeSuggested.slice(0, 4)) {
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'alb-btn';
+    addBtn.textContent = `Add ${s.row.name}`;
+    addBtn.addEventListener('click', async () => {
+      selectedLibs.add(libKey(s.row));
+      if (board?.slug) await store.putState(`libs:${board.slug}`, [...selectedLibs]);
+      window.__fullSelectedLibs = selectedLibs;
+      renderLibraries();
+      renderAutoLibBanner();
+      setStatus(`Added library ${s.row.name} from #include <${s.header}>`, 'ok');
+    });
+    banner.appendChild(addBtn);
+  }
+
+  if (activeUnknown.length) {
+    const upBtn = document.createElement('button');
+    upBtn.type = 'button';
+    upBtn.className = 'alb-btn';
+    upBtn.textContent = 'Upload ZIP';
+    upBtn.addEventListener('click', () => {
+      document.querySelector('.act-btn[data-side="libs"]')?.click();
+    });
+    banner.appendChild(upBtn);
+  }
+
+  const dismissBtn = document.createElement('button');
+  dismissBtn.type = 'button';
+  dismissBtn.className = 'alb-btn ghost';
+  dismissBtn.textContent = 'Dismiss';
+  dismissBtn.addEventListener('click', () => {
+    for (const s of activeSuggested) _autoLibDismissed.add(`s:${libKey(s.row)}`);
+    for (const h of activeUnknown) _autoLibDismissed.add(`u:${h}`);
+    banner.hidden = true;
+  });
+  banner.appendChild(dismissBtn);
+  banner.hidden = false;
+}
+
+$('source')?.addEventListener('input', scheduleAutoLibCheck);
 
 function jumpToDiagnostic(d) {
   if (!d) return;
@@ -2238,6 +2458,8 @@ export async function initFullUI() {
           : `Downloading ${p.filename}${via} (${formatBytes(p.loaded)})…`;
       } else if (p.phase === 'verify') {
         detail.textContent = `Verifying SHA-256 for ${p.filename}…`;
+      } else if (p.phase === 'store') {
+        detail.textContent = `Caching verified ${p.filename}…`;
       } else {
         detail.textContent = `Verified & cached ${p.filename} (sha256 ${p.sha256.slice(0, 10)}…)`;
       }
@@ -2258,6 +2480,7 @@ export async function initFullUI() {
       updatePill(`cached ${meta.slot} v${meta.version}`, 'ok');
       setStatus(`bundle updated · ${meta.slot} v${meta.version} (${formatBytes(meta.size)})`, 'ok');
     } catch (err) {
+      window.__bundleLastError = err instanceof Error ? err.message : String(err);
       if (err instanceof BundleQuotaError) {
         updatePill('worker limit (429)', 'fail');
         showQuotaBanner(err.message);
@@ -2266,7 +2489,7 @@ export async function initFullUI() {
       } else {
         updatePill('bundle error', 'fail');
       }
-      setStatus(err instanceof Error ? err.message : String(err), 'err');
+      setStatus(window.__bundleLastError, 'err');
     } finally {
       if (btn) btn.disabled = false;
     }

@@ -158,12 +158,16 @@ export function resolveLibraryRows({
   // Core libraries are implicit, exactly like Arduino CLI's installed core
   // libraries. `always` is supported but not the default: linking every core
   // library changes firmware size and hashes even when nothing uses it.
+  const implicitNames = new Set();
   for (const row of normalized) {
-    if (!row.builtin || overrides.has(row.name)) continue;
+    if (!row.builtin || overrides.has(row.name) || implicitNames.has(row.name)) continue;
     const needed = p.defaultMode === 'always'
       || (p.autoAdd.onInclude && usesHeader(sketchText, row.name))
       || (hasManualLibs && p.autoAdd.whenAnyLibrarySelected.includes(row.name));
-    if (needed) add(row);
+    if (needed) {
+      add(row);
+      implicitNames.add(row.name);
+    }
   }
   for (const row of selectedRows) add(row);
 

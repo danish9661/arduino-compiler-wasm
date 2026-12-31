@@ -2,7 +2,7 @@
 import { HOME_DIR } from './paths.mjs';
 // pack100-stm: build REAL library packs for the two STM32 FQBNs in the main registry.
 //
-// Reads only from read-only main (/home/danish1075/Pictures/wasm-compiler).
+// Reads only from read-only main (<repo-root>).
 // Writes only into this worktree: dist/packs100/stm32/**, data/fqbns/**, eval/pack100/**.
 // Scratch (arduino-cli installs + canary builds) lives under this worktree's scratch/
 // and is removed at the end of the run. Upstream library/core source is never edited.

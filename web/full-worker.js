@@ -4,6 +4,7 @@ import { LayeredVfs } from './vfs.js';
 import { parseDiagnostics } from './diagnostics.js';
 import { checkAvrAssemblyTabs } from './asm-check.js';
 import { filterCompileTokens } from './option-tokens.js';
+import { mountZephyrCompatHeaders, usesZephyrHeaders, ZEPHYR_COMPAT_ROOT } from './zephyr-compat.js';
 
 const SHT_NOBITS = 8;
 const SHF_ALLOC = 2;
@@ -147,7 +148,9 @@ function cacheObject(key, entry) {
 
 function tabIncludeFlags(cfg) {
   const dirs = new Set();
+  let wantsZephyr = false;
   for (const t of cfg.tabs ?? []) {
+    if (usesZephyrHeaders(t.source)) wantsZephyr = true;
     if (!/\.h$/i.test(t.name)) continue;
     dirs.add('/build');
     const parts = String(t.name).split('/');
@@ -155,6 +158,7 @@ function tabIncludeFlags(cfg) {
       dirs.add('/build/' + parts.slice(0, i).join('/'));
     }
   }
+  if (wantsZephyr) dirs.add(ZEPHYR_COMPAT_ROOT);
   return [...dirs].map((d) => `-I${d}`);
 }
 
@@ -437,7 +441,7 @@ export async function compileTabsInPool(ctx, state, cfg, items) {
   const initBuiltins = [];
   if (cfg.family === 'stm32') {
     for (const p of state.files.keys()) {
-      if (p.startsWith('/usr/include/__') || /^\/usr\/include\/arm_(acle|neon)/.test(p)) {
+      if (p.startsWith('/usr/include/__') || /^\/usr\/include\/(arm_(acle|neon)|limits\.h$)/.test(p)) {
         const b = state.files.get(p);
         if (b) initBuiltins.push({ path: p, bytes: b.slice().buffer });
       }
@@ -1125,6 +1129,9 @@ export function makeFullBuilder(ctx) {
         for (const tab of cfg.tabs ?? []) {
           if (/\.h$/i.test(tab.name)) state.files.set(`/build/${tab.name}`, ctx.enc.encode(String(tab.source ?? '')));
         }
+        if (usesZephyrHeaders(source) || (cfg.tabs ?? []).some((t) => usesZephyrHeaders(t.source))) {
+          mountZephyrCompatHeaders(state.files, ctx.enc);
+        }
         // Provide minimal default config shims only when user selects config-heavy
         // libraries (e.g. lvgl) and has not supplied their own header tab.
         const libNames = new Set((cfg.libs ?? []).map((l) => String(l.name ?? '').toLowerCase()));
@@ -1393,9 +1400,9 @@ function verifiedLibObjects(state, libPacks, declared) {
 
 /** STM32: plan.steps[] verbatim, pinned ARM sysroot, no invented ABI flags. */
 async function stmBuild(ctx, state, cfg, corePacks, libPacks, source) {
-  // clang's builtin headers must win over GCC namesake arm_acle.h etc.
+  // clang's builtin headers must win over GCC namesake arm_acle.h, limits.h, etc.
   const builtins = new Map([...state.files].filter(([p]) => p.startsWith('/usr/include/__')
-    || /^\/usr\/include\/arm_(acle|neon)/.test(p)));
+    || /^\/usr\/include\/(arm_(acle|neon)|limits\.h$)/.test(p)));
   const sysroot = await ctx.getStm32Sysroot();
   state.files.addLayer(sysroot.files);
   for (const [p, bytes] of builtins) state.files.set(p, bytes);
@@ -1418,15 +1425,19 @@ async function stmBuild(ctx, state, cfg, corePacks, libPacks, source) {
     stripEntrypointMember(state, ['/obj/core.a'], 'main');
   }
   const zipTus = [];
+  const zipIncludeDirs = [];
   for (const zip of cfg.zips ?? []) {
+    zipIncludeDirs.push('/inc/zip/' + zip.name);
     for (const f of zip.files ?? []) {
+      const at = '/inc/zip/' + zip.name + '/' + f.name.replace(/^\/+/, '');
       if (/\.(c|cc|cpp|cxx)$/i.test(f.name)) {
-        const at = '/inc/zip/' + zip.name + '/' + f.name.replace(/^\/+/, '');
         state.files.set(at, new Uint8Array(f.bytes));
         zipTus.push({ name: f.name, path: at });
       }
       if (/\.(h|hpp|hh|hxx)$/i.test(f.name)) {
-        state.files.set('/inc/zip/' + zip.name + '/' + f.name.replace(/^\/+/, ''), new Uint8Array(f.bytes));
+        state.files.set(at, new Uint8Array(f.bytes));
+        const dir = at.slice(0, at.lastIndexOf('/'));
+        if (dir && !zipIncludeDirs.includes(dir)) zipIncludeDirs.push(dir);
       }
     }
   }
@@ -1434,7 +1445,7 @@ async function stmBuild(ctx, state, cfg, corePacks, libPacks, source) {
     ...(plan.includes ?? []).map((d) => String(d).replace(/^-I/, '')),
     ...libPacks.flatMap((l) => l.plan.includeDirs ?? []),
     ...libIncludeDirs(libPacks),
-    ...(cfg.zips ?? []).map((z) => '/inc/zip/' + z.name),
+    ...zipIncludeDirs,
   ])];
   const declaredObjects = [
     ...(plan.directObjects ?? []).map((p) => p === '{{SKETCH_OBJ}}' ? OBJ : p),
@@ -1459,14 +1470,15 @@ async function stmBuild(ctx, state, cfg, corePacks, libPacks, source) {
   const baseSketchArgv = expand(sketchStep.argv, { ...values, '{{IN}}': [SRC], '{{OUT}}': [OBJ] });
   baseSketchArgv.push(...tabIncludeFlags(cfg), ...filterCompileTokens(cfg.optionTokens ?? []));
   const tuObjects = await compileUserTabs(ctx, state, cfg, baseSketchArgv, SRC, OBJ, headerSig);
+  const zipObjects = [];
   for (const planStep of plan.steps) {
     if (state.failure) break;
     if (planStep.tool === 'llvm-objcopy') continue; // replaced by web/elf-package.js
     const v = {
       ...values,
-      // Multi-TU tabs must be present in the REAL link step, not only in the
-      // ZIP relink path above. Object compilation happens before this loop.
-      '{{OBJS}}': [...values['{{OBJS}}'], ...tuObjects],
+      // Multi-TU tabs and compiled ZIP TU objects must be present in the REAL
+      // link step so ld.lld doesn't fail with undefined symbols before relinking.
+      '{{OBJS}}': [...values['{{OBJS}}'], ...tuObjects, ...zipObjects],
       '{{IN}}': [planStep.id === 'link' ? OBJ : planStep.id === 'objcopy' ? ELF : SRC],
       '{{OUT}}': [planStep.id === 'sketch' ? OBJ : planStep.id === 'link' ? ELF : '/build/app.bin'],
     };
@@ -1477,27 +1489,13 @@ async function stmBuild(ctx, state, cfg, corePacks, libPacks, source) {
       argv, v['{{OUT}}'][0], fatal);
     if (planStep.id === 'sketch' && sketchStep && !state.failure) {
       for (let i = 0; i < zipTus.length; i++) {
-        let zargv = expand(sketchStep.argv, { ...values, '{{IN}}': [zipTus[i].path], '{{OUT}}': [`/build/zip${i}.o`] });
+        const zOut = `/build/zip${i}.o`;
+        let zargv = expand(sketchStep.argv, { ...values, '{{IN}}': [zipTus[i].path], '{{OUT}}': [zOut] });
         if (isCTab(zipTus[i].name)) zargv = cTuArgv(zargv, zipTus[i].path);
         await step(ctx, state, `clang (zip ${zipTus[i].name})`, sketchStep.tool, zargv,
-          `/build/zip${i}.o`, true);
+          zOut, true);
+        if (!state.failure) zipObjects.push(zOut);
       }
-    }
-    if (planStep.id === 'link' && zipTus.length) {
-      // Objects were already linked above; a re-link with ZIP objects happens
-      // only when a ZIP TU actually compiled successfully.
-    }
-  }
-  // If ZIP TUs were added, relink so their objects are really in the ELF.
-  if (zipTus.length && !state.failure) {
-    const link = plan.steps.find((s) => s.id === 'link');
-    if (link) {
-      await step(ctx, state, 'ld.lld (plan.json, + ZIP TUs)', link.tool,
-        expand(link.argv, {
-          ...values,
-          '{{OBJS}}': [...values['{{OBJS}}'], ...tuObjects, ...zipTus.map((_, i) => `/build/zip${i}.o`)],
-          '{{OUT}}': [ELF],
-        }), ELF, true);
     }
   }
 }

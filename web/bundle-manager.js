@@ -142,7 +142,9 @@ export function pickBundleEntry(manifest, backend, family) {
 export async function sha256Hex(bytes) {
   const buf = bytes instanceof ArrayBuffer
     ? bytes
-    : bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+    : (bytes.byteOffset === 0 && bytes.byteLength === bytes.buffer.byteLength
+      ? bytes.buffer
+      : bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
   const digest = await crypto.subtle.digest('SHA-256', buf);
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
@@ -205,6 +207,8 @@ export async function hasCachedBundle(backend, family) {
   }
 }
 
+const memoryBundleBytes = new Map();
+
 async function storeVerifiedBundle({ slot, backend, family, version, filename, sha256, bytes, sourceUrl, originKind }) {
   const meta = {
     slot,
@@ -219,7 +223,10 @@ async function storeVerifiedBundle({ slot, backend, family, version, filename, s
     originKind,
   };
 
-  if (typeof caches !== 'undefined') {
+  const globalCfg = (typeof globalThis !== 'undefined' && globalThis.__bundleConfig) || {};
+  if (globalCfg.disableCache) {
+    memoryBundleBytes.set(slot, { meta, bytes });
+  } else if (typeof caches !== 'undefined') {
     const cache = await caches.open(BUNDLE_CACHE_NAME);
     const cacheKey = bundleCacheUrl(meta.slot, meta.version);
     await cache.put(
@@ -302,7 +309,8 @@ export async function fetchLatestManifest(opts = {}) {
 
 async function readStreamWithProgress(res, entry, onProgress) {
   const total = Number(res.headers.get('Content-Length') || 0);
-  const chunks = [];
+  let prealloc = total > 0 ? new Uint8Array(total) : null;
+  let chunks = prealloc ? null : [];
   let loaded = 0;
 
   if (res.body?.getReader) {
@@ -310,7 +318,17 @@ async function readStreamWithProgress(res, entry, onProgress) {
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
-      chunks.push(value);
+      if (prealloc) {
+        if (loaded + value.byteLength <= prealloc.byteLength) {
+          prealloc.set(value, loaded);
+        } else {
+          // Response exceeded Content-Length; fall back to chunk list.
+          chunks = [prealloc.subarray(0, loaded), value];
+          prealloc = null;
+        }
+      } else {
+        chunks.push(value);
+      }
       loaded += value.byteLength;
       const pct = total > 0 ? Math.min(99, Math.round((loaded / total) * 100)) : 0;
       onProgress({ phase: 'download', loaded, total, pct, filename: entry.filename, version: entry.version });
@@ -318,15 +336,20 @@ async function readStreamWithProgress(res, entry, onProgress) {
   } else {
     const ab = await res.arrayBuffer();
     const u8 = new Uint8Array(ab);
-    chunks.push(u8);
-    loaded = u8.byteLength;
+    return { bytes: u8, loaded: u8.byteLength, total: total || u8.byteLength };
+  }
+
+  if (prealloc) {
+    const bytes = loaded === prealloc.byteLength ? prealloc : prealloc.subarray(0, loaded);
+    return { bytes, loaded, total: total || loaded };
   }
 
   const bytes = new Uint8Array(loaded);
   let offset = 0;
-  for (const c of chunks) {
-    bytes.set(c, offset);
-    offset += c.byteLength;
+  for (let i = 0; i < chunks.length; i++) {
+    bytes.set(chunks[i], offset);
+    offset += chunks[i].byteLength;
+    chunks[i] = null;
   }
   return { bytes, loaded, total: total || loaded };
 }
@@ -392,8 +415,13 @@ export async function downloadAndCacheBundle({
       continue;
     }
 
+    const globalCfg = (typeof globalThis !== 'undefined' && globalThis.__bundleConfig) || {};
+    const effectiveOpfsThreshold = opts.opfsThresholdBytes ?? globalCfg.opfsThresholdBytes ?? opfsThresholdBytes;
     const contentLength = Number(res.headers.get('Content-Length') || 0);
-    const useOpfs = contentLength >= opfsThresholdBytes && canUseOpfs() && Boolean(res.body?.getReader);
+    const useOpfs = !globalCfg.disableOpfs
+      && contentLength >= effectiveOpfsThreshold
+      && canUseOpfs()
+      && Boolean(res.body?.getReader);
 
     if (useOpfs) {
       const opfsRes = await streamBundleToOpfs(slot, entry.version, res.body, (loaded) => {
@@ -455,6 +483,10 @@ export async function downloadAndCacheBundle({
     // Strict SHA-256 check on every origin — throws BundleIntegrityError if tampered.
     const actualSha = await verifyBytesSha256(bytes, expectedSha, entry.filename);
 
+    onProgress({
+      phase: 'store', loaded: bytes.byteLength, total: bytes.byteLength, pct: 99,
+      filename: entry.filename, version: entry.version, originKind: source.kind,
+    });
     const meta = await storeVerifiedBundle({
       slot,
       backend: entry.backend,
@@ -586,15 +618,42 @@ export async function streamBundleToOpfs(slot, version, readableStream, onProgre
   if (!fh.createWritable) return null;
   const writable = await fh.createWritable();
   const reader = readableStream.getReader();
+  const FLUSH_BYTES = 4 * 1024 * 1024;
+  let pending = [];
+  let pendingBytes = 0;
   let bytesWritten = 0;
+  let lastProgressAt = 0;
+  const flush = async () => {
+    if (pendingBytes === 0) return;
+    let chunk;
+    if (pending.length === 1) {
+      chunk = pending[0];
+    } else {
+      chunk = new Uint8Array(pendingBytes);
+      let off = 0;
+      for (const p of pending) { chunk.set(p, off); off += p.byteLength; }
+    }
+    await writable.write(chunk);
+    pending = [];
+    pendingBytes = 0;
+  };
   try {
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
-      await writable.write(value);
+      pending.push(value);
+      pendingBytes += value.byteLength;
       bytesWritten += value.byteLength;
-      if (typeof onProgress === 'function') onProgress(bytesWritten);
+      if (pendingBytes >= FLUSH_BYTES) {
+        await flush();
+      }
+      if (typeof onProgress === 'function' && (bytesWritten - lastProgressAt >= 2 * 1024 * 1024)) {
+        lastProgressAt = bytesWritten;
+        onProgress(bytesWritten);
+      }
     }
+    await flush();
+    if (typeof onProgress === 'function') onProgress(bytesWritten);
     await writable.close();
   } catch (err) {
     await writable.abort?.();
@@ -694,7 +753,23 @@ export async function openCachedBundleZip(backend, family = null) {
   let memKey = null;
   let raw = null;
 
-  if (typeof caches !== 'undefined') {
+  if (!raw && memoryBundleBytes.size > 0) {
+    const slotKey = family ? bundleSlotKey(backend, family) : null;
+    const prefix = backend === 'gcc' ? 'gcc-' : 'clang-';
+    for (const [k, entry] of memoryBundleBytes) {
+      if ((slotKey && k === slotKey) || (!slotKey && k.startsWith(prefix))) {
+        sha256 = entry.meta.sha256 || '';
+        version = entry.meta.version || '';
+        targetUrl = bundleCacheUrl(entry.meta.slot, version);
+        memKey = `${targetUrl}#${sha256}`;
+        if (openedBundles.has(memKey)) return openedBundles.get(memKey);
+        raw = entry.bytes;
+        break;
+      }
+    }
+  }
+
+  if (!raw && typeof caches !== 'undefined') {
     try {
       const cache = await caches.open(BUNDLE_CACHE_NAME);
       const slotPrefix = family
