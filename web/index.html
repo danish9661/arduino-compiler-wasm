@@ -260,7 +260,7 @@
   details.side-details > summary:hover { color: var(--text); }
   details.side-details > summary::before { content: "▸"; font-size: 10px; transition: transform .12s ease; }
   details.side-details[open] > summary::before { transform: rotate(90deg); }
-  .mode-switch { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; background: var(--bg-deep); padding: 3px; border: 1px solid var(--border); border-radius: 5px; margin-bottom: 6px; }
+  .mode-switch { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; background: var(--bg-deep); padding: 3px; border: 1px solid var(--border); border-radius: 5px; margin-bottom: 6px; }
   .mode-btn { background: transparent; border: 0; border-radius: 3px; padding: 4px 2px; font-size: 10px; color: var(--muted); cursor: pointer; white-space: nowrap; }
   .mode-btn:hover { color: var(--text); background: #262a33; }
   .mode-btn[aria-checked="true"] { background: var(--teal); color: #fff; font-weight: 600; }
@@ -549,6 +549,7 @@
             <button type="button" class="mode-btn" role="radio" aria-checked="true" data-mode="arduino">Arduino</button>
             <button type="button" class="mode-btn" role="radio" aria-checked="false" data-mode="pico-sdk">pico-sdk</button>
             <button type="button" class="mode-btn" role="radio" aria-checked="false" data-mode="esp-idf">esp-idf</button>
+            <button type="button" class="mode-btn" role="radio" aria-checked="false" data-mode="zephyr">Zephyr</button>
             <button type="button" class="mode-btn" role="radio" aria-checked="false" data-mode="platformio">PIO</button>
           </div>
           <p class="mode-hint" id="mode-hint">Arduino sketch mode (setup / loop) · all 70 boards</p>

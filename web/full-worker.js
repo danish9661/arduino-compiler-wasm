@@ -4,6 +4,7 @@ import { LayeredVfs } from './vfs.js';
 import { parseDiagnostics } from './diagnostics.js';
 import { checkAvrAssemblyTabs } from './asm-check.js';
 import { filterCompileTokens } from './option-tokens.js';
+import { mountZephyrCompatHeaders, usesZephyrHeaders, ZEPHYR_COMPAT_ROOT } from './zephyr-compat.js';
 
 const SHT_NOBITS = 8;
 const SHF_ALLOC = 2;
@@ -147,7 +148,9 @@ function cacheObject(key, entry) {
 
 function tabIncludeFlags(cfg) {
   const dirs = new Set();
+  let wantsZephyr = false;
   for (const t of cfg.tabs ?? []) {
+    if (usesZephyrHeaders(t.source)) wantsZephyr = true;
     if (!/\.h$/i.test(t.name)) continue;
     dirs.add('/build');
     const parts = String(t.name).split('/');
@@ -155,6 +158,7 @@ function tabIncludeFlags(cfg) {
       dirs.add('/build/' + parts.slice(0, i).join('/'));
     }
   }
+  if (wantsZephyr) dirs.add(ZEPHYR_COMPAT_ROOT);
   return [...dirs].map((d) => `-I${d}`);
 }
 
@@ -1124,6 +1128,9 @@ export function makeFullBuilder(ctx) {
         state.files.set(SRC, ctx.enc.encode(String(source)));
         for (const tab of cfg.tabs ?? []) {
           if (/\.h$/i.test(tab.name)) state.files.set(`/build/${tab.name}`, ctx.enc.encode(String(tab.source ?? '')));
+        }
+        if (usesZephyrHeaders(source) || (cfg.tabs ?? []).some((t) => usesZephyrHeaders(t.source))) {
+          mountZephyrCompatHeaders(state.files, ctx.enc);
         }
         // Provide minimal default config shims only when user selects config-heavy
         // libraries (e.g. lvgl) and has not supplied their own header tab.

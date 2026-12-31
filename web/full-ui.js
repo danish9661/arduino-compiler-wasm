@@ -25,6 +25,8 @@ import { buildLittleFsImage } from './littlefs-writer.js';
 import { analyzeElfSizes, parseDebugLine, decodeBacktrace, parseElfSymbols, decodeBacktraceSymbols } from './elf-analysis.js';
 import { preprocess, PREPROCESS_GAPS } from './preprocess.js';
 import { resolvePlatformioProject } from './platformio.js';
+import { fetchPioLibrary } from './pio-registry.js';
+import { runPioExtraScripts } from './pio-extra-scripts.js';
 import { compileOptionTokens, filterCompileTokens } from './option-tokens.js';
 import { flashResultViaWebSerial } from './flasher.js';
 import { postBuild, onResult, schedulePrewarm } from './app.js';
@@ -1025,7 +1027,7 @@ $('pio-import')?.addEventListener('click', async () => {
         const rel = prefix && k.startsWith(prefix) ? k.slice(prefix.length) : k;
         if (rel === 'platformio.ini') continue;
         if (/^data\//i.test(rel)) projFiles.push({ name: rel, bytes });
-        else if (/\.(ino|cpp|c|h|S|s)$/.test(rel)) projFiles.push({ name: rel, source: dec.decode(bytes) });
+        else if (/\.(ino|cpp|c|h|S|s|csv|py|conf|overlay)$/i.test(rel)) projFiles.push({ name: rel, source: dec.decode(bytes) });
       }
     } else {
       iniText = await file.text();
@@ -1033,9 +1035,45 @@ $('pio-import')?.addEventListener('click', async () => {
     const proj = resolvePlatformioProject({ iniText, files: projFiles });
     pioOptionTokens = proj.optionTokens ?? [];
     pioFramework = proj.framework ?? null;
+    if (proj.extraScripts?.length) {
+      const pyScripts = proj.extraScripts
+        .map((name) => {
+          const hit = projFiles.find((f) => f.name === name || f.name.endsWith(`/${name}`));
+          return hit?.source ? { name: hit.name, source: hit.source } : null;
+        })
+        .filter(Boolean);
+      if (pyScripts.length) {
+        setStatus(`Running ${pyScripts.length} PlatformIO extra_script(s) via Pyodide…`, 'busy');
+        try {
+          const pyRes = await runPioExtraScripts({
+            scripts: pyScripts,
+            context: { env: proj.env, board: proj.fqbn, framework: proj.rawFramework },
+          });
+          pioOptionTokens = [...pioOptionTokens, ...pyRes.optionTokens];
+          if (pyRes.optionTokens.length) proj.warnings.push(`extra_scripts emitted: ${pyRes.optionTokens.join(' ')}`);
+          if (pyRes.warnings.length) proj.warnings.push(...pyRes.warnings);
+        } catch (err) {
+          proj.warnings.push(`Pyodide extra_scripts failed: ${err?.message || String(err)}`);
+        }
+      }
+    }
     if ($('fqbn') && boards.some((b) => b.fqbn === proj.fqbn)) {
       $('fqbn').value = proj.fqbn;
       await selectFqbn(proj.fqbn);
+    }
+    if (proj.boardOptions && typeof proj.boardOptions === 'object') {
+      const applied = [];
+      for (const [k, v] of Object.entries(proj.boardOptions)) {
+        const sel = document.querySelector(`[data-menu-key="${k}"], #opt-${k}, select[name="${k}"]`);
+        if (!sel) continue;
+        const opt = [...sel.options].find((o) => o.value === v || o.value.toLowerCase() === String(v).toLowerCase() || o.textContent.toLowerCase().includes(String(v).toLowerCase()));
+        if (opt) {
+          sel.value = opt.value;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+          applied.push(`${k}=${opt.value}`);
+        }
+      }
+      if (applied.length) proj.warnings.push(`applied board options: ${applied.join(', ')}`);
     }
     if (proj.tabs.length) {
       tabs = proj.tabs;
@@ -1053,7 +1091,30 @@ $('pio-import')?.addEventListener('click', async () => {
         else unmatched.push(name);
       }
       renderLibraries();
-      if (unmatched.length) proj.warnings.push(`libraries not in this board's catalog (ignored): ${unmatched.join(', ')}`);
+      if (unmatched.length) {
+        const fetched = [];
+        const stillMissing = [];
+        for (const name of unmatched) {
+          const spec = (proj.libSpecs ?? []).find((s) => s.toLowerCase().includes(name.toLowerCase())) || name;
+          try {
+            setStatus(`Fetching ${spec} from PlatformIO Registry…`, 'busy');
+            const lib = await fetchPioLibrary(spec);
+            const srcFiles = lib.files.filter((f) => /\.(h|hpp|c|cpp)$/i.test(f.name));
+            for (const sf of srcFiles.slice(0, 64)) {
+              tabs.push({ name: `lib/${lib.name}/${sf.name}`, source: dec.decode(sf.bytes) });
+            }
+            fetched.push(`${lib.name}@${lib.version}`);
+          } catch {
+            stillMissing.push(name);
+          }
+        }
+        if (fetched.length) {
+          renderTabs();
+          window.__ideSyncExplorer?.();
+          proj.warnings.push(`fetched from PlatformIO Registry: ${fetched.join(', ')}`);
+        }
+        if (stillMissing.length) proj.warnings.push(`libraries not found: ${stillMissing.join(', ')}`);
+      }
     }
     if (proj.filesystem?.dataFiles?.length) {
       dataFiles = proj.filesystem.dataFiles;
@@ -1067,6 +1128,32 @@ $('pio-import')?.addEventListener('click', async () => {
     showNamed({ code: e.code ?? 'E_PIO_IMPORT', message: e.message });
   }
 });
+
+window.__ideApplyProjectMode = async (mode, cfg) => {
+  pioFramework = cfg.framework ?? null;
+  if (cfg.preferredFqbnPrefix && board?.fqbn && !board.fqbn.startsWith(cfg.preferredFqbnPrefix)) {
+    const match = boards.find((b) => b.fqbn.startsWith(cfg.preferredFqbnPrefix));
+    if (match && $('fqbn')) {
+      $('fqbn').value = match.fqbn;
+      await selectFqbn(match.fqbn);
+    }
+  }
+  const tabName = cfg.tabLabel || 'main.ino';
+  if (tabs.length) {
+    tabs[0] = { ...tabs[0], name: tabName, source: cfg.code };
+  } else {
+    tabs = [{ name: tabName, source: cfg.code }];
+  }
+  activeTab = tabName;
+  if ($('source')) {
+    $('source').value = cfg.code;
+    $('source').dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  renderTabs();
+  await store.putState(`tabs:${board?.fqbn ?? 'default'}`, { tabs, activeTab });
+  window.__ideSyncExplorer?.();
+  setStatus(`Switched project mode → ${mode}${cfg.framework ? ` (${cfg.framework})` : ''}`, 'ok');
+};
 
 function jumpToDiagnostic(d) {
   if (!d) return;

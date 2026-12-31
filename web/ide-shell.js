@@ -364,18 +364,31 @@ function initModeSwitch() {
   const TEMPLATES = {
     arduino: {
       tabLabel: 'main.ino',
+      framework: null,
+      preferredFqbnPrefix: null,
       hint: 'Arduino sketch mode (setup / loop) · all 70 boards',
       code: `// The setup function runs once when you press reset or power the board\nvoid setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\n// The loop function runs over and over again forever\nvoid loop() {\n  digitalWrite(LED_BUILTIN, HIGH);\n  delay(1000);\n  digitalWrite(LED_BUILTIN, LOW);\n  delay(1000);\n}\n`,
     },
     'pico-sdk': {
       tabLabel: 'main.c',
-      hint: 'Bare-metal pico-sdk mode (main + stdio_init_all) · select an RP2040/RP2350 board',
+      framework: 'sdk',
+      preferredFqbnPrefix: 'rp2040:',
+      hint: 'Bare-metal pico-sdk mode (main + stdio_init_all) · selects an RP2040/RP2350 board',
       code: `#include "pico/stdlib.h"\n\nint main() {\n  stdio_init_all();\n  const uint LED_PIN = 25;\n  gpio_init(LED_PIN);\n  gpio_set_dir(LED_PIN, GPIO_OUT);\n  while (true) {\n    gpio_put(LED_PIN, 1);\n    sleep_ms(500);\n    gpio_put(LED_PIN, 0);\n    sleep_ms(500);\n  }\n}\n`,
     },
     'esp-idf': {
       tabLabel: 'main.c',
-      hint: 'Bare-metal ESP-IDF mode (app_main) · select an ESP32 board',
+      framework: 'sdk',
+      preferredFqbnPrefix: 'esp32:',
+      hint: 'Bare-metal ESP-IDF mode (app_main) · selects an ESP32 board',
       code: `#include <stdio.h>\n#include "freertos/FreeRTOS.h"\n#include "freertos/task.h"\n\nextern "C" void app_main(void) {\n  int count = 0;\n  while (1) {\n    printf("hello esp-idf %d\\n", count++);\n    vTaskDelay(pdMS_TO_TICKS(1000));\n  }\n}\n`,
+    },
+    zephyr: {
+      tabLabel: 'main.c',
+      framework: 'sdk',
+      preferredFqbnPrefix: null,
+      hint: 'Zephyr API compat mode (k_msleep/printk/gpio shim — no west/Kconfig/devicetree)',
+      code: `#include <zephyr/kernel.h>\n#include <zephyr/sys/printk.h>\n\nint main(void) {\n  int count = 0;\n  while (1) {\n    printk("hello zephyr compat %d\\n", count++);\n    k_msleep(500);\n  }\n  return 0;\n}\n`,
     },
     platformio: {
       tabLabel: null,
@@ -397,13 +410,17 @@ function initModeSwitch() {
         document.getElementById('pio-drop')?.classList.add('dragover');
         setTimeout(() => document.getElementById('pio-drop')?.classList.remove('dragover'), 900);
       } else if (src && cfg.code) {
-        src.value = cfg.code;
-        src.dispatchEvent(new Event('input', { bubbles: true }));
-        if (cfg.tabLabel) {
-          const firstTab = document.querySelector('#tab-bar .tab-btn');
-          if (firstTab) firstTab.textContent = cfg.tabLabel;
+        if (typeof window.__ideApplyProjectMode === 'function') {
+          window.__ideApplyProjectMode(mode, cfg);
+        } else {
+          src.value = cfg.code;
+          src.dispatchEvent(new Event('input', { bubbles: true }));
+          if (cfg.tabLabel) {
+            const firstTab = document.querySelector('#tab-bar .tab-btn');
+            if (firstTab) firstTab.textContent = cfg.tabLabel;
+          }
+          window.__ideSyncExplorer?.();
         }
-        window.__ideSyncExplorer?.();
       }
     });
   }

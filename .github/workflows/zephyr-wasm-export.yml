@@ -1,0 +1,140 @@
+# Build real Zephyr RTOS browser plans (`zephyr-<board>-plan.json` +
+# `zephyr-<board>-sysroot.tar.gz`) for rpi_pico, esp32c3_devkitm, and
+# nucleo_f411re so Chrome can compile real Zephyr C code against real
+# libzephyr.a / libkernel.a / HAL archives, autoconf.h, and devicetree headers.
+name: zephyr-wasm-export
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  ZEPHYR_SDK_VERSION: '0.17.0'
+  ZEPHYR_BRANCH: 'v4.0.0'
+
+jobs:
+  export-zephyr:
+    name: Export Zephyr plan (${{ matrix.board }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - board: rpi_pico
+            fqbn: rp2040:rp2040:rpipico
+            prefix: arm-zephyr-eabi
+            hal_modules: hal_rpi_pico cmsis picolibc
+          - board: esp32c3_devkitm
+            fqbn: esp32:esp32:esp32c3
+            prefix: riscv32-zephyr-elf
+            hal_modules: hal_espressif picolibc
+          - board: nucleo_f411re
+            fqbn: STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F411RE
+            prefix: arm-zephyr-eabi
+            hal_modules: hal_stm32 cmsis picolibc
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Zephyr host dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            git cmake ninja-build gperf ccache dfu-util device-tree-compiler wget \
+            python3-dev python3-pip python3-setuptools python3-tk python3-wheel xz-utils \
+            file make gcc gcc-multilib g++-multilib libsdl2-dev libmagic1
+          pip3 install --user west pyelftools
+
+      - name: Fetch Zephyr workspace (${{ env.ZEPHYR_BRANCH }})
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          west init -m https://github.com/zephyrproject-rtos/zephyr --mr "${ZEPHYR_BRANCH}" zephyrproject
+          cd zephyrproject
+          west update --narrow -o=--depth=1 ${{ matrix.hal_modules }} || west update --narrow -o=--depth=1
+          west zephyr-export
+          pip3 install --user -r zephyr/scripts/requirements-base.txt
+
+      - name: Install minimal Zephyr SDK (${{ matrix.prefix }})
+        run: |
+          SDK_DIR="$HOME/zephyr-sdk-${ZEPHYR_SDK_VERSION}"
+          wget -q "https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v${ZEPHYR_SDK_VERSION}/zephyr-sdk-${ZEPHYR_SDK_VERSION}_linux-x86_64_minimal.tar.xz" -O /tmp/zephyr-sdk.tar.xz
+          tar -xf /tmp/zephyr-sdk.tar.xz -C "$HOME"
+          rm /tmp/zephyr-sdk.tar.xz
+          "${SDK_DIR}/setup.sh" -t "${{ matrix.prefix }}" -c
+
+      - name: Create reference Zephyr app
+        run: |
+          mkdir -p zephyr-app/src
+          cat > zephyr-app/CMakeLists.txt <<'EOF'
+          cmake_minimum_required(VERSION 3.20.0)
+          find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+          project(zephyr_wasm_ref)
+          target_sources(app PRIVATE src/main.c)
+          EOF
+          cat > zephyr-app/prj.conf <<'EOF'
+          # Kitchen-sink peripheral profile: precompile common drivers into
+          # libzephyr.a so toggling prj.conf options in Chrome works without a
+          # CI rebuild (ld.wasm --gc-sections strips unused drivers).
+          CONFIG_GPIO=y
+          CONFIG_SERIAL=y
+          CONFIG_CONSOLE=y
+          CONFIG_PRINTK=y
+          CONFIG_LOG=y
+          CONFIG_I2C=y
+          CONFIG_SPI=y
+          CONFIG_PWM=y
+          CONFIG_ADC=y
+          CONFIG_WATCHDOG=y
+          CONFIG_RING_BUFFER=y
+          CONFIG_CRC=y
+          CONFIG_DYNAMIC_THREAD=y
+          CONFIG_THREAD_NAME=y
+          EOF
+          cat > zephyr-app/src/main.c <<'EOF'
+          #include <zephyr/kernel.h>
+          #include <zephyr/sys/printk.h>
+
+          int main(void) {
+            int count = 0;
+            while (1) {
+              printk("hello zephyr %d\n", count++);
+              k_msleep(500);
+            }
+            return 0;
+          }
+          EOF
+
+      - name: Build reference Zephyr firmware (${{ matrix.board }})
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          export ZEPHYR_BASE="$PWD/zephyrproject/zephyr"
+          export ZEPHYR_SDK_INSTALL_DIR="$HOME/zephyr-sdk-${ZEPHYR_SDK_VERSION}"
+          west build -p always -b "${{ matrix.board }}" zephyr-app -d build -- \
+            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+
+      - name: Export portable Zephyr browser plan + sysroot
+        run: |
+          node scripts/export-zephyr-plan.mjs \
+            --build-dir build \
+            --zephyr-base zephyrproject/zephyr \
+            --board "${{ matrix.board }}" \
+            --fqbn "${{ matrix.fqbn }}" \
+            --prefix "${{ matrix.prefix }}" \
+            --out-dir "out/zephyr-${{ matrix.board }}"
+
+      - name: Upload Zephyr plan artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zephyr-plan-${{ matrix.board }}
+          path: out/zephyr-${{ matrix.board }}/*
+          retention-days: 30

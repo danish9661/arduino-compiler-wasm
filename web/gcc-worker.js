@@ -15,6 +15,8 @@ import { normalizeBackendResult } from './backends/interface.js';
 import { parseELF, uf2Image } from './elf-package.js';
 import { makeEspImage, mergeEspImage } from './esp32-image.js';
 import { buildLittleFsImage } from './littlefs-writer.js';
+import { mountZephyrCompatHeaders, usesZephyrHeaders, ZEPHYR_COMPAT_ROOT } from './zephyr-compat.js';
+import { applyZephyrUserConfigs } from './zephyr-config.js';
 
 function isBareMetalSource(src) {
   return /\b(?:int|void)\s+(?:main|app_main)\s*\(/.test(src)
@@ -72,8 +74,34 @@ self.addEventListener('message', async (ev) => {
         expectedSha256: plan.sysroot?.sha256 || null,
       });
       rawSysroot = null; // Free compressed archive buffer before MEMFS compilation.
+      let effectivePlan = plan;
+      if (plan.schema === 'zephyr-wasm-plan-v1') {
+        const prjConfTab = (tabs ?? []).find((t) => /(^|\/)prj\.conf$/i.test(t.name || ''));
+        const overlayTab = (tabs ?? []).find((t) => /\.overlay$/i.test(t.name || ''));
+        if (prjConfTab || overlayTab) {
+          const zRes = applyZephyrUserConfigs(sysrootFiles, {
+            prjConf: prjConfTab?.source || '',
+            overlay: overlayTab?.source || '',
+          }, enc);
+          if (zRes.overlayHeaderPath) {
+            effectivePlan = {
+              ...plan,
+              cc1Argv: Array.isArray(plan.cc1Argv)
+                ? [...plan.cc1Argv, '-include', zRes.overlayHeaderPath]
+                : plan.cc1Argv,
+            };
+          }
+        }
+      } else if (usesZephyrHeaders(combinedSource)) {
+        mountZephyrCompatHeaders(sysrootFiles, enc);
+        const extraInc = [`-I${ZEPHYR_COMPAT_ROOT}`];
+        effectivePlan = {
+          ...plan,
+          cc1Argv: Array.isArray(plan.cc1Argv) ? [...plan.cc1Argv, ...extraInc] : plan.cc1Argv,
+        };
+      }
       const built = await buildNonAvrGccSketch(
-        tc, plan, sysrootFiles, combinedSource,
+        tc, effectivePlan, sysrootFiles, combinedSource,
         (step, text, pct) => progress(id, step, text, pct),
       );
       sysrootFiles.clear(); // Free unpacked sysroot buffers immediately after linking.
