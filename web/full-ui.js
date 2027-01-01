@@ -280,9 +280,9 @@ function renderTabs() {
   add.addEventListener('click', async () => {
     const cur = tabs.find((t) => t.name === activeTab);
     if (cur) cur.source = $('source').value;
-    const name = window.prompt('New tab name (.ino/.cpp/.c/.h):', `helper${tabs.length}.cpp`);
+    const name = window.prompt('New tab name (.ino/.cpp/.c/.h/.conf/.overlay):', `helper${tabs.length}.cpp`);
     if (!name) return;
-    if (!/^[A-Za-z0-9_-]+\.(ino|cpp|c|h)$/i.test(name)
+    if (!/^[A-Za-z0-9_-]+\.(ino|cpp|c|h|conf|overlay)$/i.test(name)
       || tabs.some((t) => t.name.toLowerCase() === name.toLowerCase())) {
       window.alert('Invalid or duplicate tab name');
       return;

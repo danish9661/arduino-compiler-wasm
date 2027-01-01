@@ -259,7 +259,9 @@ async function runAvr8jsBytes(fqbn, hexBytes, expectNeedle) {
 async function runEmulatorOnArtifact({ family, fqbn, artifactBytes, artifactExt, expectNeedle, emuDir }) {
   if (!artifactBytes || !artifactBytes.length) return { status: 'NO_ARTIFACT', note: 'no binary emitted' };
   if (family === 'avr') {
-    if (artifactExt === 'hex' || artifactExt === 'ihex') {
+    const isHex = /hex/i.test(String(artifactExt || ''))
+      || (artifactBytes[0] === 0x3a /* ':' */);
+    if (isHex) {
       return runAvr8jsBytes(fqbn, artifactBytes, expectNeedle);
     }
     return { status: 'EMU_UNSUPPORTED_FORMAT', note: `avr8js requires Intel HEX, got .${artifactExt}` };
@@ -410,7 +412,7 @@ async function setBrowserTabs(page, files) {
 async function runBrowserBuild(page, { fqbn, backend, files, libName, zipPath, timeoutMs }) {
   const t0 = Date.now();
   await page.selectOption('#fqbn', fqbn);
-  await page.waitForFunction((want) => window.__fullSelectedFqbn === want, fqbn, { timeout: 30_000 });
+  await page.waitForFunction((want) => window.__fullSelectedFqbn === want, fqbn, { timeout: 90_000 });
 
   const wantGcc = backend === 'gcc';
   await page.$eval('#compiler-backend-toggle', (el, want) => {
@@ -472,25 +474,51 @@ async function runBrowserBuild(page, { fqbn, backend, files, libName, zipPath, t
     await page.waitForFunction((prev) => (window.__zipResolveCount || 0) > prev, prevResolve, { timeout: 30_000 });
   }
 
-  // Select catalog library checkbox if requested.
-  let checkedLib = false;
+  // Select catalog library checkbox (plus known transitive dependencies) if requested.
+  const LIB_DEPS = {
+    'Adafruit SSD1306': ['Adafruit GFX Library', 'Adafruit BusIO'],
+    'Adafruit ILI9341': ['Adafruit GFX Library', 'Adafruit BusIO'],
+    'Adafruit ST7735 and ST7789 Library': ['Adafruit GFX Library', 'Adafruit BusIO'],
+    'Adafruit ADS1X15': ['Adafruit BusIO'],
+    'Adafruit APDS9960 Library': ['Adafruit BusIO'],
+    'Adafruit BME280 Library': ['Adafruit BusIO', 'Adafruit Unified Sensor'],
+    'Adafruit BMP280 Library': ['Adafruit BusIO', 'Adafruit Unified Sensor'],
+    'Adafruit BME680 Library': ['Adafruit BusIO', 'Adafruit Unified Sensor'],
+    'Adafruit SHT31 Library': ['Adafruit BusIO'],
+    'Adafruit MCP9808 Library': ['Adafruit BusIO'],
+    'Adafruit MPU6050': ['Adafruit BusIO', 'Adafruit Unified Sensor'],
+    'Adafruit LIS3DH': ['Adafruit BusIO', 'Adafruit Unified Sensor'],
+    'Adafruit TSL2591 Library': ['Adafruit BusIO', 'Adafruit Unified Sensor'],
+    'Adafruit BNO055': ['Adafruit BusIO', 'Adafruit Unified Sensor'],
+    'Adafruit VEML7700 Library': ['Adafruit BusIO'],
+    'Adafruit PWM Servo Driver Library': ['Adafruit BusIO'],
+    'Adafruit PN532 Library': ['Adafruit BusIO'],
+    'Adafruit VS1053 Library': ['Adafruit BusIO'],
+    'DallasTemperature': ['OneWire'],
+    'DHT sensor library': ['Adafruit Unified Sensor'],
+    'RTClib': ['Adafruit BusIO'],
+  };
+  let checkedLibs = [];
   if (libName) {
-    checkedLib = await page.evaluate((name) => {
+    const toCheck = [...new Set([libName, ...(LIB_DEPS[libName] || [])])];
+    checkedLibs = await page.evaluate((names) => {
       const rows = [...document.querySelectorAll('#lib-list label.lib-row')];
-      const hit = rows.find((r) => {
-        const nm = r.querySelector('.nm')?.textContent || '';
-        const stripped = nm.replace(/^\d+\.\s*/, '').split('@')[0].trim();
-        return stripped.toLowerCase() === name.toLowerCase();
-      });
-      if (!hit) return false;
-      const box = hit.querySelector('input[type="checkbox"]');
-      if (!box || box.disabled) return false;
-      if (!box.checked) {
-        box.checked = true;
-        box.dispatchEvent(new Event('change', { bubbles: true }));
+      const toggled = [];
+      for (const name of names) {
+        const hit = rows.find((r) => {
+          const nm = r.querySelector('.nm')?.textContent || '';
+          const stripped = nm.replace(/^\d+\.\s*/, '').split('@')[0].trim();
+          return stripped.toLowerCase() === name.toLowerCase();
+        });
+        const box = hit?.querySelector('input[type="checkbox"]');
+        if (box && !box.disabled && !box.checked) {
+          box.checked = true;
+          box.dispatchEvent(new Event('change', { bubbles: true }));
+          toggled.push(name);
+        }
       }
-      return true;
-    }, libName);
+      return toggled;
+    }, toCheck);
   }
 
   const prevCount = await page.evaluate(() => window.__fullBuildCount || 0);
@@ -509,38 +537,52 @@ async function runBrowserBuild(page, { fqbn, backend, files, libName, zipPath, t
       error: bundleErr ? `bundle: ${bundleErr}` : `timeout after ${timeoutMs}ms: ${err.message}`,
     };
   } finally {
-    if (checkedLib && libName) {
-      await page.evaluate((name) => {
+    if (checkedLibs.length > 0) {
+      await page.evaluate((names) => {
         const rows = [...document.querySelectorAll('#lib-list label.lib-row')];
-        const hit = rows.find((r) => {
-          const nm = r.querySelector('.nm')?.textContent || '';
-          const stripped = nm.replace(/^\d+\.\s*/, '').split('@')[0].trim();
-          return stripped.toLowerCase() === name.toLowerCase();
-        });
-        const box = hit?.querySelector('input[type="checkbox"]');
-        if (box && box.checked) {
-          box.checked = false;
-          box.dispatchEvent(new Event('change', { bubbles: true }));
+        for (const name of names) {
+          const hit = rows.find((r) => {
+            const nm = r.querySelector('.nm')?.textContent || '';
+            const stripped = nm.replace(/^\d+\.\s*/, '').split('@')[0].trim();
+            return stripped.toLowerCase() === name.toLowerCase();
+          });
+          const box = hit?.querySelector('input[type="checkbox"]');
+          if (box && box.checked) {
+            box.checked = false;
+            box.dispatchEvent(new Event('change', { bubbles: true }));
+          }
         }
-      }, libName).catch(() => {});
+      }, checkedLibs).catch(() => {});
     }
   }
 
   const res = await page.evaluate(() => {
     const r = window.__fullLastResult;
     if (!r) return { ok: false, error: 'null result' };
-    if (!r.ok) return { ok: false, error: r.error?.message || r.error?.stderr || 'build failed' };
+    if (!r.ok) {
+      const stderr = String(r.error?.stderr || '');
+      const line = stderr.split(/\r?\n/).find((l) => /fatal error:|error:/i.test(l) || l.trim());
+      return { ok: false, error: (line || r.error?.message || 'build failed').slice(0, 220) };
+    }
     const art = r.artifact || {};
-    const raw = art.bytes instanceof ArrayBuffer
-      ? Array.from(new Uint8Array(art.bytes))
-      : ArrayBuffer.isView(art.bytes)
-        ? Array.from(new Uint8Array(art.bytes.buffer, art.bytes.byteOffset, art.bytes.byteLength))
+    const outputs = Array.isArray(r.outputs) ? r.outputs : [];
+    const pickHex = outputs.find((o) => /\.hex$/i.test(o.name || ''))
+      || outputs.find((o) => /\.merged\.bin$/i.test(o.name || ''))
+      || outputs.find((o) => /\.uf2$/i.test(o.name || ''))
+      || null;
+    const src = pickHex && pickHex.bytes ? pickHex : art;
+    const raw = src.bytes instanceof ArrayBuffer
+      ? Array.from(new Uint8Array(src.bytes))
+      : ArrayBuffer.isView(src.bytes)
+        ? Array.from(new Uint8Array(src.bytes.buffer, src.bytes.byteOffset, src.bytes.byteLength))
         : null;
+    const nameExt = String(src.name || art.name || '').split('.').pop() || '';
+    const ext = /hex/i.test(nameExt) ? 'hex' : (nameExt || art.format || 'bin');
     return {
       ok: true,
-      size: art.size || 0,
+      size: art.size || src.size || 0,
       sha256: art.sha256 || '',
-      ext: art.format || (art.name || '').split('.').pop() || 'bin',
+      ext,
       bytes: raw,
       catalogLibReport: r.catalogLibReport || [],
     };

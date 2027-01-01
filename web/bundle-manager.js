@@ -271,9 +271,19 @@ function zipUrlForSource(source, entry) {
     : `${source.base}/${encodeURIComponent(`v${entry.version}`)}/${encodeURIComponent(entry.filename)}`;
 }
 
+const manifestCache = new Map();
+const MANIFEST_TTL_MS = 5 * 60 * 1000;
+
 export async function fetchLatestManifest(opts = {}) {
   const tag = opts.tag || 'latest';
   const sources = resolveBundleSources(opts);
+  const cacheKey = `${tag}|${sources.map((s) => `${s.kind}:${s.base}`).join(',')}`;
+  if (!opts.forceRefresh) {
+    const cached = manifestCache.get(cacheKey);
+    if (cached && (Date.now() - cached.at) < MANIFEST_TTL_MS) {
+      return cached.value;
+    }
+  }
   let lastErr = null;
   let quotaErr = null;
 
@@ -299,7 +309,9 @@ export async function fetchLatestManifest(opts = {}) {
         lastErr = new Error(`SHA256SUMS.txt from ${url} was empty or missing arduino-compiler-wasm ZIP entries`);
         continue;
       }
-      return { ...parsed, tag, url, source };
+      const value = { ...parsed, tag, url, source };
+      manifestCache.set(cacheKey, { at: Date.now(), value });
+      return value;
     } catch (err) {
       lastErr = err;
     }
