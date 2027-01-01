@@ -191,7 +191,7 @@ self.addEventListener('message', async (ev) => {
   const msg = ev.data || {};
   if (msg.type !== 'build-gcc') return;
   const {
-    id, fqbn, source, baseUrl = null, archiveUrl = null, sha256: expectedSha = undefined,
+    id, fqbn, source, baseUrl = null, archiveUrl = null, archiveBytes = null, sha256: expectedSha = undefined,
     libraries = [], catalogLibs = [], preferredNames = [], flagsHash = 'default',
     toolchainKey = null, plan = null, sysrootBytes = null, sysrootUrl = null, sysrootGzip = true,
     tabs = [], dataFiles = [], esp32Blobs = null,
@@ -208,7 +208,9 @@ self.addEventListener('message', async (ev) => {
   if (!isAvrGccSupported(fqbn) && plan && toolchainKey && (sysrootBytes || sysrootUrl)) {
     try {
       progress(id, 'load', `Loading ${toolchainKey} GCC-WASM toolchain…`, 10);
-      const tcOpts = archiveUrl ? { archiveUrl } : {};
+      const tcOpts = {};
+      if (archiveUrl) tcOpts.archiveUrl = archiveUrl;
+      if (archiveBytes) tcOpts.archiveBytes = archiveBytes;
       const tc = await loadGccToolchainArchive(toolchainKey, tcOpts, (step, text, pct) => progress(id, step, text, pct));
       let rawSysroot = sysrootBytes ? new Uint8Array(sysrootBytes) : null;
       if (!rawSysroot && sysrootUrl) {

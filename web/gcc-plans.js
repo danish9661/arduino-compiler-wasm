@@ -85,18 +85,55 @@ export function resolveGccPlanConfig() {
   };
 }
 
+import { openCachedBundleZip } from './bundle-manager.js';
+
 /**
- * Resolve `{ toolchainKey, plan, sysrootUrl, sysrootGzip, archiveUrl }` for a
- * non-AVR FQBN, or return `null` when no exported plan exists for that board.
- * Throws if a plan spec exists and fetching its `plan.json` fails.
+ * Resolve `{ toolchainKey, plan, sysrootUrl|sysrootBytes, sysrootGzip, archiveUrl|archiveBytes }`
+ * for a non-AVR FQBN, or return `null` when no exported plan exists for that board.
+ * Checks an explicit `__gccPlanConfig.baseUrl` first, then falls back to the
+ * SHA-256-verified live Worker GCC bundle ZIP (`toolchain/gcc-plans/<planKey>/`).
  */
 export async function loadNonAvrGccPlan(fqbn, opts = {}) {
   const spec = lookupGccPlanSpec(fqbn);
   if (!spec) return null;
   const globalCfg = resolveGccPlanConfig();
   const baseUrl = (opts.baseUrl ?? globalCfg.baseUrl ?? globalCfg.proxyBase)?.replace(/\/+$/, '') || null;
+
   if (!baseUrl) {
-    // No plan server configured (e.g. local offline mode without __gccPlanConfig).
+    try {
+      const bundle = await openCachedBundleZip('gcc', spec.family);
+      if (bundle) {
+        const planBytes = bundle.getBytes(`toolchain/gcc-plans/${spec.planKey}/plan.json`);
+        if (planBytes) {
+          const plan = JSON.parse(new TextDecoder().decode(planBytes));
+          let sysrootFile = plan?.sysroot?.file || 'sysroot.tar.gz';
+          let sysrootBytes = bundle.getBytes(`toolchain/gcc-plans/${spec.planKey}/${sysrootFile}`);
+          if (!sysrootBytes && /\.tar$/i.test(sysrootFile)) {
+            const gzBytes = bundle.getBytes(`toolchain/gcc-plans/${spec.planKey}/${sysrootFile}.gz`);
+            if (gzBytes) {
+              sysrootFile = `${sysrootFile}.gz`;
+              sysrootBytes = gzBytes;
+            }
+          }
+          if (sysrootBytes) {
+            const archiveBytes = bundle.getBytes(`toolchain/gcc-wasm/${spec.tarball}`) || null;
+            return {
+              toolchainKey: spec.toolchainKey,
+              planKey: spec.planKey,
+              family: spec.family,
+              plan,
+              sysrootUrl: null,
+              sysrootBytes,
+              sysrootGzip: /\.gz$/i.test(sysrootFile),
+              archiveUrl: null,
+              archiveBytes,
+            };
+          }
+        }
+      }
+    } catch {
+      // Fall through and return null if bundle ZIP has no embedded plan.
+    }
     return null;
   }
 
@@ -123,7 +160,9 @@ export async function loadNonAvrGccPlan(fqbn, opts = {}) {
     family: spec.family,
     plan,
     sysrootUrl: `${planDirUrl}/${sysrootFile}`,
+    sysrootBytes: null,
     sysrootGzip,
     archiveUrl,
+    archiveBytes: null,
   };
 }

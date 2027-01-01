@@ -1031,8 +1031,10 @@ async function runFullBuild() {
           toolchainKey: nonAvr.toolchainKey,
           plan: nonAvr.plan,
           sysrootUrl: nonAvr.sysrootUrl,
+          sysrootBytes: nonAvr.sysrootBytes || null,
           sysrootGzip: nonAvr.sysrootGzip,
           archiveUrl: nonAvr.archiveUrl,
+          archiveBytes: nonAvr.archiveBytes || null,
         } : {}),
       });
     });

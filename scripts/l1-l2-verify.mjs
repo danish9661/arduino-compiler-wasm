@@ -627,6 +627,10 @@ async function runSdkMode(args, serverUrl) {
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await browser.newPage();
+    // Skip Chrome cache.put()/OPFS hangs on 0.9-1.6 GB ZIPs while keeping 100% live Worker streaming.
+    await page.addInitScript(() => {
+      window.__bundleConfig = { disableOpfs: true, disableCache: true };
+    });
     page.on('response', (res) => {
       if (res.url().startsWith(WORKER_ORIGIN)) {
         workerTelemetry.requests++;
@@ -735,6 +739,10 @@ async function main() {
       page = await browser.newPage();
       // ZERO shortcuts: NO window.__bundleConfig localBaseUrl override.
       // Every bundle/toolchain streams directly through WORKER_ORIGIN.
+      // Disable Cache API / OPFS only to avoid Chrome cache.put() hangs on 0.9-1.6 GB ZIPs.
+      await page.addInitScript(() => {
+        window.__bundleConfig = { disableOpfs: true, disableCache: true };
+      });
       page.on('response', (res) => {
         if (res.url().startsWith(WORKER_ORIGIN)) {
           workerTelemetry.requests++;

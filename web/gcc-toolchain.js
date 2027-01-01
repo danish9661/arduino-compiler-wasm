@@ -383,9 +383,12 @@ export async function loadGccToolchainArchive(key, opts = {}, onProgress = () =>
   const spec = GCC_WASM_TOOLCHAINS[key];
   if (!spec) throw new Error(`Unknown GCC-WASM toolchain key: ${key}`);
   const archiveUrl = opts.archiveUrl || spec.url;
-  if (_genericCache.has(archiveUrl)) return _genericCache.get(archiveUrl);
+  const cacheKey = opts.archiveBytes ? `bundle:${key}` : archiveUrl;
+  if (_genericCache.has(cacheKey)) return _genericCache.get(cacheKey);
 
-  const gzBytes = await fetchArchiveWithCache(archiveUrl, opts.sha256 ?? spec.sha256 ?? null, onProgress);
+  const gzBytes = opts.archiveBytes
+    ? (opts.archiveBytes instanceof Uint8Array ? opts.archiveBytes : new Uint8Array(opts.archiveBytes))
+    : await fetchArchiveWithCache(archiveUrl, opts.sha256 ?? spec.sha256 ?? null, onProgress);
   onProgress('unpack', `Unpacking ${key} GCC-WASM archive…`, 35);
   const tarBytes = await gunzip(gzBytes);
   const rawFiles = parseTar(tarBytes);
@@ -415,7 +418,7 @@ export async function loadGccToolchainArchive(key, opts = {}, onProgress = () =>
   }));
 
   const handle = { key, prefix: spec.prefix, tools, toolNames };
-  _genericCache.set(archiveUrl, handle);
+  _genericCache.set(cacheKey, handle);
   onProgress('ready', `${key} GCC-WASM ready`, 100);
   return handle;
 }
