@@ -387,10 +387,11 @@ function runArduinoCliBuild({ fqbn, sketchDir, files, libDir, s31Config, tmpRoot
       bytes,
     };
   } catch (err) {
-    const firstLine = String(err.stderr || err.stdout || err.message || '')
-      .split(/\r?\n/)
-      .find((l) => /error:|fatal error:/i.test(l) || l.trim()) || 'arduino-cli compile failed';
-    return { ok: false, durationMs: Date.now() - t0, error: firstLine.slice(0, 180) };
+    const lines = String(err.stderr || err.stdout || err.message || '').split(/\r?\n/);
+    const firstLine = lines.find((l) => /fatal error:|error:/i.test(l))
+      || lines.find((l) => l.trim())
+      || 'arduino-cli compile failed';
+    return { ok: false, durationMs: Date.now() - t0, error: firstLine.trim().slice(0, 180) };
   } finally {
     fs.rmSync(workDir, { recursive: true, force: true });
     fs.rmSync(outDir, { recursive: true, force: true });
@@ -563,9 +564,10 @@ async function runBrowserBuild(page, { fqbn, backend, files, libName, zipPath, t
     const r = window.__fullLastResult;
     if (!r) return { ok: false, error: 'null result' };
     if (!r.ok) {
-      const stderr = String(r.error?.stderr || '');
-      const line = stderr.split(/\r?\n/).find((l) => /fatal error:|error:/i.test(l) || l.trim());
-      return { ok: false, error: (line || r.error?.message || 'build failed').slice(0, 220) };
+      const lines = String(r.error?.stderr || '').split(/\r?\n/);
+      const line = lines.find((l) => /fatal error:|error:/i.test(l))
+        || lines.find((l) => l.trim());
+      return { ok: false, error: (line?.trim() || r.error?.message || 'build failed').slice(0, 220) };
     }
     const art = r.artifact || {};
     const outputs = Array.isArray(r.outputs) ? r.outputs : [];
