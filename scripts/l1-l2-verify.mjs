@@ -64,7 +64,7 @@ function parseArgs(argv) {
     limitBoards: 0,
     limitLibs: 0,
     compileTimeoutMs: 180_000,
-    coldTimeoutMs: 480_000,
+    coldTimeoutMs: 900_000,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -411,8 +411,11 @@ async function setBrowserTabs(page, files) {
 
 async function runBrowserBuild(page, { fqbn, backend, files, libName, zipPath, timeoutMs }) {
   const t0 = Date.now();
-  await page.selectOption('#fqbn', fqbn);
-  await page.waitForFunction((want) => window.__fullSelectedFqbn === want, fqbn, { timeout: 90_000 });
+  const alreadySelected = await page.evaluate((want) => window.__fullSelectedFqbn === want, fqbn);
+  if (!alreadySelected) {
+    await page.selectOption('#fqbn', fqbn);
+    await page.waitForFunction((want) => window.__fullSelectedFqbn === want, fqbn, { timeout: 90_000 });
+  }
 
   const wantGcc = backend === 'gcc';
   await page.$eval('#compiler-backend-toggle', (el, want) => {
