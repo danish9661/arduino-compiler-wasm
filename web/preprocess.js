@@ -13,7 +13,7 @@ export class PreprocessError extends Error {
   constructor(code, message) { super(message); this.name = 'PreprocessError'; this.code = code; }
 }
 
-const VALID = /\.(ino|cpp|c|h|S|s)$/;
+const VALID = /\.(ino|cpp|c|h|hpp|S|s|conf|overlay)$/;
 const CONTROL_KW = /^(?:if|else|for|while|switch|catch|do|return|sizeof|alignof|decltype|static_assert)\b/;
 
 export function isValidTabPath(name) {
@@ -286,7 +286,7 @@ export function preprocess(tabs, opts = {}) {
     if (sketchMain) inoTabs = [sketchMain];
   }
   if (!inoTabs.length) {
-    const headerNames = ordered.filter((t) => /\.h$/i.test(t.name)).map((t) => t.name);
+    const headerNames = ordered.filter((t) => /\.(h|hpp)$/i.test(t.name)).map((t) => t.name);
     return {
       framework: 'sdk',
       source: '',
@@ -303,7 +303,7 @@ export function preprocess(tabs, opts = {}) {
   if (hoistedDefines?.length) blocks.push(...hoistedDefines);
   if (protoLines.length) blocks.push(...protoLines);
 
-  const headerNames = ordered.filter((t) => /\.h$/i.test(t.name)).map((t) => t.name);
+  const headerNames = ordered.filter((t) => /\.(h|hpp)$/i.test(t.name)).map((t) => t.name);
   for (const tab of inoTabs) {
     blocks.push(`#line 1 "${tab.name}"`);
     let text = rewritten.get(tab.name) ?? String(tab.source ?? '');

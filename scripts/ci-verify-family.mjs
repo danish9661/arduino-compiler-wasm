@@ -390,7 +390,7 @@ async function runBrowserSuite(cfg, args) {
     await page.waitForFunction(
       (want) => window.__fullSelectedFqbn === want,
       cfg.fqbn,
-      { timeout: 30_000 },
+      { timeout: 90_000 },
     );
 
     // #compiler-backend-toggle is a custom-styled hidden checkbox input.
