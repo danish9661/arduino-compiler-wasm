@@ -501,6 +501,7 @@ async function runBrowserBuild(page, { fqbn, backend, files, libName, zipPath, t
     'DallasTemperature': ['OneWire'],
     'DHT sensor library': ['Adafruit Unified Sensor'],
     'RTClib': ['Adafruit BusIO'],
+    'WS2812FX': ['Adafruit NeoPixel'],
   };
   let checkedLibs = [];
   if (libName) {
@@ -534,11 +535,18 @@ async function runBrowserBuild(page, { fqbn, backend, files, libName, zipPath, t
       { timeout: timeoutMs },
     );
   } catch (err) {
-    const bundleErr = await page.evaluate(() => window.__bundleLastError || null);
+    const diag = await page.evaluate(() => ({
+      bundleErr: window.__bundleLastError || null,
+      status: document.querySelector('#status')?.textContent?.trim() || '',
+      named: document.querySelector('#named-error')?.textContent?.trim() || '',
+    })).catch(() => ({ bundleErr: null, status: '', named: '' }));
+    const detail = diag.bundleErr
+      ? `bundle: ${diag.bundleErr}`
+      : (diag.named || diag.status || err.message);
     return {
       ok: false,
       durationMs: Date.now() - t0,
-      error: bundleErr ? `bundle: ${bundleErr}` : `timeout after ${timeoutMs}ms: ${err.message}`,
+      error: `timeout after ${timeoutMs}ms: ${String(detail).slice(0, 180)}`,
     };
   } finally {
     if (checkedLibs.length > 0) {
