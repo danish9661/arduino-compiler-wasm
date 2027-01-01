@@ -494,7 +494,7 @@ async function runBrowserBuild(page, { fqbn, backend, files, libName, zipPath, t
   }
 
   const prevCount = await page.evaluate(() => window.__fullBuildCount || 0);
-  await page.$eval('#build', (el) => el.click());
+  await page.$eval('#build-firmware', (el) => el.click());
   try {
     await page.waitForFunction(
       (prev) => (window.__fullBuildCount || 0) > prev && window.__fullLastResult !== null,
@@ -808,6 +808,8 @@ async function main() {
 }
 
 main().catch((err) => {
+  const msg = String(err?.stack || err?.message || err).replace(/\r?\n/g, ' | ').slice(0, 500);
+  if (process.env.GITHUB_ACTIONS) console.log(`::error::l1-l2-verify fatal: ${msg}`);
   console.error(err);
   process.exit(1);
 });
