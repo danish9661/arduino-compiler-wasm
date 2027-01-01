@@ -684,7 +684,8 @@ async function buildConfig() {
     const repoPath = e.repoPath ?? e.pack?.repoPath ?? e.pack?.path;
     const sha256 = e.sha256 ?? e.pack?.sha256;
     return {
-      name: e.name, key: `${e.name}@${e.version}@${board.slug}`,
+      name: e.name, version: e.version ?? null, builtin: Boolean(e.builtin),
+      key: `${e.name}@${e.version}@${board.slug}`,
       url: assetUrl(`/packs/main/${relRepoPath(repoPath).split('/').map(encodeURIComponent).join('/')}`),
       bytes: e.bytes ?? e.pack?.bytes, sha256, flagsHash: e.flagsHash ?? e.pack?.flagsHash,
     };
@@ -1007,6 +1008,14 @@ async function runFullBuild() {
       const gccPreferred = libraryRows
         .filter((r) => r.builtin || selectedLibs.has(libKey(r)))
         .map((r) => r.name);
+      const gccCatalogLibs = (cfg.libs ?? []).map((l) => ({
+        name: l.name,
+        version: l.version || null,
+        builtin: Boolean(l.builtin),
+        url: l.url,
+        sha256: l.sha256 || null,
+        family: resolveBundleFamily(cfg.family, cfg.fqbn),
+      }));
       gccWorker.postMessage({
         type: 'build-gcc',
         id,
@@ -1014,6 +1023,7 @@ async function runFullBuild() {
         source,
         tabs: JSON.parse(JSON.stringify(tabs ?? [])),
         libraries: gccLibraries,
+        catalogLibs: gccCatalogLibs,
         preferredNames: gccPreferred,
         dataFiles: Array.isArray(dataFiles) ? dataFiles : [],
         baseUrl: window.__fullGccAvrLocal ? '/toolchain/gcc-avr' : null,

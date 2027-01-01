@@ -17,6 +17,80 @@ import { makeEspImage, mergeEspImage } from './esp32-image.js';
 import { buildLittleFsImage } from './littlefs-writer.js';
 import { mountZephyrCompatHeaders, usesZephyrHeaders, ZEPHYR_COMPAT_ROOT } from './zephyr-compat.js';
 import { applyZephyrUserConfigs } from './zephyr-config.js';
+import { decodePackBytes, parsePackTar } from './toolchain.js';
+import { matchCachedBundleResponse } from './bundle-manager.js';
+
+const catalogLibCache = new Map();
+
+async function fetchCatalogPackResponse(lib) {
+  try {
+    const hitGcc = await matchCachedBundleResponse(lib.url, 'gcc', lib.family || null);
+    if (hitGcc) return hitGcc;
+  } catch {}
+  try {
+    const hitClang = await matchCachedBundleResponse(lib.url, 'clang', lib.family || null);
+    if (hitClang) return hitClang;
+  } catch {}
+  return fetch(lib.url);
+}
+
+/**
+ * Fetch, verify, decode, and extract source/header files for non-builtin
+ * catalog library packs so GCC-WASM genuinely compiles user-selected catalog
+ * libraries alongside uploaded ZIP libraries.
+ */
+async function loadCatalogLibraries(catalogLibs = [], { includeBuiltins = false } = {}) {
+  const loaded = [];
+  const report = [];
+  for (const lib of catalogLibs) {
+    if (!lib?.url || (!includeBuiltins && lib.builtin)) continue;
+    const key = `${lib.sha256 || lib.url}`;
+    if (catalogLibCache.has(key)) {
+      const cached = catalogLibCache.get(key);
+      if (cached) loaded.push(cached);
+      report.push({ name: lib.name, version: lib.version || null, ok: Boolean(cached), cached: true });
+      continue;
+    }
+    try {
+      const resp = await fetchCatalogPackResponse(lib);
+      if (!resp.ok) {
+        report.push({ name: lib.name, version: lib.version || null, ok: false, error: `HTTP ${resp.status} fetching ${lib.url}` });
+        continue;
+      }
+      const raw = new Uint8Array(await resp.arrayBuffer());
+      const tarBytes = await decodePackBytes(raw, lib.name || lib.url);
+      if (lib.sha256) {
+        const exp = String(lib.sha256).toLowerCase();
+        const gotRaw = await sha256Hex(raw);
+        const gotTar = gotRaw === exp ? gotRaw : await sha256Hex(tarBytes);
+        if (gotRaw !== exp && gotTar !== exp) {
+          throw new Error(`SHA-256 mismatch for ${lib.name}: expected ${exp.slice(0, 12)}…, got ${gotRaw.slice(0, 12)}…`);
+        }
+      }
+      const entries = parsePackTar(tarBytes);
+      const files = {};
+      for (const [p, bytes] of entries) {
+        const norm = String(p).replace(/\\/g, '/').replace(/^\/+/, '');
+        if (/(^|\/)(examples?|tests?|docs?)\//i.test(norm)) continue;
+        if (!/\.(h|hpp|c|cpp)$/i.test(norm)) continue;
+        files[norm] = bytes;
+      }
+      const entryCount = Object.keys(files).length;
+      if (entryCount === 0) {
+        catalogLibCache.set(key, null);
+        report.push({ name: lib.name, version: lib.version || null, ok: false, error: 'pack contains no .h/.hpp/.c/.cpp sources (object-only Clang pack)' });
+        continue;
+      }
+      const item = { name: lib.name, version: lib.version || 'catalog', files };
+      catalogLibCache.set(key, item);
+      loaded.push(item);
+      report.push({ name: lib.name, version: lib.version || null, ok: true, files: entryCount });
+    } catch (err) {
+      report.push({ name: lib.name, version: lib.version || null, ok: false, error: err?.message || String(err) });
+    }
+  }
+  return { loaded, report };
+}
 
 function isBareMetalSource(src) {
   return /\b(?:int|void)\s+(?:main|app_main)\s*\(/.test(src)
@@ -118,13 +192,17 @@ self.addEventListener('message', async (ev) => {
   if (msg.type !== 'build-gcc') return;
   const {
     id, fqbn, source, baseUrl = null, archiveUrl = null, sha256: expectedSha = undefined,
-    libraries = [], preferredNames = [], flagsHash = 'default',
+    libraries = [], catalogLibs = [], preferredNames = [], flagsHash = 'default',
     toolchainKey = null, plan = null, sysrootBytes = null, sysrootUrl = null, sysrootGzip = true,
     tabs = [], dataFiles = [], esp32Blobs = null,
   } = msg;
   const t0 = performance.now();
   const combinedSource = combineTabsWithSource(source, tabs);
   const bareMetal = isBareMetalSource(combinedSource);
+  const { loaded: loadedCatalog, report: catalogLibReport } = catalogLibs.length > 0
+    ? await loadCatalogLibraries(catalogLibs)
+    : { loaded: [], report: [] };
+  const allLibraries = loadedCatalog.length > 0 ? [...loadedCatalog, ...libraries] : libraries;
 
   // Non-AVR full browser linking path (uses exported plan.json + sysroot.tar[.gz]).
   if (!isAvrGccSupported(fqbn) && plan && toolchainKey && (sysrootBytes || sysrootUrl)) {
@@ -170,7 +248,7 @@ self.addEventListener('message', async (ev) => {
           cc1Argv: Array.isArray(plan.cc1Argv) ? [...plan.cc1Argv, ...extraInc] : plan.cc1Argv,
         };
       }
-      const nonAvrWithLibs = inlineUploadedLibraries(combinedSource, libraries);
+      const nonAvrWithLibs = inlineUploadedLibraries(combinedSource, allLibraries);
       const nonAvrCpp = bareMetal || /^\s*#\s*include\s*[<"]Arduino\.h[">]/m.test(nonAvrWithLibs)
         ? nonAvrWithLibs
         : `#include <Arduino.h>\n${nonAvrWithLibs}`;
@@ -263,6 +341,7 @@ self.addEventListener('message', async (ev) => {
       });
       result.outputs = outputs;
       result.bareMetal = bareMetal;
+      result.catalogLibReport = catalogLibReport;
       self.postMessage(result, transferList);
     } catch (err) {
       const message = `${err?.name || 'Error'}: ${err?.message || String(err)}`;
@@ -293,11 +372,11 @@ self.addEventListener('message', async (ev) => {
     let resolvedLibraries = [];
     let missingHeaders = [];
     let sketchWithLibs = combinedSource;
-    if (Array.isArray(libraries) && libraries.length > 0) {
-      sketchWithLibs = inlineUploadedLibraries(combinedSource, libraries);
+    if (Array.isArray(allLibraries) && allLibraries.length > 0) {
+      sketchWithLibs = inlineUploadedLibraries(combinedSource, allLibraries);
       const resolved = resolveGccLibraries({
         sketchSources: [sketchWithLibs],
-        libraries,
+        libraries: allLibraries,
         preferredNames: new Set(preferredNames),
       });
       resolvedLibraries = await Promise.all(resolved.used.map(async (lib) => {
@@ -357,6 +436,7 @@ self.addEventListener('message', async (ev) => {
       steps: [{ tool: 'avr-gcc', ms: Math.round(performance.now() - t0), ok: true }],
       resolvedLibraries,
       missingHeaders,
+      catalogLibReport,
       totalMs: Math.round(performance.now() - t0),
     }), [hexBytes.buffer]);
   } catch (err) {

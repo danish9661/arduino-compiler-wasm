@@ -362,7 +362,7 @@ function looksLikeTar(bytes) {
 
 /** Static hosts serve raw .tar.gz with no Content-Encoding. Decode before any
  *  hash verification or VFS mount; a legacy raw .tar.br is handled as well. */
-async function decodePackBytes(bytes, label) {
+export async function decodePackBytes(bytes, label) {
   if (looksLikeTar(bytes)) return bytes;
   let tar = null;
   try { tar = await gunzip(bytes); } catch { /* try legacy brotli below */ }
@@ -406,7 +406,7 @@ function canonicalJSON(value) {
   return '{' + Object.keys(value).sort().map(k => `${JSON.stringify(k)}:${canonicalJSON(value[k])}`).join(',') + '}';
 }
 
-function parsePackTar(bytes) {
+export function parsePackTar(bytes) {
   const files = new Map();
   let off = 0;
   while (off + 512 <= bytes.length) {
